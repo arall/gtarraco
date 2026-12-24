@@ -128,9 +128,10 @@ export function makeFurniture(list, ground, blocks) {
   };
   const fountains = promenade.things.filter(([kind]) => kind === 'fountain');
   // The rows of the Rambla were noted with their fronts to the houses; the order of the colours is the one seen from the road.
-  for (const [kind, x, z, turn] of promenade.things) { const model = modelAt(kind, x, z) ?? kind; if (model) put(model, x, z, kind === 'recycling' ? turn + Math.PI : turn, true); }
+  for (const [kind, x, z, turn] of promenade.things) { if (kind === 'lights') continue; const model = modelAt(kind, x, z) ?? kind; if (model) put(model, x, z, kind === 'recycling' ? turn + Math.PI : turn, true); }
   for (const thing of MORE) put(...thing);
   for (const [kind, x, z, turn, shade] of oneRow(list)) {
+    if (kind === 'signal' || kind === 'lights') continue;   // src/street/signals.js has them all
     const model = modelAt(kind, x, z);
     if (model === '') continue;
     if (kind === 'tap' && fountains.some((f) => Math.hypot(f[1] - x, f[2] - z) < 2)) continue;

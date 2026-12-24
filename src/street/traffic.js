@@ -1,10 +1,10 @@
 import * as THREE from 'three';
 import { SHADOW } from '../sight.js';
 import { wheel } from './car.js';
+import { phase, walkPhase } from './signals.js';
 
 const MOST = 24, REACH = 190, HIDDEN = 95, PER = 130;   // cars at once, metres they are kept, metres from which one may appear in sight, metres of lane for one of them
 const GAP = 2.2, BRAKE = 2.6, PULL = 1.9, SIGHT = 34;    // metres to the one ahead, m/s2, m/s2, metres looked ahead
-const GREEN = 20, AMBER = 3, CLEAR = 2;                  // seconds
 const RANK = { service: 0, living_street: 1, residential: 2, unclassified: 2, tertiary: 3, secondary: 4, primary: 5, round: 6 };
 const CELL = 16;
 
@@ -69,14 +69,13 @@ export class Traffic {
 
   /** The light of a lane: 0 green, 1 amber, 2 red. */
   light(q) {
-    const [, g, axis] = q.stop, half = GREEN + AMBER + CLEAR, t = (this.time + g * 17.3 + (axis ? half : 0)) % (2 * half);
-    return t < GREEN ? 0 : t < GREEN + AMBER ? 1 : 2;
+    return phase(this.time, q.stop[1], q.stop[2]);
   }
 
-  /** May somebody on foot step out onto the lanes of a zone? `long` seconds he needs; who has `held` on for long goes when no car comes, whatever the light. */
+  /** May somebody on foot step out onto the lanes of a zone? `long` seconds he needs; who has `held` on for longer than a red light lasts goes when no car comes, whatever the light. */
   free(zone, long, held = 0) {
     for (const { lane, s } of zone.list) {
-      if (held < 25 && lane.stop && this.light(lane) < 2 && s >= lane.stop[0] - 1 && lane.busy) return false;
+      if (held < 50 && lane.stop && walkPhase(this.time, lane.stop[1], lane.stop[2])[0] !== 0 && s >= lane.stop[0] - 1 && lane.busy) return false;
       for (const c of this.all) {
         if (!c.lane) continue;
         const d = c.turn ? (c.turn.to === lane ? c.turn.line.l - c.s + s : null) : c.lane === lane ? s - c.s : c.next?.to === lane ? c.lane.line.l - c.s + c.next.line.l + s : null;

@@ -1,0 +1,171 @@
+"""Makes public/city/signals.json from the traffic lights that were found and reviewed, and gives the lanes the lights that stand beside them.
+
+usage: signals_build.py      after signals_place.py, signals_views.py and the review by eye; and again after scripts/roads.py with lanes.mjs
+Reads local/signals/posts_reviewed.json and review.json. Numbers below are places in posts_reviewed.json: what the pictures show at each.
+Writes { posts: [{ p: [x, z], k, yaw, low, g, axis, green?, guess?, arms?: [{ p, low, yaw, board? }] }], groups }.
+k: c three lights for cars, w for people on foot, b for bicycles, n seconds left, o a black board behind. yaw: where the front for cars looks (0 = +z).
+Read: places, heights, kinds. By rule: where they look (the lane beside them), sides of the heads on a post, small repeaters; `guess`: the place too.
+In public/cars/roads.json it sets `stop` of the lanes; a fourth member marks those that the map did not have.
+"""
+import json
+import math
+import re
+
+OUT, ROADS = 'public/city/signals.json', 'public/cars/roads.json'
+ONLY_CARS = {0, 24, 28, 41, 44, 52, 77, 80, 86, 90, 92, 94, 108, 109, 126, 131, 140, 162, 167, 177, 188, 191, 201, 211, 219, 223, 226, 290, 302, 322, 340, 353, 379, 381, 400, 408, 411, 416, 417, 423, 424}
+OTHER = {83: 'wn', 194: 'w', 407: 'w', 193: 'cb', 231: 'wb', 235: 'b'}
+SECONDS = {17, 25, 27, 34, 54, 57, 61, 66, 85, 106, 132, 147, 157, 186, 197, 204, 240, 253, 262, 344, 377, 397, 412}
+BOARD = {2, 3, 7, 8, 16, 30, 31, 35, 39, 45, 46, 49, 51, 105, 110, 150, 156, 174, 180, 185, 192, 205, 208, 282, 313, 324, 329, 352, 354, 355, 356, 361, 375, 393, 409, 410, 415, 418, 419, 425, 426,
+         6, 9, 15, 26, 40, 130, 173, 175, 181}
+GREEN = {22, 23, 128, 129, 130, 183, 184, 222, 223, 241, 248, 249, 278, 279, 280, 284, 331, 332, 344, 360, 362, 369, 372, 373, 377, 391, 395, 397, 407, 408, 411}
+RANK = ['service', 'living_street', 'residential', 'unclassified', 'tertiary', 'secondary', 'primary', 'round']
+NO_PICTURES = [(1148.7, -213.4)]            # on the map, where no panorama was taken
+
+roads = json.load(open(ROADS))
+lanes = roads['lanes']
+for q in lanes:
+    if len(q.get('stop', [])) > 3:
+        del q['stop']
+
+
+def lane_near(x, z, most, way=None):
+    """The lane that a light at x, z speaks to: (cost, lane, metres along it, direction). Lights stand at the right of the lane, seldom at its left."""
+    best = None
+    for q in lanes:
+        s = 0
+        for a, b in zip(q['p'], q['p'][1:]):
+            m = math.dist(a, b)
+            if m < 0.05:
+                continue
+            u = (b[0] - a[0]) / m, (b[1] - a[1]) / m
+            t = min(m, max(0, (x - a[0]) * u[0] + (z - a[1]) * u[1]))
+            d = math.hypot(a[0] + u[0] * t - x, a[1] + u[1] * t - z)
+            right = (x - a[0]) * -u[1] + (z - a[1]) * u[0] > 0
+            if way:
+                fits, cost = u[0] * way[0] + u[1] * way[1] > 0.7, d
+            else:
+                fits, cost = True, d + (0 if right else 4)
+            if fits and d < most and (best is None or cost < best[0]):
+                best = cost, q, s + t, u
+            s += m
+    return best
+
+
+def yaw(u):
+    """Where a front looks that cars driving along u see."""
+    return round(math.atan2(-u[0], -u[1]), 3)
+
+
+found, bad = json.load(open('local/signals/posts_reviewed.json')), set(json.load(open('local/signals/review.json'))['false'])
+real = {i: p for i, p in enumerate(found) if i not in bad}
+low = lambda p: min(h['low'] for h in p['heads'])
+high = {i for i, p in real.items() if low(p) > 4}
+posts = {}
+for i, p in real.items():
+    if i not in high:
+        k = OTHER.get(i, 'c' if i in ONLY_CARS else 'cw') + ('n' if i in SECONDS else '') + ('o' if i in BOARD else '')
+        posts[i] = {'p': [p['x'], p['z']], 'k': k, 'low': round(min(2.5, max(2.0, p['heads'][0]['low'])), 2), 'arms': []}
+        if i in GREEN:
+            posts[i]['green'] = 1
+for i in sorted(high):
+    x, z = real[i]['x'], real[i]['z']
+    far, j = min((math.dist((x, z), p['p']), j) for j, p in posts.items())
+    if far > 6.5:        # its post was not found: 4.5 m to the right of the lane under it
+        lane = lane_near(x, z, 6)
+        u = lane[3] if lane else (1, 0)
+        j = 1000 + i
+        posts[j] = {'p': [round(x - u[1] * 4.5, 2), round(z + u[0] * 4.5, 2)], 'k': 'c', 'low': 2.2, 'arms': [], 'guess': 1}
+    post = posts[j]['p']
+    d = math.dist((x, z), post)
+    way = (z - post[1]) / -d, (x - post[0]) / d            # the arm reaches over the road from the right
+    over = lane_near(x, z, 1.5)
+    if over and abs(over[3][0] * way[0] + over[3][1] * way[1]) > 0.7:
+        way = over[3]
+    arm = {'p': [x, z], 'low': round(min(6, max(4.7, low(real[i]))), 2), 'yaw': yaw(way), 'way': way}
+    if i in BOARD:
+        arm['board'] = 1
+    posts[j]['arms'].append(arm)
+
+# Those measured by hand for the paving surveys, where none of the above stands; the hand was up to 5 m off
+for name in ('unio', 'rambla_vella', 'promenade', 'side_streets', 'august'):
+    for x, z, turn in re.findall(r'\["(?:signal|lights)",([-\d.]+),([-\d.]+),([-\d.]+)', open(f'public/city/{name}.json').read()):
+        x, z, turn = float(x), float(z), float(turn)
+        if all(math.dist((x, z), p['p']) > 5.5 for p in posts.values()):
+            posts[len(posts) + 2000] = {'p': [x, z], 'k': 'cw', 'low': 2.2, 'arms': [], 'way': (-math.sin(turn), -math.cos(turn))}
+for x, z in NO_PICTURES:
+    lane = lane_near(x, z, 12)
+    u = lane[3]
+    posts[len(posts) + 3000] = {'p': [round(x - u[1] * 4, 2), round(z + u[0] * 4, 2)], 'k': 'c', 'low': 2.2, 'arms': [], 'guess': 1}
+
+# Where they look, and the lanes that wait for them
+added = moved = 0
+for p in posts.values():
+    way = p['arms'][0]['way'] if p['arms'] else p.get('way')
+    lane = lane_near(*p['p'], 10, way) or (None if way else lane_near(*p['p'], 40))
+    p['way'] = way or (lane[3] if lane else (0, -1))
+    p['rank'] = RANK.index(lane[1]['k']) if lane else 0
+    if lane is None or lane[0] > 14 or 'c' not in p['k']:
+        continue
+    for q in lanes:
+        if (q['a'], q['b']) != (lane[1]['a'], lane[1]['b']):
+            continue
+        s = round(min(lane[2] - 1, sum(math.dist(a, b) for a, b in zip(q['p'], q['p'][1:])) - 0.5), 1)
+        if s < 7:        # right behind a junction, as in roads.py
+            continue
+        if 'stop' not in q:
+            q['stop'] = [s, 0, 0, 1]
+            added += 1
+        elif abs(q['stop'][0] - s) > 0.05 and abs(q['stop'][0] - s) < 20:
+            q['stop'][0] = s
+            moved += 1
+
+# Lights within 30 m of each other share a clock; each belongs to one of two axes
+spots = []
+for p in posts.values():
+    spots.append((p['p'], p['way'], p['rank'], p))
+for q in lanes:
+    if 'stop' in q:
+        s, at = q['stop'][0], 0
+        for a, b in zip(q['p'], q['p'][1:]):
+            m = math.dist(a, b)
+            if m and s <= m or b is q['p'][-1]:
+                m = m or 1
+                u = (b[0] - a[0]) / m, (b[1] - a[1]) / m
+                spots.append(([a[0] + u[0] * s, a[1] + u[1] * s], u, RANK.index(q['k']), q))
+                break
+            s -= m
+up = list(range(len(spots)))
+
+
+def find(i):
+    while up[i] != i:
+        i = up[i]
+    return i
+
+
+for i, a in enumerate(spots):
+    for j in range(i):
+        if math.dist(a[0], spots[j][0]) < 30:
+            up[find(i)] = find(j)
+groups = {}
+for i, s in enumerate(spots):
+    groups.setdefault(find(i), []).append(s)
+for g, members in enumerate(groups.values()):
+    main = max(members, key=lambda s: s[2])[1]
+    for _, u, _, what in members:
+        axis = int(abs(u[0] * main[1] - u[1] * main[0]) > 0.707)
+        if 'way' in what:
+            what['g'], what['axis'], what['yaw'] = g, axis, yaw(what['way'])
+        else:
+            what['stop'][1:3] = [g, axis]
+roads['groups'] = len(groups)
+for p in posts.values():
+    del p['way'], p['rank']
+    for a in p['arms']:
+        del a['way']
+    if not p['arms']:
+        del p['arms']
+json.dump({'groups': len(groups), 'posts': list(posts.values())}, open(OUT, 'w'), separators=(',', ':'))
+json.dump(roads, open(ROADS, 'w'), separators=(',', ':'))
+print('posts', len(posts), 'guessed places', sum('guess' in p for p in posts.values()), 'arms', sum(len(p.get('arms', [])) for p in posts.values()), 'groups', len(groups))
+print('lanes with lights', sum('stop' in q for q in lanes), 'added', added, 'moved', moved)

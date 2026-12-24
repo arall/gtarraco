@@ -10,7 +10,8 @@ The aim: a game in the real town. What moves in it follows figures of Tarragona 
 | `public/cars/parking.json` | where cars stand; made by `scripts/parking.py` from OpenStreetMap, then `scripts/parking_fit.mjs` |
 | `src/street/car.js` | builds a car from its description; `BODIES` has the kinds of body |
 | `src/street/cars.js` | all cars of the town: which stands where, drawing, taking one and leaving it |
-| `public/cars/roads.json` | the lanes, turns, lights and rights of way; made by `scripts/roads.py`, then `scripts/lanes.mjs` |
+| `public/cars/roads.json` | the lanes, turns, lights and rights of way; made by `scripts/roads.py`, `scripts/lanes.mjs`, then `scripts/signals_build.py` |
+| `public/city/signals.json`, `src/street/signals.js` | the traffic lights: where they stand, their kind, their clock |
 | `src/street/traffic.js` | cars that drive near the player |
 | `src/street/walker.js` | a person put together from pieces and hung on bones; `someone()` makes people as they are met in the town |
 | `src/street/crowd.js` | who is about near the player, where they go, how they step aside |
@@ -34,8 +35,10 @@ kerbs are not those of the map, leaves out places with no room, and then draws e
 **The lanes:** `python3 scripts/roads.py` reads them from OpenStreetMap, then `node scripts/lanes.mjs` (needs `npm run dev`) moves them off kerbs, parked cars and posts,
 leaves out those with no room, and works out the turns. Run both again when streets, paving or parking change. `?notraffic` starts the game without moving cars.
 
+**Traffic lights:** after `roads.py` and `lanes.mjs` run `python3 scripts/signals_build.py`: it gives the lanes the lights that stand beside them.
+
 **Who waits for whom:** stretches in `walks.json` that cross lanes get `zones` (`Traffic.meet`). On foot one waits at the kerb until `Traffic.free`; cars stop for who waits or crosses.
-At junctions a car holds its turn (`held`) until its rear has left; before that it looks at lights, the rank of the streets, and the right. Cars that wait for each other in a ring let the first of them go. Who has waited 25 s on foot crosses when no car comes, whatever the light.
+At junctions a car holds its turn (`held`) until its rear has left; before that it looks at lights, the rank of the streets, and the right. Cars that wait for each other in a ring let the first of them go. Who has waited 50 s on foot crosses when no car comes, whatever the light.
 A light less than 7 m behind a junction is left out: those before the junction speak for it.
 
 **Check:** `node scripts/play_check.mjs <folder>` gets off the bike, walks, takes a car, drives and gets out.
@@ -49,14 +52,16 @@ A light less than 7 m behind a junction is left out: those before the junction s
 - People, read: age and sex (Idescat, 1-1-2025). Clothes: counted by eye on about 100 adults in the panoramas of the ICGC, all in July, so it is
   summer; right to some ten points at best. Only shares were kept, no pictures. Nobody below 15 years is made.
 - People, guessed: tones of skin and hair, shares of colours, heights, how age changes clothes, how many are about (`PER` in `crowd.js`).
-- Traffic, read (OpenStreetMap): lanes, directions, lights, give way, forbidden turns. Guessed: speeds where none is given, how long lights last and which change together, how many cars are about (`PER` in `traffic.js`).
+- Traffic, read (OpenStreetMap): lanes, directions, lights, give way, forbidden turns. Guessed: speeds where none is given, which lights change together, how many cars are about (`PER` in `traffic.js`).
+- Traffic lights, read off the panoramas of the ICGC: places, heights, kinds (`scripts/signals_find.py`, `signals_place.py`, `signals_views.py`, a review by eye, `signals_build.py`; the first three need the panoramas, the last what they leave in `local/signals/`).
+  By rule: where they look, the sides of the heads. Four places are guessed (`guess`). Rounds of 90 s are those of three junctions of Carrer Torres Jordi (mobility plan of the town, 2012); how they are shared out is guessed.
 - Guessed: how many seats are taken (`CHAIRS`, `BENCHES`), how often people stop to talk (`TALK`).
 - The last plate of every year is from memory.
 
 ## Open
 - Ten of 31 cars have a face of their own; the other 21 share that of their kind of body.
 - No vans, motorcycles, taxis or buses yet, though `fleet.json` has their numbers. Parking is known for 37 sides of streets only.
-- The traffic lights that stand in the street do not change their colour yet, though the cars obey a clock behind them.
+- Traffic lights: some 17 posts stand on the road as it is drawn outside the surveyed streets; the posts are measured, the kerbs there are not. No light has a phase of its own for turning.
 - Cars do not change lanes or overtake, and moving ones cannot be taken. Now and then two brush each other in a turn. A car pushes people aside, it does not hurt them.
 - Faces are simple, and there are no children, dogs or trolleys.
 

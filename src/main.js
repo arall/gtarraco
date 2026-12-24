@@ -32,6 +32,7 @@ import { Shade } from './shade.js';
 import { loadCars } from './street/cars.js';
 import { Crowd, loadWalks } from './street/crowd.js';
 import { Traffic, loadRoads } from './street/traffic.js';
+import { Signals, loadSignals } from './street/signals.js';
 import { Walker, loadPeople } from './street/walker.js';
 
 const PLACES = [
@@ -197,10 +198,12 @@ scene.add(paving, oldKerbs, oldLines);
 for (const p of paving.userData.walls) p.slice(1).forEach((q, i) => blocks.add(p[i], q, ground.at(...q) + 0.5));
 for (const [x, z] of paving.userData.cubes) for (const e of [0.2, -0.2]) blocks.add([x - 0.2, z - e], [x + 0.2, z + e], ground.at(x, z) + 0.6);
 
-const bike = new Bike(), [cars, wardrobe, walks, roads] = await Promise.all([loadCars(ground, blocks), loadPeople(), loadWalks(), loadRoads()]), crowd = new Crowd(ground, blocks, wardrobe, walks);
+const bike = new Bike(), [cars, wardrobe, walks, roads, lights] = await Promise.all([loadCars(ground, blocks), loadPeople(), loadWalks(), loadRoads(), loadSignals()]), crowd = new Crowd(ground, blocks, wardrobe, walks);
 // ?notraffic leaves the moving cars out.
 const traffic = location.search.includes('notraffic') ? null : new Traffic(ground, cars, roads);
 if (traffic) { traffic.meet(crowd); crowd.traffic = traffic; }
+const signals = new Signals(lights, ground, blocks);
+scene.add(signals.group);
 crowd.seats = furniture.userData.seats;
 /** Out of walls and of moving cars. */
 const push = (p, r, y) => { const wall = blocks.push(p, r, y); return traffic?.push(p, r) || wall; };
@@ -582,6 +585,7 @@ function frame(dt) {
   photos?.update(me.x, me.z, renderer);
   trees.userData.update(camera);
   furniture.userData.update(camera);
+  signals.update(traffic ? traffic.time : signals.time + dt, camera);
   monuments.userData.update(camera);
   amphitheatre.userData.update(camera);
   paving.userData.update(camera);
@@ -613,4 +617,4 @@ renderer.setAnimationLoop((now) => {
 });
 loaded();
 $('#loading').classList.add('gone');
-if (import.meta.env.DEV) window.game = { sight, shade, relief, paving, finisher, scene, city, places: PLACES, cars, crowd, traffic, change, me, fly, look, keys, go: (i) => go(PLACES[i]), put, blocks, ground, camera, renderer, third: (on) => { third = on; } };
+if (import.meta.env.DEV) window.game = { signals, sight, shade, relief, paving, finisher, scene, city, places: PLACES, cars, crowd, traffic, change, me, fly, look, keys, go: (i) => go(PLACES[i]), put, blocks, ground, camera, renderer, third: (on) => { third = on; } };

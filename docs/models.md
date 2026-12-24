@@ -6,8 +6,19 @@ more in corrections than they save.**
 
 ![Every wall by every model](models.jpg)
 
-Rows from the top: `c3433615CF5533C_2`, `c3433616CF5533C_3`, `c3433620CF5533C_3`, `c3634322CF5533D_0`, `c3634322CF5533D_2`,
-`c3634205CF5533D_0`, `c3634205CF5533D_2`. The photographs the models worked from are not shown, because none enter this repository (`docs/data.md`).
+The photographs the models worked from are not shown, because none enter this repository (`docs/data.md`). To compare with the real
+houses, open them in Street View. These links are only for looking: the models did not use Google's pictures, which may be of another year.
+
+| Row | Wall | Real house |
+|---|---|---|
+| 1 | `c3433615CF5533C_2` | [Carrer Sant Francesc](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=41.116467%2C1.253260&heading=122&pitch=20&fov=90) |
+| 2 | `c3433616CF5533C_3` | [Carrer Sant Francesc](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=41.116561%2C1.253323&heading=122&pitch=20&fov=90) |
+| 3 | `c3433620CF5533C_3` | [Carrer Sant Francesc](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=41.116832%2C1.253552&heading=122&pitch=20&fov=90) |
+| 4 | `c3634322CF5533D_0` | [Carrer dels Ferrers, the hidden wall: behind the fence](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=41.117627%2C1.255174&heading=202&pitch=20&fov=90) |
+| 5 | `c3634322CF5533D_2` | [Carrer Sant Domènec](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=41.117419%2C1.255035&heading=19&pitch=20&fov=90) |
+| 6 | `c3634205CF5533D_0` | [Carrer Sant Domènec](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=41.117402%2C1.255104&heading=199&pitch=20&fov=90) |
+| 7 | `c3634205CF5533D_2` | [Plaça de la Font](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=41.117201%2C1.254972&heading=31&pitch=20&fov=90) |
+
 The right edge of the first three walls is cut off in this picture, for all models alike.
 
 ## Marks

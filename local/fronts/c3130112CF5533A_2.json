@@ -1,0 +1,264 @@
+{
+ "wall": "c3130112CF5533A_2",
+ "note": "Short orange piece in the corner of the forecourt: lower part standing out 1.6 m with a dark sheet door under a small slab, upper wall behind it with the trace of an oval light. The rest of this wall stands inside the convent and is left plain.",
+ "sections": [
+  {
+   "x0": 0,
+   "x1": 6.28,
+   "top": 12.8,
+   "skin": {
+    "m": "stucco_old",
+    "t": [
+     213,
+     153,
+     110
+    ],
+    "wear": 0.3
+   },
+   "bands": [
+    {
+     "x0": 0,
+     "x1": 6.28,
+     "h0": 8.24,
+     "h1": 12.8,
+     "skin": {
+      "m": "stucco_old",
+      "t": [
+       213,
+       153,
+       110
+      ],
+      "wear": 0.3
+     },
+     "out": 0.25
+    },
+    {
+     "x0": 0,
+     "x1": 6.28,
+     "h0": -1.5,
+     "h1": 8.24,
+     "skin": {
+      "m": "stucco_old",
+      "t": [
+       213,
+       153,
+       110
+      ],
+      "wear": 0.3
+     },
+     "out": 1.6
+    },
+    {
+     "x0": 0,
+     "x1": 3.72,
+     "h0": -1.5,
+     "h1": 1.72,
+     "skin": {
+      "m": "stucco_old",
+      "t": [
+       208,
+       188,
+       160
+      ],
+      "wear": 0.45
+     },
+     "out": 1.612
+    },
+    {
+     "x0": 5.2,
+     "x1": 6.28,
+     "h0": -1.5,
+     "h1": 1.72,
+     "skin": {
+      "m": "stucco_old",
+      "t": [
+       208,
+       188,
+       160
+      ],
+      "wear": 0.45
+     },
+     "out": 1.612
+    },
+    {
+     "x0": 3.15,
+     "x1": 3.55,
+     "h0": 1.7,
+     "h1": 8.3,
+     "skin": {
+      "m": "stucco_old",
+      "t": [
+       213,
+       153,
+       110
+      ],
+      "wear": 0.3
+     },
+     "out": 1.6900000000000002
+    }
+   ],
+   "ground": [
+    {
+     "kind": "window",
+     "x0": 3.72,
+     "x1": 5.2,
+     "h0": 1.13,
+     "h1": 3.16,
+     "head": "flat",
+     "depth": 0.14,
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       52,
+       58,
+       70
+      ],
+      "wear": 0.3
+     },
+     "style": "blind panel",
+     "leaves": 2,
+     "fanlight": 0,
+     "sign": null
+    }
+   ],
+   "trims": [
+    {
+     "type": "slab_edge",
+     "x0": 3.6,
+     "x1": 5.45,
+     "h0": 3.24,
+     "h1": 3.3,
+     "out": 0.4,
+     "skin": {
+      "m": "concrete",
+      "t": [
+       196,
+       190,
+       178
+      ],
+      "wear": 0.4
+     }
+    },
+    {
+     "type": "slab_edge",
+     "x0": 0,
+     "x1": 6.28,
+     "h0": 8.2,
+     "h1": 8.27,
+     "out": 0.04,
+     "skin": {
+      "m": "stucco_old",
+      "t": [
+       150,
+       96,
+       62
+      ],
+      "wear": 0.8
+     }
+    }
+   ],
+   "extras": [
+    {
+     "type": "downpipe",
+     "x0": 0.12,
+     "x1": 0.27,
+     "h0": 1.2,
+     "h1": 8.0,
+     "out": 0.16,
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       213,
+       153,
+       110
+      ],
+      "wear": 0.2
+     }
+    },
+    {
+     "type": "plaque",
+     "x0": 5.4,
+     "x1": 5.82,
+     "h0": 2.45,
+     "h1": 2.8,
+     "out": 0.03,
+     "skin": {
+      "m": "panel",
+      "t": [
+       206,
+       204,
+       200
+      ],
+      "wear": 0.2
+     }
+    },
+    {
+     "type": "cable",
+     "x0": 0.3,
+     "x1": 6.28,
+     "h0": 5.72,
+     "h1": 5.8,
+     "out": 0.05
+    },
+    {
+     "type": "ac",
+     "style": "plain",
+     "x0": 5.85,
+     "x1": 6.15,
+     "h0": 3.7,
+     "h1": 4.05,
+     "out": 0.12,
+     "skin": {
+      "m": "panel",
+      "t": [
+       196,
+       190,
+       180
+      ],
+      "wear": 0.3
+     }
+    },
+    {
+     "type": "ac",
+     "style": "plain",
+     "x0": 4.85,
+     "x1": 5.1,
+     "h0": 3.72,
+     "h1": 3.9,
+     "out": 0.08,
+     "skin": {
+      "m": "panel",
+      "t": [
+       206,
+       200,
+       190
+      ],
+      "wear": 0.3
+     }
+    }
+   ],
+   "windows": [],
+   "balconies": []
+  },
+  {
+   "x0": 6.28,
+   "x1": 30.551,
+   "top": 12.8,
+   "skin": {
+    "m": "stucco_old",
+    "t": [
+     213,
+     153,
+     110
+    ],
+    "wear": 0.3
+   },
+   "bands": [],
+   "trims": [],
+   "windows": [],
+   "balconies": [],
+   "ground": [],
+   "extras": []
+  }
+ ]
+}

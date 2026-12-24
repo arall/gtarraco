@@ -1,0 +1,146 @@
+{
+ "wall": "c3130108CF5533A_3",
+ "note": "Back towards the lane behind the church: bare thin brick, two windows of the top floor seen over the tree. What is below 11 m stands behind the tree and the neighbour: plain, guessed. The real wall lies 0.35 m behind the line of the plan.",
+ "sections": [
+  {
+   "x0": 0,
+   "x1": 10.12,
+   "top": 14.4,
+   "skin": {
+    "m": "brick_thin",
+    "t": [
+     196,
+     160,
+     120
+    ],
+    "wear": 0.5
+   },
+   "bands": [
+    {
+     "x0": 0,
+     "x1": 10.12,
+     "h0": -1.5,
+     "h1": 10.6,
+     "skin": {
+      "m": "stucco_old",
+      "t": [
+       196,
+       168,
+       134
+      ],
+      "wear": 0.5
+     },
+     "out": 0
+    },
+    {
+     "x0": 7.45,
+     "x1": 8.95,
+     "h0": 12.75,
+     "h1": 14.4,
+     "skin": {
+      "m": "stucco_old",
+      "t": [
+       214,
+       206,
+       192
+      ],
+      "wear": 0.4
+     },
+     "out": 0.012
+    },
+    {
+     "x0": 3.4,
+     "x1": 6.4,
+     "h0": 12.51,
+     "h1": 12.85,
+     "skin": {
+      "m": "stucco_old",
+      "t": [
+       212,
+       184,
+       150
+      ],
+      "wear": 0.4
+     },
+     "out": 0.012
+    }
+   ],
+   "windows": [
+    {
+     "x0": 3.79,
+     "x1": 6.08,
+     "h0": 11.15,
+     "h1": 12.51,
+     "depth": 0.2,
+     "frame": {
+      "skin": {
+       "m": "wood_painted",
+       "t": [
+        128,
+        92,
+        70
+       ]
+      },
+      "leaves": 4,
+      "transom": 0,
+      "bars": 3
+     },
+     "sill": null,
+     "glass": "home"
+    },
+    {
+     "x0": 7.6,
+     "x1": 8.78,
+     "h0": 11.47,
+     "h1": 12.5,
+     "depth": 0.2,
+     "frame": {
+      "skin": {
+       "m": "wood_painted",
+       "t": [
+        92,
+        62,
+        50
+       ]
+      },
+      "leaves": 2,
+      "transom": 0,
+      "bars": 1
+     },
+     "sill": null,
+     "blind": {
+      "type": "roller",
+      "down": 0.2,
+      "skin": {
+       "m": "slats_roller",
+       "t": [
+        52,
+        128,
+        96
+       ]
+      }
+     },
+     "glass": "home"
+    }
+   ],
+   "extras": [
+    {
+     "type": "downpipe",
+     "x0": 9.45,
+     "x1": 9.55,
+     "h0": -0.6,
+     "h1": 14.3,
+     "out": 0.12,
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       214,
+       190,
+       156
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

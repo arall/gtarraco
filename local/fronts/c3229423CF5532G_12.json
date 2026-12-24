@@ -1,0 +1,327 @@
+{
+ "wall": "c3229423CF5532G_12",
+ "note": "Dark red rendered party wall with shallow strengthening strips, two straight roof slopes peaking22.25 and stepped ends19.25. Separate lower corner neighbour is not part of this wall. Small high light raised to19.35–19.85. Service recess has pink reveals; its narrow offset inner barred opening remains simplified.",
+ "sections": [
+  {
+   "x0": 0,
+   "x1": 1.2,
+   "top": 19.25,
+   "low": -2,
+   "skin": {
+    "m": "stucco_old",
+    "t": [
+     164,
+     72,
+     65
+    ],
+    "wear": 0.24
+   },
+   "bands": [],
+   "trims": [],
+   "windows": [],
+   "balconies": [],
+   "ground": [],
+   "extras": []
+  },
+  {
+   "x0": 1.2,
+   "x1": 23.05,
+   "top": 20,
+   "low": -2,
+   "skin": {
+    "m": "stucco_old",
+    "t": [
+     164,
+     72,
+     65
+    ],
+    "wear": 0.24
+   },
+   "bands": [],
+   "trims": [
+    {
+     "type": "pilaster",
+     "x0": 1.42,
+     "x1": 1.65,
+     "h0": 10.5,
+     "h1": 20.95,
+     "out": 0.14,
+     "skin": {
+      "m": "stucco_old",
+      "t": [
+       164,
+       72,
+       65
+      ],
+      "wear": 0.24
+     },
+     "style": "plain"
+    },
+    {
+     "type": "pilaster",
+     "x0": 6.45,
+     "x1": 6.680000000000001,
+     "h0": 11,
+     "h1": 21.6,
+     "out": 0.14,
+     "skin": {
+      "m": "stucco_old",
+      "t": [
+       164,
+       72,
+       65
+      ],
+      "wear": 0.24
+     },
+     "style": "plain"
+    },
+    {
+     "type": "pilaster",
+     "x0": 11.9,
+     "x1": 12.13,
+     "h0": 11,
+     "h1": 22,
+     "out": 0.14,
+     "skin": {
+      "m": "stucco_old",
+      "t": [
+       164,
+       72,
+       65
+      ],
+      "wear": 0.24
+     },
+     "style": "plain"
+    },
+    {
+     "type": "pilaster",
+     "x0": 16.12,
+     "x1": 16.35,
+     "h0": 11,
+     "h1": 21.45,
+     "out": 0.14,
+     "skin": {
+      "m": "stucco_old",
+      "t": [
+       164,
+       72,
+       65
+      ],
+      "wear": 0.24
+     },
+     "style": "plain"
+    },
+    {
+     "type": "pilaster",
+     "x0": 20.13,
+     "x1": 20.36,
+     "h0": 10.5,
+     "h1": 21.05,
+     "out": 0.14,
+     "skin": {
+      "m": "stucco_old",
+      "t": [
+       164,
+       72,
+       65
+      ],
+      "wear": 0.24
+     },
+     "style": "plain"
+    },
+    {
+     "type": "gable",
+     "style": "straight",
+     "h0": 20,
+     "points": [
+      [
+       1.2,
+       21.15,
+       1
+      ],
+      [
+       6.5,
+       21.7,
+       1
+      ],
+      [
+       10.7,
+       22.25,
+       1
+      ],
+      [
+       16.1,
+       21.5,
+       1
+      ],
+      [
+       20.1,
+       21.1,
+       1
+      ],
+      [
+       20.4,
+       21,
+       1
+      ],
+      [
+       23.05,
+       21,
+       1
+      ]
+     ],
+     "thick": 0.18,
+     "skin": {
+      "m": "stucco_old",
+      "t": [
+       164,
+       72,
+       65
+      ],
+      "wear": 0.24
+     },
+     "coping": null,
+     "finial": null,
+     "holes": []
+    }
+   ],
+   "windows": [
+    {
+     "x0": 14.1,
+     "x1": 15.82,
+     "h0": 14.9,
+     "h1": 17.25,
+     "head": "flat",
+     "depth": 0.85,
+     "reveal": {
+      "m": "stucco_smooth",
+      "t": [
+       183,
+       139,
+       123
+      ]
+     },
+     "frame": {
+      "skin": {
+       "m": "wood_painted",
+       "t": [
+        185,
+        143,
+        127
+       ]
+      },
+      "leaves": 1,
+      "bars": 0
+     },
+     "glass": "dark",
+     "blind": {
+      "type": "none"
+     },
+     "surround": {
+      "style": "none"
+     },
+     "sill": null
+    },
+    {
+     "x0": 17.98,
+     "x1": 18.95,
+     "h0": 19.35,
+     "h1": 19.85,
+     "head": "flat",
+     "depth": 0.28,
+     "frame": {
+      "skin": {
+       "m": "wood_painted",
+       "t": [
+        224,
+        223,
+        210
+       ],
+       "wear": 0.12
+      },
+      "leaves": 2,
+      "transom": 0,
+      "bars": 0
+     },
+     "surround": {
+      "style": "none"
+     },
+     "sill": null,
+     "blind": {
+      "type": "none",
+      "down": 0,
+      "skin": {
+       "m": "slats_roller",
+       "t": [
+        112,
+        120,
+        105
+       ],
+       "wear": 0.12
+      }
+     },
+     "glass": "dark"
+    }
+   ],
+   "balconies": [],
+   "ground": [],
+   "extras": [
+    {
+     "type": "cable",
+     "x0": 15.84,
+     "x1": 16.02,
+     "h0": 17.4,
+     "h1": 21.4,
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       39,
+       40,
+       39
+      ],
+      "wear": 0.12
+     },
+     "out": 0.04
+    },
+    {
+     "type": "vent",
+     "x0": 20.85,
+     "x1": 20.94,
+     "h0": 17.8,
+     "h1": 17.95,
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       39,
+       40,
+       39
+      ],
+      "wear": 0.12
+     },
+     "out": 0.01
+    }
+   ]
+  },
+  {
+   "x0": 23.05,
+   "x1": 25.11,
+   "top": 19.25,
+   "low": -2,
+   "skin": {
+    "m": "stucco_old",
+    "t": [
+     164,
+     72,
+     65
+    ],
+    "wear": 0.24
+   },
+   "bands": [],
+   "trims": [],
+   "windows": [],
+   "balconies": [],
+   "ground": [],
+   "extras": []
+  }
+ ]
+}

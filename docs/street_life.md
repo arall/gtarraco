@@ -53,15 +53,15 @@ A light less than 7 m behind a junction is left out: those before the junction s
   summer; right to some ten points at best. Only shares were kept, no pictures. Nobody below 15 years is made.
 - People, guessed: tones of skin and hair, shares of colours, heights, how age changes clothes, how many are about (`PER` in `crowd.js`).
 - Traffic, read (OpenStreetMap): lanes, directions, lights, give way, forbidden turns. Guessed: speeds where none is given, which lights change together, how many cars are about (`PER` in `traffic.js`).
-- Traffic lights, read off the panoramas of the ICGC: places, heights, kinds (`scripts/signals_find.py`, `signals_place.py`, `signals_views.py`, a review by eye, `signals_build.py`; the first three need the panoramas, the last what they leave in `local/signals/`).
-  By rule: where they look, the sides of the heads. Four places are guessed (`guess`). Rounds of 90 s are those of three junctions of Carrer Torres Jordi (mobility plan of the town, 2012); how they are shared out is guessed.
+- Traffic lights, read off the panoramas of the ICGC: places, heights, kinds (`scripts/signals_find.py`, then `signals_detect.py`, which sees many more and also looked where the map has no light; `signals_place.py`, `signals_views.py`, a review by eye, `signals_build.py`; the last needs what the others leave in `local/signals/`).
+  By rule: where they look, the sides of the heads. One place is guessed (`guess`). Rounds of 90 s are those of three junctions of Carrer Torres Jordi (mobility plan of the town, 2012); how they are shared out is guessed.
 - Guessed: how many seats are taken (`CHAIRS`, `BENCHES`), how often people stop to talk (`TALK`).
 - The last plate of every year is from memory.
 
 ## Open
 - Ten of 31 cars have a face of their own; the other 21 share that of their kind of body.
 - No vans, motorcycles, taxis or buses yet, though `fleet.json` has their numbers. Parking is known for 37 sides of streets only.
-- Traffic lights: some 17 posts stand on the road as it is drawn outside the surveyed streets; the posts are measured, the kerbs there are not. No light has a phase of its own for turning.
+- Traffic lights: some 31 posts stand on the road as it is drawn outside the surveyed streets; the posts are measured, the kerbs there are not. No light has a phase of its own for turning.
 - Cars do not change lanes or overtake, and moving ones cannot be taken. Now and then two brush each other in a turn. A car pushes people aside, it does not hurt them.
 - Faces are simple, and there are no children, dogs or trolleys.
 

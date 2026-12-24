@@ -1,11 +1,12 @@
 """Where the traffic lights stand: crosses the directions of scripts/signals_find.py from several panoramas.
 
-usage: signals_place.py
+usage: signals_place.py [seen.json heads.json]     names in local/signals; seen2.json is that of scripts/signals_detect.py
 Writes local/signals/heads.json: [{ x, z, low, high, wide, views, rest }, ...]: one entry a head or a row of heads one above the other;
 low and high in metres over the terrain that is drawn, views = panoramas that agree, rest = how far their lines miss the place, in metres.
 """
 import json
 import math
+import sys
 
 import numpy as np
 from scipy.spatial import cKDTree
@@ -75,7 +76,8 @@ def crossings(R):
 
 if __name__ == '__main__':
     world = views.World(real=True)
-    R = rays(json.load(open('local/signals/seen.json')))
+    source, target = sys.argv[1:3] if len(sys.argv) > 2 else ('seen.json', 'heads.json')
+    R = rays(json.load(open(f'local/signals/{source}')))
     spots = crossings(R)
     print('sightings', len(R), 'crossings', len(spots), flush=True)
     # The place that most cameras agree on comes first and takes its sightings with it.
@@ -102,5 +104,5 @@ if __name__ == '__main__':
         far = np.hypot(p[0] - R[mine, 1], p[1] - R[mine, 3])
         heads.append({'x': round(float(p[0]), 2), 'z': round(float(p[1]), 2), 'low': round(float(p[2]) - ground, 2), 'high': round(float(p[3]) - ground, 2),
                       'wide': round(float(np.median(far * R[mine, 8])), 2), 'views': len(mine), 'rest': round(float(np.median(miss[mine])), 3)})
-    json.dump(heads, open('local/signals/heads.json', 'w'), indent=0)
+    json.dump(heads, open(f'local/signals/{target}', 'w'), indent=0)
     print('heads', len(heads), 'sightings explained', int((~free).sum()), 'of', len(R))

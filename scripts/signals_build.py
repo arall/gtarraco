@@ -1,7 +1,8 @@
 """Makes public/city/signals.json from the traffic lights that were found and reviewed, and gives the lanes the lights that stand beside them.
 
 usage: signals_build.py      after signals_place.py, signals_views.py and the review by eye; and again after scripts/roads.py with lanes.mjs
-Reads local/signals/posts_reviewed.json and review.json. Numbers below are places in posts_reviewed.json: what the pictures show at each.
+Reads local/signals/posts_reviewed.json and review.json, and posts2_reviewed.json and review2.json: what the second look (signals_detect.py) added.
+Numbers below are places in posts_reviewed.json, those over 5000 in posts2_reviewed.json, over 7000 in posts3_reviewed.json (streets where the map has no light): what the pictures show at each.
 Writes { posts: [{ p: [x, z], k, yaw, low, g, axis, green?, guess?, arms?: [{ p, low, yaw, board? }] }], groups }.
 k: c three lights for cars, w for people on foot, b for bicycles, n seconds left, o a black board behind. yaw: where the front for cars looks (0 = +z).
 Read: places, heights, kinds. By rule: where they look (the lane beside them), sides of the heads on a post, small repeaters; `guess`: the place too.
@@ -18,6 +19,18 @@ SECONDS = {17, 25, 27, 34, 54, 57, 61, 66, 85, 106, 132, 147, 157, 186, 197, 204
 BOARD = {2, 3, 7, 8, 16, 30, 31, 35, 39, 45, 46, 49, 51, 105, 110, 150, 156, 174, 180, 185, 192, 205, 208, 282, 313, 324, 329, 352, 354, 355, 356, 361, 375, 393, 409, 410, 415, 418, 419, 425, 426,
          6, 9, 15, 26, 40, 130, 173, 175, 181}
 GREEN = {22, 23, 128, 129, 130, 183, 184, 222, 223, 241, 248, 249, 278, 279, 280, 284, 331, 332, 344, 360, 362, 369, 372, 373, 377, 391, 395, 397, 407, 408, 411}
+SECOND = 5000
+KINDS2 = {'c': [0, 1, 2, 34, 38, 50, 52, 54, 61, 109, 126, 128, 188, 196, 220, 255, 266],
+          'w': [8, 9, 29, 39, 49, 65, 75, 98, 110, 114, 149, 155, 156, 158, 162, 165, 166, 168, 169, 172, 173, 174, 191, 192, 193, 204, 211, 215, 218, 221, 225, 227, 228, 230, 267, 268, 270, 272],
+          'wn': [22, 107], 'cwn': [40, 43, 63], 'b': [143], 'wb': [147]}
+OTHER.update({SECOND + i: k for k, l in KINDS2.items() for i in l})
+BOARD |= {SECOND + i for i in (7, 62, 269)}
+GREEN |= {SECOND + i for i in (114, 128, 129, 150, 154, 157, 158, 160, 205, 215, 221, 222, 226, 242)}
+THIRD = 7000
+KINDS3 = {'c': [15, 55, 80, 89], 'w': [13, 34, 43, 51, 53], 'wn': [49], 'cwn': [0, 2, 4, 5, 6, 7, 10, 11, 45]}
+OTHER.update({THIRD + i: k for k, l in KINDS3.items() for i in l})
+BOARD |= {THIRD + i for i in (3, 12, 23, 24, 44, 47, 52, 54, 58, 59, 68, 71, 84, 91, 92)}
+GREEN |= {THIRD + i for i in (0, 2, 4, 5, 6, 15, 22, 25, 37, 38, 39, 45, 46, 48, 49, 53, 57, 61)}
 RANK = ['service', 'living_street', 'residential', 'unclassified', 'tertiary', 'secondary', 'primary', 'round']
 NO_PICTURES = [(1148.7, -213.4)]            # on the map, where no panorama was taken
 
@@ -58,15 +71,25 @@ def yaw(u):
 
 found, bad = json.load(open('local/signals/posts_reviewed.json')), set(json.load(open('local/signals/review.json'))['false'])
 real = {i: p for i, p in enumerate(found) if i not in bad}
+second = json.load(open('local/signals/posts2_reviewed.json'))
+real.update({SECOND + i: second[i] for i in json.load(open('local/signals/review2.json'))['real']})
+third = json.load(open('local/signals/posts3_reviewed.json'))
+real.update({THIRD + i: third[i] for i in json.load(open('local/signals/review3.json'))['real']})
 low = lambda p: min(h['low'] for h in p['heads'])
-high = {i for i, p in real.items() if low(p) > 4}
+high = {i for i, p in real.items() if low(p) > 4 and i != THIRD + 89}        # that one stands on a wall over the road
 posts = {}
 for i, p in real.items():
     if i not in high:
         k = OTHER.get(i, 'c' if i in ONLY_CARS else 'cw') + ('n' if i in SECONDS else '') + ('o' if i in BOARD else '')
-        posts[i] = {'p': [p['x'], p['z']], 'k': k, 'low': round(min(2.5, max(2.0, p['heads'][0]['low'])), 2), 'arms': []}
+        posts[i] = {'p': [p['x'], p['z']], 'k': k, 'low': round(min(2.5, max(2.0 if p['heads'][0]['low'] > 1.4 else 0.7, p['heads'][0]['low'])), 2), 'arms': []}
         if i in GREEN:
             posts[i]['green'] = 1
+# Those measured by hand for the paving surveys, where none of the above stands; the hand was up to 7 m off
+for name in ('unio', 'rambla_vella', 'promenade', 'side_streets', 'august'):
+    for x, z, turn in re.findall(r'\["(?:signal|lights)",([-\d.]+),([-\d.]+),([-\d.]+)', open(f'public/city/{name}.json').read()):
+        x, z, turn = float(x), float(z), float(turn)
+        if all(math.dist((x, z), p['p']) > 7 for p in posts.values()):
+            posts[len(posts) + 2000] = {'p': [x, z], 'k': 'cw', 'low': 2.2, 'arms': [], 'way': (-math.sin(turn), -math.cos(turn))}
 for i in sorted(high):
     x, z = real[i]['x'], real[i]['z']
     far, j = min((math.dist((x, z), p['p']), j) for j, p in posts.items())
@@ -86,12 +109,6 @@ for i in sorted(high):
         arm['board'] = 1
     posts[j]['arms'].append(arm)
 
-# Those measured by hand for the paving surveys, where none of the above stands; the hand was up to 5 m off
-for name in ('unio', 'rambla_vella', 'promenade', 'side_streets', 'august'):
-    for x, z, turn in re.findall(r'\["(?:signal|lights)",([-\d.]+),([-\d.]+),([-\d.]+)', open(f'public/city/{name}.json').read()):
-        x, z, turn = float(x), float(z), float(turn)
-        if all(math.dist((x, z), p['p']) > 5.5 for p in posts.values()):
-            posts[len(posts) + 2000] = {'p': [x, z], 'k': 'cw', 'low': 2.2, 'arms': [], 'way': (-math.sin(turn), -math.cos(turn))}
 for x, z in NO_PICTURES:
     lane = lane_near(x, z, 12)
     u = lane[3]

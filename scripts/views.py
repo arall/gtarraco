@@ -43,10 +43,13 @@ class World:
         self.city = json.load(open('public/city/city.json' if plain or not os.path.exists(split) else split))
         g = self.grid = self.city['grid']
         self.ground = np.fromfile('public/city/ground.bin' if real else 'public/city/ground_houses.bin', '<i2').reshape(g['nz'], g['nx']) / 100
-        self.fine = None
-        if real and os.path.exists('public/city/ferrers.json'):     # two streets one over the other: cells with heights of their own (ferrers_ground.py)
-            s = self.fine = json.load(open('public/city/ferrers.json'))['site']
-            s['h'] = np.fromfile('public/city/ferrers.bin', '<i2').reshape(s['nz'], s['nx']) / 100
+        self.fine = []        # grounds one over the other: cells with heights of their own (ferrers_ground.py, prim_ground.py)
+        for name in ('ferrers', 'prim'):
+            if real and os.path.exists(f'public/city/{name}.bin'):
+                s = json.load(open(f'public/city/{name}.json'))['site']
+                self.fine.append({**s, 'h': np.fromfile(f'public/city/{name}.bin', '<i2').reshape(s['nz'], s['nx']) / 100})
+                if 'deep' in s:        # the plot of the Roman theatre under Carrer dels Caputxins
+                    self.fine.append({**s['deep'], 'h': np.fromfile(f'public/city/{name}_plot.bin', '<i2').reshape(s['deep']['nz'], s['deep']['nx']) / 100})
         listing = list(icgc.listing().values())
         x, z = utm(np.array([p['lat'] for p in listing]), np.array([p['lon'] for p in listing]))
         keep = (x > AREA[0] - 40) & (x < AREA[2] + 40) & (z > AREA[1] - 40) & (z < AREA[3] + 40)
@@ -68,8 +71,7 @@ class World:
         g = self.grid
         x, z = np.asarray(x, float), np.asarray(z, float)
         y = ndi.map_coordinates(self.ground, [(z - g['z0']) / g['step'], (x - g['x0']) / g['step']], order=1, mode='nearest')
-        if self.fine:
-            s = self.fine
+        for s in self.fine:
             u, v = (x - s['x0']) / s['step'], (z - s['z0']) / s['step']
             y = np.where((u >= 0) & (v >= 0) & (u < s['nx'] - 1) & (v < s['nz'] - 1), ndi.map_coordinates(s['h'], [v, u], order=1, mode='nearest'), y)
         return y

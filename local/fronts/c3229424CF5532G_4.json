@@ -1,0 +1,375 @@
+{
+ "wall": "c3229424CF5532G_4",
+ "note": "Concave ochre front on the square, one of five facets; tiled eaves, strings and parapet run through. Downpipe; left part of the openings that go on in the next facet.",
+ "sections": [
+  {
+   "x0": 0,
+   "x1": 2.608,
+   "top": 9.5,
+   "low": -2.6,
+   "skin": {
+    "m": "stucco_smooth",
+    "t": [
+     210,
+     175,
+     136
+    ],
+    "wear": 0.3
+   },
+   "bands": [
+    {
+     "x0": 0,
+     "x1": 2.3,
+     "h0": -2.6,
+     "h1": 1.43,
+     "skin": {
+      "m": "stucco_old",
+      "t": [
+       206,
+       192,
+       166
+      ],
+      "wear": 0.4
+     },
+     "out": 0.03
+    },
+    {
+     "x0": 2.12,
+     "x1": 2.37,
+     "h0": 5.2,
+     "h1": 7.75,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       224,
+       216,
+       200
+      ],
+      "wear": 0.35
+     },
+     "out": 0.03
+    },
+    {
+     "x0": 2.12,
+     "x1": 2.608,
+     "h0": 7.48,
+     "h1": 7.75,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       224,
+       216,
+       200
+      ],
+      "wear": 0.35
+     },
+     "out": 0.03
+    },
+    {
+     "x0": 2.1,
+     "x1": 2.33,
+     "h0": 3.38,
+     "h1": 4.78,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       224,
+       216,
+       200
+      ],
+      "wear": 0.35
+     },
+     "out": 0.03
+    },
+    {
+     "x0": 2.1,
+     "x1": 2.608,
+     "h0": 4.55,
+     "h1": 4.78,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       224,
+       216,
+       200
+      ],
+      "wear": 0.35
+     },
+     "out": 0.03
+    },
+    {
+     "x0": 2.1,
+     "x1": 2.608,
+     "h0": 3.38,
+     "h1": 3.61,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       224,
+       216,
+       200
+      ],
+      "wear": 0.35
+     },
+     "out": 0.03
+    },
+    {
+     "x0": 2.3,
+     "x1": 2.608,
+     "h0": 0.077,
+     "h1": 0.777,
+     "skin": {
+      "m": "concrete",
+      "t": [
+       186,
+       178,
+       160
+      ],
+      "wear": 0.4
+     },
+     "out": 0.01
+    }
+   ],
+   "trims": [
+    {
+     "type": "cornice",
+     "x0": 0,
+     "x1": 2.608,
+     "h0": 8.11,
+     "h1": 8.38,
+     "out": 0.24,
+     "skin": {
+      "m": "roof_tile",
+      "t": [
+       200,
+       180,
+       150
+      ],
+      "wear": 0.3
+     },
+     "style": "eaves_tile"
+    },
+    {
+     "type": "string",
+     "x0": 0,
+     "x1": 2.608,
+     "h0": 4.96,
+     "h1": 5.1,
+     "out": 0.05,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       224,
+       216,
+       200
+      ],
+      "wear": 0.35
+     },
+     "style": "plain"
+    },
+    {
+     "type": "string",
+     "x0": 0,
+     "x1": 2.608,
+     "h0": 3.03,
+     "h1": 3.17,
+     "out": 0.04,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       224,
+       216,
+       200
+      ],
+      "wear": 0.35
+     },
+     "style": "plain"
+    }
+   ],
+   "windows": [
+    {
+     "x0": 2.37,
+     "x1": 2.608,
+     "h0": 5.2,
+     "h1": 7.48,
+     "depth": 0.2,
+     "frame": {
+      "skin": {
+       "m": "wood_painted",
+       "t": [
+        96,
+        50,
+        42
+       ]
+      },
+      "leaves": 1,
+      "transom": 0,
+      "bars": 1
+     },
+     "glass": "curtain",
+     "sill": null,
+     "blind": {
+      "type": "roller",
+      "down": 0.3,
+      "skin": {
+       "m": "slats_wood",
+       "t": [
+        206,
+        196,
+        176
+       ]
+      }
+     }
+    },
+    {
+     "x0": 2.33,
+     "x1": 2.608,
+     "h0": 3.61,
+     "h1": 4.55,
+     "depth": 0.2,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        62,
+        58,
+        54
+       ]
+      },
+      "leaves": 2,
+      "transom": 0,
+      "bars": 0
+     },
+     "glass": "dark",
+     "sill": null,
+     "blind": {
+      "type": "none"
+     },
+     "grille": {
+      "style": "bars",
+      "out": 0.04,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        58,
+        52,
+        50
+       ]
+      }
+     }
+    }
+   ],
+   "balconies": [
+    {
+     "x0": 1.88,
+     "x1": 2.6,
+     "h": 5.18,
+     "out": 0.45,
+     "shape": "straight",
+     "slab": {
+      "thick": 0.18,
+      "style": "moulded",
+      "skin": {
+       "m": "stucco_smooth",
+       "t": [
+        224,
+        216,
+        200
+       ],
+       "wear": 0.35
+      }
+     },
+     "brackets": {
+      "style": "none"
+     },
+     "rail": {
+      "type": "iron",
+      "style": "plain",
+      "h": 1.0,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        64,
+        54,
+        50
+       ]
+      }
+     }
+    }
+   ],
+   "ground": [
+    {
+     "kind": "door",
+     "x0": 2.3,
+     "x1": 2.608,
+     "h0": 0.777,
+     "h1": 3.01,
+     "head": "flat",
+     "depth": 0.12,
+     "skin": {
+      "m": "wood_painted",
+      "t": [
+       92,
+       58,
+       48
+      ]
+     },
+     "style": "old wooden door plank no knob low panel",
+     "leaves": 1,
+     "fanlight": 0
+    }
+   ],
+   "extras": [
+    {
+     "type": "cables",
+     "x0": 0,
+     "x1": 2.608,
+     "h0": 4.81,
+     "h1": 4.92,
+     "out": 0.06,
+     "skin": {
+      "m": "plain",
+      "t": [
+       50,
+       46,
+       42
+      ]
+     }
+    },
+    {
+     "type": "downpipe",
+     "x0": 0.54,
+     "x1": 0.6599999999999999,
+     "h0": 0.796,
+     "h1": 8.13,
+     "out": 0.1,
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       214,
+       196,
+       164
+      ]
+     }
+    },
+    {
+     "type": "ac",
+     "x0": 1.85,
+     "x1": 2.1,
+     "h0": 4.23,
+     "h1": 4.61,
+     "out": 0.12,
+     "style": "plain",
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       196,
+       192,
+       180
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

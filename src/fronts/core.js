@@ -307,6 +307,7 @@ export async function loadParts() {
 export function buildFront(f, spec) {
   f.zone ??= spec.zone;
   for (const raw of spec.sections) buildSection(f, raw, spec.wall);
+  for (const u of spec.upper || []) PARTS.upper?.(f, u, spec.wall);
 }
 
 /** One section; the walls of a porch are sections of their own. */

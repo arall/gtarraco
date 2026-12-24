@@ -1,0 +1,399 @@
+{
+ "wall": "c3229424CF5532G_3",
+ "note": "Concave ochre front on the square, one of five facets; tiled eaves, strings and parapet run through. Right part of the balcony window, barred window and brown house door, which stand over the corner between two facets.",
+ "sections": [
+  {
+   "x0": 0,
+   "x1": 1.879,
+   "top": 9.55,
+   "low": -2.6,
+   "skin": {
+    "m": "stucco_smooth",
+    "t": [
+     210,
+     175,
+     136
+    ],
+    "wear": 0.3
+   },
+   "bands": [
+    {
+     "x0": 1.05,
+     "x1": 1.879,
+     "h0": -2.6,
+     "h1": 1.48,
+     "skin": {
+      "m": "stucco_old",
+      "t": [
+       206,
+       192,
+       166
+      ],
+      "wear": 0.4
+     },
+     "out": 0.03
+    },
+    {
+     "x0": 0.9,
+     "x1": 1.17,
+     "h0": 5.25,
+     "h1": 7.8,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       224,
+       216,
+       200
+      ],
+      "wear": 0.35
+     },
+     "out": 0.03
+    },
+    {
+     "x0": 0,
+     "x1": 0.9,
+     "h0": 7.53,
+     "h1": 7.8,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       224,
+       216,
+       200
+      ],
+      "wear": 0.35
+     },
+     "out": 0.03
+    },
+    {
+     "x0": 1.0,
+     "x1": 1.25,
+     "h0": 3.43,
+     "h1": 4.83,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       224,
+       216,
+       200
+      ],
+      "wear": 0.35
+     },
+     "out": 0.03
+    },
+    {
+     "x0": 0,
+     "x1": 1.0,
+     "h0": 4.6,
+     "h1": 4.83,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       224,
+       216,
+       200
+      ],
+      "wear": 0.35
+     },
+     "out": 0.03
+    },
+    {
+     "x0": 0,
+     "x1": 1.0,
+     "h0": 3.43,
+     "h1": 3.66,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       224,
+       216,
+       200
+      ],
+      "wear": 0.35
+     },
+     "out": 0.03
+    },
+    {
+     "x0": 1.05,
+     "x1": 1.18,
+     "h0": 1.48,
+     "h1": 3.08,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       224,
+       216,
+       200
+      ],
+      "wear": 0.35
+     },
+     "out": 0.025
+    },
+    {
+     "x0": 1.32,
+     "x1": 1.45,
+     "h0": 1.48,
+     "h1": 3.08,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       224,
+       216,
+       200
+      ],
+      "wear": 0.35
+     },
+     "out": 0.025
+    },
+    {
+     "x0": 1.7,
+     "x1": 1.879,
+     "h0": 1.48,
+     "h1": 3.08,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       224,
+       216,
+       200
+      ],
+      "wear": 0.35
+     },
+     "out": 0.025
+    },
+    {
+     "x0": 0,
+     "x1": 1.05,
+     "h0": 0.11,
+     "h1": 0.81,
+     "skin": {
+      "m": "concrete",
+      "t": [
+       186,
+       178,
+       160
+      ],
+      "wear": 0.4
+     },
+     "out": 0.01
+    }
+   ],
+   "trims": [
+    {
+     "type": "cornice",
+     "x0": 0,
+     "x1": 1.879,
+     "h0": 8.16,
+     "h1": 8.43,
+     "out": 0.24,
+     "skin": {
+      "m": "roof_tile",
+      "t": [
+       200,
+       180,
+       150
+      ],
+      "wear": 0.3
+     },
+     "style": "eaves_tile"
+    },
+    {
+     "type": "string",
+     "x0": 0,
+     "x1": 1.879,
+     "h0": 5.01,
+     "h1": 5.15,
+     "out": 0.05,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       224,
+       216,
+       200
+      ],
+      "wear": 0.35
+     },
+     "style": "plain"
+    },
+    {
+     "type": "string",
+     "x0": 0,
+     "x1": 1.879,
+     "h0": 3.08,
+     "h1": 3.22,
+     "out": 0.04,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       224,
+       216,
+       200
+      ],
+      "wear": 0.35
+     },
+     "style": "plain"
+    }
+   ],
+   "windows": [
+    {
+     "x0": 0,
+     "x1": 0.9,
+     "h0": 5.25,
+     "h1": 7.53,
+     "depth": 0.2,
+     "frame": {
+      "skin": {
+       "m": "wood_painted",
+       "t": [
+        96,
+        50,
+        42
+       ]
+      },
+      "leaves": 1,
+      "transom": 0,
+      "bars": 1
+     },
+     "glass": "curtain",
+     "sill": null,
+     "blind": {
+      "type": "roller",
+      "down": 0.3,
+      "skin": {
+       "m": "slats_wood",
+       "t": [
+        206,
+        196,
+        176
+       ]
+      }
+     }
+    },
+    {
+     "x0": 0,
+     "x1": 1.0,
+     "h0": 3.66,
+     "h1": 4.6,
+     "depth": 0.2,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        62,
+        58,
+        54
+       ]
+      },
+      "leaves": 2,
+      "transom": 0,
+      "bars": 0
+     },
+     "glass": "dark",
+     "sill": null,
+     "blind": {
+      "type": "none"
+     },
+     "grille": {
+      "style": "bars",
+      "out": 0.04,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        58,
+        52,
+        50
+       ]
+      }
+     }
+    }
+   ],
+   "balconies": [
+    {
+     "x0": 0,
+     "x1": 1.45,
+     "h": 5.23,
+     "out": 0.45,
+     "shape": "straight",
+     "slab": {
+      "thick": 0.18,
+      "style": "moulded",
+      "skin": {
+       "m": "stucco_smooth",
+       "t": [
+        224,
+        216,
+        200
+       ],
+       "wear": 0.35
+      }
+     },
+     "brackets": {
+      "style": "none"
+     },
+     "rail": {
+      "type": "iron",
+      "style": "plain",
+      "h": 1.0,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        64,
+        54,
+        50
+       ]
+      }
+     }
+    }
+   ],
+   "ground": [
+    {
+     "kind": "door",
+     "x0": 0,
+     "x1": 1.05,
+     "h0": 0.81,
+     "h1": 3.06,
+     "head": "flat",
+     "depth": 0.12,
+     "skin": {
+      "m": "wood_painted",
+      "t": [
+       92,
+       58,
+       48
+      ]
+     },
+     "style": "old wooden door plank no knob letter slot low panel",
+     "leaves": 1,
+     "fanlight": 0
+    }
+   ],
+   "extras": [
+    {
+     "type": "cables",
+     "x0": 0,
+     "x1": 1.879,
+     "h0": 4.86,
+     "h1": 4.97,
+     "out": 0.06,
+     "skin": {
+      "m": "plain",
+      "t": [
+       50,
+       46,
+       42
+      ]
+     }
+    },
+    {
+     "type": "house_number",
+     "x0": 1.55,
+     "x1": 1.73,
+     "h0": 3.88,
+     "h1": 4.08,
+     "out": 0.02,
+     "text": "3"
+    }
+   ]
+  }
+ ]
+}

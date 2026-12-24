@@ -1,0 +1,148 @@
+{
+ "wall": "c3229424CF5532G_2",
+ "note": "Concave ochre front on the square, one of five facets; tiled eaves, strings and parapet run through. Blank but for the downpipe.",
+ "sections": [
+  {
+   "x0": 0,
+   "x1": 2.121,
+   "top": 9.5,
+   "low": -2.6,
+   "skin": {
+    "m": "stucco_smooth",
+    "t": [
+     210,
+     175,
+     136
+    ],
+    "wear": 0.3
+   },
+   "bands": [
+    {
+     "x0": 0,
+     "x1": 2.121,
+     "h0": -2.6,
+     "h1": 1.43,
+     "skin": {
+      "m": "stucco_old",
+      "t": [
+       206,
+       192,
+       166
+      ],
+      "wear": 0.4
+     },
+     "out": 0.03
+    },
+    {
+     "x0": 1.85,
+     "x1": 2.12,
+     "h0": 1.43,
+     "h1": 3.03,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       224,
+       216,
+       200
+      ],
+      "wear": 0.35
+     },
+     "out": 0.025
+    }
+   ],
+   "trims": [
+    {
+     "type": "cornice",
+     "x0": 0,
+     "x1": 2.121,
+     "h0": 8.11,
+     "h1": 8.38,
+     "out": 0.24,
+     "skin": {
+      "m": "roof_tile",
+      "t": [
+       200,
+       180,
+       150
+      ],
+      "wear": 0.3
+     },
+     "style": "eaves_tile"
+    },
+    {
+     "type": "string",
+     "x0": 0,
+     "x1": 2.121,
+     "h0": 4.96,
+     "h1": 5.1,
+     "out": 0.05,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       224,
+       216,
+       200
+      ],
+      "wear": 0.35
+     },
+     "style": "plain"
+    },
+    {
+     "type": "string",
+     "x0": 0,
+     "x1": 2.121,
+     "h0": 3.03,
+     "h1": 3.17,
+     "out": 0.04,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       224,
+       216,
+       200
+      ],
+      "wear": 0.35
+     },
+     "style": "plain"
+    }
+   ],
+   "windows": [],
+   "balconies": [],
+   "ground": [],
+   "extras": [
+    {
+     "type": "cables",
+     "x0": 0,
+     "x1": 2.121,
+     "h0": 4.81,
+     "h1": 4.92,
+     "out": 0.06,
+     "skin": {
+      "m": "plain",
+      "t": [
+       50,
+       46,
+       42
+      ]
+     }
+    },
+    {
+     "type": "downpipe",
+     "x0": 1.44,
+     "x1": 1.56,
+     "h0": 0.663,
+     "h1": 8.13,
+     "out": 0.1,
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       214,
+       196,
+       164
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -17,6 +17,7 @@ Surveyed: the Rambla Nova (pilot), the upper town round the block of Carrer Majo
 | `scripts/street_levels.py` | true levels of streets whose 4 m terrain was wrong, set in `public/city/ground.bin`; the houses keep `ground_houses.bin` |
 | `scripts/font_ground.py` | Plaça de la Font, Sant Domènec, Salines, Arcs, Palma, Sant Fructuós, the road at its foot, the mouths of Cuirateries and Trinquet; writes `public/city/font.json` |
 | `scripts/ferrers_ground.py`, `src/landmarks/ferrers.js` | foot of Carrer Major, Plaça dels Sedassos, both ends of Ferrers, with finer heights in `ferrers.bin`; steps, walls and rails |
+| `scripts/prim_ground.py`, `src/landmarks/prim.js` | Plaça del General Prim, with finer heights by the church in `prim.bin`; steps, walls, signs and what stands there |
 | `src/landmarks/font.js` | what stands on that square: steps of the town hall, great lamps, planters, gate of the alley, ways down to the car park, awnings, benches, posts |
 | `scripts/yards_ground.py` | school yards and the pavement before their fence; writes `public/city/yards.json` |
 | `scripts/ground_textures.py` | CC0 scans from Poly Haven into `public/tex/ground` |
@@ -138,6 +139,14 @@ pressed tile of its pavements. What was guessed is told at the head of the scrip
 `scripts/unio_ground.py` writes `public/city/unio.json`: the street from the edge of `rambla.json` to both its ends at Plaça del General Prim, on the axes `A`, `B`, `C`, `E` and `F` of the script, with 18 m of every
 street it crosses. `flower` is its pressed tile of 40 cm, a `band` of pale stone lies across every 4.6 m; Armanyà, Governador González and Reding have grey blocks without kerbs. What was guessed is told at the head
 of the script. `src/landmarks/unio.js` builds what stands on the island: dragon trees, shrubs, signposts, the box of the traffic lights; also the walled empty plot at (-302, 296): wall, ground and beams are measured, the wall at its back is a guess.
+
+## Plaça del General Prim
+`scripts/prim_ground.py` writes `public/city/prim.json`, `prim.bin`, `prim_base.bin` and `prim_plot.bin`: the square with its island, terrace and forecourt, and the mouths of Gasòmetre, Rebolledo, Apodaca and Caputxins. Run it after
+`street_levels.py` and `unio_ground.py`: it goes on from the edge of `unio.json` without an end. The nodes of the 4 m terrain (`NODES` in `street_levels.py`) are those that fit the ground of the LiDAR best. The forecourt of
+the church lies up to 3 m over Rebolledo: as at Ferrers its cells have heights of their own (12.5 cm), with the leap inside the walls. `prim_base.bin` is the same ground without the steps, for the paving to lie on;
+`prim.bin` has the steps, for feet and wheels, and is what `views.World(real=True)` reads. `src/landmarks/prim.js` builds steps, ramp, walls, beds, signs, panels, separators, fountain and umbrellas from the same numbers.
+`prim_plot.bin` does the same south of Carrer dels Caputxins, where the plot of the Roman theatre lies 4 to 11 m under the street: the leap is inside the wall between them.
+What was guessed is told at the heads of both. Not built: the remains of the theatre.
 
 ## True levels of streets
 The camera less 2.12 m lies 0.22 m under the ground of the LiDAR at 355 places of the old town (10 to 90 %: 0.19 to 0.27), so a street stands at camera less 1.90 m.

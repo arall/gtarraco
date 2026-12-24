@@ -14,6 +14,8 @@ import { makeFont } from './landmarks/font.js';
 import { makeCoques } from './landmarks/coques.js';
 import { makeAugust, prepareAugust } from './landmarks/august.js';
 import { makeUnio } from './landmarks/unio.js';
+import { loadPrim, makePrim, preparePrim } from './landmarks/prim.js';
+import { makeSantJoan } from './landmarks/sant_joan.js';
 import { circusHead, clearCircus, digCircus } from './landmarks/circus_head.js';
 import { CATHEDRAL, porches } from './seu.js';
 import { loadAmphitheatre, makeAmphitheatre, own, prepare } from './landmarks/amphitheatre.js';
@@ -107,15 +109,16 @@ const gone = new Set(noTrees.map(String));
 city.trees = city.trees.filter(([x, z]) => Math.hypot(x - 284, z + 238) > 17 && !gone.has(`${x},${z}`));
 const blocks = new Blocks(), circusGround = await file('circus.json', 'json');
 clearCircus(city, ground, circusGround, photos, things);
-const [balcoPlan, palmeresPlan, ferrersPlan] = await Promise.all([loadBalco(), loadPalmeres(), loadFerrers()]);
+const [balcoPlan, palmeresPlan, ferrersPlan, primPlan] = await Promise.all([loadBalco(), loadPalmeres(), loadFerrers(), loadPrim()]);
 prepareBalco(balcoPlan, city, ground, street);
 preparePalmeres(palmeresPlan, city, ground, street, balcoPlan, things);
 // The Roman walls. ?nowalls leaves them out; if they cannot be loaded the game goes on without them.
 const [walls, wallsPlan] = location.search.includes('nowalls') ? [] : await import('./landmarks/walls.js').then(async (m) => [m, await m.loadWalls()]).catch((e) => (console.error('no Roman walls', e), []));
 if (walls) walls.prepareWalls(wallsPlan, city, ground, things, photos);
 prepareFerrers(ferrersPlan, ground, things);
+preparePrim(primPlan, ground, city);
 prepareAugust(city);
-const surveys = await Promise.all(['rambla', 'rambla_east', 'rambla_west', 'part_alta', 'yards', 'font', 'nau', 'rambla_vella', 'side_streets', 'verdaguer', 'coques', 'august', 'unio'].map((n) => file(`${n}.json`, 'json'))).then((l) => [...l, balcoPlan, palmeresPlan, ferrersPlan]);
+const surveys = await Promise.all(['rambla', 'rambla_east', 'rambla_west', 'part_alta', 'yards', 'font', 'nau', 'rambla_vella', 'side_streets', 'verdaguer', 'coques', 'august', 'unio'].map((n) => file(`${n}.json`, 'json'))).then((l) => [...l, balcoPlan, palmeresPlan, ferrersPlan, primPlan]);
 levelSteps(ground, surveys, things, city);
 const paving = await makePaving(surveys, ground, [...(porchFloors(photos?.relief?.fronts, city, ground) ?? []), ...palmeresPlan.site.cuts]);
 city.trees = paving.userData.plant(city.trees);
@@ -183,6 +186,9 @@ const august = makeAugust(ground, blocks, relief?.fronts.materials ?? await crea
 scene.add(august);
 const unio = makeUnio(ground, blocks, relief?.fronts.materials ?? await createMaterials());        // the island before Plaça del General Prim
 scene.add(unio);
+const prim = makePrim(primPlan, ground, blocks, terrain, relief?.fronts.materials ?? await createMaterials());
+scene.add(prim);
+const santJoan = relief && await makeSantJoan(blocks, relief.fronts.materials); if (santJoan) scene.add(santJoan);        // belfry and cornices of Sant Joan, on Plaça del General Prim
 
 const furniture = makeFurniture(paving.userData.shift([...ownThings(balcoPlan, allThings), ...palmeresThings()]), ground, blocks);
 scene.add(furniture);
@@ -587,6 +593,8 @@ function frame(dt) {
   palmeres.userData.update(camera);
   august.userData.update(camera);
   unio.userData.update(camera);
+  if (santJoan?.userData.update(camera)) shade.soon();
+  prim.userData.update(camera);
   ferrers.userData.update(camera);
   if (font.userData.update(camera)) shade.soon();
   camera.getWorldDirection(heading);

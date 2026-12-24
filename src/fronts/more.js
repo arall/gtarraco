@@ -151,6 +151,24 @@ export function porch(f, c, g) {
   for (const x of p.piers?.at || []) column(f, x, face - (p.piers.o ?? T / 2), floorAt(x, back), springOf(g), { w: 0.4, ...p.piers }, skin(p.piers.skin, 'ashlar', STONE.t), (p.piers.d || p.piers.w || 0.4) / 2);
 }
 
+// ------------------------------------------------ storeys that stand out
+/** Upper storeys on an outline of their own: every side of `plan` is a wall with sections, closed below, and above where `roof` says so. */
+export function upper(f, u, name) {
+  const { plan, h0, roof } = u, ring = [...plan, ...(u.back || [])], shape = THREE.ShapeUtils.triangulateShape(ring.map((p) => new THREE.Vector2(...p)), []);
+  const lid = (h, s, up) => { for (const t of shape) f.tri(...t.map((i) => [ring[i][0], h, ring[i][1]]), s, [0, up, 0]); };
+  lid(h0, skin(u.under, 'stucco_smooth'), -1);
+  if (roof) lid(roof.h, skin(roof.skin, 'tile_ceramic', [168, 94, 72]), 1);
+  plan.slice(1).forEach((q, i) => {
+    const g = between(f, plan[i], q);
+    for (const raw of u.sides[i] || []) {
+      const c = { low: h0, x0: 0, x1: g.len, ...raw }; buildSection(g, c, `${name} upper ${i}`);
+      if (!roof || c.top - roof.h < 0.05) continue;   // a parapet has an inner side
+      const s = skin(c.skin, 'stucco_smooth'), t = 0.15, x1 = min(c.x1, g.len);
+      g.quad([c.x0, roof.h, -t], [x1, roof.h, -t], [x1, c.top, -t], [c.x0, c.top, -t], s, [0, 0, -1]); g.quad([c.x0, c.top, -t], [x1, c.top, -t], [x1, c.top, 0], [c.x0, c.top, 0], s, [0, 1, 0]);
+    }
+  });
+}
+
 // ------------------------------------------------ slanting members
 /** A straight member between two points [x, h, out]. shape: round | square | H (its web upright); `w` its breadth, `d` its depth. */
 export function member(f, a, b, w, s, shape = 'square', d = w) {
@@ -391,6 +409,42 @@ export function domeAwning(f, e, o, s) {
   for (let i = 0; i < n; i++) { const c = stripes && i % 2 ? pale : s; for (let j = 0; j < k; j++) { const Q = [P(i, j), P(i + 1, j), P(i + 1, j + 1), P(i, j + 1)], M = Q.map(N); f.tri(Q[0], Q[1], Q[2], c, [M[0], M[1], M[2]]); if (j < k - 1) f.tri(Q[0], Q[2], Q[3], c, [M[0], M[2], M[3]]); } const [a, b] = [P(i, 0), P(i + 1, 0)], u = [(a[0] + b[0]) / 2 - m, 0, (a[2] + b[2]) / 2 - o]; f.quad([a[0], e.h0, a[2]], [b[0], e.h0, b[2]], b, a, c, u); if (f.fine) for (let j = 0; j < k && i % 2 === 0 && i; j++) member(f, P(i, j), P(i, j + 1), 0.014, shade(s, 0.75), 'square'); }
 }
 
+// ------------------------------------------------ turned work, stalls
+/** Turned work standing free round an upright axis: rows [[radius, h], ...] from the foot up. `stripes`: bands of colour wound round a drum. */
+function turned(f, e, o) {
+  const x = e.x ?? (e.x0 + e.x1) / 2, z = o + (e.out ?? 0), rows = e.rows || [], wide = max(0, ...rows.map((r) => r[0])), s = skin(e.skin, 'metal_painted', [60, 60, 62]), q = e.stripes;
+  if (!f.fine && wide < 0.15) return;
+  const n = f.fine ? (f.mid ? 7 : wide > 0.15 ? 14 : 10) : 6; if (rows.length > 1) lathe(f, rows, x, z, s, n);
+  if (!q) return;
+  const C = q.colours, many = C.length * max(1, round(q.repeat || 2)), m = f.mid ? 4 : 8, way = TAU * (q.turns ?? 0.75), P = (j, i) => { const a = TAU * j / many + way * i / m; return [[x + sin(a) * q.r, mix(q.h0, q.h1, i / m), z + cos(a) * q.r], [sin(a), 0, cos(a)]]; };
+  for (let j = 0; j < many; j++) { const k = { m: q.m || 'panel', t: C[j % C.length] }; for (let i = 0; i < m; i++) { const [a, b, c, d] = [P(j, i), P(j + 1, i), P(j + 1, i + 1), P(j, i + 1)]; f.tri(a[0], b[0], c[0], k, [a[1], b[1], c[1]]); f.tri(a[0], c[0], d[0], k, [a[1], c[1], d[1]]); } }
+}
+/** Crates of fruit in rows that rise towards the back, on a table with a cloth before it and plastic crates below. */
+function fruitStall(f, e, o) {
+  const { x0, x1, h0, h1 } = e, W = x1 - x0, z1 = o + (e.out ?? 0.6), deep = e.deep ?? 0.9, rows = e.rows || max(1, round(deep / 0.36)), d = deep / rows, rise = (e.rise ?? 0.4) / rows, top = h1 - 0.13, n = max(1, round(W / (e.crate || 0.4))), w = W / n, goods = e.goods || [[206, 92, 50], [92, 120, 48], [222, 158, 50], [168, 44, 40]];
+  const wood = skin(e.wood, 'wood_painted', [206, 180, 134]), cloth = skin(e.cloth, 'fabric', [222, 220, 210]), box = skin(e.boxes, 'panel', [38, 70, 156]), fall = min(e.fall ?? 0.24, top - h0), dark = { m: 'plain', t: [30, 28, 26] };
+  const bend = f.fine && !f.mid ? max(2, round(W / 0.14)) : 1, Z = (i) => z1 + (bend > 1 ? (i % 2 ? 0.012 : 0) : 0);
+  for (let i = 0; i < bend; i++) f.quad([x0 + W * i / bend, top - fall, Z(i) + 0.006], [x0 + W * (i + 1) / bend, top - fall, Z(i + 1) + 0.006], [x0 + W * (i + 1) / bend, top, z1], [x0 + W * i / bend, top, z1], cloth, [0, 0, 1]);
+  for (const [x, k] of [[x0, -1], [x1, 1]]) f.quad([x, top - fall, z1 - deep], [x, top - fall, z1], [x, top, z1], [x, top, z1 - deep], cloth, [k, 0, 0]);
+  f.quad([x0, top, z1 - deep], [x1, top, z1 - deep], [x1, top, z1], [x0, top, z1], dark, [0, 1, 0]);
+  for (const [x, k] of [[x0 + 0.04, -1], [x1 - 0.04, 1]]) f.quad([x, h0, z1 - deep], [x, h0, z1 - 0.16], [x, top, z1 - 0.16], [x, top, z1 - deep], dark, [k, 0, 0]);   // stock in the dark under the table
+  if (top - fall - h0 > 0.1) {   // the crates below stand a little back
+    const H = min(0.32, top - fall - h0 + 0.05), z = z1 - 0.1; f.quad([x0 + 0.02, h0, z - 0.06], [x1 - 0.02, h0, z - 0.06], [x1 - 0.02, top - fall + 0.05, z - 0.06], [x0 + 0.02, top - fall + 0.05, z - 0.06], dark, [0, 0, 1]);
+    for (let i = 0; i < n; i++) { const a = x0 + (i + 0.04) * w, b = x0 + (i + 0.96) * w; f.box(a, b, h0, h0 + H, z - 0.3, z, box, 'b'); if (f.fine && !f.mid) for (let j = 1; j < 5; j++) f.quad([a + 0.03, h0 + H * j / 5 - 0.008, z + 0.002], [b - 0.03, h0 + H * j / 5 - 0.008, z + 0.002], [b - 0.03, h0 + H * j / 5 + 0.008, z + 0.002], [a + 0.03, h0 + H * j / 5 + 0.008, z + 0.002], shade(box, 0.4), [0, 0, 1]); }
+    if (f.fine) for (const x of [x0 + 0.03, x1 - 0.03]) f.box(x - 0.02, x + 0.02, h0, top, z1 - deep + 0.02, z1 - deep + 0.06, wood, 'tb');
+  }
+  for (let r = 0; r < rows; r++) for (let i = 0; i < n; i++) {
+    const a = x0 + i * w + 0.008, b = a + w - 0.016, q = z1 - r * d, y = top + r * rise, H = 0.1, u = [y + H * 0.6, y + H * 0.6 + rise], t = goods[(i + r * 2 + Math.floor(f.dice(x0, r, i) * goods.length)) % goods.length], s = { m: 'plain', t };
+    f.box(a, b, r ? y - rise : y, y + H, q - 0.012, q, wood, 'b'); if (f.fine) for (const [x, k] of [[a, -1], [b, 1]]) f.quad([x, top, q], [x, top, q - d], [x, y + H + rise, q - d], [x, y + H, q], wood, [k, 0, 0]);
+    f.quad([a, u[0], q - 0.012], [b, u[0], q - 0.012], [b, u[1], q - d], [a, u[1], q - d], f.fine && !f.mid ? shade(s, 0.5) : s, [0, 1, 0.5]);
+    if (!f.fine || f.mid) continue;
+    const R = 0.034 + 0.022 * f.dice(x0, r, i, 4), nx = max(2, Math.floor((b - a) / (R * 2.1))), nz = max(2, Math.floor((d - 0.02) / (R * 2.1)));   // fruit: six-sided caps, for only their tops show
+    for (let j = 0; j < nx; j++) for (let k = 0; k < nz; k++) { const v = (k + 0.5) / nz, g = f.dice(a, j, k), cx = a + (b - a) * (j + 0.5) / nx + (g - 0.5) * R * 0.5, cz = q - 0.012 - (d - 0.012) * v, ch = mix(u[0], u[1], v) + (g - 0.3) * R * 0.5; lathe(f, [[R, ch], [R * 0.8, ch + R * 0.62], [0, ch + R]], cx, cz, shade(s, 0.82 + 0.36 * g), 6); }
+    if (!r && f.dice(x0, i, 8) < 0.75) { const m = mix(a, b, 0.3 + 0.4 * f.dice(x0, i, 9)); f.quad([m - 0.05, y + 0.02, q + 0.004], [m + 0.05, y + 0.02, q + 0.004], [m + 0.05, y + 0.09, q + 0.004], [m - 0.05, y + 0.09, q + 0.004], { m: 'panel', t: [236, 234, 226] }, [0, 0, 1]); }
+  }
+  if (f.fine) (e.hang || []).forEach(([x, a, b, z = 0], i) => { f.box(x - 0.004, x + 0.004, a, b, o + z - 0.004, o + z + 0.004, dark, 'tb'); const m = max(1, round((b - a) / (f.mid ? 0.24 : 0.13))); for (let j = 0; j < m; j++) { const h = mix(a, b, (j + 0.5) / m), R = 0.05 + 0.02 * f.dice(x, j, 1); lathe(f, [[0, h - R], [R * 0.72, h - R * 0.7], [R, h], [R * 0.72, h + R * 0.7], [0, h + R]], x + (f.dice(x, j, 2) - 0.5) * 0.04, o + z, { m: 'plain', t: goods[(i + j) % goods.length] }, f.mid ? 4 : 7); } });
+}
+
 /** What this file adds to the lists of the other parts. */
-export const MORE_EXTRAS = { bar, scaffold, tower, dome, patch, painting, banner: poleBanner, fan_grille: (f, e, o) => fanGrille(f, e, o + (e.out ?? 0.02), skin(e.skin, 'metal_painted', [34, 34, 36])) };
+export const MORE_EXTRAS = { bar, turned, fruit_stall: fruitStall, scaffold, tower, dome, patch, painting, banner: poleBanner, fan_grille: (f, e, o) => fanGrille(f, e, o + (e.out ?? 0.02), skin(e.skin, 'metal_painted', [34, 34, 36])) };
 export const MORE_TRIMS = { gable, column: columnTrim, voussoirs };

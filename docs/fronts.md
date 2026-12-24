@@ -79,6 +79,12 @@ back along the other street, e.g. at the right end of a 10 m wall `[[9,0],[9.4,0
 Masonry bay: `"closed": {"h1", "wall": Skin, "windows": [Window]}`, without rail. Its windows take also `"face"`: "front" | "left" | "right", or a number counting the sides from the left;
 their x runs from the left end of that side, their h from the walking level `h` of the bay; xs and hs work. One bay may be several storeys high.
 
+Upper storeys standing out = `"upper": [Upper]` beside `sections`, for a house whose floors above the ground floor have another outline than the plan:
+`{"h0": 4.0, "plan": [[x, out], ...], "back": [[x, out], ...], "under": Skin, "roof": {"h", "skin"}, "sides": [[Section, ...], ...]}`. `plan` runs from left to right as seen from the street, in x and out of this wall;
+it may turn corners, step back and run in for loggias. Each of its sides is a wall of its own with the sections `sides[i]`: x from the left end of that side (0 to its length if left out), o from its face, h as everywhere, all lists of a section.
+`back`: the points that close the outline from its right end behind the wall to its left end; underside (`h0`) and roof (`roof.h`; what stands higher gets an inner side) fill it.
+Where two walls of a house meet, let both outlines end in the same point; a corner loggia is written on one of them. Two undersides that only touch let light through: give one a point of `back` under the other and lay it 4 mm higher. The `sections` of the wall keep the height of the house in `top`: the roof and the far version take it from there. Keep the outline in front of the wall (`out` over 0).
+
 Ground = `{"kind": "door|shop|roller|garage|gate|passage|window|porch|glazing", "x0","x1","h0","h1","head", "depth",
  "skin": Skin,             // the door leaf, shutter or shop frame
  "style": free words, e.g. "carved double door with fanlight", "leaves", "fanlight": height or 0,
@@ -121,6 +127,8 @@ Extra = `{"type": "downpipe|ac|awning|sign|blade_sign|lamp|flag|cable|vent|plaqu
 - ac: an air conditioner with its fan; style "plain" (or "cupboard") for a closed box with a door, "double cupboard" for two doors (or `"doors": n`, 0 for none), "meter box" for one with a small dark window.
 - downpipe: `"sleeve": true` (or a Skin) for the stouter iron pipe of the lowest 1.9 m, only where there is one.
 - bar: any straight member, slanting too: `{"type": "bar", "line": [[x, h, out], [x, h, out], ...], "w": 0.2, "d": 0.24, "style": "round|square|H|timber", "skin"}`; more than two points: one after the other; `xs`, `hs` place its first point. "plate": with foot plates.
+- turned: turned work standing free round an upright axis: `{"type": "turned", "x", "out", "rows": [[radius, h], ...], "skin"}`, rows from the foot up, h above the pavement: globes, drop-shaped lantern glasses, posts, caps. `"stripes": {"r", "h0", "h1", "colours": [[r,g,b], ...], "repeat": 2, "turns": 0.75}`: bands wound round a drum, as on a barber's pole.
+- fruit_stall: a greengrocer's table: x0..x1, h0 (floor) to h1 (edge of the front crates), front at `out`, `"deep": 0.9` back from there (it may reach into an open shop), `"rows": 3` of crates rising by `"rise": 0.4`, `"crate": 0.4` wide; `"goods"`: colours of the fruit, `"cloth"`, `"boxes"` (plastic crates below), `"wood"`: Skins, `"fall": 0.24` of the cloth; `"hang": [[x, h0, h1, out], ...]` strings of fruit. For an open shop put it before a `porch`.
 - scaffold: x0..x1, h0..h1, from `"from"` (0.25) to `out` (1.1) before the wall; `"bay": 2.5`, `"lift": 2`, `"boards"`: Skin; style "crossed" braces, "no braces", "no boards", "open top". Hang a `net` with the same `out` before it for cloth.
 - tower: a steel shoring tower, x0..x1, h0..h1, from `"from"` (0.3) to `out` (1.8), posts `"w": 0.2`, braces `"thin"`, a belt every `"lift"`; style "raking" (its front leans, the foot `"rake": 1.5` further out), "crossed", "square" or "H" posts. The belts along the wall are bars.
 - dome: `{"type": "dome", "x", "out", "r", "h0", "h1", "style": "round|pointed|onion|cone|bell", "skin", "drum": {"h", "windows": 8, "head", "skin"}, "rim": {"out", "skin"}, "lantern": true or {"h","r","skin"}, "finial": {"h","style","skin"} or null}`; `out` is where its axis stands (less than 0: behind the wall),

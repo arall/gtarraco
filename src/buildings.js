@@ -499,6 +499,7 @@ export function makeBuildings(city, ground, orto, blocks, skip, photos, relief) 
   const far = [];
   for (const t of tiles.map.values()) {
     const mesh = new THREE.Mesh(geometryOf(t), walls);
+    t.pos = t.nor = t.uv = t.layer = t.tint = null;
     mesh.castShadow = mesh.receiveShadow = true;
     group.add(mesh);
 

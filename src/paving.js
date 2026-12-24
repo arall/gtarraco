@@ -1,3 +1,4 @@
+import { shedTexture } from './lean.js';
 import * as THREE from 'three';
 import { NOISE } from './ground.js';
 import { stack } from './surfaces.js';
@@ -673,7 +674,7 @@ function clearing(list) {
     });
   }
   const mask = new THREE.DataTexture(data, W, H, THREE.RGFormat);
-  mask.minFilter = mask.magFilter = THREE.LinearFilter; mask.unpackAlignment = 1; mask.needsUpdate = true;
+  mask.minFilter = mask.magFilter = THREE.LinearFilter; mask.unpackAlignment = 1; mask.needsUpdate = true; shedTexture(mask);
   const place = new THREE.Vector4(x0, z0, 1 / (W * PX), 1 / (H * PX)), done = new Set();
   return (object, terrain = false) => object.traverse(({ material: m }) => {
     if (!m || done.has(m)) return;

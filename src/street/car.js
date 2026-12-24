@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { phone, shedTexture } from '../lean.js';
 
 /**
  * Cars from a description: an entry of public/cars/catalogue.json gives `size` [length, width, height, wheelbase] and `body`, a key of BODIES.
@@ -237,7 +238,7 @@ function picture(d, wide) {
   for (let i = 0; i < a.length; i += 4) a[i + 3] = b[i];
   const t = new THREE.DataTexture(new Uint8Array(a.buffer), wide, wide);
   Object.assign(t, { colorSpace: THREE.SRGBColorSpace, magFilter: THREE.LinearFilter, minFilter: THREE.LinearMipmapLinearFilter, generateMipmaps: true, anisotropy: 8, needsUpdate: true });
-  return t;
+  return shedTexture(t);
 }
 
 /** Paint, glass and plastic in one; which of them, the picture says. The four views meet where the skin turns. */
@@ -309,7 +310,7 @@ export function wheel(r, name = 'five') {
 export const wheelMaterial = () => new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.5, metalness: 0.15 });
 
 /** All that is needed to draw one kind of car any number of times. `wide`: pixels of its picture. */
-export function kind(entry, wide = 1024) {
+export function kind(entry, wide = phone ? 512 : 1024) {
   const d = describe(entry), f = frame(d), map = picture(d, wide);
   return { ...f, radius: d.wheel, rim: d.rim, body: skin(d), map, material: coat(d, map), alone: (code) => coat(d, map, code) };
 }

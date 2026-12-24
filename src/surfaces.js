@@ -1,11 +1,12 @@
 import * as THREE from 'three';
 import { NOISE } from './ground.js';
+import { phone, shedTexture } from './lean.js';
 
 /** Surfaces of the houses. The first four are scans; the rest is drawn by the shader. */
 export const S = { plaster: 0, stone: 1, brick: 2, wood: 3, slats: 4, plain: 5 };
 const SCANS = ['plaster', 'stone', 'brick', 'wood'];
 const METRES = [2.2, 2.6, 1.5, 1.1];
-const SIZE = 1024;
+const SIZE = phone ? 512 : 1024;
 
 export async function stack(names, part) {
   const data = new Uint8Array(SIZE * SIZE * 4 * names.length);
@@ -13,12 +14,13 @@ export async function stack(names, part) {
   c.width = c.height = SIZE;
   const k = c.getContext('2d', { willReadFrequently: true });
   const images = await Promise.all(names.map(async (n) => createImageBitmap(await (await fetch(`${import.meta.env.BASE_URL}tex/${n}_${part}.jpg`)).blob(), { colorSpaceConversion: 'none', imageOrientation: 'flipY' })));
-  images.forEach((im, i) => { k.drawImage(im, 0, 0, SIZE, SIZE); data.set(k.getImageData(0, 0, SIZE, SIZE).data, i * SIZE * SIZE * 4); });
+  images.forEach((im, i) => { k.drawImage(im, 0, 0, SIZE, SIZE); data.set(k.getImageData(0, 0, SIZE, SIZE).data, i * SIZE * SIZE * 4); im.close(); });
+  c.width = c.height = 1;
   const t = new THREE.DataArrayTexture(data, SIZE, SIZE, names.length);
   t.wrapS = t.wrapT = THREE.RepeatWrapping;
   t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter;
   t.generateMipmaps = true; t.anisotropy = 8; t.needsUpdate = true;
-  return t;
+  return shedTexture(t);
 }
 
 // Faces are wound either way; their normals are always right.
@@ -142,21 +144,22 @@ export function railMaterial() {
 }
 export const railRow = (pattern, v) => 1 - (pattern % PATTERNS + 1 - v) / PATTERNS;
 
-const COLUMNS = 16, ROWS = 128, WIDE = 512 * COLUMNS / 2, LINE = 32;
+const COLUMNS = 16, ROWS = 128, WIDE = 512 * COLUMNS / 2, LINE = 32, INK = phone ? 0.5 : 1;
 
 /** Lettering for every name, white on nothing; `place(i)` tells where it is and how long for its height. */
 export function lettering(names) {
   const c = document.createElement('canvas');
-  c.width = WIDE; c.height = LINE * Math.min(ROWS, Math.ceil(names.length / COLUMNS) || 1);
+  const tall = LINE * Math.min(ROWS, Math.ceil(names.length / COLUMNS) || 1);
+  c.width = WIDE * INK; c.height = tall * INK;
   const k = c.getContext('2d'), places = [];
   k.fillStyle = '#fff'; k.textBaseline = 'middle';
   names.slice(0, COLUMNS * ROWS).forEach((name, i) => {
     const x = (i % COLUMNS) * 512, y = Math.floor(i / COLUMNS) * 64;
-    k.setTransform(0.5, 0, 0, 0.5, 0, 0);
+    k.setTransform(0.5 * INK, 0, 0, 0.5 * INK, 0, 0);
     k.font = ['600 44px Futura, Avenir, sans-serif', 'italic 600 46px Georgia, serif', '700 42px "Avenir Next Condensed", "Arial Narrow", sans-serif', '500 44px Didot, Georgia, serif'][(i * 7) % 4];
     const text = i % 3 ? name.toUpperCase() : name, w = Math.min(500, k.measureText(text).width + 8);
     k.fillText(text, x + 4, y + 34, 500);
-    places.push({ u0: x / 2 / WIDE, u1: (x + w) / 2 / WIDE, v0: 1 - (y + 64) / 2 / c.height, v1: 1 - y / 2 / c.height, long: w / 64 });
+    places.push({ u0: x / 2 / WIDE, u1: (x + w) / 2 / WIDE, v0: 1 - (y + 64) / 2 / tall, v1: 1 - y / 2 / tall, long: w / 64 });
   });
   const map = new THREE.CanvasTexture(c);
   map.anisotropy = 8;

@@ -1,0 +1,67 @@
+// The words of the screen in Catalan, Spanish and English, and which language is chosen. Names of streets, squares and cars stay as they are.
+// Elements with data-t="key" are filled in here; whoever writes text by hand uses t(key) and hears of a change through onLanguage.
+const KEY = 'tarragona.language', NAMES = { ca: 'Català', es: 'Español', en: 'English' };
+
+const TEXTS = {
+  ca: {
+    language: 'Idioma', loading: 'Carregant…',
+    help: 'W/↑ pedalar · S/↓ frenar · A D girar\nMaj esprintar · C càmera · R tornar al carrer\nArrossega per mirar\nF volar o aterrar (E/Q pujar i baixar)\nE baixar o pujar a la bici o a un cotxe · B cridar la bici\nG veure a Street View · N anotar un error',
+    cathedral: 'Catedral', amphitheatre: 'Amfiteatre', beach: 'Platja', high: 'm d\'alçada',
+    terrain: 'PNOA, MDT i LiDAR', vehicles: 'Parc de vehicles', population: 'Població',
+    facadesOpen: 'Façanes: mesurades a les imatges 3D Carrers de l\'ICGC', facadesPhotos: 'Façanes: © ICGC, CC BY-NC-ND 4.0',
+    failed: 'No s\'ha pogut carregar la ciutat',
+    wrong: 'Què no quadra aquí?', map: 'Mapa', saved: 'Nota desada', unsaved: 'No s\'ha pogut desar la nota',
+    mapTitle: 'GTArraco · què està fet', finished: 'Carrers acabats', find: 'Busca un carrer', play: 'Ves al joc', noData: 'Sense dades',
+    done: '{km} km acabats: terra i cases dels dos costats', begun: '{km} km començats', not: '{km} km sense començar, de {all}', houses: '{n} cases aprovades',
+  },
+  es: {
+    language: 'Idioma', loading: 'Cargando…',
+    help: 'W/↑ pedalear · S/↓ frenar · A D girar\nMayús esprintar · C cámara · R volver a la calle\nArrastra para mirar\nF volar o aterrizar (E/Q subir y bajar)\nE bajar o subir a la bici o a un coche · B llamar a la bici\nG ver en Street View · N anotar un error',
+    cathedral: 'Catedral', amphitheatre: 'Anfiteatro', beach: 'Playa', high: 'm de altura',
+    terrain: 'PNOA, MDT y LiDAR', vehicles: 'Parque de vehículos', population: 'Población',
+    facadesOpen: 'Fachadas: medidas en las imágenes 3D Carrers del ICGC', facadesPhotos: 'Fachadas: © ICGC, CC BY-NC-ND 4.0',
+    failed: 'No se ha podido cargar la ciudad',
+    wrong: '¿Qué no cuadra aquí?', map: 'Mapa', saved: 'Nota guardada', unsaved: 'No se ha podido guardar la nota',
+    mapTitle: 'GTArraco · qué está hecho', finished: 'Calles terminadas', find: 'Busca una calle', play: 'Ir al juego', noData: 'Sin datos',
+    done: '{km} km terminados: suelo y casas de los dos lados', begun: '{km} km empezados', not: '{km} km sin empezar, de {all}', houses: '{n} casas aprobadas',
+  },
+  en: {
+    language: 'Language', loading: 'Loading…',
+    help: 'W/↑ pedal · S/↓ brake · A D steer\nShift sprint · C camera · R back to the street\nDrag to look around\nF fly or land (E/Q up and down)\nE get on or off the bike, or in or out of a car · B call the bike\nG open in Street View · N report a mistake',
+    cathedral: 'Cathedral', amphitheatre: 'Amphitheatre', beach: 'Beach', high: 'm high',
+    terrain: 'PNOA, MDT and LiDAR', vehicles: 'Vehicle fleet', population: 'Population',
+    facadesOpen: 'Facades: measured in the 3D Carrers images by ICGC', facadesPhotos: 'Facades: © ICGC, CC BY-NC-ND 4.0',
+    failed: 'The city could not be loaded',
+    wrong: 'What is wrong here?', map: 'Map', saved: 'Note saved', unsaved: 'The note could not be saved',
+    mapTitle: 'GTArraco · what is done', finished: 'Finished streets', find: 'Find a street', play: 'Go to the game', noData: 'No data',
+    done: '{km} km finished: ground and houses on both sides', begun: '{km} km begun', not: '{km} km not begun, of {all}', houses: '{n} houses approved',
+  },
+};
+
+let chosen = 'ca';
+try { const kept = localStorage.getItem(KEY); if (Object.hasOwn(TEXTS, kept)) chosen = kept; } catch { /* private window */ }
+const listeners = [], box = document.querySelector('#language');
+
+export const language = () => chosen;
+export const t = (key, values = {}) => TEXTS[chosen][key].replace(/\{(\w+)\}/g, (_, name) => values[name]);
+export const onLanguage = (f) => { listeners.push(f); };
+
+function translate() {
+  document.documentElement.lang = chosen;
+  for (const e of document.querySelectorAll('[data-t]')) e.textContent = t(e.dataset.t);
+  box.setAttribute('aria-label', t('language'));
+  for (const b of box.children) b.setAttribute('aria-pressed', b.lang === chosen);
+  for (const f of listeners) f();
+}
+
+for (const [code, name] of Object.entries(NAMES)) {
+  const b = document.createElement('button');
+  b.type = 'button'; b.lang = code; b.title = name; b.textContent = code.toUpperCase();
+  b.onclick = () => {
+    chosen = code;
+    try { localStorage.setItem(KEY, code); } catch { /* private window */ }
+    translate(); b.blur();
+  };
+  box.append(b);
+}
+translate();

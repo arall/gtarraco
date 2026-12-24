@@ -3,8 +3,8 @@
 A browser 3D model of the real Tarragona, ridden through by bike. The aim is the most faithful city possible: someone who
 knows a street must recognise each house, also from close up. Quality comes before speed.
 
-The people on the project speak Spanish; answer them in Spanish, briefly. Code, comments and docs are in English. What the player reads (`index.html`, `mapa.html`,
-`src/jokes.js`, messages in `src/`) is in Catalan.
+The people on the project speak Spanish; answer them in Spanish, briefly. Code, comments and docs are in English. What the player reads is in Catalan (the
+default), Spanish and English: add every text to `src/i18n.js`, or `src/jokes.js`, in all three. Names of streets, squares and cars are not translated.
 
 ## Rules
 1. **No photograph enters this repository**, nor anything that shows one: plates, panoramas, facades, checks beside a photograph. They stay on your own disk in
@@ -23,6 +23,7 @@ The people on the project speak Spanish; answer them in Spanish, briefly. Code, 
 | | |
 |---|---|
 | `src/main.js` | puts the scene together; places, controls, camera |
+| `src/i18n.js`, `src/jokes.js` | the words of the screen and of the loading, in three languages |
 | `src/buildings.js`, `src/roofs.js`, `src/terraces.js` | bodies, tiled roofs and flat roofs of the houses |
 | `src/sight.js`, `src/shade.js`, `src/fronts/worker.js` | speed: skips what houses hide, redraws shadows only when needed, builds near fronts in a worker |
 | `src/fronts/` | houses described one by one: `core.js` (frame, primitives, walls), `openings.js`, `ground.js`, `trims.js`, `materials.js`, `street.js` (near and far versions) |

@@ -1,3 +1,4 @@
+import { language, onLanguage, t as words } from './i18n.js';
 import { JOKES } from './jokes.js';
 
 const KEY = 'tarragona.loading', bar = document.querySelector('#bar i'), text = document.querySelector('#loading span');
@@ -7,9 +8,10 @@ const names = Object.keys(STAGES), took = { ...STAGES };
 try { Object.assign(took, JSON.parse(localStorage.getItem(KEY))); } catch { /* first visit */ }
 const total = names.reduce((s, n) => s + took[n], 0), now = {};
 const READ = 2500;   // milliseconds a joke stays, when the page is not too busy to change it
-let stage = null, began = 0, left = 0, jokes = [], turn = 0, timer = 0;
+let stage = null, began = 0, left = 0, turn = 0, timer = 0, failure = '';
 
 function say() {
+  const jokes = JOKES[language()][stage];
   text.textContent = `${jokes[turn++ % jokes.length]}… · ${Math.max(1, Math.round(left - (performance.now() - began) / 1000))} s`;
 }
 
@@ -26,9 +28,10 @@ export async function loading(name) {
   bar.getBoundingClientRect();
   bar.style.transition = `transform ${took[name]}s linear`;
   bar.style.transform = `scaleX(${(before + took[name] * 0.97) / total})`;
+  delete text.dataset.t;
   stage = name; began = t; left = total - before;
   // Chance is fine here: nothing of the city is built from it.
-  jokes = JOKES[name]; turn = Math.floor(Math.random() * jokes.length);
+  turn = Math.floor(Math.random() * JOKES.ca[name].length);
   clearInterval(timer);
   say();
   timer = setInterval(say, READ);
@@ -36,10 +39,14 @@ export async function loading(name) {
   await new Promise((done) => { requestAnimationFrame(() => setTimeout(done)); setTimeout(done, 120); });
 }
 
-export function failed(message) {
+/** `key`: which of the texts of i18n.js says what went wrong. */
+export function failed(key) {
   clearInterval(timer);
-  text.textContent = message;
+  failure = key;
+  text.textContent = words(key);
 }
+
+onLanguage(() => { if (failure) text.textContent = words(failure); else if (stage) say(); });
 
 export function loaded() {
   clearInterval(timer);

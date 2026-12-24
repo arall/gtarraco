@@ -23,6 +23,7 @@ import { loadFerrers, makeFerrers, prepareFerrers } from './landmarks/ferrers.js
 import { loadPalmeres, makePalmeres, palmeresThings, preparePalmeres } from './landmarks/palmeres.js';
 import { Blocks } from './blocks.js';
 import { Bike } from './bike.js';
+import { onLanguage, t as words } from './i18n.js';
 import { failed, loaded, loading } from './progress.js';
 import { note, streetView } from './review.js';
 import { ALL, Sight } from './sight.js';
@@ -36,10 +37,10 @@ const PLACES = [
   { name: 'Balcó', x: 146, z: 288, to: [185, 330] },
   { name: 'Rambla Nova', x: -204, z: 56, to: [-104, 122.5] },
   { name: 'Plaça de la Font', x: 88, z: -58, to: [-20, -112] },
-  { name: 'Catedral', x: 279, z: -226, to: [292, -250] },
-  { name: 'Amfiteatre', x: 331, z: 160, to: [364, 218] },
+  { name: 'Catedral', key: 'cathedral', x: 279, z: -226, to: [292, -250] },
+  { name: 'Amfiteatre', key: 'amphitheatre', x: 331, z: 160, to: [364, 218] },
   { name: 'Castellers', x: -515, z: -151, to: [-541, -166.6] },
-  { name: 'Platja', x: 330, z: 345, to: [400, 330] },
+  { name: 'Platja', key: 'beach', x: 330, z: 345, to: [400, 330] },
   { name: 'Carrer Major', x: 254, z: -196, to: [228, -154] },
 ];
 
@@ -88,7 +89,7 @@ const [city, heights, houseHeights, farHeights, mask, orto, farPhoto, street, st
   photos?.city ?? file('city.json', 'json'), file('ground.bin', 'arrayBuffer'), file('ground_houses.bin', 'arrayBuffer'), file('far.bin', 'arrayBuffer'),
   texture(base + 'ground.png', limit), texture(base + 'orto.jpg', limit), texture(base + 'far.jpg', limit),
   file('street.json', 'json'), file('step.png', 'blob').then((b) => createImageBitmap(b, { colorSpaceConversion: 'none' })), stack(SOIL, 'c'), stack(SOIL, 'n'), file('furniture.json', 'json'), file('no_trees.json', 'json'), texture(base + 'yards_ground.png', limit),
-]).catch((e) => { failed('No s\'ha pogut carregar la ciutat'); throw e; });
+]).catch((e) => { failed('failed'); throw e; });
 orto.colorSpace = farPhoto.colorSpace = THREE.SRGBColorSpace;
 // Bitmaps keep their first row on top: meshes with v pointing up need it turned over.
 const turned = (t) => { const c = t.clone(); c.repeat.y = -1; c.offset.y = 1; c.needsUpdate = true; return c; };
@@ -141,7 +142,9 @@ if (relief) {
 if (photos) {
   await loading('photos');
   scene.add(await photos.build());
-  $('#credit').append(photos.open ? ' · Façanes: mesurades a les imatges 3D Carrers de l\'ICGC' : ' · Façanes: © ICGC, CC BY-NC-ND 4.0');
+  const credit = document.createElement('span');
+  credit.dataset.t = photos.open ? 'facadesOpen' : 'facadesPhotos'; credit.textContent = words(credit.dataset.t);
+  $('#credit').append(' · ', credit);
 }
 ground.plain = false;
 buildings.userData.porches.teach();
@@ -473,7 +476,7 @@ let tick = 0;
 function hud() {
   if (tick++ % 6) return;
   $('#speed span').textContent = Math.round(fly.on ? fly.y - me.y : Math.abs(me.v) * 3.6);
-  $('#speed small').textContent = fly.on ? 'm d\'alçada' : 'km/h';
+  $('#speed small').textContent = fly.on ? words('high') : 'km/h';
   map.setTransform(1, 0, 0, 1, 0, 0);
   map.fillStyle = '#23506b'; map.fillRect(0, 0, 340, 340);
   map.translate(170, 170); map.scale(2.2, 2.2); map.rotate(me.yaw);
@@ -493,7 +496,8 @@ function hud() {
 
 PLACES.forEach((p, i) => {
   const b = document.createElement('button');
-  b.textContent = `${i + 1} ${p.name}`;
+  const label = () => { b.textContent = `${i + 1} ${p.key ? words(p.key) : p.name}`; };
+  label(); onLanguage(label);
   b.onclick = () => { go(p); intro = 1; b.blur(); };
   $('#places').append(b);
 });

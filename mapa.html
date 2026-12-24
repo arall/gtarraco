@@ -3,13 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GTArraco · què està fet</title>
+<title data-t="mapTitle">GTArraco · què està fet</title>
 <style>
 html, body { margin: 0; height: 100%; overflow: hidden; background: #16202a; }
 body { font: 500 14px/1.4 system-ui, sans-serif; color: #fff; }
 canvas { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; }
 aside { position: fixed; top: 16px; left: 16px; bottom: 16px; width: 300px; box-sizing: border-box; padding: 16px; display: flex; flex-direction: column; gap: 10px; background: #10161ce6; border-radius: 12px; }
+header { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 h1 { font-size: 16px; margin: 0; }
+#language { display: flex; gap: 2px; }
+#language button { font: inherit; font-size: 12px; color: inherit; background: #ffffff1f; border: 0; border-radius: 6px; padding: 3px 7px; cursor: pointer; }
+#language button[aria-pressed=true] { background: #fff; color: #10161c; }
 #share { font-size: 40px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
 #bar { display: flex; height: 8px; border-radius: 4px; overflow: hidden; background: #ffffff2e; }
 #bar i { display: block; }
@@ -31,24 +35,26 @@ a { color: inherit; }
 <body>
 <canvas id="map"></canvas>
 <aside>
-  <h1>Carrers acabats</h1>
+  <header><h1 data-t="finished">Carrers acabats</h1><div id="language" role="group"></div></header>
   <div id="share">…</div>
   <div id="bar"><i class="done"></i><i class="begun"></i></div>
   <div class="key"><i class="done"></i><span id="done"></span></div>
   <div class="key"><i class="begun"></i><span id="begun"></span></div>
   <div class="key"><i class="not"></i><span id="not"></span></div>
   <small id="houses"></small>
-  <input id="find" type="search" placeholder="Busca un carrer" aria-label="Busca un carrer">
+  <input id="find" type="search">
   <div id="list"></div>
-  <small><a href="./?plaza">Ves al joc</a> · © OpenStreetMap · PNOA: CC BY 4.0 scne.es</small>
+  <small><a href="./?plaza" data-t="play">Ves al joc</a> · <a href="https://github.com/arall/gtarraco" target="_blank" rel="noopener">GitHub</a> · © OpenStreetMap · PNOA: CC BY 4.0 scne.es</small>
 </aside>
 <div id="tip"></div>
 <script type="module">
+import { language, onLanguage, t as words } from '/src/i18n.js';
+
 const $ = (q) => document.querySelector(q), COLOURS = ['#8795a1', '#f2b134', '#35c46a'];
 const canvas = $('#map'), c = canvas.getContext('2d'), photo = new Image();
 const view = { x: 20, z: 30, k: 1.1 };   // the middle of the picture, and pixels to a metre
-let data, shapes, chosen = '', drag = null;
-const km = (m) => (m / 1000).toLocaleString('ca', { minimumFractionDigits: 1, maximumFractionDigits: 1 }), per = (a, b) => (100 * a / b).toLocaleString('ca', { maximumFractionDigits: 1 });
+let data, shapes, missing = false, chosen = '', drag = null;
+const km = (m) => (m / 1000).toLocaleString(language(), { minimumFractionDigits: 1, maximumFractionDigits: 1 }), per = (a, b) => (100 * a / b).toLocaleString(language(), { maximumFractionDigits: 1 });
 
 function path(rings) {
   const p = new Path2D();
@@ -98,17 +104,24 @@ function list() {
 
 async function load() {
   const r = await fetch('./local/street_map.json', { cache: 'no-store' });
-  if (!r.ok) { $('#share').textContent = 'Sense dades'; return; }
+  missing = !r.ok;
+  if (missing) { show(); return; }
   data = await r.json();
   shapes = { done: path(data.done), others: path(data.others), ground: path(data.ground.flat()) };
+  show(); list(); draw();
+}
+
+function show() {
+  $('#find').placeholder = words('find'); $('#find').setAttribute('aria-label', words('find'));
+  if (missing) { $('#share').textContent = words('noData'); return; }
+  if (!data) return;
   const [not, begun, done] = data.metres, all = not + begun + done;
   $('#share').textContent = `${per(done, all)} %`;
   $('#bar .done').style.width = `${100 * done / all}%`; $('#bar .begun').style.width = `${100 * begun / all}%`;
-  $('#done').textContent = `${km(done)} km acabats: terra i cases dels dos costats`;
-  $('#begun').textContent = `${km(begun)} km començats`;
-  $('#not').textContent = `${km(not)} km sense començar, de ${km(all)}`;
-  $('#houses').textContent = `${data.approved} cases aprovades`;
-  list(); draw();
+  $('#done').textContent = words('done', { km: km(done) });
+  $('#begun').textContent = words('begun', { km: km(begun) });
+  $('#not').textContent = words('not', { km: km(not), all: km(all) });
+  $('#houses').textContent = words('houses', { n: data.approved });
 }
 
 canvas.addEventListener('pointerdown', (e) => { canvas.setPointerCapture(e.pointerId); drag = [e.clientX, e.clientY]; });
@@ -137,6 +150,8 @@ addEventListener('resize', () => data && draw());
 $('#find').addEventListener('input', () => data && list());
 photo.onload = () => data && draw();
 photo.src = './city/orto.jpg';
+onLanguage(show);
+show();
 load();
 setInterval(load, 60000);
 </script>

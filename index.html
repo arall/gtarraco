@@ -17,10 +17,15 @@ canvas#view { position: fixed; inset: 0; width: 100%; height: 100%; display: blo
 #speed { right: 20px; bottom: 24px; font-size: 24px; font-variant-numeric: tabular-nums; }
 #speed small { font-size: 13px; opacity: .75; }
 #map { position: fixed; left: 20px; bottom: 24px; width: 170px; height: 170px; border-radius: 50%; border: 2px solid #ffffffb0; }
-#places { position: fixed; top: 16px; left: 16px; display: flex; flex-wrap: wrap; gap: 6px; }
-#places button { font: inherit; font-size: 13px; color: #fff; background: #10161cb0; border: 0; border-radius: 9px; padding: 7px 11px; cursor: pointer; }
-#places button:hover { background: #10161ce0; }
-#help { top: 16px; right: 16px; font-size: 13px; text-align: right; }
+#places { position: fixed; top: 16px; left: 16px; right: 400px; display: flex; flex-wrap: wrap; gap: 6px; }
+#places button, #menu a, #menu button { font: inherit; font-size: 13px; color: #fff; background: #10161cb0; border: 0; border-radius: 9px; padding: 7px 11px; cursor: pointer; }
+#places button:hover, #menu a:hover, #menu button:hover { background: #10161ce0; }
+#menu { position: fixed; top: 16px; right: 16px; z-index: 1; display: flex; gap: 6px; }
+#menu a { display: flex; align-items: center; gap: 6px; text-decoration: none; }
+#menu svg { width: 15px; height: 15px; }
+#language { display: flex; gap: 2px; }
+#menu button[aria-pressed=true] { background: #fff; color: #10161c; }
+#help { top: 58px; right: 16px; font-size: 13px; text-align: right; white-space: pre-line; }
 #credit { position: fixed; right: 6px; bottom: 3px; font-size: 10px; opacity: .8; text-shadow: 0 0 3px #000; }
 #credit a { color: inherit; }
 #loading { position: fixed; inset: 0; display: grid; place-content: center; text-align: center; background: linear-gradient(#5d97c4, #dfe6e2); font-size: 20px; transition: opacity .6s; }
@@ -28,19 +33,21 @@ canvas#view { position: fixed; inset: 0; width: 100%; height: 100%; display: blo
 #loading.gone { opacity: 0; pointer-events: none; }
 #bar { width: min(420px, 70vw); height: 6px; margin: 22px auto 10px; border-radius: 3px; background: #ffffff55; overflow: hidden; }
 #bar i { display: block; height: 100%; border-radius: 3px; background: #fff; transform: scaleX(0); transform-origin: left; }
-@media (max-width: 700px) { #help { display: none; } #map { width: 110px; height: 110px; } #street { bottom: 150px; font-size: 15px; } }
+@media (max-width: 700px) { #help { display: none; } #places { top: 58px; right: 16px; } #map { width: 110px; height: 110px; } #street { bottom: 150px; font-size: 15px; } }
 </style>
 </head>
 <body>
 <canvas id="view"></canvas>
 <div id="places"></div>
-<div id="help" class="pill">W/↑ pedalar · S/↓ frenar · A D girar<br>Maj esprintar · C càmera · R tornar al carrer<br>Arrossega per mirar<br>F volar o aterrar (E/Q pujar i baixar)<br>E baixar o pujar a la bici o a un cotxe · B cridar la bici<br>G veure a Street View · N anotar un error</div>
+<div id="help" class="pill" data-t="help"></div>
 <div id="note" class="pill"></div>
 <canvas id="map" width="340" height="340"></canvas>
 <div id="street" class="pill"></div>
 <div id="speed" class="pill"><span>0</span> <small>km/h</small></div>
-<div id="credit">© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · PNOA, MDT i LiDAR: CC BY 4.0 <a href="https://www.scne.es/">scne.es</a> · LiDAR Territorial: CC BY 4.0 <a href="https://www.icgc.cat/">ICGC</a> · Parc de vehicles: <a href="https://www.dgt.es/">DGT</a>, CC BY 4.0 · Població: <a href="https://www.idescat.cat/">Idescat</a></div>
-<div id="loading"><b>GTArraco</b><div id="bar"><i></i></div><span>Carregant…</span></div>
+<div id="credit">© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · <span data-t="terrain"></span>: CC BY 4.0 <a href="https://www.scne.es/">scne.es</a> · LiDAR Territorial: CC BY 4.0 <a href="https://www.icgc.cat/">ICGC</a> · <span data-t="vehicles"></span>: <a href="https://www.dgt.es/">DGT</a>, CC BY 4.0 · <span data-t="population"></span>: <a href="https://www.idescat.cat/">Idescat</a></div>
+<div id="loading"><b>GTArraco</b><div id="bar"><i></i></div><span data-t="loading">Carregant…</span></div>
+<div id="menu"><div id="language" role="group"></div><a href="https://github.com/arall/gtarraco" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></div>
+<script type="module" src="/src/i18n.js"></script>
 <script type="module" src="/src/main.js"></script>
 </body>
 </html>

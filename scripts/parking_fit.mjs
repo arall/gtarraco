@@ -1,10 +1,17 @@
 // Moves the parked cars of public/cars/parking.json off the pavements as they stand in the game, where surveyed streets have other kerbs than the map.
 // usage: node scripts/parking_fit.mjs     after scripts/parking.py, and before roads.py and lanes.mjs. PORT (5199) picks the server.
 // All four wheels must stand on the carriageway: no kerb between them and the middle of the street. Places without room within 1.6 m are left out.
+// Then every car that stands along a kerb is drawn up to it and turned with it: [x, z, yaw, side], side 1 or -1 for the kerb at its right or left hand (x of the car),
+// x and z for a car 1.8 m wide. src/street/cars.js moves narrower and wider ones so that all leave the same 3 cm. Cars set aslant keep three numbers.
 import { readFileSync, writeFileSync } from 'node:fs';
 import puppeteer from 'puppeteer-core';
 
-const FILE = 'public/cars/parking.json', spots = JSON.parse(readFileSync(FILE));
+const FILE = 'public/cars/parking.json', spots = JSON.parse(readFileSync(FILE)).map((s) => s.slice(0, 3));
+// the kerbs as they are drawn: those of the surveys, and those of the map where there is none
+const names = readFileSync('scripts/street_map.py', 'utf8').match(/PAVINGS = \[(.*?)\]/)[1].match(/\w+/g), pavings = names.map((n) => JSON.parse(readFileSync(`public/city/${n}.json`)));
+const inside = (r, x, z) => r.reduce((odd, [ax, az], i) => { const [bx, bz] = r[(i + 1) % r.length]; return (az > z) !== (bz > z) && x < (bx - ax) * (z - az) / (bz - az) + ax ? !odd : odd; }, false), rims = pavings.flatMap((d) => (d.outline ?? []).map((p) => p[0]));
+const mapped = JSON.parse(readFileSync('public/city/street.json')).kerbs.flatMap((k) => k.slice(1).map((q, i) => [k[i], q].map((c) => c.slice(0, 2)))).filter(([a, b]) => !rims.some((r) => inside(r, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2)));
+const lines = [...mapped, ...pavings.flatMap((d) => (d.kerbs ?? []).map((k) => k.p))].map((l) => { const x = l.map((c) => c[0]), z = l.map((c) => c[1]); return [Math.min(...x), Math.min(...z), Math.max(...x), Math.max(...z), l]; });
 const browser = await puppeteer.launch({ protocolTimeout: 1200000, executablePath: process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: true, args: process.platform === 'darwin' ? ['--use-angle=metal'] : [] });
 let out;
 try {
@@ -13,7 +20,7 @@ try {
   await page.evaluateOnNewDocument(() => { window.WebSocket = class extends EventTarget { send() {} close() {} }; });
   await page.goto(`http://localhost:${process.env.PORT || 5199}/?plaza&notraffic#skip`);
   await page.waitForFunction('window.game', { timeout: 300000 });
-  out = await page.evaluate((spots) => {
+  out = await page.evaluate((spots, lines) => {
     const { ground, blocks, cars, city } = game, WIDE = 0.9, LONG = 1.55, MOST = 1.6, D = 0.1;   // half of what the tyres of the widest car cover
     for (const c of cars.all) cars.free(c);
     const over = (x, z) => ground.top(x, z) - ground.at(x, z);
@@ -58,8 +65,33 @@ try {
       }
       left.push(s.map(Math.round).slice(0, 2).join(' ')); return null;
     }).filter(Boolean);
-    return { result, said: `${result.length} of ${spots.length} places stay, ${moved} moved, at most ${far.toFixed(1)} m`, left };
-  }, spots);
+    /** Up to the kerb: how far its line lies at seven places beside the car, a line through them, and the car set along that. */
+    const GAP = 0.03, REACH = 2.6, places = [-1.9, -1.27, -0.6, 0, 0.6, 1.27, 1.9]; let drawn = 0; const apart = [];
+    const snug = (s, turns = 3) => {
+      const k = Math.cos(s[2]), n = Math.sin(s[2]), m = middle(s[0], s[1]), side = (s[0] - m[0]) * k - (s[1] - m[1]) * n > 0 ? 1 : -1, found = [];
+      const own = ([x, z]) => [((x - s[0]) * k - (z - s[1]) * n) * side, (x - s[0]) * n + (z - s[1]) * k];        // away from the street, and back along the car
+      const near = lines.filter(([x0, z0, x1, z1]) => x0 < s[0] + 5 && x1 > s[0] - 5 && z0 < s[1] + 5 && z1 > s[1] - 5).flatMap(([, , , , l]) => l.slice(1).map((q, i) => [own(l[i]), own(q)]));
+      for (const b of places) {
+        const a = Math.min(...near.filter(([p, q]) => (p[1] - b) * (q[1] - b) <= 0 && p[1] !== q[1]).map(([p, q]) => p[0] + (q[0] - p[0]) * (b - p[1]) / (q[1] - p[1])).filter((v) => v > 0 && v < REACH));
+        if (a < REACH) found.push([b, a]);
+      }
+      if (found.length < 5) return s;
+      const mb = found.reduce((t, f) => t + f[0], 0) / found.length, ma = found.reduce((t, f) => t + f[1], 0) / found.length;
+      const slope = found.reduce((t, f) => t + (f[0] - mb) * (f[1] - ma), 0) / found.reduce((t, f) => t + (f[0] - mb) ** 2, 0), off = found.map(([b, a]) => a - ma - slope * (b - mb));
+      if (Math.abs(slope) > 0.35 || Math.max(...off) - Math.min(...off) > 0.4) return s;        // set aslant, or a corner
+      const move = side * (ma - slope * mb + Math.min(...off) - WIDE - GAP), t = [s[0] + move * k, s[1] - move * n, s[2] + side * Math.atan(slope), side];
+      return turns > 1 ? snug(t, turns - 1) : t;
+    };
+    const last = result.map((s) => [...s]);
+    result.forEach((s, i) => {
+      const t = snug(s);
+      if (!t[3]) return;
+      if (blocked(t) || last.some((o, j) => j !== i && hits(o, t))) { apart.push(s.map(Math.round).slice(0, 2).join(' ')); return; }
+      drawn++; last[i] = [Math.round(t[0] * 100) / 100, Math.round(t[1] * 100) / 100, Math.round(((t[2] + 2 * Math.PI) % (2 * Math.PI)) * 1000) / 1000, t[3]];
+    });
+    left.push('| something in the way at the kerb:', ...apart);
+    return { result: last, said: `${last.length} of ${spots.length} places stay, ${moved} moved off pavements, at most ${far.toFixed(1)} m, ${drawn} drawn up to a kerb`, left };
+  }, spots, lines);
 } finally { await browser.close(); }
 writeFileSync(FILE, JSON.stringify(out.result));
 console.log(out.said); console.log('left out:', out.left.join(' | '));

@@ -21,6 +21,7 @@ Your houses are the list of your batch in `local/batches.json`. Read `docs/house
   shared with other sessions and projects, and nothing loose in it may be overwritten. Not in `local/fronts` either.
 
 What reviewers sent back most often (24 Dec 2026, 45 of 60 houses). Go through this list before you report:
+- Seen only in the whole game: a bare wall of a body before the doors, pavement running up into a porch. Draw the free views of `docs/houses.md`, "Checking", and run `scripts/hidden_doors.py`.
 - Tints: pinks turned lilac, creams yellow, renders and stone too orange, greys and browns too dark. After the first check solve every large
   colour with `scripts/tint_from_check.py` on patches of the same part in photograph and game; do not judge by eye.
 - Stone: rough rubble is `rubble`, not squared blocks; no toothed or golden frames and corner stones where the real stone is smooth or flush.

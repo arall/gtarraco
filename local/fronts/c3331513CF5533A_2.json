@@ -1,6 +1,6 @@
 {
  "wall": "c3331513CF5533A_2",
- "note": "Narrow block of 1973 with its floors standing out 1.05 m: folding white shutters between orange tiles, stone parapets, balconies at the right running aslant from a stone point back to the wall; brown polished front with Las Américas.",
+ "note": "Narrow block of 1973 with its floors standing out 1.05 m: folding white shutters between orange tiles, stone parapets, balconies at the right running aslant from a stone point back to the wall; brown polished front with Las Américas. The recessed entrance has a level granite floor, a step over the falling pavement; the small names on the board at its right are not legible and left out.",
  "sections": [
   {
    "x0": 0,
@@ -23,8 +23,8 @@
      "skin": {
       "m": "granite_polished",
       "t": [
-       92,
-       54,
+       112,
+       58,
        46
       ]
      },
@@ -471,21 +471,6 @@
       "wear": 0.55
      },
      "out": 1.09
-    },
-    {
-     "x0": 1.07,
-     "x1": 6.18,
-     "h0": -0.4,
-     "h1": 2.78,
-     "skin": {
-      "m": "granite_polished",
-      "t": [
-       92,
-       54,
-       46
-      ]
-     },
-     "out": -1.8
     },
     {
      "x0": 3.45,
@@ -2574,72 +2559,188 @@
    ],
    "ground": [
     {
+     "kind": "porch",
      "x0": 1.05,
      "x1": 6.2,
-     "h0": -0.1,
+     "h0": 0.08,
      "h1": 2.88,
-     "kind": "passage",
-     "skin": {
-      "m": "granite",
+     "head": "chamfered",
+     "rise": 0.42,
+     "thick": 0.3,
+     "deep": 1.5,
+     "inner": [
+      1.05,
+      6.2
+     ],
+     "stepped": true,
+     "floor": {
+      "m": "granite_polished",
       "t": [
-       92,
-       54,
+       104,
+       58,
        46
       ]
      },
-     "style": "plain",
-     "depth": 0.03,
-     "head": "flat",
-     "surround": {
-      "style": "none"
-     },
-     "inside": "dark"
-    },
-    {
-     "x0": 1.1,
-     "x1": 2.2,
-     "h0": -0.05,
-     "h1": 2.76,
-     "kind": "door",
-     "skin": {
-      "m": "wood_varnished",
+     "wall": {
+      "m": "granite_polished",
       "t": [
        112,
-       54,
-       34
+       58,
+       46
       ]
      },
-     "style": "modern dark glass door, two leaves, fanlight, no bell",
-     "depth": 0.05,
-     "head": "flat",
-     "surround": {
-      "style": "none"
+     "ceiling": {
+      "style": "flat",
+      "h": 2.95,
+      "skin": {
+       "m": "panel",
+       "t": [
+        120,
+        112,
+        104
+       ]
+      }
      },
-     "inside": "dark",
-     "leaves": 2,
-     "fanlight": 0.65
-    },
-    {
-     "x0": 2.75,
-     "x1": 6.0,
-     "h0": -0.05,
-     "h1": 2.76,
-     "kind": "roller",
-     "skin": {
-      "m": "metal_painted",
-      "t": [
-       188,
-       188,
-       184
+     "back": {
+      "skin": {
+       "m": "granite_polished",
+       "t": [
+        112,
+        58,
+        46
+       ]
+      },
+      "bands": [
+       {
+        "x0": 2.25,
+        "x1": 6.2,
+        "h0": 0.08,
+        "h1": 2.95,
+        "skin": {
+         "m": "metal_brushed",
+         "t": [
+          150,
+          150,
+          146
+         ]
+        },
+        "out": 0.01
+       }
+      ],
+      "ground": [
+       {
+        "x0": 1.1,
+        "x1": 2.2,
+        "h0": 0.08,
+        "h1": 2.7,
+        "kind": "door",
+        "skin": {
+         "m": "wood_varnished",
+         "t": [
+          112,
+          54,
+          34
+         ]
+        },
+        "style": "varnished wood door, two leaves, large panes, fanlight, no bell",
+        "depth": 0.05,
+        "head": "flat",
+        "surround": {
+         "style": "none"
+        },
+        "inside": "dark",
+        "leaves": 2,
+        "fanlight": 0.5
+       },
+       {
+        "x0": 2.75,
+        "x1": 6.0,
+        "h0": 0.08,
+        "h1": 2.78,
+        "kind": "roller",
+        "skin": {
+         "m": "metal_painted",
+         "t": [
+          188,
+          188,
+          184
+         ]
+        },
+        "style": "closed shutter, perforated",
+        "depth": 0.06,
+        "head": "flat",
+        "surround": {
+         "style": "none"
+        },
+        "inside": "dark"
+       }
       ]
      },
-     "style": "closed shutter, perforated",
-     "depth": 0.4,
-     "head": "flat",
-     "surround": {
-      "style": "none"
-     },
-     "inside": "dark"
+     "right": {
+      "skin": {
+       "m": "granite_polished",
+       "t": [
+        112,
+        58,
+        46
+       ]
+      },
+      "bands": [
+       {
+        "x0": 0,
+        "x1": 0.8,
+        "h0": 0.08,
+        "h1": 2.95,
+        "skin": {
+         "m": "metal_brushed",
+         "t": [
+          150,
+          150,
+          146
+         ]
+        },
+        "out": 0.01
+       }
+      ],
+      "extras": [
+       {
+        "type": "sign",
+        "x0": 0.12,
+        "x1": 0.72,
+        "h0": 0.35,
+        "h1": 2.2,
+        "out": 0.05,
+        "text": "",
+        "board": [
+         232,
+         232,
+         228
+        ],
+        "ink": [
+         60,
+         58,
+         56
+        ],
+        "font": "sans"
+       },
+       {
+        "type": "sign",
+        "x0": 0.36,
+        "x1": 0.48,
+        "h0": 1.93,
+        "h1": 2.08,
+        "out": 0.056,
+        "text": "A",
+        "board": null,
+        "ink": [
+         60,
+         58,
+         56
+        ],
+        "font": "serif"
+       }
+      ]
+     }
     }
    ],
    "extras": [
@@ -2659,592 +2760,6 @@
       ],
       "wear": 0.55
      }
-    },
-    {
-     "x0": 1.05,
-     "x1": 1.164,
-     "h0": 2.45,
-     "h1": 2.479,
-     "type": "flag",
-     "out": 1.8,
-     "style": "hung",
-     "skin": {
-      "m": "granite_polished",
-      "t": [
-       92,
-       54,
-       46
-      ]
-     }
-    },
-    {
-     "x0": 6.086,
-     "x1": 6.2,
-     "h0": 2.45,
-     "h1": 2.479,
-     "type": "flag",
-     "out": 1.8,
-     "style": "hung",
-     "skin": {
-      "m": "granite_polished",
-      "t": [
-       92,
-       54,
-       46
-      ]
-     }
-    },
-    {
-     "x0": 1.05,
-     "x1": 1.198,
-     "h0": 2.477,
-     "h1": 2.506,
-     "type": "flag",
-     "out": 1.8,
-     "style": "hung",
-     "skin": {
-      "m": "granite_polished",
-      "t": [
-       92,
-       54,
-       46
-      ]
-     }
-    },
-    {
-     "x0": 6.053,
-     "x1": 6.2,
-     "h0": 2.477,
-     "h1": 2.506,
-     "type": "flag",
-     "out": 1.8,
-     "style": "hung",
-     "skin": {
-      "m": "granite_polished",
-      "t": [
-       92,
-       54,
-       46
-      ]
-     }
-    },
-    {
-     "x0": 1.05,
-     "x1": 1.231,
-     "h0": 2.504,
-     "h1": 2.533,
-     "type": "flag",
-     "out": 1.8,
-     "style": "hung",
-     "skin": {
-      "m": "granite_polished",
-      "t": [
-       92,
-       54,
-       46
-      ]
-     }
-    },
-    {
-     "x0": 6.019,
-     "x1": 6.2,
-     "h0": 2.504,
-     "h1": 2.533,
-     "type": "flag",
-     "out": 1.8,
-     "style": "hung",
-     "skin": {
-      "m": "granite_polished",
-      "t": [
-       92,
-       54,
-       46
-      ]
-     }
-    },
-    {
-     "x0": 1.05,
-     "x1": 1.265,
-     "h0": 2.531,
-     "h1": 2.56,
-     "type": "flag",
-     "out": 1.8,
-     "style": "hung",
-     "skin": {
-      "m": "granite_polished",
-      "t": [
-       92,
-       54,
-       46
-      ]
-     }
-    },
-    {
-     "x0": 5.985,
-     "x1": 6.2,
-     "h0": 2.531,
-     "h1": 2.56,
-     "type": "flag",
-     "out": 1.8,
-     "style": "hung",
-     "skin": {
-      "m": "granite_polished",
-      "t": [
-       92,
-       54,
-       46
-      ]
-     }
-    },
-    {
-     "x0": 1.05,
-     "x1": 1.299,
-     "h0": 2.558,
-     "h1": 2.587,
-     "type": "flag",
-     "out": 1.8,
-     "style": "hung",
-     "skin": {
-      "m": "granite_polished",
-      "t": [
-       92,
-       54,
-       46
-      ]
-     }
-    },
-    {
-     "x0": 5.951,
-     "x1": 6.2,
-     "h0": 2.558,
-     "h1": 2.587,
-     "type": "flag",
-     "out": 1.8,
-     "style": "hung",
-     "skin": {
-      "m": "granite_polished",
-      "t": [
-       92,
-       54,
-       46
-      ]
-     }
-    },
-    {
-     "x0": 1.05,
-     "x1": 1.333,
-     "h0": 2.585,
-     "h1": 2.614,
-     "type": "flag",
-     "out": 1.8,
-     "style": "hung",
-     "skin": {
-      "m": "granite_polished",
-      "t": [
-       92,
-       54,
-       46
-      ]
-     }
-    },
-    {
-     "x0": 5.918,
-     "x1": 6.2,
-     "h0": 2.585,
-     "h1": 2.614,
-     "type": "flag",
-     "out": 1.8,
-     "style": "hung",
-     "skin": {
-      "m": "granite_polished",
-      "t": [
-       92,
-       54,
-       46
-      ]
-     }
-    },
-    {
-     "x0": 1.05,
-     "x1": 1.366,
-     "h0": 2.612,
-     "h1": 2.641,
-     "type": "flag",
-     "out": 1.8,
-     "style": "hung",
-     "skin": {
-      "m": "granite_polished",
-      "t": [
-       92,
-       54,
-       46
-      ]
-     }
-    },
-    {
-     "x0": 5.884,
-     "x1": 6.2,
-     "h0": 2.612,
-     "h1": 2.641,
-     "type": "flag",
-     "out": 1.8,
-     "style": "hung",
-     "skin": {
-      "m": "granite_polished",
-      "t": [
-       92,
-       54,
-       46
-      ]
-     }
-    },
-    {
-     "x0": 1.05,
-     "x1": 1.4,
-     "h0": 2.639,
-     "h1": 2.668,
-     "type": "flag",
-     "out": 1.8,
-     "style": "hung",
-     "skin": {
-      "m": "granite_polished",
-      "t": [
-       92,
-       54,
-       46
-      ]
-     }
-    },
-    {
-     "x0": 5.85,
-     "x1": 6.2,
-     "h0": 2.639,
-     "h1": 2.668,
-     "type": "flag",
-     "out": 1.8,
-     "style": "hung",
-     "skin": {
-      "m": "granite_polished",
-      "t": [
-       92,
-       54,
-       46
-      ]
-     }
-    },
-    {
-     "x0": 1.05,
-     "x1": 1.434,
-     "h0": 2.666,
-     "h1": 2.695,
-     "type": "flag",
-     "out": 1.8,
-     "style": "hung",
-     "skin": {
-      "m": "granite_polished",
-      "t": [
-       92,
-       54,
-       46
-      ]
-     }
-    },
-    {
-     "x0": 5.816,
-     "x1": 6.2,
-     "h0": 2.666,
-     "h1": 2.695,
-     "type": "flag",
-     "out": 1.8,
-     "style": "hung",
-     "skin": {
-      "m": "granite_polished",
-      "t": [
-       92,
-       54,
-       46
-      ]
-     }
-    },
-    {
-     "x0": 1.05,
-     "x1": 1.468,
-     "h0": 2.693,
-     "h1": 2.722,
-     "type": "flag",
-     "out": 1.8,
-     "style": "hung",
-     "skin": {
-      "m": "granite_polished",
-      "t": [
-       92,
-       54,
-       46
-      ]
-     }
-    },
-    {
-     "x0": 5.782,
-     "x1": 6.2,
-     "h0": 2.693,
-     "h1": 2.722,
-     "type": "flag",
-     "out": 1.8,
-     "style": "hung",
-     "skin": {
-      "m": "granite_polished",
-      "t": [
-       92,
-       54,
-       46
-      ]
-     }
-    },
-    {
-     "x0": 1.05,
-     "x1": 1.501,
-     "h0": 2.72,
-     "h1": 2.749,
-     "type": "flag",
-     "out": 1.8,
-     "style": "hung",
-     "skin": {
-      "m": "granite_polished",
-      "t": [
-       92,
-       54,
-       46
-      ]
-     }
-    },
-    {
-     "x0": 5.749,
-     "x1": 6.2,
-     "h0": 2.72,
-     "h1": 2.749,
-     "type": "flag",
-     "out": 1.8,
-     "style": "hung",
-     "skin": {
-      "m": "granite_polished",
-      "t": [
-       92,
-       54,
-       46
-      ]
-     }
-    },
-    {
-     "x0": 1.05,
-     "x1": 1.535,
-     "h0": 2.747,
-     "h1": 2.776,
-     "type": "flag",
-     "out": 1.8,
-     "style": "hung",
-     "skin": {
-      "m": "granite_polished",
-      "t": [
-       92,
-       54,
-       46
-      ]
-     }
-    },
-    {
-     "x0": 5.715,
-     "x1": 6.2,
-     "h0": 2.747,
-     "h1": 2.776,
-     "type": "flag",
-     "out": 1.8,
-     "style": "hung",
-     "skin": {
-      "m": "granite_polished",
-      "t": [
-       92,
-       54,
-       46
-      ]
-     }
-    },
-    {
-     "x0": 1.05,
-     "x1": 1.569,
-     "h0": 2.774,
-     "h1": 2.803,
-     "type": "flag",
-     "out": 0.0,
-     "style": "hung",
-     "skin": {
-      "m": "granite_polished",
-      "t": [
-       92,
-       54,
-       46
-      ]
-     }
-    },
-    {
-     "x0": 5.681,
-     "x1": 6.2,
-     "h0": 2.774,
-     "h1": 2.803,
-     "type": "flag",
-     "out": 0.0,
-     "style": "hung",
-     "skin": {
-      "m": "granite_polished",
-      "t": [
-       92,
-       54,
-       46
-      ]
-     }
-    },
-    {
-     "x0": 1.05,
-     "x1": 1.603,
-     "h0": 2.801,
-     "h1": 2.83,
-     "type": "flag",
-     "out": 0.0,
-     "style": "hung",
-     "skin": {
-      "m": "granite_polished",
-      "t": [
-       92,
-       54,
-       46
-      ]
-     }
-    },
-    {
-     "x0": 5.647,
-     "x1": 6.2,
-     "h0": 2.801,
-     "h1": 2.83,
-     "type": "flag",
-     "out": 0.0,
-     "style": "hung",
-     "skin": {
-      "m": "granite_polished",
-      "t": [
-       92,
-       54,
-       46
-      ]
-     }
-    },
-    {
-     "x0": 1.05,
-     "x1": 1.636,
-     "h0": 2.828,
-     "h1": 2.857,
-     "type": "flag",
-     "out": 0.0,
-     "style": "hung",
-     "skin": {
-      "m": "granite_polished",
-      "t": [
-       92,
-       54,
-       46
-      ]
-     }
-    },
-    {
-     "x0": 5.614,
-     "x1": 6.2,
-     "h0": 2.828,
-     "h1": 2.857,
-     "type": "flag",
-     "out": 0.0,
-     "style": "hung",
-     "skin": {
-      "m": "granite_polished",
-      "t": [
-       92,
-       54,
-       46
-      ]
-     }
-    },
-    {
-     "x0": 1.05,
-     "x1": 1.67,
-     "h0": 2.855,
-     "h1": 2.884,
-     "type": "flag",
-     "out": 0.0,
-     "style": "hung",
-     "skin": {
-      "m": "granite_polished",
-      "t": [
-       92,
-       54,
-       46
-      ]
-     }
-    },
-    {
-     "x0": 5.58,
-     "x1": 6.2,
-     "h0": 2.855,
-     "h1": 2.884,
-     "type": "flag",
-     "out": 0.0,
-     "style": "hung",
-     "skin": {
-      "m": "granite_polished",
-      "t": [
-       92,
-       54,
-       46
-      ]
-     }
-    },
-    {
-     "x0": 2.22,
-     "x1": 2.72,
-     "h0": -0.1,
-     "h1": 2.76,
-     "type": "sign",
-     "out": 0.04,
-     "text": "",
-     "ink": [
-      255,
-      255,
-      255
-     ],
-     "board": [
-      132,
-      134,
-      132
-     ],
-     "font": "sans"
-    },
-    {
-     "x0": 6.1,
-     "x1": 6.14,
-     "h0": 0.35,
-     "h1": 2.25,
-     "type": "blade_sign",
-     "out": 1.35,
-     "skin": {
-      "m": "panel",
-      "t": [
-       224,
-       222,
-       216
-      ]
-     },
-     "text": "LAS\nAMÉRICAS\n · \n · \n · ",
-     "ink": [
-      60,
-      58,
-      56
-     ]
     },
     {
      "x0": 4.1,
@@ -3349,6 +2864,23 @@
        42
       ]
      }
+    },
+    {
+     "type": "plaque",
+     "x0": 0.3,
+     "x1": 0.85,
+     "h0": 2.55,
+     "h1": 2.68,
+     "out": 0.015,
+     "skin": {
+      "m": "panel",
+      "t": [
+       150,
+       190,
+       70
+      ]
+     },
+     "text": "DESPATX"
     }
    ]
   }

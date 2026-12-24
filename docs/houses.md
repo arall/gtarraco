@@ -66,6 +66,12 @@ A step of less than 0.8 m between two described walls needs no description: it t
 with the same lens: the three longest walls and one of every other side. Look at short walls with `scripts/front_shot.mjs <wall>`.
 Trees and street furniture are missing in the game half on purpose.
 
+**Then in the whole game.** A picture of a wall alone shows neither the `bodies` of the house nor the pavement, and faults between them were approved that way. For every wall on a
+street draw a free view from the pavement, 4 to 8 m before the ground floor, and one aslant along it (`view:` in `scripts/shots.mjs`), and ask of every door and shop: is the real leaf there
+or a flat sheet of wall? Does pavement, step or floor stick through? Does anything stand out that the photograph does not have? `python3 scripts/hidden_doors.py <house>` finds bodies that
+cover openings; a body that reaches the outline takes its corners from `local/city.json` to the centimetre. No shape is faked by piling up things made for something else (flags, posters): report the missing word.
+The reviewer looks at these views too: a house is not approved from pictures of its walls alone.
+
 Look at the new picture after every correction: several of the worst faults of the first zones were made while correcting others.
 Pictures older than the description tell nothing; trees are left out on purpose.
 

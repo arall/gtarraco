@@ -95,7 +95,9 @@ when they differ; a row is one porch. `h0` is its floor. Further fields, all opt
 `"back"`, `"left"`, `"right"`: what stands on those walls, with the lists of a section: `{"skin", "bands", "windows", "ground", "extras", "trims"}`; or `"open"` for no wall there. On the back x is that of the front; on the left wall it runs inward from 0, on the right one from the back outward.
 A corner porch is written whole on one wall with the side towards the other street `"open"`; on that other wall write its arch as a porch with `"deep": 0`. Set `thick` alike on both.
 `{"kind": "porch", "x0": 6.8, "x1": 8.8, "xs": [6.8, 9.35, 11.9], "h0": 0.15, "h1": 3.6, "head": "round", "piers": {"style": "round", "w": 0.4, "capital": "leaves"}, "ceiling": {"style": "beams"}, "back": {"ground": [{"kind": "door", ...}]}}`
-The rider can go in where an opening is 1.2 m wide or more and its floor is within 0.4 m of the street; the paving is cut out there and the floor meets the street by itself. From one porch into the next: a `porch` with `"deep": 0` in the `ground` of `left` or `right`, on both sides of the party wall.
+The rider can go in where an opening is 1.2 m wide or more and its floor is within 0.4 m of the street; the paving is cut out there and the floor meets the street by itself.
+With `"stepped": true` the floor stays level at `h0` and ends in a step over a sloping street: `h0` then lies no lower than the pavement at the higher end of the opening. From one porch into the next: a `porch` with `"deep": 0` in the `ground` of `left` or `right`, on both sides of the party wall.
+Head "chamfered": flat with both upper corners cut off aslant, `rise` metres.
 `"rise"`: height of the curve of a segment or pointed head, for windows and all openings of the ground (else a third or 0.85 of the width).
 
 Shop styles also know "poster" (or "red sale poster"), "picture poster" and "no poster".

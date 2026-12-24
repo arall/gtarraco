@@ -152,7 +152,8 @@ over `blend` metres and its heights follow. `sunk`: how far it lies under the te
 `trees`: `k` species, `at`, `h` height, `low` lowest leaves, `w` width of the crown, `full` share of its leaves, `lean` of the crown; all metres, read on the upright
 plane of each row; the feet on the promenade from their bearings in two or three panoramas. The script keeps every trunk clear of the coping. `rows`: the strip (s0, s1, t0, t1) where they replace the trees of the aerial survey. Species are drawn by `SPECIES` in `src/trees.js`.
 
-The ends of a survey (`ends`) reach only 2.5 m outside, so that one end does not cut a street behind it.
+The ends of a survey (`ends`) reach only 2.5 m outside, so that one end does not cut a street behind it. Sideways they reach as far as their last number, half the width of the street: always give it.
+Without it the end runs on along its line and dissolves whatever other street it meets. When a neighbour is surveyed later, look at the ends of the older surveys beside it.
 
 ## Heights
 The road lies 12 cm (upper town 15) under the old terrain so that the pavements still meet the doors: at the walls the height is the terrain's, to about 1 cm. `makePaving` replaces `ground.top`, so it must run

@@ -70,6 +70,7 @@ npm run dev                                   # port 5199, the scripts count on 
 npm run fronts                                # gathers and checks the descriptions; also runs before dev
 node scripts/house_check.mjs <house> ...      # photograph beside the game, same spot and lens -> local/checks/
 node scripts/front_shot.mjs <wall>            # one wall alone
+python3 scripts/hidden_doors.py [house ...]   # do bodies of a house cover its own doors and windows?
 node scripts/missing_letters.mjs              # goes past every described wall in the whole game: does every sign have its letters?
 node scripts/ride_check.mjs                   # rides the main streets: fps, worst frames with their place, draws and triangles; quiet machine for the fps
 scripts/stable_game.sh                        # after a commit: a second game on 5198 that house_check takes, safe from half edited files in src/

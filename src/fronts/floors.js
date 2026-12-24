@@ -56,7 +56,7 @@ const lim = (v, a, b) => Math.min(b, Math.max(a, v)), mix = (a, b, t) => a + (b 
 /** Height of the floor of a porch over the foot of its wall: level with the street at its openings, its own height at the back. */
 export function floorOf({ g, at, F, T, X0, X1, deep, face = 0 }, street) {
   const back = face - T, o1 = back - deep, right = g.right === 'open', left = g.left === 'open';
-  const ends = at.flatMap((k) => [k.x0, k.x1]).map((x) => streetAt(street, x, face + 0.3)), joins = ends.every((h) => h !== null && Math.abs(h - F) < 0.5), D = (x, o) => (joins ? streetAt(street, x, o) - F + 0.004 : 0);
+  const ends = at.flatMap((k) => [k.x0, k.x1]).map((x) => streetAt(street, x, face + 0.3)), joins = !g.stepped && ends.every((h) => h !== null && Math.abs(h - F) < 0.5), D = (x, o) => (joins ? streetAt(street, x, o) - F + 0.004 : 0);
   const height = (x, o) => {
     if (!joins) return F;
     const df = D(x, face + 0.3); if (o >= back - 1e-4) return F + df;

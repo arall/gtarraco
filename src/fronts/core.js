@@ -203,6 +203,7 @@ export class Front {
 export function opening({ x0, x1, h0, h1, head = 'flat', rise: high }, n = 12) {
   const m = (x0 + x1) / 2, w = (x1 - x0) / 2, out = [[x1, h0]];
   if (head === 'flat' || h1 - h0 < w * 0.4) out.push([x1, h1], [x0, h1]);
+  else if (head === 'chamfered') { const c = Math.min(high || w * 0.2, w * 0.9, (h1 - h0) * 0.5); out.push([x1, h1 - c], [x1 - c, h1], [x0 + c, h1], [x0, h1 - c]); }
   else if (head === 'pointed') {
     const rise = Math.min(Math.max(w * 1.01, high || w * 1.7), (h1 - h0) * 0.8), c = (rise * rise - w * w) / (2 * w), R = w + c, end = Math.acos(c / R), s = h1 - rise;
     for (let i = 0; i <= n / 2; i++) out.push([m - c + R * Math.cos(end * i / (n / 2)), s + R * Math.sin(end * i / (n / 2))]);

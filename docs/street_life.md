@@ -29,7 +29,7 @@ Read it from photographs with a free licence and add them to the list below. Nev
 Look at people with `people.html?n=24&seed=1&v=1.3`, or `PAGE=people node scripts/car_shot.mjs out.png "n=12&away=7"`.
 
 **Parked cars:** `python3 scripts/parking.py`, then `node scripts/parking_fit.mjs` (needs `npm run dev`): it moves cars off the pavements of the surveyed streets, whose
-kerbs are not those of the map, and leaves out places with no room. Run both before the lanes when streets or paving change.
+kerbs are not those of the map, leaves out places with no room, and then draws every car along a kerb up to it, 3 cm off and turned with it, whatever its width. Look at the street from above afterwards. Run both before the lanes when streets or paving change.
 
 **The lanes:** `python3 scripts/roads.py` reads them from OpenStreetMap, then `node scripts/lanes.mjs` (needs `npm run dev`) moves them off kerbs, parked cars and posts,
 leaves out those with no room, and works out the turns. Run both again when streets, paving or parking change. `?notraffic` starts the game without moving cars.
@@ -43,7 +43,7 @@ A light less than 7 m behind a junction is left out: those before the junction s
 ## Measured and guessed
 - Read: town, model and year of every car (DGT, 31-12-2025, CC BY 4.0). Measures of the models are from memory; the wheelbase was compared
   with the register, which has none for nine of the older ones.
-- Guessed: how much old cars are driven (`USE` in `fleet.py`), much of the colours, the distance from the kerb.
+- Guessed: how much old cars are driven (`USE` in `fleet.py`), much of the colours.
 - The catalogue covers 23 % of the cars of the town. The others are not shown at all.
 
 - People, read: age and sex (Idescat, 1-1-2025). Clothes: counted by eye on about 100 adults in the panoramas of the ICGC, all in July, so it is

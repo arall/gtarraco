@@ -32,9 +32,9 @@ export class Cars {
     this.round = wheelMaterial(); this.wheels = {};
     /** Any car as they are met here. */
     this.some = (dice) => { const name = pick(often, dice()), year = +pick(Object.entries(fleet.cars[name].years), dice()); return { name, year, colour: colour(colours, year, dice(), dice()), code: plate(year, dice(), dice()) }; };
-    this.all = parking.map(([x, z, yaw]) => {
-      const name = pick(often, chance(x, z, 1)), year = +pick(Object.entries(fleet.cars[name].years), chance(x, z, 2));
-      return this.stand({ name, year, colour: colour(colours, year, chance(x, z, 3), chance(x, z, 4)), code: plate(year, chance(x, z, 5), chance(x, z, 6)), x, z, yaw });
+    this.all = parking.map(([x, z, yaw, side = 0]) => {
+      const name = pick(often, chance(x, z, 1)), nearer = side * (0.9 - catalogue[name].size[1] / 2), year = +pick(Object.entries(fleet.cars[name].years), chance(x, z, 2));
+      return this.stand({ name, year, colour: colour(colours, year, chance(x, z, 3), chance(x, z, 4)), code: plate(year, chance(x, z, 5), chance(x, z, 6)), x: x + nearer * Math.cos(yaw), z: z - nearer * Math.sin(yaw), yaw });
     });
     for (const [name, entry] of Object.entries(catalogue)) {
       const k = this.kinds[name] = kind(entry), m = k.mesh = new THREE.InstancedMesh(k.body, k.material, 24);

@@ -1,0 +1,116 @@
+{
+ "wall": "c3130108CF5533A_4",
+ "note": "Bare side over the empty plot: thin tan brick with the edge of the front render at the corner and paler render on the rooms of the roof. Seen only in gaps between trees above 9 m; below that guessed. Tops by the LiDAR.",
+ "sections": [
+  {
+   "x0": 0,
+   "x1": 0.95,
+   "top": 14.3,
+   "skin": {
+    "m": "brick_thin",
+    "t": [
+     214,
+     194,
+     164
+    ],
+    "wear": 0.4
+   },
+   "bands": [
+    {
+     "x0": 0,
+     "x1": 0.2,
+     "h0": -1.5,
+     "h1": 14.3,
+     "skin": {
+      "m": "stucco_old",
+      "t": [
+       206,
+       176,
+       132
+      ],
+      "wear": 0.4
+     },
+     "out": 0.008
+    }
+   ]
+  },
+  {
+   "x0": 0.95,
+   "x1": 3.519,
+   "top": 14.0,
+   "skin": {
+    "m": "brick_thin",
+    "t": [
+     214,
+     194,
+     164
+    ],
+    "wear": 0.4
+   }
+  },
+  {
+   "x0": 3.519,
+   "x1": 7.534,
+   "top": 16.16,
+   "skin": {
+    "m": "brick_thin",
+    "t": [
+     214,
+     194,
+     164
+    ],
+    "wear": 0.4
+   },
+   "bands": [
+    {
+     "x0": 3.519,
+     "x1": 7.534,
+     "h0": 13.6,
+     "h1": 16.16,
+     "skin": {
+      "m": "stucco_old",
+      "t": [
+       222,
+       208,
+       178
+      ],
+      "wear": 0.4
+     },
+     "out": 0.01
+    }
+   ]
+  },
+  {
+   "x0": 7.534,
+   "x1": 12.097,
+   "top": 15.41,
+   "skin": {
+    "m": "brick_thin",
+    "t": [
+     214,
+     194,
+     164
+    ],
+    "wear": 0.4
+   },
+   "bands": [
+    {
+     "x0": 7.534,
+     "x1": 12.097,
+     "h0": 13.6,
+     "h1": 15.41,
+     "skin": {
+      "m": "stucco_old",
+      "t": [
+       222,
+       208,
+       178
+      ],
+      "wear": 0.4
+     },
+     "out": 0.01
+    }
+   ]
+  }
+ ]
+}

@@ -51,8 +51,23 @@ export class Patch {
     for (const [list, on] of [[this.seen, seen], [this.cast, cast]]) for (const c of list) { c.show(i, on); c.mesh.visible = c.out.size < c.cuts.length - 1; }
   }
 
+  /** Wall `i` by itself, for the time it takes to change; it borrows the points of the whole. */
+  piece(i) {
+    const group = new THREE.Group();
+    for (const { all, cuts, mesh: { geometry, material, renderOrder } } of this.seen) {
+      if (cuts[i + 1] === cuts[i]) continue;
+      const g = new THREE.BufferGeometry(); Object.assign(g.attributes, geometry.attributes); g.boundingSphere = geometry.boundingSphere;
+      g.setIndex(new THREE.BufferAttribute(all.slice(cuts[i], cuts[i + 1]), 1));
+      const m = new THREE.Mesh(g, material); m.receiveShadow = true; m.renderOrder = renderOrder; group.add(m);
+    }
+    return group;
+  }
+
   free(letters) { letters?.free(this.held); this.group.traverse((m) => m.geometry?.dispose()); }
 }
+
+/** Takes down a piece, but not the points it borrowed. */
+export function dropPiece(group) { group.removeFromParent(); for (const { geometry: g } of group.children) { g.attributes = {}; g.dispose(); } }
 
 /** Walls so far away that a window is a dot: nothing but their colours, darker by the share of their glass. */
 export function flat(walls, materials, apart) {

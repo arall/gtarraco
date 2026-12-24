@@ -2,6 +2,7 @@ import { noPhoto } from './facades.js';
 import * as THREE from 'three';
 import { isOldTown } from './buildings.js';
 import { StreetFronts } from './fronts/street.js';
+import { meshes } from './fronts/fade.js';
 import { ALL } from './sight.js';
 import { S, glassMaterial, houseMaterial, photoMaterial, railMaterial, railRow, lettering } from './surfaces.js';
 
@@ -218,7 +219,7 @@ export class Relief {
     let next = null;
     for (const t of this.tiles.values()) {
       const d = Math.hypot(t.x - x, t.z - z);
-      if (t.near && d > DROP) { t.near.traverse((m) => m.geometry?.dispose()); this.group.remove(t.near); this.changed?.(null, t.near); t.near = null; t.far.visible = true; }
+      if (t.near && d > DROP) { const { near } = t; this.settle(t); t.near = null; t.far.visible = true; this.fade(t, t.far, near, () => { near.traverse((m) => m.geometry?.dispose()); this.group.remove(near); this.changed?.(null, near); }); }
       if (!t.near && d < NEAR && (!next || d < next.d)) next = { t, d };
     }
     if (this.work && Math.hypot(this.work.t.x - x, this.work.t.z - z) > DROP) this.work = null;
@@ -229,10 +230,21 @@ export class Relief {
     do step = steps.next(); while (!step.done && performance.now() < end);
     if (!step.done) return true;
     this.work = null;
-    t.near = step.value; t.far.visible = false;
+    this.settle(t);
+    t.near = step.value;
     this.group.add(t.near);
     this.changed?.(t.near, null);
+    this.fade(t, t.near, t.far, () => { t.far.visible = false; });
     return true;
+  }
+
+  settle(t) { if (t.fade) this.fronts.fades.end(t.fade); }
+
+  /** Only what comes throws shadows meanwhile. */
+  fade(t, come, gone, done) {
+    const list = meshes(gone), cast = list.filter((m) => m.castShadow);
+    for (const m of cast) m.castShadow = false;
+    t.fade = this.fronts.fades.start(meshes(come), list, () => { t.fade = null; for (const m of cast) m.castShadow = true; done(); });
   }
 
   /** The panes mirror the street as it stands around the rider: one side of it a frame, the first time all at once. */
@@ -246,6 +258,7 @@ export class Relief {
     const { eye, cube } = this, glasses = [this.materials.glass, this.fronts.materials.glass], back = renderer.getRenderTarget();
     if (!this.side) { this.side = 0; this.seen = [x, z]; this.mirrors?.(x, z); eye.position.set(x, y + 6, z); eye.updateMatrixWorld(); }
     if (this.side < 6) {
+      glasses.push(...glasses.flatMap((m) => [...this.fronts.fades.copies(m)]));
       for (const m of glasses) m.visible = false;
       do { renderer.setRenderTarget(cube, this.side); renderer.render(scene, eye.children[this.side++]); } while (!this.mirror && this.side < 6);
       for (const m of glasses) m.visible = true;

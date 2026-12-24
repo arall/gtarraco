@@ -26,7 +26,7 @@ default), Spanish and English: add every text to `src/i18n.js`, or `src/jokes.js
 | `src/i18n.js`, `src/jokes.js` | the words of the screen and of the loading, in three languages |
 | `src/buildings.js`, `src/roofs.js`, `src/terraces.js` | bodies, tiled roofs and flat roofs of the houses |
 | `src/sight.js`, `src/shade.js`, `src/fronts/worker.js` | speed: skips what houses hide, redraws shadows only when needed, builds near fronts in a worker |
-| `src/fronts/` | houses described one by one: `core.js` (frame, primitives, walls), `openings.js`, `ground.js`, `trims.js`, `materials.js`, `street.js` (near and far versions) |
+| `src/fronts/` | houses described one by one: `core.js` (frame, primitives, walls), `openings.js`, `ground.js`, `trims.js`, `materials.js`, `street.js` (near and far versions), `fade.js` (one gives way to the other dot by dot) |
 | `src/relief.js` | fronts made by rule for the rest of the centre |
 | `src/facades.js` | the oldest system, photographs on walls; also loads the data of `local/` |
 | `src/paving.js` | real paving of the surveyed stretches; `src/ground.js` is the terrain elsewhere |

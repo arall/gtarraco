@@ -609,6 +609,7 @@ await relief?.fronts.ready();
 frame(0);
 relief?.reflect(renderer, scene, me.x, me.y, me.z);
 cathedral.userData.warm(renderer);
+relief?.fronts.fades.warm(renderer, scene, relief.group);
 let last = performance.now();
 renderer.setAnimationLoop((now) => {
   const dt = Math.min(0.05, (now - last) / 1000);

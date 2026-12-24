@@ -2,7 +2,8 @@ import { Letters, assemble, loadParts } from './core.js';
 import { createMaterials } from './materials.js';
 import { streetOf } from './floors.js';
 import { make } from './make.js';
-import { Patch, flat } from './tiles.js';
+import { Patch, dropPiece, flat } from './tiles.js';
+import { Fades, meshes } from './fade.js';
 
 const NEAR = 60, DROP = 80, CLOSE = 24, LEAVE = 32, AT_ONCE = 2, REST = 3;
 /** Far fronts stand in tiles of TILE metres as far as REACH; beyond LOSE they are flat, in lots of LOT metres. */
@@ -17,7 +18,7 @@ const away = ({ left: [ax, az], right: [bx, bz] }, x, z) => { const dx = bx - ax
  */
 export class StreetFronts {
   /** `specs` may hold only what the houses need; see make.js for the rest. */
-  constructor(specs) { this.specs = specs; this.all = []; this.tiles = new Map(); this.asked = 0; this.made = []; this.come = []; this.rest = 0; }
+  constructor(specs) { this.specs = specs; this.all = []; this.tiles = new Map(); this.asked = 0; this.made = []; this.come = []; this.rest = 0; this.fades = new Fades(); }
 
   has(key) { return key in this.specs; }
 
@@ -67,9 +68,15 @@ export class StreetFronts {
   /** Which version of a wall is to be seen. */
   dress(f) {
     const far = f.tile.far && !f.tile.none.has(f.place);
-    f.flat.show(f.nth, !far && !f.near, !far && (!f.near || f.mid));
-    if (f.tile.far) f.tile.far.show(f.place, !f.near, !f.near || (this.apart && f.mid));
+    f.flat.show(f.nth, !far && !f.near && !f.coming, !far && (!f.near || f.mid));
+    if (f.tile.far) f.tile.far.show(f.place, !f.near && !f.coming, !f.near || (this.apart && f.mid));
   }
+
+  /** The far version of a wall by itself. */
+  piece(f) { const { far, none } = f.tile, p = far && !none.has(f.place) ? far.piece(f.place) : f.flat.piece(f.nth); this.group.add(p); return p; }
+
+  /** Ends at once what is changing on a wall. */
+  settle(f) { if (f.fade) this.fades.end(f.fade); }
 
   /** Puts up a tile of far fronts. */
   stand(t, made) {
@@ -78,7 +85,7 @@ export class StreetFronts {
     this.changed?.(t.far.group, null, Math.hypot(t.x - this.x, t.z - this.z) > 150);
   }
 
-  leave(t) { const { far } = t; t.far = null; for (const f of t.walls) this.dress(f); this.group.remove(far.group); this.changed?.(null, far.group); far.free(this.letters); }
+  leave(t) { for (const f of t.walls) this.settle(f); const { far } = t; t.far = null; for (const f of t.walls) this.dress(f); this.group.remove(far.group); this.changed?.(null, far.group); far.free(this.letters); }
 
   /** Orders the tiles round a place before the ride begins. */
   async ahead(x, z) {
@@ -89,28 +96,46 @@ export class StreetFronts {
   /** They stand when the first picture is drawn. */
   async ready() { await this.begun; await Promise.all(this.first || []); while (this.come.length) { const { t, made } = this.come.shift(); this.stand(t, made); } }
 
-  drop(f) { this.letters.free(f.near.userData.words); f.near.traverse((m) => m.geometry?.dispose()); this.group.remove(f.near); this.changed?.(null, f.near); f.near = null; }
+  /** Takes the near version out of what is looked after; it is still in the picture, but throws no shadow. Tells whether it was in sight. */
+  loosen(f) { const old = f.near, list = meshes(old), seen = list.some((m) => m.layers.mask & 1); this.changed?.(null, old); for (const m of list) m.layers.set(0); f.near = null; return seen; }
 
-  /** The version that was there stays until the other one takes its place. */
+  clear(near) { this.letters.free(near.userData.words); near.traverse((m) => m.geometry?.dispose()); this.group.remove(near); }
+
+  /** Back to the far version. */
+  drop(f) {
+    this.settle(f);
+    const old = f.near, seen = this.loosen(f);
+    if (!seen) { this.clear(old); this.dress(f); return; }
+    const far = this.piece(f);
+    f.coming = true; this.dress(f);
+    f.fade = this.fades.start(meshes(far), meshes(old), () => { f.fade = null; f.coming = false; this.dress(f); dropPiece(far); this.clear(old); });
+  }
+
+  /** The version that was there stays until the other one has taken its place. */
   show(f, near, mid) {
-    if (f.near) this.drop(f);
+    this.settle(f);
+    const old = f.near, was = old && this.loosen(f);
     f.near = near; f.mid = mid; this.dress(f);
     // Shadows and mirrors are made of the far version, but near by the shadows are the true ones.
     if (this.apart) near.traverse((m) => { m.userData.only = mid ? 1 : 3; });
     this.group.add(near);
     this.fresh = true;
     this.changed?.(near, null);
+    const list = meshes(near);
+    if (!was && !list.some((m) => m.layers.mask & 1)) { if (old) this.clear(old); return; }
+    const gone = old || this.piece(f);
+    f.fade = this.fades.start(list, meshes(gone), () => { f.fade = null; if (old) this.clear(old); else dropPiece(gone); });
   }
 
   /** Puts up at most one front or tile every few frames, those in sight first; tells whether near ones are still to come. */
   update(x, z) {
     let next = null, tile = null;
-    this.fresh = false; this.x = x; this.z = z;
+    this.fresh = false; this.x = x; this.z = z; this.fades.update();
     for (const f of this.all) {
       const d = Math.hypot(f.x - x, f.z - z);
       if (!f.near && d > 200) continue;
       const at = away(f, x, z);
-      if (f.near && d > DROP && at > NEAR) { this.drop(f); this.dress(f); }
+      if (f.near && d > DROP && at > NEAR) this.drop(f);
       const mid = f.near && !f.mid ? at > LEAVE : at > CLOSE;
       if (f.asked || f.failed || (f.near ? f.mid === mid : d > NEAR && at > CLOSE)) continue;
       const wait = at + (f.near && mid ? 2 * NEAR : 0) + (f.near || (f.tile.far || f.flat).seen.some((c) => c.mesh.layers.mask & 1) ? 0 : NEAR);

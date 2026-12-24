@@ -104,7 +104,7 @@ export class Traffic {
       const s = 4 + this.dice() * (q.line.l - 8), { x, z } = q.line.at(s, {}), d = Math.hypot(x - this.where.x, z - this.where.z);
       const way = camera.getWorldDirection(new THREE.Vector3()), ahead = ((x - camera.position.x) * way.x + (z - camera.position.z) * way.z) / (Math.hypot(x - camera.position.x, z - camera.position.z) || 1);
       if (d > REACH || d < 14 || (!first && d < HIDDEN && (ahead > 0.2 || d < 40)) || this.all.some((o) => o !== c && o.lane && Math.hypot(o.x - x, o.z - z) < 13)) continue;
-      if (q.cross.some((k) => Math.abs(k.s - s) < 5) || (q.stop && Math.abs(q.stop[0] - s) < 4)) continue;
+      if (q.cross.some((k) => Math.abs(k.s - s) < 5) || (q.stop && s < q.stop[0] + 4 && s > q.stop[0] - 5 - (q.v * 0.7) ** 2 / (2 * BRAKE))) continue;   // with room to stop at a red light
       Object.assign(c, this.cars.some(this.dice), { lane: q, turn: null, before: null, s, next: this.choose(q), v: q.v * 0.7, eager: 0.88 + this.dice() * 0.2, rolled: 0, steer: 0, stuck: 0, waits: 0, yields: new Set(), holds: new Set(), by: null, dare: 0, past: new Set(), y: undefined });
       this.pose(c, 1);
       return true;

@@ -21,7 +21,6 @@ class Line {
 
 /**
  * Cars that drive on the lanes of public/cars/roads.json near the player. They keep their distance, stop at red lights and for people who cross, and give way.
- * The way such drivers look ahead, plan their speed and are used again elsewhere follows bridge-mind/leonida (MIT, (c) 2026 BridgeMind).
  */
 export class Traffic {
   constructor(ground, cars, { lanes, groups }) {

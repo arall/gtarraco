@@ -51,7 +51,6 @@ A light less than 7 m behind a junction is left out: those before the junction s
 - People, guessed: tones of skin and hair, shares of colours, heights, how age changes clothes, how many are about (`PER` in `crowd.js`).
 - Traffic, read (OpenStreetMap): lanes, directions, lights, give way, forbidden turns. Guessed: speeds where none is given, how long lights last and which change together, how many cars are about (`PER` in `traffic.js`).
 - Guessed: how many seats are taken (`CHAIRS`, `BENCHES`), how often people stop to talk (`TALK`).
-- How drivers look ahead, plan their speed and are used again elsewhere follows [bridge-mind/leonida](https://github.com/bridge-mind/leonida) (MIT, (c) 2026 BridgeMind); written anew, no code taken.
 - The last plate of every year is from memory.
 
 ## Open

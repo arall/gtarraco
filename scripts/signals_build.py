@@ -3,7 +3,7 @@
 usage: signals_build.py      after signals_place.py, signals_views.py and the review by eye; and again after scripts/roads.py with lanes.mjs
 Reads local/signals/posts_reviewed.json and review.json. Numbers below are places in posts_reviewed.json: what the pictures show at each.
 Writes { posts: [{ p: [x, z], k, yaw, low, g, axis, green?, guess?, arms?: [{ p, low, yaw, board? }] }], groups }.
-k: c three lights for cars, w for people on foot, b for bicycles, n seconds left, o a black board behind. yaw: where the front for cars looks (0 = +z).
+k: c three lights for cars, w for people on foot, b for bicycles, n seconds left, o a black board behind, a one amber lamp that blinks. yaw: where the front for cars looks (0 = +z).
 Read: places, heights, kinds. By rule: where they look (the lane beside them), sides of the heads on a post, small repeaters; `guess`: the place too.
 In public/cars/roads.json it sets `stop` of the lanes; a fourth member marks those that the map did not have.
 """
@@ -19,6 +19,8 @@ BOARD = {2, 3, 7, 8, 16, 30, 31, 35, 39, 45, 46, 49, 51, 105, 110, 150, 156, 174
          6, 9, 15, 26, 40, 130, 173, 175, 181}
 GREEN = {22, 23, 128, 129, 130, 183, 184, 222, 223, 241, 248, 249, 278, 279, 280, 284, 331, 332, 344, 360, 362, 369, 372, 373, 377, 391, 395, 397, 407, 408, 411}
 RANK = ['service', 'living_street', 'residential', 'unclassified', 'tertiary', 'secondary', 'primary', 'round']
+# Plaça del General Prim, read one by one in the panoramas: x, z, kind, foot of the lowest head, where its front for cars (or its only lamp) looks
+PRIM = [(-301.35, 364.1, 'cwa', 2.5, (-.23, .97)), (-338.35, 352.95, 'a', 1.9, (.72, .69)), (-327.78, 323.82, 'wa', 1.77, (-.92, -.39))]
 NO_PICTURES = [(1148.7, -213.4)]            # on the map, where no panorama was taken
 
 roads = json.load(open(ROADS))
@@ -92,6 +94,8 @@ for name in ('unio', 'rambla_vella', 'promenade', 'side_streets', 'august'):
         x, z, turn = float(x), float(z), float(turn)
         if all(math.dist((x, z), p['p']) > 5.5 for p in posts.values()):
             posts[len(posts) + 2000] = {'p': [x, z], 'k': 'cw', 'low': 2.2, 'arms': [], 'way': (-math.sin(turn), -math.cos(turn))}
+for x, z, k, low_, look in PRIM:
+    posts[len(posts) + 4000] = {'p': [x, z], 'k': k, 'low': low_, 'arms': [], 'way': (-look[0], -look[1])}
 for x, z in NO_PICTURES:
     lane = lane_near(x, z, 12)
     u = lane[3]

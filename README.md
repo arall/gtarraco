@@ -44,6 +44,8 @@ Green streets were made house by house. Elsewhere the fronts follow rules and ar
 [docs/data.md](docs/data.md) tells how, how much room they take, and on what terms. A check before each commit and in every pull request keeps them out.
 Say in an issue which street you take, so that it is not done twice.
 
+Which AI model describes houses well: [docs/models.md](docs/models.md) compares nine on the same houses, with marks, cost and pictures.
+
 ## Licence
 
 - **Code** (`src/`, `scripts/`, the pages): MIT, see [LICENSE](LICENSE).

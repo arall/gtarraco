@@ -1,0 +1,93 @@
+# Which model describes houses well
+
+A blind test of 24 December 2026: nine models, the same five houses (seven walls), the same brief and photographs.
+**In short: Opus 5.6 first, Sonnet 5.6 close behind. GPT-6.1 Sol is usable when its work is corrected. The cheap models tried here cost
+more in corrections than they save.**
+
+![Every wall by every model](models.jpg)
+
+Rows from the top: `c3433615CF5533C_2`, `c3433616CF5533C_3`, `c3433620CF5533C_3`, `c3634322CF5533D_0`, `c3634322CF5533D_2`,
+`c3634205CF5533D_0`, `c3634205CF5533D_2`. The photographs the models worked from are not shown, because none enter this repository (`docs/data.md`).
+The right edge of the first three walls is cut off in this picture, for all models alike.
+
+## Marks
+From 0 to 10, given by one reviewer who saw 63 unnamed pictures, mixed anew for every wall. Structure counted most.
+
+| Model | Overall | Structure | Detail | Colour | Pass | Small mends | Redo | Without the hidden wall |
+|---|---|---|---|---|---|---|---|---|
+| Claude Opus 5.6 * | **8.3** | 8.7 | 8.1 | 8.0 | 5 | 2 | 0 | 8.5 |
+| Claude Sonnet 5.6 | **7.9** | 8.3 | 7.9 | 7.6 | 3 | 4 | 0 | 7.9 |
+| GPT-6.1 Sol | 7.0 | 7.6 | 6.5 | 6.7 | 1 | 5 | 1 | 7.5 |
+| Kimi K3.1 Pro | 5.8 | 6.4 | 5.4 | 5.9 | 0 | 5 | 2 | 6.7 |
+| GPT-6.1 Terra | 5.7 | 6.4 | 5.0 | 5.9 | 0 | 5 | 2 | 6.2 |
+| DeepSeek V4.1 Flash | 4.3 | 4.5 | 3.9 | 4.8 | 0 | 0 | 7 | 4.9 |
+| Claude Haiku 5.5 | 3.8 | 4.2 | 3.1 | 4.3 | 0 | 0 | 7 | 4.4 |
+| GPT-6 Luna | 3.0 | 2.9 | 2.9 | 3.9 | 0 | 0 | 7 | 3.4 |
+| Gemma 4 31B | 0.1 | 0.1 | 0.1 | 0.7 | 0 | 0 | 7 | 0.0 |
+
+\* Opus had an advantage: its version is the one already approved in the game, which had been through review and corrections. See the limits below.
+
+The hidden wall is `c3634322CF5533D_0`. Most of its photographs show a painted hoarding in front of the house. Kimi, DeepSeek, Haiku and
+Luna modelled the hoarding.
+
+## What it took
+For all five houses together.
+
+| Model | Minutes | Input tokens | Output tokens | Price per million, in / out | Cost by API | Extra prompts to finish |
+|---|---|---|---|---|---|---|
+| Claude Opus 5.6 | - | - | - | 4 $ / 20 $ | - | - |
+| Claude Sonnet 5.6 | 26 | 7.0 M | 136,000 | 2 $ / 10 $ | 2 to 15 $ | 0 |
+| GPT-6.1 Sol | 11 | 5.9 M | 20,000 | 2 $ / 10 $ | 1.30 $ | 0 |
+| Kimi K3.1 Pro | 16 | 12.9 M | 71,000 | 2 $ / 10 $ | 3.79 $ | 0 |
+| GPT-6.1 Terra | 9 | 3.4 M | 10,000 | 1 $ / 5 $ | 0.42 $ | 2 |
+| DeepSeek V4.1 Flash | 24 | 21.2 M | 128,000 | 0.15 $ / 0.60 $ | 0.19 $ | 0 |
+| Claude Haiku 5.5 | 8 | 1.1 M | 46,000 | 0.10 $ / 0.50 $ | 0.03 to 0.13 $ | 1 |
+| GPT-6 Luna | 22 | 9.8 M | 30,000 | 0.10 $ / 0.50 $ | 0.15 $ | 1 |
+| Gemma 4 31B | 7 | 1.7 M | 8,000 | 0.14 $ / 0.40 $ | 0.10 $ | 1 |
+
+- Costs are worked out from list prices of that day, not billed. Input includes what came from the cache. For Claude the cached share was not
+  reported, so the range goes from all cached to none.
+- Opus was not measured on these houses alone. In batches of 13 to 15 houses it took 0.4 to 0.7 M input tokens a house, against 1.4 M for
+  Sonnet and 1.2 M for GPT-6.1 Sol here. Large batches share the reading of the docs, so these are not quite like for like.
+- One of the two extra prompts of Terra was due to an unclear brief. Luna was also told where the plates were, after it had said they were missing.
+
+## Typical faults
+| Model | What to look for |
+|---|---|
+| Opus 5.6 | stains as crude shapes; now and then a sign or awning missing |
+| Sonnet 5.6 | walls too orange, glazed balconies too heavy; went on drawing beyond the two rounds asked for |
+| GPT-6.1 Sol | invents glazing; stone and walls in the wrong tint; signs cut off |
+| Kimi K3.1 Pro | railings and brackets that do not meet the balcony; signs that do not fit |
+| GPT-6.1 Terra | simplifies: blinds all alike, plain shops, no signs |
+| DeepSeek V4.1 Flash | windows where there are balcony doors, tiled eaves that are not there, signs misread. Its report names its own doubts well |
+| Haiku 5.5 | balconies without doors, missing storeys at the top; skipped `true_at.py` |
+| GPT-6 Luna | whole rows of openings missing; balconies without doors |
+| Gemma 4 31B | does not describe the house at all: stubs of two storeys with one or two windows |
+
+## Which to use
+- **Houses:** Opus 5.6 in large batches, or Sonnet 5.6. Both need the usual review.
+- **With an OpenAI subscription only:** GPT-6.1 Sol on plain houses. Check every opening, tint and sign.
+- **Open models:** Kimi K3.1 Pro did best, but needs corrections on every wall and costs more than GPT-6.1 Sol.
+- **Not for houses:** Terra, DeepSeek V4.1 Flash, Haiku, Luna, Gemma. Whether they do well at scripts or text was not tested.
+- **Models without sight** cannot do this work: on that day DeepSeek V4 Pro, GLM-5.3 and gpt-oss, among others.
+- **Free tiers:** do not send them the photographs. They may train on what they are sent, and the photographs of the ICGC are
+  CC BY-NC-ND (`docs/data.md`). With any provider, check that training on your data is switched off.
+
+## Limits of the test
+- Seven walls and one run a model. Differences of less than about one point mean little. In an earlier blind review of three of these models,
+  by another reviewer, the order was the same but the marks were 7.4 (Opus), 7.1 (Sonnet) and 5.3 (GPT-6.1 Sol).
+- The Opus version was not made under the conditions of the test, as said above. Its lead over Sonnet may be smaller than it looks.
+- Sonnet drew five rounds of pictures, not all of them of every wall; the others were held to two.
+- The reviewer was Opus 5.6 itself, without knowing that models were being compared. A liking for its own style cannot be ruled out.
+- All ran in OpenCode with default settings: the Claude and GPT models through a router on subscriptions, the open ones through Ollama Cloud.
+- GPT-6.2 and 6.3 existed but could not be reached.
+
+## Adding a model
+1. Copy the project to a folder outside the repository, without the descriptions, house files, reviews and checks of the five houses:
+   `c3433615CF5533C` (_2), `c3433616CF5533C` (_3), `c3433620CF5533C` (_3), `c3634322CF5533D` (_0, _2), `c3634205CF5533D` (_0, _2).
+   Run `scripts/bundle_fronts.py` there, so that the gathered files do not hold them either.
+2. Give the model `docs/house_brief.md` and those seven walls, tell it to work only in that folder, and allow two rounds of `scripts/house_check.mjs`.
+   If it stops early, one prompt to go on, and note it.
+3. Draw its version and those to compare with in the same version of the game, mix them without names, and give them to a fresh reviewer.
+   Marks of different reviews cannot be compared: put at least Opus and Sonnet in again.
+4. Add the results here, with the date.

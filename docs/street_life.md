@@ -7,7 +7,7 @@ The aim: a game in the real town. What moves in it follows figures of Tarragona 
 | `public/cars/catalogue.json` | the models: name, years, measures, kind of body, and under `look` whatever differs from that body |
 | `public/cars/fleet.json` | how many of each are registered in the town and how often they are met; made by `scripts/fleet.py` from the register of the DGT |
 | `public/cars/colours.json` | share of colours by year, and the paints |
-| `public/cars/parking.json` | where cars stand; made by `scripts/parking.py` from OpenStreetMap |
+| `public/cars/parking.json` | where cars stand; made by `scripts/parking.py` from OpenStreetMap, then `scripts/parking_fit.mjs` |
 | `src/street/car.js` | builds a car from its description; `BODIES` has the kinds of body |
 | `src/street/cars.js` | all cars of the town: which stands where, drawing, taking one and leaving it |
 | `public/cars/roads.json` | the lanes, turns, lights and rights of way; made by `scripts/roads.py`, then `scripts/lanes.mjs` |
@@ -27,6 +27,9 @@ Read it from photographs with a free licence and add them to the list below. Nev
 
 **A new garment:** a line in `scripts/people.mjs`, run it, then its name and share in `wardrobe.json`. Another season is another set of shares.
 Look at people with `people.html?n=24&seed=1&v=1.3`, or `PAGE=people node scripts/car_shot.mjs out.png "n=12&away=7"`.
+
+**Parked cars:** `python3 scripts/parking.py`, then `node scripts/parking_fit.mjs` (needs `npm run dev`): it moves cars off the pavements of the surveyed streets, whose
+kerbs are not those of the map, and leaves out places with no room. Run both before the lanes when streets or paving change.
 
 **The lanes:** `python3 scripts/roads.py` reads them from OpenStreetMap, then `node scripts/lanes.mjs` (needs `npm run dev`) moves them off kerbs, parked cars and posts,
 leaves out those with no room, and works out the turns. Run both again when streets, paving or parking change. `?notraffic` starts the game without moving cars.

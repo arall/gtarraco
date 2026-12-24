@@ -22,7 +22,7 @@ Open **http://localhost:5199**.
 - `W A S D` or arrows: pedal, brake and turn. `Shift`: sprint.
 - `C`: camera. `R`: back to the street. Drag: look round.
 - `E`: get off the bike or on it, into a car or out of it. `B`: call the bike.
-- `F`: fly or land. `WASD` moves (the higher, the faster), `E`/`Q` go up and down.
+- `F`: fly or land. `WASD` moves (the higher, the faster), `Shift` goes up and `Ctrl` down.
 - `G`: opens Street View at the same place, to compare by eye. `N`: tells of a fault: on the public page it opens an issue on GitHub, on your own machine it writes to `local/notes/`.
 - `1` to `8`: places. `#skip` at the end of the address leaves out the opening flight.
 

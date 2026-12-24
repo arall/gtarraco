@@ -5,7 +5,7 @@ const KEY = 'tarragona.language', NAMES = { ca: 'Català', es: 'Español', en: '
 const TEXTS = {
   ca: {
     language: 'Idioma', loading: 'Carregant…',
-    help: 'W/↑ pedalar · S/↓ frenar · A D girar\nMaj esprintar · C càmera · R tornar al carrer\nArrossega per mirar\nF volar o aterrar (E/Q pujar i baixar)\nE baixar o pujar a la bici o a un cotxe · B cridar la bici\nG veure a Street View · N anotar un error',
+    help: 'W/↑ pedalar · S/↓ frenar · A D girar\nMaj esprintar · C càmera · R tornar al carrer\nArrossega per mirar\nF volar o aterrar (Maj pujar, Ctrl baixar)\nE baixar o pujar a la bici o a un cotxe · B cridar la bici\nG veure a Street View · N anotar un error',
     cathedral: 'Catedral', amphitheatre: 'Amfiteatre', beach: 'Platja', high: 'm d\'alçada',
     terrain: 'PNOA, MDT i LiDAR', vehicles: 'Parc de vehicles', population: 'Població',
     facadesOpen: 'Façanes: mesurades a les imatges 3D Carrers de l\'ICGC', facadesPhotos: 'Façanes: © ICGC, CC BY-NC-ND 4.0',
@@ -16,7 +16,7 @@ const TEXTS = {
   },
   es: {
     language: 'Idioma', loading: 'Cargando…',
-    help: 'W/↑ pedalear · S/↓ frenar · A D girar\nMayús esprintar · C cámara · R volver a la calle\nArrastra para mirar\nF volar o aterrizar (E/Q subir y bajar)\nE bajar o subir a la bici o a un coche · B llamar a la bici\nG ver en Street View · N anotar un error',
+    help: 'W/↑ pedalear · S/↓ frenar · A D girar\nMayús esprintar · C cámara · R volver a la calle\nArrastra para mirar\nF volar o aterrizar (Mayús subir, Ctrl bajar)\nE bajar o subir a la bici o a un coche · B llamar a la bici\nG ver en Street View · N anotar un error',
     cathedral: 'Catedral', amphitheatre: 'Anfiteatro', beach: 'Playa', high: 'm de altura',
     terrain: 'PNOA, MDT y LiDAR', vehicles: 'Parque de vehículos', population: 'Población',
     facadesOpen: 'Fachadas: medidas en las imágenes 3D Carrers del ICGC', facadesPhotos: 'Fachadas: © ICGC, CC BY-NC-ND 4.0',
@@ -27,7 +27,7 @@ const TEXTS = {
   },
   en: {
     language: 'Language', loading: 'Loading…',
-    help: 'W/↑ pedal · S/↓ brake · A D steer\nShift sprint · C camera · R back to the street\nDrag to look around\nF fly or land (E/Q up and down)\nE get on or off the bike, or in or out of a car · B call the bike\nG open in Street View · N report a mistake',
+    help: 'W/↑ pedal · S/↓ brake · A D steer\nShift sprint · C camera · R back to the street\nDrag to look around\nF fly or land (Shift up, Ctrl down)\nE get on or off the bike, or in or out of a car · B call the bike\nG open in Street View · N report a mistake',
     cathedral: 'Cathedral', amphitheatre: 'Amphitheatre', beach: 'Beach', high: 'm high',
     terrain: 'PNOA, MDT and LiDAR', vehicles: 'Vehicle fleet', population: 'Population',
     facadesOpen: 'Facades: measured in the 3D Carrers images by ICGC', facadesPhotos: 'Facades: © ICGC, CC BY-NC-ND 4.0',

@@ -17,13 +17,14 @@ try {
   out = await page.evaluate((roads) => {
     const { ground, blocks } = game, HALF = 1.0, MOST = 3.2, D = 0.2, N = Math.round(MOST / D);
     const over = (x, z) => ground.top(x, z) - ground.at(x, z);
+    /** Is one side of an axle here on the pavement and the other not? */
+    const tilted = (x, z, dx, dz) => { const h = [-0.85, 0, 0.85].map((o) => over(x - dz * o, z + dx * o)); return Math.max(...h) - Math.min(...h) > 0.04; };
     /** What is wrong with a car standing here: 0 nothing, 1 a wheel on the pavement, 9 something in the way. */
     const bad = (x, z, dx, dz) => {
       const y = ground.at(x, z);
       if (!ground.inside(x, z, 12) || y < 0) return 9;
       for (const o of [-1, 1]) { const p = { x: x + dx * o, z: z + dz * o }; if (blocks.push(p, HALF, y)) return 9; }
-      const mid = over(x, z), up = Math.max(over(x - dz * 0.85, z + dx * 0.85), over(x + dz * 0.85, z - dx * 0.85), mid) - Math.min(over(x - dz * 0.85, z + dx * 0.85), over(x + dz * 0.85, z - dx * 0.85), mid);
-      return up > 0.07 ? 1 : 0;
+      return [-2, -1.27, 0, 1.27, 2].some((o) => tilted(x + dx * o, z + dz * o, dx, dz)) ? 1 : 0;
     };
     const way = (p, i) => { const a = p[Math.max(0, i - 1)], b = p[Math.min(p.length - 1, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [(b[0] - a[0]) / l, (b[1] - a[1]) / l]; };
     let moved = 0;

@@ -410,10 +410,10 @@ function land() {
 
 function soar(dt) {
   me.yaw += ((down('ArrowLeft') ? 1 : 0) - (down('ArrowRight') ? 1 : 0)) * 1.6 * dt;
-  const on = (down('KeyW', 'ArrowUp') ? 1 : 0) - (down('KeyS', 'ArrowDown') ? 1 : 0), side = (down('KeyD') ? 1 : 0) - (down('KeyA') ? 1 : 0), up = (down('KeyE', 'Space') ? 1 : 0) - (down('KeyQ') ? 1 : 0);
+  const on = (down('KeyW', 'ArrowUp') ? 1 : 0) - (down('KeyS', 'ArrowDown') ? 1 : 0), side = (down('KeyD') ? 1 : 0) - (down('KeyA') ? 1 : 0), up = (down('ShiftLeft', 'ShiftRight') ? 1 : 0) - (down('ControlLeft', 'ControlRight') ? 1 : 0);
   if (up) fly.rise = 0;
   // The higher, the faster: slow beside a roof, quick over the town.
-  const speed = Math.min(160, 7 + 0.55 * (fly.y - me.y)) * (down('ShiftLeft', 'ShiftRight') ? 3 : 1) / Math.max(1, Math.hypot(on, side)), s = Math.sin(me.yaw), c = Math.cos(me.yaw), k = Math.min(1, dt * 6);
+  const speed = Math.min(160, 7 + 0.55 * (fly.y - me.y)) / Math.max(1, Math.hypot(on, side)), s = Math.sin(me.yaw), c = Math.cos(me.yaw), k = Math.min(1, dt * 6);
   fly.vx += ((-s * on + c * side) * speed - fly.vx) * k;
   fly.vz += ((-c * on - s * side) * speed - fly.vz) * k;
   fly.vy += ((up ? up * speed * 0.7 : Math.min(18, fly.rise * 2)) - fly.vy) * k;
@@ -506,6 +506,8 @@ PLACES.forEach((p, i) => {
 });
 
 addEventListener('keydown', (e) => {
+  // Control goes down while flying, so what it does in the browser together with the keys that steer is held back
+  if (fly.on && e.ctrlKey && !e.metaKey && !e.altKey && /^(Control|Arrow|Key[WASD]$)/.test(e.code)) { e.preventDefault(); keys.add(e.code); return; }
   if (e.metaKey || e.ctrlKey || e.altKey) return;
   if (/^(Arrow|Space)/.test(e.code)) e.preventDefault();
   if (e.repeat) return;
@@ -527,6 +529,9 @@ addEventListener('keydown', (e) => {
   if (n && PLACES[n[1] - 1]) { go(PLACES[n[1] - 1]); intro = 1; }
 });
 addEventListener('keyup', (e) => keys.delete(e.code));
+// Ctrl+W closes the tab on Windows and Linux and cannot be held back: the browser asks first.
+addEventListener('beforeunload', (e) => { if (fly.on && down('ControlLeft', 'ControlRight')) e.preventDefault(); });
+addEventListener('contextmenu', (e) => { if (fly.on) e.preventDefault(); });   // Control and a click on a Mac
 addEventListener('blur', () => { keys.clear(); touch.on = look.held = false; });
 const view = $('#view');
 view.addEventListener('pointerdown', (e) => {

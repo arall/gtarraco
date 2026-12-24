@@ -1,4 +1,4 @@
-"""Where cars stand parked along the streets: writes public/cars/parking.json, a list of [x, z, yaw] in the frame of the game.
+"""Where cars stand parked along the streets: writes public/cars/parking.json, a list of [x, z, yaw] in the frame of the game. Then run scripts/parking_fit.mjs.
 
 python3 scripts/parking.py [folder with map*.osm, else data]
 

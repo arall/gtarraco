@@ -97,6 +97,22 @@ for refs, t in ways.values():
                     spots.append((round(px, 2), round(pz, 2), round(yaw % (2 * math.pi), 3)))
             along += l
 spots = [s for s in spots if -1250 < s[0] < 1250 and -950 < s[1] < 950]
+# Seen otherwise in the panoramas: strips [from, to, half width] where the map has parking and the street has none (Carrer Unio: posts along the west kerb, Rambla to Reding).
+BARE = [((-170, 113), (-243.5, 221.4), 1.5)]
+def by(s, a, b):
+    l = math.hypot(b[0] - a[0], b[1] - a[1])
+    t = min(max(((s[0] - a[0]) * (b[0] - a[0]) + (s[1] - a[1]) * (b[1] - a[1])) / l ** 2, 0), 1)
+    return math.hypot(s[0] - a[0] - t * (b[0] - a[0]), s[1] - a[1] - t * (b[1] - a[1]))
+spots = [s for s in spots if not any(by(s, a, b) < w for a, b, w in BARE)]
+# nor where containers stand on the road (half of the longest row, 4.1 m, and half a car, less what the turn hides)
+rows = [t for f in glob.glob('public/city/*.json') for t in (lambda d: d.get('things') or [] if isinstance(d, dict) else [])(json.load(open(f))) if isinstance(t, list) and str(t[0]).startswith(('recycling', 'clothes'))]
+def stands(s):
+    for t in rows:
+        half = .6 if t[0] == 'clothes' else 4.1
+        ux, uz = math.cos(t[3]), -math.sin(t[3])
+        if by(s, (t[1] - ux * (half + 2), t[2] - uz * (half + 2)), (t[1] + ux * (half + 2), t[2] + uz * (half + 2))) < 1.3:
+            return True
+spots = [s for s in spots if not stands(s)]
 json.dump(spots, open('public/cars/parking.json', 'w'), separators=(',', ':'))
 print(f'{len(spots)} places on {used} sides of streets')
 for name, x, z in (('Rambla Nova', -204, 56), ('Font', 88, -58), ('Balco', 146, 288), ('Castellers', -515, -151)):

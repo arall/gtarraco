@@ -13,6 +13,7 @@ import { levelSteps, makeCathedral } from './landmarks/cathedral.js';
 import { makeFont } from './landmarks/font.js';
 import { makeCoques } from './landmarks/coques.js';
 import { makeAugust, prepareAugust } from './landmarks/august.js';
+import { makeUnio } from './landmarks/unio.js';
 import { circusHead, clearCircus, digCircus } from './landmarks/circus_head.js';
 import { CATHEDRAL, porches } from './seu.js';
 import { loadAmphitheatre, makeAmphitheatre, own, prepare } from './landmarks/amphitheatre.js';
@@ -113,7 +114,7 @@ const [walls, wallsPlan] = location.search.includes('nowalls') ? [] : await impo
 if (walls) walls.prepareWalls(wallsPlan, city, ground, things, photos);
 prepareFerrers(ferrersPlan, ground, things);
 prepareAugust(city);
-const surveys = await Promise.all(['rambla', 'rambla_east', 'rambla_west', 'part_alta', 'yards', 'font', 'nau', 'rambla_vella', 'side_streets', 'verdaguer', 'coques', 'august'].map((n) => file(`${n}.json`, 'json'))).then((l) => [...l, balcoPlan, palmeresPlan, ferrersPlan]);
+const surveys = await Promise.all(['rambla', 'rambla_east', 'rambla_west', 'part_alta', 'yards', 'font', 'nau', 'rambla_vella', 'side_streets', 'verdaguer', 'coques', 'august', 'unio'].map((n) => file(`${n}.json`, 'json'))).then((l) => [...l, balcoPlan, palmeresPlan, ferrersPlan]);
 levelSteps(ground, surveys, things, city);
 const paving = await makePaving(surveys, ground, [...(porchFloors(photos?.relief?.fronts, city, ground) ?? []), ...palmeresPlan.site.cuts]);
 city.trees = paving.userData.plant(city.trees);
@@ -177,6 +178,8 @@ scene.add(font);
 scene.add(makeCoques(ground, blocks, relief?.fronts.materials ?? await createMaterials()));
 const august = makeAugust(ground, blocks, relief?.fronts.materials ?? await createMaterials());        // the garden at Pau Casals
 scene.add(august);
+const unio = makeUnio(ground, blocks, relief?.fronts.materials ?? await createMaterials());        // the island before Plaça del General Prim
+scene.add(unio);
 
 const furniture = makeFurniture(paving.userData.shift([...ownThings(balcoPlan, allThings), ...palmeresThings()]), ground, blocks);
 scene.add(furniture);
@@ -579,6 +582,7 @@ function frame(dt) {
   if (balco.userData.update(camera)) shade.soon();
   palmeres.userData.update(camera);
   august.userData.update(camera);
+  unio.userData.update(camera);
   ferrers.userData.update(camera);
   if (font.userData.update(camera)) shade.soon();
   camera.getWorldDirection(heading);

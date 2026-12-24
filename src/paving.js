@@ -7,7 +7,7 @@ import { random } from './buildings.js';
 /** Every surface has a number; the shader draws its pattern in real metres. */
 const KINDS = ['road', 'patch', 'gutter', 'promenade', 'white', 'yellow', 'slab', 'border', 'grid', 'grooved', 'panot', 'redtile', 'plate', 'concrete', 'mortar',
   'lawn', 'ivy', 'earth', 'gravel', 'pit', 'drain', 'cover', 'lid', 'hatch', 'sheet',
-  'setts', 'band', 'flag', 'cobble', 'cobbles', 'strip', 'pale', 'row', 'block', 'slate', 'marble', 'yard', 'paver', 'veined', 'travertine', 'octo', 'blue', 'brick', 'rosy', 'lilac', 'sandy', 'red', 'ashen', 'matdark', 'matsky', 'matred', 'matwhite', 'even', 'evenpale', 'porphyry', 'cream', 'worn', 'ring', 'sage', 'granite', 'lime', 'coping', 'redstone', 'bench'];
+  'setts', 'band', 'flag', 'cobble', 'cobbles', 'strip', 'pale', 'row', 'block', 'slate', 'marble', 'yard', 'paver', 'veined', 'travertine', 'octo', 'blue', 'brick', 'rosy', 'lilac', 'sandy', 'red', 'ashen', 'matdark', 'matsky', 'matred', 'matwhite', 'even', 'evenpale', 'porphyry', 'cream', 'worn', 'ring', 'sage', 'flower', 'granite', 'lime', 'coping', 'redstone', 'bench'];
 const K = Object.fromEntries(KINDS.map((k, i) => [k, i]));
 const SCANS = ['tar', 'grain', 'pebble', 'grass', 'soil'].map((n) => `ground/${n}`);
 /** The road lies this much under the old terrain, so that the pavements meet the doors; FADE: how fast it gets there; LIFT: how much the new ground
@@ -412,6 +412,13 @@ async function pavingMaterials() {
         seam = max(joint(p.x, .108, .006, wide.x, vec2(1., 0.)), joint(p.y, .108, .006, wide.y, vec2(0., 1.))) * .75;
         seam = max(seam, mix(.24, .8 * (1. - smoothstep(.003, .005 + px, ring)), fine(.04)));
         col = mix(vec3(.235, .232, .220), vec3(.205, .212, .208), hash21(cell)) * scan(1, 1.) * (.84 + .28 * blotch) * (1. - .18 * stain);
+      } else if (vKind == K_FLOWER) {
+        // Carrer Unió: pressed tiles of 40 cm, bluish; a ring in the middle, four small ones about it, and lines from these to the rim
+        cell = floor(p / .4); vec2 q = abs(fract(p / .4) - .5) * .4; float px = max(wide.x, wide.y), small = length(q - .074), ring = min(abs(length(q) - .061), abs(small - .036));
+        float line = min(abs(q.x - .074) + step(q.y, .1), abs(q.y - .074) + step(q.x, .1));
+        seam = max(joint(p.x, .4, .007, wide.x, vec2(1., 0.)), joint(p.y, .4, .007, wide.y, vec2(0., 1.))) * .8;
+        seam = max(seam, mix(.14, .62 * (1. - smoothstep(.004, .006 + px, min(ring, line))), fine(.05)));
+        col = mix(vec3(.188, .192, .204), vec3(.160, .168, .184), hash21(cell)) * (1. + (hash21(cell + 3.) - .5) * .22 * fine(.4)) * scan(1, 1.) * (.84 + .28 * blotch) * (1. - .16 * stain) * (1. - .25 * gum(.3));
       } else if (vKind == K_OCTO) {
         // Pressed grey tiles laid aslant: large rounded squares and small ones by turns, every 35 cm, and the joints of the tiles through the small ones
         vec2 q = p / .35, c = floor(q + .5), e = abs(q - c) * .35; bool little = mod(c.x + c.y, 2.) < .5; float px = max(wide.x, wide.y);

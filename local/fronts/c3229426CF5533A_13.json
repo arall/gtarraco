@@ -1,0 +1,401 @@
+{
+ "wall": "c3229426CF5533A_13",
+ "note": "Curved pink front on the square, one of eight facets; cornice, parapet and strings run through at the same height above the sea. Front on the street, Lucasa shop.",
+ "sections": [
+  {
+   "x0": 0,
+   "x1": 5.913,
+   "top": 12.278,
+   "low": -2.2,
+   "skin": {
+    "m": "stucco_smooth",
+    "t": [
+     226,
+     197,
+     172
+    ],
+    "wear": 0.25
+   },
+   "bands": [
+    {
+     "x0": 0,
+     "x1": 5.91,
+     "h0": -2.2,
+     "h1": 3.05,
+     "skin": {
+      "m": "travertine",
+      "t": [
+       224,
+       214,
+       198
+      ]
+     },
+     "out": 0.02
+    }
+   ],
+   "trims": [
+    {
+     "type": "cornice",
+     "x0": 0,
+     "x1": 5.913,
+     "h0": 10.708,
+     "h1": 11.258,
+     "out": 0.28,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       214,
+       204,
+       186
+      ],
+      "wear": 0.35
+     },
+     "style": "moulded"
+    },
+    {
+     "type": "pilaster",
+     "x0": 5.5,
+     "x1": 5.91,
+     "h0": 0,
+     "h1": 10.7,
+     "out": 0.05,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       230,
+       226,
+       214
+      ],
+      "wear": 0.15
+     },
+     "style": "plain"
+    }
+   ],
+   "windows": [
+    {
+     "x0": 2.2,
+     "x1": 3.27,
+     "h0": 4.25,
+     "h1": 6.45,
+     "depth": 0.2,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        62,
+        58,
+        54
+       ]
+      },
+      "leaves": 2,
+      "transom": 0,
+      "bars": 0
+     },
+     "glass": "curtain",
+     "sill": null,
+     "blind": {
+      "type": "roller",
+      "down": 0.3,
+      "skin": {
+       "m": "slats_roller",
+       "t": [
+        112,
+        102,
+        92
+       ]
+      }
+     },
+     "surround": {
+      "style": "flat",
+      "w": 0.27,
+      "out": 0.03,
+      "skin": {
+       "m": "stucco_smooth",
+       "t": [
+        230,
+        226,
+        214
+       ],
+       "wear": 0.15
+      }
+     }
+    },
+    {
+     "x0": 2.2,
+     "x1": 3.27,
+     "h0": 7.8,
+     "h1": 9.95,
+     "depth": 0.2,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        62,
+        58,
+        54
+       ]
+      },
+      "leaves": 2,
+      "transom": 0,
+      "bars": 0
+     },
+     "glass": "dark",
+     "sill": null,
+     "blind": {
+      "type": "none"
+     },
+     "surround": {
+      "style": "flat",
+      "w": 0.27,
+      "out": 0.03,
+      "skin": {
+       "m": "stucco_smooth",
+       "t": [
+        230,
+        226,
+        214
+       ],
+       "wear": 0.15
+      }
+     }
+    }
+   ],
+   "balconies": [
+    {
+     "x0": 1.65,
+     "x1": 3.95,
+     "h": 4.23,
+     "out": 0.45,
+     "shape": "straight",
+     "slab": {
+      "thick": 0.18,
+      "style": "moulded",
+      "skin": {
+       "m": "stucco_smooth",
+       "t": [
+        214,
+        204,
+        186
+       ],
+       "wear": 0.35
+      }
+     },
+     "brackets": {
+      "style": "none"
+     },
+     "rail": {
+      "type": "iron",
+      "style": "plain",
+      "h": 1.0,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        92,
+        70,
+        60
+       ]
+      }
+     }
+    },
+    {
+     "x0": 1.8,
+     "x1": 3.85,
+     "h": 7.78,
+     "out": 0.45,
+     "shape": "straight",
+     "slab": {
+      "thick": 0.18,
+      "style": "moulded",
+      "skin": {
+       "m": "stucco_smooth",
+       "t": [
+        214,
+        204,
+        186
+       ],
+       "wear": 0.35
+      }
+     },
+     "brackets": {
+      "style": "none"
+     },
+     "rail": {
+      "type": "iron",
+      "style": "plain",
+      "h": 1.0,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        92,
+        70,
+        60
+       ]
+      }
+     }
+    }
+   ],
+   "ground": [
+    {
+     "kind": "shop",
+     "x0": 0.8,
+     "x1": 4.4,
+     "h0": 0.3,
+     "h1": 2.55,
+     "head": "flat",
+     "depth": 0.15,
+     "skin": {
+      "m": "metal_brushed",
+      "t": [
+       130,
+       130,
+       126
+      ]
+     },
+     "style": "plain frame door in the middle no poster",
+     "inside": "office"
+    }
+   ],
+   "extras": [
+    {
+     "type": "cables",
+     "x0": 0,
+     "x1": 5.913,
+     "h0": 3.858,
+     "h1": 3.958,
+     "out": 0.06,
+     "skin": {
+      "m": "plain",
+      "t": [
+       50,
+       46,
+       42
+      ]
+     }
+    },
+    {
+     "type": "cables",
+     "x0": 0,
+     "x1": 5.913,
+     "h0": 7.25,
+     "h1": 7.35,
+     "out": 0.06,
+     "skin": {
+      "m": "plain",
+      "t": [
+       50,
+       46,
+       42
+      ]
+     }
+    },
+    {
+     "type": "sign",
+     "text": "LUCASA",
+     "x0": 1.55,
+     "x1": 3.75,
+     "h0": 2.62,
+     "h1": 3.0,
+     "out": 0.11,
+     "board": null,
+     "ink": [
+      150,
+      150,
+      150
+     ],
+     "font": "bold"
+    },
+    {
+     "type": "sign",
+     "x0": 0.75,
+     "x1": 4.55,
+     "h0": 2.55,
+     "h1": 3.05,
+     "text": "",
+     "out": 0.09,
+     "board": [
+      42,
+      42,
+      46
+     ],
+     "ink": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "type": "lamp",
+     "x0": 0.55,
+     "x1": 0.95,
+     "h0": 6.85,
+     "h1": 7.2,
+     "out": 0.3,
+     "style": "flood",
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       38,
+       38,
+       40
+      ],
+      "wear": 0.15
+     }
+    },
+    {
+     "type": "ac",
+     "x0": 0.15,
+     "x1": 0.5,
+     "h0": 4.3,
+     "h1": 4.95,
+     "out": 0.2,
+     "style": "plain",
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       226,
+       226,
+       222
+      ],
+      "wear": 0.1
+     }
+    },
+    {
+     "type": "lamp",
+     "x0": 1.35,
+     "x1": 1.6,
+     "h0": 3.1,
+     "h1": 3.35,
+     "out": 0.35,
+     "style": "spot",
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       226,
+       226,
+       222
+      ],
+      "wear": 0.1
+     }
+    },
+    {
+     "type": "lamp",
+     "x0": 3.7,
+     "x1": 3.95,
+     "h0": 3.1,
+     "h1": 3.35,
+     "out": 0.35,
+     "style": "spot",
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       226,
+       226,
+       222
+      ],
+      "wear": 0.1
+     }
+    }
+   ]
+  }
+ ]
+}

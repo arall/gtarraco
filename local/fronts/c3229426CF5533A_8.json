@@ -1,0 +1,170 @@
+{
+ "wall": "c3229426CF5533A_8",
+ "note": "Curved pink front on the square, one of eight facets; cornice, parapet and strings run through at the same height above the sea. Blank but for the downpipe.",
+ "sections": [
+  {
+   "x0": 0,
+   "x1": 2.485,
+   "top": 12.768,
+   "low": -2.2,
+   "skin": {
+    "m": "stucco_smooth",
+    "t": [
+     226,
+     197,
+     172
+    ],
+    "wear": 0.25
+   },
+   "bands": [],
+   "trims": [
+    {
+     "type": "cornice",
+     "x0": 0,
+     "x1": 2.485,
+     "h0": 11.198,
+     "h1": 11.748,
+     "out": 0.28,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       214,
+       204,
+       186
+      ],
+      "wear": 0.35
+     },
+     "style": "moulded"
+    },
+    {
+     "type": "string",
+     "x0": 0,
+     "x1": 2.485,
+     "h0": 4.448,
+     "h1": 4.578,
+     "out": 0.05,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       230,
+       226,
+       214
+      ],
+      "wear": 0.15
+     },
+     "style": "plain"
+    },
+    {
+     "type": "string",
+     "x0": 0,
+     "x1": 2.485,
+     "h0": 7.728,
+     "h1": 7.868,
+     "out": 0.05,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       230,
+       226,
+       214
+      ],
+      "wear": 0.15
+     },
+     "style": "plain"
+    }
+   ],
+   "windows": [],
+   "balconies": [],
+   "ground": [
+    {
+     "kind": "door",
+     "x0": 0.45,
+     "x1": 1.05,
+     "h0": 0.1,
+     "h1": 2.2,
+     "head": "flat",
+     "depth": 0.05,
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       222,
+       206,
+       190
+      ]
+     },
+     "style": "flush",
+     "inside": "dark"
+    }
+   ],
+   "extras": [
+    {
+     "type": "cables",
+     "x0": 0,
+     "x1": 2.485,
+     "h0": 4.348,
+     "h1": 4.448,
+     "out": 0.06,
+     "skin": {
+      "m": "plain",
+      "t": [
+       50,
+       46,
+       42
+      ]
+     }
+    },
+    {
+     "type": "downpipe",
+     "x0": 1.19,
+     "x1": 1.31,
+     "h0": 4.6,
+     "h1": 11.2,
+     "out": 0.1,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       226,
+       197,
+       172
+      ],
+      "wear": 0.25
+     }
+    },
+    {
+     "type": "vent",
+     "x0": 0.35,
+     "x1": 0.75,
+     "h0": 3.95,
+     "h1": 4.08,
+     "out": 0.01,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       214,
+       204,
+       186
+      ],
+      "wear": 0.35
+     }
+    },
+    {
+     "type": "awning",
+     "x0": 1.45,
+     "x1": 2.48,
+     "h0": 3.0,
+     "h1": 4.45,
+     "out": 1.3,
+     "skin": {
+      "m": "fabric",
+      "t": [
+       206,
+       96,
+       80
+      ],
+      "wear": 0.3
+     }
+    }
+   ]
+  }
+ ]
+}

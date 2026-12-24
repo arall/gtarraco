@@ -1,0 +1,197 @@
+{
+ "wall": "c3229426CF5533A_12",
+ "note": "Curved pink front on the square, one of eight facets; cornice, parapet and strings run through at the same height above the sea. Blank wall over a shop window of Lucasa.",
+ "sections": [
+  {
+   "x0": 0,
+   "x1": 2.903,
+   "top": 12.341,
+   "low": -2.2,
+   "skin": {
+    "m": "stucco_smooth",
+    "t": [
+     226,
+     197,
+     172
+    ],
+    "wear": 0.25
+   },
+   "bands": [],
+   "trims": [
+    {
+     "type": "cornice",
+     "x0": 0,
+     "x1": 2.903,
+     "h0": 10.771,
+     "h1": 11.321,
+     "out": 0.28,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       214,
+       204,
+       186
+      ],
+      "wear": 0.35
+     },
+     "style": "moulded"
+    },
+    {
+     "type": "string",
+     "x0": 0,
+     "x1": 2.903,
+     "h0": 4.021,
+     "h1": 4.151,
+     "out": 0.05,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       230,
+       226,
+       214
+      ],
+      "wear": 0.15
+     },
+     "style": "plain"
+    },
+    {
+     "type": "string",
+     "x0": 0,
+     "x1": 2.903,
+     "h0": 7.301,
+     "h1": 7.441,
+     "out": 0.05,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       230,
+       226,
+       214
+      ],
+      "wear": 0.15
+     },
+     "style": "plain"
+    }
+   ],
+   "windows": [],
+   "balconies": [],
+   "ground": [
+    {
+     "kind": "shop",
+     "x0": 0.95,
+     "x1": 2.25,
+     "h0": 0.6,
+     "h1": 2.05,
+     "head": "flat",
+     "depth": 0.2,
+     "skin": {
+      "m": "plain",
+      "t": [
+       46,
+       44,
+       46
+      ]
+     },
+     "style": "dark glass no poster",
+     "inside": "dark",
+     "surround": {
+      "style": "flat",
+      "w": 0.1,
+      "out": 0.02,
+      "skin": {
+       "m": "stucco_smooth",
+       "t": [
+        230,
+        226,
+        214
+       ],
+       "wear": 0.15
+      }
+     }
+    }
+   ],
+   "extras": [
+    {
+     "type": "cables",
+     "x0": 0,
+     "x1": 2.903,
+     "h0": 3.921,
+     "h1": 4.021,
+     "out": 0.06,
+     "skin": {
+      "m": "plain",
+      "t": [
+       50,
+       46,
+       42
+      ]
+     }
+    },
+    {
+     "type": "awning",
+     "x0": 0.8,
+     "x1": 2.55,
+     "h0": 2.0,
+     "h1": 2.75,
+     "out": 0.55,
+     "skin": {
+      "m": "fabric",
+      "t": [
+       44,
+       42,
+       44
+      ]
+     },
+     "slope": {
+      "text": "LUCASA",
+      "ink": [
+       236,
+       234,
+       228
+      ],
+      "font": "bold",
+      "h0": 0.2,
+      "h1": 0.85
+     }
+    },
+    {
+     "type": "sign",
+     "text": "PLAÇA | DEL GENERAL PRIM",
+     "x0": 0.35,
+     "x1": 0.85,
+     "h0": 3.05,
+     "h1": 3.3,
+     "out": 0.03,
+     "board": [
+      222,
+      220,
+      212
+     ],
+     "ink": [
+      60,
+      60,
+      60
+     ],
+     "font": "sans"
+    },
+    {
+     "type": "downpipe",
+     "x0": 0.06,
+     "x1": 0.18,
+     "h0": 4,
+     "h1": 11,
+     "out": 0.1,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       226,
+       197,
+       172
+      ],
+      "wear": 0.25
+     }
+    }
+   ]
+  }
+ ]
+}

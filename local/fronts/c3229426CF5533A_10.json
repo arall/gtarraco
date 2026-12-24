@@ -1,0 +1,116 @@
+{
+ "wall": "c3229426CF5533A_10",
+ "note": "Curved pink front on the square, one of eight facets; cornice, parapet and strings run through at the same height above the sea. Blank but for the downpipe.",
+ "sections": [
+  {
+   "x0": 0,
+   "x1": 2.49,
+   "top": 12.552,
+   "low": -2.2,
+   "skin": {
+    "m": "stucco_smooth",
+    "t": [
+     226,
+     197,
+     172
+    ],
+    "wear": 0.25
+   },
+   "bands": [],
+   "trims": [
+    {
+     "type": "cornice",
+     "x0": 0,
+     "x1": 2.49,
+     "h0": 10.982,
+     "h1": 11.532,
+     "out": 0.28,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       214,
+       204,
+       186
+      ],
+      "wear": 0.35
+     },
+     "style": "moulded"
+    },
+    {
+     "type": "string",
+     "x0": 0,
+     "x1": 2.49,
+     "h0": 4.232,
+     "h1": 4.362,
+     "out": 0.05,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       230,
+       226,
+       214
+      ],
+      "wear": 0.15
+     },
+     "style": "plain"
+    },
+    {
+     "type": "string",
+     "x0": 0,
+     "x1": 2.49,
+     "h0": 7.512,
+     "h1": 7.652,
+     "out": 0.05,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       230,
+       226,
+       214
+      ],
+      "wear": 0.15
+     },
+     "style": "plain"
+    }
+   ],
+   "windows": [],
+   "balconies": [],
+   "ground": [],
+   "extras": [
+    {
+     "type": "cables",
+     "x0": 0,
+     "x1": 2.49,
+     "h0": 4.132,
+     "h1": 4.232,
+     "out": 0.06,
+     "skin": {
+      "m": "plain",
+      "t": [
+       50,
+       46,
+       42
+      ]
+     }
+    },
+    {
+     "type": "downpipe",
+     "x0": 0.69,
+     "x1": 0.81,
+     "h0": 0.1,
+     "h1": 11.0,
+     "out": 0.1,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       226,
+       197,
+       172
+      ],
+      "wear": 0.25
+     }
+    }
+   ]
+  }
+ ]
+}

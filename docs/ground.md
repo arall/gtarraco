@@ -134,6 +134,11 @@ mouths of the street at the school (axis `X`) and of Pau Casals (`C`), where it 
 pressed tile of its pavements. What was guessed is told at the head of the script.
 `src/landmarks/august.js` builds the fence, gate and shrubs of the garden at the corner of Pau Casals.
 
+## Carrer Unió
+`scripts/unio_ground.py` writes `public/city/unio.json`: the street from the edge of `rambla.json` to both its ends at Plaça del General Prim, on the axes `A`, `B`, `C`, `E` and `F` of the script, with 18 m of every
+street it crosses. `flower` is its pressed tile of 40 cm, a `band` of pale stone lies across every 4.6 m; Armanyà, Governador González and Reding have grey blocks without kerbs. What was guessed is told at the head
+of the script. `src/landmarks/unio.js` builds what stands on the island: dragon trees, shrubs, signposts, the box of the traffic lights; also the walled empty plot at (-302, 296): wall, ground and beams are measured, the wall at its back is a guess.
+
 ## True levels of streets
 The camera less 2.12 m lies 0.22 m under the ground of the LiDAR at 355 places of the old town (10 to 90 %: 0.19 to 0.27), so a street stands at camera less 1.90 m.
 `street_levels.py` sets every corner of the cells that a street touches. Compare with the laser before and after; doors that end up sunk or hanging go into `local/reviews/`.

@@ -1,0 +1,438 @@
+{
+  "wall": "c3330312CF5533A_2",
+  "note": "Low shop with a 5.35 m stone screen front and a lower roof behind it. Large smooth beige slabs have fine joints. The single broad upper opening has rounded outer top corners, two solid smooth stone panels, pale narrow end lights and a central dark blind. The shop sign reads casa viva, outlet & collection. The window display depicts a dining table and orange chairs; its shapes are simplified. Red painted walls and green netting above belong to the neighbouring buildings.",
+  "sections": [
+    {
+      "x0": 0,
+      "x1": 5.33,
+      "top": 5.35,
+      "low": -1.1,
+      "skin": {
+        "m": "panel",
+        "t": [
+          185,
+          168,
+          145
+        ],
+        "wear": 0.18
+      },
+      "bands": [],
+      "trims": [
+        {
+          "type": "cornice",
+          "x0": 0,
+          "x1": 5.33,
+          "h0": 5.27,
+          "h1": 5.35,
+          "skin": {
+            "m": "ashlar",
+            "t": [
+              191,
+              173,
+              143
+            ],
+            "wear": 0.1
+          },
+          "out": 0.08,
+          "style": "plain"
+        },
+        {
+          "type": "joint",
+          "x0": 0,
+          "x1": 5.33,
+          "h0": 0.55,
+          "h1": 0.56,
+          "skin": {
+            "m": "stucco_smooth",
+            "t": [
+              160,
+              145,
+              124
+            ],
+            "wear": 0.1
+          },
+          "out": 0.006
+        },
+        {
+          "type": "joint",
+          "x0": 0,
+          "x1": 5.33,
+          "h0": 1.15,
+          "h1": 1.16,
+          "skin": {
+            "m": "stucco_smooth",
+            "t": [
+              160,
+              145,
+              124
+            ],
+            "wear": 0.1
+          },
+          "out": 0.006
+        },
+        {
+          "type": "joint",
+          "x0": 0,
+          "x1": 5.33,
+          "h0": 1.75,
+          "h1": 1.76,
+          "skin": {
+            "m": "stucco_smooth",
+            "t": [
+              160,
+              145,
+              124
+            ],
+            "wear": 0.1
+          },
+          "out": 0.006
+        },
+        {
+          "type": "joint",
+          "x0": 0,
+          "x1": 5.33,
+          "h0": 2.85,
+          "h1": 2.86,
+          "skin": {
+            "m": "stucco_smooth",
+            "t": [
+              160,
+              145,
+              124
+            ],
+            "wear": 0.1
+          },
+          "out": 0.006
+        },
+        {
+          "type": "joint",
+          "x0": 0,
+          "x1": 5.33,
+          "h0": 4.65,
+          "h1": 4.66,
+          "skin": {
+            "m": "stucco_smooth",
+            "t": [
+              160,
+              145,
+              124
+            ],
+            "wear": 0.1
+          },
+          "out": 0.006
+        },
+        {
+          "type": "joint",
+          "x0": 0,
+          "x1": 5.33,
+          "h0": 5.05,
+          "h1": 5.06,
+          "skin": {
+            "m": "stucco_smooth",
+            "t": [
+              160,
+              145,
+              124
+            ],
+            "wear": 0.1
+          },
+          "out": 0.006
+        },
+        {
+          "type": "joint",
+          "x0": 1.65,
+          "x1": 1.658,
+          "h0": 4.3,
+          "h1": 5.25,
+          "skin": {
+            "m": "stucco_smooth",
+            "t": [
+              160,
+              145,
+              124
+            ],
+            "wear": 0.1
+          },
+          "out": 0.006
+        },
+        {
+          "type": "joint",
+          "x0": 3.3,
+          "x1": 3.308,
+          "h0": 4.3,
+          "h1": 5.25,
+          "skin": {
+            "m": "stucco_smooth",
+            "t": [
+              160,
+              145,
+              124
+            ],
+            "wear": 0.1
+          },
+          "out": 0.006
+        }
+      ],
+      "windows": [
+        {
+          "x0": 0.5,
+          "x1": 4.88,
+          "h0": 2.8,
+          "h1": 4.28,
+          "head": "flat",
+          "depth": 0.18,
+          "frame": {
+            "skin": {
+              "m": "panel",
+              "t": [
+                190,
+                185,
+                165
+              ],
+              "wear": 0.1
+            },
+            "leaves": 1,
+            "bars": 0,
+            "transom": 0
+          },
+          "glass": "dark",
+          "blind": {
+            "type": "roller",
+            "down": 1,
+            "skin": {
+              "m": "panel",
+              "t": [
+                190,
+                185,
+                165
+              ],
+              "wear": 0.1
+            }
+          },
+          "sill": null,
+          "shoulders": 0.35
+        }
+      ],
+      "balconies": [],
+      "ground": [
+        {
+          "kind": "shop",
+          "x0": 0.5,
+          "x1": 4.88,
+          "h0": 0.04,
+          "h1": 2.18,
+          "skin": {
+            "m": "metal_painted",
+            "t": [
+              87,
+              85,
+              70
+            ],
+            "wear": 0.1
+          },
+          "style": "dark glass no poster",
+          "head": "flat",
+          "depth": 0.24,
+          "inside": "empty"
+        }
+      ],
+      "extras": [
+        {
+          "type": "cables",
+          "x0": 0,
+          "x1": 5.33,
+          "h0": 5.28,
+          "h1": 5.35,
+          "skin": {
+            "m": "metal_painted",
+            "t": [
+              46,
+              48,
+              46
+            ],
+            "wear": 0.1
+          },
+          "out": 0.04
+        },
+        {
+          "type": "painting",
+          "x0": 0.7,
+          "x1": 4.7,
+          "h0": 0.2,
+          "h1": 2.1,
+          "out": -0.14,
+          "skin": {
+            "m": "stucco_smooth",
+            "t": [
+              174,
+              189,
+              178
+            ],
+            "wear": 0.12
+          },
+          "shapes": [
+            {
+              "t": [
+                126,
+                89,
+                55
+              ],
+              "box": [
+                0.12,
+                0.72,
+                0.28,
+                0.36
+              ]
+            },
+            {
+              "t": [
+                112,
+                83,
+                56
+              ],
+              "box": [
+                0.16,
+                0.19,
+                0,
+                0.3
+              ]
+            },
+            {
+              "t": [
+                112,
+                83,
+                56
+              ],
+              "box": [
+                0.66,
+                0.69,
+                0,
+                0.3
+              ]
+            },
+            {
+              "t": [
+                147,
+                91,
+                56
+              ],
+              "box": [
+                0.08,
+                0.14,
+                0.08,
+                0.56
+              ]
+            },
+            {
+              "t": [
+                147,
+                91,
+                56
+              ],
+              "box": [
+                0.77,
+                0.84,
+                0.08,
+                0.56
+              ]
+            },
+            {
+              "t": [
+                211,
+                195,
+                156
+              ],
+              "box": [
+                0.38,
+                0.56,
+                0.58,
+                0.98
+              ]
+            }
+          ]
+        },
+        {
+          "type": "painting",
+          "x0": 0.85,
+          "x1": 4.45,
+          "h0": 2.8,
+          "h1": 4.28,
+          "skin": {
+            "m": "panel",
+            "t": [
+              185,
+              168,
+              145
+            ],
+            "wear": 0.18
+          },
+          "out": -0.045,
+          "shapes": [
+            {
+              "t": [
+                42,
+                43,
+                41
+              ],
+              "box": [
+                0.3472222222222222,
+                0.6472222222222223,
+                0,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "type": "painting",
+          "x0": 0.5,
+          "x1": 4.9,
+          "h0": 2.17,
+          "h1": 2.8,
+          "skin": {
+            "m": "panel",
+            "t": [
+              30,
+              31,
+              33
+            ],
+            "wear": 0.1
+          },
+          "out": 0.085,
+          "shapes": [
+            {
+              "text": "casa viva",
+              "t": [
+                226,
+                223,
+                208
+              ],
+              "font": "sans",
+              "box": [
+                0.33636363636363636,
+                0.6636363636363636,
+                0.4444444444444449,
+                0.8888888888888892
+              ]
+            },
+            {
+              "text": "outlet & collection",
+              "t": [
+                226,
+                223,
+                208
+              ],
+              "font": "sans",
+              "box": [
+                0.36363636363636365,
+                0.6363636363636364,
+                0.14285714285714265,
+                0.3650793650793651
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

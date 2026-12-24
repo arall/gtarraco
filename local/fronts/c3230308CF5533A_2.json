@@ -1,0 +1,121 @@
+{
+ "wall": "c3230308CF5533A_2",
+ "note": "Back towards the lane, seen only through trees: yellow render, loggia at the right top; other openings not seen and not made up.",
+ "sections": [
+  {
+   "x0": 0,
+   "x1": 10.6,
+   "top": 11.2,
+   "low": -2.2,
+   "skin": {
+    "m": "stucco_smooth",
+    "t": [
+     232,
+     201,
+     136
+    ],
+    "wear": 0.2
+   },
+   "bands": [],
+   "trims": [],
+   "windows": [],
+   "balconies": [],
+   "ground": [],
+   "extras": []
+  },
+  {
+   "x0": 10.6,
+   "x1": 21.98,
+   "top": 14.5,
+   "low": -2.2,
+   "skin": {
+    "m": "stucco_smooth",
+    "t": [
+     232,
+     201,
+     136
+    ],
+    "wear": 0.2
+   },
+   "bands": [],
+   "trims": [
+    {
+     "type": "string",
+     "x0": 10.6,
+     "x1": 21.98,
+     "h0": 14.2,
+     "h1": 14.5,
+     "out": 0.12,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       232,
+       226,
+       212
+      ],
+      "wear": 0.2
+     },
+     "style": "plain"
+    },
+    {
+     "type": "string",
+     "x0": 10.6,
+     "x1": 21.98,
+     "h0": 10.6,
+     "h1": 10.8,
+     "out": 0.08,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       212,
+       166,
+       110
+      ],
+      "wear": 0.35
+     },
+     "style": "plain"
+    }
+   ],
+   "windows": [
+    {
+     "x0": 16.2,
+     "x1": 20.6,
+     "h0": 11.4,
+     "h1": 13.4,
+     "depth": 1.2,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        226,
+        226,
+        222
+       ],
+       "wear": 0.1
+      },
+      "leaves": 2,
+      "transom": 0,
+      "bars": 0
+     },
+     "glass": "dark",
+     "sill": null,
+     "blind": {
+      "type": "none"
+     },
+     "reveal": {
+      "m": "stucco_smooth",
+      "t": [
+       212,
+       166,
+       110
+      ],
+      "wear": 0.35
+     }
+    }
+   ],
+   "balconies": [],
+   "ground": [],
+   "extras": []
+  }
+ ]
+}

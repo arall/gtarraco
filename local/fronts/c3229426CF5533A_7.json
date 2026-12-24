@@ -1,0 +1,312 @@
+{
+ "wall": "c3229426CF5533A_7",
+ "note": "Curved pink front on the square, one of eight facets; cornice, parapet and strings run through at the same height above the sea. Bar La Mitja Lluna with a red awning.",
+ "sections": [
+  {
+   "x0": 0,
+   "x1": 2.489,
+   "top": 12.931,
+   "low": -2.2,
+   "skin": {
+    "m": "stucco_smooth",
+    "t": [
+     226,
+     197,
+     172
+    ],
+    "wear": 0.25
+   },
+   "bands": [],
+   "trims": [
+    {
+     "type": "cornice",
+     "x0": 0,
+     "x1": 2.489,
+     "h0": 11.361,
+     "h1": 11.911,
+     "out": 0.28,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       214,
+       204,
+       186
+      ],
+      "wear": 0.35
+     },
+     "style": "moulded"
+    },
+    {
+     "type": "string",
+     "x0": 0,
+     "x1": 2.489,
+     "h0": 4.611,
+     "h1": 4.741,
+     "out": 0.05,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       230,
+       226,
+       214
+      ],
+      "wear": 0.15
+     },
+     "style": "plain"
+    },
+    {
+     "type": "string",
+     "x0": 0,
+     "x1": 2.489,
+     "h0": 7.891,
+     "h1": 8.031,
+     "out": 0.05,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       230,
+       226,
+       214
+      ],
+      "wear": 0.15
+     },
+     "style": "plain"
+    }
+   ],
+   "windows": [
+    {
+     "x0": 0.17,
+     "x1": 1.2,
+     "h0": 4.85,
+     "h1": 7.0,
+     "depth": 0.2,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        62,
+        58,
+        54
+       ]
+      },
+      "leaves": 2,
+      "transom": 0,
+      "bars": 0
+     },
+     "glass": "curtain",
+     "sill": null,
+     "blind": {
+      "type": "roller",
+      "down": 0.45,
+      "skin": {
+       "m": "slats_roller",
+       "t": [
+        112,
+        102,
+        92
+       ]
+      }
+     },
+     "surround": {
+      "style": "flat",
+      "w": 0.27,
+      "out": 0.03,
+      "skin": {
+       "m": "stucco_smooth",
+       "t": [
+        230,
+        226,
+        214
+       ],
+       "wear": 0.15
+      }
+     }
+    },
+    {
+     "x0": 0.17,
+     "x1": 1.2,
+     "h0": 8.2,
+     "h1": 10.45,
+     "depth": 0.2,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        62,
+        58,
+        54
+       ]
+      },
+      "leaves": 2,
+      "transom": 0,
+      "bars": 0
+     },
+     "glass": "curtain",
+     "sill": null,
+     "blind": {
+      "type": "roller",
+      "down": 0.35,
+      "skin": {
+       "m": "slats_roller",
+       "t": [
+        112,
+        102,
+        92
+       ]
+      }
+     },
+     "surround": {
+      "style": "flat",
+      "w": 0.27,
+      "out": 0.03,
+      "skin": {
+       "m": "stucco_smooth",
+       "t": [
+        230,
+        226,
+        214
+       ],
+       "wear": 0.15
+      }
+     }
+    }
+   ],
+   "balconies": [
+    {
+     "x0": 0,
+     "x1": 1.65,
+     "h": 4.83,
+     "out": 0.45,
+     "shape": "straight",
+     "slab": {
+      "thick": 0.18,
+      "style": "moulded",
+      "skin": {
+       "m": "stucco_smooth",
+       "t": [
+        214,
+        204,
+        186
+       ],
+       "wear": 0.35
+      }
+     },
+     "brackets": {
+      "style": "none"
+     },
+     "rail": {
+      "type": "iron",
+      "style": "plain",
+      "h": 1.0,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        92,
+        70,
+        60
+       ]
+      }
+     }
+    },
+    {
+     "x0": 0.17,
+     "x1": 1.2,
+     "h": 8.18,
+     "out": 0.06,
+     "shape": "straight",
+     "slab": {
+      "thick": 0.05,
+      "style": "plain",
+      "skin": {
+       "m": "stucco_smooth",
+       "t": [
+        230,
+        226,
+        214
+       ],
+       "wear": 0.15
+      }
+     },
+     "brackets": {
+      "style": "none"
+     },
+     "rail": {
+      "type": "iron",
+      "style": "plain",
+      "h": 0.9,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        92,
+        70,
+        60
+       ]
+      }
+     }
+    }
+   ],
+   "ground": [
+    {
+     "kind": "shop",
+     "x0": 0.05,
+     "x1": 1.95,
+     "h0": 0.1,
+     "h1": 3.1,
+     "head": "flat",
+     "depth": 0.4,
+     "skin": {
+      "m": "plain",
+      "t": [
+       46,
+       44,
+       46
+      ]
+     },
+     "style": "dark glass open entrance",
+     "inside": "bar"
+    }
+   ],
+   "extras": [
+    {
+     "type": "cables",
+     "x0": 0,
+     "x1": 2.489,
+     "h0": 4.511,
+     "h1": 4.611,
+     "out": 0.06,
+     "skin": {
+      "m": "plain",
+      "t": [
+       50,
+       46,
+       42
+      ]
+     }
+    },
+    {
+     "type": "awning",
+     "x0": 0,
+     "x1": 2.45,
+     "h0": 3.05,
+     "h1": 4.55,
+     "out": 1.3,
+     "skin": {
+      "m": "fabric",
+      "t": [
+       206,
+       96,
+       80
+      ],
+      "wear": 0.3
+     },
+     "text": "LA MITJA LLUNA",
+     "ink": [
+      240,
+      226,
+      206
+     ]
+    }
+   ]
+  }
+ ]
+}

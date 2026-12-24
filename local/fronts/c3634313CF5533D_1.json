@@ -1,0 +1,418 @@
+{
+ "wall": "c3634313CF5533D_1",
+ "note": "Low cream house: big stone arch with a brown double door patched with boards, one balcony full of pots, a cove under the eaves.",
+ "sections": [
+  {
+   "x0": 0,
+   "x1": 4.15,
+   "top": 7.95,
+   "skin": {
+    "m": "stucco_smooth",
+    "t": [
+     226,
+     214,
+     192
+    ],
+    "wear": 0.35
+   },
+   "bands": [
+    {
+     "x0": 0,
+     "x1": 1.3,
+     "h0": 0.6,
+     "h1": 1.5,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       204,
+       182,
+       150
+      ],
+      "wear": 0.7
+     },
+     "out": 0
+    },
+    {
+     "x0": 3.95,
+     "x1": 4.15,
+     "h0": 0.6,
+     "h1": 7.6,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       196,
+       150,
+       96
+      ],
+      "wear": 0.3
+     },
+     "out": 0
+    }
+   ],
+   "trims": [
+    {
+     "type": "cornice",
+     "x0": 0,
+     "x1": 4.15,
+     "h0": 7.6,
+     "h1": 7.93,
+     "out": 0.25,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       206,
+       200,
+       186
+      ],
+      "wear": 0.6
+     },
+     "style": "plain"
+    },
+    {
+     "type": "joint",
+     "x0": 0,
+     "x1": 1.3,
+     "h0": 3.63,
+     "h1": 3.65,
+     "out": 0.01,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       190,
+       180,
+       160
+      ],
+      "wear": 0.3
+     }
+    },
+    {
+     "type": "voussoirs",
+     "x0": 1.68,
+     "x1": 3.28,
+     "h0": 3.3,
+     "h1": 3.7,
+     "out": 0.03,
+     "skin": {
+      "m": "ashlar",
+      "t": [
+       190,
+       160,
+       124
+      ],
+      "wear": 0.5
+     },
+     "n": 11,
+     "key": 0,
+     "head": "segment",
+     "w": 0.34,
+     "rise": 0.4
+    }
+   ],
+   "windows": [
+    {
+     "x0": 0.1,
+     "x1": 0.87,
+     "h0": 5.5,
+     "h1": 7.15,
+     "head": "segment",
+     "depth": 0.25,
+     "frame": {
+      "skin": {
+       "m": "wood_painted",
+       "t": [
+        70,
+        52,
+        44
+       ]
+      },
+      "leaves": 2,
+      "transom": 0,
+      "bars": 1
+     },
+     "surround": {
+      "style": "none"
+     },
+     "sill": {
+      "out": 0.04,
+      "skin": {
+       "m": "stucco_smooth",
+       "t": [
+        226,
+        214,
+        192
+       ],
+       "wear": 0.35
+      }
+     },
+     "blind": {
+      "type": "cord",
+      "down": 0.75,
+      "skin": {
+       "m": "slats_wood",
+       "t": [
+        136,
+        112,
+        94
+       ]
+      }
+     },
+     "glass": "home",
+     "grille": null,
+     "rise": 0.12
+    },
+    {
+     "x0": 0.1,
+     "x1": 0.72,
+     "h0": 3.15,
+     "h1": 3.6,
+     "head": "flat",
+     "depth": 0.3,
+     "frame": {
+      "skin": {
+       "m": "wood_painted",
+       "t": [
+        60,
+        48,
+        42
+       ]
+      },
+      "leaves": 1,
+      "transom": 0,
+      "bars": 0
+     },
+     "surround": {
+      "style": "none"
+     },
+     "sill": null,
+     "blind": {
+      "type": "none"
+     },
+     "glass": "dark",
+     "grille": {
+      "style": "bars",
+      "out": 0,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        38,
+        37,
+        38
+       ]
+      }
+     }
+    },
+    {
+     "x0": 1.92,
+     "x1": 2.95,
+     "h0": 4.62,
+     "h1": 7.1,
+     "head": "segment",
+     "depth": 0.35,
+     "frame": {
+      "skin": {
+       "m": "wood_painted",
+       "t": [
+        150,
+        72,
+        44
+       ]
+      },
+      "leaves": 2,
+      "transom": 0,
+      "bars": 1
+     },
+     "surround": {
+      "style": "none"
+     },
+     "sill": null,
+     "blind": {
+      "type": "persiana",
+      "down": 0.4,
+      "skin": {
+       "m": "slats_wood",
+       "t": [
+        150,
+        124,
+        108
+       ]
+      }
+     },
+     "glass": "home",
+     "grille": null,
+     "rise": 0.12
+    }
+   ],
+   "balconies": [
+    {
+     "x0": 1.3,
+     "x1": 3.62,
+     "h": 4.6,
+     "out": 0.5,
+     "shape": "straight",
+     "slab": {
+      "thick": 0.25,
+      "style": "moulded",
+      "skin": {
+       "m": "stucco_smooth",
+       "t": [
+        196,
+        176,
+        144
+       ],
+       "wear": 0.7
+      }
+     },
+     "brackets": {
+      "style": "none"
+     },
+     "rail": {
+      "type": "iron",
+      "style": "plain",
+      "h": 1.0,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        38,
+        37,
+        38
+       ]
+      }
+     },
+     "plants": 0.85
+    }
+   ],
+   "ground": [
+    {
+     "kind": "door",
+     "x0": 1.68,
+     "x1": 3.28,
+     "h0": 1.02,
+     "h1": 3.7,
+     "head": "segment",
+     "depth": 0.4,
+     "skin": {
+      "m": "wood_painted",
+      "t": [
+       66,
+       46,
+       44
+      ]
+     },
+     "style": "old wooden double door, four panels, letter slot",
+     "leaves": 2,
+     "fanlight": 0,
+     "surround": {
+      "style": "flat",
+      "w": 0.34,
+      "out": 0.02,
+      "skin": {
+       "m": "ashlar",
+       "t": [
+        190,
+        160,
+        124
+       ],
+       "wear": 0.5
+      },
+      "foot": 1.0
+     },
+     "sign": null,
+     "rise": 0.4,
+     "reveal": {
+      "m": "ashlar",
+      "t": [
+       190,
+       160,
+       124
+      ],
+      "wear": 0.5
+     }
+    }
+   ],
+   "extras": [
+    {
+     "type": "downpipe",
+     "x0": 1.3299999999999998,
+     "x1": 1.43,
+     "h0": 5.2,
+     "h1": 7.7,
+     "out": 0.13,
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       206,
+       208,
+       208
+      ]
+     }
+    },
+    {
+     "type": "cables",
+     "x0": 1.3,
+     "x1": 4.1,
+     "h0": 4.3,
+     "h1": 4.42,
+     "out": 0.07,
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       38,
+       37,
+       38
+      ]
+     }
+    },
+    {
+     "type": "cables",
+     "x0": 1.3,
+     "x1": 1.42,
+     "h0": 4.3,
+     "h1": 5.25,
+     "out": 0.07,
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       38,
+       37,
+       38
+      ]
+     }
+    },
+    {
+     "type": "poster",
+     "x0": 1.81,
+     "x1": 2.38,
+     "h0": 1.22,
+     "h1": 1.62,
+     "out": -0.36,
+     "skin": {
+      "m": "wood_old",
+      "t": [
+       168,
+       112,
+       64
+      ]
+     },
+     "style": "frameless plain"
+    },
+    {
+     "type": "poster",
+     "x0": 2.61,
+     "x1": 3.16,
+     "h0": 1.22,
+     "h1": 1.62,
+     "out": -0.36,
+     "skin": {
+      "m": "wood_old",
+      "t": [
+       168,
+       112,
+       64
+      ]
+     },
+     "style": "frameless plain"
+    }
+   ]
+  }
+ ]
+}

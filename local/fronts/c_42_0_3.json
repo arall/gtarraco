@@ -1,0 +1,80 @@
+{
+ "wall": "c_42_0_3",
+ "note": "Side wall of the Hotel Imperial Tarraco over the ramp: white render with sunk panels on a foot of old masonry. Its true slant along the ramp is not drawn.",
+ "sections": [
+  {
+   "x0": 0.0,
+   "x1": 4.75,
+   "top": 10.44,
+   "skin": {
+    "m": "stucco_smooth",
+    "t": [
+     218,
+     216,
+     208
+    ],
+    "wear": 0.4
+   },
+   "bands": [
+    {
+     "x0": 0.0,
+     "x1": 4.75,
+     "h0": -1.5,
+     "h1": 2.9,
+     "skin": {
+      "m": "masonry_old",
+      "t": [
+       196,
+       178,
+       148
+      ],
+      "wear": 0.6
+     },
+     "out": 0.06
+    }
+   ],
+   "trims": [
+    {
+     "type": "panel",
+     "x0": 3.0,
+     "x1": 4.6,
+     "h0": 4.3,
+     "h1": 5.4,
+     "out": 0.03,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       218,
+       216,
+       208
+      ],
+      "wear": 0.4
+     },
+     "style": "sunk"
+    },
+    {
+     "type": "panel",
+     "x0": 0.15,
+     "x1": 2.25,
+     "h0": 4.7,
+     "h1": 5.8,
+     "out": 0.03,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       218,
+       216,
+       208
+      ],
+      "wear": 0.4
+     },
+     "style": "sunk"
+    }
+   ],
+   "windows": [],
+   "balconies": [],
+   "ground": [],
+   "extras": []
+  }
+ ]
+}

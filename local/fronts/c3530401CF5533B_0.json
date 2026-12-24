@@ -1,0 +1,212 @@
+{
+ "wall": "c3530401CF5533B_0",
+ "note": "Old house over a rubble wall 7.6 m high: worn pinkish render with pale corner strips, a low window and a taller one, both in pale frames. Real edge at 13.3 m, a storey more than the 10.2 m of the plan.",
+ "sections": [
+  {
+   "x0": 0,
+   "x1": 5.69,
+   "top": 13.3,
+   "skin": {
+    "m": "stucco_old",
+    "t": [
+     214,
+     190,
+     170
+    ],
+    "wear": 0.55
+   },
+   "bands": [
+    {
+     "x0": 0,
+     "x1": 5.69,
+     "h0": -0.4,
+     "h1": 7.6,
+     "skin": {
+      "m": "rubble",
+      "t": [
+       182,
+       162,
+       138
+      ],
+      "size": "medium",
+      "shape": "flat",
+      "wear": 0.5
+     },
+     "out": 0
+    },
+    {
+     "x0": 0,
+     "x1": 0.17,
+     "h0": 7.6,
+     "h1": 13.3,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       214,
+       208,
+       196
+      ]
+     },
+     "out": 0.02
+    },
+    {
+     "x0": 5.52,
+     "x1": 5.69,
+     "h0": 7.6,
+     "h1": 13.3,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       214,
+       208,
+       196
+      ]
+     },
+     "out": 0.02
+    }
+   ],
+   "trims": [
+    {
+     "type": "string",
+     "x0": 0,
+     "x1": 5.69,
+     "h0": 13.15,
+     "h1": 13.3,
+     "out": 0.05,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       214,
+       208,
+       196
+      ]
+     }
+    }
+   ],
+   "windows": [
+    {
+     "x0": 2.03,
+     "x1": 3.55,
+     "h0": 7.75,
+     "h1": 8.95,
+     "head": "flat",
+     "depth": 0.4,
+     "frame": {
+      "skin": {
+       "m": "wood_varnished",
+       "t": [
+        96,
+        72,
+        54
+       ]
+      },
+      "leaves": 2,
+      "transom": 0,
+      "bars": 0
+     },
+     "surround": {
+      "style": "flat",
+      "w": 0.13,
+      "out": 0.03,
+      "skin": {
+       "m": "stucco_smooth",
+       "t": [
+        214,
+        208,
+        196
+       ]
+      }
+     },
+     "hood": {
+      "style": "none"
+     },
+     "sill": null,
+     "blind": {
+      "type": "none",
+      "down": 0,
+      "skin": {
+       "m": "slats_roller",
+       "t": [
+        226,
+        218,
+        198
+       ]
+      }
+     },
+     "glass": "dark"
+    },
+    {
+     "x0": 2.6,
+     "x1": 4.3,
+     "h0": 11.0,
+     "h1": 12.1,
+     "head": "flat",
+     "depth": 0.4,
+     "frame": {
+      "skin": {
+       "m": "wood_varnished",
+       "t": [
+        96,
+        72,
+        54
+       ]
+      },
+      "leaves": 2,
+      "transom": 0,
+      "bars": 0
+     },
+     "surround": {
+      "style": "flat",
+      "w": 0.13,
+      "out": 0.03,
+      "skin": {
+       "m": "stucco_smooth",
+       "t": [
+        214,
+        208,
+        196
+       ]
+      }
+     },
+     "hood": {
+      "style": "none"
+     },
+     "sill": null,
+     "blind": {
+      "type": "none",
+      "down": 0,
+      "skin": {
+       "m": "slats_roller",
+       "t": [
+        226,
+        218,
+        198
+       ]
+      }
+     },
+     "glass": "home"
+    }
+   ],
+   "balconies": [],
+   "ground": [],
+   "extras": [
+    {
+     "type": "cables",
+     "x0": 0,
+     "x1": 5.69,
+     "h0": 3.43,
+     "h1": 3.59,
+     "out": 0.08,
+     "skin": {
+      "m": "plain",
+      "t": [
+       45,
+       45,
+       50
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+{
+ "roof": "tiled",
+ "note": "Three roof heights (11.8, 12.55, 12.2). The game still draws the roof flat: the plan is too large or too odd for src/roofs.js.",
+ "bodies": [
+  {"ring": [[257.86, -199.06], [254.58, -194.34], [259.51, -190.91], [262.33, -194.98], [258.66, -198.61]], "wall": 7, "top": 11.8, "roof": "tiled", "note": "left end of the front"},
+  {"ring": [[254.58, -194.34], [243.67, -178.64], [248.75, -175.43], [259.51, -190.91]], "wall": 7, "top": 12.45, "roof": "tiled", "note": "wing on the street"},
+  {"ring": [[262.33, -194.98], [259.08, -190.3], [264.13, -187.34], [266.69, -190.98]], "wall": 7, "top": 13.3, "roof": "tiled", "note": "inner corner, height from the grid"},
+  {"ring": [[259.08, -190.3], [248.75, -175.43], [264.39, -165.77], [266.26, -170.62], [268.09, -173.31], [261.65, -178.23], [263.11, -180.41], [269.54, -175.47], [273.64, -181.53], [264.13, -187.34]], "wall": 7, "top": 11.0, "roof": "flat", "note": "back parts and glazed court, height from the grid"}
+ ]
+}

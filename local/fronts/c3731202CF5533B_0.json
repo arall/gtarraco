@@ -1,0 +1,202 @@
+{
+ "wall": "c3731202CF5533B_0",
+ "note": "H10 Imperial Tarraco, white curved block of 1963 on a podium. Side to the street. The low annex (58.4 m) that stands before it towards the street is missing in the plan; its stone foot and slots are drawn on this wall.",
+ "sections": [
+  {
+   "x0": 0,
+   "x1": 6.33,
+   "top": 30.9,
+   "skin": {
+    "m": "stucco_smooth",
+    "t": [
+     238,
+     237,
+     232
+    ],
+    "wear": 0.1
+   },
+   "base": {
+    "top": 3.12,
+    "skin": {
+     "m": "ashlar_rough",
+     "t": [
+      188,
+      164,
+      132
+     ],
+     "wear": 0.3
+    }
+   },
+   "windows": [
+    {
+     "x0": 3.45,
+     "x1": 5.55,
+     "h0": 13.52,
+     "h1": 15.12,
+     "head": "flat",
+     "depth": 0.45,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        44,
+        48,
+        58
+       ]
+      },
+      "leaves": 2,
+      "transom": 0,
+      "bars": 0
+     },
+     "hs": [
+      13.52,
+      16.77,
+      20.02,
+      23.27,
+      26.52
+     ],
+     "surround": {
+      "style": "flat",
+      "w": 0.09,
+      "out": 0.03,
+      "skin": {
+       "m": "stucco_smooth",
+       "t": [
+        206,
+        190,
+        164
+       ]
+      }
+     },
+     "sill": {
+      "out": 0.05,
+      "skin": {
+       "m": "stucco_smooth",
+       "t": [
+        206,
+        190,
+        164
+       ]
+      }
+     },
+     "glass": "curtain"
+    },
+    {
+     "x0": 1.5,
+     "x1": 3.0,
+     "h0": 8.17,
+     "h1": 8.77,
+     "head": "flat",
+     "depth": 0.2,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        44,
+        48,
+        58
+       ]
+      },
+      "leaves": 3,
+      "transom": 0,
+      "bars": 0
+     },
+     "sill": null,
+     "glass": "dark"
+    }
+   ],
+   "trims": [
+    {
+     "type": "string",
+     "x0": 0,
+     "x1": 6.33,
+     "h0": 10.09,
+     "h1": 10.23,
+     "out": 0.06,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       206,
+       190,
+       164
+      ]
+     },
+     "style": "plain"
+    },
+    {
+     "type": "string",
+     "x0": 0,
+     "x1": 6.33,
+     "h0": 3.12,
+     "h1": 3.26,
+     "out": 0.05,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       226,
+       226,
+       221
+      ],
+      "wear": 0.12
+     },
+     "style": "plain"
+    },
+    {
+     "type": "cornice",
+     "x0": 0,
+     "x1": 6.33,
+     "h0": 30.76,
+     "h1": 30.9,
+     "out": 0.06,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       226,
+       226,
+       221
+      ],
+      "wear": 0.12
+     },
+     "style": "plain"
+    }
+   ],
+   "bands": [],
+   "balconies": [],
+   "ground": [],
+   "extras": [
+    {
+     "type": "vent",
+     "x0": 3.75,
+     "x1": 4.9,
+     "h0": 0.1,
+     "h1": 0.75,
+     "out": 0.05,
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       190,
+       190,
+       186
+      ]
+     }
+    },
+    {
+     "type": "vent",
+     "x0": 5.1,
+     "x1": 6.2,
+     "h0": 0.1,
+     "h1": 0.75,
+     "out": 0.05,
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       190,
+       190,
+       186
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

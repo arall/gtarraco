@@ -1,0 +1,185 @@
+{
+ "wall": "c_2208_0_3",
+ "note": "Institut Catala d'Arqueologia Classica, once the old bus garage of the square: orange render over a foot of golden stone, small square windows with green frames in a row under the eaves. Entrance with a glazed iron door. A tree hides the left half in the photographs: no windows are drawn there though there may be some. Steps, ramp and railing before it are left out.",
+ "sections": [
+  {
+   "x0": 0.0,
+   "x1": 12.57,
+   "top": 9.27,
+   "skin": {
+    "m": "stucco_smooth",
+    "t": [
+     206,
+     146,
+     120
+    ],
+    "wear": 0.35
+   },
+   "bands": [
+    {
+     "x0": 2.37,
+     "x1": 12.57,
+     "h0": -1.5,
+     "h1": 3.2,
+     "skin": {
+      "m": "ashlar",
+      "t": [
+       196,
+       166,
+       126
+      ],
+      "wear": 0.55
+     },
+     "out": 0.03
+    },
+    {
+     "x0": 0.0,
+     "x1": 2.37,
+     "h0": -1.5,
+     "h1": 2.6,
+     "skin": {
+      "m": "ashlar",
+      "t": [
+       196,
+       166,
+       126
+      ],
+      "wear": 0.55
+     },
+     "out": 0.03
+    }
+   ],
+   "trims": [
+    {
+     "type": "cornice",
+     "x0": 0.0,
+     "x1": 12.57,
+     "h0": 8.52,
+     "h1": 9.27,
+     "out": 0.32,
+     "skin": {
+      "m": "stucco_old",
+      "t": [
+       196,
+       178,
+       152
+      ],
+      "wear": 0.6
+     },
+     "style": "moulded"
+    }
+   ],
+   "windows": [
+    {
+     "x0": 2.27,
+     "x1": 3.17,
+     "h0": 8.0,
+     "h1": 8.5,
+     "head": "flat",
+     "depth": 0.28,
+     "frame": {
+      "skin": {
+       "m": "wood_painted",
+       "t": [
+        38,
+        78,
+        70
+       ]
+      },
+      "leaves": 1,
+      "transom": 0.55,
+      "bars": 0
+     },
+     "surround": {
+      "style": "none"
+     },
+     "sill": null,
+     "blind": {
+      "type": "none"
+     },
+     "glass": "dark"
+    },
+    {
+     "x0": 0.0,
+     "x1": 0.57,
+     "h0": 7.3,
+     "h1": 8.5,
+     "head": "flat",
+     "depth": 0.28,
+     "frame": {
+      "skin": {
+       "m": "wood_painted",
+       "t": [
+        38,
+        78,
+        70
+       ]
+      },
+      "leaves": 1,
+      "transom": 0.55,
+      "bars": 0
+     },
+     "surround": {
+      "style": "none"
+     },
+     "sill": null,
+     "blind": {
+      "type": "none"
+     },
+     "glass": "dark"
+    }
+   ],
+   "ground": [
+    {
+     "kind": "door",
+     "x0": 3.27,
+     "x1": 5.27,
+     "h0": 1.0,
+     "h1": 4.2,
+     "head": "flat",
+     "depth": 0.35,
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       44,
+       46,
+       46
+      ]
+     },
+     "style": "old iron and glass double door",
+     "leaves": 2,
+     "fanlight": 0.9,
+     "inside": "dark",
+     "reveal": {
+      "m": "ashlar",
+      "t": [
+       196,
+       166,
+       126
+      ],
+      "wear": 0.55
+     }
+    }
+   ],
+   "extras": [
+    {
+     "type": "vent",
+     "x0": 1.07,
+     "x1": 1.82,
+     "h0": 2.75,
+     "h1": 3.2,
+     "out": 0.03,
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       132,
+       136,
+       140
+      ]
+     }
+    }
+   ],
+   "balconies": []
+  }
+ ]
+}

@@ -1,0 +1,85 @@
+{
+ "wall": "c3730601CF5533B_19",
+ "note": "Bingo (Las Palmeras), low stone house with tiled roofs on the slope under the Balcó. Side towards the terrace: only its eaves are seen; windows guessed.",
+ "sections": [
+  {
+   "x0": 0,
+   "x1": 12.83,
+   "top": 7.0,
+   "skin": {
+    "m": "rubble",
+    "t": [
+     206,
+     194,
+     176
+    ],
+    "size": "medium",
+    "shape": "flat",
+    "wear": 0.3
+   },
+   "trims": [
+    {
+     "type": "cornice",
+     "x0": 0,
+     "x1": 12.83,
+     "h0": 6.7,
+     "h1": 7.0,
+     "out": 0.4,
+     "skin": {
+      "m": "roof_tile",
+      "t": [
+       196,
+       112,
+       76
+      ]
+     },
+     "style": "eaves_tile"
+    }
+   ],
+   "windows": [
+    {
+     "x0": 1.6,
+     "x1": 3.8,
+     "h0": 3.2,
+     "h1": 4.7,
+     "head": "flat",
+     "depth": 0.25,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        58,
+        54,
+        52
+       ]
+      },
+      "leaves": 2,
+      "transom": 0,
+      "bars": 0
+     },
+     "xs": [
+      1.6,
+      5.4,
+      9.2
+     ],
+     "glass": "dark",
+     "sill": {
+      "out": 0.06,
+      "skin": {
+       "m": "concrete",
+       "t": [
+        178,
+        168,
+        150
+       ]
+      }
+     }
+    }
+   ],
+   "bands": [],
+   "balconies": [],
+   "ground": [],
+   "extras": []
+  }
+ ]
+}

@@ -1,0 +1,227 @@
+{
+ "wall": "c3730601CF5533B_20",
+ "note": "Bingo (Las Palmeras), low stone house with tiled roofs on the slope under the Balcó. Gable to the sea: pink wall over a terrace with canopy; what lies below 4 m is hidden and guessed.",
+ "sections": [
+  {
+   "x0": 0,
+   "x1": 11.15,
+   "top": 7.7,
+   "skin": {
+    "m": "stucco_smooth",
+    "t": [
+     196,
+     118,
+     112
+    ],
+    "wear": 0.35
+   },
+   "base": {
+    "top": 5.0,
+    "skin": {
+     "m": "rubble",
+     "t": [
+      206,
+      194,
+      176
+     ],
+     "size": "medium",
+     "shape": "flat",
+     "wear": 0.3
+    }
+   },
+   "bands": [
+    {
+     "x0": 2.0,
+     "x1": 10.6,
+     "h0": 7.0,
+     "h1": 7.75,
+     "skin": {
+      "m": "concrete",
+      "t": [
+       186,
+       172,
+       146
+      ]
+     },
+     "out": 0.6
+    },
+    {
+     "x0": 0,
+     "x1": 2.5,
+     "h0": 5,
+     "h1": 6.5,
+     "skin": {
+      "m": "rubble",
+      "t": [
+       206,
+       194,
+       176
+      ],
+      "size": "medium",
+      "shape": "flat",
+      "wear": 0.3
+     },
+     "out": 0.02
+    }
+   ],
+   "trims": [
+    {
+     "type": "gable",
+     "points": [
+      [
+       0,
+       7.72,
+       1
+      ],
+      [
+       6.7,
+       9.65,
+       1
+      ],
+      [
+       11.15,
+       8.0,
+       1
+      ]
+     ],
+     "h0": 7.7,
+     "style": "straight",
+     "thick": 0.3,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       196,
+       118,
+       112
+      ],
+      "wear": 0.35
+     },
+     "coping": {
+      "h": 0.18,
+      "out": 0.45,
+      "skin": {
+       "m": "roof_tile",
+       "t": [
+        196,
+        112,
+        76
+       ]
+      }
+     }
+    }
+   ],
+   "windows": [
+    {
+     "x0": 2.7,
+     "x1": 6.2,
+     "h0": 5.0,
+     "h1": 6.7,
+     "head": "flat",
+     "depth": 0.3,
+     "frame": {
+      "skin": {
+       "m": "wood_painted",
+       "t": [
+        70,
+        92,
+        112
+       ]
+      },
+      "leaves": 4,
+      "transom": 0,
+      "bars": 0
+     },
+     "xs": [
+      2.7,
+      6.8
+     ],
+     "sill": null,
+     "glass": "dark"
+    },
+    {
+     "x0": 6.7,
+     "x1": 7.3,
+     "h0": 8.2,
+     "h1": 8.7,
+     "head": "flat",
+     "depth": 0.2,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        58,
+        54,
+        52
+       ]
+      },
+      "leaves": 1,
+      "transom": 0,
+      "bars": 0
+     },
+     "xs": [
+      6.7,
+      7.5
+     ],
+     "sill": null,
+     "glass": "dark"
+    }
+   ],
+   "balconies": [
+    {
+     "x0": 0,
+     "x1": 11.15,
+     "h": 4.6,
+     "out": 2.0,
+     "shape": "straight",
+     "slab": {
+      "thick": 0.25,
+      "style": "plain",
+      "skin": {
+       "m": "concrete",
+       "t": [
+        178,
+        168,
+        150
+       ]
+      }
+     },
+     "brackets": {
+      "style": "none"
+     },
+     "rail": {
+      "type": "iron",
+      "style": "plain",
+      "h": 1.0,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        150,
+        146,
+        140
+       ]
+      }
+     }
+    }
+   ],
+   "ground": [],
+   "extras": [
+    {
+     "type": "awning",
+     "x0": 0.2,
+     "x1": 10.9,
+     "h0": 5.95,
+     "h1": 6.4,
+     "out": 1.9,
+     "skin": {
+      "m": "fabric",
+      "t": [
+       206,
+       196,
+       176
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

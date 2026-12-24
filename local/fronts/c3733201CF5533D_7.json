@@ -1,0 +1,120 @@
+{
+ "wall": "c3733201CF5533D_7",
+ "note": "Cut corner of the plan under the round bay: shop glass and travertine; the bay, balconies and drum are written on wall 8. The real shop window is curved",
+ "sections": [
+  {
+   "x0": 0,
+   "x1": 2.34,
+   "top": 7.6,
+   "skin": {
+    "m": "stucco_old",
+    "t": [
+     212,
+     207,
+     197
+    ],
+    "wear": 0.3
+   },
+   "bands": [
+    {
+     "x0": 0,
+     "x1": 2.34,
+     "h0": 2.62,
+     "h1": 4.12,
+     "skin": {
+      "m": "travertine",
+      "t": [
+       206,
+       186,
+       166
+      ],
+      "turn": 1
+     },
+     "out": 0.06
+    },
+    {
+     "x0": 0,
+     "x1": 2.34,
+     "h0": -1,
+     "h1": 0.2,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       222,
+       218,
+       206
+      ],
+      "wear": 0.3
+     },
+     "out": 0.08
+    }
+   ],
+   "trims": [
+    {
+     "type": "string",
+     "x0": 0,
+     "x1": 2.34,
+     "h0": 2.42,
+     "h1": 2.62,
+     "out": 0.3,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       222,
+       220,
+       212
+      ]
+     }
+    }
+   ],
+   "windows": [],
+   "balconies": [],
+   "ground": [
+    {
+     "kind": "shop",
+     "x0": 0.03,
+     "x1": 2.31,
+     "h0": 0.22,
+     "h1": 2.42,
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       206,
+       206,
+       202
+      ]
+     },
+     "style": "three fixed panes, frameless, no door, no poster",
+     "depth": 0.12,
+     "head": "flat",
+     "leaves": 1,
+     "fanlight": 0,
+     "sign": null,
+     "inside": "dark"
+    }
+   ],
+   "extras": [
+    {
+     "type": "sign",
+     "text": "LLOGUER | 622 502 213",
+     "x0": 0.75,
+     "x1": 1.5,
+     "h0": 1.62,
+     "h1": 2.12,
+     "out": 0.015,
+     "board": [
+      206,
+      66,
+      52
+     ],
+     "ink": [
+      240,
+      236,
+      230
+     ],
+     "font": "bold"
+    }
+   ]
+  }
+ ]
+}

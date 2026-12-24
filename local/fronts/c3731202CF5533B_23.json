@@ -1,0 +1,328 @@
+{
+ "wall": "c3731202CF5533B_23",
+ "note": "H10 Imperial Tarraco, white curved block of 1963 on a podium. NEEDS \"street\" IN plan_fixes.json. South wing to the garden: saw-tooth balconies, seen far off in the plate of wall 29.",
+ "sections": [
+  {
+   "x0": 0,
+   "x1": 10.71,
+   "top": 27.95,
+   "skin": {
+    "m": "stucco_smooth",
+    "t": [
+     238,
+     237,
+     232
+    ],
+    "wear": 0.1
+   },
+   "bands": [
+    {
+     "x0": 0,
+     "x1": 10.71,
+     "h0": 26.2,
+     "h1": 26.5,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       238,
+       237,
+       232
+      ],
+      "wear": 0.1
+     },
+     "out": 1.0
+    },
+    {
+     "x0": 0.2,
+     "x1": 0.5,
+     "h0": 6.35,
+     "h1": 26.35,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       238,
+       237,
+       232
+      ],
+      "wear": 0.1
+     },
+     "out": 1.7
+    },
+    {
+     "x0": 5.41,
+     "x1": 5.71,
+     "h0": 6.35,
+     "h1": 26.35,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       238,
+       237,
+       232
+      ],
+      "wear": 0.1
+     },
+     "out": 1.7
+    }
+   ],
+   "trims": [
+    {
+     "type": "cornice",
+     "x0": 0,
+     "x1": 10.71,
+     "h0": 27.81,
+     "h1": 27.95,
+     "out": 0.06,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       226,
+       226,
+       221
+      ],
+      "wear": 0.12
+     },
+     "style": "plain"
+    }
+   ],
+   "windows": [
+    {
+     "x0": 0.9,
+     "x1": 3.1,
+     "h0": 6.65,
+     "h1": 8.9,
+     "head": "flat",
+     "depth": 0.12,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        44,
+        48,
+        58
+       ]
+      },
+      "leaves": 2,
+      "transom": 0,
+      "bars": 0
+     },
+     "hs": [
+      6.65,
+      9.9,
+      13.15,
+      16.4,
+      19.65,
+      22.9
+     ],
+     "glass": "curtain"
+    },
+    {
+     "x0": 6.11,
+     "x1": 8.3,
+     "h0": 6.65,
+     "h1": 8.9,
+     "head": "flat",
+     "depth": 0.12,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        44,
+        48,
+        58
+       ]
+      },
+      "leaves": 2,
+      "transom": 0,
+      "bars": 0
+     },
+     "hs": [
+      6.65,
+      9.9,
+      13.15,
+      16.4,
+      19.65,
+      22.9
+     ],
+     "glass": "curtain"
+    },
+    {
+     "x0": 0.3,
+     "x1": 10.41,
+     "h0": 3.25,
+     "h1": 5.85,
+     "head": "flat",
+     "depth": 0.4,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        44,
+        48,
+        58
+       ]
+      },
+      "leaves": 10,
+      "transom": 0,
+      "bars": 0
+     },
+     "sill": null,
+     "glass": "dark"
+    }
+   ],
+   "balconies": [
+    {
+     "x0": 0.5,
+     "x1": 5.255000000000001,
+     "h": 6.65,
+     "hs": [
+      6.65,
+      9.9,
+      13.15,
+      16.4,
+      19.65,
+      22.9
+     ],
+     "out": 1.7,
+     "plan": [
+      [
+       0.5,
+       0
+      ],
+      [
+       0.5,
+       1.7
+      ],
+      [
+       5.21,
+       0.35
+      ],
+      [
+       5.26,
+       0
+      ]
+     ],
+     "slab": {
+      "thick": 0.22,
+      "style": "plain",
+      "skin": {
+       "m": "stucco_smooth",
+       "t": [
+        238,
+        237,
+        232
+       ],
+       "wear": 0.1
+      }
+     },
+     "brackets": {
+      "style": "none"
+     },
+     "rail": {
+      "type": "iron",
+      "style": "plain",
+      "h": 0.95,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        226,
+        228,
+        228
+       ]
+      }
+     }
+    },
+    {
+     "x0": 5.705,
+     "x1": 10.46,
+     "h": 6.65,
+     "hs": [
+      6.65,
+      9.9,
+      13.15,
+      16.4,
+      19.65,
+      22.9
+     ],
+     "out": 1.7,
+     "plan": [
+      [
+       5.71,
+       0
+      ],
+      [
+       5.71,
+       1.7
+      ],
+      [
+       10.41,
+       0.35
+      ],
+      [
+       10.46,
+       0
+      ]
+     ],
+     "slab": {
+      "thick": 0.22,
+      "style": "plain",
+      "skin": {
+       "m": "stucco_smooth",
+       "t": [
+        238,
+        237,
+        232
+       ],
+       "wear": 0.1
+      }
+     },
+     "brackets": {
+      "style": "none"
+     },
+     "rail": {
+      "type": "iron",
+      "style": "plain",
+      "h": 0.95,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        226,
+        228,
+        228
+       ]
+      }
+     }
+    }
+   ],
+   "ground": [],
+   "extras": [
+    {
+     "type": "bar",
+     "line": [
+      [
+       0.05,
+       29.000000000000004,
+       -0.1
+      ],
+      [
+       10.66,
+       29.000000000000004,
+       -0.1
+      ]
+     ],
+     "w": 0.05,
+     "d": 0.05,
+     "style": "square",
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       226,
+       228,
+       228
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

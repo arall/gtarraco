@@ -1,0 +1,1015 @@
+{
+ "wall": "c3533516CF5533D_4",
+ "note": "Bambou: narrow peach front of two axes with grey stone frames, brown roller blinds, a long scrolled balcony on the second floor and a coved cornice under a plain parapet.",
+ "sections": [
+  {
+   "x0": 0,
+   "x1": 4.6,
+   "top": 18.15,
+   "skin": {
+    "m": "stucco_smooth",
+    "t": [
+     212,
+     187,
+     162
+    ],
+    "wear": 0.12
+   },
+   "bands": [
+    {
+     "x0": 0,
+     "x1": 4.6,
+     "h0": -1,
+     "h1": 3.98,
+     "skin": {
+      "m": "ashlar",
+      "t": [
+       167,
+       164,
+       157
+      ],
+      "wear": 0.35
+     },
+     "out": 0.0
+    },
+    {
+     "x0": 0,
+     "x1": 4.6,
+     "h0": 17.5,
+     "h1": 18.15,
+     "skin": {
+      "m": "stucco_old",
+      "t": [
+       182,
+       152,
+       128
+      ],
+      "wear": 1.0
+     },
+     "out": 0.004
+    }
+   ],
+   "trims": [
+    {
+     "type": "string",
+     "x0": 0,
+     "x1": 4.6,
+     "h0": 16.28,
+     "h1": 16.4,
+     "out": 0.06,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       202,
+       163,
+       139
+      ]
+     }
+    },
+    {
+     "type": "cornice",
+     "x0": 0,
+     "x1": 4.6,
+     "h0": 16.9,
+     "h1": 17.5,
+     "out": 0.3,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       202,
+       165,
+       141
+      ]
+     },
+     "style": "moulded"
+    }
+   ],
+   "windows": [
+    {
+     "x0": 0.6,
+     "x1": 1.5,
+     "h0": 13.48,
+     "h1": 15.62,
+     "head": "flat",
+     "depth": 0.3,
+     "frame": {
+      "skin": {
+       "m": "wood_painted",
+       "t": [
+        112,
+        62,
+        48
+       ]
+      },
+      "leaves": 2,
+      "transom": 0,
+      "bars": 0
+     },
+     "surround": {
+      "style": "flat",
+      "w": 0.27,
+      "out": 0.015,
+      "skin": {
+       "m": "travertine",
+       "t": [
+        190,
+        187,
+        179
+       ],
+       "wear": 0.2
+      }
+     },
+     "sill": null,
+     "blind": {
+      "type": "roller",
+      "down": 0.17,
+      "skin": {
+       "m": "slats_roller",
+       "t": [
+        104,
+        62,
+        54
+       ]
+      }
+     },
+     "glass": "home",
+     "grille": null
+    },
+    {
+     "x0": 0.53,
+     "x1": 1.47,
+     "h0": 10.38,
+     "h1": 12.64,
+     "head": "flat",
+     "depth": 0.3,
+     "frame": {
+      "skin": {
+       "m": "wood_painted",
+       "t": [
+        112,
+        62,
+        48
+       ]
+      },
+      "leaves": 2,
+      "transom": 0,
+      "bars": 0
+     },
+     "surround": {
+      "style": "flat",
+      "w": 0.27,
+      "out": 0.015,
+      "skin": {
+       "m": "travertine",
+       "t": [
+        190,
+        187,
+        179
+       ],
+       "wear": 0.2
+      }
+     },
+     "sill": null,
+     "blind": {
+      "type": "roller",
+      "down": 0.15,
+      "skin": {
+       "m": "slats_roller",
+       "t": [
+        104,
+        62,
+        54
+       ]
+      }
+     },
+     "glass": "home",
+     "grille": null
+    },
+    {
+     "x0": 0.51,
+     "x1": 1.5,
+     "h0": 7.04,
+     "h1": 9.55,
+     "head": "flat",
+     "depth": 0.3,
+     "frame": {
+      "skin": {
+       "m": "wood_painted",
+       "t": [
+        120,
+        68,
+        52
+       ]
+      },
+      "leaves": 2,
+      "transom": 0,
+      "bars": 0
+     },
+     "surround": {
+      "style": "flat",
+      "w": 0.28,
+      "out": 0.015,
+      "skin": {
+       "m": "travertine",
+       "t": [
+        190,
+        187,
+        179
+       ],
+       "wear": 0.2
+      }
+     },
+     "sill": null,
+     "blind": {
+      "type": "roller",
+      "down": 0.3,
+      "skin": {
+       "m": "slats_roller",
+       "t": [
+        104,
+        62,
+        54
+       ]
+      }
+     },
+     "glass": "curtain",
+     "grille": null
+    },
+    {
+     "x0": 0.5499999999999999,
+     "x1": 1.48,
+     "h0": 4.2,
+     "h1": 6.3,
+     "head": "flat",
+     "depth": 0.3,
+     "frame": {
+      "skin": {
+       "m": "wood_painted",
+       "t": [
+        106,
+        68,
+        58
+       ]
+      },
+      "leaves": 2,
+      "transom": 0,
+      "bars": 0
+     },
+     "surround": {
+      "style": "flat",
+      "w": 0.27,
+      "out": 0.015,
+      "skin": {
+       "m": "travertine",
+       "t": [
+        190,
+        187,
+        179
+       ],
+       "wear": 0.2
+      }
+     },
+     "sill": null,
+     "blind": {
+      "type": "persiana",
+      "down": 1,
+      "skin": {
+       "m": "slats_wood",
+       "t": [
+        172,
+        160,
+        140
+       ]
+      }
+     },
+     "glass": "home",
+     "grille": null
+    },
+    {
+     "x0": 2.98,
+     "x1": 3.86,
+     "h0": 13.48,
+     "h1": 15.62,
+     "head": "flat",
+     "depth": 0.3,
+     "frame": {
+      "skin": {
+       "m": "wood_painted",
+       "t": [
+        112,
+        62,
+        48
+       ]
+      },
+      "leaves": 2,
+      "transom": 0,
+      "bars": 0
+     },
+     "surround": {
+      "style": "flat",
+      "w": 0.27,
+      "out": 0.015,
+      "skin": {
+       "m": "travertine",
+       "t": [
+        190,
+        187,
+        179
+       ],
+       "wear": 0.2
+      }
+     },
+     "sill": null,
+     "blind": {
+      "type": "roller",
+      "down": 0.22,
+      "skin": {
+       "m": "slats_roller",
+       "t": [
+        104,
+        62,
+        54
+       ]
+      }
+     },
+     "glass": "home",
+     "grille": null
+    },
+    {
+     "x0": 2.91,
+     "x1": 3.83,
+     "h0": 10.38,
+     "h1": 12.64,
+     "head": "flat",
+     "depth": 0.3,
+     "frame": {
+      "skin": {
+       "m": "wood_painted",
+       "t": [
+        112,
+        62,
+        48
+       ]
+      },
+      "leaves": 2,
+      "transom": 0,
+      "bars": 0
+     },
+     "surround": {
+      "style": "flat",
+      "w": 0.27,
+      "out": 0.015,
+      "skin": {
+       "m": "travertine",
+       "t": [
+        190,
+        187,
+        179
+       ],
+       "wear": 0.2
+      }
+     },
+     "sill": null,
+     "blind": {
+      "type": "roller",
+      "down": 0.15,
+      "skin": {
+       "m": "slats_roller",
+       "t": [
+        104,
+        62,
+        54
+       ]
+      }
+     },
+     "glass": "home",
+     "grille": null
+    },
+    {
+     "x0": 2.89,
+     "x1": 3.86,
+     "h0": 7.04,
+     "h1": 9.55,
+     "head": "flat",
+     "depth": 0.3,
+     "frame": {
+      "skin": {
+       "m": "wood_painted",
+       "t": [
+        120,
+        68,
+        52
+       ]
+      },
+      "leaves": 2,
+      "transom": 0,
+      "bars": 0
+     },
+     "surround": {
+      "style": "flat",
+      "w": 0.28,
+      "out": 0.015,
+      "skin": {
+       "m": "travertine",
+       "t": [
+        190,
+        187,
+        179
+       ],
+       "wear": 0.2
+      }
+     },
+     "sill": null,
+     "blind": {
+      "type": "roller",
+      "down": 0.19,
+      "skin": {
+       "m": "slats_roller",
+       "t": [
+        104,
+        62,
+        54
+       ]
+      }
+     },
+     "glass": "curtain",
+     "grille": null
+    },
+    {
+     "x0": 2.931,
+     "x1": 3.84,
+     "h0": 4.2,
+     "h1": 6.3,
+     "head": "flat",
+     "depth": 0.3,
+     "frame": {
+      "skin": {
+       "m": "wood_painted",
+       "t": [
+        106,
+        68,
+        58
+       ]
+      },
+      "leaves": 2,
+      "transom": 0,
+      "bars": 0
+     },
+     "surround": {
+      "style": "flat",
+      "w": 0.27,
+      "out": 0.015,
+      "skin": {
+       "m": "travertine",
+       "t": [
+        190,
+        187,
+        179
+       ],
+       "wear": 0.2
+      }
+     },
+     "sill": null,
+     "blind": {
+      "type": "cord",
+      "down": 0.95,
+      "skin": {
+       "m": "slats_wood",
+       "t": [
+        188,
+        178,
+        160
+       ]
+      }
+     },
+     "glass": "home",
+     "grille": null
+    },
+    {
+     "x0": 3.02,
+     "x1": 3.76,
+     "h0": 3.1,
+     "h1": 3.68,
+     "head": "flat",
+     "depth": 0.2,
+     "frame": {
+      "skin": {
+       "m": "wood_painted",
+       "t": [
+        60,
+        58,
+        56
+       ]
+      },
+      "leaves": 1,
+      "transom": 0,
+      "bars": 0
+     },
+     "surround": {
+      "style": "none"
+     },
+     "sill": null,
+     "blind": {
+      "type": "none"
+     },
+     "glass": "dark",
+     "grille": {
+      "style": "ornate",
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        52,
+        52,
+        54
+       ]
+      }
+     }
+    }
+   ],
+   "balconies": [
+    {
+     "x0": 0.28,
+     "x1": 1.85,
+     "h": 13.48,
+     "out": 0.38,
+     "shape": "straight",
+     "slab": {
+      "thick": 0.16,
+      "style": "moulded",
+      "skin": {
+       "m": "stucco_smooth",
+       "t": [
+        214,
+        200,
+        178
+       ],
+       "wear": 0.25
+      }
+     },
+     "brackets": {
+      "style": "none"
+     },
+     "rail": {
+      "type": "iron",
+      "style": "plain",
+      "h": 1.0,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        120,
+        108,
+        98
+       ]
+      }
+     },
+     "closed": null,
+     "plants": 0,
+     "flowers": 0
+    },
+    {
+     "x0": 2.65,
+     "x1": 4.3,
+     "h": 13.48,
+     "out": 0.38,
+     "shape": "straight",
+     "slab": {
+      "thick": 0.16,
+      "style": "moulded",
+      "skin": {
+       "m": "stucco_smooth",
+       "t": [
+        214,
+        200,
+        178
+       ],
+       "wear": 0.25
+      }
+     },
+     "brackets": {
+      "style": "none"
+     },
+     "rail": {
+      "type": "iron",
+      "style": "plain",
+      "h": 1.0,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        120,
+        108,
+        98
+       ]
+      }
+     },
+     "closed": null,
+     "plants": 0,
+     "flowers": 0
+    },
+    {
+     "x0": 0.28,
+     "x1": 1.85,
+     "h": 10.38,
+     "out": 0.38,
+     "shape": "straight",
+     "slab": {
+      "thick": 0.16,
+      "style": "moulded",
+      "skin": {
+       "m": "stucco_smooth",
+       "t": [
+        214,
+        200,
+        178
+       ],
+       "wear": 0.25
+      }
+     },
+     "brackets": {
+      "style": "none"
+     },
+     "rail": {
+      "type": "iron",
+      "style": "plain",
+      "h": 1.0,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        120,
+        108,
+        98
+       ]
+      }
+     },
+     "closed": null,
+     "plants": 0,
+     "flowers": 0
+    },
+    {
+     "x0": 2.65,
+     "x1": 4.3,
+     "h": 10.38,
+     "out": 0.38,
+     "shape": "straight",
+     "slab": {
+      "thick": 0.16,
+      "style": "moulded",
+      "skin": {
+       "m": "stucco_smooth",
+       "t": [
+        214,
+        200,
+        178
+       ],
+       "wear": 0.25
+      }
+     },
+     "brackets": {
+      "style": "none"
+     },
+     "rail": {
+      "type": "iron",
+      "style": "plain",
+      "h": 1.0,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        120,
+        108,
+        98
+       ]
+      }
+     },
+     "closed": null,
+     "plants": 0,
+     "flowers": 0
+    },
+    {
+     "x0": 0.15,
+     "x1": 4.45,
+     "h": 7.04,
+     "out": 0.42,
+     "shape": "rounded",
+     "slab": {
+      "thick": 0.16,
+      "style": "moulded",
+      "skin": {
+       "m": "stucco_smooth",
+       "t": [
+        214,
+        200,
+        178
+       ],
+       "wear": 0.25
+      }
+     },
+     "brackets": {
+      "style": "none"
+     },
+     "rail": {
+      "type": "iron",
+      "style": "plain",
+      "h": 1.05,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        74,
+        70,
+        68
+       ]
+      },
+      "foot": "scrolls",
+      "foot_h": 0.32
+     },
+     "closed": null,
+     "plants": 0,
+     "flowers": 0.15
+    },
+    {
+     "x0": 0.25,
+     "x1": 1.9,
+     "h": 4.2,
+     "out": 0.12,
+     "shape": "straight",
+     "slab": {
+      "thick": 0.1,
+      "style": "moulded",
+      "skin": {
+       "m": "stucco_smooth",
+       "t": [
+        214,
+        200,
+        178
+       ],
+       "wear": 0.25
+      }
+     },
+     "brackets": {
+      "style": "none"
+     },
+     "rail": {
+      "type": "iron",
+      "style": "plain",
+      "h": 1.0,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        120,
+        108,
+        98
+       ]
+      }
+     },
+     "closed": null,
+     "plants": 0,
+     "flowers": 0
+    },
+    {
+     "x0": 2.66,
+     "x1": 4.3,
+     "h": 4.2,
+     "out": 0.2,
+     "shape": "straight",
+     "slab": {
+      "thick": 0.1,
+      "style": "moulded",
+      "skin": {
+       "m": "stucco_smooth",
+       "t": [
+        214,
+        200,
+        178
+       ],
+       "wear": 0.25
+      }
+     },
+     "brackets": {
+      "style": "none"
+     },
+     "rail": {
+      "type": "iron",
+      "style": "plain",
+      "h": 1.0,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        120,
+        108,
+        98
+       ]
+      }
+     },
+     "closed": null,
+     "plants": 0,
+     "flowers": 0
+    }
+   ],
+   "ground": [
+    {
+     "kind": "roller",
+     "x0": 0.1,
+     "x1": 2.05,
+     "h0": 0.53,
+     "h1": 2.65,
+     "head": "flat",
+     "depth": 0.3,
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       40,
+       38,
+       42
+      ]
+     },
+     "style": "full mesh",
+     "leaves": 1,
+     "fanlight": 0,
+     "surround": {
+      "style": "none"
+     },
+     "sign": null,
+     "inside": "dark"
+    },
+    {
+     "kind": "door",
+     "x0": 3.03,
+     "x1": 3.72,
+     "h0": 0.58,
+     "h1": 2.86,
+     "head": "flat",
+     "depth": 0.25,
+     "skin": {
+      "m": "wood_varnished",
+      "t": [
+       182,
+       150,
+       98
+      ]
+     },
+     "style": "old wooden door, two panels, letter slot, brass",
+     "leaves": 1,
+     "fanlight": 0,
+     "surround": {
+      "style": "none"
+     },
+     "sign": null
+    }
+   ],
+   "extras": [
+    {
+     "type": "ac",
+     "x0": 0.75,
+     "x1": 1.6,
+     "h0": 13.55,
+     "h1": 14.15,
+     "out": 0.32
+    },
+    {
+     "type": "ac",
+     "x0": 1.9,
+     "x1": 2.55,
+     "h0": 7.12,
+     "h1": 7.7,
+     "out": 0.32
+    },
+    {
+     "type": "vent",
+     "x0": 1.02,
+     "x1": 1.32,
+     "h0": 16.55,
+     "h1": 16.72,
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       196,
+       184,
+       164
+      ]
+     }
+    },
+    {
+     "type": "vent",
+     "x0": 3.42,
+     "x1": 3.7199999999999998,
+     "h0": 16.55,
+     "h1": 16.72,
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       196,
+       184,
+       164
+      ]
+     }
+    },
+    {
+     "type": "sign",
+     "x0": 0.08,
+     "x1": 2.1,
+     "h0": 2.68,
+     "h1": 3.35,
+     "text": "",
+     "board": [
+      40,
+      38,
+      42
+     ],
+     "ink": [
+      204,
+      126,
+      66
+     ],
+     "out": 0.05
+    },
+    {
+     "type": "sign",
+     "x0": 0.66,
+     "x1": 1.44,
+     "h0": 2.92,
+     "h1": 3.12,
+     "text": "BAMBOU",
+     "board": [
+      40,
+      38,
+      42
+     ],
+     "ink": [
+      204,
+      126,
+      66
+     ],
+     "font": "bold",
+     "out": 0.08,
+     "style": "filling"
+    },
+    {
+     "type": "awning",
+     "x0": 0.02,
+     "x1": 2.7,
+     "h0": 3.2,
+     "h1": 3.88,
+     "out": 1.1,
+     "skin": {
+      "m": "fabric",
+      "t": [
+       192,
+       66,
+       70
+      ]
+     }
+    },
+    {
+     "type": "cables",
+     "x0": 0,
+     "x1": 4.6,
+     "h0": 3.95,
+     "h1": 4.06,
+     "skin": {
+      "m": "plain",
+      "t": [
+       46,
+       42,
+       42
+      ]
+     }
+    },
+    {
+     "type": "plaque",
+     "x0": 2.25,
+     "x1": 2.42,
+     "h0": 2.78,
+     "h1": 2.98,
+     "skin": {
+      "m": "panel",
+      "t": [
+       212,
+       150,
+       140
+      ]
+     }
+    },
+    {
+     "type": "alarm",
+     "x0": 4.05,
+     "x1": 4.3,
+     "h0": 3.3,
+     "h1": 3.55,
+     "skin": {
+      "m": "panel",
+      "t": [
+       206,
+       204,
+       198
+      ]
+     }
+    },
+    {
+     "type": "antenna",
+     "x0": 0.7,
+     "x1": 1.4,
+     "h0": 18.15,
+     "h1": 20.3
+    }
+   ]
+  }
+ ]
+}

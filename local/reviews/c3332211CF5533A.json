@@ -1,0 +1,11 @@
+{
+ "ok": true,
+ "round": 2,
+ "faults": [
+  "_1, eaves: BROKEN BY THE CORRECTION. With the roof set to 'tiled' a plain brown slab hides the painted wooden eaves, the mark of this house: orange-brown beams about every 0.8 m with pale panels framed by dark lines between them. Set the roof back to 'flat' until the code is mended",
+  "CODE: roofs.js add() closes the underside of the overhang with a flat face (y0 - 0.1), which lies under the rafters of eaves_wood; leave that face out on edges that have described eaves",
+  "CODE: eaves_wood has a single skin; it needs a second one for the panels between the beams",
+  "_1, posters x 0.2-0.8, 3.1-3.72 and 8.8-9.42: a brown bar for the model; acceptable from afar, odd close up"
+ ],
+ "mended": "The fault that failed it in round 2 was mended and seen in the check picture afterwards; the list is as the reviewer left it."
+}

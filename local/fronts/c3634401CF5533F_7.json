@@ -1,0 +1,421 @@
+{
+  "wall": "c3634401CF5533F_7",
+  "note": "The Roman and medieval wall face at Plaça del Pallol: big pale squared stones above, thin bricks and rubble below, two brick-filled slots, a tall sheet of glass with a rusty cheek, orange top storey with two windows; low glazed door in a smooth stone patch.",
+  "sections": [
+    {
+      "x0": 0,
+      "x1": 8.0,
+      "top": 18.0,
+      "skin": {
+        "m": "rubble",
+        "t": [
+          164,
+          146,
+          126
+        ],
+        "wear": 0.8,
+        "size": "small",
+        "shape": "flat"
+      },
+      "bands": [
+        {
+          "x0": 0.1,
+          "x1": 8,
+          "h0": 8.3,
+          "h1": 14,
+          "skin": {
+            "m": "masonry_old",
+            "t": [
+              206,
+              194,
+              168
+            ],
+            "wear": 0.5
+          },
+          "out": 0.01
+        },
+        {
+          "x0": 0,
+          "x1": 8,
+          "h0": 13.95,
+          "h1": 18,
+          "skin": {
+            "m": "stucco_smooth",
+            "t": [
+              226,
+              168,
+              112
+            ],
+            "wear": 0.35
+          },
+          "out": 0.03
+        },
+        {
+          "x0": 0,
+          "x1": 6.0,
+          "h0": 5.9,
+          "h1": 8.3,
+          "skin": {
+            "m": "masonry_old",
+            "t": [
+              180,
+              162,
+              138
+            ],
+            "wear": 0.65
+          },
+          "out": 0.005
+        },
+        {
+          "x0": 2.55,
+          "x1": 3.32,
+          "h0": 10.1,
+          "h1": 13.2,
+          "skin": {
+            "m": "brick_thin",
+            "t": [
+              188,
+              162,
+              146
+            ],
+            "wear": 0.45
+          },
+          "out": 0.02
+        },
+        {
+          "x0": 2.4,
+          "x1": 3.32,
+          "h0": 7.7,
+          "h1": 9.82,
+          "skin": {
+            "m": "brick_thin",
+            "t": [
+              188,
+              162,
+              146
+            ],
+            "wear": 0.45
+          },
+          "out": 0.02
+        },
+        {
+          "x0": 6.88,
+          "x1": 8,
+          "h0": 9.95,
+          "h1": 12.8,
+          "skin": {
+            "m": "brick_thin",
+            "t": [
+              188,
+              162,
+              146
+            ],
+            "wear": 0.45
+          },
+          "out": 0.02
+        },
+        {
+          "x0": 0,
+          "x1": 2.4,
+          "h0": -0.61,
+          "h1": 2.15,
+          "skin": {
+            "m": "masonry_old",
+            "t": [
+              190,
+              166,
+              132
+            ],
+            "wear": 0.6
+          },
+          "out": 0.01
+        },
+        {
+          "x0": 2.2,
+          "x1": 5.9,
+          "h0": 2.15,
+          "h1": 3.8,
+          "skin": {
+            "m": "ashlar",
+            "t": [
+              188,
+              164,
+              138
+            ],
+            "wear": 0.55
+          },
+          "out": 0.01
+        },
+        {
+          "x0": 4.9,
+          "x1": 6.0,
+          "h0": -0.61,
+          "h1": 3.8,
+          "skin": {
+            "m": "ashlar",
+            "t": [
+              180,
+              158,
+              134
+            ],
+            "wear": 0.6
+          },
+          "out": 0.01
+        }
+      ],
+      "trims": [
+        {
+          "type": "string",
+          "x0": 0,
+          "x1": 8,
+          "h0": 17.9,
+          "h1": 18.0,
+          "out": 0.05,
+          "skin": {
+            "m": "roof_tile",
+            "t": [
+              168,
+              104,
+              78
+            ]
+          }
+        }
+      ],
+      "windows": [
+        {
+          "x0": 2.98,
+          "x1": 3.95,
+          "h0": 15.25,
+          "h1": 16.88,
+          "head": "flat",
+          "depth": 0.35,
+          "frame": {
+            "skin": {
+              "m": "metal_painted",
+              "t": [
+                92,
+                96,
+                100
+              ]
+            },
+            "leaves": 1,
+            "transom": 0,
+            "bars": 0
+          },
+          "sill": null,
+          "surround": {
+            "style": "flat",
+            "w": 0.04,
+            "out": 0.012,
+            "skin": {
+              "m": "stucco_smooth",
+              "t": [
+                226,
+                220,
+                206
+              ],
+              "wear": 0.1
+            }
+          },
+          "xs": [
+            2.98,
+            5.6
+          ],
+          "reveal": {
+            "m": "stucco_smooth",
+            "t": [
+              226,
+              186,
+              140
+            ],
+            "wear": 0.2
+          },
+          "glass": "dark"
+        },
+        {
+          "x0": 6.12,
+          "x1": 7.95,
+          "h0": 5.82,
+          "h1": 9.5,
+          "head": "flat",
+          "depth": 0.5,
+          "frame": {
+            "skin": {
+              "m": "metal_painted",
+              "t": [
+                92,
+                96,
+                100
+              ]
+            },
+            "leaves": 1,
+            "transom": 0,
+            "bars": 0
+          },
+          "sill": null,
+          "reveal": {
+            "m": "metal_rust",
+            "t": [
+              150,
+              82,
+              62
+            ]
+          },
+          "glass": "dark"
+        }
+      ],
+      "balconies": [],
+      "ground": [
+        {
+          "kind": "shop",
+          "x0": 2.42,
+          "x1": 4.88,
+          "h0": 0,
+          "h1": 2.08,
+          "head": "flat",
+          "depth": 0.3,
+          "skin": {
+            "m": "metal_painted",
+            "t": [
+              78,
+              78,
+              76
+            ]
+          },
+          "style": "no poster",
+          "leaves": 2,
+          "inside": "dark"
+        }
+      ],
+      "extras": [
+        {
+          "type": "patch",
+          "x0": 0.5,
+          "x1": 2.0,
+          "h0": 5.4,
+          "h1": 6.1,
+          "out": 0.01,
+          "skin": {
+            "m": "brick_thin",
+            "t": [
+              160,
+              134,
+              120
+            ],
+            "wear": 0.6
+          }
+        },
+        {
+          "type": "patch",
+          "x0": 2.8,
+          "x1": 5.6,
+          "h0": 5.2,
+          "h1": 6.1,
+          "out": 0.01,
+          "skin": {
+            "m": "brick_thin",
+            "t": [
+              160,
+              134,
+              120
+            ],
+            "wear": 0.6
+          }
+        },
+        {
+          "type": "patch",
+          "x0": 4.8,
+          "x1": 5.7,
+          "h0": 7.75,
+          "h1": 8.4,
+          "out": 0.02,
+          "skin": {
+            "m": "ashlar",
+            "t": [
+              206,
+              170,
+              112
+            ],
+            "wear": 0.5
+          }
+        },
+        {
+          "type": "patch",
+          "x0": 0.6,
+          "x1": 1.7,
+          "h0": 6.8,
+          "h1": 8.4,
+          "out": 0.01,
+          "skin": {
+            "m": "brick_thin",
+            "t": [
+              160,
+              134,
+              120
+            ],
+            "wear": 0.6
+          }
+        }
+      ]
+    },
+    {
+      "x0": 8.0,
+      "x1": 8.82,
+      "top": 18.0,
+      "skin": {
+        "m": "rubble",
+        "t": [
+          204,
+          176,
+          142
+        ],
+        "wear": 0.55,
+        "size": "medium",
+        "shape": "rough"
+      },
+      "bands": [
+        {
+          "x0": 8,
+          "x1": 8.82,
+          "h0": -0.61,
+          "h1": 7.6,
+          "skin": {
+            "m": "rubble",
+            "t": [
+              164,
+              146,
+              126
+            ],
+            "wear": 0.8,
+            "size": "small",
+            "shape": "flat"
+          },
+          "out": 0.0
+        }
+      ],
+      "trims": [],
+      "windows": [],
+      "balconies": [],
+      "ground": [],
+      "extras": [
+        {
+          "type": "patch",
+          "x0": 8.35,
+          "x1": 8.82,
+          "h0": 11.0,
+          "h1": 13.6,
+          "out": 0.01,
+          "skin": {
+            "m": "stucco_old",
+            "t": [
+              222,
+              218,
+              206
+            ],
+            "wear": 0.5
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,163 @@
+{
+ "wall": "c3834416CF5533F_3",
+ "note": "Blind beige wall beside the orange house: smooth render over a tall foot of courses of thin worn brick above large old blocks, a thin orange seam at the left, a pale grey face over an orange string at the top. No panorama: read from the Catastro photograph; heights of the top guessed.",
+ "sections": [
+  {
+   "x0": 0,
+   "x1": 6.2,
+   "top": 9.5,
+   "skin": {
+    "m": "stucco_smooth",
+    "t": [
+     206,
+     166,
+     112
+    ],
+    "wear": 0.35
+   },
+   "bands": [
+    {
+     "x0": 0,
+     "x1": 0.12,
+     "h0": 0,
+     "h1": 9.5,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       212,
+       136,
+       92
+      ],
+      "wear": 0.3
+     },
+     "out": 0.02
+    },
+    {
+     "x0": 0.35,
+     "x1": 6.2,
+     "h0": 1.75,
+     "h1": 4.0,
+     "skin": {
+      "m": "brick_thin",
+      "t": [
+       158,
+       128,
+       100
+      ],
+      "wear": 0.9
+     },
+     "out": 0.0
+    },
+    {
+     "x0": 0.35,
+     "x1": 6.2,
+     "h0": -0.6,
+     "h1": 1.75,
+     "skin": {
+      "m": "masonry_old",
+      "t": [
+       160,
+       138,
+       110
+      ],
+      "wear": 0.65
+     },
+     "out": 0.0
+    },
+    {
+     "x0": 0.12,
+     "x1": 6.2,
+     "h0": 9.1,
+     "h1": 9.5,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       204,
+       198,
+       186
+      ],
+      "wear": 0.3
+     },
+     "out": 0.0
+    }
+   ],
+   "trims": [
+    {
+     "type": "string",
+     "x0": 0.12,
+     "x1": 6.2,
+     "h0": 8.96,
+     "h1": 9.1,
+     "out": 0.05,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       212,
+       136,
+       92
+      ]
+     }
+    }
+   ],
+   "windows": [],
+   "balconies": [],
+   "ground": [],
+   "extras": [
+    {
+     "type": "patch",
+     "x0": 0.12,
+     "x1": 6.2,
+     "h0": 3.2,
+     "h1": 4.05,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       206,
+       166,
+       112
+      ],
+      "wear": 0.35
+     },
+     "points": [
+      [
+       0.3,
+       3.25
+      ],
+      [
+       2.2,
+       3.42
+      ],
+      [
+       4.2,
+       3.66
+      ],
+      [
+       6.2,
+       3.92
+      ],
+      [
+       6.2,
+       4.04
+      ],
+      [
+       0.3,
+       4.04
+      ]
+     ]
+    }
+   ],
+   "base": {
+    "top": 4.2,
+    "skin": {
+     "m": "stucco_smooth",
+     "t": [
+      206,
+      166,
+      112
+     ],
+     "wear": 0.35
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,113 @@
+{
+ "wall": "c3035705CF5533E_1",
+ "note": "Old yard wall beside the shed: stained buff render, bare brick and a red coping at the top, builder's banner, small barred window.",
+ "sections": [
+  {
+   "x0": 0,
+   "x1": 2.32,
+   "top": 8.7,
+   "skin": {
+    "m": "stucco_old",
+    "t": [
+     214,
+     192,
+     156
+    ],
+    "wear": 0.6
+   },
+   "bands": [
+    {
+     "x0": 0,
+     "x1": 2.32,
+     "h0": 7.6,
+     "h1": 8.4,
+     "skin": {
+      "m": "brick_red",
+      "t": [
+       150,
+       104,
+       84
+      ]
+     },
+     "out": 0.0
+    }
+   ],
+   "trims": [],
+   "windows": [],
+   "balconies": [],
+   "ground": [
+    {
+     "kind": "window",
+     "x0": 1.15,
+     "x1": 2.2,
+     "h0": 2.2,
+     "h1": 2.9,
+     "head": "flat",
+     "depth": 0.1,
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       60,
+       60,
+       62
+      ]
+     },
+     "style": "plain bars",
+     "surround": {
+      "style": "none"
+     },
+     "sign": null,
+     "inside": "dark"
+    }
+   ],
+   "extras": [
+    {
+     "type": "bar",
+     "line": [
+      [
+       0,
+       8.56,
+       -0.075
+      ],
+      [
+       2.32,
+       8.56,
+       -0.075
+      ]
+     ],
+     "w": 0.25,
+     "d": 0.32,
+     "style": "square",
+     "skin": {
+      "m": "brick_red",
+      "t": [
+       150,
+       64,
+       48
+      ]
+     }
+    },
+    {
+     "type": "sign",
+     "x0": 0.3,
+     "x1": 1.8,
+     "h0": 4.1,
+     "h1": 5.0,
+     "out": 0.03,
+     "text": "garcia riera",
+     "board": [
+      232,
+      232,
+      228
+     ],
+     "ink": [
+      40,
+      40,
+      42
+     ],
+     "font": "bold"
+    }
+   ]
+  }
+ ]
+}

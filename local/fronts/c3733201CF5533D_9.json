@@ -1,0 +1,78 @@
+{
+ "wall": "c3733201CF5533D_9",
+ "note": "Joint between the wing with the house door and the long side: 0.2 m of plain wall",
+ "sections": [
+  {
+   "x0": 0,
+   "x1": 0.2,
+   "top": 18.4,
+   "skin": {
+    "m": "stucco_old",
+    "t": [
+     212,
+     207,
+     197
+    ],
+    "wear": 0.3
+   },
+   "bands": [
+    {
+     "x0": 0,
+     "x1": 0.2,
+     "h0": -1,
+     "h1": 4.12,
+     "skin": {
+      "m": "stucco_rough",
+      "t": [
+       178,
+       156,
+       134
+      ],
+      "wear": 0.4
+     },
+     "out": 0
+    }
+   ],
+   "trims": [
+    {
+     "type": "cornice",
+     "x0": 0,
+     "x1": 0.2,
+     "h0": 17.62,
+     "h1": 18.12,
+     "out": 0.2,
+     "skin": {
+      "m": "brick_red",
+      "t": [
+       168,
+       82,
+       58
+      ]
+     },
+     "style": "dentils"
+    },
+    {
+     "type": "slab_edge",
+     "x0": 0,
+     "x1": 0.2,
+     "h0": 18.12,
+     "h1": 18.4,
+     "out": 0.62,
+     "skin": {
+      "m": "stucco_old",
+      "t": [
+       202,
+       197,
+       187
+      ],
+      "wear": 0.45
+     }
+    }
+   ],
+   "windows": [],
+   "balconies": [],
+   "ground": [],
+   "extras": []
+  }
+ ]
+}

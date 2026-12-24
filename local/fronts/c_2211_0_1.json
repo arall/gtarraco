@@ -1,0 +1,450 @@
+{
+ "wall": "c_2211_0_1",
+ "note": "Institut Catala d'Arqueologia Classica, once the old bus garage of the square: orange render over a foot of golden stone, small square windows with green frames in a row under the eaves. Three barred windows in stone frames and the red banner of the institute, without its words. Words of the street sign not read.",
+ "sections": [
+  {
+   "x0": 0.0,
+   "x1": 10.06,
+   "top": 9.51,
+   "skin": {
+    "m": "stucco_smooth",
+    "t": [
+     206,
+     146,
+     120
+    ],
+    "wear": 0.35
+   },
+   "bands": [
+    {
+     "x0": 0.0,
+     "x1": 10.06,
+     "h0": -1.5,
+     "h1": 1.55,
+     "skin": {
+      "m": "ashlar",
+      "t": [
+       196,
+       166,
+       126
+      ],
+      "wear": 0.55
+     },
+     "out": 0.03
+    },
+    {
+     "x0": 6.86,
+     "x1": 10.06,
+     "h0": 1.5,
+     "h1": 3.65,
+     "skin": {
+      "m": "ashlar",
+      "t": [
+       196,
+       166,
+       126
+      ],
+      "wear": 0.55
+     },
+     "out": 0.03
+    },
+    {
+     "x0": 1.46,
+     "x1": 6.71,
+     "h0": 1.5,
+     "h1": 3.8,
+     "skin": {
+      "m": "ashlar",
+      "t": [
+       196,
+       166,
+       126
+      ],
+      "wear": 0.55
+     },
+     "out": 0.03
+    }
+   ],
+   "trims": [
+    {
+     "type": "cornice",
+     "x0": 0.0,
+     "x1": 10.06,
+     "h0": 8.76,
+     "h1": 9.51,
+     "out": 0.32,
+     "skin": {
+      "m": "stucco_old",
+      "t": [
+       196,
+       178,
+       152
+      ],
+      "wear": 0.6
+     },
+     "style": "moulded"
+    }
+   ],
+   "windows": [
+    {
+     "x0": 7.86,
+     "x1": 9.06,
+     "h0": 6.55,
+     "h1": 7.9,
+     "head": "flat",
+     "depth": 0.28,
+     "frame": {
+      "skin": {
+       "m": "wood_painted",
+       "t": [
+        38,
+        78,
+        70
+       ]
+      },
+      "leaves": 1,
+      "transom": 0.55,
+      "bars": 0
+     },
+     "surround": {
+      "style": "none"
+     },
+     "sill": null,
+     "blind": {
+      "type": "none"
+     },
+     "glass": "dark"
+    },
+    {
+     "x0": 5.11,
+     "x1": 6.31,
+     "h0": 6.55,
+     "h1": 7.9,
+     "head": "flat",
+     "depth": 0.28,
+     "frame": {
+      "skin": {
+       "m": "wood_painted",
+       "t": [
+        38,
+        78,
+        70
+       ]
+      },
+      "leaves": 1,
+      "transom": 0.55,
+      "bars": 0
+     },
+     "surround": {
+      "style": "none"
+     },
+     "sill": null,
+     "blind": {
+      "type": "none"
+     },
+     "glass": "dark"
+    },
+    {
+     "x0": 3.66,
+     "x1": 4.81,
+     "h0": 6.55,
+     "h1": 7.9,
+     "head": "flat",
+     "depth": 0.28,
+     "frame": {
+      "skin": {
+       "m": "wood_painted",
+       "t": [
+        38,
+        78,
+        70
+       ]
+      },
+      "leaves": 1,
+      "transom": 0.55,
+      "bars": 0
+     },
+     "surround": {
+      "style": "none"
+     },
+     "sill": null,
+     "blind": {
+      "type": "none"
+     },
+     "glass": "dark"
+    },
+    {
+     "x0": 2.16,
+     "x1": 3.31,
+     "h0": 6.55,
+     "h1": 7.9,
+     "head": "flat",
+     "depth": 0.28,
+     "frame": {
+      "skin": {
+       "m": "wood_painted",
+       "t": [
+        38,
+        78,
+        70
+       ]
+      },
+      "leaves": 1,
+      "transom": 0.55,
+      "bars": 0
+     },
+     "surround": {
+      "style": "none"
+     },
+     "sill": null,
+     "blind": {
+      "type": "none"
+     },
+     "glass": "dark"
+    },
+    {
+     "x0": 8.11,
+     "x1": 9.71,
+     "h0": 1.4,
+     "h1": 3.0,
+     "head": "flat",
+     "depth": 0.3,
+     "frame": {
+      "skin": {
+       "m": "wood_painted",
+       "t": [
+        38,
+        78,
+        70
+       ]
+      },
+      "leaves": 2,
+      "transom": 0,
+      "bars": 0
+     },
+     "reveal": {
+      "m": "ashlar",
+      "t": [
+       196,
+       166,
+       126
+      ],
+      "wear": 0.55
+     },
+     "surround": {
+      "style": "none"
+     },
+     "sill": {
+      "out": 0.06,
+      "skin": {
+       "m": "ashlar",
+       "t": [
+        196,
+        166,
+        126
+       ],
+       "wear": 0.55
+      }
+     },
+     "blind": {
+      "type": "none"
+     },
+     "glass": "dark",
+     "grille": {
+      "style": "bars",
+      "out": 0.02,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        44,
+        46,
+        46
+       ]
+      }
+     }
+    },
+    {
+     "x0": 4.46,
+     "x1": 5.96,
+     "h0": 1.55,
+     "h1": 3.3,
+     "head": "flat",
+     "depth": 0.3,
+     "frame": {
+      "skin": {
+       "m": "wood_painted",
+       "t": [
+        38,
+        78,
+        70
+       ]
+      },
+      "leaves": 2,
+      "transom": 0,
+      "bars": 0
+     },
+     "reveal": {
+      "m": "ashlar",
+      "t": [
+       196,
+       166,
+       126
+      ],
+      "wear": 0.55
+     },
+     "surround": {
+      "style": "none"
+     },
+     "sill": {
+      "out": 0.06,
+      "skin": {
+       "m": "ashlar",
+       "t": [
+        196,
+        166,
+        126
+       ],
+       "wear": 0.55
+      }
+     },
+     "blind": {
+      "type": "none"
+     },
+     "glass": "dark",
+     "grille": {
+      "style": "bars",
+      "out": 0.02,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        44,
+        46,
+        46
+       ]
+      }
+     }
+    },
+    {
+     "x0": 2.21,
+     "x1": 3.81,
+     "h0": 1.55,
+     "h1": 3.3,
+     "head": "flat",
+     "depth": 0.3,
+     "frame": {
+      "skin": {
+       "m": "wood_painted",
+       "t": [
+        38,
+        78,
+        70
+       ]
+      },
+      "leaves": 2,
+      "transom": 0,
+      "bars": 0
+     },
+     "reveal": {
+      "m": "ashlar",
+      "t": [
+       196,
+       166,
+       126
+      ],
+      "wear": 0.55
+     },
+     "surround": {
+      "style": "none"
+     },
+     "sill": {
+      "out": 0.06,
+      "skin": {
+       "m": "ashlar",
+       "t": [
+        196,
+        166,
+        126
+       ],
+       "wear": 0.55
+      }
+     },
+     "blind": {
+      "type": "none"
+     },
+     "glass": "dark",
+     "grille": {
+      "style": "bars",
+      "out": 0.02,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        44,
+        46,
+        46
+       ]
+      }
+     }
+    }
+   ],
+   "extras": [
+    {
+     "type": "flag",
+     "x0": 6.56,
+     "x1": 7.56,
+     "h0": 5.0,
+     "h1": 7.95,
+     "out": 0.06,
+     "style": "banner",
+     "skin": {
+      "m": "fabric",
+      "t": [
+       176,
+       44,
+       48
+      ]
+     },
+     "text": "Institut Català d'Arqueologia Clàssica",
+     "ink": [
+      240,
+      232,
+      226
+     ]
+    },
+    {
+     "type": "cable",
+     "x0": 1.26,
+     "x1": 10.06,
+     "h0": 4.12,
+     "h1": 4.22,
+     "out": 0.04,
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       44,
+       46,
+       46
+      ]
+     }
+    },
+    {
+     "type": "plaque",
+     "x0": 0.96,
+     "x1": 1.56,
+     "h0": 2.42,
+     "h1": 2.8,
+     "out": 0.03,
+     "skin": {
+      "m": "marble",
+      "t": [
+       226,
+       222,
+       212
+      ]
+     }
+    }
+   ],
+   "balconies": [],
+   "ground": []
+  }
+ ]
+}

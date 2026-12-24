@@ -1,0 +1,510 @@
+{
+ "wall": "c3530108CF5533D_0",
+ "note": "Low house of 1920 remade: dark brown render round a yellow field, two white windows over one white sill slab, corrugated tile edge and white eaves slab, wire railing on the roof; black tiles below with two folding grilles, to let. No panorama of this place: read from the Catastro photograph of 2014, squared by a camera fitted on the plan and the laser (heights within some 0.3 m); the lowest 1.5 m are guessed where not seen; shops as in that photograph.",
+ "sections": [
+  {
+   "x0": 0,
+   "x1": 6.15,
+   "top": 7.95,
+   "skin": {
+    "m": "stucco_smooth",
+    "t": [
+     88,
+     66,
+     64
+    ],
+    "wear": 0.45
+   },
+   "bands": [
+    {
+     "x0": 0.45,
+     "x1": 5.7,
+     "h0": 4.9,
+     "h1": 7.35,
+     "skin": {
+      "m": "stucco_rough",
+      "t": [
+       228,
+       180,
+       108
+      ],
+      "wear": 0.35
+     },
+     "out": 0.02
+    },
+    {
+     "x0": 0,
+     "x1": 3.1,
+     "h0": 3.85,
+     "h1": 4.12,
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       150,
+       128,
+       74
+      ]
+     },
+     "out": 0.12
+    },
+    {
+     "x0": 3.1,
+     "x1": 6.15,
+     "h0": 3.85,
+     "h1": 4.12,
+     "skin": {
+      "m": "panel",
+      "t": [
+       26,
+       28,
+       32
+      ]
+     },
+     "out": 0.12
+    },
+    {
+     "x0": 0,
+     "x1": 6.15,
+     "h0": -0.9,
+     "h1": 3.85,
+     "skin": {
+      "m": "granite_polished",
+      "t": [
+       36,
+       40,
+       42
+      ],
+      "wear": 0.2
+     },
+     "out": 0.02
+    }
+   ],
+   "trims": [
+    {
+     "type": "slab_edge",
+     "x0": 0,
+     "x1": 6.15,
+     "h0": 7.85,
+     "h1": 8.05,
+     "out": 0.45,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       224,
+       222,
+       216
+      ],
+      "wear": 0.6
+     }
+    },
+    {
+     "type": "slab_edge",
+     "x0": 0,
+     "x1": 6.15,
+     "h0": 7.68,
+     "h1": 7.85,
+     "out": 0.35,
+     "skin": {
+      "m": "roof_tile",
+      "t": [
+       130,
+       50,
+       48
+      ]
+     }
+    },
+    {
+     "type": "parapet",
+     "x0": 0,
+     "x1": 1.1,
+     "h0": 8.05,
+     "h1": 8.5,
+     "out": 0.0,
+     "skin": {
+      "m": "brick_brown",
+      "t": [
+       96,
+       76,
+       72
+      ],
+      "wear": 0.5
+     }
+    },
+    {
+     "type": "parapet",
+     "x0": 5.0,
+     "x1": 6.0,
+     "h0": 8.05,
+     "h1": 8.5,
+     "out": 0.0,
+     "skin": {
+      "m": "brick_brown",
+      "t": [
+       96,
+       76,
+       72
+      ],
+      "wear": 0.5
+     }
+    },
+    {
+     "type": "slab_edge",
+     "x0": 0.7,
+     "x1": 5.5,
+     "h0": 5.08,
+     "h1": 5.36,
+     "out": 0.3,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       224,
+       222,
+       216
+      ],
+      "wear": 0.6
+     }
+    },
+    {
+     "type": "string",
+     "x0": 0,
+     "x1": 6.15,
+     "h0": 4.12,
+     "h1": 4.35,
+     "out": 0.04,
+     "skin": {
+      "m": "brick_red",
+      "t": [
+       160,
+       84,
+       78
+      ],
+      "wear": 0.4
+     }
+    },
+    {
+     "type": "joint",
+     "x0": 0,
+     "x1": 6.15,
+     "h0": 0.75,
+     "h1": 0.77,
+     "out": 0.0,
+     "skin": {
+      "m": "plain",
+      "t": [
+       70,
+       74,
+       76
+      ]
+     },
+     "hs": [
+      0.75,
+      1.65,
+      2.55,
+      3.2
+     ]
+    }
+   ],
+   "windows": [
+    {
+     "x0": 1.1,
+     "x1": 2.15,
+     "h0": 5.4,
+     "h1": 6.75,
+     "head": "flat",
+     "depth": 0.3,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        228,
+        230,
+        230
+       ]
+      },
+      "leaves": 2,
+      "transom": 0,
+      "bars": 1
+     },
+     "surround": {
+      "style": "none"
+     },
+     "hood": {
+      "style": "none"
+     },
+     "sill": null,
+     "blind": {
+      "type": "roller",
+      "down": 0.3,
+      "skin": {
+       "m": "slats_roller",
+       "t": [
+        222,
+        222,
+        218
+       ]
+      }
+     },
+     "grille": null
+    },
+    {
+     "x0": 3.35,
+     "x1": 4.95,
+     "h0": 5.4,
+     "h1": 6.75,
+     "head": "flat",
+     "depth": 0.3,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        228,
+        230,
+        230
+       ]
+      },
+      "leaves": 2,
+      "transom": 0,
+      "bars": 1
+     },
+     "surround": {
+      "style": "none"
+     },
+     "hood": {
+      "style": "none"
+     },
+     "sill": null,
+     "blind": {
+      "type": "roller",
+      "down": 0.22,
+      "skin": {
+       "m": "slats_roller",
+       "t": [
+        222,
+        222,
+        218
+       ]
+      }
+     },
+     "grille": null,
+     "glass": "curtain"
+    }
+   ],
+   "balconies": [],
+   "ground": [
+    {
+     "kind": "gate",
+     "x0": 1.1,
+     "x1": 3.1,
+     "h0": -0.13,
+     "h1": 2.95,
+     "head": "flat",
+     "depth": 0.25,
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       150,
+       142,
+       122
+      ]
+     },
+     "style": "folding scissor grille",
+     "leaves": 1,
+     "fanlight": 0,
+     "surround": {
+      "style": "flat",
+      "w": 0.08,
+      "out": 0.03,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        110,
+        84,
+        56
+       ]
+      }
+     },
+     "inside": "dark",
+     "sign": null
+    },
+    {
+     "kind": "gate",
+     "x0": 3.75,
+     "x1": 5.8,
+     "h0": -0.15,
+     "h1": 2.45,
+     "head": "flat",
+     "depth": 0.25,
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       176,
+       178,
+       180
+      ]
+     },
+     "style": "folding scissor grille",
+     "leaves": 1,
+     "fanlight": 0,
+     "surround": {
+      "style": "flat",
+      "w": 0.13,
+      "out": 0.03,
+      "skin": {
+       "m": "marble",
+       "t": [
+        222,
+        220,
+        214
+       ]
+      }
+     },
+     "inside": "dark",
+     "sign": null
+    }
+   ],
+   "extras": [
+    {
+     "type": "fence",
+     "x0": 1.15,
+     "x1": 4.95,
+     "h0": 8.05,
+     "h1": 8.6,
+     "out": 0.0,
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       224,
+       226,
+       226
+      ]
+     },
+     "style": "railing",
+     "base": 0
+    },
+    {
+     "type": "sign",
+     "x0": 3.9,
+     "x1": 4.6,
+     "h0": 1.55,
+     "h1": 1.95,
+     "out": -0.05,
+     "skin": {
+      "m": "panel",
+      "t": [
+       214,
+       214,
+       206
+      ]
+     },
+     "text": "SE ALQUILA",
+     "ink": [
+      40,
+      40,
+      40
+     ],
+     "font": "bold",
+     "board": [
+      214,
+      214,
+      206
+     ]
+    },
+    {
+     "type": "sign",
+     "x0": 0.12,
+     "x1": 1.02,
+     "h0": 1.15,
+     "h1": 2.65,
+     "out": 0.08,
+     "skin": {
+      "m": "wood_varnished",
+      "t": [
+       110,
+       80,
+       52
+      ]
+     },
+     "text": "",
+     "board": [
+      110,
+      80,
+      52
+     ]
+    },
+    {
+     "type": "sign",
+     "x0": 0.2,
+     "x1": 0.94,
+     "h0": 1.25,
+     "h1": 2.4,
+     "out": 0.1,
+     "skin": {
+      "m": "panel",
+      "t": [
+       206,
+       212,
+       214
+      ]
+     },
+     "text": "",
+     "board": [
+      206,
+      212,
+      214
+     ]
+    },
+    {
+     "type": "lamp",
+     "x0": 4.6,
+     "x1": 5.2,
+     "h0": 3.35,
+     "h1": 3.6,
+     "out": 0.45,
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       150,
+       154,
+       160
+      ]
+     },
+     "style": "flood"
+    },
+    {
+     "type": "ac",
+     "x0": 0.0,
+     "x1": 0.35,
+     "h0": 3.85,
+     "h1": 4.4,
+     "out": 0.2,
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       186,
+       184,
+       178
+      ]
+     },
+     "style": "plain"
+    },
+    {
+     "type": "ac",
+     "x0": 5.85,
+     "x1": 6.12,
+     "h0": 4.5,
+     "h1": 5.1,
+     "out": 0.15,
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       186,
+       184,
+       178
+      ]
+     },
+     "style": "meter box"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,233 @@
+{
+ "wall": "c3834417CF5533F_10",
+ "note": "Party wall over the empty plot: orange insulating foam above, remains of rubble below, whitish and pale blue plaster of the lost house at the right with two old openings. Read from one far view.",
+ "sections": [
+  {
+   "x0": 0,
+   "x1": 8.7,
+   "top": 18.9,
+   "skin": {
+    "m": "stucco_rough",
+    "t": [
+     204,
+     120,
+     52
+    ]
+   },
+   "bands": [],
+   "trims": [
+    {
+     "type": "string",
+     "x0": 0,
+     "x1": 8.7,
+     "h0": 7.4,
+     "h1": 7.5,
+     "out": 0.03,
+     "skin": {
+      "m": "stucco_old",
+      "t": [
+       206,
+       170,
+       130
+      ]
+     },
+     "style": "plain"
+    },
+    {
+     "type": "string",
+     "x0": 0,
+     "x1": 8.7,
+     "h0": 10.9,
+     "h1": 11.0,
+     "out": 0.03,
+     "skin": {
+      "m": "stucco_old",
+      "t": [
+       206,
+       170,
+       130
+      ]
+     },
+     "style": "plain"
+    },
+    {
+     "type": "string",
+     "x0": 0,
+     "x1": 8.7,
+     "h0": 14.6,
+     "h1": 14.7,
+     "out": 0.03,
+     "skin": {
+      "m": "stucco_old",
+      "t": [
+       206,
+       170,
+       130
+      ]
+     },
+     "style": "plain"
+    }
+   ],
+   "windows": [],
+   "balconies": [],
+   "ground": [],
+   "extras": [],
+   "base": {
+    "top": 6.8,
+    "skin": {
+     "m": "masonry_old",
+     "t": [
+      166,
+      144,
+      116
+     ],
+     "wear": 0.6
+    }
+   }
+  },
+  {
+   "x0": 8.7,
+   "x1": 14.2,
+   "top": 18.9,
+   "skin": {
+    "m": "stucco_old",
+    "t": [
+     198,
+     204,
+     206
+    ],
+    "wear": 0.5
+   },
+   "bands": [
+    {
+     "x0": 8.7,
+     "x1": 14.2,
+     "h0": 3.4,
+     "h1": 8.0,
+     "skin": {
+      "m": "stucco_old",
+      "t": [
+       166,
+       186,
+       206
+      ],
+      "wear": 0.5
+     },
+     "out": 0.0
+    },
+    {
+     "x0": 9.8,
+     "x1": 14.2,
+     "h0": 15.2,
+     "h1": 17.4,
+     "skin": {
+      "m": "brick_red",
+      "t": [
+       178,
+       132,
+       108
+      ],
+      "wear": 0.5
+     },
+     "out": 0.0
+    }
+   ],
+   "trims": [],
+   "windows": [
+    {
+     "x0": 12.0,
+     "x1": 12.95,
+     "h0": 9.3,
+     "h1": 10.8,
+     "head": "flat",
+     "depth": 0.25,
+     "frame": {
+      "skin": {
+       "m": "wood_varnished",
+       "t": [
+        112,
+        68,
+        44
+       ]
+      },
+      "leaves": 2,
+      "transom": 0,
+      "bars": 1
+     },
+     "surround": {
+      "style": "none"
+     },
+     "sill": null,
+     "blind": {
+      "type": "none",
+      "down": 0,
+      "skin": {
+       "m": "slats_wood",
+       "t": [
+        150,
+        96,
+        66
+       ]
+      }
+     },
+     "glass": "dark",
+     "grille": null
+    },
+    {
+     "x0": 12.1,
+     "x1": 13.0,
+     "h0": 3.4,
+     "h1": 7.3,
+     "head": "flat",
+     "depth": 0.25,
+     "frame": {
+      "skin": {
+       "m": "wood_old",
+       "t": [
+        120,
+        116,
+        112
+       ]
+      },
+      "leaves": 2,
+      "transom": 0,
+      "bars": 1
+     },
+     "surround": {
+      "style": "none"
+     },
+     "sill": null,
+     "blind": {
+      "type": "louvre_closed",
+      "down": 0.3,
+      "skin": {
+       "m": "wood_old",
+       "t": [
+        130,
+        128,
+        124
+       ]
+      }
+     },
+     "glass": "home",
+     "grille": null
+    }
+   ],
+   "balconies": [],
+   "ground": [],
+   "extras": [],
+   "base": {
+    "top": 3.4,
+    "skin": {
+     "m": "masonry_old",
+     "t": [
+      170,
+      152,
+      126
+     ],
+     "wear": 0.6
+    }
+   }
+  }
+ ]
+}

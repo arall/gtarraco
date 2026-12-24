@@ -1,0 +1,371 @@
+{
+ "wall": "c3434101CF5533C_9",
+ "note": "Plain end with two strip windows and the blue garage down the ramp; the brick parapet of the ramp is only hinted at.",
+ "sections": [
+  {
+   "x0": 0,
+   "x1": 6.95,
+   "top": 10.95,
+   "skin": {
+    "m": "stucco_smooth",
+    "t": [
+     206,
+     200,
+     188
+    ],
+    "wear": 0.2
+   },
+   "bands": [],
+   "trims": [
+    {
+     "type": "string",
+     "x0": 0,
+     "x1": 6.95,
+     "h0": 10.87,
+     "h1": 10.95,
+     "out": 0.05,
+     "style": "plain",
+     "skin": {
+      "m": "concrete",
+      "t": [
+       126,
+       104,
+       98
+      ]
+     }
+    },
+    {
+     "type": "joint",
+     "x0": 0,
+     "x1": 6.95,
+     "h0": 4.05,
+     "h1": 4.065,
+     "out": 0,
+     "style": "plain",
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       172,
+       166,
+       156
+      ]
+     }
+    },
+    {
+     "type": "joint",
+     "x0": 0,
+     "x1": 6.95,
+     "h0": 5.75,
+     "h1": 5.765,
+     "out": 0,
+     "style": "plain",
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       172,
+       166,
+       156
+      ]
+     }
+    },
+    {
+     "type": "joint",
+     "x0": 0,
+     "x1": 6.95,
+     "h0": 7.55,
+     "h1": 7.565,
+     "out": 0,
+     "style": "plain",
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       172,
+       166,
+       156
+      ]
+     }
+    },
+    {
+     "type": "joint",
+     "x0": 0,
+     "x1": 6.95,
+     "h0": 9.25,
+     "h1": 9.265,
+     "out": 0,
+     "style": "plain",
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       172,
+       166,
+       156
+      ]
+     }
+    }
+   ],
+   "windows": [
+    {
+     "x0": 0.95,
+     "x1": 5.95,
+     "h0": 7.65,
+     "h1": 9.1,
+     "head": "flat",
+     "depth": 0.12,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        206,
+        210,
+        212
+       ]
+      },
+      "leaves": 8,
+      "transom": 0,
+      "bars": 0
+     },
+     "surround": {
+      "style": "flat",
+      "w": 0.06,
+      "out": 0.03,
+      "skin": {
+       "m": "concrete",
+       "t": [
+        126,
+        104,
+        98
+       ]
+      }
+     },
+     "hood": {
+      "style": "none"
+     },
+     "sill": {
+      "out": 0.05,
+      "skin": {
+       "m": "concrete",
+       "t": [
+        126,
+        104,
+        98
+       ]
+      }
+     },
+     "blind": {
+      "type": "roller",
+      "down": 0.6,
+      "skin": {
+       "m": "slats_roller",
+       "t": [
+        216,
+        216,
+        214
+       ]
+      }
+     },
+     "glass": "home",
+     "grille": null
+    },
+    {
+     "x0": 0.95,
+     "x1": 5.95,
+     "h0": 4.15,
+     "h1": 5.62,
+     "head": "flat",
+     "depth": 0.15,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        206,
+        210,
+        212
+       ]
+      },
+      "leaves": 4,
+      "transom": 0,
+      "bars": 0
+     },
+     "surround": {
+      "style": "flat",
+      "w": 0.06,
+      "out": 0.03,
+      "skin": {
+       "m": "concrete",
+       "t": [
+        126,
+        104,
+        98
+       ]
+      }
+     },
+     "hood": {
+      "style": "none"
+     },
+     "sill": {
+      "out": 0.05,
+      "skin": {
+       "m": "concrete",
+       "t": [
+        126,
+        104,
+        98
+       ]
+      }
+     },
+     "blind": {
+      "type": "roller",
+      "down": 1,
+      "skin": {
+       "m": "slats_roller",
+       "t": [
+        216,
+        216,
+        214
+       ]
+      }
+     },
+     "glass": "home",
+     "grille": null
+    }
+   ],
+   "balconies": [],
+   "ground": [
+    {
+     "kind": "garage",
+     "x0": 1.12,
+     "x1": 4.15,
+     "h0": -0.4,
+     "h1": 2.25,
+     "head": "flat",
+     "depth": 0.25,
+     "skin": {
+      "m": "shutter_metal",
+      "t": [
+       72,
+       78,
+       92
+      ]
+     },
+     "style": "plain",
+     "surround": {
+      "style": "none"
+     },
+     "sign": null
+    }
+   ],
+   "extras": [
+    {
+     "type": "cables",
+     "x0": 0.2,
+     "x1": 6.95,
+     "h0": 3.95,
+     "h1": 4.02,
+     "out": 0.05,
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       60,
+       56,
+       54
+      ]
+     }
+    },
+    {
+     "type": "plaque",
+     "x0": 2.8,
+     "x1": 3.1,
+     "h0": 2.68,
+     "h1": 3.15,
+     "style": "no parking",
+     "skin": {
+      "m": "panel",
+      "t": [
+       236,
+       236,
+       232
+      ]
+     }
+    },
+    {
+     "type": "graffiti",
+     "x0": 2.7,
+     "x1": 3.7,
+     "h0": 0.4,
+     "h1": 0.95,
+     "text": "WESK",
+     "ink": [
+      52,
+      122,
+      92
+     ],
+     "style": "tag"
+    },
+    {
+     "type": "plaque",
+     "x0": 5.4,
+     "x1": 5.7,
+     "h0": 2.35,
+     "h1": 2.78,
+     "skin": {
+      "m": "panel",
+      "t": [
+       196,
+       206,
+       220
+      ]
+     }
+    },
+    {
+     "type": "ac",
+     "x0": 6.25,
+     "x1": 6.55,
+     "h0": 2.35,
+     "h1": 2.75,
+     "out": 0.12
+    },
+    {
+     "type": "plaque",
+     "x0": 5.15,
+     "x1": 5.6,
+     "h0": 3.4,
+     "h1": 3.58,
+     "skin": {
+      "m": "panel",
+      "t": [
+       232,
+       232,
+       226
+      ]
+     }
+    },
+    {
+     "type": "bar",
+     "line": [
+      [
+       4.2,
+       1.45,
+       0.15
+      ],
+      [
+       5.2,
+       0.45,
+       1.6
+      ]
+     ],
+     "w": 0.3,
+     "d": 0.3,
+     "style": "square",
+     "skin": {
+      "m": "brick_brown",
+      "t": [
+       126,
+       92,
+       78
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

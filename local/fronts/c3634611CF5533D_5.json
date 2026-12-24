@@ -1,0 +1,163 @@
+{
+ "wall": "c3634611CF5533D_5",
+ "note": "No plate; one panorama aslant and the Catastro photo of the neighbour show red render, a caged window full of plants and a grey pipe at the end.",
+ "sections": [
+  {
+   "x0": 0,
+   "x1": 3.02,
+   "top": 7.85,
+   "skin": {
+    "m": "stucco_smooth",
+    "t": [
+     202,
+     108,
+     88
+    ],
+    "wear": 0.45
+   },
+   "bands": [
+    {
+     "x0": 0,
+     "x1": 3.02,
+     "h0": 0.4,
+     "h1": 5.2,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       212,
+       116,
+       80
+      ],
+      "wear": 0.4
+     },
+     "out": 0
+    }
+   ],
+   "trims": [
+    {
+     "type": "cornice",
+     "x0": 0,
+     "x1": 3.02,
+     "h0": 7.7299999999999995,
+     "h1": 7.85,
+     "out": 0.12,
+     "skin": {
+      "m": "roof_tile",
+      "t": [
+       150,
+       96,
+       72
+      ]
+     },
+     "style": "eaves_tile"
+    }
+   ],
+   "windows": [
+    {
+     "x0": 0.5,
+     "x1": 1.35,
+     "h0": 6.1,
+     "h1": 7.0,
+     "head": "flat",
+     "depth": 0.3,
+     "frame": {
+      "skin": {
+       "m": "wood_painted",
+       "t": [
+        70,
+        60,
+        56
+       ]
+      },
+      "leaves": 2,
+      "transom": 0,
+      "bars": 1
+     },
+     "surround": {
+      "style": "flat",
+      "w": 0.14,
+      "out": 0.02,
+      "skin": {
+       "m": "stucco_smooth",
+       "t": [
+        230,
+        224,
+        210
+       ],
+       "wear": 0.3
+      }
+     },
+     "sill": null,
+     "blind": {
+      "type": "none"
+     },
+     "glass": "dark",
+     "grille": {
+      "style": "bars",
+      "out": 0.25,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        38,
+        37,
+        38
+       ]
+      }
+     }
+    }
+   ],
+   "balconies": [],
+   "ground": [],
+   "extras": [
+    {
+     "type": "plants",
+     "x0": 0.4,
+     "x1": 1.5,
+     "h0": 6.0,
+     "h1": 6.75,
+     "out": 0.35,
+     "skin": {
+      "m": "fabric",
+      "t": [
+       92,
+       120,
+       60
+      ]
+     }
+    },
+    {
+     "type": "downpipe",
+     "x0": 2.85,
+     "x1": 2.9499999999999997,
+     "h0": 4.6,
+     "h1": 7.7,
+     "out": 0.13,
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       130,
+       130,
+       138
+      ]
+     }
+    },
+    {
+     "type": "cables",
+     "x0": 0.0,
+     "x1": 3.0,
+     "h0": 6.6,
+     "h1": 6.66,
+     "out": 0.07,
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       38,
+       37,
+       38
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

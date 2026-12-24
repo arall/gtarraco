@@ -1,0 +1,153 @@
+{
+ "wall": "c_15_0_2",
+ "note": "Low annexe of the Hotel Imperial Tarraco: plain white render. Grey metal doors with louvres below and a vent over them. The machines on its roof are left out. The right part, set back in truth, has a foot of old masonry.",
+ "sections": [
+  {
+   "x0": 0.0,
+   "x1": 8.35,
+   "top": 6.75,
+   "skin": {
+    "m": "stucco_smooth",
+    "t": [
+     218,
+     216,
+     208
+    ],
+    "wear": 0.4
+   },
+   "bands": [
+    {
+     "x0": 0.0,
+     "x1": 2.65,
+     "h0": -1.5,
+     "h1": 2.35,
+     "skin": {
+      "m": "masonry_old",
+      "t": [
+       196,
+       178,
+       148
+      ],
+      "wear": 0.6
+     },
+     "out": 0.05
+    }
+   ],
+   "trims": [
+    {
+     "type": "cornice",
+     "x0": 0.0,
+     "x1": 8.35,
+     "h0": 6.6,
+     "h1": 6.75,
+     "out": 0.05,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       218,
+       216,
+       208
+      ],
+      "wear": 0.4
+     },
+     "style": "plain"
+    },
+    {
+     "type": "panel",
+     "x0": 1.45,
+     "x1": 2.45,
+     "h0": 3.9,
+     "h1": 4.9,
+     "out": 0.03,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       218,
+       216,
+       208
+      ],
+      "wear": 0.4
+     },
+     "style": "sunk"
+    },
+    {
+     "type": "panel",
+     "x0": 0.15,
+     "x1": 1.25,
+     "h0": 3.9,
+     "h1": 4.9,
+     "out": 0.03,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       218,
+       216,
+       208
+      ],
+      "wear": 0.4
+     },
+     "style": "sunk"
+    }
+   ],
+   "ground": [
+    {
+     "kind": "door",
+     "x0": 6.1,
+     "x1": 8.0,
+     "h0": 0.35,
+     "h1": 4.0,
+     "head": "flat",
+     "depth": 0.08,
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       132,
+       136,
+       140
+      ]
+     },
+     "style": "flush metal double door",
+     "leaves": 2,
+     "fanlight": 0
+    }
+   ],
+   "extras": [
+    {
+     "type": "vent",
+     "x0": 6.6,
+     "x1": 7.5,
+     "h0": 4.5,
+     "h1": 5.3,
+     "out": 0.04,
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       132,
+       136,
+       140
+      ]
+     }
+    },
+    {
+     "type": "downpipe",
+     "x0": 2.8,
+     "x1": 2.9,
+     "h0": 0,
+     "h1": 6.6,
+     "out": 0.1,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       218,
+       216,
+       208
+      ],
+      "wear": 0.4
+     }
+    }
+   ],
+   "windows": [],
+   "balconies": []
+  }
+ ]
+}

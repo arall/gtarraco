@@ -1,0 +1,509 @@
+{
+ "wall": "c3836902CF5533F_3",
+ "note": "Yellow end house on Pla de la Seu over the medieval porch of stone columns and timber beams: corner balcony with pots, grey-blue frames, sloping gable. The columns are round in reality; the gable rises from 13.3 to 15 m and is drawn in two steps.",
+ "sections": [
+  {
+   "x0": 0,
+   "x1": 3.15,
+   "top": 13.75,
+   "skin": {
+    "m": "stucco_old",
+    "t": [
+     234,
+     217,
+     168
+    ],
+    "wear": 0.12
+   },
+   "bands": [
+    {
+     "x0": 0,
+     "x1": 3.15,
+     "h0": 4.75,
+     "h1": 5.55,
+     "skin": {
+      "m": "wood_old",
+      "t": [
+       86,
+       68,
+       54
+      ]
+     },
+     "out": 0.05
+    },
+    {
+     "x0": 0,
+     "x1": 0.3,
+     "h0": 5.6,
+     "h1": 13.2,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       198,
+       196,
+       194
+      ]
+     },
+     "out": 0.005
+    }
+   ],
+   "trims": [
+    {
+     "type": "string",
+     "x0": 0,
+     "x1": 3.15,
+     "h0": 8.95,
+     "h1": 9.05,
+     "out": 0.02,
+     "skin": {
+      "m": "stucco_old",
+      "t": [
+       150,
+       122,
+       78
+      ]
+     },
+     "style": "plain"
+    },
+    {
+     "type": "cornice",
+     "x0": 0,
+     "x1": 3.15,
+     "h0": 13.6,
+     "h1": 13.75,
+     "out": 0.1,
+     "skin": {
+      "m": "roof_tile",
+      "t": [
+       176,
+       100,
+       72
+      ]
+     },
+     "style": "eaves_tile"
+    },
+    {
+     "type": "slab_edge",
+     "x0": 0,
+     "x1": 3.15,
+     "h0": 4.72,
+     "h1": 4.95,
+     "out": 0.12,
+     "skin": {
+      "m": "wood_old",
+      "t": [
+       86,
+       68,
+       54
+      ]
+     },
+     "style": "plain"
+    }
+   ],
+   "windows": [
+    {
+     "x0": 1.72,
+     "x1": 2.73,
+     "h0": 9.5,
+     "h1": 11.95,
+     "head": "flat",
+     "depth": 0.25,
+     "frame": {
+      "skin": {
+       "m": "wood_varnished",
+       "t": [
+        150,
+        88,
+        52
+       ]
+      },
+      "leaves": 2,
+      "transom": 0,
+      "bars": 2
+     },
+     "surround": {
+      "style": "flat",
+      "w": 0.24,
+      "out": 0.02,
+      "skin": {
+       "m": "stucco_smooth",
+       "t": [
+        198,
+        196,
+        194
+       ]
+      }
+     },
+     "sill": null,
+     "blind": {
+      "type": "none",
+      "down": 0,
+      "skin": {
+       "m": "slats_wood",
+       "t": [
+        150,
+        96,
+        66
+       ]
+      }
+     },
+     "glass": "home",
+     "grille": null
+    },
+    {
+     "x0": 1.75,
+     "x1": 2.88,
+     "h0": 5.95,
+     "h1": 8.2,
+     "head": "flat",
+     "depth": 0.25,
+     "frame": {
+      "skin": {
+       "m": "wood_painted",
+       "t": [
+        74,
+        86,
+        94
+       ]
+      },
+      "leaves": 2,
+      "transom": 0,
+      "bars": 2
+     },
+     "surround": {
+      "style": "flat",
+      "w": 0.27,
+      "out": 0.02,
+      "skin": {
+       "m": "stucco_smooth",
+       "t": [
+        198,
+        196,
+        194
+       ]
+      }
+     },
+     "sill": null,
+     "blind": {
+      "type": "none",
+      "down": 0,
+      "skin": {
+       "m": "slats_wood",
+       "t": [
+        150,
+        96,
+        66
+       ]
+      }
+     },
+     "glass": "home",
+     "grille": null
+    }
+   ],
+   "balconies": [
+    {
+     "x0": 1.72,
+     "x1": 2.73,
+     "h": 9.5,
+     "out": 0.06,
+     "shape": "straight",
+     "slab": {
+      "thick": 0.05,
+      "style": "plain",
+      "skin": {
+       "m": "concrete",
+       "t": [
+        176,
+        162,
+        138
+       ]
+      }
+     },
+     "brackets": {
+      "style": "none"
+     },
+     "rail": {
+      "type": "iron",
+      "style": "plain",
+      "h": 1.0,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        42,
+        40,
+        40
+       ]
+      }
+     },
+     "plants": 0,
+     "flowers": 0
+    },
+    {
+     "x0": 0.0,
+     "x1": 4.71,
+     "h": 5.95,
+     "out": 0.45,
+     "shape": "straight",
+     "slab": {
+      "thick": 0.16,
+      "style": "moulded",
+      "skin": {
+       "m": "wood_old",
+       "t": [
+        86,
+        68,
+        54
+       ]
+      }
+     },
+     "brackets": {
+      "style": "none"
+     },
+     "rail": {
+      "type": "iron",
+      "style": "plain",
+      "h": 1.02,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        42,
+        40,
+        40
+       ]
+      }
+     },
+     "plants": 0.6,
+     "flowers": 0
+    }
+   ],
+   "ground": [
+    {
+     "kind": "window",
+     "x0": 1.0,
+     "x1": 2.98,
+     "h0": -0.6,
+     "h1": 4.75,
+     "head": "flat",
+     "depth": 0.6,
+     "skin": {
+      "m": "plain",
+      "t": [
+       34,
+       30,
+       27
+      ]
+     },
+     "style": "boarded",
+     "leaves": 1,
+     "reveal": {
+      "m": "masonry_old",
+      "t": [
+       204,
+       166,
+       116
+      ],
+      "wear": 0.4
+     },
+     "surround": {
+      "style": "none"
+     }
+    }
+   ],
+   "extras": [],
+   "base": {
+    "top": 4.75,
+    "skin": {
+     "m": "ashlar",
+     "t": [
+      196,
+      164,
+      122
+     ],
+     "wear": 0.4
+    }
+   }
+  },
+  {
+   "x0": 3.15,
+   "x1": 6.25,
+   "top": 14.5,
+   "skin": {
+    "m": "stucco_old",
+    "t": [
+     234,
+     217,
+     168
+    ],
+    "wear": 0.12
+   },
+   "bands": [
+    {
+     "x0": 3.15,
+     "x1": 6.25,
+     "h0": 4.75,
+     "h1": 5.55,
+     "skin": {
+      "m": "wood_old",
+      "t": [
+       86,
+       68,
+       54
+      ]
+     },
+     "out": 0.05
+    }
+   ],
+   "trims": [
+    {
+     "type": "string",
+     "x0": 3.15,
+     "x1": 6.25,
+     "h0": 8.95,
+     "h1": 9.05,
+     "out": 0.02,
+     "skin": {
+      "m": "stucco_old",
+      "t": [
+       150,
+       122,
+       78
+      ]
+     },
+     "style": "plain"
+    },
+    {
+     "type": "cornice",
+     "x0": 3.15,
+     "x1": 6.25,
+     "h0": 14.35,
+     "h1": 14.5,
+     "out": 0.1,
+     "skin": {
+      "m": "roof_tile",
+      "t": [
+       176,
+       100,
+       72
+      ]
+     },
+     "style": "eaves_tile"
+    },
+    {
+     "type": "slab_edge",
+     "x0": 3.15,
+     "x1": 6.25,
+     "h0": 4.72,
+     "h1": 4.95,
+     "out": 0.12,
+     "skin": {
+      "m": "wood_old",
+      "t": [
+       86,
+       68,
+       54
+      ]
+     },
+     "style": "plain"
+    }
+   ],
+   "windows": [
+    {
+     "x0": 4.8,
+     "x1": 5.8,
+     "h0": 6.7,
+     "h1": 8.25,
+     "head": "flat",
+     "depth": 0.25,
+     "frame": {
+      "skin": {
+       "m": "wood_painted",
+       "t": [
+        74,
+        86,
+        94
+       ]
+      },
+      "leaves": 2,
+      "transom": 0,
+      "bars": 2
+     },
+     "surround": {
+      "style": "flat",
+      "w": 0.26,
+      "out": 0.02,
+      "skin": {
+       "m": "stucco_smooth",
+       "t": [
+        198,
+        196,
+        194
+       ]
+      }
+     },
+     "sill": null,
+     "blind": {
+      "type": "none",
+      "down": 0,
+      "skin": {
+       "m": "slats_wood",
+       "t": [
+        150,
+        96,
+        66
+       ]
+      }
+     },
+     "glass": "home",
+     "grille": null
+    }
+   ],
+   "balconies": [],
+   "ground": [
+    {
+     "kind": "window",
+     "x0": 3.55,
+     "x1": 5.8,
+     "h0": -0.6,
+     "h1": 4.75,
+     "head": "flat",
+     "depth": 0.6,
+     "skin": {
+      "m": "plain",
+      "t": [
+       34,
+       30,
+       27
+      ]
+     },
+     "style": "boarded",
+     "leaves": 1,
+     "reveal": {
+      "m": "masonry_old",
+      "t": [
+       204,
+       166,
+       116
+      ],
+      "wear": 0.4
+     },
+     "surround": {
+      "style": "none"
+     }
+    }
+   ],
+   "extras": [],
+   "base": {
+    "top": 4.75,
+    "skin": {
+     "m": "ashlar",
+     "t": [
+      196,
+      164,
+      122
+     ],
+     "wear": 0.4
+    }
+   }
+  }
+ ]
+}

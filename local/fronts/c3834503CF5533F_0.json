@@ -1,0 +1,724 @@
+{
+ "wall": "c3834503CF5533F_0",
+ "note": "Old golden stone up to the second floor, pale render above; a long balcony wrapped in green netting; supermarket Super 7 Dias with its red board.",
+ "sections": [
+  {
+   "x0": 0,
+   "x1": 5.78,
+   "top": 13.1,
+   "skin": {
+    "m": "stucco_old",
+    "t": [
+     222,
+     212,
+     192
+    ]
+   },
+   "base": {
+    "top": 8.8,
+    "skin": {
+     "m": "masonry_old",
+     "t": [
+      200,
+      178,
+      150
+     ],
+     "wear": 0.6
+    }
+   },
+   "bands": [
+    {
+     "x0": 0,
+     "x1": 1.55,
+     "h0": -0.5,
+     "h1": 2.3,
+     "skin": {
+      "m": "masonry_old",
+      "t": [
+       178,
+       158,
+       134
+      ],
+      "wear": 0.7
+     },
+     "out": 0.02
+    },
+    {
+     "x0": 3.95,
+     "x1": 5.78,
+     "h0": -0.5,
+     "h1": 2.3,
+     "skin": {
+      "m": "masonry_old",
+      "t": [
+       178,
+       158,
+       134
+      ],
+      "wear": 0.7
+     },
+     "out": 0.02
+    }
+   ],
+   "trims": [
+    {
+     "type": "string",
+     "x0": 0,
+     "x1": 5.78,
+     "h0": 12.1,
+     "h1": 12.22,
+     "out": 0.08,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       228,
+       214,
+       184
+      ]
+     }
+    },
+    {
+     "type": "cornice",
+     "x0": 0,
+     "x1": 5.78,
+     "h0": 12.35,
+     "h1": 12.75,
+     "out": 0.22,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       230,
+       216,
+       186
+      ]
+     },
+     "style": "moulded"
+    }
+   ],
+   "windows": [
+    {
+     "x0": 2.2,
+     "x1": 3.2,
+     "h0": 3.64,
+     "h1": 5.75,
+     "head": "flat",
+     "depth": 0.25,
+     "frame": {
+      "skin": {
+       "m": "wood_painted",
+       "t": [
+        70,
+        48,
+        38
+       ]
+      },
+      "leaves": 2,
+      "transom": 0,
+      "bars": 0
+     },
+     "blind": {
+      "type": "roller",
+      "down": 0.18,
+      "skin": {
+       "m": "slats_roller",
+       "t": [
+        74,
+        112,
+        92
+       ]
+      }
+     }
+    },
+    {
+     "x0": 2.1,
+     "x1": 3.15,
+     "h0": 6.11,
+     "h1": 8.6,
+     "head": "flat",
+     "depth": 0.25,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        196,
+        202,
+        206
+       ]
+      },
+      "leaves": 2,
+      "transom": 0,
+      "bars": 0
+     }
+    },
+    {
+     "x0": 2.2,
+     "x1": 3.2,
+     "h0": 9.67,
+     "h1": 11.95,
+     "head": "flat",
+     "depth": 0.25,
+     "frame": {
+      "skin": {
+       "m": "wood_varnished",
+       "t": [
+        164,
+        86,
+        52
+       ]
+      },
+      "leaves": 2,
+      "transom": 0,
+      "bars": 0
+     }
+    }
+   ],
+   "balconies": [
+    {
+     "x0": 2.02,
+     "x1": 3.38,
+     "h": 3.64,
+     "out": 0.27,
+     "shape": "straight",
+     "slab": {
+      "thick": 0.16,
+      "style": "moulded",
+      "skin": {
+       "m": "stucco_old",
+       "t": [
+        138,
+        110,
+        92
+       ]
+      }
+     },
+     "rail": {
+      "type": "iron",
+      "style": "plain",
+      "h": 1.0,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        42,
+        42,
+        44
+       ]
+      }
+     }
+    },
+    {
+     "x0": 0.71,
+     "x1": 4.75,
+     "h": 6.11,
+     "out": 0.55,
+     "shape": "straight",
+     "slab": {
+      "thick": 0.16,
+      "style": "moulded",
+      "skin": {
+       "m": "stucco_old",
+       "t": [
+        138,
+        110,
+        92
+       ]
+      }
+     },
+     "rail": {
+      "type": "iron",
+      "style": "twisted",
+      "h": 1.0,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        42,
+        42,
+        44
+       ]
+      },
+      "foot": "rings",
+      "foot_h": 0.2
+     }
+    },
+    {
+     "x0": 1.73,
+     "x1": 3.76,
+     "h": 9.67,
+     "out": 0.45,
+     "shape": "straight",
+     "slab": {
+      "thick": 0.16,
+      "style": "moulded",
+      "skin": {
+       "m": "stucco_old",
+       "t": [
+        138,
+        110,
+        92
+       ]
+      }
+     },
+     "rail": {
+      "type": "iron",
+      "style": "plain",
+      "h": 1.0,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        42,
+        42,
+        44
+       ]
+      }
+     }
+    }
+   ],
+   "ground": [
+    {
+     "kind": "shop",
+     "x0": 1.7,
+     "x1": 3.7,
+     "h0": 0.0,
+     "h1": 2.3,
+     "head": "flat",
+     "depth": 0.3,
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       226,
+       222,
+       210
+      ]
+     },
+     "style": "glass door in the middle, open door, stickers",
+     "inside": "supermarket",
+     "sign": {
+      "text": "",
+      "x0": 1.58,
+      "x1": 3.88,
+      "h0": 2.36,
+      "h1": 3.08,
+      "out": 0.1,
+      "board": [
+       214,
+       72,
+       62
+      ],
+      "ink": [
+       246,
+       238,
+       232
+      ],
+      "font": "bold",
+      "lit": false
+     }
+    }
+   ],
+   "extras": [
+    {
+     "type": "sign",
+     "x0": 1.7,
+     "x1": 2.3,
+     "h0": 2.72,
+     "h1": 2.96,
+     "out": 0.01,
+     "text": "Super",
+     "board": null,
+     "ink": [
+      246,
+      240,
+      234
+     ],
+     "font": "bold",
+     "turn": 0.01,
+     "from": 0.11
+    },
+    {
+     "type": "sign",
+     "x0": 2.4,
+     "x1": 2.54,
+     "h0": 2.7,
+     "h1": 2.98,
+     "out": 0.01,
+     "text": "7",
+     "board": null,
+     "ink": [
+      34,
+      32,
+      34
+     ],
+     "font": "bold",
+     "turn": 0.01,
+     "from": 0.11
+    },
+    {
+     "type": "sign",
+     "x0": 2.64,
+     "x1": 3.28,
+     "h0": 2.7,
+     "h1": 2.99,
+     "out": 0.01,
+     "text": "Dias",
+     "board": null,
+     "ink": [
+      246,
+      240,
+      234
+     ],
+     "font": "bold",
+     "turn": 0.01,
+     "from": 0.11
+    },
+    {
+     "type": "sign",
+     "x0": 1.58,
+     "x1": 3.88,
+     "h0": 2.44,
+     "h1": 2.56,
+     "out": 0.01,
+     "skin": {
+      "m": "panel",
+      "t": [
+       44,
+       40,
+       42
+      ]
+     },
+     "text": "",
+     "board": [
+      44,
+      40,
+      42
+     ],
+     "turn": 0.01,
+     "from": 0.105
+    },
+    {
+     "type": "sign",
+     "x0": 1.64,
+     "x1": 3.4,
+     "h0": 2.47,
+     "h1": 2.53,
+     "out": 0.01,
+     "text": "SUPERMERCADO · SUPERMERCAT · SUPERMARKET",
+     "board": null,
+     "ink": [
+      226,
+      196,
+      110
+     ],
+     "font": "sans",
+     "turn": 0.01,
+     "from": 0.12
+    },
+    {
+     "type": "sign",
+     "x0": 3.4,
+     "x1": 3.68,
+     "h0": 2.68,
+     "h1": 2.98,
+     "out": 0.01,
+     "skin": {
+      "m": "panel",
+      "t": [
+       246,
+       240,
+       234
+      ]
+     },
+     "text": "",
+     "board": [
+      246,
+      240,
+      234
+     ],
+     "style": "oval",
+     "turn": 0.01,
+     "from": 0.11
+    },
+    {
+     "type": "sign",
+     "x0": 3.45,
+     "x1": 3.63,
+     "h0": 2.73,
+     "h1": 2.92,
+     "out": 0.01,
+     "skin": {
+      "m": "panel",
+      "t": [
+       214,
+       72,
+       62
+      ]
+     },
+     "text": "",
+     "board": [
+      214,
+      72,
+      62
+     ],
+     "style": "oval",
+     "turn": 0.01,
+     "from": 0.122
+    },
+    {
+     "type": "sign",
+     "x0": 3.48,
+     "x1": 3.78,
+     "h0": 2.38,
+     "h1": 2.66,
+     "out": 0.01,
+     "skin": {
+      "m": "panel",
+      "t": [
+       240,
+       236,
+       226
+      ]
+     },
+     "text": "",
+     "board": [
+      240,
+      236,
+      226
+     ],
+     "style": "oval",
+     "turn": 0.01,
+     "from": 0.13
+    },
+    {
+     "type": "poster",
+     "x0": 1.72,
+     "x1": 1.98,
+     "h0": 0.35,
+     "h1": 1.95,
+     "out": 0.01,
+     "skin": {
+      "m": "panel",
+      "t": [
+       190,
+       206,
+       190
+      ]
+     },
+     "turn": 0.01,
+     "from": -0.2
+    },
+    {
+     "type": "poster",
+     "x0": 3.44,
+     "x1": 3.68,
+     "h0": 0.7,
+     "h1": 1.7,
+     "out": 0.01,
+     "skin": {
+      "m": "panel",
+      "t": [
+       92,
+       70,
+       96
+      ]
+     },
+     "turn": 0.01,
+     "from": -0.2
+    },
+    {
+     "type": "net",
+     "x0": 2.04,
+     "x1": 3.36,
+     "h0": 3.68,
+     "h1": 4.68,
+     "out": 0.29,
+     "skin": {
+      "m": "fabric",
+      "t": [
+       206,
+       198,
+       182
+      ]
+     },
+     "style": "see-through"
+    },
+    {
+     "type": "sign",
+     "x0": 2.06,
+     "x1": 3.34,
+     "h0": 3.68,
+     "h1": 3.93,
+     "out": 0.22,
+     "text": "",
+     "board": [
+      206,
+      92,
+      72
+     ]
+    },
+    {
+     "type": "sign",
+     "x0": 2.0,
+     "x1": 3.4,
+     "h0": 4.62,
+     "h1": 4.7,
+     "out": 0.3,
+     "text": "",
+     "board": [
+      84,
+      160,
+      144
+     ]
+    },
+    {
+     "type": "net",
+     "x0": 0.74,
+     "x1": 4.72,
+     "h0": 6.13,
+     "h1": 7.35,
+     "out": 0.57,
+     "skin": {
+      "m": "fabric",
+      "t": [
+       52,
+       140,
+       134
+      ]
+     },
+     "style": "see-through"
+    },
+    {
+     "type": "net",
+     "x0": 2.0,
+     "x1": 3.6,
+     "h0": 7.35,
+     "h1": 8.7,
+     "out": 0.3,
+     "skin": {
+      "m": "fabric",
+      "t": [
+       62,
+       150,
+       142
+      ]
+     },
+     "style": "thin"
+    },
+    {
+     "type": "cables",
+     "x0": 0,
+     "x1": 5.78,
+     "h0": 3.35,
+     "h1": 3.47,
+     "out": 0.05,
+     "skin": {
+      "m": "plain",
+      "t": [
+       44,
+       42,
+       42
+      ]
+     }
+    },
+    {
+     "type": "downpipe",
+     "x0": 0.35,
+     "x1": 0.44999999999999996,
+     "h0": 0.1,
+     "h1": 12.1,
+     "out": 0.1,
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       150,
+       156,
+       160
+      ]
+     }
+    },
+    {
+     "type": "downpipe",
+     "x0": 5.3,
+     "x1": 5.38,
+     "h0": 0.1,
+     "h1": 3.3,
+     "out": 0.08,
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       120,
+       126,
+       132
+      ]
+     }
+    },
+    {
+     "type": "cables",
+     "x0": 5.35,
+     "x1": 5.7,
+     "h0": 2.5,
+     "h1": 3.3,
+     "out": 0.08
+    },
+    {
+     "type": "house_number",
+     "x0": 0.85,
+     "x1": 1.05,
+     "h0": 2.95,
+     "h1": 3.1300000000000003,
+     "out": 0.02,
+     "skin": {
+      "m": "tile_ceramic",
+      "t": [
+       150,
+       110,
+       84
+      ]
+     },
+     "text": "19"
+    },
+    {
+     "type": "sign",
+     "x0": 4.4,
+     "x1": 4.85,
+     "h0": 3.12,
+     "h1": 3.3,
+     "out": 0.15,
+     "text": "",
+     "board": [
+      196,
+      192,
+      180
+     ]
+    },
+    {
+     "type": "sign",
+     "x0": 4.88,
+     "x1": 5.12,
+     "h0": 2.95,
+     "h1": 3.3,
+     "out": 0.15,
+     "text": "",
+     "board": [
+      196,
+      192,
+      180
+     ]
+    },
+    {
+     "type": "lamp",
+     "x0": 5.25,
+     "x1": 5.7,
+     "h0": 4.3,
+     "h1": 6.1,
+     "out": 1.2,
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       36,
+       38,
+       40
+      ]
+     },
+     "style": "long arm with scrolls"
+    }
+   ]
+  }
+ ]
+}

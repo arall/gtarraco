@@ -1,0 +1,228 @@
+{
+ "wall": "c3535101CF5533C_3",
+ "note": "Side of the ochre house over the Roman wall, with two windows; its lower part is hidden by the wall (c3535128). Left the house stops 2.2 m short of the corner.",
+ "sections": [
+  {
+   "x0": 0,
+   "x1": 2.2,
+   "top": 11.6,
+   "skin": {
+    "m": "rubble",
+    "t": [
+     188,
+     160,
+     130
+    ],
+    "size": "medium",
+    "shape": "rough"
+   },
+   "bands": [],
+   "trims": [],
+   "windows": [],
+   "balconies": [],
+   "ground": [],
+   "extras": []
+  },
+  {
+   "x0": 2.2,
+   "x1": 12.96,
+   "top": 17.95,
+   "skin": {
+    "m": "stucco_smooth",
+    "t": [
+     222,
+     192,
+     156
+    ],
+    "wear": 0.35
+   },
+   "bands": [
+    {
+     "x0": 2.2,
+     "x1": 12.96,
+     "h0": -1,
+     "h1": 11.2,
+     "skin": {
+      "m": "rubble",
+      "t": [
+       188,
+       160,
+       130
+      ],
+      "size": "medium",
+      "shape": "rough"
+     },
+     "out": 0.0
+    }
+   ],
+   "trims": [
+    {
+     "type": "string",
+     "x0": 2.2,
+     "x1": 12.96,
+     "h0": 17.78,
+     "h1": 17.95,
+     "out": 0.12,
+     "style": "moulded",
+     "skin": {
+      "m": "concrete",
+      "t": [
+       176,
+       160,
+       138
+      ],
+      "wear": 0.8
+     }
+    },
+    {
+     "type": "joint",
+     "x0": 2.2,
+     "x1": 12.96,
+     "h0": 15.75,
+     "h1": 15.77,
+     "out": 0,
+     "style": "plain",
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       186,
+       150,
+       112
+      ]
+     }
+    }
+   ],
+   "windows": [
+    {
+     "x0": 7.6,
+     "x1": 8.7,
+     "h0": 13.75,
+     "h1": 15.1,
+     "head": "flat",
+     "depth": 0.24,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        48,
+        54,
+        66
+       ]
+      },
+      "leaves": 1,
+      "transom": 0,
+      "bars": 0
+     },
+     "surround": {
+      "style": "flat",
+      "w": 0.28,
+      "out": 0.02,
+      "skin": {
+       "m": "concrete",
+       "t": [
+        196,
+        192,
+        184
+       ],
+       "wear": 0.45
+      }
+     },
+     "hood": {
+      "style": "none"
+     },
+     "sill": {
+      "out": 0.05,
+      "skin": {
+       "m": "brick_red",
+       "t": [
+        150,
+        92,
+        70
+       ]
+      }
+     },
+     "blind": {
+      "type": "roller",
+      "down": 0.85,
+      "skin": {
+       "m": "slats_roller",
+       "t": [
+        176,
+        176,
+        172
+       ]
+      }
+     },
+     "glass": "home",
+     "grille": null
+    },
+    {
+     "x0": 9.9,
+     "x1": 11.0,
+     "h0": 13.75,
+     "h1": 15.1,
+     "head": "flat",
+     "depth": 0.24,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        48,
+        54,
+        66
+       ]
+      },
+      "leaves": 1,
+      "transom": 0,
+      "bars": 0
+     },
+     "surround": {
+      "style": "flat",
+      "w": 0.28,
+      "out": 0.02,
+      "skin": {
+       "m": "concrete",
+       "t": [
+        196,
+        192,
+        184
+       ],
+       "wear": 0.45
+      }
+     },
+     "hood": {
+      "style": "none"
+     },
+     "sill": {
+      "out": 0.05,
+      "skin": {
+       "m": "brick_red",
+       "t": [
+        150,
+        92,
+        70
+       ]
+      }
+     },
+     "blind": {
+      "type": "roller",
+      "down": 0.85,
+      "skin": {
+       "m": "slats_roller",
+       "t": [
+        176,
+        176,
+        172
+       ]
+      }
+     },
+     "glass": "home",
+     "grille": null
+    }
+   ],
+   "balconies": [],
+   "ground": [],
+   "extras": []
+  }
+ ]
+}

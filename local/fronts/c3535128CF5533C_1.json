@@ -1,0 +1,132 @@
+{
+ "wall": "c3535128CF5533C_1",
+ "note": "End of the Roman wall: large squared golden stones, rubble towards the corner. The real wall runs aslant to this edge of the plan, so its courses are read, not measured, above 6 m.",
+ "sections": [
+  {
+   "x0": 0,
+   "x1": 9.47,
+   "top": 11.6,
+   "skin": {
+    "m": "rubble",
+    "t": [
+     188,
+     160,
+     130
+    ],
+    "size": "medium",
+    "shape": "rough"
+   },
+   "bands": [
+    {
+     "x0": 0,
+     "x1": 6.2,
+     "h0": -1,
+     "h1": 11.6,
+     "skin": {
+      "m": "masonry_old",
+      "t": [
+       196,
+       168,
+       138
+      ],
+      "wear": 0.5
+     },
+     "out": 0.0
+    }
+   ],
+   "trims": [
+    {
+     "type": "gable",
+     "points": [
+      [
+       0,
+       11.6
+      ],
+      [
+       0,
+       12.1
+      ],
+      [
+       3.2,
+       12.0
+      ],
+      [
+       3.6,
+       12.25
+      ],
+      [
+       6.0,
+       12.1
+      ],
+      [
+       7.4,
+       11.8
+      ],
+      [
+       9.47,
+       11.95
+      ],
+      [
+       9.47,
+       11.6
+      ]
+     ],
+     "style": "straight",
+     "thick": 0.9,
+     "skin": {
+      "m": "rubble",
+      "t": [
+       188,
+       160,
+       130
+      ],
+      "size": "medium",
+      "shape": "rough"
+     },
+     "coping": null,
+     "finial": null,
+     "x0": 0,
+     "x1": 9.47,
+     "h0": 11.6,
+     "h1": 12.25
+    }
+   ],
+   "windows": [],
+   "balconies": [],
+   "ground": [],
+   "extras": [
+    {
+     "type": "cables",
+     "x0": 0,
+     "x1": 9.47,
+     "h0": 5.1,
+     "h1": 5.19,
+     "out": 0.05,
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       40,
+       38,
+       40
+      ]
+     }
+    },
+    {
+     "type": "patch",
+     "x0": 7.55,
+     "x1": 7.9,
+     "h0": 7.5,
+     "h1": 7.95,
+     "skin": {
+      "m": "plain",
+      "t": [
+       60,
+       50,
+       42
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

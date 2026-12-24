@@ -1,0 +1,278 @@
+{
+ "wall": "c2934906CF5533C_2",
+ "note": "Terrace wall on the side street: closed shops behind scissor grilles, one framed in blue, stone balustrade above. The shops of the Catastro photograph (Miquel, Rosiena) are gone.",
+ "sections": [
+  {
+   "x0": 0,
+   "x1": 20.48,
+   "top": 3.589,
+   "skin": {
+    "m": "stucco_smooth",
+    "t": [
+     212,
+     195,
+     168
+    ],
+    "wear": 0.35
+   },
+   "bands": [
+    {
+     "x0": 17.0,
+     "x1": 20.48,
+     "h0": -1.2,
+     "h1": 2.85,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       214,
+       220,
+       220
+      ],
+      "wear": 0.2
+     },
+     "out": 0.02
+    },
+    {
+     "x0": 17.0,
+     "x1": 20.48,
+     "h0": -1.2,
+     "h1": 1.0,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       196,
+       190,
+       178
+      ]
+     },
+     "out": 0.04
+    },
+    {
+     "x0": 13.9,
+     "x1": 16.95,
+     "h0": -1.2,
+     "h1": 2.72,
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       106,
+       118,
+       130
+      ]
+     },
+     "out": 0.03
+    }
+   ],
+   "trims": [
+    {
+     "type": "string",
+     "x0": 0,
+     "x1": 20.48,
+     "h0": 3.0,
+     "h1": 3.5,
+     "out": 0.12,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       212,
+       195,
+       168
+      ],
+      "wear": 0.35
+     },
+     "style": "plain"
+    },
+    {
+     "type": "balustrade",
+     "x0": 0.3,
+     "x1": 8.6,
+     "h0": 3.589,
+     "h1": 4.269,
+     "out": 0.05,
+     "skin": {
+      "m": "stucco_old",
+      "t": [
+       150,
+       142,
+       130
+      ],
+      "wear": 0.8
+     },
+     "style": "plain"
+    },
+    {
+     "type": "balustrade",
+     "x0": 9.0,
+     "x1": 20.48,
+     "h0": 3.589,
+     "h1": 4.269,
+     "out": 0.05,
+     "skin": {
+      "m": "stucco_old",
+      "t": [
+       150,
+       142,
+       130
+      ],
+      "wear": 0.8
+     },
+     "style": "plain"
+    }
+   ],
+   "windows": [],
+   "balconies": [],
+   "ground": [
+    {
+     "kind": "shop",
+     "x0": 2.3,
+     "x1": 3.8,
+     "h0": -0.3,
+     "h1": 2.7,
+     "head": "flat",
+     "depth": 0.25,
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       70,
+       66,
+       64
+      ]
+     },
+     "style": "one fixed pane, no poster",
+     "surround": {
+      "style": "none"
+     },
+     "inside": "empty"
+    },
+    {
+     "kind": "roller",
+     "x0": 3.85,
+     "x1": 5.2,
+     "h0": -0.3,
+     "h1": 2.65,
+     "head": "flat",
+     "depth": 0.15,
+     "skin": {
+      "m": "shutter_metal",
+      "t": [
+       176,
+       160,
+       136
+      ]
+     },
+     "style": "full sheet",
+     "surround": {
+      "style": "none"
+     }
+    },
+    {
+     "kind": "gate",
+     "x0": 10.3,
+     "x1": 13.5,
+     "h0": -0.2,
+     "h1": 2.18,
+     "head": "flat",
+     "depth": 0.2,
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       120,
+       122,
+       130
+      ]
+     },
+     "style": "folding scissor grille",
+     "surround": {
+      "style": "none"
+     },
+     "inside": "dark"
+    },
+    {
+     "kind": "gate",
+     "x0": 14.3,
+     "x1": 16.55,
+     "h0": -0.2,
+     "h1": 2.62,
+     "head": "flat",
+     "depth": 0.2,
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       120,
+       122,
+       130
+      ]
+     },
+     "style": "folding scissor grille",
+     "surround": {
+      "style": "none"
+     },
+     "inside": "dark"
+    }
+   ],
+   "extras": [
+    {
+     "type": "plaque",
+     "x0": 8.2,
+     "x1": 8.7,
+     "h0": 2.45,
+     "h1": 2.75,
+     "out": 0.03,
+     "skin": {
+      "m": "panel",
+      "t": [
+       226,
+       218,
+       206
+      ]
+     }
+    },
+    {
+     "type": "cables",
+     "x0": 0.3,
+     "x1": 17.5,
+     "h0": 3.3,
+     "h1": 3.45,
+     "out": 0.14,
+     "skin": {
+      "m": "plain",
+      "t": [
+       96,
+       86,
+       76
+      ]
+     }
+    },
+    {
+     "type": "downpipe",
+     "x0": 8.75,
+     "x1": 8.85,
+     "h0": 0,
+     "h1": 4.1,
+     "out": 0.12,
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       120,
+       110,
+       100
+      ]
+     }
+    },
+    {
+     "type": "graffiti",
+     "x0": 6.4,
+     "x1": 7.6,
+     "h0": 0.9,
+     "h1": 1.6,
+     "out": 0.02,
+     "ink": [
+      180,
+      150,
+      110
+     ]
+    }
+   ]
+  }
+ ]
+}

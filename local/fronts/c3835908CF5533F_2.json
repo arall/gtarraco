@@ -1,0 +1,763 @@
+{
+ "wall": "c3835908CF5533F_2",
+ "note": "Merceria 6: narrow orange-ochre house, three balconies with cream framed doors, pale drainpipe turning dark at the arcade; at the back of the arcade a dark door and the Perruqueria Janin IX.",
+ "sections": [
+  {
+   "x0": 0,
+   "x1": 4.12,
+   "top": 13.5,
+   "skin": {
+    "m": "stucco_smooth",
+    "t": [
+     230,
+     202,
+     156
+    ]
+   },
+   "bands": [],
+   "trims": [
+    {
+     "type": "string",
+     "x0": 0,
+     "x1": 4.12,
+     "h0": 7.1,
+     "h1": 7.18,
+     "out": 0.02,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       230,
+       202,
+       156
+      ]
+     },
+     "style": "plain"
+    },
+    {
+     "type": "string",
+     "x0": 0,
+     "x1": 4.12,
+     "h0": 10.05,
+     "h1": 10.13,
+     "out": 0.02,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       230,
+       202,
+       156
+      ]
+     },
+     "style": "plain"
+    },
+    {
+     "type": "cornice",
+     "x0": 0,
+     "x1": 4.12,
+     "h0": 13.1,
+     "h1": 13.5,
+     "out": 0.3,
+     "skin": {
+      "m": "wood_old",
+      "t": [
+       120,
+       92,
+       70
+      ]
+     },
+     "style": "eaves_wood"
+    }
+   ],
+   "windows": [
+    {
+     "x0": 1.1,
+     "x1": 2.1,
+     "h0": 3.79,
+     "h1": 6.1,
+     "head": "flat",
+     "depth": 0.25,
+     "frame": {
+      "skin": {
+       "m": "wood_painted",
+       "t": [
+        74,
+        60,
+        52
+       ]
+      },
+      "leaves": 2,
+      "transom": 0,
+      "bars": 1
+     },
+     "surround": {
+      "style": "flat",
+      "w": 0.2,
+      "out": 0.02,
+      "skin": {
+       "m": "stucco_smooth",
+       "t": [
+        226,
+        212,
+        184
+       ]
+      }
+     },
+     "sill": null,
+     "blind": {
+      "type": "none",
+      "down": 0,
+      "skin": {
+       "m": "slats_wood",
+       "t": [
+        150,
+        96,
+        66
+       ]
+      }
+     },
+     "glass": "home",
+     "grille": null
+    },
+    {
+     "x0": 1.15,
+     "x1": 2.1,
+     "h0": 7.48,
+     "h1": 9.75,
+     "head": "flat",
+     "depth": 0.25,
+     "frame": {
+      "skin": {
+       "m": "wood_painted",
+       "t": [
+        74,
+        60,
+        52
+       ]
+      },
+      "leaves": 2,
+      "transom": 0,
+      "bars": 1
+     },
+     "surround": {
+      "style": "flat",
+      "w": 0.18,
+      "out": 0.02,
+      "skin": {
+       "m": "stucco_smooth",
+       "t": [
+        226,
+        212,
+        184
+       ]
+      }
+     },
+     "sill": null,
+     "blind": {
+      "type": "cord",
+      "down": 0.25,
+      "skin": {
+       "m": "slats_wood",
+       "t": [
+        120,
+        82,
+        62
+       ]
+      }
+     },
+     "glass": "home",
+     "grille": null
+    },
+    {
+     "x0": 1.15,
+     "x1": 2.1,
+     "h0": 10.51,
+     "h1": 12.6,
+     "head": "flat",
+     "depth": 0.25,
+     "frame": {
+      "skin": {
+       "m": "wood_painted",
+       "t": [
+        216,
+        212,
+        202
+       ]
+      },
+      "leaves": 2,
+      "transom": 0,
+      "bars": 1
+     },
+     "surround": {
+      "style": "flat",
+      "w": 0.18,
+      "out": 0.02,
+      "skin": {
+       "m": "stucco_smooth",
+       "t": [
+        226,
+        212,
+        184
+       ]
+      }
+     },
+     "sill": null,
+     "blind": {
+      "type": "none",
+      "down": 0,
+      "skin": {
+       "m": "slats_wood",
+       "t": [
+        150,
+        96,
+        66
+       ]
+      }
+     },
+     "glass": "home",
+     "grille": null
+    }
+   ],
+   "balconies": [
+    {
+     "x0": 0.5,
+     "x1": 2.84,
+     "h": 3.79,
+     "out": 0.4,
+     "shape": "straight",
+     "slab": {
+      "thick": 0.16,
+      "style": "moulded",
+      "skin": {
+       "m": "concrete",
+       "t": [
+        176,
+        162,
+        138
+       ]
+      }
+     },
+     "brackets": {
+      "style": "none"
+     },
+     "rail": {
+      "type": "iron",
+      "style": "plain",
+      "h": 1.03,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        42,
+        40,
+        40
+       ]
+      },
+      "foot": "scrolls",
+      "foot_h": 0.22
+     },
+     "plants": 0,
+     "flowers": 0
+    },
+    {
+     "x0": 0.56,
+     "x1": 2.75,
+     "h": 7.48,
+     "out": 0.4,
+     "shape": "straight",
+     "slab": {
+      "thick": 0.16,
+      "style": "moulded",
+      "skin": {
+       "m": "concrete",
+       "t": [
+        176,
+        162,
+        138
+       ]
+      }
+     },
+     "brackets": {
+      "style": "none"
+     },
+     "rail": {
+      "type": "iron",
+      "style": "plain",
+      "h": 0.97,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        42,
+        40,
+        40
+       ]
+      },
+      "foot": "scrolls",
+      "foot_h": 0.22
+     },
+     "plants": 0,
+     "flowers": 0
+    },
+    {
+     "x0": 0.69,
+     "x1": 2.59,
+     "h": 10.51,
+     "out": 0.34,
+     "shape": "straight",
+     "slab": {
+      "thick": 0.16,
+      "style": "moulded",
+      "skin": {
+       "m": "concrete",
+       "t": [
+        176,
+        162,
+        138
+       ]
+      }
+     },
+     "brackets": {
+      "style": "none"
+     },
+     "rail": {
+      "type": "iron",
+      "style": "plain",
+      "h": 0.95,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        42,
+        40,
+        40
+       ]
+      }
+     },
+     "plants": 0,
+     "flowers": 0
+    }
+   ],
+   "ground": [
+    {
+     "kind": "porch",
+     "x0": 0.05,
+     "x1": 3.12,
+     "h1": 2.75,
+     "head": "round",
+     "surround": {
+      "style": "stone",
+      "w": 0.3,
+      "out": 0.02,
+      "skin": {
+       "m": "ashlar",
+       "t": [
+        206,
+        180,
+        136
+       ],
+       "wear": 0.3
+      }
+     },
+     "h0": -0.3,
+     "thick": 1.0,
+     "deep": 3.45,
+     "inner": [
+      0.03,
+      3.95
+     ],
+     "floor": {
+      "m": "brick_red",
+      "t": [
+       150,
+       98,
+       78
+      ]
+     },
+     "wall": {
+      "m": "stucco_old",
+      "t": [
+       206,
+       176,
+       142
+      ],
+      "wear": 0.35
+     },
+     "ceiling": {
+      "style": "beams",
+      "h": 3.45,
+      "skin": {
+       "m": "wood_old",
+       "t": [
+        70,
+        56,
+        48
+       ]
+      },
+      "beams": {
+       "m": "wood_old",
+       "t": [
+        62,
+        50,
+        44
+       ]
+      },
+      "pitch": 0.45,
+      "size": 0.16
+     },
+     "light": 0.5,
+     "left": {
+      "skin": {
+       "m": "stucco_old",
+       "t": [
+        206,
+        176,
+        142
+       ],
+       "wear": 0.35
+      },
+      "ground": [
+       {
+        "kind": "porch",
+        "x0": 0.3,
+        "x1": 2.85,
+        "h0": -0.13,
+        "h1": 3.1,
+        "head": "pointed",
+        "rise": 1.35,
+        "thick": 0.3,
+        "deep": 0,
+        "inner": [
+         0.1,
+         3.05
+        ],
+        "floor": {
+         "m": "brick_red",
+         "t": [
+          150,
+          98,
+          78
+         ]
+        },
+        "surround": {
+         "style": "stone",
+         "w": 0.3,
+         "out": 0.02,
+         "skin": {
+          "m": "ashlar",
+          "t": [
+           206,
+           180,
+           136
+          ],
+          "wear": 0.3
+         },
+         "foot": 1.5
+        },
+        "level": -0.76
+       }
+      ],
+      "extras": [
+       {
+        "type": "bar",
+        "line": [
+         [
+          0.27,
+          -0.255,
+          -0.14
+         ],
+         [
+          2.88,
+          -0.262,
+          -0.14
+         ]
+        ],
+        "w": 0.34,
+        "d": 0.5,
+        "style": "square",
+        "skin": {
+         "m": "brick_red",
+         "t": [
+          150,
+          98,
+          78
+         ]
+        }
+       }
+      ]
+     },
+     "right": {
+      "skin": {
+       "m": "stucco_old",
+       "t": [
+        206,
+        176,
+        142
+       ],
+       "wear": 0.35
+      },
+      "ground": [
+       {
+        "kind": "porch",
+        "x0": 0.75,
+        "x1": 3.25,
+        "h0": -0.2,
+        "h1": 3.1,
+        "head": "pointed",
+        "rise": 1.35,
+        "thick": 0.3,
+        "deep": 0,
+        "inner": [
+         0.55,
+         3.45
+        ],
+        "floor": {
+         "m": "brick_red",
+         "t": [
+          150,
+          98,
+          78
+         ]
+        },
+        "surround": {
+         "style": "stone",
+         "w": 0.3,
+         "out": 0.02,
+         "skin": {
+          "m": "ashlar",
+          "t": [
+           206,
+           180,
+           136
+          ],
+          "wear": 0.3
+         },
+         "foot": 1.5
+        },
+        "level": -0.83
+       }
+      ],
+      "extras": [
+       {
+        "type": "bar",
+        "line": [
+         [
+          0.72,
+          -0.303,
+          -0.14
+         ],
+         [
+          3.28,
+          -0.333,
+          -0.14
+         ]
+        ],
+        "w": 0.34,
+        "d": 0.5,
+        "style": "square",
+        "skin": {
+         "m": "brick_red",
+         "t": [
+          150,
+          98,
+          78
+         ]
+        }
+       }
+      ]
+     },
+     "back": {
+      "ground": [
+       {
+        "kind": "door",
+        "x0": 0.06,
+        "x1": 0.82,
+        "h0": -0.02,
+        "h1": 2.95,
+        "head": "flat",
+        "depth": 0.12,
+        "skin": {
+         "m": "wood_old",
+         "t": [
+          84,
+          72,
+          66
+         ]
+        },
+        "style": "old wooden door with two panels, no knocker",
+        "leaves": 1,
+        "fanlight": 0.7,
+        "surround": {
+         "style": "none"
+        }
+       },
+       {
+        "kind": "shop",
+        "x0": 1.27,
+        "x1": 3.08,
+        "h0": -0.02,
+        "h1": 2.17,
+        "head": "flat",
+        "depth": 0.12,
+        "skin": {
+         "m": "metal_painted",
+         "t": [
+          74,
+          70,
+          68
+         ]
+        },
+        "style": "glass door left, low panel, no posters",
+        "inside": "hairdresser",
+        "surround": {
+         "style": "none"
+        },
+        "sign": {
+         "text": "PERRUQUERIA | Janin  IX",
+         "x0": 1.27,
+         "x1": 3.08,
+         "h0": 2.2,
+         "h1": 2.98,
+         "out": 0.03,
+         "board": [
+          40,
+          40,
+          46
+         ],
+         "ink": [
+          196,
+          190,
+          184
+         ],
+         "font": "serif",
+         "lit": false
+        }
+       }
+      ],
+      "extras": [
+       {
+        "type": "bar",
+        "line": [
+         [
+          0.4,
+          3.12,
+          0.05
+         ],
+         [
+          3.4,
+          3.12,
+          0.05
+         ]
+        ],
+        "w": 0.16,
+        "d": 0.1,
+        "style": "timber",
+        "skin": {
+         "m": "wood_old",
+         "t": [
+          150,
+          126,
+          104
+         ]
+        }
+       },
+       {
+        "type": "plaque",
+        "x0": 3.17,
+        "x1": 3.47,
+        "h0": 1.3,
+        "h1": 1.7,
+        "out": 0.03,
+        "skin": {
+         "m": "metal_painted",
+         "t": [
+          200,
+          196,
+          190
+         ]
+        }
+       }
+      ]
+     },
+     "level": -0.02
+    }
+   ],
+   "extras": [
+    {
+     "type": "house_number",
+     "x0": 0.06,
+     "x1": 0.24,
+     "h0": 3.1100000000000003,
+     "h1": 3.29,
+     "out": 0.02,
+     "text": "6",
+     "skin": {
+      "m": "tile_ceramic",
+      "t": [
+       206,
+       196,
+       172
+      ]
+     },
+     "style": ""
+    },
+    {
+     "type": "downpipe",
+     "x0": 3.27,
+     "x1": 3.3699999999999997,
+     "h0": 3.9,
+     "h1": 12.1,
+     "out": 0.13,
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       176,
+       176,
+       170
+      ]
+     }
+    },
+    {
+     "type": "downpipe",
+     "x0": 3.35,
+     "x1": 3.4499999999999997,
+     "h0": -0.1,
+     "h1": 3.9,
+     "out": 0.13,
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       58,
+       54,
+       52
+      ]
+     }
+    },
+    {
+     "type": "cables",
+     "x0": 1,
+     "x1": 3.3,
+     "h0": 3.55,
+     "h1": 3.75,
+     "out": 0.07,
+     "skin": {
+      "m": "plain",
+      "t": [
+       38,
+       36,
+       36
+      ]
+     }
+    }
+   ],
+   "base": {
+    "top": 3.72,
+    "skin": {
+     "m": "masonry_old",
+     "t": [
+      204,
+      166,
+      116
+     ],
+     "wear": 0.4
+    }
+   }
+  }
+ ]
+}

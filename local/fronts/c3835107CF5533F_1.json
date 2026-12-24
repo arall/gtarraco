@@ -1,0 +1,203 @@
+{
+ "wall": "c3835107CF5533F_1",
+ "note": "Only a yard wall 3.3 m high: brown shutter in ochre render, a pier of bare golden stone, and the edge of the neighbour's arched gate.",
+ "sections": [
+  {
+   "x0": 0,
+   "x1": 0.42,
+   "top": 3.32,
+   "skin": {
+    "m": "stucco_old",
+    "t": [
+     160,
+     144,
+     116
+    ]
+   },
+   "bands": [],
+   "trims": [],
+   "windows": [],
+   "balconies": [],
+   "ground": [
+    {
+     "kind": "gate",
+     "x0": 0.0,
+     "x1": 0.4,
+     "h0": -0.2,
+     "h1": 1.9,
+     "head": "flat",
+     "depth": 0.2,
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       40,
+       42,
+       46
+      ]
+     },
+     "style": "plain gate, full"
+    }
+   ],
+   "extras": []
+  },
+  {
+   "x0": 0.42,
+   "x1": 1.02,
+   "top": 3.3,
+   "skin": {
+    "m": "masonry_old",
+    "t": [
+     206,
+     184,
+     146
+    ]
+   },
+   "bands": [],
+   "trims": [],
+   "windows": [],
+   "balconies": [],
+   "ground": [],
+   "extras": []
+  },
+  {
+   "x0": 1.02,
+   "x1": 4.17,
+   "top": 3.28,
+   "skin": {
+    "m": "stucco_old",
+    "t": [
+     198,
+     156,
+     110
+    ]
+   },
+   "bands": [],
+   "trims": [
+    {
+     "type": "string",
+     "x0": 1.02,
+     "x1": 4.17,
+     "h0": 2.62,
+     "h1": 2.72,
+     "out": 0.03,
+     "skin": {
+      "m": "stucco_old",
+      "t": [
+       176,
+       130,
+       82
+      ]
+     }
+    },
+    {
+     "type": "string",
+     "x0": 0.98,
+     "x1": 4.17,
+     "h0": 3.18,
+     "h1": 3.3,
+     "out": 0.05,
+     "skin": {
+      "m": "stucco_old",
+      "t": [
+       130,
+       104,
+       74
+      ]
+     }
+    }
+   ],
+   "windows": [],
+   "balconies": [],
+   "ground": [
+    {
+     "kind": "roller",
+     "x0": 1.32,
+     "x1": 3.66,
+     "h0": -0.02,
+     "h1": 2.25,
+     "head": "flat",
+     "depth": 0.25,
+     "skin": {
+      "m": "shutter_metal",
+      "t": [
+       112,
+       96,
+       84
+      ]
+     },
+     "style": "closed shutter",
+     "inside": "dark"
+    },
+    {
+     "kind": "window",
+     "x0": 2.38,
+     "x1": 2.63,
+     "h0": 2.73,
+     "h1": 2.98,
+     "head": "flat",
+     "depth": 0.2,
+     "skin": {
+      "m": "plain",
+      "t": [
+       34,
+       30,
+       28
+      ]
+     },
+     "style": "boarded",
+     "leaves": 1
+    }
+   ],
+   "extras": [
+    {
+     "type": "graffiti",
+     "x0": 1.45,
+     "x1": 2.6,
+     "h0": 0.55,
+     "h1": 1.85,
+     "out": 0.01,
+     "ink": [
+      138,
+      82,
+      76
+     ]
+    },
+    {
+     "type": "graffiti",
+     "x0": 2.3,
+     "x1": 3.5,
+     "h0": 0.5,
+     "h1": 1.8,
+     "out": 0.01,
+     "ink": [
+      128,
+      76,
+      72
+     ]
+    },
+    {
+     "type": "graffiti",
+     "x0": 2.95,
+     "x1": 3.5,
+     "h0": 0.75,
+     "h1": 0.95,
+     "out": 0.01,
+     "ink": [
+      78,
+      112,
+      150
+     ]
+    },
+    {
+     "type": "plaque",
+     "x0": 3.84,
+     "x1": 4.12,
+     "h0": 1.66,
+     "h1": 2.16,
+     "out": 0.02,
+     "style": "no parking"
+    }
+   ]
+  }
+ ]
+}

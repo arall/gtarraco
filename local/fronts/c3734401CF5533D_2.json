@@ -1,0 +1,684 @@
+{
+ "wall": "c3734401CF5533D_2",
+ "note": "Side of the grey corner house: patched render, two columns of small windows, the right ones shut by boards, show window of Cespedes at the corner.",
+ "sections": [
+  {
+   "x0": 0,
+   "x1": 6.11,
+   "top": 14.3,
+   "skin": {
+    "m": "stucco_old",
+    "t": [
+     186,
+     174,
+     156
+    ],
+    "wear": 0.6
+   },
+   "bands": [
+    {
+     "x0": 0.7,
+     "x1": 2.9,
+     "h0": -0.3,
+     "h1": 3.45,
+     "skin": {
+      "m": "ashlar",
+      "t": [
+       204,
+       184,
+       150
+      ],
+      "wear": 0.45
+     },
+     "out": 0.0
+    },
+    {
+     "x0": 1.1,
+     "x1": 2.6,
+     "h0": -0.3,
+     "h1": 2.5,
+     "skin": {
+      "m": "stucco_old",
+      "t": [
+       158,
+       148,
+       130
+      ],
+      "wear": 0.5
+     },
+     "out": 0.0
+    },
+    {
+     "x0": 1.1,
+     "x1": 2.6,
+     "h0": 2.5,
+     "h1": 3.2,
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       122,
+       106,
+       92
+      ]
+     },
+     "out": 0.01
+    },
+    {
+     "x0": 3.45,
+     "x1": 6.11,
+     "h0": -0.3,
+     "h1": 3.7,
+     "skin": {
+      "m": "ashlar",
+      "t": [
+       204,
+       184,
+       150
+      ],
+      "wear": 0.45
+     },
+     "out": 0.0
+    }
+   ],
+   "trims": [
+    {
+     "type": "cornice",
+     "x0": 0,
+     "x1": 6.11,
+     "h0": 13.6,
+     "h1": 14.3,
+     "out": 0.35,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       166,
+       152,
+       134
+      ],
+      "wear": 0.6
+     },
+     "style": "moulded"
+    },
+    {
+     "type": "string",
+     "x0": 0,
+     "x1": 6.11,
+     "h0": 10.3,
+     "h1": 10.455,
+     "out": 0.05,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       178,
+       156,
+       130
+      ],
+      "wear": 0.5
+     },
+     "style": "plain"
+    },
+    {
+     "type": "string",
+     "x0": 0,
+     "x1": 6.11,
+     "h0": 7.05,
+     "h1": 7.282,
+     "out": 0.1,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       178,
+       156,
+       130
+      ],
+      "wear": 0.5
+     },
+     "style": "moulded"
+    },
+    {
+     "type": "string",
+     "x0": 0,
+     "x1": 6.11,
+     "h0": 3.82,
+     "h1": 3.991,
+     "out": 0.08,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       178,
+       156,
+       130
+      ],
+      "wear": 0.5
+     },
+     "style": "moulded"
+    },
+    {
+     "type": "relief",
+     "x0": 3.74,
+     "x1": 4.18,
+     "h0": 2.58,
+     "h1": 3.04,
+     "out": 0.17,
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       200,
+       150,
+       90
+      ]
+     },
+     "style": "rosette"
+    }
+   ],
+   "windows": [
+    {
+     "x0": 1.45,
+     "x1": 2.1,
+     "h0": 4.943,
+     "h1": 6.248,
+     "head": "flat",
+     "depth": 0.35,
+     "frame": {
+      "skin": {
+       "m": "wood_varnished",
+       "t": [
+        122,
+        74,
+        48
+       ]
+      },
+      "leaves": 2,
+      "transom": 0,
+      "bars": 3
+     },
+     "surround": {
+      "style": "none"
+     },
+     "sill": null,
+     "blind": {
+      "type": "none"
+     },
+     "glass": "home",
+     "grille": null
+    },
+    {
+     "x0": 1.45,
+     "x1": 2.1,
+     "h0": 8.025,
+     "h1": 9.418,
+     "head": "flat",
+     "depth": 0.35,
+     "frame": {
+      "skin": {
+       "m": "wood_painted",
+       "t": [
+        56,
+        46,
+        44
+       ]
+      },
+      "leaves": 2,
+      "transom": 0,
+      "bars": 3
+     },
+     "surround": {
+      "style": "none"
+     },
+     "sill": null,
+     "blind": {
+      "type": "cord",
+      "down": 0.4,
+      "skin": {
+       "m": "slats_wood",
+       "t": [
+        70,
+        96,
+        84
+       ]
+      }
+     },
+     "glass": "home",
+     "grille": null
+    },
+    {
+     "x0": 1.45,
+     "x1": 2.1,
+     "h0": 11.434,
+     "h1": 12.827,
+     "head": "flat",
+     "depth": 0.35,
+     "frame": {
+      "skin": {
+       "m": "wood_painted",
+       "t": [
+        56,
+        46,
+        44
+       ]
+      },
+      "leaves": 2,
+      "transom": 0,
+      "bars": 3
+     },
+     "surround": {
+      "style": "none"
+     },
+     "sill": null,
+     "blind": {
+      "type": "none"
+     },
+     "glass": "home",
+     "grille": null
+    },
+    {
+     "x0": 4.15,
+     "x1": 4.85,
+     "h0": 5.044,
+     "h1": 6.398,
+     "head": "flat",
+     "depth": 0.42,
+     "frame": {
+      "skin": {
+       "m": "wood_varnished",
+       "t": [
+        122,
+        74,
+        48
+       ]
+      },
+      "leaves": 2,
+      "transom": 0,
+      "bars": 3
+     },
+     "surround": {
+      "style": "none"
+     },
+     "sill": null,
+     "blind": {
+      "type": "roller",
+      "down": 1,
+      "skin": {
+       "m": "plain",
+       "t": [
+        150,
+        130,
+        110
+       ]
+      }
+     },
+     "glass": "home",
+     "grille": null
+    },
+    {
+     "x0": 4.15,
+     "x1": 4.85,
+     "h0": 8.211,
+     "h1": 9.65,
+     "head": "flat",
+     "depth": 0.42,
+     "frame": {
+      "skin": {
+       "m": "wood_varnished",
+       "t": [
+        122,
+        74,
+        48
+       ]
+      },
+      "leaves": 2,
+      "transom": 0,
+      "bars": 3
+     },
+     "surround": {
+      "style": "none"
+     },
+     "sill": null,
+     "blind": {
+      "type": "roller",
+      "down": 1,
+      "skin": {
+       "m": "plain",
+       "t": [
+        150,
+        130,
+        110
+       ]
+      }
+     },
+     "glass": "home",
+     "grille": null
+    },
+    {
+     "x0": 4.15,
+     "x1": 4.85,
+     "h0": 11.795,
+     "h1": 13.188,
+     "head": "flat",
+     "depth": 0.42,
+     "frame": {
+      "skin": {
+       "m": "wood_varnished",
+       "t": [
+        122,
+        74,
+        48
+       ]
+      },
+      "leaves": 2,
+      "transom": 0,
+      "bars": 3
+     },
+     "surround": {
+      "style": "none"
+     },
+     "sill": null,
+     "blind": {
+      "type": "roller",
+      "down": 1,
+      "skin": {
+       "m": "plain",
+       "t": [
+        150,
+        130,
+        110
+       ]
+      }
+     },
+     "glass": "home",
+     "grille": null
+    },
+    {
+     "x0": 1.4,
+     "x1": 1.8,
+     "h0": 0.85,
+     "h1": 2.45,
+     "head": "flat",
+     "depth": 0.35,
+     "frame": {
+      "skin": {
+       "m": "wood_painted",
+       "t": [
+        56,
+        46,
+        44
+       ]
+      },
+      "leaves": 2,
+      "transom": 0,
+      "bars": 3
+     },
+     "surround": {
+      "style": "none"
+     },
+     "sill": null,
+     "blind": {
+      "type": "none"
+     },
+     "glass": "dark",
+     "grille": {
+      "style": "bars",
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        34,
+        34,
+        36
+       ]
+      }
+     }
+    }
+   ],
+   "balconies": [],
+   "ground": [
+    {
+     "kind": "shop",
+     "x0": 3.75,
+     "x1": 5.4,
+     "h0": 0.05,
+     "h1": 2.5,
+     "head": "flat",
+     "depth": 0.3,
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       46,
+       44,
+       46
+      ]
+     },
+     "style": "single pane",
+     "leaves": 1,
+     "fanlight": 0,
+     "surround": {
+      "style": "none"
+     },
+     "inside": "supermarket",
+     "sign": {
+      "text": "",
+      "out": 0.06,
+      "board": [
+       30,
+       30,
+       34
+      ],
+      "ink": [
+       232,
+       224,
+       212
+      ],
+      "font": "sans",
+      "lit": false,
+      "x0": 3.6,
+      "x1": 5.45,
+      "h0": 2.5,
+      "h1": 3.1,
+      "style": "curved top",
+      "rise": 0.15
+     }
+    }
+   ],
+   "extras": [
+    {
+     "type": "cables",
+     "x0": 2.95,
+     "x1": 3.3,
+     "h0": 0,
+     "h1": 3.7,
+     "out": 0.12,
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       34,
+       34,
+       36
+      ]
+     },
+     "style": "upright"
+    },
+    {
+     "type": "cable",
+     "x0": 0.2,
+     "x1": 3.0,
+     "h0": 6.799,
+     "h1": 7.0,
+     "out": 0.06,
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       34,
+       34,
+       36
+      ]
+     }
+    },
+    {
+     "type": "downpipe",
+     "x0": 3.0,
+     "x1": 3.1,
+     "h0": 3.7,
+     "h1": 6.95,
+     "out": 0.08,
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       34,
+       34,
+       36
+      ]
+     }
+    },
+    {
+     "type": "sign",
+     "x0": 5.6,
+     "x1": 6.05,
+     "h0": 2.35,
+     "h1": 2.65,
+     "out": 0.02,
+     "text": "CARRER\nDELS\nCAVALLERS",
+     "board": [
+      226,
+      222,
+      214
+     ],
+     "ink": [
+      110,
+      60,
+      56
+     ],
+     "font": "serif"
+    },
+    {
+     "type": "sign",
+     "x0": 5.45,
+     "x1": 6.08,
+     "h0": 2.176,
+     "h1": 2.27,
+     "out": 0.03,
+     "text": "Casa Castellarnau",
+     "board": [
+      196,
+      62,
+      48
+     ],
+     "ink": [
+      242,
+      238,
+      232
+     ],
+     "font": "sans"
+    },
+    {
+     "type": "sign",
+     "x0": 5.45,
+     "x1": 6.08,
+     "h0": 2.082,
+     "h1": 2.176,
+     "out": 0.03,
+     "text": "Volta del Pallol",
+     "board": [
+      196,
+      62,
+      48
+     ],
+     "ink": [
+      242,
+      238,
+      232
+     ],
+     "font": "sans"
+    },
+    {
+     "type": "sign",
+     "x0": 5.45,
+     "x1": 6.08,
+     "h0": 1.988,
+     "h1": 2.082,
+     "out": 0.03,
+     "text": "Passeig Arqueològic",
+     "board": [
+      196,
+      62,
+      48
+     ],
+     "ink": [
+      242,
+      238,
+      232
+     ],
+     "font": "sans"
+    },
+    {
+     "type": "sign",
+     "x0": 5.45,
+     "x1": 6.08,
+     "h0": 1.8940000000000001,
+     "h1": 1.988,
+     "out": 0.03,
+     "text": "Museu d'Art Modern",
+     "board": [
+      196,
+      62,
+      48
+     ],
+     "ink": [
+      242,
+      238,
+      232
+     ],
+     "font": "sans"
+    },
+    {
+     "type": "sign",
+     "x0": 5.45,
+     "x1": 6.08,
+     "h0": 1.8,
+     "h1": 1.8940000000000001,
+     "out": 0.03,
+     "text": "Casa Canals",
+     "board": [
+      196,
+      62,
+      48
+     ],
+     "ink": [
+      242,
+      238,
+      232
+     ],
+     "font": "sans"
+    },
+    {
+     "type": "sign",
+     "x0": 4.229,
+     "x1": 5.25,
+     "h0": 2.53,
+     "h1": 2.97,
+     "out": 0.03,
+     "text": "Bisutería\nCéspedes",
+     "board": null,
+     "ink": [
+      232,
+      224,
+      212
+     ],
+     "font": "sans",
+     "from": 0.075,
+     "turn": 0.01
+    }
+   ],
+   "base": {
+    "top": 3.85,
+    "skin": {
+     "m": "stucco_old",
+     "t": [
+      164,
+      150,
+      130
+     ],
+     "wear": 0.6
+    }
+   }
+  }
+ ]
+}

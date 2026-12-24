@@ -1,0 +1,112 @@
+{
+ "wall": "c2934906CF5533C_1",
+ "note": "Wall of the terrace at the corner: ochre moulding, pale painted wall below, stone balustrade above. The house itself stands behind it and is written on the wall of the Rambla.",
+ "sections": [
+  {
+   "x0": 0,
+   "x1": 8.94,
+   "top": 3.088,
+   "skin": {
+    "m": "stucco_smooth",
+    "t": [
+     212,
+     195,
+     168
+    ],
+    "wear": 0.35
+   },
+   "bands": [
+    {
+     "x0": 0,
+     "x1": 8.94,
+     "h0": -1.2,
+     "h1": 2.35,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       214,
+       220,
+       220
+      ],
+      "wear": 0.2
+     },
+     "out": 0.02
+    },
+    {
+     "x0": 4.6,
+     "x1": 8.94,
+     "h0": -1.2,
+     "h1": 0.55,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       196,
+       190,
+       178
+      ]
+     },
+     "out": 0.05
+    }
+   ],
+   "trims": [
+    {
+     "type": "string",
+     "x0": 0,
+     "x1": 8.94,
+     "h0": 2.5,
+     "h1": 2.95,
+     "out": 0.1,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       212,
+       195,
+       168
+      ],
+      "wear": 0.35
+     },
+     "style": "plain"
+    },
+    {
+     "type": "balustrade",
+     "x0": 0,
+     "x1": 8.94,
+     "h0": 3.088,
+     "h1": 3.768,
+     "out": 0.05,
+     "skin": {
+      "m": "stucco_old",
+      "t": [
+       150,
+       142,
+       130
+      ],
+      "wear": 0.8
+     },
+     "style": "plain"
+    }
+   ],
+   "windows": [],
+   "balconies": [],
+   "ground": [],
+   "extras": [
+    {
+     "type": "cables",
+     "x0": 0,
+     "x1": 8.9,
+     "h0": 2.98,
+     "h1": 3.08,
+     "out": 0.1,
+     "skin": {
+      "m": "plain",
+      "t": [
+       120,
+       108,
+       92
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

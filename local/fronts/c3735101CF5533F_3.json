@@ -1,0 +1,219 @@
+{
+ "wall": "c3735101CF5533F_3",
+ "note": "Short cut-off corner of the ruin: squared stone pier at the left, broken plaster, the first of the filled brick arches begins at the right",
+ "sections": [
+  {
+   "x0": 0,
+   "x1": 2.34,
+   "top": 3.85,
+   "skin": {
+    "m": "rubble",
+    "t": [
+     160,
+     138,
+     110
+    ],
+    "size": "small",
+    "shape": "flat"
+   },
+   "bands": [
+    {
+     "x0": 0,
+     "x1": 0.62,
+     "h0": -1,
+     "h1": 3.85,
+     "skin": {
+      "m": "ashlar",
+      "t": [
+       178,
+       152,
+       118
+      ],
+      "wear": 0.7
+     },
+     "out": 0.03
+    },
+    {
+     "x0": 0.62,
+     "x1": 1.6,
+     "h0": 1.0,
+     "h1": 3.6,
+     "skin": {
+      "m": "stucco_old",
+      "t": [
+       188,
+       166,
+       136
+      ],
+      "wear": 0.8
+     },
+     "out": 0.008
+    },
+    {
+     "x0": 1.15,
+     "x1": 1.62,
+     "h0": -1,
+     "h1": 0.72,
+     "skin": {
+      "m": "ashlar",
+      "t": [
+       178,
+       152,
+       118
+      ],
+      "wear": 0.7
+     },
+     "out": 0.1
+    },
+    {
+     "x0": 0,
+     "x1": 0.75,
+     "h0": -1,
+     "h1": 0.7,
+     "skin": {
+      "m": "ashlar",
+      "t": [
+       178,
+       152,
+       118
+      ],
+      "wear": 0.7
+     },
+     "out": 0.08
+    },
+    {
+     "x0": 1.42,
+     "x1": 1.62,
+     "h0": 1.2,
+     "h1": 2.7,
+     "skin": {
+      "m": "brick_thin",
+      "t": [
+       158,
+       114,
+       92
+      ]
+     },
+     "out": 0.012
+    }
+   ],
+   "trims": [
+    {
+     "type": "string",
+     "x0": 0.4,
+     "x1": 2.34,
+     "h0": 3.62,
+     "h1": 3.78,
+     "out": 0.05,
+     "skin": {
+      "m": "brick_thin",
+      "t": [
+       158,
+       114,
+       92
+      ]
+     }
+    }
+   ],
+   "windows": [],
+   "balconies": [],
+   "ground": [
+    {
+     "kind": "window",
+     "x0": 1.65,
+     "x1": 2.34,
+     "h0": 0.05,
+     "h1": 1.35,
+     "skin": {
+      "m": "rubble",
+      "t": [
+       160,
+       138,
+       110
+      ],
+      "size": "small",
+      "shape": "flat"
+     },
+     "style": "blind panel",
+     "depth": 0.2,
+     "head": "flat",
+     "leaves": 1,
+     "fanlight": 0,
+     "sign": null,
+     "reveal": {
+      "m": "brick_thin",
+      "t": [
+       158,
+       114,
+       92
+      ]
+     }
+    },
+    {
+     "kind": "window",
+     "x0": 1.65,
+     "x1": 2.34,
+     "h0": 1.35,
+     "h1": 2.95,
+     "skin": {
+      "m": "stucco_old",
+      "t": [
+       188,
+       166,
+       136
+      ],
+      "wear": 0.8
+     },
+     "style": "blind panel",
+     "depth": 0.2,
+     "head": "flat",
+     "leaves": 1,
+     "fanlight": 0,
+     "sign": null,
+     "reveal": {
+      "m": "brick_thin",
+      "t": [
+       158,
+       114,
+       92
+      ]
+     }
+    }
+   ],
+   "extras": [
+    {
+     "type": "patch",
+     "x0": 0.75,
+     "x1": 1.12,
+     "h0": 0.1,
+     "h1": 0.65,
+     "out": 0.01,
+     "skin": {
+      "m": "brick_thin",
+      "t": [
+       158,
+       114,
+       92
+      ]
+     }
+    },
+    {
+     "type": "net",
+     "x0": 0,
+     "x1": 2.34,
+     "h0": 3.8,
+     "h1": 4.6,
+     "out": 0.06,
+     "skin": {
+      "m": "fabric",
+      "t": [
+       58,
+       108,
+       102
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

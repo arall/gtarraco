@@ -1,0 +1,319 @@
+{
+ "wall": "c3634319CF5533D_0",
+ "note": "Yard side: blind wall of rough brown render on the left, whitish weathered part with one column of openings on the right. Read aslant from the check photographs; positions within about 0.5 m, the right end is a guess.",
+ "sections": [
+  {
+   "x0": 0,
+   "x1": 6.8,
+   "top": 12.6,
+   "skin": {
+    "m": "stucco_old",
+    "t": [
+     196,
+     170,
+     138
+    ],
+    "wear": 0.7
+   },
+   "bands": [
+    {
+     "x0": 0,
+     "x1": 6.8,
+     "h0": -0.75,
+     "h1": 4.6,
+     "skin": {
+      "m": "rubble",
+      "t": [
+       198,
+       166,
+       126
+      ],
+      "size": "small",
+      "shape": "flat",
+      "wear": 0.5
+     },
+     "out": 0
+    },
+    {
+     "x0": 6.5,
+     "x1": 6.8,
+     "h0": 4.6,
+     "h1": 12.4,
+     "skin": {
+      "m": "stucco_old",
+      "t": [
+       184,
+       142,
+       100
+      ],
+      "wear": 0.7
+     },
+     "out": 0
+    }
+   ],
+   "trims": [
+    {
+     "type": "cornice",
+     "x0": 0,
+     "x1": 6.8,
+     "h0": 12.4,
+     "h1": 12.6,
+     "out": 0.12,
+     "skin": {
+      "m": "roof_tile",
+      "t": [
+       170,
+       120,
+       92
+      ]
+     },
+     "style": "eaves_tile"
+    }
+   ],
+   "windows": [],
+   "balconies": [],
+   "ground": [],
+   "extras": [
+    {
+     "type": "patch",
+     "x0": 0.2,
+     "x1": 1.0,
+     "h0": 4.6,
+     "h1": 6.6,
+     "out": 0,
+     "skin": {
+      "m": "rubble",
+      "t": [
+       198,
+       166,
+       126
+      ],
+      "size": "small",
+      "shape": "flat",
+      "wear": 0.5
+     }
+    }
+   ]
+  },
+  {
+   "x0": 6.8,
+   "x1": 11.15,
+   "top": 12.4,
+   "skin": {
+    "m": "stucco_old",
+    "t": [
+     206,
+     200,
+     184
+    ],
+    "wear": 0.7
+   },
+   "bands": [
+    {
+     "x0": 6.8,
+     "x1": 11.15,
+     "h0": -0.75,
+     "h1": 4.2,
+     "skin": {
+      "m": "rubble",
+      "t": [
+       198,
+       166,
+       126
+      ],
+      "size": "small",
+      "shape": "flat",
+      "wear": 0.5
+     },
+     "out": 0
+    }
+   ],
+   "trims": [
+    {
+     "type": "cornice",
+     "x0": 6.8,
+     "x1": 11.15,
+     "h0": 12.2,
+     "h1": 12.4,
+     "out": 0.2,
+     "skin": {
+      "m": "roof_tile",
+      "t": [
+       170,
+       120,
+       92
+      ]
+     },
+     "style": "eaves_tile"
+    }
+   ],
+   "windows": [
+    {
+     "x0": 8.5,
+     "x1": 9.5,
+     "h0": 9.6,
+     "h1": 11.6,
+     "head": "flat",
+     "depth": 0.3,
+     "frame": {
+      "skin": {
+       "m": "wood_painted",
+       "t": [
+        70,
+        48,
+        40
+       ]
+      },
+      "leaves": 2,
+      "transom": 0,
+      "bars": 1
+     },
+     "surround": {
+      "style": "none"
+     },
+     "sill": null,
+     "blind": {
+      "type": "none"
+     },
+     "glass": "curtain",
+     "grille": null
+    },
+    {
+     "x0": 8.5,
+     "x1": 9.5,
+     "h0": 6.3,
+     "h1": 8.6,
+     "head": "flat",
+     "depth": 0.3,
+     "frame": {
+      "skin": {
+       "m": "wood_varnished",
+       "t": [
+        104,
+        56,
+        40
+       ]
+      },
+      "leaves": 2,
+      "transom": 0,
+      "bars": 1
+     },
+     "surround": {
+      "style": "none"
+     },
+     "sill": null,
+     "blind": {
+      "type": "none"
+     },
+     "glass": "curtain",
+     "grille": null
+    },
+    {
+     "x0": 8.6,
+     "x1": 9.4,
+     "h0": 4.4,
+     "h1": 5.4,
+     "head": "flat",
+     "depth": 0.3,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        226,
+        226,
+        222
+       ]
+      },
+      "leaves": 2,
+      "transom": 0,
+      "bars": 1
+     },
+     "surround": {
+      "style": "none"
+     },
+     "sill": null,
+     "blind": {
+      "type": "none"
+     },
+     "glass": "curtain",
+     "grille": null
+    }
+   ],
+   "balconies": [
+    {
+     "x0": 8.3,
+     "x1": 9.7,
+     "h": 9.6,
+     "out": 0.25,
+     "shape": "straight",
+     "slab": {
+      "thick": 0.1,
+      "style": "moulded",
+      "skin": {
+       "m": "stucco_old",
+       "t": [
+        206,
+        200,
+        184
+       ],
+       "wear": 0.7
+      }
+     },
+     "brackets": {
+      "style": "none"
+     },
+     "rail": {
+      "type": "iron",
+      "style": "plain",
+      "h": 0.95,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        40,
+        38,
+        40
+       ]
+      }
+     }
+    }
+   ],
+   "ground": [],
+   "extras": [
+    {
+     "type": "patch",
+     "x0": 7.0,
+     "x1": 7.8,
+     "h0": 8.5,
+     "h1": 10.2,
+     "out": 0,
+     "skin": {
+      "m": "stucco_old",
+      "t": [
+       176,
+       164,
+       144
+      ],
+      "wear": 0.8
+     }
+    },
+    {
+     "type": "patch",
+     "x0": 9.9,
+     "x1": 10.8,
+     "h0": 6.2,
+     "h1": 8.2,
+     "out": 0,
+     "skin": {
+      "m": "stucco_old",
+      "t": [
+       176,
+       164,
+       144
+      ],
+      "wear": 0.8
+     }
+    }
+   ]
+  }
+ ]
+}

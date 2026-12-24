@@ -1,0 +1,691 @@
+{
+ "wall": "c3530405CF5533B_0",
+ "note": "Plain ochre office front with three columns of tall brown-framed windows over projecting ledges, rain-stained top; beige stone below with Koyo Sushi behind a dark slatted board.",
+ "sections": [
+  {
+   "x0": 0,
+   "x1": 10.14,
+   "top": 17.35,
+   "skin": {
+    "m": "stucco_old",
+    "t": [
+     238,
+     226,
+     204
+    ],
+    "wear": 0.5
+   },
+   "bands": [
+    {
+     "x0": 3.15,
+     "x1": 3.55,
+     "h0": 0,
+     "h1": 2.55,
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       40,
+       36,
+       38
+      ]
+     },
+     "out": 0.02
+    },
+    {
+     "x0": 3.05,
+     "x1": 9.05,
+     "h0": 2.6,
+     "h1": 3.2,
+     "skin": {
+      "m": "wood_painted",
+      "t": [
+       52,
+       42,
+       42
+      ]
+     },
+     "out": 0.18
+    }
+   ],
+   "trims": [
+    {
+     "type": "string",
+     "x0": 0,
+     "x1": 10.14,
+     "h0": 5.62,
+     "h1": 5.7,
+     "out": 0.04,
+     "skin": {
+      "m": "concrete",
+      "t": [
+       158,
+       146,
+       122
+      ],
+      "wear": 0.7
+     },
+     "style": "plain"
+    },
+    {
+     "type": "string",
+     "x0": 1.05,
+     "x1": 8.75,
+     "h0": 16.55,
+     "h1": 16.7,
+     "out": 0.12,
+     "skin": {
+      "m": "concrete",
+      "t": [
+       158,
+       146,
+       122
+      ],
+      "wear": 0.7
+     },
+     "style": "plain"
+    },
+    {
+     "type": "slab_edge",
+     "x0": 1.0,
+     "x1": 2.5,
+     "h0": 14.18,
+     "h1": 14.32,
+     "out": 0.22,
+     "skin": {
+      "m": "concrete",
+      "t": [
+       158,
+       146,
+       122
+      ],
+      "wear": 0.7
+     },
+     "style": "plain",
+     "xs": [
+      1.0,
+      4.13,
+      7.22
+     ]
+    },
+    {
+     "type": "slab_edge",
+     "x0": 0.95,
+     "x1": 2.55,
+     "h0": 11.23,
+     "h1": 11.37,
+     "out": 0.22,
+     "skin": {
+      "m": "concrete",
+      "t": [
+       158,
+       146,
+       122
+      ],
+      "wear": 0.7
+     },
+     "style": "plain",
+     "xs": [
+      0.95,
+      4.05,
+      7.15
+     ]
+    },
+    {
+     "type": "slab_edge",
+     "x0": 0.95,
+     "x1": 2.55,
+     "h0": 8.4,
+     "h1": 8.54,
+     "out": 0.22,
+     "skin": {
+      "m": "concrete",
+      "t": [
+       158,
+       146,
+       122
+      ],
+      "wear": 0.7
+     },
+     "style": "plain",
+     "xs": [
+      0.95,
+      4.05,
+      7.15
+     ]
+    },
+    {
+     "type": "joint",
+     "x0": 3.05,
+     "x1": 9.05,
+     "h0": 2.66,
+     "h1": 2.69,
+     "out": 0,
+     "skin": {
+      "m": "plain",
+      "t": [
+       30,
+       26,
+       26
+      ]
+     },
+     "style": "plain",
+     "hs": [
+      2.66,
+      2.75,
+      2.84,
+      2.93,
+      3.02,
+      3.11
+     ]
+    }
+   ],
+   "windows": [
+    {
+     "x0": 1.25,
+     "x1": 2.28,
+     "h0": 14.35,
+     "h1": 16.22,
+     "head": "flat",
+     "depth": 0.12,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        124,
+        74,
+        60
+       ]
+      },
+      "leaves": 1,
+      "transom": 0,
+      "bars": 0
+     },
+     "surround": {
+      "style": "none"
+     },
+     "hood": {
+      "style": "none"
+     },
+     "sill": null,
+     "blind": {
+      "type": "none",
+      "down": 0
+     },
+     "glass": "dark",
+     "grille": null,
+     "xs": [
+      1.25,
+      4.38,
+      7.47
+     ]
+    },
+    {
+     "x0": 1.2,
+     "x1": 2.33,
+     "h0": 11.4,
+     "h1": 13.48,
+     "head": "flat",
+     "depth": 0.12,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        124,
+        74,
+        60
+       ]
+      },
+      "leaves": 1,
+      "transom": 0,
+      "bars": 0
+     },
+     "surround": {
+      "style": "none"
+     },
+     "hood": {
+      "style": "none"
+     },
+     "sill": null,
+     "blind": {
+      "type": "none",
+      "down": 0
+     },
+     "glass": "curtain",
+     "grille": null,
+     "xs": [
+      1.2,
+      4.3,
+      7.4
+     ]
+    },
+    {
+     "x0": 1.2,
+     "x1": 2.33,
+     "h0": 8.57,
+     "h1": 10.67,
+     "head": "flat",
+     "depth": 0.12,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        124,
+        74,
+        60
+       ]
+      },
+      "leaves": 1,
+      "transom": 0,
+      "bars": 0
+     },
+     "surround": {
+      "style": "none"
+     },
+     "hood": {
+      "style": "none"
+     },
+     "sill": null,
+     "blind": {
+      "type": "none",
+      "down": 0
+     },
+     "glass": "curtain",
+     "grille": null,
+     "xs": [
+      1.2,
+      4.3,
+      7.4
+     ]
+    },
+    {
+     "x0": 1.13,
+     "x1": 2.4,
+     "h0": 5.72,
+     "h1": 8.07,
+     "head": "flat",
+     "depth": 0.1,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        226,
+        228,
+        230
+       ]
+      },
+      "leaves": 2,
+      "transom": 1.3,
+      "bars": 0
+     },
+     "surround": {
+      "style": "none"
+     },
+     "hood": {
+      "style": "none"
+     },
+     "sill": null,
+     "blind": {
+      "type": "none",
+      "down": 0
+     },
+     "glass": "dark",
+     "grille": null,
+     "xs": [
+      1.13,
+      4.23,
+      7.35
+     ]
+    },
+    {
+     "x0": 1.15,
+     "x1": 2.38,
+     "h0": 3.65,
+     "h1": 5.08,
+     "head": "flat",
+     "depth": 0.15,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        226,
+        228,
+        230
+       ]
+      },
+      "leaves": 2,
+      "transom": 0,
+      "bars": 0
+     },
+     "surround": {
+      "style": "none"
+     },
+     "hood": {
+      "style": "none"
+     },
+     "sill": null,
+     "blind": {
+      "type": "none",
+      "down": 0
+     },
+     "glass": "dark",
+     "grille": null
+    },
+    {
+     "x0": 3.65,
+     "x1": 6.12,
+     "h0": 3.65,
+     "h1": 5.08,
+     "head": "flat",
+     "depth": 0.15,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        226,
+        228,
+        230
+       ]
+      },
+      "leaves": 2,
+      "transom": 0,
+      "bars": 0
+     },
+     "surround": {
+      "style": "none"
+     },
+     "hood": {
+      "style": "none"
+     },
+     "sill": null,
+     "blind": {
+      "type": "none",
+      "down": 0
+     },
+     "glass": "dark",
+     "grille": null
+    },
+    {
+     "x0": 7.38,
+     "x1": 8.62,
+     "h0": 3.65,
+     "h1": 5.08,
+     "head": "flat",
+     "depth": 0.15,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        226,
+        228,
+        230
+       ]
+      },
+      "leaves": 1,
+      "transom": 0,
+      "bars": 0
+     },
+     "surround": {
+      "style": "none"
+     },
+     "hood": {
+      "style": "none"
+     },
+     "sill": null,
+     "blind": {
+      "type": "none",
+      "down": 0
+     },
+     "glass": "dark",
+     "grille": null
+    }
+   ],
+   "balconies": [],
+   "ground": [
+    {
+     "kind": "door",
+     "x0": 0.85,
+     "x1": 3.15,
+     "h0": 0,
+     "h1": 2.55,
+     "head": "flat",
+     "depth": 0.4,
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       40,
+       36,
+       38
+      ]
+     },
+     "style": "open entrance hall, 3 m deep, plain",
+     "surround": {
+      "style": "none"
+     },
+     "inside": "dark"
+    },
+    {
+     "kind": "shop",
+     "x0": 3.55,
+     "x1": 8.9,
+     "h0": 0,
+     "h1": 2.55,
+     "head": "flat",
+     "depth": 0.5,
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       40,
+       36,
+       38
+      ]
+     },
+     "style": "glass front with a door, no poster",
+     "surround": {
+      "style": "none"
+     },
+     "inside": "restaurant"
+    }
+   ],
+   "extras": [
+    {
+     "type": "sign",
+     "x0": 4.7,
+     "x1": 4.9,
+     "h0": 2.9,
+     "h1": 3.17,
+     "out": 0.03,
+     "text": " ",
+     "board": [
+      176,
+      146,
+      104
+     ],
+     "ink": [
+      176,
+      146,
+      104
+     ],
+     "font": "sans",
+     "lit": false
+    },
+    {
+     "text": "◊",
+     "x0": 4.74,
+     "x1": 5.0,
+     "h0": 2.68,
+     "h1": 3.14,
+     "out": 0.05,
+     "board": null,
+     "ink": [
+      230,
+      228,
+      224
+     ],
+     "font": "sans",
+     "lit": false,
+     "type": "sign"
+    },
+    {
+     "text": "KOYO",
+     "x0": 5.42,
+     "x1": 6.45,
+     "h0": 2.72,
+     "h1": 3.13,
+     "out": 0.05,
+     "board": null,
+     "ink": [
+      230,
+      228,
+      224
+     ],
+     "font": "bold",
+     "lit": false,
+     "style": "filling",
+     "type": "sign"
+    },
+    {
+     "text": "SUSHI",
+     "x0": 7.0,
+     "x1": 7.58,
+     "h0": 2.82,
+     "h1": 2.98,
+     "out": 0.05,
+     "board": null,
+     "ink": [
+      230,
+      228,
+      224
+     ],
+     "font": "bold",
+     "lit": false,
+     "type": "sign"
+    },
+    {
+     "type": "poster",
+     "x0": 8.98,
+     "x1": 9.65,
+     "h0": 1.1,
+     "h1": 2.25,
+     "out": 0.05,
+     "skin": {
+      "m": "plain",
+      "t": [
+       216,
+       216,
+       216
+      ]
+     },
+     "text": "KOYO",
+     "style": "black frame"
+    },
+    {
+     "type": "alarm",
+     "x0": 0.18,
+     "x1": 0.48,
+     "h0": 3.22,
+     "h1": 3.42,
+     "out": 0.1,
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       196,
+       64,
+       50
+      ]
+     }
+    },
+    {
+     "type": "house_number",
+     "x0": 0.25,
+     "x1": 0.75,
+     "h0": 2.38,
+     "h1": 2.52,
+     "out": 0.03,
+     "text": "26 28",
+     "ink": [
+      90,
+      80,
+      72
+     ]
+    },
+    {
+     "type": "plaque",
+     "x0": 0.92,
+     "x1": 1.12,
+     "h0": 1.0,
+     "h1": 2.2,
+     "out": 0.02,
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       210,
+       210,
+       210
+      ]
+     }
+    },
+    {
+     "type": "plaque",
+     "x0": 2.42,
+     "x1": 2.65,
+     "h0": 4.15,
+     "h1": 4.45,
+     "out": 0.03,
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       214,
+       90,
+       70
+      ]
+     }
+    },
+    {
+     "type": "downpipe",
+     "x0": 9.72,
+     "x1": 9.82,
+     "h0": 0,
+     "h1": 17.3,
+     "out": 0.1,
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       206,
+       186,
+       152
+      ]
+     }
+    },
+    {
+     "text": "SUSHI",
+     "x0": 7.7,
+     "x1": 8.35,
+     "h0": 4.6,
+     "h1": 4.8,
+     "out": -0.1,
+     "board": null,
+     "ink": [
+      80,
+      180,
+      150
+     ],
+     "font": "bold",
+     "lit": false,
+     "type": "sign"
+    }
+   ],
+   "base": {
+    "top": 5.65,
+    "skin": {
+     "m": "ashlar",
+     "t": [
+      226,
+      214,
+      196
+     ],
+     "wear": 0.25
+    }
+   }
+  }
+ ]
+}

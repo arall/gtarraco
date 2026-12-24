@@ -1,0 +1,263 @@
+{
+ "wall": "c3730601CF5533B_23",
+ "note": "Bingo (Las Palmeras), low stone house with tiled roofs on the slope under the Balcó. Gable to the west with a rounded top: yellowish stone, three arches half walled up, two small windows.",
+ "sections": [
+  {
+   "x0": 0,
+   "x1": 12.38,
+   "top": 11.2,
+   "skin": {
+    "m": "rubble",
+    "t": [
+     212,
+     196,
+     162
+    ],
+    "size": "small",
+    "shape": "flat",
+    "wear": 0.2
+   },
+   "bands": [
+    {
+     "x0": 5.05,
+     "x1": 7.75,
+     "h0": 2.6,
+     "h1": 4.3,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       224,
+       208,
+       172
+      ],
+      "wear": 0.25
+     },
+     "out": 0.0
+    },
+    {
+     "x0": 8.55,
+     "x1": 11.25,
+     "h0": 2.6,
+     "h1": 4.3,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       224,
+       208,
+       172
+      ],
+      "wear": 0.25
+     },
+     "out": 0.0
+    },
+    {
+     "x0": 1.6,
+     "x1": 4.3,
+     "h0": 3.1,
+     "h1": 4.3,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       224,
+       208,
+       172
+      ],
+      "wear": 0.25
+     },
+     "out": 0.0
+    }
+   ],
+   "trims": [
+    {
+     "type": "gable",
+     "points": [
+      [
+       0,
+       11.25,
+       1
+      ],
+      [
+       7.0,
+       13.4,
+       1
+      ],
+      [
+       7.6,
+       13.7
+      ],
+      [
+       8.4,
+       13.85
+      ],
+      [
+       9.2,
+       13.7
+      ],
+      [
+       9.8,
+       13.35,
+       1
+      ],
+      [
+       12.38,
+       12.2,
+       1
+      ]
+     ],
+     "h0": 11.2,
+     "style": "straight",
+     "thick": 0.35,
+     "skin": {
+      "m": "rubble",
+      "t": [
+       212,
+       196,
+       162
+      ],
+      "size": "small",
+      "shape": "flat",
+      "wear": 0.2
+     },
+     "coping": {
+      "h": 0.14,
+      "out": 0.1,
+      "skin": {
+       "m": "concrete",
+       "t": [
+        178,
+        168,
+        150
+       ]
+      }
+     },
+     "holes": []
+    },
+    {
+     "type": "string",
+     "x0": 0.4,
+     "x1": 12.0,
+     "h0": 2.4,
+     "h1": 2.55,
+     "out": 0.25,
+     "skin": {
+      "m": "concrete",
+      "t": [
+       178,
+       168,
+       150
+      ]
+     },
+     "style": "plain"
+    }
+   ],
+   "windows": [
+    {
+     "x0": 3.25,
+     "x1": 5.15,
+     "h0": 8.6,
+     "h1": 9.5,
+     "head": "flat",
+     "depth": 0.3,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        58,
+        54,
+        52
+       ]
+      },
+      "leaves": 3,
+      "transom": 0,
+      "bars": 0
+     },
+     "sill": null,
+     "glass": "dark"
+    },
+    {
+     "x0": 8.55,
+     "x1": 10.4,
+     "h0": 8.6,
+     "h1": 9.5,
+     "head": "flat",
+     "depth": 0.3,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        58,
+        54,
+        52
+       ]
+      },
+      "leaves": 3,
+      "transom": 0,
+      "bars": 0
+     },
+     "sill": null,
+     "glass": "curtain"
+    },
+    {
+     "x0": 7.7,
+     "x1": 7.9,
+     "h0": 10.3,
+     "h1": 10.95,
+     "head": "flat",
+     "depth": 0.3,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        58,
+        54,
+        52
+       ]
+      },
+      "leaves": 1,
+      "transom": 0,
+      "bars": 0
+     },
+     "xs": [
+      7.7,
+      8.15,
+      8.6
+     ],
+     "sill": null,
+     "glass": "dark"
+    },
+    {
+     "x0": 1.6,
+     "x1": 4.3,
+     "h0": 4.3,
+     "h1": 5.9,
+     "head": "segment",
+     "depth": 0.6,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        58,
+        54,
+        52
+       ]
+      },
+      "leaves": 1,
+      "transom": 0,
+      "bars": 0
+     },
+     "xs": [
+      1.6,
+      5.05,
+      8.55
+     ],
+     "sill": null,
+     "glass": "dark",
+     "rise": 0.45
+    }
+   ],
+   "balconies": [],
+   "ground": [],
+   "extras": []
+  }
+ ]
+}

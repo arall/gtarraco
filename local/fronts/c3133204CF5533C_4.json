@@ -1,0 +1,244 @@
+{
+ "wall": "c3133204CF5533C_4",
+ "note": "Back wall about 1.2 m behind the line of the plan, with a wide window a floor, two of them behind old cloth; below 9 m it is hidden by the brick yard next door and its blue gate, read from one aslant view.",
+ "sections": [
+  {
+   "x0": 0,
+   "x1": 2.97,
+   "top": 21.5,
+   "skin": {
+    "m": "stucco_old",
+    "t": [
+     196,
+     178,
+     154
+    ],
+    "wear": 0.5
+   },
+   "bands": [
+    {
+     "x0": 0,
+     "x1": 2.97,
+     "h0": 0,
+     "h1": 5.9,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       220,
+       168,
+       130
+      ],
+      "wear": 0.3
+     },
+     "out": 0.004
+    },
+    {
+     "x0": 0.02,
+     "x1": 1.28,
+     "h0": 0.05,
+     "h1": 2.95,
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       138,
+       158,
+       170
+      ],
+      "wear": 0.2
+     },
+     "out": 0.03
+    },
+    {
+     "x0": 1.31,
+     "x1": 2.6,
+     "h0": 0.05,
+     "h1": 2.95,
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       138,
+       158,
+       170
+      ],
+      "wear": 0.2
+     },
+     "out": 0.03
+    }
+   ],
+   "trims": [
+    {
+     "type": "string",
+     "x0": 0,
+     "x1": 2.97,
+     "h0": 9.1,
+     "h1": 9.4,
+     "out": 0.12,
+     "skin": {
+      "m": "stucco_old",
+      "t": [
+       214,
+       190,
+       158
+      ],
+      "wear": 0.35
+     },
+     "style": "plain"
+    },
+    {
+     "type": "string",
+     "x0": 0,
+     "x1": 2.97,
+     "h0": 20.2,
+     "h1": 20.35,
+     "out": 0.08,
+     "skin": {
+      "m": "stucco_old",
+      "t": [
+       214,
+       190,
+       158
+      ],
+      "wear": 0.35
+     },
+     "style": "plain"
+    }
+   ],
+   "windows": [
+    {
+     "x0": 0.7,
+     "x1": 2.65,
+     "h0": 17.7,
+     "h1": 19.7,
+     "head": "flat",
+     "depth": 0.12,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        226,
+        228,
+        228
+       ]
+      },
+      "leaves": 2,
+      "transom": 0.6,
+      "bars": 0
+     },
+     "surround": {
+      "style": "none"
+     },
+     "hood": {
+      "style": "none"
+     },
+     "sill": null,
+     "blind": {
+      "type": "none"
+     },
+     "grille": null
+    },
+    {
+     "x0": 0.7,
+     "x1": 2.65,
+     "h0": 14.1,
+     "h1": 16.1,
+     "head": "flat",
+     "depth": 0.12,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        226,
+        228,
+        228
+       ]
+      },
+      "leaves": 2,
+      "transom": 0,
+      "bars": 0
+     },
+     "surround": {
+      "style": "none"
+     },
+     "hood": {
+      "style": "none"
+     },
+     "sill": null,
+     "blind": {
+      "type": "roller",
+      "down": 0.9,
+      "skin": {
+       "m": "fabric",
+       "t": [
+        120,
+        120,
+        122
+       ]
+      }
+     },
+     "grille": null
+    },
+    {
+     "x0": 0.7,
+     "x1": 2.65,
+     "h0": 10.6,
+     "h1": 12.6,
+     "head": "flat",
+     "depth": 0.12,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        226,
+        228,
+        228
+       ]
+      },
+      "leaves": 2,
+      "transom": 0,
+      "bars": 0
+     },
+     "surround": {
+      "style": "none"
+     },
+     "hood": {
+      "style": "none"
+     },
+     "sill": null,
+     "blind": {
+      "type": "roller",
+      "down": 0.9,
+      "skin": {
+       "m": "fabric",
+       "t": [
+        120,
+        120,
+        122
+       ]
+      }
+     },
+     "grille": null
+    }
+   ],
+   "balconies": [],
+   "ground": [],
+   "extras": [
+    {
+     "type": "cables",
+     "x0": 0,
+     "x1": 2.97,
+     "h0": 4.0,
+     "h1": 4.12,
+     "out": 0.1,
+     "skin": {
+      "m": "plain",
+      "t": [
+       48,
+       46,
+       46
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

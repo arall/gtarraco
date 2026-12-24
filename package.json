@@ -1,0 +1,22 @@
+{
+  "name": "gtarraco",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "data": "python3 scripts/build_city.py",
+    "fronts": "python3 scripts/bundle_fronts.py && python3 scripts/street_map.py",
+    "predev": "npm run fronts",
+    "dev": "vite --port 5199 --strictPort",
+    "build": "npm run fronts && vite build --mode open",
+    "prepare": "git config core.hooksPath .githooks || exit 0",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^26.3.0",
+    "vite": "^8.4.5"
+  }
+}

@@ -1,0 +1,76 @@
+// node scripts/house_check.mjs HOUSE [HOUSE ...] : each house in the game beside its photograph, same place and lens.
+// Writes local/checks/<house>.jpg (photo left, game right; a row a view). Trees and street furniture are left out of the game half.
+import { execFileSync } from 'node:child_process';
+import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, utimesSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import puppeteer from 'puppeteer-core';
+
+const env = { ...process.env, PYTHONPATH: 'scripts' }, python = (...a) => execFileSync(process.env.PYTHON || 'python3', a, { env, encoding: 'utf8' });
+const PLACES = +(process.env.BROWSERS || 2);
+const problems = (process.env.BUNDLED ? '' : python('scripts/bundle_fronts.py')).split('\n').slice(1).filter((l) => process.argv.slice(2).some((h) => l.includes(h)));
+if (problems.length) console.log(problems.join('\n'));
+mkdirSync('local/checks', { recursive: true });
+// Two browsers at most on this machine (BROWSERS sets another number), first come first served; places and tickets left behind by a crash are taken away.
+const alive = (pid) => { try { process.kill(pid, 0); return true; } catch { return false; } };
+mkdirSync('local/checks/.queue', { recursive: true });
+const ticket = `local/checks/.queue/${Date.now()}_${process.pid}`;
+writeFileSync(ticket, '');
+let place = null;
+while (!place) {
+  const line = readdirSync('local/checks/.queue').sort().filter((t) => alive(+t.split('_')[1]) || rmSync(`local/checks/.queue/${t}`, { force: true }));
+  if (line.indexOf(ticket.split('/').pop()) < PLACES) for (let n = 0; n < PLACES; n++) {
+    const dir = `local/checks/.turn${n}`;
+    try { if (Date.now() - statSync(dir).mtimeMs > 600000) rmSync(dir, { recursive: true }); } catch { /* free */ }
+    if (!place) try { mkdirSync(dir); place = dir; } catch { /* taken */ }
+  }
+  if (!place) await new Promise((r) => setTimeout(r, 1000));
+}
+rmSync(ticket, { force: true });
+process.on('exit', () => rmSync(place, { recursive: true, force: true }));
+for (const s of ['SIGINT', 'SIGTERM']) process.on(s, () => process.exit(1));
+const browser = await puppeteer.launch({ protocolTimeout: 600000, executablePath: process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: true, args: { darwin: ['--use-angle=metal'], win32: ['--use-angle=d3d11', '--ignore-gpu-blocklist', '--enable-gpu', '--disable-gpu-process-crash-limit', '--disable-domain-blocking-for-3d-apis'] }[process.platform] || [] });
+const page = await browser.newPage(), wait = (ms) => new Promise((r) => setTimeout(r, ms)), errors = new Set();
+let started = false;
+page.on('pageerror', (e) => {
+  errors.add(e.message.slice(0, 200));
+  if (!started) setTimeout(() => { if (!started) { console.log('the game does not start', [...errors]); process.exit(1); } }, 60000);
+});
+page.on('console', (m) => { if (m.type() === 'error' && !/404/.test(m.text())) errors.add(m.text().slice(0, 200)); });
+// The dev server reloads its pages when somebody saves in src/: not in the middle of a check.
+await page.evaluateOnNewDocument(() => { window.WebSocket = class extends EventTarget { send() {} close() {} }; });
+await page.setViewport({ width: 1000, height: 750 });
+// scripts/stable_game.sh keeps a game that starts while somebody edits src/; LIVE=1 takes the one on 5199 all the same.
+const stable = !process.env.LIVE && await fetch('http://localhost:5198/').then((r) => r.ok, () => false);
+await page.goto(`http://localhost:${stable ? 5198 : 5199}/?plaza#skip`);
+await page.waitForFunction('window.game', { timeout: 240000 }).catch((e) => { console.log('the game does not start', [...errors], e.message); process.exit(1); });
+started = true;
+for (const house of process.argv.slice(2)) {
+  utimesSync(place, new Date(), new Date());  // still at work
+  const dir = mkdtempSync(`${tmpdir()}/house-`).replaceAll('\\', '/');
+  python('scripts/house_views.py', house, dir);
+  const views = JSON.parse(readFileSync(`${dir}/views.json`));
+  for (const [n, v] of views.entries()) {
+    await page.evaluate((v) => game.put(v.eye[0], v.eye[2], -v.az), v);
+    await wait(n ? 3000 : 6000);
+    const url = await page.evaluate((v) => {
+      const c = game.camera, fov = c.fov, hidden = [];
+      game.scene.traverse((o) => { if ((o.isInstancedMesh || o.isSkinnedMesh || o.name === 'trees') && o.visible) { o.visible = false; hidden.push(o); } });
+      c.position.set(...v.eye); c.up.set(0, 1, 0); c.fov = v.fov; c.updateProjectionMatrix();
+      c.lookAt(v.eye[0] + Math.sin(v.az) * Math.cos(v.pitch), v.eye[1] + Math.sin(v.pitch), v.eye[2] - Math.cos(v.az) * Math.cos(v.pitch));
+      c.updateMatrixWorld();
+      game.finisher.render();
+      const url = document.querySelector('#view').toDataURL('image/jpeg', 0.92);
+      hidden.forEach((o) => { o.visible = true; }); c.fov = fov; c.updateProjectionMatrix();
+      return url;
+    }, v);
+    writeFileSync(`${dir}/${n}_g.jpg`, Buffer.from(url.split(',')[1], 'base64'));
+  }
+  if (views.length) python('-c', `
+import cv2,numpy as np
+R=[np.hstack([cv2.resize(cv2.imread('${dir}/%d_%s.jpg'%(n,s)),(1000,750)) for s in 'pg']) for n in range(${views.length})]
+cv2.imwrite('local/checks/${house}.jpg',np.vstack(R),[1,88])`);
+  console.log(house, views.length ? `local/checks/${house}.jpg rows: ${views.map((v) => v.wall).join(', ')}` : 'no panorama sees it');
+  rmSync(dir, { recursive: true });
+}
+if (errors.size) console.log('errors', [...errors]);
+await browser.close();

@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GTArraco · què està fet</title>
+<style>
+html, body { margin: 0; height: 100%; overflow: hidden; background: #16202a; }
+body { font: 500 14px/1.4 system-ui, sans-serif; color: #fff; }
+canvas { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+aside { position: fixed; top: 16px; left: 16px; bottom: 16px; width: 300px; box-sizing: border-box; padding: 16px; display: flex; flex-direction: column; gap: 10px; background: #10161ce6; border-radius: 12px; }
+h1 { font-size: 16px; margin: 0; }
+#share { font-size: 40px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+#bar { display: flex; height: 8px; border-radius: 4px; overflow: hidden; background: #ffffff2e; }
+#bar i { display: block; }
+.done { background: #35c46a; } .begun { background: #f2b134; } .not { background: #8795a1; }
+.key { display: flex; align-items: center; gap: 8px; }
+.key i { width: 18px; height: 5px; border-radius: 3px; flex: none; }
+small { opacity: .75; }
+input { font: inherit; color: inherit; background: #ffffff1f; border: 0; border-radius: 8px; padding: 7px 10px; }
+#list { overflow-y: auto; margin: 0 -8px; }
+#list button { display: flex; justify-content: space-between; gap: 10px; width: 100%; font: inherit; font-size: 13px; text-align: left; color: inherit; background: none; border: 0; border-radius: 6px; padding: 4px 8px; cursor: pointer; }
+#list button:hover, #list button.on { background: #ffffff24; }
+#list b { font-variant-numeric: tabular-nums; white-space: nowrap; }
+#tip { position: fixed; pointer-events: none; background: #10161ce6; border-radius: 8px; padding: 5px 10px; font-size: 13px; }
+#tip:empty { display: none; }
+a { color: inherit; }
+@media (max-width: 700px) { aside { right: 16px; bottom: auto; width: auto; } input, #list { display: none; } }
+</style>
+</head>
+<body>
+<canvas id="map"></canvas>
+<aside>
+  <h1>Carrers acabats</h1>
+  <div id="share">…</div>
+  <div id="bar"><i class="done"></i><i class="begun"></i></div>
+  <div class="key"><i class="done"></i><span id="done"></span></div>
+  <div class="key"><i class="begun"></i><span id="begun"></span></div>
+  <div class="key"><i class="not"></i><span id="not"></span></div>
+  <small id="houses"></small>
+  <input id="find" type="search" placeholder="Busca un carrer" aria-label="Busca un carrer">
+  <div id="list"></div>
+  <small><a href="./?plaza">Ves al joc</a> · © OpenStreetMap · PNOA: CC BY 4.0 scne.es</small>
+</aside>
+<div id="tip"></div>
+<script type="module">
+const $ = (q) => document.querySelector(q), COLOURS = ['#8795a1', '#f2b134', '#35c46a'];
+const canvas = $('#map'), c = canvas.getContext('2d'), photo = new Image();
+const view = { x: 20, z: 30, k: 1.1 };   // the middle of the picture, and pixels to a metre
+let data, shapes, chosen = '', drag = null;
+const km = (m) => (m / 1000).toLocaleString('ca', { minimumFractionDigits: 1, maximumFractionDigits: 1 }), per = (a, b) => (100 * a / b).toLocaleString('ca', { maximumFractionDigits: 1 });
+
+function path(rings) {
+  const p = new Path2D();
+  for (const r of rings) { for (let i = 0; i < r.length; i += 2) p[i ? 'lineTo' : 'moveTo'](r[i], r[i + 1]); p.closePath(); }
+  return p;
+}
+
+function draw() {
+  const w = canvas.width = innerWidth * devicePixelRatio, h = canvas.height = innerHeight * devicePixelRatio, k = view.k * devicePixelRatio;
+  c.setTransform(k, 0, 0, k, w / 2 - view.x * k, h / 2 - view.z * k);
+  if (photo.complete && photo.naturalWidth) { c.globalAlpha = 0.45; c.drawImage(photo, data.x0, data.z0, data.x1 - data.x0, data.z1 - data.z0); c.globalAlpha = 1; }
+  c.fillStyle = '#ffffff1c'; c.fill(shapes.others);
+  c.fillStyle = '#35c46a40'; c.fill(shapes.ground, 'evenodd');
+  c.fillStyle = '#35c46ab0'; c.fill(shapes.done);
+  c.lineCap = c.lineJoin = 'round';
+  for (const s of [0, 1, 2]) {
+    c.strokeStyle = COLOURS[s]; c.lineWidth = Math.max(s ? 3.2 : 1.6, (s ? 3 : 1.6) / view.k);
+    c.beginPath();
+    for (const l of data.lines) if (l.s === s) l.p.forEach(([x, z], i) => c[i ? 'lineTo' : 'moveTo'](x, z));
+    c.stroke();
+  }
+  if (!chosen) return;
+  c.strokeStyle = '#fff'; c.lineWidth = Math.max(1, 1.6 / view.k); c.beginPath();
+  for (const l of data.lines) if (l.n === chosen) l.p.forEach(([x, z], i) => c[i ? 'lineTo' : 'moveTo'](x, z));
+  c.stroke();
+}
+
+function list() {
+  const plain = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(), want = plain($('#find').value);
+  $('#list').replaceChildren(...data.streets.filter(([n]) => plain(n).includes(want)).map(([n, not, begun, done]) => {
+    const b = document.createElement('button'), name = document.createElement('span'), share = document.createElement('b');
+    name.textContent = n; share.textContent = `${Math.round(100 * done / Math.max(1, not + begun + done))} %`;
+    share.style.color = done ? COLOURS[2] : begun ? COLOURS[1] : COLOURS[0];
+    b.className = n === chosen ? 'on' : ''; b.append(name, share);
+    b.onclick = () => {
+      chosen = n === chosen ? '' : n;
+      const p = data.lines.filter((l) => l.n === n).flatMap((l) => l.p), xs = p.map((q) => q[0]), zs = p.map((q) => q[1]);
+      if (chosen) {
+        view.k = Math.min(4, 0.7 * Math.min((innerWidth - 330) / (Math.max(...xs) - Math.min(...xs) + 40), innerHeight / (Math.max(...zs) - Math.min(...zs) + 40)));
+        view.x = (Math.min(...xs) + Math.max(...xs)) / 2 - 158 / view.k; view.z = (Math.min(...zs) + Math.max(...zs)) / 2;
+      }
+      list(); draw();
+    };
+    return b;
+  }));
+}
+
+async function load() {
+  const r = await fetch('./local/street_map.json', { cache: 'no-store' });
+  if (!r.ok) { $('#share').textContent = 'Sense dades'; return; }
+  data = await r.json();
+  shapes = { done: path(data.done), others: path(data.others), ground: path(data.ground.flat()) };
+  const [not, begun, done] = data.metres, all = not + begun + done;
+  $('#share').textContent = `${per(done, all)} %`;
+  $('#bar .done').style.width = `${100 * done / all}%`; $('#bar .begun').style.width = `${100 * begun / all}%`;
+  $('#done').textContent = `${km(done)} km acabats: terra i cases dels dos costats`;
+  $('#begun').textContent = `${km(begun)} km començats`;
+  $('#not').textContent = `${km(not)} km sense començar, de ${km(all)}`;
+  $('#houses').textContent = `${data.approved} cases aprovades`;
+  list(); draw();
+}
+
+canvas.addEventListener('pointerdown', (e) => { canvas.setPointerCapture(e.pointerId); drag = [e.clientX, e.clientY]; });
+canvas.addEventListener('pointerup', () => { drag = null; });
+canvas.addEventListener('pointercancel', () => { drag = null; });
+canvas.addEventListener('pointermove', (e) => {
+  if (!data) return;
+  if (drag) { view.x -= (e.clientX - drag[0]) / view.k; view.z -= (e.clientY - drag[1]) / view.k; drag = [e.clientX, e.clientY]; draw(); return; }
+  const x = view.x + (e.clientX - innerWidth / 2) / view.k, z = view.z + (e.clientY - innerHeight / 2) / view.k;
+  let best = 12 / view.k, name = '';
+  for (const l of data.lines) for (let i = 0; i + 1 < l.p.length; i++) {
+    const [ax, az] = l.p[i], dx = l.p[i + 1][0] - ax, dz = l.p[i + 1][1] - az, t = Math.min(1, Math.max(0, ((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz || 1))), d = Math.hypot(x - ax - dx * t, z - az - dz * t);
+    if (d < best) { best = d; name = l.n; }
+  }
+  const s = data.streets.find(([n]) => n === name);
+  $('#tip').textContent = s ? `${name}: ${Math.round(100 * s[3] / Math.max(1, s[1] + s[2] + s[3]))} %` : '';
+  $('#tip').style.left = `${e.clientX + 14}px`; $('#tip').style.top = `${e.clientY + 14}px`;
+});
+canvas.addEventListener('wheel', (e) => {
+  e.preventDefault();
+  const k = Math.min(12, Math.max(0.25, view.k * Math.exp(-e.deltaY * 0.0015))), dx = e.clientX - innerWidth / 2, dy = e.clientY - innerHeight / 2;
+  view.x += dx / view.k - dx / k; view.z += dy / view.k - dy / k; view.k = k;
+  if (data) draw();
+}, { passive: false });
+addEventListener('resize', () => data && draw());
+$('#find').addEventListener('input', () => data && list());
+photo.onload = () => data && draw();
+photo.src = './city/orto.jpg';
+load();
+setInterval(load, 60000);
+</script>
+</body>
+</html>

@@ -1,0 +1,256 @@
+{
+ "wall": "c3833301CF5533D_2",
+ "note": "Cut corner of the sacristy: brown render with incised frames, one small window high up and a narrow panelled door.",
+ "sections": [
+  {
+   "x0": 0,
+   "x1": 2.24,
+   "top": 9.42,
+   "skin": {
+    "m": "stucco_smooth",
+    "t": [
+     204,
+     180,
+     150
+    ]
+   },
+   "bands": [
+    {
+     "x0": 0,
+     "x1": 2.24,
+     "h0": -0.5,
+     "h1": 1.8,
+     "skin": {
+      "m": "concrete",
+      "t": [
+       158,
+       142,
+       118
+      ]
+     },
+     "out": 0.02
+    },
+    {
+     "x0": 0.28,
+     "x1": 2.2,
+     "h0": 2.95,
+     "h1": 2.9850000000000003,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       226,
+       204,
+       180
+      ]
+     },
+     "out": 0.006
+    },
+    {
+     "x0": 0.28,
+     "x1": 2.2,
+     "h0": 7.915,
+     "h1": 7.95,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       226,
+       204,
+       180
+      ]
+     },
+     "out": 0.006
+    },
+    {
+     "x0": 0.28,
+     "x1": 0.31500000000000006,
+     "h0": 2.95,
+     "h1": 7.95,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       226,
+       204,
+       180
+      ]
+     },
+     "out": 0.006
+    },
+    {
+     "x0": 2.165,
+     "x1": 2.2,
+     "h0": 2.95,
+     "h1": 7.95,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       226,
+       204,
+       180
+      ]
+     },
+     "out": 0.006
+    },
+    {
+     "x0": 0.41000000000000003,
+     "x1": 2.0700000000000003,
+     "h0": 3.08,
+     "h1": 3.115,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       226,
+       204,
+       180
+      ]
+     },
+     "out": 0.006
+    },
+    {
+     "x0": 0.41000000000000003,
+     "x1": 2.0700000000000003,
+     "h0": 7.785,
+     "h1": 7.82,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       226,
+       204,
+       180
+      ]
+     },
+     "out": 0.006
+    },
+    {
+     "x0": 0.41000000000000003,
+     "x1": 0.44500000000000006,
+     "h0": 3.08,
+     "h1": 7.82,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       226,
+       204,
+       180
+      ]
+     },
+     "out": 0.006
+    },
+    {
+     "x0": 2.035,
+     "x1": 2.0700000000000003,
+     "h0": 3.08,
+     "h1": 7.82,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       226,
+       204,
+       180
+      ]
+     },
+     "out": 0.006
+    }
+   ],
+   "trims": [
+    {
+     "type": "cornice",
+     "x0": 0,
+     "x1": 2.24,
+     "h0": 8.2,
+     "h1": 9.0,
+     "out": 0.4,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       210,
+       176,
+       130
+      ]
+     },
+     "style": "moulded"
+    }
+   ],
+   "windows": [
+    {
+     "x0": 0.88,
+     "x1": 1.52,
+     "h0": 6.35,
+     "h1": 7.35,
+     "head": "flat",
+     "depth": 0.3,
+     "frame": {
+      "skin": {
+       "m": "wood_old",
+       "t": [
+        92,
+        72,
+        56
+       ]
+      },
+      "leaves": 2,
+      "transom": 0,
+      "bars": 1
+     },
+     "surround": {
+      "style": "flat",
+      "w": 0.16,
+      "out": 0.012,
+      "skin": {
+       "m": "stucco_smooth",
+       "t": [
+        204,
+        180,
+        150
+       ]
+      }
+     },
+     "sill": null,
+     "blind": {
+      "type": "none",
+      "down": 0
+     },
+     "glass": "home",
+     "grille": null
+    }
+   ],
+   "balconies": [],
+   "ground": [
+    {
+     "kind": "door",
+     "x0": 0.75,
+     "x1": 1.68,
+     "h0": 0.12,
+     "h1": 2.38,
+     "head": "flat",
+     "depth": 0.2,
+     "skin": {
+      "m": "wood_old",
+      "t": [
+       92,
+       58,
+       48
+      ]
+     },
+     "style": "old wooden double door four panels",
+     "leaves": 2,
+     "fanlight": 0,
+     "surround": {
+      "style": "none"
+     }
+    }
+   ],
+   "extras": [],
+   "base": {
+    "top": 2.9,
+    "skin": {
+     "m": "stucco_smooth",
+     "t": [
+      190,
+      164,
+      132
+     ]
+    }
+   }
+  }
+ ]
+}

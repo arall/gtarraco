@@ -1,0 +1,302 @@
+{
+ "wall": "c3334920CF553X1_2",
+ "note": "Garage of the low building: wide gate of metal slats under the salmon band, rubble over it, brick at the left. Written for the corrected ring of the plan (corner 0.4 to 0.7 m further back).",
+ "sections": [
+  {
+   "x0": 0,
+   "x1": 6.52,
+   "top": 5.35,
+   "skin": {
+    "m": "rubble",
+    "t": [
+     204,
+     183,
+     158
+    ],
+    "size": "medium",
+    "shape": "rough"
+   },
+   "bands": [
+    {
+     "x0": 0,
+     "x1": 0.62,
+     "h0": -0.5,
+     "h1": 5.35,
+     "skin": {
+      "m": "brick_thin",
+      "t": [
+       152,
+       102,
+       82
+      ]
+     },
+     "out": 0.02
+    },
+    {
+     "x0": 0.62,
+     "x1": 6.52,
+     "h0": 2.93,
+     "h1": 3.48,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       206,
+       102,
+       84
+      ],
+      "wear": 0.35
+     },
+     "out": 0.03
+    }
+   ],
+   "trims": [
+    {
+     "type": "string",
+     "x0": 0,
+     "x1": 6.52,
+     "h0": 5.22,
+     "h1": 5.35,
+     "out": 0.07,
+     "skin": {
+      "m": "brick_thin",
+      "t": [
+       152,
+       102,
+       82
+      ]
+     }
+    }
+   ],
+   "windows": [],
+   "balconies": [],
+   "ground": [
+    {
+     "kind": "roller",
+     "x0": 0.64,
+     "x1": 6.47,
+     "h0": 0.2,
+     "h1": 2.93,
+     "head": "flat",
+     "depth": 0.45,
+     "skin": {
+      "m": "metal_brushed",
+      "t": [
+       168,
+       172,
+       176
+      ]
+     },
+     "style": "closed",
+     "reveal": {
+      "m": "stucco_smooth",
+      "t": [
+       150,
+       72,
+       64
+      ]
+     },
+     "surround": {
+      "style": "none"
+     },
+     "sign": null
+    }
+   ],
+   "extras": [
+    {
+     "type": "bar",
+     "line": [
+      [
+       0.67,
+       1.83,
+       -0.4
+      ],
+      [
+       6.42,
+       1.83,
+       -0.4
+      ]
+     ],
+     "w": 0.06,
+     "d": 0.05,
+     "style": "square",
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       70,
+       66,
+       74
+      ]
+     }
+    },
+    {
+     "type": "graffiti",
+     "x0": 1.87,
+     "x1": 3.37,
+     "h0": 0.93,
+     "h1": 1.78,
+     "out": -0.4,
+     "ink": [
+      60,
+      56,
+      64
+     ],
+     "style": "tag"
+    },
+    {
+     "type": "plaque",
+     "x0": 3.17,
+     "x1": 3.47,
+     "h0": 2.96,
+     "h1": 3.45,
+     "out": 0.05,
+     "skin": {
+      "m": "panel",
+      "t": [
+       236,
+       236,
+       234
+      ]
+     },
+     "style": "no parking"
+    },
+    {
+     "type": "alarm",
+     "x0": 3.65,
+     "x1": 3.89,
+     "h0": 3.13,
+     "h1": 3.39,
+     "out": 0.1,
+     "skin": {
+      "m": "panel",
+      "t": [
+       196,
+       36,
+       32
+      ]
+     }
+    },
+    {
+     "type": "bar",
+     "line": [
+      [
+       -0.08,
+       5.1499999999999995,
+       -0.35
+      ],
+      [
+       -0.08,
+       7.05,
+       -0.35
+      ]
+     ],
+     "w": 0.07,
+     "d": 0.07,
+     "style": "round",
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       36,
+       92,
+       78
+      ]
+     }
+    },
+    {
+     "type": "bar",
+     "line": [
+      [
+       2.103,
+       5.1499999999999995,
+       -0.35
+      ],
+      [
+       2.103,
+       7.05,
+       -0.35
+      ]
+     ],
+     "w": 0.07,
+     "d": 0.07,
+     "style": "round",
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       36,
+       92,
+       78
+      ]
+     }
+    },
+    {
+     "type": "bar",
+     "line": [
+      [
+       4.287,
+       5.1499999999999995,
+       -0.35
+      ],
+      [
+       4.287,
+       7.05,
+       -0.35
+      ]
+     ],
+     "w": 0.07,
+     "d": 0.07,
+     "style": "round",
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       36,
+       92,
+       78
+      ]
+     }
+    },
+    {
+     "type": "bar",
+     "line": [
+      [
+       6.47,
+       5.1499999999999995,
+       -0.35
+      ],
+      [
+       6.47,
+       7.05,
+       -0.35
+      ]
+     ],
+     "w": 0.07,
+     "d": 0.07,
+     "style": "round",
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       36,
+       92,
+       78
+      ]
+     }
+    },
+    {
+     "type": "net",
+     "x0": 0,
+     "x1": 6.52,
+     "h0": 5.35,
+     "h1": 7.05,
+     "out": -0.35,
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       36,
+       92,
+       78
+      ]
+     },
+     "style": "see-through thin"
+    }
+   ]
+  }
+ ]
+}

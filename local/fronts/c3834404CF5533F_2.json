@@ -1,0 +1,443 @@
+{
+ "wall": "c3834404CF5533F_2",
+ "note": "Slim yellow house: segment arched plank door in a stone frame, three balconies growing shorter upwards with rust-red doors and rolled cord blinds, stepped plaster cornice, red alarm box.",
+ "sections": [
+  {
+   "x0": 0,
+   "x1": 3.12,
+   "top": 12.2,
+   "skin": {
+    "m": "stucco_old",
+    "t": [
+     224,
+     206,
+     158
+    ],
+    "wear": 0.2
+   },
+   "bands": [
+    {
+     "x0": 0,
+     "x1": 0.3,
+     "h0": -0.4,
+     "h1": 2.6,
+     "skin": {
+      "m": "masonry_old",
+      "t": [
+       196,
+       172,
+       134
+      ],
+      "wear": 0.4
+     },
+     "out": 0.0
+    }
+   ],
+   "trims": [
+    {
+     "type": "cornice",
+     "x0": 0,
+     "x1": 3.12,
+     "h0": 11.6,
+     "h1": 12.2,
+     "out": 0.28,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       214,
+       194,
+       140
+      ]
+     },
+     "style": "moulded"
+    }
+   ],
+   "windows": [
+    {
+     "x0": 1.0,
+     "x1": 1.95,
+     "h0": 4.43,
+     "h1": 6.6,
+     "head": "flat",
+     "depth": 0.25,
+     "frame": {
+      "skin": {
+       "m": "wood_varnished",
+       "t": [
+        126,
+        60,
+        38
+       ]
+      },
+      "leaves": 2,
+      "transom": 0,
+      "bars": 2
+     },
+     "surround": {
+      "style": "none"
+     },
+     "sill": null,
+     "blind": {
+      "type": "cord",
+      "down": 0.12,
+      "skin": {
+       "m": "slats_wood",
+       "t": [
+        168,
+        88,
+        58
+       ]
+      }
+     },
+     "glass": "home",
+     "grille": null
+    },
+    {
+     "x0": 1.05,
+     "x1": 1.95,
+     "h0": 7.14,
+     "h1": 9.3,
+     "head": "flat",
+     "depth": 0.25,
+     "frame": {
+      "skin": {
+       "m": "wood_varnished",
+       "t": [
+        126,
+        60,
+        38
+       ]
+      },
+      "leaves": 2,
+      "transom": 0,
+      "bars": 2
+     },
+     "surround": {
+      "style": "none"
+     },
+     "sill": null,
+     "blind": {
+      "type": "cord",
+      "down": 0.12,
+      "skin": {
+       "m": "slats_wood",
+       "t": [
+        168,
+        88,
+        58
+       ]
+      }
+     },
+     "glass": "home",
+     "grille": null
+    },
+    {
+     "x0": 1.08,
+     "x1": 1.95,
+     "h0": 9.78,
+     "h1": 11.45,
+     "head": "flat",
+     "depth": 0.25,
+     "frame": {
+      "skin": {
+       "m": "wood_varnished",
+       "t": [
+        126,
+        60,
+        38
+       ]
+      },
+      "leaves": 2,
+      "transom": 0,
+      "bars": 2
+     },
+     "surround": {
+      "style": "none"
+     },
+     "sill": null,
+     "blind": {
+      "type": "cord",
+      "down": 0.15,
+      "skin": {
+       "m": "slats_wood",
+       "t": [
+        168,
+        88,
+        58
+       ]
+      }
+     },
+     "glass": "home",
+     "grille": null
+    }
+   ],
+   "balconies": [
+    {
+     "x0": 0.6,
+     "x1": 2.59,
+     "h": 4.43,
+     "out": 0.36,
+     "shape": "straight",
+     "slab": {
+      "thick": 0.16,
+      "style": "moulded",
+      "skin": {
+       "m": "stucco_smooth",
+       "t": [
+        214,
+        194,
+        140
+       ]
+      }
+     },
+     "brackets": {
+      "style": "none"
+     },
+     "rail": {
+      "type": "iron",
+      "style": "plain",
+      "h": 1.04,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        42,
+        40,
+        40
+       ]
+      }
+     },
+     "plants": 0.15,
+     "flowers": 0
+    },
+    {
+     "x0": 0.71,
+     "x1": 2.3,
+     "h": 7.14,
+     "out": 0.3,
+     "shape": "straight",
+     "slab": {
+      "thick": 0.16,
+      "style": "moulded",
+      "skin": {
+       "m": "stucco_smooth",
+       "t": [
+        214,
+        194,
+        140
+       ]
+      }
+     },
+     "brackets": {
+      "style": "none"
+     },
+     "rail": {
+      "type": "iron",
+      "style": "plain",
+      "h": 1.0,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        42,
+        40,
+        40
+       ]
+      }
+     },
+     "plants": 0.6,
+     "flowers": 0
+    },
+    {
+     "x0": 0.88,
+     "x1": 2.16,
+     "h": 9.78,
+     "out": 0.25,
+     "shape": "straight",
+     "slab": {
+      "thick": 0.16,
+      "style": "moulded",
+      "skin": {
+       "m": "stucco_smooth",
+       "t": [
+        214,
+        194,
+        140
+       ]
+      }
+     },
+     "brackets": {
+      "style": "none"
+     },
+     "rail": {
+      "type": "iron",
+      "style": "plain",
+      "h": 1.0,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        42,
+        40,
+        40
+       ]
+      }
+     },
+     "plants": 0,
+     "flowers": 0
+    }
+   ],
+   "ground": [
+    {
+     "kind": "door",
+     "x0": 0.38,
+     "x1": 1.97,
+     "h0": 0.1,
+     "h1": 2.45,
+     "head": "segment",
+     "depth": 0.18,
+     "skin": {
+      "m": "wood_varnished",
+      "t": [
+       134,
+       80,
+       46
+      ]
+     },
+     "style": "old wooden double door with two panels, letter slot, kick plate, iron ring",
+     "leaves": 2,
+     "fanlight": 0,
+     "surround": {
+      "style": "stone",
+      "w": 0.25,
+      "out": 0.02,
+      "skin": {
+       "m": "ashlar",
+       "t": [
+        206,
+        180,
+        136
+       ],
+       "wear": 0.3
+      }
+     }
+    }
+   ],
+   "extras": [
+    {
+     "type": "house_number",
+     "x0": 1.3599999999999999,
+     "x1": 1.54,
+     "h0": 2.89,
+     "h1": 3.07,
+     "out": 0.02,
+     "text": "15",
+     "skin": {
+      "m": "tile_ceramic",
+      "t": [
+       206,
+       196,
+       172
+      ]
+     },
+     "style": ""
+    },
+    {
+     "type": "downpipe",
+     "x0": 2.45,
+     "x1": 2.55,
+     "h0": 2.3,
+     "h1": 11.6,
+     "out": 0.13,
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       212,
+       196,
+       144
+      ]
+     }
+    },
+    {
+     "type": "downpipe",
+     "x0": 2.45,
+     "x1": 2.55,
+     "h0": -0.1,
+     "h1": 2.3,
+     "out": 0.13,
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       96,
+       104,
+       112
+      ]
+     }
+    },
+    {
+     "type": "cables",
+     "x0": 0,
+     "x1": 2.6,
+     "h0": 3.3,
+     "h1": 3.48,
+     "out": 0.07,
+     "skin": {
+      "m": "plain",
+      "t": [
+       38,
+       36,
+       36
+      ]
+     }
+    },
+    {
+     "type": "poster",
+     "x0": 0.5,
+     "x1": 1.08,
+     "h0": 1.85,
+     "h1": 2.2,
+     "out": -0.1,
+     "skin": {
+      "m": "plain",
+      "t": [
+       44,
+       46,
+       48
+      ]
+     },
+     "style": "plain frameless"
+    },
+    {
+     "type": "poster",
+     "x0": 1.27,
+     "x1": 1.85,
+     "h0": 1.85,
+     "h1": 2.2,
+     "out": -0.1,
+     "skin": {
+      "m": "plain",
+      "t": [
+       44,
+       46,
+       48
+      ]
+     },
+     "style": "plain frameless"
+    },
+    {
+     "type": "alarm",
+     "x0": 0.38,
+     "x1": 0.72,
+     "h0": 6.3,
+     "h1": 6.85,
+     "out": 0.14,
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       176,
+       44,
+       36
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

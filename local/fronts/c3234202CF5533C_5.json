@@ -1,0 +1,228 @@
+{
+  "wall": "c3234202CF5533C_5",
+  "note": "Bare red brick party wall, seven pale concrete ribs and grey top strip. No openings. Fence, plot, trees and small structures before this wall are not pasted onto the party wall. Absolute top matches wall 0; lower wall hidden behind the fenced plot is inferred as brick. First remote drawing inspected and corrected: shared tints tested with tint_from_check; contaminated reference patches rejected. Door feet use the updated pavement survey. Missing plates index makes the default check crop only 10 m wide; use the full-width second views for long walls. REVIEW: raised grey top panels x 7.4-21.15 to 21.55 m, confirmed by LiDAR at 57.84 m absolute.",
+  "sections": [
+    {
+      "x0": 0,
+      "x1": 7.4,
+      "top": 19.29,
+      "low": -1.8,
+      "skin": {
+        "m": "brick_red",
+        "t": [
+          169,
+          119,
+          106
+        ],
+        "wear": 0.25
+      },
+      "bands": [
+        {
+          "x0": 0,
+          "x1": 7.4,
+          "h0": 18.55,
+          "h1": 19.29,
+          "skin": {
+            "m": "concrete",
+            "t": [
+              176,
+              177,
+              163
+            ],
+            "wear": 0.3
+          },
+          "out": 0
+        }
+      ],
+      "trims": [
+        {
+          "type": "pilaster",
+          "x0": 0.05,
+          "x1": 0.3,
+          "h0": -1.6,
+          "h1": 19.29,
+          "skin": {
+            "m": "concrete",
+            "t": [
+              192,
+              190,
+              173
+            ],
+            "wear": 0.22
+          },
+          "out": 0.04,
+          "style": "plain"
+        },
+        {
+          "type": "pilaster",
+          "x0": 3.55,
+          "x1": 3.8,
+          "h0": -1.6,
+          "h1": 19.29,
+          "skin": {
+            "m": "concrete",
+            "t": [
+              192,
+              190,
+              173
+            ],
+            "wear": 0.22
+          },
+          "out": 0.04,
+          "style": "plain"
+        },
+        {
+          "type": "pilaster",
+          "x0": 7.25,
+          "x1": 7.4,
+          "h0": -1.6,
+          "h1": 19.29,
+          "skin": {
+            "m": "concrete",
+            "t": [
+              192,
+              190,
+              173
+            ],
+            "wear": 0.22
+          },
+          "out": 0.04,
+          "style": "plain"
+        }
+      ],
+      "windows": [],
+      "balconies": [],
+      "ground": [],
+      "extras": []
+    },
+    {
+      "x0": 7.4,
+      "x1": 21.15,
+      "top": 21.55,
+      "low": -1.8,
+      "skin": {
+        "m": "brick_red",
+        "t": [
+          169,
+          119,
+          106
+        ],
+        "wear": 0.25
+      },
+      "bands": [
+        {
+          "x0": 7.4,
+          "x1": 21.15,
+          "h0": 18.6,
+          "h1": 21.55,
+          "skin": {
+            "m": "concrete",
+            "t": [
+              176,
+              177,
+              163
+            ],
+            "wear": 0.3
+          },
+          "out": 0
+        }
+      ],
+      "trims": [
+        {
+          "type": "pilaster",
+          "x0": 7.4,
+          "x1": 7.5,
+          "h0": -1.6,
+          "h1": 21.55,
+          "skin": {
+            "m": "concrete",
+            "t": [
+              192,
+              190,
+              173
+            ],
+            "wear": 0.22
+          },
+          "out": 0.04,
+          "style": "plain"
+        },
+        {
+          "type": "pilaster",
+          "x0": 10.15,
+          "x1": 10.4,
+          "h0": -1.6,
+          "h1": 21.55,
+          "skin": {
+            "m": "concrete",
+            "t": [
+              192,
+              190,
+              173
+            ],
+            "wear": 0.22
+          },
+          "out": 0.04,
+          "style": "plain"
+        },
+        {
+          "type": "pilaster",
+          "x0": 12.95,
+          "x1": 13.2,
+          "h0": -1.6,
+          "h1": 21.55,
+          "skin": {
+            "m": "concrete",
+            "t": [
+              192,
+              190,
+              173
+            ],
+            "wear": 0.22
+          },
+          "out": 0.04,
+          "style": "plain"
+        },
+        {
+          "type": "pilaster",
+          "x0": 16.75,
+          "x1": 17.0,
+          "h0": -1.6,
+          "h1": 21.55,
+          "skin": {
+            "m": "concrete",
+            "t": [
+              192,
+              190,
+              173
+            ],
+            "wear": 0.22
+          },
+          "out": 0.04,
+          "style": "plain"
+        },
+        {
+          "type": "pilaster",
+          "x0": 20.8,
+          "x1": 21.05,
+          "h0": -1.6,
+          "h1": 21.55,
+          "skin": {
+            "m": "concrete",
+            "t": [
+              192,
+              190,
+              173
+            ],
+            "wear": 0.22
+          },
+          "out": 0.04,
+          "style": "plain"
+        }
+      ],
+      "windows": [],
+      "balconies": [],
+      "ground": [],
+      "extras": []
+    }
+  ]
+}

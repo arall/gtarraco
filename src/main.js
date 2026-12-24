@@ -1,0 +1,603 @@
+import * as THREE from 'three';
+import { Ground, makeFar, makeKerbs, makeLines, makeSea, makeSky, makeTerrain } from './ground.js';
+import { makeBuildings, makeWalls } from './buildings.js';
+import { loadFacades } from './facades.js';
+import { Relief } from './relief.js';
+import { houseMaterial, stack } from './surfaces.js';
+import { makeFurniture } from './furniture.js';
+import { Finisher } from './finish.js';
+import { makeTrees } from './trees.js';
+import { makePaving } from './paving.js';
+import { makeMonuments, tidySquares } from './landmarks/monuments.js';
+import { levelSteps, makeCathedral } from './landmarks/cathedral.js';
+import { makeFont } from './landmarks/font.js';
+import { makeCoques } from './landmarks/coques.js';
+import { makeAugust, prepareAugust } from './landmarks/august.js';
+import { circusHead, clearCircus, digCircus } from './landmarks/circus_head.js';
+import { CATHEDRAL, porches } from './seu.js';
+import { loadAmphitheatre, makeAmphitheatre, own, prepare } from './landmarks/amphitheatre.js';
+import { createMaterials } from './fronts/materials.js';
+import { porchFloors } from './fronts/floors.js';
+import { loadBalco, makeBalco, ownThings, prepareBalco } from './landmarks/balco.js';
+import { loadFerrers, makeFerrers, prepareFerrers } from './landmarks/ferrers.js';
+import { loadPalmeres, makePalmeres, palmeresThings, preparePalmeres } from './landmarks/palmeres.js';
+import { Blocks } from './blocks.js';
+import { Bike } from './bike.js';
+import { failed, loaded, loading } from './progress.js';
+import { note, streetView } from './review.js';
+import { ALL, Sight } from './sight.js';
+import { Shade } from './shade.js';
+import { loadCars } from './street/cars.js';
+import { Crowd, loadWalks } from './street/crowd.js';
+import { Traffic, loadRoads } from './street/traffic.js';
+import { Walker, loadPeople } from './street/walker.js';
+
+const PLACES = [
+  { name: 'Balcó', x: 146, z: 288, to: [185, 330] },
+  { name: 'Rambla Nova', x: -204, z: 56, to: [-104, 122.5] },
+  { name: 'Plaça de la Font', x: 88, z: -58, to: [-20, -112] },
+  { name: 'Catedral', x: 279, z: -226, to: [292, -250] },
+  { name: 'Amfiteatre', x: 331, z: 160, to: [364, 218] },
+  { name: 'Castellers', x: -515, z: -151, to: [-541, -166.6] },
+  { name: 'Platja', x: 330, z: 345, to: [400, 330] },
+  { name: 'Carrer Major', x: 254, z: -196, to: [228, -154] },
+];
+
+const $ = (s) => document.querySelector(s);
+const small = matchMedia('(pointer: coarse)').matches;
+const quick = location.hash.includes('skip');
+
+const renderer = new THREE.WebGLRenderer({ canvas: $('#view'), antialias: true, powerPreference: 'high-performance' });
+renderer.setPixelRatio(Math.min(devicePixelRatio, small ? 1.25 : 1.75));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+
+const scene = new THREE.Scene();
+scene.fog = new THREE.Fog(0xc6cdd0, 120, 6500);
+const camera = new THREE.PerspectiveCamera(68, 1, 0.08, 16000);
+const sun = new THREE.Vector3(0.66, 0.5, 0.58).normalize();
+const light = new THREE.DirectionalLight(0xfff1de, 4.0);
+light.castShadow = true;
+light.shadow.mapSize.setScalar(small ? 1024 : 2048);
+Object.assign(light.shadow.camera, { left: -85, right: 85, top: 85, bottom: -85, near: 10, far: 500 });
+light.shadow.normalBias = 0.12;
+light.shadow.bias = -0.0004;
+scene.add(light, light.target, new THREE.HemisphereLight(0xbccfe6, 0xb8a68c, 2.25));
+
+async function texture(url, limit) {
+  const blob = await (await fetch(url)).blob();
+  let image = await createImageBitmap(blob, { colorSpaceConversion: 'none', premultiplyAlpha: 'none' });
+  if (image.width > limit) image = await createImageBitmap(image, { resizeWidth: limit, resizeHeight: Math.round(limit * image.height / image.width), resizeQuality: 'high' });
+  const t = new THREE.Texture(image);
+  t.flipY = false;
+  t.anisotropy = 8;
+  t.needsUpdate = true;
+  return t;
+}
+
+const base = import.meta.env.BASE_URL + 'city/';
+const file = (name, kind) => fetch(base + name).then((r) => { if (!r.ok) throw new Error(name); return r[kind](); });
+const limit = Math.min(renderer.capabilities.maxTextureSize, small ? 3072 : 8192);
+
+await loading('files');
+const photos = await loadFacades();
+const SOIL = ['asphalt', 'plaster', 'earth'];
+const [city, heights, houseHeights, farHeights, mask, orto, farPhoto, street, steps, soil, soilBumps, things, noTrees, yards] = await Promise.all([
+  photos?.city ?? file('city.json', 'json'), file('ground.bin', 'arrayBuffer'), file('ground_houses.bin', 'arrayBuffer'), file('far.bin', 'arrayBuffer'),
+  texture(base + 'ground.png', limit), texture(base + 'orto.jpg', limit), texture(base + 'far.jpg', limit),
+  file('street.json', 'json'), file('step.png', 'blob').then((b) => createImageBitmap(b, { colorSpaceConversion: 'none' })), stack(SOIL, 'c'), stack(SOIL, 'n'), file('furniture.json', 'json'), file('no_trees.json', 'json'), texture(base + 'yards_ground.png', limit),
+]).catch((e) => { failed('No s\'ha pogut carregar la ciutat'); throw e; });
+orto.colorSpace = farPhoto.colorSpace = THREE.SRGBColorSpace;
+// Bitmaps keep their first row on top: meshes with v pointing up need it turned over.
+const turned = (t) => { const c = t.clone(); c.repeat.y = -1; c.offset.y = 1; c.needsUpdate = true; return c; };
+const roofPhoto = turned(orto);
+
+await loading('ground');
+const ground = new Ground(city.grid, heights);
+ground.houses(houseHeights);
+ground.raise(steps);
+const arena = await loadAmphitheatre(base);
+prepare(arena, city, ground);
+// The survey took scaffolding, awnings and balcony plants for trees: scripts/false_trees.py lists them.
+const gone = new Set(noTrees.map(String));
+city.trees = city.trees.filter(([x, z]) => Math.hypot(x - 284, z + 238) > 17 && !gone.has(`${x},${z}`));
+const blocks = new Blocks(), circusGround = await file('circus.json', 'json');
+clearCircus(city, ground, circusGround, photos, things);
+const [balcoPlan, palmeresPlan, ferrersPlan] = await Promise.all([loadBalco(), loadPalmeres(), loadFerrers()]);
+prepareBalco(balcoPlan, city, ground, street);
+preparePalmeres(palmeresPlan, city, ground, street, balcoPlan, things);
+// The Roman walls. ?nowalls leaves them out; if they cannot be loaded the game goes on without them.
+const [walls, wallsPlan] = location.search.includes('nowalls') ? [] : await import('./landmarks/walls.js').then(async (m) => [m, await m.loadWalls()]).catch((e) => (console.error('no Roman walls', e), []));
+if (walls) walls.prepareWalls(wallsPlan, city, ground, things, photos);
+prepareFerrers(ferrersPlan, ground, things);
+prepareAugust(city);
+const surveys = await Promise.all(['rambla', 'rambla_east', 'rambla_west', 'part_alta', 'yards', 'font', 'nau', 'rambla_vella', 'side_streets', 'verdaguer', 'coques', 'august'].map((n) => file(`${n}.json`, 'json'))).then((l) => [...l, balcoPlan, palmeresPlan, ferrersPlan]);
+levelSteps(ground, surveys, things, city);
+const paving = await makePaving(surveys, ground, [...(porchFloors(photos?.relief?.fronts, city, ground) ?? []), ...palmeresPlan.site.cuts]);
+city.trees = paving.userData.plant(city.trees);
+const allThings = tidySquares(city, things);
+const terrain = makeTerrain(ground, orto, mask, soil, soilBumps, yards);
+digCircus(terrain, ground, circusGround);
+await loading('trees');
+const trees = makeTrees(city, ground, mask);
+trees.name = 'trees';
+const skip = new Set([CATHEDRAL]);
+for (const b of city.buildings) if (own(b.id)) skip.add(b.id);
+await loading('houses');
+ground.plain = true;   // the houses by the great steps were measured from the old ground
+const relief = photos?.relief && new Relief(photos.relief, import.meta.env.BASE_URL + 'local/relief/');
+if (relief) relief.fronts.ground = ground;
+const buildings = makeBuildings(city, ground, roofPhoto, blocks, skip, photos, relief);
+const stone = await houseMaterial();
+if (relief) {
+  const porch = porches(city, ground, blocks, stone, relief);
+  if (porch) scene.add(porch);
+  await loading('fronts');
+  scene.add(await relief.build());
+  relief.fronts.begun = relief.fronts.ahead(PLACES[1].x, PLACES[1].z);
+}
+if (photos) {
+  await loading('photos');
+  scene.add(await photos.build());
+  $('#credit').append(photos.open ? ' · Façanes: mesurades a les imatges 3D Carrers de l\'ICGC' : ' · Façanes: © ICGC, CC BY-NC-ND 4.0');
+}
+ground.plain = false;
+buildings.userData.porches.teach();
+await loading('rest');
+scene.add(makeSky(sun), terrain, makeFar(city.far, farHeights, turned(farPhoto), ground), makeSea(ground, sun),
+  buildings, makeWalls(city, ground, blocks, buildings.userData.walls),
+  trees);
+
+const amphitheatre = makeAmphitheatre(arena, ground, blocks, terrain, relief?.fronts?.materials ?? await createMaterials());
+scene.add(amphitheatre);
+
+for (const [x, z, h] of city.trees) {
+  const r = 0.12 + h * 0.008, top = ground.at(x, z) + 3;
+  blocks.add([x - r, z - r], [x + r, z + r], top);
+  blocks.add([x - r, z + r], [x + r, z - r], top);
+}
+
+const circus = circusHead(ground, blocks, relief?.fronts.materials ?? await createMaterials());
+scene.add(circus);
+const cathedral = await makeCathedral(city, ground, blocks, relief?.fronts.materials ?? await createMaterials(), base);
+scene.add(cathedral);
+const balco = makeBalco(balcoPlan, ground, blocks, terrain, relief?.fronts.materials ?? await createMaterials());
+scene.add(balco);
+const palmeres = makePalmeres(palmeresPlan, ground, blocks, terrain, relief?.fronts.materials ?? await createMaterials());
+scene.add(palmeres);
+const ferrers = makeFerrers(ferrersPlan, ground, blocks, terrain, relief?.fronts.materials ?? await createMaterials());
+scene.add(ferrers);
+const oldWalls = walls?.makeOldWalls(wallsPlan, ground, blocks, terrain, relief?.fronts.materials ?? await createMaterials());
+if (oldWalls) scene.add(oldWalls);
+
+const font = makeFont(ground, blocks, relief?.fronts.materials ?? await createMaterials());
+scene.add(font);
+scene.add(makeCoques(ground, blocks, relief?.fronts.materials ?? await createMaterials()));
+const august = makeAugust(ground, blocks, relief?.fronts.materials ?? await createMaterials());        // the garden at Pau Casals
+scene.add(august);
+
+const furniture = makeFurniture(paving.userData.shift([...ownThings(balcoPlan, allThings), ...palmeresThings()]), ground, blocks);
+scene.add(furniture);
+const monuments = await makeMonuments(ground, blocks);
+scene.add(monuments);
+
+// The stretches whose ground is the real one: the old one stays out of them.
+const [oldKerbs, oldLines] = [makeKerbs(street, ground, terrain.userData.material), makeLines(city, ground, street)];
+paving.userData.clear(terrain, true);
+for (const old of [oldKerbs, oldLines, ...trees.userData.pits]) paving.userData.clear(old);
+scene.add(paving, oldKerbs, oldLines);
+for (const p of paving.userData.walls) p.slice(1).forEach((q, i) => blocks.add(p[i], q, ground.at(...q) + 0.5));
+for (const [x, z] of paving.userData.cubes) for (const e of [0.2, -0.2]) blocks.add([x - 0.2, z - e], [x + 0.2, z + e], ground.at(x, z) + 0.6);
+
+const bike = new Bike(), [cars, wardrobe, walks, roads] = await Promise.all([loadCars(ground, blocks), loadPeople(), loadWalks(), loadRoads()]), crowd = new Crowd(ground, blocks, wardrobe, walks);
+// ?notraffic leaves the moving cars out.
+const traffic = location.search.includes('notraffic') ? null : new Traffic(ground, cars, roads);
+if (traffic) { traffic.meet(crowd); crowd.traffic = traffic; }
+crowd.seats = furniture.userData.seats;
+/** Out of walls and of moving cars. */
+const push = (p, r, y) => { const wall = blocks.push(p, r, y); return traffic?.push(p, r) || wall; };
+const walker = new Walker({ sex: 'man', age: 32, hair: 'short', top: 'tee', low: 'jeans', bag: '', skin: 0xc08a68, hairs: 0x2a1d15, tops: 0x2f4a5c, lows: 0x3a5678, shoes: 0xe4e0d6, bags: 0, second: 0 });
+walker.group.visible = false;
+// All that moves: its shadows are drawn every frame. `mine` is what the player moves.
+const actors = new THREE.Group(), mine = new THREE.Group();
+mine.add(bike.group, walker.group); actors.add(mine, crowd.group); if (traffic) actors.add(traffic.group);
+scene.add(actors, cars.group);
+
+// Nothing but the bike and the camera moves: all places are worked out once.
+scene.updateMatrixWorld(true);
+scene.matrixWorldAutoUpdate = false;
+const sight = new Sight();
+sight.wall(city, ground, relief, new Set([...skip, ...city.buildings.filter((b) => buildings.userData.porches.through(b.id)).map((b) => b.id)]));
+scene.traverse((o) => { if (o.isLight) o.layers.enableAll(); else o.layers.enable(ALL); });
+for (const o of scene.children) if (o !== actors) sight.add(o);
+if (relief) relief.mirrors = (x, z) => sight.mirror(x, z);
+paving.userData.changed = (come, gone) => { if (gone) sight.drop(gone); if (come) sight.add(come); };
+const shade = new Shade(renderer, scene, light, sun, actors);
+cars.changed = () => shade.soon();
+if (relief) relief.changed = relief.fronts.changed = (come, gone, distant) => { if (gone) sight.drop(gone); if (come) { sight.add(come); if (!distant) shade.soon(); } };
+
+// ---------------------------------------------------------------- riding
+const me = { mode: 'bike', stamp: 0, x: 0, z: 0, y: 0, yaw: 0, v: 0, steer: 0, pitch: 0, lean: 0, rolled: 0, pedal: 0 };
+const keys = new Set();
+const look = { yaw: 0, pitch: 0, held: false };
+const touch = { on: false, x: 0 };
+let third = false, intro = quick ? 1 : 0;
+
+const fly = { on: false, y: 0, rise: 0, vx: 0, vy: 0, vz: 0 };
+
+function put(x, z, yaw) {
+  if (fly.on) fly.y += ground.top(x, z) - ground.top(me.x, me.z);   // as high over the new place as over the old one
+  Object.assign(me, { x, z, yaw, v: 0, steer: 0, lean: 0, y: ground.top(x, z) });
+  look.yaw = look.pitch = 0;
+}
+
+function go(place) {
+  put(place.x, place.z, Math.atan2(-(place.to[0] - place.x), -(place.to[1] - place.z)));
+}
+
+/** Down from the bike, into a car, out of it. */
+let car = null;
+function change() {
+  if (me.mode === 'foot') {
+    const c = cars.nearest(me.x, me.z), b = bike.group.position;
+    if (Math.hypot(b.x - me.x, b.z - me.z) < 2 && (!c || Math.hypot(c.x - me.x, c.z - me.z) > 2.4)) { put(b.x, b.z, bike.group.rotation.y); me.mode = 'bike'; } else if (c) {
+      car = cars.take(c); mine.add(car.group); put(c.x, c.z, c.yaw); me.mode = 'car';
+    } else return;
+    walker.group.visible = false;
+  } else {
+    if (Math.abs(me.v) > 2.5) return;
+    const wide = me.mode === 'car' ? car.kind.W / 2 + 0.45 : 0.6, yaw = me.yaw, s = Math.sin(yaw), c = Math.cos(yaw);
+    // on the left as one does, or on the right where a wall is
+    const side = [-1, 1].find((q) => blocks.free(me.x, me.z, me.x + q * c * (wide + 0.3), me.z - q * s * (wide + 0.3), me.y + 0.5) === 1) ?? -1;
+    if (me.mode === 'car') { cars.leave(Object.assign(car, { x: me.x, z: me.z, yaw })); car = null; }
+    put(me.x + side * c * wide, me.z - side * s * wide, yaw);
+    me.mode = 'foot'; walker.group.visible = true;
+  }
+}
+
+function callBike() {
+  if (me.mode !== 'foot') return;
+  const x = me.x + Math.cos(me.yaw) * 0.9, z = me.z - Math.sin(me.yaw) * 0.9;
+  bike.group.position.set(x, ground.top(x, z), z); bike.group.rotation.set(0, me.yaw, 0, 'YXZ');
+}
+
+function rescue() {
+  let best = null;
+  for (const r of city.roads) for (let i = 0; i + 1 < r.p.length; i++) {
+    const [a, b] = [r.p[i], r.p[i + 1]], x = (a[0] + b[0]) / 2, z = (a[1] + b[1]) / 2, d = Math.hypot(x - me.x, z - me.z);
+    if (ground.inside(x, z, 20) && r.k !== 'motorway' && (!best || d < best.d)) best = { d, x, z, yaw: Math.atan2(a[0] - b[0], a[1] - b[1]) };
+  }
+  put(best.x, best.z, best.yaw);
+}
+
+const down = (...codes) => codes.some((c) => keys.has(c));
+
+function ride(dt) {
+  const pedalling = down('KeyW', 'ArrowUp') || touch.on, braking = down('KeyS', 'ArrowDown');
+  const want = (down('KeyA', 'ArrowLeft') ? 1 : 0) - (down('KeyD', 'ArrowRight') ? 1 : 0) - (touch.on ? touch.x : 0);
+  const fx = -Math.sin(me.yaw), fz = -Math.cos(me.yaw);
+  const slope = (ground.at(me.x + fx * 0.8, me.z + fz * 0.8) - ground.at(me.x - fx * 0.8, me.z - fz * 0.8)) / 1.6;
+  const power = down('ShiftLeft', 'ShiftRight') ? 1000 : 520;
+  let a = -9.81 * Math.max(-0.35, Math.min(0.35, slope)) * 0.8 - 0.0042 * me.v * Math.abs(me.v) - 0.12 * Math.sign(me.v) * Math.min(1, Math.abs(me.v) * 4);
+  if (pedalling) a += Math.min(3.4, power / 88 / Math.max(me.v, 0.5));
+  if (braking) a += me.v > 0.15 ? -6 : -1.2;
+  else if (!pedalling && Math.abs(me.v) < 0.35) { a = 0; me.v = 0; }
+  me.v = Math.max(braking ? -1.4 : pedalling ? 0.3 : -0.5, Math.min(18, me.v + a * dt));
+
+  const most = 0.62 / (1 + (me.v / 4.2) ** 2 * 0.9);
+  me.steer += (want * most - me.steer) * Math.min(1, dt * 6);
+  const turn = me.v * Math.tan(me.steer) / 1.05;
+  me.yaw += turn * dt;
+  me.lean += (Math.atan(me.v * turn / 9.81) - me.lean) * Math.min(1, dt * 7);
+
+  const steps = Math.max(1, Math.ceil(Math.abs(me.v) * dt / 0.25));
+  for (let i = 0; i < steps; i++) {
+    const p = { x: me.x - Math.sin(me.yaw) * me.v * dt / steps, z: me.z - Math.cos(me.yaw) * me.v * dt / steps };
+    if (!ground.inside(p.x, p.z, 12) || ground.at(p.x, p.z) < -0.25) { me.v = 0; break; }
+    const hit = push(p, 0.5, ground.at(p.x, p.z));
+    if (hit) {
+      const into = -(Math.sin(me.yaw) * hit.x + Math.cos(me.yaw) * hit.z);
+      if (into * me.v < 0) me.v *= Math.max(0, 1 + into * Math.sign(me.v) * 0.35);
+    }
+    me.x = p.x; me.z = p.z;
+  }
+  me.rolled += me.v * dt;
+  if (pedalling) me.pedal += Math.max(me.v, 1) / 5.2 * 2 * Math.PI * dt * 0.75;
+
+  const y = ground.top(me.x, me.z);
+  me.y += (y - me.y) * Math.min(1, dt * 22);
+  me.pitch += (Math.atan(slope) - me.pitch) * Math.min(1, dt * 8);
+}
+
+function walk(dt) {
+  const on = (down('KeyW', 'ArrowUp') || touch.on ? 1 : 0) - (down('KeyS', 'ArrowDown') ? 1 : 0), side = (down('KeyD', 'ArrowRight') ? 1 : 0) - (down('KeyA', 'ArrowLeft') ? 1 : 0) + (touch.on ? touch.x : 0);
+  const goes = on || side, want = goes ? (down('ShiftLeft', 'ShiftRight') ? 5.2 : 1.55) : 0;
+  me.v += (want - me.v) * Math.min(1, dt * 8);
+  if (!goes && me.v < 0.05) me.v = 0;
+  if (goes) {   // towards where one looks; the eye stays, the body turns
+    const turn = Math.atan2(Math.sin(look.yaw - Math.atan2(side, on)), Math.cos(look.yaw - Math.atan2(side, on))) * Math.min(1, dt * 10);
+    me.yaw += turn; look.yaw -= turn;
+  }
+  const p = { x: me.x - Math.sin(me.yaw) * me.v * dt, z: me.z - Math.cos(me.yaw) * me.v * dt };
+  if (ground.inside(p.x, p.z, 12) && ground.at(p.x, p.z) > -0.25) { push(p, 0.28, ground.at(p.x, p.z)); me.x = p.x; me.z = p.z; }
+  me.y += (ground.top(me.x, me.z) - me.y) * Math.min(1, dt * 18);
+}
+
+function drive(dt) {
+  const gas = down('KeyW', 'ArrowUp') || touch.on, back = down('KeyS', 'ArrowDown'), hand = down('Space'), k = car.kind;
+  const want = (down('KeyA', 'ArrowLeft') ? 1 : 0) - (down('KeyD', 'ArrowRight') ? 1 : 0) - (touch.on ? touch.x : 0);
+  // an ordinary car of 1200 kg and 75 kW: grip, power, drag of the air, rolling, slope
+  let a = -9.81 * Math.sin(car.pitch) - 0.00036 * me.v * Math.abs(me.v) - 0.18 * Math.sign(me.v) * Math.min(1, Math.abs(me.v) * 3);
+  if (gas) a += me.v < -0.3 ? 8 : Math.min(3.6, 54 / Math.max(me.v, 1));
+  if (back) a -= me.v > 0.3 ? 8 : Math.min(2.6, 30 / Math.max(-me.v, 1));
+  if (hand) a -= Math.sign(me.v) * 6;
+  if (!gas && !back && Math.abs(me.v) < 0.3) { a = 0; me.v = 0; }
+  me.v = Math.max(-7, Math.min(48, me.v + a * dt));
+  const most = Math.min(0.6, Math.atan(k.base * 7.5 / Math.max(1, me.v * me.v)));   // no more than the tyres hold
+  me.steer += Math.max(-dt * 1.8, Math.min(dt * 1.8, want * most - me.steer));
+  // it turns about the rear axle
+  const rear = k.axles[1] - k.L / 2, steps = Math.max(1, Math.ceil(Math.abs(me.v) * dt / 0.3)), t = dt / steps;
+  for (let i = 0; i < steps; i++) {
+    const x = me.x + Math.sin(me.yaw) * rear - Math.sin(me.yaw) * me.v * t, z = me.z + Math.cos(me.yaw) * rear - Math.cos(me.yaw) * me.v * t;
+    me.yaw += me.v * Math.tan(me.steer) / k.base * t;
+    const p = { x: x - Math.sin(me.yaw) * rear, z: z - Math.cos(me.yaw) * rear };
+    if (!ground.inside(p.x, p.z, 14) || ground.at(p.x, p.z) < -0.25) { me.v = 0; break; }
+    const r = k.W / 2, y = ground.at(p.x, p.z);
+    for (const o of [-(k.L / 2 - r), 0, k.L / 2 - r]) {
+      const ox = Math.sin(me.yaw) * o, oz = Math.cos(me.yaw) * o, q = { x: p.x + ox, z: p.z + oz }, hit = push(q, r, y);
+      if (!hit) continue;
+      const mx = q.x - ox - p.x, mz = q.z - oz - p.z, into = -(Math.sin(me.yaw) * hit.x + Math.cos(me.yaw) * hit.z);
+      p.x += mx; p.z += mz;
+      me.yaw += (mx * Math.cos(me.yaw) - mz * Math.sin(me.yaw)) * o / (k.L * k.L) * 2;   // a knock at one end turns it
+      if (into * me.v < 0) me.v *= Math.max(-0.15, 1 - 1.15 * Math.abs(into));
+    }
+    me.x = p.x; me.z = p.z;
+  }
+  me.rolled += me.v * dt;
+  Object.assign(car, { x: me.x, z: me.z, yaw: me.yaw });
+  const was = { y: car.y, pitch: car.pitch, roll: car.roll }, ease = Math.min(1, dt * 14);
+  cars.stand(car);
+  for (const n of ['y', 'pitch', 'roll']) car[n] = was[n] + (car[n] - was[n]) * ease;
+  me.y = car.y;
+}
+
+/** Puts what the player moves in its place. */
+function pose(dt) {
+  mine.visible = !fly.on; me.stamp++;
+  if (me.mode === 'bike') {
+    bike.group.position.set(me.x, me.y, me.z); bike.group.rotation.set(me.pitch, me.yaw, 0, 'YXZ'); bike.group.updateMatrixWorld(true);
+    bike.pose(me.rolled, me.pedal, me.steer, me.lean);
+  } else if (me.mode === 'foot') {
+    walker.group.position.set(me.x, me.y, me.z); walker.group.rotation.y = me.yaw; walker.move(me.v, dt);
+    walker.group.visible = third || intro < 1;
+  } else {
+    car.group.position.set(me.x, car.y, me.z); car.group.rotation.set(car.pitch, me.yaw, car.roll, 'YXZ');
+    for (const { hub, w, q, front } of car.wheels) { if (front) hub.rotation.y = me.steer; w.rotation.set((q < 0 ? 1 : -1) * me.rolled / car.kind.radius, q < 0 ? Math.PI : 0, 0, 'YXZ'); }
+  }
+  bike.firstPerson(me.mode === 'bike' && !third && intro >= 1 && !fly.on); bike.rider(me.mode === 'bike');
+  actors.updateMatrixWorld(true);
+}
+
+// ---------------------------------------------------------------- flying, to look at roofs and to get about; walls do not stop it
+function inHouse(x, z) {
+  return city.buildings.some(({ gone, r: [r] }) => {
+    let within = false;
+    if (!gone) for (let i = 0, j = r.length - 2; i < r.length; j = i, i += 2) if ((r[i + 1] > z) !== (r[j + 1] > z) && x < (r[j] - r[i]) * (z - r[i + 1]) / (r[j + 1] - r[i + 1]) + r[i]) within = !within;
+    return within;
+  });
+}
+
+function takeOff() {
+  Object.assign(fly, { on: true, y: camera.position.y, rise: 30, vx: 0, vy: 0, vz: 0 });
+  Object.assign(me, { yaw: me.yaw + look.yaw, v: 0, steer: 0, lean: 0 });
+  look.yaw = 0; look.pitch = Math.min(look.pitch, -0.45); intro = 1;
+}
+
+function land() {
+  const yaw = me.yaw;
+  fly.on = false;
+  if (inHouse(me.x, me.z) || !ground.inside(me.x, me.z, 12) || ground.at(me.x, me.z) < -0.25) rescue();
+  put(me.x, me.z, yaw);
+}
+
+function soar(dt) {
+  me.yaw += ((down('ArrowLeft') ? 1 : 0) - (down('ArrowRight') ? 1 : 0)) * 1.6 * dt;
+  const on = (down('KeyW', 'ArrowUp') ? 1 : 0) - (down('KeyS', 'ArrowDown') ? 1 : 0), side = (down('KeyD') ? 1 : 0) - (down('KeyA') ? 1 : 0), up = (down('KeyE', 'Space') ? 1 : 0) - (down('KeyQ') ? 1 : 0);
+  if (up) fly.rise = 0;
+  // The higher, the faster: slow beside a roof, quick over the town.
+  const speed = Math.min(160, 7 + 0.55 * (fly.y - me.y)) * (down('ShiftLeft', 'ShiftRight') ? 3 : 1) / Math.max(1, Math.hypot(on, side)), s = Math.sin(me.yaw), c = Math.cos(me.yaw), k = Math.min(1, dt * 6);
+  fly.vx += ((-s * on + c * side) * speed - fly.vx) * k;
+  fly.vz += ((-c * on - s * side) * speed - fly.vz) * k;
+  fly.vy += ((up ? up * speed * 0.7 : Math.min(18, fly.rise * 2)) - fly.vy) * k;
+  fly.rise = Math.max(0, fly.rise - Math.max(0, fly.vy) * dt);
+  if (ground.inside(me.x + fly.vx * dt, me.z, 12)) me.x += fly.vx * dt;
+  if (ground.inside(me.x, me.z + fly.vz * dt, 12)) me.z += fly.vz * dt;
+  me.y = Math.max(0, ground.top(me.x, me.z));
+  fly.y = Math.min(900, Math.max(me.y + 1.6, fly.y + fly.vy * dt));
+}
+
+// ---------------------------------------------------------------- camera
+const eye = new THREE.Vector3(), aim = new THREE.Vector3(), chase = new THREE.Vector3();
+function film(dt) {
+  if (fly.on) {
+    camera.position.set(me.x, fly.y, me.z);
+    camera.rotation.set(look.pitch, me.yaw, 0, 'YXZ');
+    return;
+  }
+  if (me.mode !== 'foot' && !look.held && Math.abs(me.v) > 1) { look.yaw *= Math.exp(-dt * 1.2); look.pitch *= Math.exp(-dt * 1.2); }
+  const yaw = me.yaw + look.yaw;
+  if (third) {
+    const p = 0.16 - look.pitch * 0.8, r = { bike: 4.6, foot: 3.4, car: 6.6 }[me.mode];
+    chase.set(me.x + Math.sin(yaw) * Math.cos(p) * r, 0, me.z + Math.cos(yaw) * Math.cos(p) * r);
+    const f = Math.max(0.12, blocks.free(me.x, me.z, chase.x, chase.z, me.y + 1.8) - 0.06);
+    eye.set(me.x + (chase.x - me.x) * f, me.y + 1.45 + Math.sin(p) * r * f, me.z + (chase.z - me.z) * f);
+    eye.y = Math.max(eye.y, ground.at(eye.x, eye.z) + 0.4);
+    aim.set(me.x - Math.sin(yaw), me.y + 1.5, me.z - Math.cos(yaw));
+  } else if (me.mode !== 'bike') {
+    if (me.mode === 'car') car.group.localToWorld(eye.set(-0.36, car.kind.H * 0.8, 0.1)); else eye.set(me.x, me.y + 1.64, me.z);
+    const p = look.pitch + (me.mode === 'car' ? car.pitch - 0.04 : 0);
+    aim.set(eye.x - Math.sin(yaw) * Math.cos(p), eye.y + Math.sin(p), eye.z - Math.cos(yaw) * Math.cos(p));
+  } else {
+    bike.lean.updateMatrixWorld(true);
+    bike.lean.localToWorld(eye.set(0, 1.68, 0.5));
+    const p = me.pitch * 0.75 - 0.27 + look.pitch;
+    aim.set(eye.x - Math.sin(yaw) * Math.cos(p), eye.y + Math.sin(p), eye.z - Math.cos(yaw) * Math.cos(p));
+  }
+  camera.up.set(0, 1, 0);
+  if (intro < 1) {
+    intro = Math.min(1, intro + dt / 6);
+    const s = 1 - intro * intro * (3 - 2 * intro);
+    const h = s ** 2 * 620, back = s * 560;
+    eye.x += Math.sin(yaw + s * 0.9) * back; eye.z += Math.cos(yaw + s * 0.9) * back; eye.y += h;
+    eye.y = Math.max(eye.y, ground.at(eye.x, eye.z) + 30 * Math.min(1, s * 8));
+  }
+  camera.position.copy(eye);
+  camera.lookAt(aim);
+  if (!third && me.mode === 'bike') camera.rotateZ(me.lean * 0.55);
+}
+
+// ---------------------------------------------------------------- screen
+const map = $('#map').getContext('2d');
+const chart = document.createElement('canvas');
+{
+  chart.width = 1250; chart.height = 950;
+  const c = chart.getContext('2d');
+  c.drawImage(orto.image, 0, 0, 1250, 950);
+  c.fillStyle = '#0005'; c.fillRect(0, 0, 1250, 950);
+  c.lineCap = c.lineJoin = 'round'; c.strokeStyle = '#fff'; c.globalAlpha = 0.85;
+  for (const s of city.streets) { c.lineWidth = 1.4; c.beginPath(); s.p.forEach(([x, z], i) => c[i ? 'lineTo' : 'moveTo']((x - ground.x0) / 2, (z - ground.z0) / 2)); c.stroke(); }
+}
+let tick = 0;
+function hud() {
+  if (tick++ % 6) return;
+  $('#speed span').textContent = Math.round(fly.on ? fly.y - me.y : Math.abs(me.v) * 3.6);
+  $('#speed small').textContent = fly.on ? 'm d\'alçada' : 'km/h';
+  map.setTransform(1, 0, 0, 1, 0, 0);
+  map.fillStyle = '#23506b'; map.fillRect(0, 0, 340, 340);
+  map.translate(170, 170); map.scale(2.2, 2.2); map.rotate(me.yaw);
+  map.drawImage(chart, -(me.x - ground.x0) / 2, -(me.z - ground.z0) / 2);
+  map.setTransform(1, 0, 0, 1, 170, 170);
+  map.fillStyle = '#e8392f'; map.strokeStyle = '#fff'; map.lineWidth = 3;
+  map.beginPath(); map.moveTo(0, -14); map.lineTo(10, 11); map.lineTo(0, 5); map.lineTo(-10, 11); map.closePath(); map.fill(); map.stroke();
+  let best = 14, name = '';
+  for (const s of city.streets) for (let i = 0; i + 1 < s.p.length; i++) {
+    const [ax, az] = s.p[i], dx = s.p[i + 1][0] - ax, dz = s.p[i + 1][1] - az;
+    const t = Math.min(1, Math.max(0, ((me.x - ax) * dx + (me.z - az) * dz) / (dx * dx + dz * dz || 1)));
+    const d = Math.hypot(me.x - ax - dx * t, me.z - az - dz * t);
+    if (d < best) { best = d; name = s.n; }
+  }
+  $('#street').textContent = name;
+}
+
+PLACES.forEach((p, i) => {
+  const b = document.createElement('button');
+  b.textContent = `${i + 1} ${p.name}`;
+  b.onclick = () => { go(p); intro = 1; b.blur(); };
+  $('#places').append(b);
+});
+
+addEventListener('keydown', (e) => {
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  if (/^(Arrow|Space)/.test(e.code)) e.preventDefault();
+  if (e.repeat) return;
+  keys.add(e.code);
+  if (e.code === 'KeyC') third = !third;
+  if (e.code === 'KeyE' && !fly.on && intro >= 1) { if (me.mode === 'bike') third = true; change(); }
+  if (e.code === 'KeyB' && !fly.on) callBike();
+  if (e.code === 'KeyR') rescue();
+  if (e.code === 'KeyF') { if (fly.on) land(); else takeOff(); }
+  const seen = { x: me.x, z: me.z, yaw: me.yaw + look.yaw, pitch: look.pitch, ...(fly.on && { height: fly.y - me.y }) };
+  if (e.code === 'KeyG') open(streetView(seen), 'streetview');
+  if (e.code === 'KeyN' && (import.meta.env.DEV || import.meta.env.VITE_REPO)) {
+    finisher.render();
+    const picture = renderer.domElement.toDataURL('image/jpeg', 0.85), street = $('#street').textContent;
+    keys.clear();
+    note({ ...seen, street }, picture).then((line) => { if (line) { $('#note').textContent = line; setTimeout(() => { $('#note').textContent = ''; }, 2500); } });
+  }
+  const n = /^Digit(\d)$/.exec(e.code);
+  if (n && PLACES[n[1] - 1]) { go(PLACES[n[1] - 1]); intro = 1; }
+});
+addEventListener('keyup', (e) => keys.delete(e.code));
+addEventListener('blur', () => { keys.clear(); touch.on = look.held = false; });
+const view = $('#view');
+view.addEventListener('pointerdown', (e) => {
+  view.setPointerCapture(e.pointerId);
+  if (e.pointerType === 'touch') { touch.on = true; touch.x = (e.clientX / innerWidth - 0.5) * 2; } else look.held = true;
+});
+view.addEventListener('pointermove', (e) => {
+  if (e.pointerType === 'touch') { touch.x = (e.clientX / innerWidth - 0.5) * 2; return; }
+  if (!look.held) return;
+  if (fly.on) {
+    me.yaw -= e.movementX * 0.004;
+    look.pitch = Math.max(-1.55, Math.min(1.2, look.pitch - e.movementY * 0.004));
+    return;
+  }
+  look.yaw -= e.movementX * 0.004;
+  if (me.mode !== 'foot') look.yaw = Math.max(-2.6, Math.min(2.6, look.yaw));
+  look.pitch = Math.max(-0.9, Math.min(0.9, look.pitch - e.movementY * 0.003));
+});
+for (const n of ['pointerup', 'pointercancel']) view.addEventListener(n, () => { touch.on = look.held = false; });
+
+const finisher = new Finisher(renderer, scene, camera);
+function resize() {
+  renderer.setSize(innerWidth, innerHeight, false);
+  finisher.resize(innerWidth, innerHeight);
+  camera.aspect = innerWidth / innerHeight;
+  camera.fov = camera.aspect < 1 ? 82 : 68;
+  camera.updateProjectionMatrix();
+}
+addEventListener('resize', resize);
+resize();
+go(PLACES[1]);
+
+const heading = new THREE.Vector3();
+finisher.before = (fresh) => { sight.update(camera); shade.update(me, heading, fresh); };
+function frame(dt) {
+  if (fly.on) soar(dt); else if (intro >= 1) ({ bike: ride, foot: walk, car: drive })[me.mode](dt);
+  pose(dt);
+  const player = { x: me.x, z: me.z, yaw: me.yaw, v: fly.on ? 0 : me.v, ...{ bike: { long: 0.9, wide: 0.35 }, foot: { long: 0.25, wide: 0.3 }, car: { long: (car?.kind.L ?? 4) / 2, wide: (car?.kind.W ?? 2) / 2 } }[me.mode] };
+  crowd.update(dt, player, camera);
+  if (traffic) {
+    const still = cars.all.filter((c) => c.left).map((c) => ({ x: c.x, z: c.z, yaw: c.yaw, v: 0, long: cars.kinds[c.name].L / 2, wide: cars.kinds[c.name].W / 2 }));
+    if (me.mode !== 'bike') still.push({ x: bike.group.position.x, z: bike.group.position.z, yaw: bike.group.rotation.y, v: 0, long: 0.9, wide: 0.3 });
+    traffic.update(dt, [fly.on ? { ...player, long: -9, wide: -9 } : player, ...still], crowd.all.filter((o) => o.walker.group.visible), camera);
+  }
+  cars.update(me.x, me.z);
+  film(dt);
+  buildings.userData.update(camera);
+  photos?.update(me.x, me.z, renderer);
+  trees.userData.update(camera);
+  furniture.userData.update(camera);
+  monuments.userData.update(camera);
+  amphitheatre.userData.update(camera);
+  paving.userData.update(camera);
+  if (circus.userData.update(camera)) shade.soon();
+  oldWalls?.userData.update(camera);
+  cathedral.userData.update(camera);
+  if (balco.userData.update(camera)) shade.soon();
+  palmeres.userData.update(camera);
+  august.userData.update(camera);
+  ferrers.userData.update(camera);
+  if (font.userData.update(camera)) shade.soon();
+  camera.getWorldDirection(heading);
+  if (relief && !relief.update(me.x, me.z)) relief.reflect(renderer, scene, me.x, me.y, me.z);
+  finisher.render(false);
+  hud();
+}
+
+// What is drawn for the first time is slow: the mirrors of the panes and the parts of the cathedral are drawn once before the ride.
+await relief?.fronts.ready();
+frame(0);
+relief?.reflect(renderer, scene, me.x, me.y, me.z);
+cathedral.userData.warm(renderer);
+let last = performance.now();
+renderer.setAnimationLoop((now) => {
+  const dt = Math.min(0.05, (now - last) / 1000);
+  last = now;
+  frame(dt);
+});
+loaded();
+$('#loading').classList.add('gone');
+if (import.meta.env.DEV) window.game = { sight, shade, relief, paving, finisher, scene, city, places: PLACES, cars, crowd, traffic, change, me, fly, look, keys, go: (i) => go(PLACES[i]), put, blocks, ground, camera, renderer, third: (on) => { third = on; } };

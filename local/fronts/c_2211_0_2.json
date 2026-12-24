@@ -1,0 +1,392 @@
+{
+ "wall": "c_2211_0_2",
+ "note": "Institut Catala d'Arqueologia Classica, once the old bus garage of the square: orange render over a foot of golden stone, small square windows with green frames in a row under the eaves. The old stone gate with its cornice. Behind a smear beside the gate plain wall is guessed.",
+ "sections": [
+  {
+   "x0": 0.0,
+   "x1": 11.87,
+   "top": 9.51,
+   "skin": {
+    "m": "stucco_smooth",
+    "t": [
+     206,
+     146,
+     120
+    ],
+    "wear": 0.35
+   },
+   "bands": [
+    {
+     "x0": 0.0,
+     "x1": 11.87,
+     "h0": -1.5,
+     "h1": 1.6,
+     "skin": {
+      "m": "ashlar",
+      "t": [
+       196,
+       166,
+       126
+      ],
+      "wear": 0.55
+     },
+     "out": 0.03
+    },
+    {
+     "x0": 2.72,
+     "x1": 8.02,
+     "h0": -1.5,
+     "h1": 4.2,
+     "skin": {
+      "m": "ashlar",
+      "t": [
+       196,
+       166,
+       126
+      ],
+      "wear": 0.55
+     },
+     "out": 0.1
+    }
+   ],
+   "trims": [
+    {
+     "type": "cornice",
+     "x0": 0.0,
+     "x1": 11.87,
+     "h0": 8.76,
+     "h1": 9.51,
+     "out": 0.32,
+     "skin": {
+      "m": "stucco_old",
+      "t": [
+       196,
+       178,
+       152
+      ],
+      "wear": 0.6
+     },
+     "style": "moulded"
+    },
+    {
+     "type": "cornice",
+     "x0": 2.47,
+     "x1": 8.27,
+     "h0": 4.2,
+     "h1": 4.55,
+     "out": 0.3,
+     "skin": {
+      "m": "ashlar",
+      "t": [
+       196,
+       166,
+       126
+      ],
+      "wear": 0.55
+     },
+     "style": "moulded"
+    },
+    {
+     "type": "voussoirs",
+     "x0": 4.27,
+     "x1": 6.52,
+     "h0": 0,
+     "h1": 3.3,
+     "n": 9,
+     "key": 0.06,
+     "out": 0.04,
+     "head": "segment",
+     "w": 0.55,
+     "skin": {
+      "m": "ashlar",
+      "t": [
+       196,
+       166,
+       126
+      ],
+      "wear": 0.55
+     }
+    }
+   ],
+   "windows": [
+    {
+     "x0": 9.37,
+     "x1": 10.52,
+     "h0": 6.4,
+     "h1": 7.6,
+     "head": "flat",
+     "depth": 0.28,
+     "frame": {
+      "skin": {
+       "m": "wood_painted",
+       "t": [
+        38,
+        78,
+        70
+       ]
+      },
+      "leaves": 1,
+      "transom": 0.55,
+      "bars": 0
+     },
+     "surround": {
+      "style": "none"
+     },
+     "sill": null,
+     "blind": {
+      "type": "none"
+     },
+     "glass": "dark"
+    },
+    {
+     "x0": 7.57,
+     "x1": 8.57,
+     "h0": 6.4,
+     "h1": 7.6,
+     "head": "flat",
+     "depth": 0.28,
+     "frame": {
+      "skin": {
+       "m": "wood_painted",
+       "t": [
+        38,
+        78,
+        70
+       ]
+      },
+      "leaves": 1,
+      "transom": 0.55,
+      "bars": 0
+     },
+     "surround": {
+      "style": "none"
+     },
+     "sill": null,
+     "blind": {
+      "type": "none"
+     },
+     "glass": "dark"
+    },
+    {
+     "x0": 6.22,
+     "x1": 7.22,
+     "h0": 6.4,
+     "h1": 7.6,
+     "head": "flat",
+     "depth": 0.28,
+     "frame": {
+      "skin": {
+       "m": "wood_painted",
+       "t": [
+        38,
+        78,
+        70
+       ]
+      },
+      "leaves": 1,
+      "transom": 0.55,
+      "bars": 0
+     },
+     "surround": {
+      "style": "none"
+     },
+     "sill": null,
+     "blind": {
+      "type": "none"
+     },
+     "glass": "dark"
+    },
+    {
+     "x0": 4.87,
+     "x1": 5.97,
+     "h0": 6.4,
+     "h1": 7.6,
+     "head": "flat",
+     "depth": 0.28,
+     "frame": {
+      "skin": {
+       "m": "wood_painted",
+       "t": [
+        38,
+        78,
+        70
+       ]
+      },
+      "leaves": 1,
+      "transom": 0.55,
+      "bars": 0
+     },
+     "surround": {
+      "style": "none"
+     },
+     "sill": null,
+     "blind": {
+      "type": "none"
+     },
+     "glass": "dark"
+    },
+    {
+     "x0": 3.42,
+     "x1": 4.62,
+     "h0": 6.4,
+     "h1": 7.6,
+     "head": "flat",
+     "depth": 0.28,
+     "frame": {
+      "skin": {
+       "m": "wood_painted",
+       "t": [
+        38,
+        78,
+        70
+       ]
+      },
+      "leaves": 1,
+      "transom": 0.55,
+      "bars": 0
+     },
+     "surround": {
+      "style": "none"
+     },
+     "sill": null,
+     "blind": {
+      "type": "none"
+     },
+     "glass": "dark"
+    },
+    {
+     "x0": 2.07,
+     "x1": 3.17,
+     "h0": 6.4,
+     "h1": 7.6,
+     "head": "flat",
+     "depth": 0.28,
+     "frame": {
+      "skin": {
+       "m": "wood_painted",
+       "t": [
+        38,
+        78,
+        70
+       ]
+      },
+      "leaves": 1,
+      "transom": 0.55,
+      "bars": 0
+     },
+     "surround": {
+      "style": "none"
+     },
+     "sill": null,
+     "blind": {
+      "type": "none"
+     },
+     "glass": "dark"
+    },
+    {
+     "x0": 0.62,
+     "x1": 1.87,
+     "h0": 6.4,
+     "h1": 7.6,
+     "head": "flat",
+     "depth": 0.28,
+     "frame": {
+      "skin": {
+       "m": "wood_painted",
+       "t": [
+        38,
+        78,
+        70
+       ]
+      },
+      "leaves": 1,
+      "transom": 0.55,
+      "bars": 0
+     },
+     "surround": {
+      "style": "none"
+     },
+     "sill": null,
+     "blind": {
+      "type": "none"
+     },
+     "glass": "dark"
+    }
+   ],
+   "ground": [
+    {
+     "kind": "door",
+     "x0": 4.27,
+     "x1": 6.52,
+     "h0": 0,
+     "h1": 3.3,
+     "head": "segment",
+     "rise": 0.3,
+     "depth": 0.45,
+     "skin": {
+      "m": "wood_old",
+      "t": [
+       62,
+       54,
+       48
+      ]
+     },
+     "style": "old wooden double door with plank, studded",
+     "leaves": 2,
+     "fanlight": 0,
+     "reveal": {
+      "m": "ashlar",
+      "t": [
+       196,
+       166,
+       126
+      ],
+      "wear": 0.55
+     }
+    }
+   ],
+   "extras": [
+    {
+     "type": "flag",
+     "x0": 10.37,
+     "x1": 11.32,
+     "h0": 3.1,
+     "h1": 6.0,
+     "out": 0.06,
+     "style": "banner",
+     "skin": {
+      "m": "fabric",
+      "t": [
+       176,
+       44,
+       48
+      ]
+     },
+     "text": "Institut Català d'Arqueologia Clàssica",
+     "ink": [
+      240,
+      232,
+      226
+     ]
+    },
+    {
+     "type": "plaque",
+     "x0": 10.72,
+     "x1": 11.37,
+     "h0": 2.45,
+     "h1": 2.8,
+     "out": 0.03,
+     "skin": {
+      "m": "marble",
+      "t": [
+       226,
+       222,
+       212
+      ]
+     }
+    }
+   ],
+   "balconies": []
+  }
+ ]
+}

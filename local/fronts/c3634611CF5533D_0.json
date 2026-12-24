@@ -1,0 +1,136 @@
+{
+ "wall": "c3634611CF5533D_0",
+ "note": "Orange back on the upper street, a small window in a white frame under the eaves (its place within 0.5 m), dark streaks at the right.",
+ "sections": [
+  {
+   "x0": 0,
+   "x1": 3.45,
+   "top": 7.6,
+   "skin": {
+    "m": "stucco_smooth",
+    "t": [
+     202,
+     108,
+     88
+    ],
+    "wear": 0.45
+   },
+   "bands": [
+    {
+     "x0": 0,
+     "x1": 3.45,
+     "h0": 0.4,
+     "h1": 5.2,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       212,
+       116,
+       80
+      ],
+      "wear": 0.4
+     },
+     "out": 0
+    },
+    {
+     "x0": 2.3,
+     "x1": 3.3,
+     "h0": 5.4,
+     "h1": 6.5,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       176,
+       82,
+       54
+      ],
+      "wear": 0.9
+     },
+     "out": 0
+    }
+   ],
+   "trims": [
+    {
+     "type": "cornice",
+     "x0": 0,
+     "x1": 3.45,
+     "h0": 7.4799999999999995,
+     "h1": 7.6,
+     "out": 0.12,
+     "skin": {
+      "m": "roof_tile",
+      "t": [
+       150,
+       96,
+       72
+      ]
+     },
+     "style": "eaves_tile"
+    }
+   ],
+   "windows": [
+    {
+     "x0": 0.6,
+     "x1": 1.0,
+     "h0": 6.4,
+     "h1": 7.05,
+     "head": "flat",
+     "depth": 0.3,
+     "frame": {
+      "skin": {
+       "m": "wood_painted",
+       "t": [
+        90,
+        90,
+        90
+       ]
+      },
+      "leaves": 1,
+      "transom": 0,
+      "bars": 0
+     },
+     "surround": {
+      "style": "flat",
+      "w": 0.12,
+      "out": 0.02,
+      "skin": {
+       "m": "stucco_smooth",
+       "t": [
+        230,
+        224,
+        210
+       ],
+       "wear": 0.3
+      }
+     },
+     "sill": null,
+     "blind": {
+      "type": "none"
+     },
+     "glass": "home",
+     "grille": null
+    }
+   ],
+   "balconies": [],
+   "ground": [],
+   "extras": [
+    {
+     "type": "cables",
+     "x0": 0,
+     "x1": 0.05,
+     "h0": 1.4,
+     "h1": 5.0,
+     "out": 0.07,
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       38,
+       37,
+       38
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

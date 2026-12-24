@@ -1,0 +1,194 @@
+{
+ "wall": "c3834215CF5533D_1",
+ "note": "Red side towards the square: big flat corner stones up to about h 7, two small windows in cream frames, a paler repair and grey cement at the foot. The panorama sees only x 0 to 2.6; the second window is placed by eye from the Catastro photograph.",
+ "sections": [
+  {
+   "x0": 0,
+   "x1": 7.39,
+   "top": 12.54,
+   "skin": {
+    "m": "stucco_smooth",
+    "t": [
+     212,
+     146,
+     112
+    ]
+   },
+   "bands": [],
+   "trims": [
+    {
+     "type": "quoins",
+     "x0": 0,
+     "x1": 0.42,
+     "h0": -0.3,
+     "h1": 7.0,
+     "out": 0.012,
+     "skin": {
+      "m": "stucco_old",
+      "t": [
+       204,
+       164,
+       118
+      ],
+      "wear": 0.4
+     },
+     "style": "plain"
+    },
+    {
+     "type": "string",
+     "x0": 0,
+     "x1": 7.39,
+     "h0": 12.44,
+     "h1": 12.54,
+     "out": 0.04,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       212,
+       146,
+       112
+      ]
+     },
+     "style": "plain"
+    }
+   ],
+   "windows": [
+    {
+     "x0": 1.6,
+     "x1": 2.72,
+     "h0": 10.15,
+     "h1": 11.15,
+     "head": "flat",
+     "depth": 0.3,
+     "frame": {
+      "skin": {
+       "m": "wood_varnished",
+       "t": [
+        112,
+        68,
+        44
+       ]
+      },
+      "leaves": 2,
+      "transom": 0,
+      "bars": 1
+     },
+     "surround": {
+      "style": "flat",
+      "w": 0.24,
+      "out": 0.02,
+      "skin": {
+       "m": "stucco_smooth",
+       "t": [
+        222,
+        208,
+        176
+       ]
+      }
+     },
+     "sill": null,
+     "blind": {
+      "type": "roller",
+      "down": 0.45,
+      "skin": {
+       "m": "slats_roller",
+       "t": [
+        176,
+        170,
+        158
+       ]
+      }
+     },
+     "glass": "home",
+     "grille": null
+    },
+    {
+     "x0": 4.2,
+     "x1": 4.9,
+     "h0": 7.6,
+     "h1": 8.75,
+     "head": "flat",
+     "depth": 0.3,
+     "frame": {
+      "skin": {
+       "m": "wood_varnished",
+       "t": [
+        112,
+        68,
+        44
+       ]
+      },
+      "leaves": 2,
+      "transom": 0,
+      "bars": 1
+     },
+     "surround": {
+      "style": "flat",
+      "w": 0.25,
+      "out": 0.02,
+      "skin": {
+       "m": "stucco_smooth",
+       "t": [
+        222,
+        208,
+        176
+       ]
+      }
+     },
+     "sill": null,
+     "blind": {
+      "type": "none",
+      "down": 0,
+      "skin": {
+       "m": "slats_wood",
+       "t": [
+        150,
+        96,
+        66
+       ]
+      }
+     },
+     "glass": "home",
+     "grille": null
+    }
+   ],
+   "balconies": [],
+   "ground": [],
+   "extras": [
+    {
+     "type": "patch",
+     "x0": 0.5,
+     "x1": 7.3,
+     "h0": -0.3,
+     "h1": 0.95,
+     "out": 0.004,
+     "skin": {
+      "m": "stucco_old",
+      "t": [
+       140,
+       124,
+       110
+      ]
+     }
+    },
+    {
+     "type": "painting",
+     "x0": 0.55,
+     "x1": 3.4,
+     "h0": 1.0,
+     "h1": 2.15,
+     "out": 0.004,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       214,
+       152,
+       120
+      ]
+     },
+     "shapes": []
+    }
+   ]
+  }
+ ]
+}

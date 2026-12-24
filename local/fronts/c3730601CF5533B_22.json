@@ -1,0 +1,141 @@
+{
+ "wall": "c3730601CF5533B_22",
+ "note": "Bingo (Las Palmeras), low stone house with tiled roofs on the slope under the Balcó. Side of the west gable: pinkish stone, two metal windows, tops of two arches over sheds and awnings.",
+ "sections": [
+  {
+   "x0": 0,
+   "x1": 10.59,
+   "top": 10.4,
+   "skin": {
+    "m": "rubble",
+    "t": [
+     206,
+     182,
+     158
+    ],
+    "size": "small",
+    "shape": "flat",
+    "wear": 0.25
+   },
+   "trims": [
+    {
+     "type": "cornice",
+     "x0": 0,
+     "x1": 10.59,
+     "h0": 10.1,
+     "h1": 10.4,
+     "out": 0.4,
+     "skin": {
+      "m": "roof_tile",
+      "t": [
+       196,
+       112,
+       76
+      ]
+     },
+     "style": "eaves_tile"
+    }
+   ],
+   "bands": [],
+   "windows": [
+    {
+     "x0": 3.85,
+     "x1": 6.25,
+     "h0": 6.7,
+     "h1": 7.95,
+     "head": "flat",
+     "depth": 0.25,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        58,
+        54,
+        52
+       ]
+      },
+      "leaves": 3,
+      "transom": 0.4,
+      "bars": 0
+     },
+     "glass": "dark",
+     "sill": null
+    },
+    {
+     "x0": 7.6,
+     "x1": 9.5,
+     "h0": 6.7,
+     "h1": 7.95,
+     "head": "flat",
+     "depth": 0.25,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        58,
+        54,
+        52
+       ]
+      },
+      "leaves": 3,
+      "transom": 0.4,
+      "bars": 0
+     },
+     "glass": "dark",
+     "sill": null
+    },
+    {
+     "x0": 0.3,
+     "x1": 2.9,
+     "h0": 2.4,
+     "h1": 4.1,
+     "head": "segment",
+     "depth": 0.5,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        58,
+        54,
+        52
+       ]
+      },
+      "leaves": 3,
+      "transom": 0,
+      "bars": 0
+     },
+     "sill": null,
+     "glass": "dark",
+     "rise": 0.45
+    },
+    {
+     "x0": 3.4,
+     "x1": 6.4,
+     "h0": 2.4,
+     "h1": 4.1,
+     "head": "segment",
+     "depth": 0.5,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        58,
+        54,
+        52
+       ]
+      },
+      "leaves": 3,
+      "transom": 0,
+      "bars": 0
+     },
+     "sill": null,
+     "glass": "dark",
+     "rise": 0.45
+    }
+   ],
+   "balconies": [],
+   "ground": [],
+   "extras": []
+  }
+ ]
+}

@@ -1,0 +1,199 @@
+{
+ "wall": "c3835119CF5533F_2",
+ "note": "Two low storeys: bare golden masonry with a plank door below, beige render with one window and a flowered iron rail above, terrace with an awning frame on top (not modelled).",
+ "sections": [
+  {
+   "x0": 0,
+   "x1": 3.69,
+   "top": 5.86,
+   "skin": {
+    "m": "stucco_old",
+    "t": [
+     212,
+     190,
+     148
+    ]
+   },
+   "bands": [
+    {
+     "x0": 1.14,
+     "x1": 2.32,
+     "h0": 2.05,
+     "h1": 2.36,
+     "skin": {
+      "m": "stucco_rough",
+      "t": [
+       208,
+       178,
+       134
+      ]
+     },
+     "out": 0.012
+    }
+   ],
+   "trims": [
+    {
+     "type": "string",
+     "x0": 0,
+     "x1": 3.69,
+     "h0": 4.5,
+     "h1": 4.62,
+     "out": 0.06,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       226,
+       214,
+       190
+      ]
+     }
+    },
+    {
+     "type": "cornice",
+     "x0": 0,
+     "x1": 3.69,
+     "h0": 5.76,
+     "h1": 5.88,
+     "out": 0.07,
+     "skin": {
+      "m": "roof_tile",
+      "t": [
+       166,
+       96,
+       72
+      ]
+     },
+     "style": "plain"
+    }
+   ],
+   "windows": [
+    {
+     "x0": 1.27,
+     "x1": 2.15,
+     "h0": 3.22,
+     "h1": 4.27,
+     "head": "flat",
+     "depth": 0.25,
+     "frame": {
+      "skin": {
+       "m": "wood_painted",
+       "t": [
+        104,
+        74,
+        52
+       ]
+      },
+      "leaves": 1,
+      "transom": 0,
+      "bars": 0
+     },
+     "blind": {
+      "type": "roller",
+      "down": 0.75,
+      "skin": {
+       "m": "slats_roller",
+       "t": [
+        132,
+        82,
+        60
+       ]
+      }
+     }
+    }
+   ],
+   "balconies": [
+    {
+     "x0": 1.12,
+     "x1": 2.28,
+     "h": 3.2,
+     "out": 0.2,
+     "shape": "straight",
+     "slab": {
+      "thick": 0.03,
+      "style": "plain",
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        40,
+        42,
+        46
+       ]
+      }
+     },
+     "rail": {
+      "type": "iron",
+      "style": "scrolls",
+      "h": 0.33,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        40,
+        42,
+        46
+       ]
+      }
+     },
+     "flowers": 0.7
+    }
+   ],
+   "ground": [
+    {
+     "kind": "door",
+     "x0": 1.3,
+     "x1": 2.15,
+     "h0": 0.05,
+     "h1": 2.05,
+     "head": "flat",
+     "depth": 0.2,
+     "skin": {
+      "m": "wood_old",
+      "t": [
+       104,
+       60,
+       42
+      ]
+     },
+     "style": "plank door, no bell",
+     "leaves": 1,
+     "inside": "dark"
+    }
+   ],
+   "extras": [
+    {
+     "type": "graffiti",
+     "x0": 1.66,
+     "x1": 1.84,
+     "h0": 2.2,
+     "h1": 2.33,
+     "out": 0.01,
+     "text": "10",
+     "ink": [
+      74,
+      66,
+      60
+     ],
+     "font": "serif"
+    },
+    {
+     "type": "plants",
+     "x0": 0.15,
+     "x1": 0.75,
+     "h0": 5.88,
+     "h1": 6.5,
+     "out": 0.25
+    }
+   ],
+   "base": {
+    "top": 2.65,
+    "skin": {
+     "m": "masonry_old",
+     "t": [
+      204,
+      172,
+      126
+     ]
+    }
+   }
+  }
+ ]
+}

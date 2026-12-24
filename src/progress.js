@@ -1,0 +1,50 @@
+import { JOKES } from './jokes.js';
+
+const KEY = 'tarragona.loading', bar = document.querySelector('#bar i'), text = document.querySelector('#loading span');
+// Seconds each stage takes, until this browser has measured its own.
+const STAGES = { files: 1.5, ground: 1, trees: 1, houses: 2, fronts: 5, photos: 1.5, rest: 1.5 };
+const names = Object.keys(STAGES), took = { ...STAGES };
+try { Object.assign(took, JSON.parse(localStorage.getItem(KEY))); } catch { /* first visit */ }
+const total = names.reduce((s, n) => s + took[n], 0), now = {};
+const READ = 2500;   // milliseconds a joke stays, when the page is not too busy to change it
+let stage = null, began = 0, left = 0, jokes = [], turn = 0, timer = 0;
+
+function say() {
+  text.textContent = `${jokes[turn++ % jokes.length]}… · ${Math.max(1, Math.round(left - (performance.now() - began) / 1000))} s`;
+}
+
+/**
+ * Begins a stage of the loading. The bar moves by a transition as long as the stage took last time, which the browser
+ * draws on its own, so that it goes on while a stage keeps the page busy.
+ */
+export async function loading(name) {
+  const t = performance.now();
+  if (stage) now[stage] = (t - began) / 1000;
+  const i = names.indexOf(name), before = names.slice(0, i).reduce((s, n) => s + took[n], 0);
+  bar.style.transition = 'none';
+  bar.style.transform = `scaleX(${before / total})`;
+  bar.getBoundingClientRect();
+  bar.style.transition = `transform ${took[name]}s linear`;
+  bar.style.transform = `scaleX(${(before + took[name] * 0.97) / total})`;
+  stage = name; began = t; left = total - before;
+  // Chance is fine here: nothing of the city is built from it.
+  jokes = JOKES[name]; turn = Math.floor(Math.random() * jokes.length);
+  clearInterval(timer);
+  say();
+  timer = setInterval(say, READ);
+  // let the page draw this before the work begins; a tab in the background gets no frames
+  await new Promise((done) => { requestAnimationFrame(() => setTimeout(done)); setTimeout(done, 120); });
+}
+
+export function failed(message) {
+  clearInterval(timer);
+  text.textContent = message;
+}
+
+export function loaded() {
+  clearInterval(timer);
+  now[stage] = (performance.now() - began) / 1000;
+  try { localStorage.setItem(KEY, JSON.stringify(now)); } catch { /* private window */ }
+  bar.style.transition = 'transform .2s';
+  bar.style.transform = 'scaleX(1)';
+}

@@ -1,0 +1,62 @@
+{
+  "wall": "c3935303CF5533F_3",
+  "note": "Mostly bare side wall: all single views inspected; neighbouring walls and the distant upper front are occluders, not openings of this plane. Unseen extent and top inferred from the surveyed outline; kept plain. Side render matches the main elevations. Small pipe/vent only where visible. First remote drawing reviewed; large-surface tints tested with tint_from_check. Reference patches contaminated by shadow/glazing gave unstable corrections and were rejected; conservative shared house tints retained. Precise colour remains a review uncertainty. No photographic textures. Door feet updated to the second pavement survey, preserving photographed heads.",
+  "sections": [
+    {
+      "x0": 0,
+      "x1": 21.51,
+      "top": 18.04,
+      "skin": {
+        "m": "stucco_old",
+        "t": [
+          219,
+          211,
+          181
+        ],
+        "wear": 0.06
+      },
+      "bands": [
+        {
+          "x0": 0,
+          "x1": 21.51,
+          "h0": -1.5,
+          "h1": 0,
+          "skin": {
+            "m": "stucco_old",
+            "t": [
+              229,
+              220,
+              181
+            ],
+            "wear": 0.16
+          },
+          "out": 0
+        }
+      ],
+      "trims": [],
+      "windows": [],
+      "balconies": [],
+      "ground": [],
+      "extras": [
+        {
+          "type": "vent",
+          "x0": 2.05,
+          "x1": 2.38,
+          "h0": 3.0,
+          "h1": 3.15,
+          "skin": {
+            "m": "concrete",
+            "t": [
+              163,
+              157,
+              138
+            ],
+            "wear": 0.16
+          },
+          "out": 0.14
+        }
+      ],
+      "low": -1.8
+    }
+  ]
+}

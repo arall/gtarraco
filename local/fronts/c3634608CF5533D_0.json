@@ -1,0 +1,330 @@
+{
+ "wall": "c3634608CF5533D_0",
+ "note": "Low blue back with a brown door, a barred window and a stone plinth. On the plates the wall stands 0.8 m before the plan and is 4.4 m wide; places were scaled to the plan.",
+ "sections": [
+  {
+   "x0": 0,
+   "x1": 4.01,
+   "top": 6.5,
+   "skin": {
+    "m": "stucco_smooth",
+    "t": [
+     136,
+     154,
+     200
+    ],
+    "wear": 0.2
+   },
+   "bands": [
+    {
+     "x0": 0,
+     "x1": 4.01,
+     "h0": 1.8,
+     "h1": 2.64,
+     "skin": {
+      "m": "ashlar",
+      "t": [
+       176,
+       148,
+       122
+      ],
+      "wear": 0.6
+     },
+     "out": 0.03
+    },
+    {
+     "x0": 0,
+     "x1": 1.3,
+     "h0": 2.64,
+     "h1": 3.35,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       206,
+       204,
+       196
+      ],
+      "wear": 0.4
+     },
+     "out": 0
+    },
+    {
+     "x0": 0,
+     "x1": 4.01,
+     "h0": 6.3,
+     "h1": 6.5,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       136,
+       154,
+       200
+      ],
+      "wear": 0.2
+     },
+     "out": 0
+    }
+   ],
+   "trims": [
+    {
+     "type": "cornice",
+     "x0": 0,
+     "x1": 4.01,
+     "h0": 6.02,
+     "h1": 6.3,
+     "out": 0.25,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       150,
+       140,
+       128
+      ],
+      "wear": 0.8
+     },
+     "style": "plain"
+    },
+    {
+     "type": "string",
+     "x0": 0,
+     "x1": 4.01,
+     "h0": 6.28,
+     "h1": 6.33,
+     "out": 0.3,
+     "skin": {
+      "m": "tile_ceramic",
+      "t": [
+       150,
+       74,
+       54
+      ]
+     }
+    },
+    {
+     "type": "string",
+     "x0": 0,
+     "x1": 4.01,
+     "h0": 6.46,
+     "h1": 6.52,
+     "out": 0.05,
+     "skin": {
+      "m": "tile_ceramic",
+      "t": [
+       150,
+       74,
+       54
+      ]
+     }
+    },
+    {
+     "type": "joint",
+     "x0": 0,
+     "x1": 4.01,
+     "h0": 5.48,
+     "h1": 5.5,
+     "out": 0.004,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       116,
+       134,
+       176
+      ],
+      "wear": 0.3
+     }
+    }
+   ],
+   "windows": [
+    {
+     "x0": 1.23,
+     "x1": 2.3,
+     "h0": 3.48,
+     "h1": 4.72,
+     "head": "flat",
+     "depth": 0.3,
+     "frame": {
+      "skin": {
+       "m": "wood_painted",
+       "t": [
+        150,
+        100,
+        56
+       ]
+      },
+      "leaves": 2,
+      "transom": 0,
+      "bars": 1
+     },
+     "surround": {
+      "style": "none"
+     },
+     "sill": {
+      "out": 0.05,
+      "skin": {
+       "m": "tile_ceramic",
+       "t": [
+        168,
+        86,
+        66
+       ]
+      }
+     },
+     "blind": {
+      "type": "persiana",
+      "down": 1,
+      "skin": {
+       "m": "slats_wood",
+       "t": [
+        176,
+        120,
+        66
+       ]
+      }
+     },
+     "glass": "home",
+     "grille": {
+      "style": "bars",
+      "out": -0.05,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        38,
+        37,
+        38
+       ]
+      }
+     }
+    }
+   ],
+   "balconies": [],
+   "ground": [
+    {
+     "kind": "door",
+     "x0": 3.02,
+     "x1": 3.79,
+     "h0": 2.35,
+     "h1": 4.64,
+     "head": "flat",
+     "depth": 0.3,
+     "skin": {
+      "m": "wood_varnished",
+      "t": [
+       92,
+       46,
+       36
+      ]
+     },
+     "style": "old wooden door, two panels, knocker",
+     "leaves": 1,
+     "fanlight": 0,
+     "surround": {
+      "style": "none"
+     },
+     "sign": null
+    }
+   ],
+   "extras": [
+    {
+     "type": "ac",
+     "x0": 0.55,
+     "x1": 1.08,
+     "h0": 3.0,
+     "h1": 3.47,
+     "out": 0.06,
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       176,
+       176,
+       168
+      ]
+     },
+     "style": "cupboard"
+    },
+    {
+     "type": "ac",
+     "x0": 2.38,
+     "x1": 2.88,
+     "h0": 2.72,
+     "h1": 3.42,
+     "out": 0.03,
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       186,
+       190,
+       186
+      ]
+     },
+     "style": "cupboard"
+    },
+    {
+     "type": "graffiti",
+     "x0": 2.42,
+     "x1": 2.84,
+     "h0": 2.9,
+     "h1": 3.3,
+     "out": 0.0,
+     "ink": [
+      56,
+      60,
+      70
+     ],
+     "style": "tag"
+    },
+    {
+     "type": "house_number",
+     "x0": 3.32,
+     "x1": 3.55,
+     "h0": 4.78,
+     "h1": 4.99,
+     "out": 0.02,
+     "skin": {
+      "m": "tile_ceramic",
+      "t": [
+       70,
+       74,
+       80
+      ]
+     },
+     "text": "43",
+     "ink": [
+      230,
+      230,
+      226
+     ]
+    },
+    {
+     "type": "plaque",
+     "x0": 2.86,
+     "x1": 2.98,
+     "h0": 5.02,
+     "h1": 5.18,
+     "out": 0.02,
+     "skin": {
+      "m": "plain",
+      "t": [
+       196,
+       76,
+       60
+      ]
+     }
+    },
+    {
+     "type": "graffiti",
+     "x0": 0.6,
+     "x1": 1.05,
+     "h0": 2.7,
+     "h1": 2.95,
+     "out": 0.0,
+     "ink": [
+      80,
+      80,
+      84
+     ],
+     "style": "tag"
+    }
+   ]
+  }
+ ]
+}

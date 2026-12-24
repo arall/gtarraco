@@ -1,0 +1,151 @@
+{
+  "wall": "c3634606CF5533D_3",
+  "note": "Party wall over the terrace of the neighbour, no plate; read aslant in the plate of c3634605CF5533D_3: smooth pale render, square flues in a steel frame. Heights within 0.4 m.",
+  "sections": [
+    {
+      "x0": 0,
+      "x1": 0.5,
+      "top": 14.9,
+      "skin": {
+        "m": "stucco_smooth",
+        "t": [
+          206,
+          198,
+          188
+        ],
+        "wear": 0.5
+      },
+      "windows": [],
+      "balconies": [],
+      "ground": [],
+      "extras": [],
+      "low": -3.05
+    },
+    {
+      "x0": 0.5,
+      "x1": 4.9,
+      "top": 17.0,
+      "skin": {
+        "m": "stucco_smooth",
+        "t": [
+          206,
+          198,
+          188
+        ],
+        "wear": 0.5
+      },
+      "windows": [],
+      "balconies": [],
+      "ground": [],
+      "extras": [
+        {
+          "type": "downpipe",
+          "x0": 3.04,
+          "x1": 3.3600000000000003,
+          "h0": 9.7,
+          "h1": 17.6,
+          "out": 0.35,
+          "skin": {
+            "m": "metal_painted",
+            "t": [
+              190,
+              194,
+              198
+            ]
+          }
+        },
+        {
+          "type": "bar",
+          "line": [
+            [
+              2.95,
+              9.7,
+              0.5
+            ],
+            [
+              2.95,
+              17.0,
+              0.5
+            ]
+          ],
+          "w": 0.06,
+          "d": 0.06,
+          "style": "square",
+          "skin": {
+            "m": "metal_painted",
+            "t": [
+              196,
+              196,
+              190
+            ]
+          }
+        },
+        {
+          "type": "bar",
+          "line": [
+            [
+              3.45,
+              9.7,
+              0.5
+            ],
+            [
+              3.45,
+              17.0,
+              0.5
+            ]
+          ],
+          "w": 0.06,
+          "d": 0.06,
+          "style": "square",
+          "skin": {
+            "m": "metal_painted",
+            "t": [
+              196,
+              196,
+              190
+            ]
+          }
+        }
+      ],
+      "low": -3.05
+    },
+    {
+      "x0": 4.9,
+      "x1": 7.9,
+      "top": 14.9,
+      "skin": {
+        "m": "stucco_smooth",
+        "t": [
+          206,
+          198,
+          188
+        ],
+        "wear": 0.5
+      },
+      "windows": [],
+      "balconies": [],
+      "ground": [],
+      "extras": [],
+      "low": -3.05
+    },
+    {
+      "x0": 7.9,
+      "x1": 9.13,
+      "top": 12.4,
+      "skin": {
+        "m": "stucco_smooth",
+        "t": [
+          206,
+          198,
+          188
+        ],
+        "wear": 0.5
+      },
+      "windows": [],
+      "balconies": [],
+      "ground": [],
+      "extras": [],
+      "low": -3.05
+    }
+  ]
+}

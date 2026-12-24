@@ -1,0 +1,356 @@
+{
+ "wall": "c3835109CF5533F_1",
+ "note": "Narrow beige house no. 8, two balconies with pale rails: the lower one hardly 2.3 m above the street and hidden by a hanging hedge, the upper one with red-brown shutters; red plank door in a worn stone frame.",
+ "sections": [
+  {
+   "x0": 0,
+   "x1": 3.63,
+   "top": 8.8,
+   "skin": {
+    "m": "stucco_old",
+    "t": [
+     214,
+     192,
+     164
+    ]
+   },
+   "bands": [],
+   "trims": [
+    {
+     "type": "cornice",
+     "x0": 0,
+     "x1": 3.63,
+     "h0": 8.08,
+     "h1": 8.68,
+     "out": 0.24,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       222,
+       206,
+       172
+      ]
+     },
+     "style": "moulded"
+    },
+    {
+     "type": "cornice",
+     "x0": 0,
+     "x1": 3.63,
+     "h0": 8.62,
+     "h1": 8.88,
+     "out": 0.34,
+     "skin": {
+      "m": "roof_tile",
+      "t": [
+       168,
+       120,
+       88
+      ]
+     },
+     "style": "eaves_tile"
+    },
+    {
+     "type": "string",
+     "x0": 0,
+     "x1": 3.63,
+     "h0": 2.02,
+     "h1": 2.08,
+     "out": 0.02,
+     "skin": {
+      "m": "stucco_old",
+      "t": [
+       214,
+       192,
+       164
+      ]
+     }
+    }
+   ],
+   "windows": [
+    {
+     "x0": 0.85,
+     "x1": 1.8,
+     "h0": 5.1,
+     "h1": 7.4,
+     "head": "flat",
+     "depth": 0.22,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        228,
+        227,
+        220
+       ]
+      },
+      "leaves": 2,
+      "transom": 0,
+      "bars": 0
+     },
+     "surround": {
+      "style": "flat",
+      "w": 0.1,
+      "out": 0.02,
+      "skin": {
+       "m": "stucco_smooth",
+       "t": [
+        222,
+        206,
+        172
+       ]
+      }
+     },
+     "blind": {
+      "type": "louvre_folded",
+      "down": 1,
+      "skin": {
+       "m": "wood_painted",
+       "t": [
+        124,
+        64,
+        50
+       ]
+      }
+     }
+    },
+    {
+     "x0": 0.95,
+     "x1": 1.83,
+     "h0": 2.3,
+     "h1": 4.28,
+     "head": "flat",
+     "depth": 0.25,
+     "frame": {
+      "skin": {
+       "m": "wood_painted",
+       "t": [
+        104,
+        74,
+        52
+       ]
+      },
+      "leaves": 2,
+      "transom": 0,
+      "bars": 0
+     },
+     "surround": {
+      "style": "flat",
+      "w": 0.2,
+      "out": 0.02,
+      "skin": {
+       "m": "stucco_rough",
+       "t": [
+        212,
+        188,
+        150
+       ]
+      }
+     },
+     "grille": {
+      "style": "bars",
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        40,
+        42,
+        46
+       ]
+      }
+     }
+    }
+   ],
+   "balconies": [
+    {
+     "x0": 0.36,
+     "x1": 2.2,
+     "h": 5.1,
+     "out": 0.42,
+     "shape": "straight",
+     "slab": {
+      "thick": 0.32,
+      "style": "stone",
+      "skin": {
+       "m": "concrete",
+       "t": [
+        120,
+        104,
+        84
+       ]
+      }
+     },
+     "rail": {
+      "type": "iron",
+      "style": "plain",
+      "h": 0.9,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        206,
+        204,
+        196
+       ]
+      }
+     },
+     "flowers": 0.4
+    },
+    {
+     "x0": 0.08,
+     "x1": 2.7,
+     "h": 2.3,
+     "out": 0.33,
+     "shape": "straight",
+     "slab": {
+      "thick": 0.26,
+      "style": "plain",
+      "skin": {
+       "m": "concrete",
+       "t": [
+        178,
+        170,
+        154
+       ]
+      }
+     },
+     "rail": {
+      "type": "iron",
+      "style": "plain",
+      "h": 0.95,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        196,
+        196,
+        190
+       ]
+      }
+     },
+     "plants": 1
+    }
+   ],
+   "ground": [
+    {
+     "kind": "window",
+     "x0": 0.93,
+     "x1": 2.07,
+     "h0": 0.0,
+     "h1": 1.66,
+     "head": "segment",
+     "depth": 0.42,
+     "skin": {
+      "m": "wood_varnished",
+      "t": [
+       122,
+       54,
+       40
+      ]
+     },
+     "style": "boarded",
+     "leaves": 7,
+     "surround": {
+      "style": "flat",
+      "w": 0.27,
+      "out": 0.03,
+      "skin": {
+       "m": "ashlar",
+       "t": [
+        208,
+        178,
+        134
+       ]
+      }
+     }
+    }
+   ],
+   "extras": [
+    {
+     "type": "downpipe",
+     "x0": 3.5,
+     "x1": 3.6,
+     "h0": 0,
+     "h1": 8.1,
+     "out": 0.1,
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       216,
+       204,
+       178
+      ]
+     }
+    },
+    {
+     "type": "cable",
+     "x0": 0,
+     "x1": 3.63,
+     "h0": 4.52,
+     "h1": 4.57,
+     "out": 0.04,
+     "skin": {
+      "m": "plain",
+      "t": [
+       42,
+       41,
+       42
+      ]
+     }
+    },
+    {
+     "type": "plaque",
+     "x0": 1.44,
+     "x1": 1.59,
+     "h0": 1.72,
+     "h1": 1.94,
+     "out": 0.06,
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       52,
+       62,
+       92
+      ]
+     },
+     "text": "8",
+     "ink": [
+      232,
+      230,
+      222
+     ]
+    },
+    {
+     "type": "cable",
+     "x0": 2.28,
+     "x1": 2.33,
+     "h0": 4.2,
+     "h1": 8.0,
+     "out": 0.02,
+     "skin": {
+      "m": "plain",
+      "t": [
+       42,
+       41,
+       42
+      ]
+     }
+    },
+    {
+     "type": "lamp",
+     "x0": 3.0599999999999996,
+     "x1": 3.54,
+     "h0": 3.65,
+     "h1": 5.03,
+     "out": 1.18,
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       34,
+       36,
+       38
+      ]
+     },
+     "style": "long arm with scrolls"
+    }
+   ]
+  }
+ ]
+}

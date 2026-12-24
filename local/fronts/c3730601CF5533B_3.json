@@ -1,0 +1,120 @@
+{
+ "wall": "c3730601CF5533B_3",
+ "note": "Bingo (Las Palmeras), low stone house with tiled roofs on the slope under the Balcó. Side to the street above: dry-looking stone wall, two barred gates; the right end lies behind plants.",
+ "sections": [
+  {
+   "x0": 0,
+   "x1": 24.77,
+   "top": 4.9,
+   "skin": {
+    "m": "rubble",
+    "t": [
+     206,
+     194,
+     176
+    ],
+    "size": "medium",
+    "shape": "flat",
+    "wear": 0.3
+   },
+   "trims": [
+    {
+     "type": "cornice",
+     "x0": 0,
+     "x1": 24.77,
+     "h0": 4.78,
+     "h1": 4.9,
+     "out": 0.08,
+     "skin": {
+      "m": "concrete",
+      "t": [
+       178,
+       168,
+       150
+      ]
+     },
+     "style": "plain"
+    }
+   ],
+   "bands": [
+    {
+     "x0": 7.7,
+     "x1": 9.6,
+     "h0": -1,
+     "h1": 4.9,
+     "skin": {
+      "m": "ashlar_rough",
+      "t": [
+       206,
+       188,
+       158
+      ]
+     },
+     "out": 0.12
+    },
+    {
+     "x0": 13.9,
+     "x1": 18.1,
+     "h0": 2.3,
+     "h1": 4.9,
+     "skin": {
+      "m": "rubble",
+      "t": [
+       178,
+       158,
+       130
+      ],
+      "size": "small",
+      "shape": "flat"
+     },
+     "out": 0.05
+    }
+   ],
+   "windows": [],
+   "balconies": [],
+   "ground": [
+    {
+     "kind": "gate",
+     "x0": 5.3,
+     "x1": 7.3,
+     "h0": 1.0,
+     "h1": 4.2,
+     "head": "flat",
+     "depth": 0.3,
+     "skin": {
+      "m": "metal_rust",
+      "t": [
+       92,
+       72,
+       60
+      ]
+     },
+     "style": "upright bars",
+     "leaves": 2,
+     "fanlight": 0
+    },
+    {
+     "kind": "gate",
+     "x0": 10.8,
+     "x1": 13.2,
+     "h0": 0.35,
+     "h1": 4.1,
+     "head": "flat",
+     "depth": 0.3,
+     "skin": {
+      "m": "metal_rust",
+      "t": [
+       92,
+       72,
+       60
+      ]
+     },
+     "style": "upright bars",
+     "leaves": 2,
+     "fanlight": 0
+    }
+   ],
+   "extras": []
+  }
+ ]
+}

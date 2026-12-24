@@ -1,0 +1,90 @@
+{
+ "wall": "c3331501CF5533A_11",
+ "note": "Corner office and flats house of 1978: concrete panels, BBVA below. All walls share the storey heights; short return at street level, blue wall of the bank; the upper floors of wall 10 stand in front of it.",
+ "sections": [
+  {
+   "x0": 0,
+   "x1": 1.23,
+   "top": 26.35,
+   "skin": {
+    "m": "concrete",
+    "t": [
+     214,
+     198,
+     176
+    ],
+    "wear": 0.45
+   },
+   "bands": [
+    {
+     "x0": 0,
+     "x1": 1.23,
+     "h0": 4.46,
+     "h1": 6.12,
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       76,
+       54,
+       50
+      ]
+     },
+     "out": 0.01
+    },
+    {
+     "x0": 0,
+     "x1": 1.23,
+     "h0": -1.6,
+     "h1": 2.7,
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       40,
+       62,
+       128
+      ]
+     },
+     "out": 0.02
+    }
+   ],
+   "trims": [],
+   "windows": [],
+   "balconies": [],
+   "ground": [],
+   "extras": [
+    {
+     "x0": 0.4,
+     "x1": 1.0,
+     "h0": 1.95,
+     "h1": 2.2,
+     "type": "sign",
+     "out": 0.012,
+     "text": "BBVA",
+     "ink": [
+      240,
+      242,
+      246
+     ],
+     "board": null,
+     "font": "sans"
+    },
+    {
+     "x0": 0.1,
+     "x1": 1.1,
+     "h0": 2.3,
+     "h1": 2.6,
+     "type": "vent",
+     "out": 0.03,
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       40,
+       62,
+       128
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

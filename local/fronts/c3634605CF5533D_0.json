@@ -1,0 +1,398 @@
+{
+ "wall": "c3634605CF5533D_0",
+ "note": "Back on the upper street: plain ochre render, blue door under graffiti, two barred windows over louvres, a wide barred window above.",
+ "sections": [
+  {
+   "x0": 0,
+   "x1": 5.89,
+   "top": 8.1,
+   "skin": {
+    "m": "stucco_smooth",
+    "t": [
+     212,
+     186,
+     158
+    ],
+    "wear": 0.4
+   },
+   "bands": [
+    {
+     "x0": 0,
+     "x1": 5.89,
+     "h0": 2.9,
+     "h1": 3.5,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       194,
+       162,
+       134
+      ],
+      "wear": 0.7
+     },
+     "out": 0
+    }
+   ],
+   "trims": [
+    {
+     "type": "cornice",
+     "x0": 0,
+     "x1": 5.89,
+     "h0": 8.03,
+     "h1": 8.1,
+     "out": 0.05,
+     "skin": {
+      "m": "tile_ceramic",
+      "t": [
+       150,
+       74,
+       54
+      ]
+     },
+     "style": "plain"
+    }
+   ],
+   "windows": [
+    {
+     "x0": 0.85,
+     "x1": 1.42,
+     "h0": 4.4,
+     "h1": 5.18,
+     "head": "flat",
+     "depth": 0.3,
+     "frame": {
+      "skin": {
+       "m": "wood_painted",
+       "t": [
+        60,
+        42,
+        44
+       ]
+      },
+      "leaves": 2,
+      "transom": 0,
+      "bars": 1
+     },
+     "surround": {
+      "style": "none"
+     },
+     "sill": {
+      "out": 0.05,
+      "skin": {
+       "m": "tile_ceramic",
+       "t": [
+        150,
+        74,
+        54
+       ]
+      }
+     },
+     "blind": {
+      "type": "none"
+     },
+     "glass": "dark",
+     "grille": {
+      "style": "bars",
+      "out": 0.02,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        60,
+        40,
+        44
+       ]
+      }
+     }
+    },
+    {
+     "x0": 4.0,
+     "x1": 4.6,
+     "h0": 4.4,
+     "h1": 5.14,
+     "head": "flat",
+     "depth": 0.3,
+     "frame": {
+      "skin": {
+       "m": "wood_painted",
+       "t": [
+        60,
+        42,
+        44
+       ]
+      },
+      "leaves": 2,
+      "transom": 0,
+      "bars": 1
+     },
+     "surround": {
+      "style": "none"
+     },
+     "sill": {
+      "out": 0.05,
+      "skin": {
+       "m": "tile_ceramic",
+       "t": [
+        150,
+        74,
+        54
+       ]
+      }
+     },
+     "blind": {
+      "type": "none"
+     },
+     "glass": "dark",
+     "grille": {
+      "style": "bars",
+      "out": 0.02,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        60,
+        40,
+        44
+       ]
+      }
+     }
+    },
+    {
+     "x0": 2.07,
+     "x1": 3.34,
+     "h0": 6.6,
+     "h1": 7.27,
+     "head": "flat",
+     "depth": 0.3,
+     "frame": {
+      "skin": {
+       "m": "wood_painted",
+       "t": [
+        70,
+        52,
+        50
+       ]
+      },
+      "leaves": 2,
+      "transom": 0,
+      "bars": 1
+     },
+     "surround": {
+      "style": "none"
+     },
+     "sill": null,
+     "blind": {
+      "type": "none"
+     },
+     "glass": "dark",
+     "grille": {
+      "style": "bars",
+      "out": 0.02,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        60,
+        40,
+        44
+       ]
+      }
+     }
+    }
+   ],
+   "balconies": [],
+   "ground": [
+    {
+     "kind": "door",
+     "x0": 2.36,
+     "x1": 3.02,
+     "h0": 3.2,
+     "h1": 4.97,
+     "head": "flat",
+     "depth": 0.12,
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       112,
+       126,
+       146
+      ]
+     },
+     "style": "flush",
+     "leaves": 1,
+     "fanlight": 0,
+     "surround": {
+      "style": "none"
+     },
+     "sign": null
+    }
+   ],
+   "extras": [
+    {
+     "type": "vent",
+     "x0": 0.92,
+     "x1": 1.38,
+     "h0": 3.37,
+     "h1": 3.87,
+     "out": 0.02,
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       112,
+       98,
+       88
+      ]
+     }
+    },
+    {
+     "type": "vent",
+     "x0": 4.04,
+     "x1": 4.6,
+     "h0": 3.3,
+     "h1": 3.72,
+     "out": 0.02,
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       112,
+       98,
+       88
+      ]
+     }
+    },
+    {
+     "type": "vent",
+     "x0": 2.68,
+     "x1": 2.9,
+     "h0": 5.4,
+     "h1": 5.6,
+     "out": 0.12,
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       60,
+       46,
+       42
+      ]
+     }
+    },
+    {
+     "type": "graffiti",
+     "x0": 1.15,
+     "x1": 2.1,
+     "h0": 5.55,
+     "h1": 6.0,
+     "out": 0.0,
+     "ink": [
+      34,
+      32,
+      34
+     ],
+     "style": "tag",
+     "text": "SZY"
+    },
+    {
+     "type": "graffiti",
+     "x0": 1.62,
+     "x1": 2.15,
+     "h0": 3.55,
+     "h1": 4.25,
+     "out": 0.0,
+     "ink": [
+      36,
+      34,
+      38
+     ],
+     "style": "tag",
+     "text": "ARY | EAP | MGS"
+    },
+    {
+     "type": "graffiti",
+     "x0": 3.15,
+     "x1": 3.95,
+     "h0": 4.25,
+     "h1": 4.85,
+     "out": 0.0,
+     "ink": [
+      56,
+      50,
+      52
+     ],
+     "style": "tag",
+     "text": "VTC"
+    },
+    {
+     "type": "graffiti",
+     "x0": 4.7,
+     "x1": 5.8,
+     "h0": 3.55,
+     "h1": 4.1,
+     "out": 0.0,
+     "ink": [
+      52,
+      100,
+      140
+     ],
+     "style": "tag",
+     "text": "CRAMOS"
+    },
+    {
+     "type": "graffiti",
+     "x0": 4.7,
+     "x1": 5.6,
+     "h0": 4.85,
+     "h1": 5.25,
+     "out": 0.0,
+     "ink": [
+      60,
+      104,
+      140
+     ],
+     "style": "tag"
+    },
+    {
+     "type": "graffiti",
+     "x0": 0.05,
+     "x1": 0.75,
+     "h0": 4.8,
+     "h1": 5.2,
+     "out": 0.0,
+     "ink": [
+      140,
+      116,
+      100
+     ],
+     "style": "tag"
+    },
+    {
+     "type": "graffiti",
+     "x0": 2.45,
+     "x1": 2.95,
+     "h0": 3.35,
+     "h1": 3.8,
+     "out": 0.0,
+     "ink": [
+      40,
+      40,
+      50
+     ],
+     "style": "tag"
+    },
+    {
+     "type": "poster",
+     "x0": 2.5,
+     "x1": 2.75,
+     "h0": 4.35,
+     "h1": 4.7,
+     "out": -0.1,
+     "skin": {
+      "m": "plain",
+      "t": [
+       226,
+       226,
+       222
+      ]
+     },
+     "style": "frameless plain"
+    }
+   ]
+  }
+ ]
+}

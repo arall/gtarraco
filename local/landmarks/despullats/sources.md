@@ -1,0 +1,19 @@
+# Sources: Els Despullats (monument to the heroes of 1811, Julio Antonio)
+- ICGC "3D Carrers" panoramas, CC BY-NC-ND 4.0: 1886 1888 1889 1899 1910 1914 1917 1920 (numbers of `scripts/views.py`): place, stone, bed, paving, top of the head.
+- ICGC orthophoto; OpenStreetMap way 177663380 (ODbL).
+- Wikimedia Commons (`https://commons.wikimedia.org/wiki/File:<name>`), used for the joints of the figures:
+  - Monument als Herois, Tarragona-1.JPG, -2, -3, -4: Deosringas, CC BY-SA 3.0
+  - 504 Monument als Herois, a la Rambla Nova.jpg: Enfo, CC BY-SA 3.0
+- Commons, only looked at:
+  - 053 Rambla Nova, al fons el monument als Herois.jpg: Enfo, CC BY-SA 3.0
+  - Els despullats.JPG: El noi de la garriga, public domain
+  - Herois.JPG: Gaspar Ros, CC BY-SA 3.0
+  - Héroes.png: Lobo Literario, CC BY-SA 3.0
+  - Maqueta del Monument als herois de 1811.jpg: Julio Antonio, public domain
+  - Monument als Herois (Rambla Nova) P1410683.jpg: pere prlpz, CC BY-SA 3.0
+  - Monument als Herois - Rambla Nova - 20241006 083315.jpg: Pere López Brosa, CC BY-SA 4.0
+  - Monument als Herois de 1811.jpg: Carme Ribes Moreno, CC BY-SA 3.0
+  - Monument als herois de 1811, de Julio Antonio, a la Rambla Nova de Tarragona.jpeg: Carles Fargas, public domain
+  - Rambla de Tarragona - Homenaje a los Héroes de 1811.JPG: Mario Modesto Mata, CC BY-SA 3.0
+  - Tarragona - Rambla Nova - Monument als Herois del 1811.jpg: Zarateman, CC0
+  - Wiki takes tarragona 2.jpeg: Jey, CC BY-SA 3.0

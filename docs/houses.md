@@ -1,0 +1,83 @@
+# Houses: how a whole house is described, checked and approved
+
+One agent describes a whole house: every wall on a street, and its roof. Another one, who did not write it, approves it
+or sends it back. The words for fronts are in `docs/fronts.md`; this is the way of working.
+
+## What there is
+- `local/zones.json`: the zones being worked on. Inside them `scripts/parcels.py` replaces the old pieces by one piece a house.
+- `local/plates/houses.json`: `{house: {zone, year, use, at, walls: [{wall, len, high, views, depth, clean}]}}`.
+  A wall is called `<house>_<edge>`. `high` comes from the roof survey and can be wrong: read the true height off the plate.
+- `local/plates/<wall>_clean.jpg`: put together from several panoramas, trees and cars left out where possible. Read the layout here.
+  It can hold ghosts, smears and doubled things, and grey where nothing was seen: confirm in the single views.
+- `local/plates/<wall>_v0.jpg` to `_v3.jpg`: single panoramas. Read details here. `<wall>.jpg` has all of them and the Catastro photograph.
+- Walls without views (`views: 0`): describe them plainly, after the rest of the house, and say so in the note.
+
+Before describing a zone run `python3 scripts/unseen_walls.py`: it lists walls that can be seen from a street but are not counted as fronts.
+
+## Describing
+1. Look at all the walls of the house first; decide storeys, heights, materials and colours once, for the whole house.
+2. Write `local/fronts/<wall>.json` for each wall. Sections run from 0 to `len` without gaps. The parcel is one real house:
+   use several sections only where the front really changes, or where a strip of the neighbour falls on the wall.
+   Mouldings, cornices, storey lines and the ground floor meet at the corners at the same height, allowing for the slope of the street.
+3. Specs that begin with "CARRIED OVER" were written for the old pieces: keep what is right, but check positions, ends and missing parts.
+4. Write `local/houses/<house>.json`: `{"roof": "tiled" or "flat", "note": "..."}`. A house whose parts differ in height gets `bodies` too, see below.
+5. Things that stand out (balconies, cornices, eaves, jutting storeys) look larger, higher and further from the middle on a plate than they are:
+   at 18 m up, seen from 10 m away, a cornice 0.8 m out is read almost 2 m too high. `python3 scripts/true_at.py <wall>_v0 x,h,out ...` gives the true place;
+   to find `out` read one sharp corner in three views: `python3 scripts/true_at.py <wall> v0:x,h v1:x,h v2:x,h`. Do this before reading heights. Authors and reviewers both use it, and `_clean` is not for measuring such parts.
+6. Never invent lettering: what cannot be read is left out, graffiti without text are drawn as loops. Render rarely needs more than `wear` 0.25.
+7. Colours are measured, not guessed: `python3 scripts/colour_at.py local/plates/<wall>_v0.jpg x0,h0,x1,h1 white=x0,h0,x1,h1`
+   takes the cast of shade away by something of known colour in the same light. Use single views, not the clean plate.
+
+   When a tint looks wrong in the game although it was measured, `scripts/tint_from_check.py` corrects it from the check picture
+   (the same patch in photograph and game, both in sun or both in shade).
+
+## Bodies: a house of several heights
+Without `bodies` a house has one height and one roof, taken from its longest described front. A corner tower, a set-back top storey,
+a low wing or a yard needs them, in `local/houses/<house>.json`:
+```
+"bodies": [{"ring": [[x, z], ...], "wall": 6, "top": 25.6, "roof": "tiled" | "flat" | "none", "note": "..."}]
+```
+- `ring`: outline in game metres, either way round. Together the bodies cover the outline of the house. Corners within 0.35 m of the outline,
+  or of a body earlier in the list, are moved onto it. Where bodies overlap the highest one counts.
+- `wall` and `top`: metres above the pavement at the middle of that edge of the house, which is what the `top` of a front is measured from:
+  for a body behind a section, copy the section's `top`. The game ends the body 0.15 m lower by itself. The edge need not touch the body nor be described.
+- `roof`: `none` is open ground behind a wall `top` high; a described wall there keeps its own height. A small or odd plan is drawn flat even if "tiled".
+- Let bodies meet the front where its sections change; else a strip of blank wall shows over the lower section, or sky behind the higher one.
+- Blank walls are made by the game: those of a body in the colour of the front it is measured from (`wall`), the bare sides of a house in that of its
+  widest front, a little paler. Where a photograph shows another colour, give `"side": [r, g, b]`, for the whole house or in one of its `bodies`. Windows in set-back storeys cannot be described.
+- Read the plan from the orthophoto (`ortho` in `scripts/ground_views.py`), heights of what no street sees from `data/mdsn_e025.bin`
+  (as in `scripts/parcels.py`); it is smeared by 2 or 3 m at edges, so trust the fronts where they exist. Say in the `note` what comes from it.
+
+Where a front has a cornice `eaves_wood` or `eaves_tile` at its top, the tiled roof goes on from it and has no underside there.
+A step of less than 0.8 m between two described walls needs no description: it takes the height and colours of the lower one.
+
+## Roofs all over the town
+- Measured (`src/measured.js`): slopes, levels, stair heads and courts come from the LiDAR of the ICGC (`local/roofs.json`) for every building that has them. Described fronts
+  stay as they are: the roof is moved to them, and what would stand over them at the front is lowered. A house with `bodies` keeps its bodies and gets nothing from the LiDAR.
+  The two points below hold for `bodies`, for what was not measured, and with `?nolidar`.
+- Tiled (`src/roofs.js`): all slopes of a plan rise equally to their ridges, 0.34 steep, flatter in broad plans. The few plans where this fails are drawn flat.
+- Flat (`src/terraces.js`): the kind of floor (ceramic tiles, screed, gravel, sheets, paint) and its colour follow the brighter half of the orthophoto over the roof;
+  no photograph is shown. Stair heads, chimneys, tanks, aerials and the like are guesses, always the same for the same house. Behind described
+  fronts they stand back 2.4 times their height or more; none on roofs under 25 m2. `house_check.mjs` hides them.
+- Outside the zones, slivers of the old plan that stood over 1 m above the piece beside them take its height (`levelSlivers` in `src/buildings.js`).
+
+## Checking
+`node scripts/house_check.mjs <house>` writes `local/checks/<house>.jpg`: photograph left, game right, from the same spot
+with the same lens: the three longest walls and one of every other side. Look at short walls with `scripts/front_shot.mjs <wall>`.
+Trees and street furniture are missing in the game half on purpose.
+
+Look at the new picture after every correction: several of the worst faults of the first zones were made while correcting others.
+Pictures older than the description tell nothing; trees are left out on purpose.
+
+The reviewer compares and writes `local/reviews/<house>.json`: `{"ok": true or false, "round": 1 or 2, "faults": ["wall, place, what is wrong"]}`,
+with numbers (metres, sRGB), what must be mended first and what would be nice after it. Faults of the plan begin with `PLAN:`, of the
+building code with `CODE:`; they alone do not fail a house. Do not ask for detail the parts cannot draw. When author and reviewer
+disagree on a measure, both read the same corner in three views with `true_at.py`: the numbers decide.
+A house passes when all of this holds:
+- number and place of windows, balconies and doors are right on every wall, within 0.2 m;
+- height and roof edge agree with the photograph; no slits, doubled walls or parts in the air, also at the corners;
+- shops have the right name, board and kind of front;
+- materials are the right ones, and main colours look like those of the photograph allowing for its light;
+- what makes the house itself is there.
+In the second round a house passes when somebody standing in the street would recognise it and find nothing plainly wrong.
+Only what the photographs show counts. A house comes back twice at most; after that the remaining faults go in its note.

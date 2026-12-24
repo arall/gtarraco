@@ -1,0 +1,79 @@
+{
+ "wall": "c3530401CF5533B_1",
+ "note": "Short return between the two rubble walls, seen very aslant.",
+ "sections": [
+  {
+   "x0": 0,
+   "x1": 1.41,
+   "top": 13.3,
+   "skin": {
+    "m": "stucco_old",
+    "t": [
+     214,
+     190,
+     170
+    ],
+    "wear": 0.55
+   },
+   "bands": [
+    {
+     "x0": 0,
+     "x1": 1.41,
+     "h0": -0.4,
+     "h1": 7.6,
+     "skin": {
+      "m": "rubble",
+      "t": [
+       182,
+       162,
+       138
+      ],
+      "size": "medium",
+      "shape": "flat",
+      "wear": 0.5
+     },
+     "out": 0
+    }
+   ],
+   "trims": [
+    {
+     "type": "string",
+     "x0": 0,
+     "x1": 1.41,
+     "h0": 13.15,
+     "h1": 13.3,
+     "out": 0.05,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       214,
+       208,
+       196
+      ]
+     }
+    }
+   ],
+   "windows": [],
+   "balconies": [],
+   "ground": [],
+   "extras": [
+    {
+     "type": "cables",
+     "x0": 0,
+     "x1": 1.41,
+     "h0": 3.5300000000000002,
+     "h1": 3.69,
+     "out": 0.08,
+     "skin": {
+      "m": "plain",
+      "t": [
+       45,
+       45,
+       50
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

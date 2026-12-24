@@ -1,0 +1,408 @@
+{
+  "wall": "c3634607CF5533D_2",
+  "note": "Abandoned grey house, all openings walled up behind their old iron: a wide bellied balcony, a small one above, a bellied rail below; brick parapet over a dark cornice.",
+  "sections": [
+    {
+      "x0": 0,
+      "x1": 4.69,
+      "top": 9.4,
+      "skin": {
+        "m": "stucco_old",
+        "t": [
+          160,
+          154,
+          145
+        ],
+        "wear": 0.95
+      },
+      "bands": [
+        {
+          "x0": 0,
+          "x1": 4.69,
+          "h0": 8.55,
+          "h1": 9.4,
+          "skin": {
+            "m": "brick_red",
+            "t": [
+              138,
+              112,
+              102
+            ],
+            "wear": 1
+          },
+          "out": 0
+        },
+        {
+          "x0": 2.0,
+          "x1": 2.78,
+          "h0": 6.0,
+          "h1": 7.55,
+          "skin": {
+            "m": "stucco_old",
+            "t": [
+              178,
+              176,
+              174
+            ],
+            "wear": 0.4
+          },
+          "out": 0
+        },
+        {
+          "x0": 1.85,
+          "x1": 2.8,
+          "h0": 3.05,
+          "h1": 5.25,
+          "skin": {
+            "m": "stucco_old",
+            "t": [
+              180,
+              178,
+              176
+            ],
+            "wear": 0.4
+          },
+          "out": 0
+        },
+        {
+          "x0": 1.35,
+          "x1": 2.3,
+          "h0": 0.85,
+          "h1": 2.7,
+          "skin": {
+            "m": "stucco_old",
+            "t": [
+              182,
+              174,
+              164
+            ],
+            "wear": 0.5
+          },
+          "out": 0
+        },
+        {
+          "x0": 0,
+          "x1": 0.55,
+          "h0": -1.44,
+          "h1": 8.1,
+          "skin": {
+            "m": "stucco_old",
+            "t": [
+              148,
+              136,
+              120
+            ],
+            "wear": 0.8
+          },
+          "out": 0
+        },
+        {
+          "x0": 0,
+          "x1": 4.69,
+          "h0": -1.44,
+          "h1": 0.62,
+          "skin": {
+            "m": "stucco_old",
+            "t": [
+              150,
+              138,
+              126
+            ],
+            "wear": 0.8
+          },
+          "out": 0
+        },
+        {
+          "x0": 0.9,
+          "x1": 2.8,
+          "h0": 0.62,
+          "h1": 0.85,
+          "skin": {
+            "m": "brick_red",
+            "t": [
+              138,
+              112,
+              102
+            ],
+            "wear": 1
+          },
+          "out": 0
+        },
+        {
+          "x0": 2.85,
+          "x1": 4.69,
+          "h0": -1.44,
+          "h1": 1.42,
+          "skin": {
+            "m": "stucco_old",
+            "t": [
+              140,
+              130,
+              122
+            ],
+            "wear": 0.6
+          },
+          "out": 0.02
+        }
+      ],
+      "trims": [
+        {
+          "type": "cornice",
+          "x0": 0,
+          "x1": 4.69,
+          "h0": 8.12,
+          "h1": 8.52,
+          "out": 0.25,
+          "skin": {
+            "m": "ashlar",
+            "t": [
+              150,
+              138,
+              122
+            ],
+            "wear": 0.8
+          },
+          "style": "moulded"
+        },
+        {
+          "type": "string",
+          "x0": 1.75,
+          "x1": 2.95,
+          "h0": 5.5,
+          "h1": 5.62,
+          "out": 0.07,
+          "skin": {
+            "m": "ashlar",
+            "t": [
+              150,
+              138,
+              122
+            ],
+            "wear": 0.8
+          }
+        },
+        {
+          "type": "string",
+          "x0": 0,
+          "x1": 4.69,
+          "h0": 5.85,
+          "h1": 5.95,
+          "out": 0.01,
+          "skin": {
+            "m": "stucco_old",
+            "t": [
+              186,
+              164,
+              134
+            ],
+            "wear": 0.7
+          }
+        }
+      ],
+      "windows": [],
+      "balconies": [
+        {
+          "x0": 1.85,
+          "x1": 2.98,
+          "h": 5.98,
+          "out": 0.25,
+          "shape": "straight",
+          "slab": {
+            "thick": 0.12,
+            "style": "moulded",
+            "skin": {
+              "m": "ashlar",
+              "t": [
+                150,
+                138,
+                122
+              ],
+              "wear": 0.8
+            }
+          },
+          "brackets": {
+            "style": "none"
+          },
+          "rail": {
+            "type": "iron",
+            "style": "plain",
+            "h": 1.0,
+            "skin": {
+              "m": "metal_painted",
+              "t": [
+                84,
+                60,
+                56
+              ]
+            }
+          }
+        },
+        {
+          "x0": 1.35,
+          "x1": 3.75,
+          "h": 3.1,
+          "out": 0.5,
+          "shape": "rounded",
+          "slab": {
+            "thick": 0.3,
+            "style": "moulded",
+            "skin": {
+              "m": "ashlar",
+              "t": [
+                150,
+                138,
+                122
+              ],
+              "wear": 0.8
+            }
+          },
+          "brackets": {
+            "style": "none"
+          },
+          "rail": {
+            "type": "iron",
+            "style": "belly",
+            "h": 1.0,
+            "skin": {
+              "m": "metal_painted",
+              "t": [
+                84,
+                60,
+                56
+              ]
+            }
+          }
+        },
+        {
+          "x0": 1.1,
+          "x1": 2.4,
+          "h": 0.85,
+          "out": 0.3,
+          "shape": "straight",
+          "slab": {
+            "thick": 0.08,
+            "style": "moulded",
+            "skin": {
+              "m": "ashlar",
+              "t": [
+                150,
+                138,
+                122
+              ],
+              "wear": 0.8
+            }
+          },
+          "brackets": {
+            "style": "none"
+          },
+          "rail": {
+            "type": "iron",
+            "style": "belly",
+            "h": 0.88,
+            "skin": {
+              "m": "metal_painted",
+              "t": [
+                84,
+                60,
+                56
+              ]
+            }
+          }
+        }
+      ],
+      "ground": [],
+      "extras": [
+        {
+          "type": "downpipe",
+          "x0": 0.56,
+          "x1": 0.6799999999999999,
+          "h0": 0.0,
+          "h1": 8.1,
+          "out": 0.15,
+          "skin": {
+            "m": "metal_painted",
+            "t": [
+              170,
+              160,
+              150
+            ]
+          }
+        },
+        {
+          "type": "cables",
+          "x0": 0.0,
+          "x1": 1.3,
+          "h0": 3.05,
+          "h1": 3.35,
+          "out": 0.07,
+          "skin": {
+            "m": "metal_painted",
+            "t": [
+              38,
+              37,
+              38
+            ]
+          }
+        },
+        {
+          "type": "cables",
+          "x0": 1.2,
+          "x1": 4.69,
+          "h0": 2.62,
+          "h1": 2.76,
+          "out": 0.07,
+          "skin": {
+            "m": "metal_painted",
+            "t": [
+              38,
+              37,
+              38
+            ]
+          }
+        },
+        {
+          "type": "graffiti",
+          "x0": 3.0,
+          "x1": 4.5,
+          "h0": -0.2,
+          "h1": 0.95,
+          "out": 0.0,
+          "ink": [
+            60,
+            56,
+            58
+          ],
+          "style": "tag"
+        },
+        {
+          "type": "graffiti",
+          "x0": 1.0,
+          "x1": 2.2,
+          "h0": -0.2,
+          "h1": 0.45,
+          "out": 0.0,
+          "ink": [
+            70,
+            60,
+            60
+          ],
+          "style": "tag"
+        },
+        {
+          "type": "graffiti",
+          "x0": 2.2,
+          "x1": 2.7,
+          "h0": 0.3,
+          "h1": 0.75,
+          "out": 0.0,
+          "ink": [
+            50,
+            46,
+            50
+          ],
+          "style": "tag"
+        }
+      ]
+    }
+  ]
+}

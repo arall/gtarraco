@@ -1,0 +1,362 @@
+{
+ "wall": "c3935302CF5533F_0",
+ "note": "Short side of Casa dels Concilis behind the great tree: render and corner stones as on the street. Two columns of windows; of the right one three rows are seen, the left one and the top row follow the street front.",
+ "sections": [
+  {
+   "x0": 0,
+   "x1": 6.11,
+   "top": 11.64,
+   "skin": {
+    "m": "stucco_smooth",
+    "t": [
+     210,
+     172,
+     132
+    ]
+   },
+   "bands": [
+    {
+     "x0": 0,
+     "x1": 0.83,
+     "h0": -0.6599999999999999,
+     "h1": 0.8400000000000001,
+     "skin": {
+      "m": "ashlar",
+      "t": [
+       188,
+       156,
+       118
+      ],
+      "wear": 0.4
+     },
+     "out": 0.008
+    },
+    {
+     "x0": 0,
+     "x1": 1.44,
+     "h0": 0.8400000000000001,
+     "h1": 1.79,
+     "skin": {
+      "m": "ashlar",
+      "t": [
+       188,
+       156,
+       118
+      ],
+      "wear": 0.4
+     },
+     "out": 0.008
+    },
+    {
+     "x0": 0,
+     "x1": 0.63,
+     "h0": 1.79,
+     "h1": 2.7399999999999998,
+     "skin": {
+      "m": "ashlar",
+      "t": [
+       188,
+       156,
+       118
+      ],
+      "wear": 0.4
+     },
+     "out": 0.008
+    },
+    {
+     "x0": 0,
+     "x1": 1.31,
+     "h0": 2.7399999999999998,
+     "h1": 4.29,
+     "skin": {
+      "m": "ashlar",
+      "t": [
+       188,
+       156,
+       118
+      ],
+      "wear": 0.4
+     },
+     "out": 0.008
+    },
+    {
+     "x0": 0,
+     "x1": 0.56,
+     "h0": 4.29,
+     "h1": 5.14,
+     "skin": {
+      "m": "ashlar",
+      "t": [
+       188,
+       156,
+       118
+      ],
+      "wear": 0.4
+     },
+     "out": 0.008
+    },
+    {
+     "x0": 0,
+     "x1": 1.13,
+     "h0": 5.14,
+     "h1": 6.04,
+     "skin": {
+      "m": "ashlar",
+      "t": [
+       188,
+       156,
+       118
+      ],
+      "wear": 0.4
+     },
+     "out": 0.008
+    },
+    {
+     "x0": 0,
+     "x1": 0.48,
+     "h0": 6.04,
+     "h1": 11.04,
+     "skin": {
+      "m": "ashlar",
+      "t": [
+       188,
+       156,
+       118
+      ],
+      "wear": 0.4
+     },
+     "out": 0.008
+    },
+    {
+     "x0": 0,
+     "x1": 6.11,
+     "h0": -1.5,
+     "h1": 0.35,
+     "skin": {
+      "m": "stucco_old",
+      "t": [
+       190,
+       156,
+       118
+      ]
+     },
+     "out": 0.03
+    }
+   ],
+   "trims": [
+    {
+     "type": "cornice",
+     "x0": 0,
+     "x1": 6.11,
+     "h0": 11.06,
+     "h1": 11.36,
+     "out": 0.24,
+     "skin": {
+      "m": "brick_red",
+      "t": [
+       184,
+       130,
+       96
+      ]
+     },
+     "style": "brick_corbels"
+    },
+    {
+     "type": "cornice",
+     "x0": 0,
+     "x1": 6.11,
+     "h0": 11.36,
+     "h1": 11.64,
+     "out": 0.42,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       198,
+       154,
+       116
+      ]
+     },
+     "style": "moulded"
+    }
+   ],
+   "windows": [
+    {
+     "x0": 1.55,
+     "x1": 2.6,
+     "h0": 0.75,
+     "h1": 1.63,
+     "head": "flat",
+     "depth": 0.24,
+     "frame": {
+      "skin": {
+       "m": "wood_painted",
+       "t": [
+        62,
+        46,
+        40
+       ]
+      },
+      "leaves": 2,
+      "transom": 0,
+      "bars": 0
+     },
+     "surround": {
+      "style": "none"
+     },
+     "sill": null,
+     "blind": {
+      "type": "none"
+     },
+     "glass": "dark",
+     "grille": {
+      "style": "bars",
+      "out": 0.03,
+      "skin": {
+       "m": "metal_rust",
+       "t": [
+        96,
+        72,
+        54
+       ]
+      }
+     },
+     "xs": [
+      1.55,
+      4.25
+     ]
+    },
+    {
+     "x0": 1.55,
+     "x1": 2.6,
+     "h0": 2.98,
+     "h1": 4.4,
+     "head": "flat",
+     "depth": 0.26,
+     "frame": {
+      "skin": {
+       "m": "wood_painted",
+       "t": [
+        62,
+        46,
+        40
+       ]
+      },
+      "leaves": 2,
+      "transom": 0.7,
+      "bars": 0
+     },
+     "surround": {
+      "style": "none"
+     },
+     "sill": null,
+     "blind": {
+      "type": "none"
+     },
+     "glass": "dark",
+     "grille": null,
+     "leaded": {
+      "cols": 4,
+      "rows": 6,
+      "style": "lozenges"
+     },
+     "xs": [
+      1.55,
+      4.25
+     ]
+    },
+    {
+     "x0": 1.55,
+     "x1": 2.6,
+     "h0": 6.2,
+     "h1": 8.05,
+     "head": "flat",
+     "depth": 0.2,
+     "frame": {
+      "skin": {
+       "m": "wood_painted",
+       "t": [
+        62,
+        46,
+        40
+       ]
+      },
+      "leaves": 2,
+      "transom": 0.95,
+      "bars": 0
+     },
+     "surround": {
+      "style": "moulded",
+      "w": 0.22,
+      "out": 0.05,
+      "skin": {
+       "m": "ashlar",
+       "t": [
+        204,
+        178,
+        140
+       ],
+       "wear": 0.3
+      }
+     },
+     "sill": {
+      "out": 0.12,
+      "skin": {
+       "m": "ashlar",
+       "t": [
+        204,
+        178,
+        140
+       ],
+       "wear": 0.3
+      }
+     },
+     "blind": {
+      "type": "none"
+     },
+     "glass": "dark",
+     "grille": null,
+     "xs": [
+      1.55,
+      4.25
+     ]
+    },
+    {
+     "x0": 1.55,
+     "x1": 2.6,
+     "h0": 9.76,
+     "h1": 10.89,
+     "head": "flat",
+     "depth": 0.26,
+     "frame": {
+      "skin": {
+       "m": "wood_painted",
+       "t": [
+        92,
+        44,
+        36
+       ]
+      },
+      "leaves": 2,
+      "transom": 0.4,
+      "bars": 0
+     },
+     "surround": {
+      "style": "none"
+     },
+     "sill": null,
+     "blind": {
+      "type": "none"
+     },
+     "glass": "dark",
+     "grille": null,
+     "xs": [
+      1.55,
+      4.25
+     ]
+    }
+   ],
+   "ground": [],
+   "extras": []
+  }
+ ]
+}

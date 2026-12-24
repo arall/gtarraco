@@ -1,0 +1,180 @@
+{
+  "wall": "c3634611CF5533D_6",
+  "note": "Bright blue door in a white frame in the orange back, number 49, dark streaks above. Pavement resurvey: blue leaf lowered to a 0.16 m stone sill meeting the surveyed paving; sill projection inferred.",
+  "sections": [
+    {
+      "x0": 0,
+      "x1": 1.81,
+      "top": 7.85,
+      "skin": {
+        "m": "stucco_smooth",
+        "t": [
+          202,
+          108,
+          88
+        ],
+        "wear": 0.45
+      },
+      "bands": [
+        {
+          "x0": 0,
+          "x1": 1.81,
+          "h0": 0.4,
+          "h1": 5.2,
+          "skin": {
+            "m": "stucco_smooth",
+            "t": [
+              212,
+              116,
+              80
+            ],
+            "wear": 0.4
+          },
+          "out": 0
+        },
+        {
+          "x0": 0.25,
+          "x1": 1.5,
+          "h0": 5.4,
+          "h1": 6.6,
+          "skin": {
+            "m": "stucco_smooth",
+            "t": [
+              170,
+              78,
+              50
+            ],
+            "wear": 0.95
+          },
+          "out": 0
+        }
+      ],
+      "trims": [
+        {
+          "type": "cornice",
+          "x0": 0,
+          "x1": 1.81,
+          "h0": 7.7299999999999995,
+          "h1": 7.85,
+          "out": 0.12,
+          "skin": {
+            "m": "roof_tile",
+            "t": [
+              150,
+              96,
+              72
+            ]
+          },
+          "style": "eaves_tile"
+        },
+        {
+          "type": "plinth",
+          "x0": 0.7,
+          "x1": 1.4000000000000001,
+          "h0": 1.75,
+          "h1": 1.99,
+          "out": 0.22,
+          "skin": {
+            "m": "ashlar",
+            "t": [
+              190,
+              178,
+              156
+            ],
+            "wear": 0.25
+          }
+        }
+      ],
+      "windows": [],
+      "balconies": [],
+      "ground": [
+        {
+          "kind": "door",
+          "x0": 0.74,
+          "x1": 1.36,
+          "h0": 1.99,
+          "h1": 4.42,
+          "head": "flat",
+          "depth": 0.15,
+          "skin": {
+            "m": "wood_painted",
+            "t": [
+              30,
+              82,
+              184
+            ]
+          },
+          "style": "flush, knocker",
+          "leaves": 1,
+          "fanlight": 0,
+          "surround": {
+            "style": "flat",
+            "w": 0.22,
+            "out": 0.02,
+            "skin": {
+              "m": "stucco_smooth",
+              "t": [
+                230,
+                224,
+                210
+              ],
+              "wear": 0.3
+            }
+          },
+          "sign": null
+        }
+      ],
+      "extras": [
+        {
+          "type": "house_number",
+          "x0": 0.88,
+          "x1": 1.07,
+          "h0": 4.64,
+          "h1": 4.82,
+          "out": 0.03,
+          "skin": {
+            "m": "tile_ceramic",
+            "t": [
+              230,
+              228,
+              220
+            ]
+          },
+          "text": "49"
+        },
+        {
+          "type": "plaque",
+          "x0": 0.56,
+          "x1": 0.75,
+          "h0": 4.7,
+          "h1": 4.94,
+          "out": 0.03,
+          "skin": {
+            "m": "tile_ceramic",
+            "t": [
+              212,
+              200,
+              170
+            ]
+          }
+        },
+        {
+          "type": "cables",
+          "x0": 1.6,
+          "x1": 1.66,
+          "h0": 2.6,
+          "h1": 6.3,
+          "out": 0.07,
+          "skin": {
+            "m": "metal_painted",
+            "t": [
+              38,
+              37,
+              38
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

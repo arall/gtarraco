@@ -1,0 +1,530 @@
+{
+ "wall": "c3634403CF5533F_5",
+ "note": "Narrow white house next to it: iron door under a stone lintel with a fan of brown glass and iron, two balconies with rounded corners, render fallen off round the attic window.",
+ "sections": [
+  {
+   "x0": 0,
+   "x1": 3.71,
+   "top": 15.520561999999998,
+   "skin": {
+    "m": "stucco_old",
+    "t": [
+     228,
+     226,
+     220
+    ],
+    "wear": 0.6
+   },
+   "bands": [
+    {
+     "x0": 0,
+     "x1": 3.71,
+     "h0": 15.200562000000007,
+     "h1": 15.520561999999998,
+     "skin": {
+      "m": "stucco_old",
+      "t": [
+       170,
+       164,
+       148
+      ],
+      "wear": 0.95
+     },
+     "out": 0.02
+    }
+   ],
+   "trims": [
+    {
+     "type": "slab_edge",
+     "x0": 1.02,
+     "x1": 2.38,
+     "h0": 3.3,
+     "h1": 3.64,
+     "out": 0.03,
+     "skin": {
+      "m": "ashlar",
+      "t": [
+       206,
+       190,
+       162
+      ],
+      "wear": 0.5
+     }
+    },
+    {
+     "type": "cornice",
+     "x0": 0,
+     "x1": 3.71,
+     "h0": 14.62,
+     "h1": 15.120562000000007,
+     "out": 0.36,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       228,
+       226,
+       220
+      ],
+      "wear": 0.4
+     },
+     "style": "moulded"
+    }
+   ],
+   "windows": [
+    {
+     "x0": 1.08,
+     "x1": 2.25,
+     "h0": 5.57,
+     "h1": 8.1,
+     "head": "flat",
+     "depth": 0.25,
+     "frame": {
+      "skin": {
+       "m": "wood_painted",
+       "t": [
+        150,
+        150,
+        144
+       ]
+      },
+      "leaves": 2,
+      "transom": 0,
+      "bars": 2
+     },
+     "surround": {
+      "style": "flat",
+      "w": 0.27,
+      "out": 0.02,
+      "skin": {
+       "m": "ashlar",
+       "t": [
+        206,
+        190,
+        162
+       ],
+       "wear": 0.5
+      }
+     }
+    },
+    {
+     "x0": 1.22,
+     "x1": 2.2,
+     "h0": 9.5,
+     "h1": 11.6,
+     "head": "flat",
+     "depth": 0.25,
+     "frame": {
+      "skin": {
+       "m": "wood_painted",
+       "t": [
+        116,
+        66,
+        54
+       ]
+      },
+      "leaves": 2,
+      "transom": 0,
+      "bars": 2
+     },
+     "surround": {
+      "style": "flat",
+      "w": 0.3,
+      "out": 0.02,
+      "skin": {
+       "m": "ashlar",
+       "t": [
+        206,
+        190,
+        162
+       ],
+       "wear": 0.5
+      }
+     }
+    },
+    {
+     "x0": 1.28,
+     "x1": 2.05,
+     "h0": 13.35,
+     "h1": 14.2,
+     "head": "flat",
+     "depth": 0.3,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        40,
+        36,
+        36
+       ]
+      },
+      "leaves": 2,
+      "transom": 0,
+      "bars": 0
+     },
+     "glass": "dark",
+     "sill": {
+      "out": 0.18,
+      "skin": {
+       "m": "stucco_smooth",
+       "t": [
+        228,
+        226,
+        220
+       ],
+       "wear": 0.4
+      }
+     }
+    }
+   ],
+   "balconies": [
+    {
+     "x0": 0.43,
+     "x1": 2.81,
+     "h": 5.55,
+     "out": 0.45,
+     "shape": "rounded",
+     "slab": {
+      "thick": 0.2,
+      "style": "moulded",
+      "skin": {
+       "m": "ashlar",
+       "t": [
+        206,
+        190,
+        162
+       ],
+       "wear": 0.5
+      }
+     },
+     "rail": {
+      "type": "iron",
+      "style": "plain",
+      "h": 1.0,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        42,
+        42,
+        44
+       ]
+      },
+      "foot": "scrolls",
+      "foot_h": 0.28
+     },
+     "brackets": {
+      "style": "scroll",
+      "n": 2,
+      "skin": {
+       "m": "ashlar",
+       "t": [
+        206,
+        190,
+        162
+       ],
+       "wear": 0.5
+      }
+     }
+    },
+    {
+     "x0": 0.64,
+     "x1": 2.58,
+     "h": 9.47,
+     "out": 0.45,
+     "shape": "rounded",
+     "slab": {
+      "thick": 0.2,
+      "style": "moulded",
+      "skin": {
+       "m": "ashlar",
+       "t": [
+        206,
+        190,
+        162
+       ],
+       "wear": 0.5
+      }
+     },
+     "rail": {
+      "type": "iron",
+      "style": "plain",
+      "h": 1.0,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        42,
+        42,
+        44
+       ]
+      },
+      "foot": "scrolls",
+      "foot_h": 0.28
+     },
+     "brackets": {
+      "style": "scroll",
+      "n": 2,
+      "skin": {
+       "m": "ashlar",
+       "t": [
+        206,
+        190,
+        162
+       ],
+       "wear": 0.5
+      }
+     }
+    }
+   ],
+   "ground": [
+    {
+     "kind": "gate",
+     "x0": 1.05,
+     "x1": 2.35,
+     "h0": 1.05,
+     "h1": 3.3,
+     "head": "flat",
+     "depth": 0.25,
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       44,
+       46,
+       50
+      ]
+     },
+     "style": "plain, full sheet",
+     "leaves": 2
+    },
+    {
+     "kind": "window",
+     "x0": 1.05,
+     "x1": 2.35,
+     "h0": 3.65,
+     "h1": 4.35,
+     "head": "round",
+     "depth": 0.18,
+     "skin": {
+      "m": "panel",
+      "t": [
+       150,
+       96,
+       62
+      ]
+     },
+     "style": "boarded",
+     "leaves": 1
+    }
+   ],
+   "extras": [
+    {
+     "type": "fan_grille",
+     "x0": 1.05,
+     "x1": 2.35,
+     "h0": 3.66,
+     "h1": 4.34,
+     "out": -0.1,
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       40,
+       36,
+       36
+      ]
+     },
+     "rays": 9,
+     "rings": 2
+    },
+    {
+     "type": "downpipe",
+     "x0": 2.98,
+     "x1": 3.08,
+     "h0": 1.0,
+     "h1": 14.6,
+     "out": 0.1,
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       216,
+       212,
+       200
+      ]
+     }
+    },
+    {
+     "type": "cables",
+     "x0": 0,
+     "x1": 3.71,
+     "h0": 4.68,
+     "h1": 4.8,
+     "out": 0.05,
+     "skin": {
+      "m": "plain",
+      "t": [
+       44,
+       42,
+       42
+      ]
+     }
+    },
+    {
+     "type": "house_number",
+     "x0": 0.5,
+     "x1": 0.7,
+     "h0": 3.95,
+     "h1": 4.15,
+     "out": 0.02,
+     "skin": {
+      "m": "tile_ceramic",
+      "t": [
+       70,
+       72,
+       76
+      ]
+     },
+     "text": "7"
+    },
+    {
+     "type": "sign",
+     "x0": 0.5,
+     "x1": 0.8,
+     "h0": 4.45,
+     "h1": 4.7,
+     "out": 0.15,
+     "text": "",
+     "board": [
+      196,
+      192,
+      180
+     ]
+    },
+    {
+     "type": "plaque",
+     "x0": 1.5,
+     "x1": 1.78,
+     "h0": 2.55,
+     "h1": 2.75,
+     "out": 0.0,
+     "skin": {
+      "m": "panel",
+      "t": [
+       206,
+       186,
+       60
+      ]
+     }
+    },
+    {
+     "type": "patch",
+     "x0": 0.3,
+     "x1": 1.2,
+     "h0": 13.6,
+     "h1": 14.3,
+     "skin": {
+      "m": "stucco_old",
+      "t": [
+       172,
+       152,
+       130
+      ],
+      "wear": 0.75
+     }
+    },
+    {
+     "type": "patch",
+     "x0": 2.1,
+     "x1": 2.95,
+     "h0": 12.5,
+     "h1": 14.2,
+     "skin": {
+      "m": "stucco_old",
+      "t": [
+       172,
+       152,
+       130
+      ],
+      "wear": 0.75
+     }
+    },
+    {
+     "type": "patch",
+     "x0": 0.2,
+     "x1": 2.6,
+     "h0": 12.1,
+     "h1": 12.75,
+     "skin": {
+      "m": "stucco_old",
+      "t": [
+       172,
+       152,
+       130
+      ],
+      "wear": 0.75
+     }
+    },
+    {
+     "type": "patch",
+     "x0": 2.35,
+     "x1": 2.95,
+     "h0": 3.65,
+     "h1": 4.6,
+     "skin": {
+      "m": "stucco_old",
+      "t": [
+       172,
+       152,
+       130
+      ],
+      "wear": 0.75
+     }
+    },
+    {
+     "type": "patch",
+     "x0": 2.4,
+     "x1": 2.9,
+     "h0": 2.4,
+     "h1": 3.25,
+     "skin": {
+      "m": "stucco_old",
+      "t": [
+       172,
+       152,
+       130
+      ],
+      "wear": 0.75
+     }
+    },
+    {
+     "type": "patch",
+     "x0": 0.05,
+     "x1": 1.0,
+     "h0": 1.05,
+     "h1": 2.1,
+     "skin": {
+      "m": "stucco_old",
+      "t": [
+       172,
+       152,
+       130
+      ],
+      "wear": 0.75
+     }
+    },
+    {
+     "type": "patch",
+     "x0": 3.1,
+     "x1": 3.6,
+     "h0": 3.0,
+     "h1": 3.6,
+     "skin": {
+      "m": "stucco_old",
+      "t": [
+       172,
+       152,
+       130
+      ],
+      "wear": 0.75
+     }
+    }
+   ]
+  }
+ ]
+}

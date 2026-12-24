@@ -1,0 +1,254 @@
+{
+ "wall": "c3730601CF5533B_21",
+ "note": "Bingo (Las Palmeras), low stone house with tiled roofs on the slope under the Balcó. Side with the cream panelled box under the eaves; below it, behind stairs and palms, an open porch is guessed.",
+ "sections": [
+  {
+   "x0": 0,
+   "x1": 14.6,
+   "top": 8.0,
+   "skin": {
+    "m": "rubble",
+    "t": [
+     206,
+     194,
+     176
+    ],
+    "size": "medium",
+    "shape": "flat",
+    "wear": 0.3
+   },
+   "trims": [
+    {
+     "type": "cornice",
+     "x0": 0,
+     "x1": 14.6,
+     "h0": 7.7,
+     "h1": 8.0,
+     "out": 0.4,
+     "skin": {
+      "m": "roof_tile",
+      "t": [
+       196,
+       112,
+       76
+      ]
+     },
+     "style": "eaves_tile"
+    },
+    {
+     "type": "panel",
+     "x0": 5.0,
+     "x1": 5.95,
+     "h0": 4.8,
+     "h1": 7.3,
+     "out": 0.05,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       224,
+       208,
+       172
+      ],
+      "wear": 0.25
+     },
+     "style": "raised"
+    },
+    {
+     "type": "panel",
+     "x0": 6.0,
+     "x1": 6.95,
+     "h0": 4.8,
+     "h1": 7.3,
+     "out": 0.05,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       224,
+       208,
+       172
+      ],
+      "wear": 0.25
+     },
+     "style": "raised"
+    },
+    {
+     "type": "panel",
+     "x0": 7.0,
+     "x1": 7.95,
+     "h0": 4.8,
+     "h1": 7.3,
+     "out": 0.05,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       224,
+       208,
+       172
+      ],
+      "wear": 0.25
+     },
+     "style": "raised"
+    },
+    {
+     "type": "panel",
+     "x0": 8.0,
+     "x1": 8.95,
+     "h0": 4.8,
+     "h1": 7.3,
+     "out": 0.05,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       224,
+       208,
+       172
+      ],
+      "wear": 0.25
+     },
+     "style": "raised"
+    },
+    {
+     "type": "panel",
+     "x0": 9.0,
+     "x1": 9.95,
+     "h0": 4.8,
+     "h1": 7.3,
+     "out": 0.05,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       224,
+       208,
+       172
+      ],
+      "wear": 0.25
+     },
+     "style": "raised"
+    },
+    {
+     "type": "panel",
+     "x0": 10.0,
+     "x1": 10.95,
+     "h0": 4.8,
+     "h1": 7.3,
+     "out": 0.05,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       224,
+       208,
+       172
+      ],
+      "wear": 0.25
+     },
+     "style": "raised"
+    },
+    {
+     "type": "panel",
+     "x0": 11.0,
+     "x1": 11.95,
+     "h0": 4.8,
+     "h1": 7.3,
+     "out": 0.05,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       224,
+       208,
+       172
+      ],
+      "wear": 0.25
+     },
+     "style": "raised"
+    },
+    {
+     "type": "panel",
+     "x0": 12.0,
+     "x1": 12.95,
+     "h0": 4.8,
+     "h1": 7.3,
+     "out": 0.05,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       224,
+       208,
+       172
+      ],
+      "wear": 0.25
+     },
+     "style": "raised"
+    }
+   ],
+   "bands": [
+    {
+     "x0": 4.7,
+     "x1": 13.2,
+     "h0": 4.4,
+     "h1": 7.6,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       224,
+       208,
+       172
+      ],
+      "wear": 0.25
+     },
+     "out": 0.45
+    }
+   ],
+   "windows": [],
+   "balconies": [],
+   "ground": [
+    {
+     "kind": "porch",
+     "x0": 5.2,
+     "x1": 8.6,
+     "xs": [
+      5.2,
+      9.2
+     ],
+     "h0": 0.2,
+     "h1": 3.7,
+     "head": "flat",
+     "thick": 0.4,
+     "deep": 2.5,
+     "wall": {
+      "m": "rubble",
+      "t": [
+       206,
+       194,
+       176
+      ],
+      "size": "medium",
+      "shape": "flat",
+      "wear": 0.3
+     },
+     "floor": {
+      "m": "concrete",
+      "t": [
+       178,
+       168,
+       150
+      ]
+     },
+     "ceiling": {
+      "style": "flat",
+      "h": 3.9,
+      "skin": {
+       "m": "stucco_smooth",
+       "t": [
+        224,
+        208,
+        172
+       ],
+       "wear": 0.25
+      }
+     }
+    }
+   ],
+   "extras": []
+  }
+ ]
+}

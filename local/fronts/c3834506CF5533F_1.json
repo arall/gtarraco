@@ -1,0 +1,209 @@
+{
+ "wall": "c3834506CF5533F_1",
+ "note": "Blank end on the corner of Carrer d'en Ventallols: two strings, two street plates and a small half open metal door.",
+ "sections": [
+  {
+   "x0": 0,
+   "x1": 3.18,
+   "top": 13.5,
+   "skin": {
+    "m": "stucco_smooth",
+    "t": [
+     230,
+     216,
+     194
+    ]
+   },
+   "bands": [
+    {
+     "x0": 3.0,
+     "x1": 3.18,
+     "h0": 0.35,
+     "h1": 13.5,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       216,
+       198,
+       162
+      ]
+     },
+     "out": 0.01
+    }
+   ],
+   "trims": [
+    {
+     "type": "string",
+     "x0": 0,
+     "x1": 3.18,
+     "h0": 7.1,
+     "h1": 7.24,
+     "out": 0.03,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       216,
+       198,
+       162
+      ]
+     }
+    },
+    {
+     "type": "string",
+     "x0": 0,
+     "x1": 3.18,
+     "h0": 10.1,
+     "h1": 10.24,
+     "out": 0.03,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       216,
+       198,
+       162
+      ]
+     }
+    },
+    {
+     "type": "string",
+     "x0": 0,
+     "x1": 3.0,
+     "h0": 3.55,
+     "h1": 3.68,
+     "out": 0.02,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       216,
+       198,
+       162
+      ]
+     }
+    }
+   ],
+   "windows": [],
+   "balconies": [],
+   "ground": [
+    {
+     "kind": "door",
+     "x0": 1.12,
+     "x1": 1.8,
+     "h0": -0.1,
+     "h1": 1.72,
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       116,
+       48,
+       50
+      ]
+     },
+     "style": "flush door, no bell",
+     "head": "flat",
+     "depth": 0.12,
+     "leaves": 1,
+     "fanlight": 0,
+     "sign": null,
+     "surround": {
+      "style": "flat",
+      "w": 0.05,
+      "out": 0.02,
+      "skin": {
+       "m": "wood_painted",
+       "t": [
+        176,
+        66,
+        68
+       ]
+      }
+     }
+    }
+   ],
+   "extras": [
+    {
+     "type": "cables",
+     "x0": 0,
+     "x1": 3.18,
+     "h0": 3.66,
+     "h1": 3.8,
+     "out": 0.06,
+     "skin": {
+      "m": "plain",
+      "t": [
+       38,
+       36,
+       36
+      ]
+     }
+    },
+    {
+     "type": "sign",
+     "x0": 2.67,
+     "x1": 3.16,
+     "h0": 3.11,
+     "h1": 3.63,
+     "out": 0.03,
+     "text": "DISTRITO 1\u00ba | BARRIO 3\u00ba | CALLE | DE VENTALLOLS",
+     "board": [
+      222,
+      204,
+      160
+     ],
+     "ink": [
+      70,
+      60,
+      48
+     ],
+     "font": "condensed"
+    },
+    {
+     "type": "sign",
+     "x0": 2.58,
+     "x1": 3.15,
+     "h0": 2.63,
+     "h1": 2.97,
+     "out": 0.02,
+     "text": "CARRER | D'EN VENTALLOLS",
+     "board": [
+      224,
+      228,
+      230
+     ],
+     "ink": [
+      92,
+      74,
+      64
+     ],
+     "font": "serif"
+    },
+    {
+     "type": "cable",
+     "x0": 2.0,
+     "x1": 2.06,
+     "h0": 1.7,
+     "h1": 3.7,
+     "out": 0.04,
+     "skin": {
+      "m": "plain",
+      "t": [
+       38,
+       36,
+       36
+      ]
+     }
+    }
+   ],
+   "base": {
+    "top": 0.35,
+    "skin": {
+     "m": "stucco_rough",
+     "t": [
+      186,
+      176,
+      156
+     ]
+    }
+   }
+  }
+ ]
+}

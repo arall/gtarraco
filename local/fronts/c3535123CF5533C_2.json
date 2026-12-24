@@ -1,0 +1,139 @@
+{
+ "wall": "c3535123CF5533C_2",
+ "note": "Rear wall towards the walls of the circus, seen from no street: the panoramas only show the old masonry in front. Sober, in the colours of the house; the windows are guessed.",
+ "sections": [
+  {
+   "x0": 0,
+   "x1": 4.85,
+   "top": 15.2,
+   "skin": {
+    "m": "stucco_old",
+    "t": [
+     214,
+     200,
+     172
+    ],
+    "wear": 0.5
+   },
+   "bands": [],
+   "trims": [
+    {
+     "type": "cornice",
+     "x0": 0,
+     "x1": 4.85,
+     "h0": 14.95,
+     "h1": 15.2,
+     "out": 0.25,
+     "skin": {
+      "m": "roof_tile",
+      "t": [
+       186,
+       120,
+       88
+      ]
+     },
+     "style": "eaves_tile"
+    }
+   ],
+   "windows": [
+    {
+     "x0": 0.8,
+     "x1": 1.7,
+     "h0": 3.6,
+     "h1": 5.0,
+     "head": "flat",
+     "depth": 0.22,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        232,
+        232,
+        228
+       ]
+      },
+      "leaves": 2,
+      "transom": 0,
+      "bars": 0
+     },
+     "surround": {
+      "style": "none"
+     },
+     "hood": {
+      "style": "none"
+     },
+     "sill": null,
+     "blind": {
+      "type": "persiana",
+      "down": 0.4,
+      "skin": {
+       "m": "slats_roller",
+       "t": [
+        226,
+        226,
+        222
+       ]
+      }
+     },
+     "glass": "home",
+     "grille": null,
+     "hs": [
+      3.6,
+      7.0,
+      10.4
+     ]
+    },
+    {
+     "x0": 3.0,
+     "x1": 3.9,
+     "h0": 3.6,
+     "h1": 5.0,
+     "head": "flat",
+     "depth": 0.22,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        232,
+        232,
+        228
+       ]
+      },
+      "leaves": 2,
+      "transom": 0,
+      "bars": 0
+     },
+     "surround": {
+      "style": "none"
+     },
+     "hood": {
+      "style": "none"
+     },
+     "sill": null,
+     "blind": {
+      "type": "persiana",
+      "down": 0.2,
+      "skin": {
+       "m": "slats_roller",
+       "t": [
+        226,
+        226,
+        222
+       ]
+      }
+     },
+     "glass": "home",
+     "grille": null,
+     "hs": [
+      3.6,
+      7.0,
+      10.4
+     ]
+    }
+   ],
+   "balconies": [],
+   "ground": [],
+   "extras": []
+  }
+ ]
+}

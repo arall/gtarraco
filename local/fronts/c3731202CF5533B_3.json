@@ -1,0 +1,476 @@
+{
+ "wall": "c3731202CF5533B_3",
+ "note": "H10 Imperial Tarraco, white curved block of 1963 on a podium. End wall over the square: ten windows, podium of stone panels, casino under a long marquee. Blue panels and gold door as in the panorama.",
+ "sections": [
+  {
+   "x0": 0,
+   "x1": 14.65,
+   "top": 31.8,
+   "skin": {
+    "m": "stucco_smooth",
+    "t": [
+     238,
+     237,
+     232
+    ],
+    "wear": 0.1
+   },
+   "base": {
+    "top": 12.4,
+    "skin": {
+     "m": "travertine",
+     "t": [
+      204,
+      184,
+      156
+     ],
+     "wear": 0.15
+    }
+   },
+   "bands": [
+    {
+     "x0": 0,
+     "x1": 14.65,
+     "h0": 0,
+     "h1": 12.4,
+     "skin": {
+      "m": "travertine",
+      "t": [
+       204,
+       184,
+       156
+      ],
+      "wear": 0.15
+     },
+     "out": 0.5
+    },
+    {
+     "x0": -2.2,
+     "x1": 14.65,
+     "h0": 12.4,
+     "h1": 31.8,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       238,
+       237,
+       232
+      ],
+      "wear": 0.1
+     },
+     "out": 0.8
+    },
+    {
+     "x0": 0,
+     "x1": 14.65,
+     "h0": 0,
+     "h1": 3.9,
+     "skin": {
+      "m": "plain",
+      "t": [
+       38,
+       52,
+       140
+      ]
+     },
+     "out": 0.55
+    },
+    {
+     "x0": 0,
+     "x1": 2.9,
+     "h0": 0,
+     "h1": 3.9,
+     "skin": {
+      "m": "plain",
+      "t": [
+       28,
+       112,
+       176
+      ]
+     },
+     "out": 0.57
+    },
+    {
+     "x0": 6.0,
+     "x1": 8.8,
+     "h0": 0,
+     "h1": 3.9,
+     "skin": {
+      "m": "plain",
+      "t": [
+       74,
+       178,
+       176
+      ]
+     },
+     "out": 0.57
+    },
+    {
+     "x0": 10.2,
+     "x1": 12.7,
+     "h0": 2,
+     "h1": 3.9,
+     "skin": {
+      "m": "metal_brushed",
+      "t": [
+       196,
+       160,
+       92
+      ]
+     },
+     "out": 0.62
+    },
+    {
+     "x0": 0.3,
+     "x1": 14.65,
+     "h0": 3.75,
+     "h1": 5.25,
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       88,
+       82,
+       76
+      ]
+     },
+     "out": 2.9
+    }
+   ],
+   "trims": [
+    {
+     "type": "cornice",
+     "x0": -2.2,
+     "x1": 14.65,
+     "h0": 31.62,
+     "h1": 31.8,
+     "out": 0.86,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       226,
+       226,
+       221
+      ],
+      "wear": 0.12
+     },
+     "style": "plain"
+    }
+   ],
+   "windows": [
+    {
+     "x0": 6.6,
+     "x1": 8.7,
+     "h0": 14.21,
+     "h1": 15.81,
+     "head": "flat",
+     "depth": 0.35,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        34,
+        40,
+        60
+       ]
+      },
+      "leaves": 2,
+      "transom": 0,
+      "bars": 0
+     },
+     "xs": [
+      6.6,
+      9.9
+     ],
+     "hs": [
+      14.21,
+      17.46,
+      20.71,
+      23.96,
+      27.21
+     ],
+     "surround": {
+      "style": "flat",
+      "w": 0.09,
+      "out": 0.03,
+      "skin": {
+       "m": "stucco_smooth",
+       "t": [
+        206,
+        190,
+        164
+       ]
+      }
+     },
+     "sill": {
+      "out": 0.05,
+      "skin": {
+       "m": "stucco_smooth",
+       "t": [
+        206,
+        190,
+        164
+       ]
+      }
+     },
+     "glass": "curtain"
+    },
+    {
+     "x0": 1.2,
+     "x1": 4.45,
+     "h0": 10.95,
+     "h1": 11.85,
+     "head": "flat",
+     "depth": 0.25,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        34,
+        40,
+        60
+       ]
+      },
+      "leaves": 4,
+      "transom": 0,
+      "bars": 0
+     },
+     "sill": null,
+     "glass": "curtain"
+    },
+    {
+     "x0": 1.2,
+     "x1": 4.45,
+     "h0": 6.3,
+     "h1": 8.4,
+     "head": "flat",
+     "depth": 0.25,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        34,
+        40,
+        60
+       ]
+      },
+      "leaves": 4,
+      "transom": 1.15,
+      "bars": 0
+     },
+     "sill": null,
+     "glass": "curtain",
+     "surround": {
+      "style": "flat",
+      "w": 0.14,
+      "out": 0.05,
+      "skin": {
+       "m": "travertine",
+       "t": [
+        204,
+        184,
+        156
+       ],
+       "wear": 0.15
+      }
+     }
+    },
+    {
+     "x0": 5.05,
+     "x1": 9.25,
+     "h0": 10.95,
+     "h1": 11.85,
+     "head": "flat",
+     "depth": 0.25,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        34,
+        40,
+        60
+       ]
+      },
+      "leaves": 4,
+      "transom": 0,
+      "bars": 0
+     },
+     "sill": null,
+     "glass": "curtain"
+    },
+    {
+     "x0": 5.05,
+     "x1": 9.25,
+     "h0": 6.3,
+     "h1": 8.4,
+     "head": "flat",
+     "depth": 0.25,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        34,
+        40,
+        60
+       ]
+      },
+      "leaves": 4,
+      "transom": 1.15,
+      "bars": 0
+     },
+     "sill": null,
+     "glass": "curtain",
+     "surround": {
+      "style": "flat",
+      "w": 0.14,
+      "out": 0.05,
+      "skin": {
+       "m": "travertine",
+       "t": [
+        204,
+        184,
+        156
+       ],
+       "wear": 0.15
+      }
+     }
+    },
+    {
+     "x0": 9.8,
+     "x1": 13.0,
+     "h0": 10.95,
+     "h1": 11.85,
+     "head": "flat",
+     "depth": 0.25,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        34,
+        40,
+        60
+       ]
+      },
+      "leaves": 4,
+      "transom": 0,
+      "bars": 0
+     },
+     "sill": null,
+     "glass": "curtain"
+    },
+    {
+     "x0": 9.8,
+     "x1": 13.0,
+     "h0": 6.3,
+     "h1": 8.4,
+     "head": "flat",
+     "depth": 0.25,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        34,
+        40,
+        60
+       ]
+      },
+      "leaves": 4,
+      "transom": 1.15,
+      "bars": 0
+     },
+     "sill": null,
+     "glass": "curtain",
+     "surround": {
+      "style": "flat",
+      "w": 0.14,
+      "out": 0.05,
+      "skin": {
+       "m": "travertine",
+       "t": [
+        204,
+        184,
+        156
+       ],
+       "wear": 0.15
+      }
+     }
+    }
+   ],
+   "balconies": [],
+   "ground": [
+    {
+     "kind": "door",
+     "x0": 10.4,
+     "x1": 12.5,
+     "h0": -0.2,
+     "h1": 2.0,
+     "head": "flat",
+     "depth": 0.2,
+     "skin": {
+      "m": "metal_brushed",
+      "t": [
+       170,
+       136,
+       80
+      ]
+     },
+     "style": "dark glass double door",
+     "leaves": 2,
+     "fanlight": 0,
+     "inside": "dark"
+    }
+   ],
+   "extras": [
+    {
+     "type": "sign",
+     "x0": 0.9,
+     "x1": 4.0,
+     "h0": 4.2,
+     "h1": 4.95,
+     "out": 2.98,
+     "text": "CASINO",
+     "ink": [
+      236,
+      236,
+      232
+     ],
+     "font": "serif",
+     "board": null
+    },
+    {
+     "type": "sign",
+     "x0": 8.5,
+     "x1": 11.6,
+     "h0": 4.2,
+     "h1": 4.95,
+     "out": 2.98,
+     "text": "CASINO",
+     "ink": [
+      236,
+      236,
+      232
+     ],
+     "font": "serif",
+     "board": null
+    },
+    {
+     "type": "poster",
+     "x0": 3.2,
+     "x1": 4.8,
+     "h0": 0.5,
+     "h1": 3.5,
+     "out": 0.6,
+     "skin": {
+      "m": "plain",
+      "t": [
+       170,
+       84,
+       48
+      ]
+     },
+     "style": "frameless",
+     "from": 0.6
+    }
+   ]
+  }
+ ]
+}

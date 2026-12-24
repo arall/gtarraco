@@ -1,0 +1,62 @@
+{
+  "wall": "c3935911CF5533F_0",
+  "note": "Blind rear wall seen only as warm rendered fragments through ivy. No visible opening in any of four views; hidden areas plain and height survey-derived. Rear render uses the same tint as the street face; vegetation is an occluder, not evidence of brick or additional windows. First remote drawing reviewed; large-surface tints tested with tint_from_check. Reference patches contaminated by shadow/glazing gave unstable corrections and were rejected; conservative shared house tints retained. Precise colour remains a review uncertainty. No photographic textures. Review: warm orange-ochre common render, nearly square upper centre window and opaque dark-brown arch closing; grey block plinth removed. Door feet updated to the second pavement survey, preserving photographed heads.",
+  "sections": [
+    {
+      "x0": 0,
+      "x1": 10.52,
+      "top": 16.2,
+      "skin": {
+        "m": "stucco_old",
+        "t": [
+          222,
+          184,
+          128
+        ],
+        "wear": 0.08
+      },
+      "bands": [
+        {
+          "x0": 0,
+          "x1": 10.52,
+          "h0": -0.9,
+          "h1": 0,
+          "skin": {
+            "m": "stucco_old",
+            "t": [
+              219,
+              201,
+              158
+            ],
+            "wear": 0.16
+          },
+          "out": 0
+        }
+      ],
+      "trims": [],
+      "windows": [],
+      "balconies": [],
+      "ground": [],
+      "extras": [
+        {
+          "type": "cable",
+          "x0": 0,
+          "x1": 10.52,
+          "h0": 1,
+          "h1": 1.06,
+          "skin": {
+            "m": "metal_painted",
+            "t": [
+              43,
+              44,
+              43
+            ],
+            "wear": 0.16
+          },
+          "out": 0.03
+        }
+      ],
+      "low": -1.8
+    }
+  ]
+}

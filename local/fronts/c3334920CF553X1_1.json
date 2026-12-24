@@ -1,0 +1,205 @@
+{
+ "wall": "c3334920CF553X1_1",
+ "note": "Entrance of the low building: maroon metal door with a glazed top in a rubble wall under the salmon band, brick at the left. Written for the corrected ring of the plan (corner 0.4 to 0.7 m further back).",
+ "sections": [
+  {
+   "x0": 0,
+   "x1": 2.75,
+   "top": 5.47,
+   "skin": {
+    "m": "rubble",
+    "t": [
+     204,
+     183,
+     158
+    ],
+    "size": "medium",
+    "shape": "rough"
+   },
+   "bands": [
+    {
+     "x0": 0,
+     "x1": 0.95,
+     "h0": -0.5,
+     "h1": 3.0,
+     "skin": {
+      "m": "brick_thin",
+      "t": [
+       152,
+       102,
+       82
+      ]
+     },
+     "out": 0.02
+    },
+    {
+     "x0": 0,
+     "x1": 2.75,
+     "h0": 3.0,
+     "h1": 3.53,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       206,
+       102,
+       84
+      ],
+      "wear": 0.35
+     },
+     "out": 0.03
+    }
+   ],
+   "trims": [
+    {
+     "type": "string",
+     "x0": 0,
+     "x1": 2.75,
+     "h0": 5.34,
+     "h1": 5.47,
+     "out": 0.07,
+     "skin": {
+      "m": "brick_thin",
+      "t": [
+       152,
+       102,
+       82
+      ]
+     }
+    }
+   ],
+   "windows": [],
+   "balconies": [],
+   "ground": [
+    {
+     "kind": "door",
+     "x0": 1.75,
+     "x1": 2.5,
+     "h0": 0.4,
+     "h1": 2.5,
+     "head": "flat",
+     "depth": 0.2,
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       112,
+       40,
+       56
+      ]
+     },
+     "style": "glass above, low panel, dark glass",
+     "leaves": 1,
+     "fanlight": 0,
+     "surround": {
+      "style": "flat",
+      "w": 0.06,
+      "out": 0.02,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        70,
+        66,
+        74
+       ]
+      }
+     },
+     "sign": null
+    }
+   ],
+   "extras": [
+    {
+     "type": "bar",
+     "line": [
+      [
+       0.05,
+       5.27,
+       -0.35
+      ],
+      [
+       0.05,
+       7.17,
+       -0.35
+      ]
+     ],
+     "w": 0.07,
+     "d": 0.07,
+     "style": "round",
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       36,
+       92,
+       78
+      ]
+     }
+    },
+    {
+     "type": "bar",
+     "line": [
+      [
+       2.6999999999999997,
+       5.27,
+       -0.35
+      ],
+      [
+       2.6999999999999997,
+       7.17,
+       -0.35
+      ]
+     ],
+     "w": 0.07,
+     "d": 0.07,
+     "style": "round",
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       36,
+       92,
+       78
+      ]
+     }
+    },
+    {
+     "type": "net",
+     "x0": 0,
+     "x1": 2.75,
+     "h0": 5.47,
+     "h1": 7.17,
+     "out": -0.35,
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       36,
+       92,
+       78
+      ]
+     },
+     "style": "see-through thin"
+    },
+    {
+     "type": "vent",
+     "x0": 1.0,
+     "x1": 1.2,
+     "h0": 2.65,
+     "h1": 2.9,
+     "out": 0.02
+    },
+    {
+     "type": "plaque",
+     "x0": 1.05,
+     "x1": 1.3,
+     "h0": 3.05,
+     "h1": 3.45,
+     "out": 0.05,
+     "skin": {
+      "m": "panel",
+      "t": [
+       214,
+       96,
+       80
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

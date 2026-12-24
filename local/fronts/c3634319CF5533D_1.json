@@ -1,0 +1,266 @@
+{
+ "wall": "c3634319CF5533D_1",
+ "note": "Short brick and rubble side over the yard: half lost render, roller blinds, downpipe. Lower part hidden by the railing of the street.",
+ "sections": [
+  {
+   "x0": 0,
+   "x1": 2.14,
+   "top": 13.7,
+   "skin": {
+    "m": "brick_red",
+    "t": [
+     196,
+     148,
+     114
+    ],
+    "wear": 0.6
+   },
+   "bands": [
+    {
+     "x0": 1.5,
+     "x1": 2.14,
+     "h0": -0.3,
+     "h1": 13.4,
+     "skin": {
+      "m": "rubble",
+      "t": [
+       198,
+       168,
+       130
+      ],
+      "size": "small",
+      "shape": "flat",
+      "wear": 0.6
+     },
+     "out": 0
+    },
+    {
+     "x0": 0,
+     "x1": 1.5,
+     "h0": -0.3,
+     "h1": 4.2,
+     "skin": {
+      "m": "stucco_old",
+      "t": [
+       170,
+       142,
+       114
+      ],
+      "wear": 0.8
+     },
+     "out": 0
+    }
+   ],
+   "trims": [
+    {
+     "type": "cornice",
+     "x0": 0,
+     "x1": 2.14,
+     "h0": 13.5,
+     "h1": 13.7,
+     "out": 0.2,
+     "skin": {
+      "m": "roof_tile",
+      "t": [
+       170,
+       120,
+       92
+      ]
+     },
+     "style": "eaves_tile"
+    }
+   ],
+   "windows": [
+    {
+     "x0": 0.12,
+     "x1": 0.88,
+     "h0": 11.45,
+     "h1": 12.7,
+     "head": "flat",
+     "depth": 0.15,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        226,
+        226,
+        222
+       ]
+      },
+      "leaves": 2,
+      "transom": 0,
+      "bars": 1
+     },
+     "surround": {
+      "style": "none"
+     },
+     "sill": null,
+     "blind": {
+      "type": "none"
+     },
+     "glass": "curtain",
+     "grille": null
+    },
+    {
+     "x0": 0.12,
+     "x1": 0.92,
+     "h0": 8.0,
+     "h1": 9.5,
+     "head": "flat",
+     "depth": 0.1,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        226,
+        226,
+        222
+       ]
+      },
+      "leaves": 2,
+      "transom": 0,
+      "bars": 1
+     },
+     "surround": {
+      "style": "none"
+     },
+     "sill": null,
+     "blind": {
+      "type": "persiana",
+      "down": 1,
+      "skin": {
+       "m": "slats_roller",
+       "t": [
+        228,
+        226,
+        220
+       ]
+      }
+     },
+     "glass": "curtain",
+     "grille": null
+    },
+    {
+     "x0": 0.12,
+     "x1": 0.88,
+     "h0": 4.85,
+     "h1": 6.45,
+     "head": "flat",
+     "depth": 0.12,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        226,
+        226,
+        222
+       ]
+      },
+      "leaves": 2,
+      "transom": 0,
+      "bars": 1
+     },
+     "surround": {
+      "style": "none"
+     },
+     "sill": null,
+     "blind": {
+      "type": "persiana",
+      "down": 0.6,
+      "skin": {
+       "m": "slats_roller",
+       "t": [
+        206,
+        192,
+        164
+       ]
+      }
+     },
+     "glass": "curtain",
+     "grille": {
+      "style": "bars",
+      "out": 0.05,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        40,
+        38,
+        40
+       ]
+      }
+     }
+    }
+   ],
+   "balconies": [],
+   "ground": [],
+   "extras": [
+    {
+     "type": "downpipe",
+     "x0": 1.27,
+     "x1": 1.37,
+     "h0": 1.0,
+     "h1": 13.4,
+     "out": 0.12,
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       160,
+       156,
+       150
+      ]
+     }
+    },
+    {
+     "type": "cables",
+     "x0": 0,
+     "x1": 1.4,
+     "h0": 7.15,
+     "h1": 7.25,
+     "out": 0.08,
+     "skin": {
+      "m": "plain",
+      "t": [
+       46,
+       44,
+       46
+      ]
+     }
+    },
+    {
+     "type": "patch",
+     "x0": 0,
+     "x1": 0.9,
+     "h0": 9.8,
+     "h1": 11.2,
+     "out": 0,
+     "skin": {
+      "m": "stucco_old",
+      "t": [
+       206,
+       172,
+       138
+      ],
+      "wear": 0.6
+     }
+    },
+    {
+     "type": "patch",
+     "x0": 0.9,
+     "x1": 1.25,
+     "h0": 6.4,
+     "h1": 11.4,
+     "out": 0,
+     "skin": {
+      "m": "stucco_old",
+      "t": [
+       206,
+       172,
+       138
+      ],
+      "wear": 0.6
+     }
+    }
+   ]
+  }
+ ]
+}

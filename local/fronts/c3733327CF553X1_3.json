@@ -1,0 +1,169 @@
+{
+ "wall": "c3733327CF553X1_3",
+ "note": "Iron gate of the narrow passage between the tobacconist and the next house, open leaf at the left, painted boards of Musical Ribas and the art school Barenys hung over it on an iron post, small show case on the right.",
+ "sections": [
+  {
+   "x0": 0,
+   "x1": 1.8,
+   "top": 2.95,
+   "skin": {
+    "m": "metal_painted",
+    "t": [
+     52,
+     52,
+     56
+    ]
+   },
+   "bands": [],
+   "trims": [],
+   "windows": [],
+   "balconies": [],
+   "ground": [
+    {
+     "kind": "gate",
+     "x0": 0.06,
+     "x1": 1.74,
+     "h0": 0.0,
+     "h1": 2.88,
+     "head": "flat",
+     "depth": 0.05,
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       52,
+       52,
+       56
+      ]
+     },
+     "style": "iron gate, plain, full",
+     "leaves": 1,
+     "fanlight": 0,
+     "surround": {
+      "style": "none"
+     },
+     "sign": null
+    }
+   ],
+   "extras": [
+    {
+     "type": "sign",
+     "x0": 0.3,
+     "x1": 1.45,
+     "h0": 3.36,
+     "h1": 3.72,
+     "out": 0.06,
+     "text": "MUSICAL | RIBAS",
+     "board": [
+      150,
+      158,
+      170
+     ],
+     "ink": [
+      196,
+      92,
+      50
+     ],
+     "font": "serif"
+    },
+    {
+     "type": "sign",
+     "x0": 0.3,
+     "x1": 1.45,
+     "h0": 2.98,
+     "h1": 3.32,
+     "out": 0.06,
+     "text": "ESTUDI SALA D'ART | BARENYS",
+     "board": [
+      150,
+      158,
+      170
+     ],
+     "ink": [
+      196,
+      92,
+      50
+     ],
+     "font": "serif"
+    },
+    {
+     "type": "bar",
+     "x0": 1.5,
+     "x1": 1.6,
+     "h0": 0,
+     "h1": 4.3,
+     "out": 0.06,
+     "line": [
+      [
+       1.6,
+       -0.1,
+       0.05
+      ],
+      [
+       1.6,
+       4.3,
+       0.05
+      ]
+     ],
+     "w": 0.07,
+     "d": 0.07,
+     "style": "square",
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       52,
+       52,
+       56
+      ]
+     }
+    },
+    {
+     "type": "bar",
+     "x0": 0.3,
+     "x1": 1.6,
+     "h0": 3.78,
+     "h1": 3.82,
+     "out": 0.06,
+     "line": [
+      [
+       0.25,
+       3.8,
+       0.06
+      ],
+      [
+       1.6,
+       3.8,
+       0.06
+      ]
+     ],
+     "w": 0.04,
+     "d": 0.04,
+     "style": "square",
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       52,
+       52,
+       56
+      ]
+     }
+    },
+    {
+     "type": "alarm",
+     "x0": 1.42,
+     "x1": 1.74,
+     "h0": 0.95,
+     "h1": 2.1,
+     "out": 0.22,
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       70,
+       60,
+       58
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

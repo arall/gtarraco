@@ -1,0 +1,74 @@
+{
+ "wall": "c3530709CF5533B_20",
+ "note": "Rambla Nova 2, great stone house of 1933 at the end of the Rambla. End of its garden terrace over the lane: plain ochre wall under a balustrade; the plate shows mostly the neighbours.",
+ "sections": [
+  {
+   "x0": 0,
+   "x1": 10.71,
+   "top": 7.95,
+   "skin": {
+    "m": "stucco_old",
+    "t": [
+     206,
+     176,
+     134
+    ],
+    "wear": 0.5
+   },
+   "base": {
+    "top": 3,
+    "skin": {
+     "m": "rubble",
+     "t": [
+      190,
+      172,
+      146
+     ]
+    }
+   },
+   "trims": [
+    {
+     "type": "string",
+     "x0": 0,
+     "x1": 10.71,
+     "h0": 6.9,
+     "h1": 7.05,
+     "out": 0.1,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       220,
+       210,
+       190
+      ],
+      "wear": 0.25
+     },
+     "style": "plain"
+    },
+    {
+     "type": "balustrade",
+     "x0": 0,
+     "x1": 10.71,
+     "h0": 7.05,
+     "h1": 7.95,
+     "out": 0.05,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       220,
+       210,
+       190
+      ],
+      "wear": 0.25
+     },
+     "style": "plain"
+    }
+   ],
+   "bands": [],
+   "windows": [],
+   "balconies": [],
+   "ground": [],
+   "extras": []
+  }
+ ]
+}

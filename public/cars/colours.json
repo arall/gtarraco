@@ -1,0 +1,13 @@
+{
+ "note": "Share of colours by year of the car, in Spain. Read: 2001 grey 54 % and white 9 % (carVertical, El Pais 18-12-2023); 2014 white 41 %, grey 19 %; 2025 grey 31 %, white 29 %, green 3 % (AutoUncle, 1-9-2026). Guessed: everything else, the years between, and the paints of each colour. There are no figures for Tarragona.",
+ "years": {
+  "2001": {"grey": 54, "white": 9, "black": 12, "blue": 13, "red": 8, "green": 3, "beige": 1},
+  "2008": {"grey": 42, "white": 17, "black": 23, "blue": 9, "red": 6, "green": 1, "beige": 2},
+  "2014": {"grey": 19, "white": 41, "black": 17, "blue": 9, "red": 9, "green": 1, "beige": 4},
+  "2025": {"grey": 31, "white": 29, "black": 18, "blue": 11, "red": 7, "green": 3, "beige": 1}
+ },
+ "paints": {
+  "grey": ["#c3c6c8", "#a9adb0", "#7d8185", "#54585c", "#3b3e42"], "white": ["#f3f3ef", "#ecece6", "#f6f6f4"], "black": ["#101113", "#16181b", "#1a1a1e"],
+  "blue": ["#1c3358", "#2a4a78", "#4d7196", "#17243c"], "red": ["#8f1518", "#a81e1f", "#6c1216"], "green": ["#2d4637", "#4d5a4a"], "beige": ["#9b8b73", "#5a4433"]
+ }
+}

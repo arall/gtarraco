@@ -1,0 +1,292 @@
+{
+ "wall": "c3835905CF5533F_0",
+ "note": "Green house only two metres wide, no. 6: brown arched door, two balconies with turquoise blinds, a small high window. The orange strip at the left is the neighbour; the right 0.5 m of the real house lies past the end of the wall.",
+ "sections": [
+  {
+   "x0": 0,
+   "x1": 0.33,
+   "top": 12.98,
+   "skin": {
+    "m": "stucco_smooth",
+    "t": [
+     224,
+     196,
+     156
+    ]
+   },
+   "base": {
+    "top": 1.15,
+    "skin": {
+     "m": "stucco_old",
+     "t": [
+      204,
+      190,
+      164
+     ]
+    }
+   },
+   "bands": [],
+   "trims": [],
+   "windows": [],
+   "balconies": [],
+   "ground": [],
+   "extras": []
+  },
+  {
+   "x0": 0.33,
+   "x1": 2.04,
+   "top": 12.98,
+   "skin": {
+    "m": "stucco_smooth",
+    "t": [
+     194,
+     190,
+     158
+    ]
+   },
+   "base": {
+    "top": 1.35,
+    "skin": {
+     "m": "stucco_old",
+     "t": [
+      190,
+      180,
+      160
+     ],
+     "wear": 0.5
+    }
+   },
+   "bands": [],
+   "trims": [
+    {
+     "type": "cornice",
+     "x0": 0.33,
+     "x1": 2.04,
+     "h0": 11.15,
+     "h1": 11.62,
+     "out": 0.22,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       170,
+       170,
+       144
+      ]
+     },
+     "style": "moulded"
+    }
+   ],
+   "windows": [
+    {
+     "x0": 0.88,
+     "x1": 1.85,
+     "h0": 4.45,
+     "h1": 6.75,
+     "head": "flat",
+     "depth": 0.25,
+     "frame": {
+      "skin": {
+       "m": "wood_painted",
+       "t": [
+        70,
+        48,
+        38
+       ]
+      },
+      "leaves": 2,
+      "transom": 0,
+      "bars": 0
+     },
+     "blind": {
+      "type": "cord",
+      "down": 0.65,
+      "skin": {
+       "m": "slats_wood",
+       "t": [
+        112,
+        188,
+        176
+       ]
+      }
+     }
+    },
+    {
+     "x0": 0.98,
+     "x1": 1.75,
+     "h0": 7.5,
+     "h1": 9.65,
+     "head": "flat",
+     "depth": 0.25,
+     "frame": {
+      "skin": {
+       "m": "wood_painted",
+       "t": [
+        70,
+        48,
+        38
+       ]
+      },
+      "leaves": 2,
+      "transom": 0,
+      "bars": 0
+     },
+     "blind": {
+      "type": "cord",
+      "down": 0.65,
+      "skin": {
+       "m": "slats_wood",
+       "t": [
+        112,
+        188,
+        176
+       ]
+      }
+     }
+    },
+    {
+     "x0": 1.0,
+     "x1": 1.75,
+     "h0": 10.45,
+     "h1": 10.95,
+     "head": "flat",
+     "depth": 0.25,
+     "frame": {
+      "skin": {
+       "m": "wood_painted",
+       "t": [
+        70,
+        48,
+        38
+       ]
+      },
+      "leaves": 1,
+      "transom": 0,
+      "bars": 0
+     }
+    }
+   ],
+   "balconies": [
+    {
+     "x0": 0.62,
+     "x1": 2.2,
+     "h": 4.45,
+     "out": 0.42,
+     "shape": "straight",
+     "slab": {
+      "thick": 0.16,
+      "style": "moulded",
+      "skin": {
+       "m": "stucco_old",
+       "t": [
+        196,
+        176,
+        142
+       ]
+      }
+     },
+     "rail": {
+      "type": "iron",
+      "style": "plain",
+      "h": 1.0,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        42,
+        42,
+        44
+       ]
+      }
+     },
+     "plants": 0.75
+    },
+    {
+     "x0": 0.78,
+     "x1": 1.98,
+     "h": 7.5,
+     "out": 0.35,
+     "shape": "straight",
+     "slab": {
+      "thick": 0.16,
+      "style": "moulded",
+      "skin": {
+       "m": "stucco_old",
+       "t": [
+        200,
+        180,
+        144
+       ]
+      }
+     },
+     "rail": {
+      "type": "iron",
+      "style": "plain",
+      "h": 1.0,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        42,
+        42,
+        44
+       ]
+      }
+     }
+    }
+   ],
+   "ground": [
+    {
+     "kind": "door",
+     "x0": 0.85,
+     "x1": 1.92,
+     "h0": 0.95,
+     "h1": 3.28,
+     "head": "segment",
+     "depth": 0.25,
+     "skin": {
+      "m": "wood_painted",
+      "t": [
+       92,
+       58,
+       46
+      ]
+     },
+     "style": "old wooden double door with plank, letter slot, no knob"
+    }
+   ],
+   "extras": [
+    {
+     "type": "house_number",
+     "x0": 1.28,
+     "x1": 1.48,
+     "h0": 3.68,
+     "h1": 3.8600000000000003,
+     "out": 0.02,
+     "text": "6"
+    },
+    {
+     "type": "cable",
+     "x0": 0.33,
+     "x1": 2.04,
+     "h0": 7.28,
+     "h1": 7.34,
+     "out": 0.03
+    },
+    {
+     "type": "vent",
+     "x0": 1.28,
+     "x1": 1.66,
+     "h0": 0.66,
+     "h1": 0.82,
+     "out": 0.02,
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       50,
+       46,
+       42
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

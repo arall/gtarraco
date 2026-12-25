@@ -653,7 +653,9 @@ function standing({ data, level, kerbs, pieces }) {
     for (let k = 0; k < 4; k++) { const p = k & 1, q = k >> 1, w = (p ? a : 1 - a) * (q ? b : 1 - b), l = liftAt(i + p, j + q); if (l > -5) { sum += l * w; all += w; } }
     return all > 0.4 ? sum / all : null;
   };
-  return { height, local, world, inside: (x, z) => height(x, z) !== null };
+  // Beyond these four corners `height` is null.
+  const ends = [[u0, v0], [u0 + nu * CELL, v0], [u0 + nu * CELL, v0 + nv * CELL], [u0, v0 + nv * CELL]].map((q) => world(...q)), bounds = [0, 1].flatMap((i) => [Math.min(...ends.map((q) => q[i])) - 0.5, Math.max(...ends.map((q) => q[i])) + 0.5]);
+  return { height, local, world, bounds, inside: (x, z) => height(x, z) !== null };
 }
 
 /** One picture of where the old ground goes: red for all that stood on it, green for the terrain, which stays a little longer at the ends. */
@@ -669,7 +671,7 @@ function clearing(list) {
       k.fillStyle = '#000'; k.fillRect(0, 0, w, h); k.fillStyle = '#fff';
       for (const p of shape) { k.beginPath(); for (const r of p) { r.forEach(([x, z], i) => k[i ? 'lineTo' : 'moveTo']((x - x0) / PX - a, (z - z0) / PX - b)); k.closePath(); } k.fill('evenodd'); }
       const px = k.getImageData(0, 0, w, h).data;
-      for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) { const q = ((j + b) * W + i + a) * 2 + channel; data[q] = Math.max(data[q], px[(j * w + i) * 4]); }
+      for (let j = 0; j < h; j++) for (let i = 0, q = ((j + b) * W + a) * 2 + channel, o = j * w * 4; i < w; i++, q += 2, o += 4) if (px[o] > data[q]) data[q] = px[o];
     });
   }
   const mask = new THREE.DataTexture(data, W, H, THREE.RGFormat);
@@ -698,6 +700,8 @@ function clearing(list) {
 }
 
 const within = (ring, x, z) => { let odd = false; for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) { const [ax, az] = ring[i], [bx, bz] = ring[j]; if (az > z !== bz > z && x < (bx - ax) * (z - az) / (bz - az) + ax) odd = !odd; } return odd; };
+
+const boxes = new WeakMap(), boxOf = (ring) => { if (!boxes.has(ring)) boxes.set(ring, [0, 1].flatMap((i) => [Math.min(...ring.map((p) => p[i])), Math.max(...ring.map((p) => p[i]))])); return boxes.get(ring); };
 
 /**
  * The real ground of the surveyed stretches, from the plans that scripts/*_ground.py write. Call it before anything is stood on
@@ -774,14 +778,17 @@ export async function makePaving(list, ground, cuts = []) {
     }
     return moulds;
   }
-  ground.top = (x, z) => { for (const s of stretches) { const h = s.height(x, z); if (h !== null) return ground.at(x, z) + h; } return top(x, z); };
-  const at = (x, z) => stretches.find((s) => s.inside(x, z));
+  // Which stretches reach into which cell, in the order of the list: heights are asked for by the ten thousand, and most are not near any.
+  const cellOf = (v) => Math.floor(v / TILE), about = new Map(), nobody = [], near = (x, z) => about.get(cellOf(x) * 65536 + cellOf(z)) || nobody;
+  for (const s of stretches) for (let i = cellOf(s.bounds[0]); i <= cellOf(s.bounds[1]); i++) for (let j = cellOf(s.bounds[2]); j <= cellOf(s.bounds[3]); j++) { const key = i * 65536 + j; if (!about.has(key)) about.set(key, []); about.get(key).push(s); }
+  ground.top = (x, z) => { for (const s of near(x, z)) { const h = s.height(x, z); if (h !== null) return ground.at(x, z) + h; } return top(x, z); };
+  const at = (x, z) => near(x, z).find((s) => s.inside(x, z));
 
   const copings = list.flatMap((d) => d.kerbs.filter((k) => k.k === 'coping' || k.k === 'bench').map((k) => k.p));
   for (const s of stretches) s.beds = s.data.kerbs.filter((k) => k.k === 'coping').map((k) => { const q = k.p.map(([x, z]) => s.local(x, z)); return [0, 1].flatMap((i) => [Math.min(...q.map((v) => v[i])), Math.max(...q.map((v) => v[i]))]); });
   /** The surveyed trees take the place of those that the aerial survey saw in the stretch. */
   const plant = (trees) => [...trees.filter(([x, z]) => stretches.every(({ data, local, inside }) => {
-    if (data.bare) return !data.bare.some((r) => within(r, x, z));
+    if (data.bare) return !data.bare.some((r) => { const b = boxOf(r); return x >= b[0] && x <= b[1] && z >= b[2] && z <= b[3] && within(r, x, z); });
     const [u, v] = local(x, z), r = data.rows;
     return !inside(x, z) && !(r && u > r[0] && u < r[1] && v > r[2] && v < r[3]);
   })), ...list.flatMap((d) => (d.trees || []).map((t) => [...t.at, t.h, 0, t]))];

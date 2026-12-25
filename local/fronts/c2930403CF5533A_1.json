@@ -1,6 +1,6 @@
 {
  "wall": "c2930403CF5533A_1",
- "note": "Abacus, separate pedestrian and vehicle passages. Four higher rows inferred from mdsn and the adjoining return.",
+ "note": "Abacus, separate pedestrian and vehicle passages. Four higher rows inferred from mdsn and the adjoining return. Garage floor cut extends through the entire passage. The frame over the vehicle lane is open.",
  "sections": [
   {
    "x0": 0,
@@ -455,8 +455,8 @@
    "ground": [
     {
      "x0": 0.06,
-     "x1": 14.54,
-     "h0": 0.03,
+     "x1": 8.28,
+     "h0": -0.54,
      "h1": 4.14,
      "kind": "porch",
      "skin": {
@@ -467,14 +467,13 @@
        167
       ]
      },
-     "thick": 0.28,
-     "deep": 2.42,
+     "thick": 0.14,
+     "deep": 2.56,
      "piers": {
       "style": "round",
       "w": 0.56,
       "at": [
-       4.81,
-       8.28
+       4.81
       ],
       "capital": "none",
       "skin": {
@@ -485,7 +484,8 @@
         67
        ]
       },
-      "base": false
+      "base": false,
+      "o": 0.29
      },
      "left": "open",
      "back": {
@@ -493,7 +493,7 @@
        {
         "x0": 7.04,
         "x1": 8.03,
-        "h0": 0.04,
+        "h0": -0.035,
         "h1": 2.38,
         "kind": "passage",
         "style": "plain",
@@ -507,24 +507,8 @@
         }
        },
        {
-        "x0": 8.63,
-        "x1": 14.39,
-        "h0": 0.04,
-        "h1": 2.38,
-        "kind": "passage",
-        "style": "plain",
-        "skin": {
-         "m": "metal_painted",
-         "t": [
-          54,
-          54,
-          57
-         ]
-        }
-       },
-       {
         "x0": 7.04,
-        "x1": 14.39,
+        "x1": 8.28,
         "h0": 2.43,
         "h1": 3.37,
         "kind": "glazing",
@@ -545,7 +529,7 @@
        {
         "x0": 0.18,
         "x1": 6.83,
-        "h0": 0.03,
+        "h0": -0.035,
         "h1": 2.65,
         "kind": "glazing",
         "grid": {
@@ -1261,9 +1245,83 @@
       "h": 4.14
      },
      "inner": [
-      0.01,
-      14.59
-     ]
+      0.06,
+      8.28
+     ],
+     "level": -0.035,
+     "right": "open"
+    },
+    {
+     "kind": "porch",
+     "x0": 8.28,
+     "x1": 14.54,
+     "h0": -0.25,
+     "level": 0.19,
+     "h1": 4.14,
+     "thick": 0.14,
+     "deep": 6.56,
+     "inner": [
+      8.28,
+      14.54
+     ],
+     "wall": {
+      "m": "metal_painted",
+      "t": [
+       54,
+       54,
+       57
+      ]
+     },
+     "floor": {
+      "m": "concrete",
+      "t": [
+       95,
+       92,
+       89
+      ]
+     },
+     "left": "open",
+     "ceiling": {
+      "style": "flat",
+      "skin": {
+       "m": "concrete",
+       "t": [
+        184,
+        178,
+        167
+       ]
+      },
+      "h": 4.14
+     },
+     "light": 0.38,
+     "piers": {
+      "style": "round",
+      "w": 0.56,
+      "at": [
+       8.28
+      ],
+      "capital": "none",
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        68,
+        66,
+        67
+       ]
+      },
+      "base": false,
+      "o": 0.29
+     },
+     "back": {
+      "skin": {
+       "m": "concrete",
+       "t": [
+        45,
+        42,
+        41
+       ]
+      }
+     }
     }
    ],
    "trims": [
@@ -1284,7 +1342,158 @@
      }
     }
    ],
-   "extras": [],
+   "extras": [
+    {
+     "type": "bar",
+     "line": [
+      [
+       8.28,
+       2.4,
+       -2.7
+      ],
+      [
+       14.54,
+       2.4,
+       -2.7
+      ]
+     ],
+     "w": 0.1,
+     "d": 0.12,
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       54,
+       54,
+       57
+      ]
+     }
+    },
+    {
+     "type": "bar",
+     "line": [
+      [
+       8.36,
+       2.41,
+       -2.7
+      ],
+      [
+       8.36,
+       4.14,
+       -2.7
+      ]
+     ],
+     "w": 0.055,
+     "d": 0.07,
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       54,
+       54,
+       57
+      ]
+     }
+    },
+    {
+     "type": "bar",
+     "line": [
+      [
+       9.87,
+       2.41,
+       -2.7
+      ],
+      [
+       9.87,
+       4.14,
+       -2.7
+      ]
+     ],
+     "w": 0.055,
+     "d": 0.07,
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       54,
+       54,
+       57
+      ]
+     }
+    },
+    {
+     "type": "bar",
+     "line": [
+      [
+       11.38,
+       2.41,
+       -2.7
+      ],
+      [
+       11.38,
+       4.14,
+       -2.7
+      ]
+     ],
+     "w": 0.055,
+     "d": 0.07,
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       54,
+       54,
+       57
+      ]
+     }
+    },
+    {
+     "type": "bar",
+     "line": [
+      [
+       12.89,
+       2.41,
+       -2.7
+      ],
+      [
+       12.89,
+       4.14,
+       -2.7
+      ]
+     ],
+     "w": 0.055,
+     "d": 0.07,
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       54,
+       54,
+       57
+      ]
+     }
+    },
+    {
+     "type": "bar",
+     "line": [
+      [
+       14.45,
+       2.41,
+       -2.7
+      ],
+      [
+       14.45,
+       4.14,
+       -2.7
+      ]
+     ],
+     "w": 0.055,
+     "d": 0.07,
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       54,
+       54,
+       57
+      ]
+     }
+    }
+   ],
    "balconies": [
     {
      "x0": 2.12,

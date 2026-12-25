@@ -1796,6 +1796,44 @@
     },
     {
      "x0": 3.44,
+     "x1": 5.34,
+     "h0": 0.11,
+     "h1": 3.52,
+     "kind": "shop",
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       55,
+       55,
+       55
+      ]
+     },
+     "depth": 0.61,
+     "inside": "dark",
+     "style": "fixed glazing no poster"
+    },
+    {
+     "x0": 5.34,
+     "x1": 7.17,
+     "h0": 0.27,
+     "h1": 3.52,
+     "kind": "door",
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       55,
+       55,
+       55
+      ]
+     },
+     "depth": 0.61,
+     "inside": "dark",
+     "leaves": 2,
+     "style": "modern dark glass double door long handles",
+     "fanlight": 0.97
+    },
+    {
+     "x0": 7.17,
      "x1": 9.07,
      "h0": 0.44,
      "h1": 3.52,
@@ -1809,7 +1847,8 @@
       ]
      },
      "depth": 0.61,
-     "inside": "dark"
+     "inside": "dark",
+     "style": "fixed glazing no poster"
     }
    ]
   }

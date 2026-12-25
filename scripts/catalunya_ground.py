@@ -158,6 +158,6 @@ ends = [C.end(-26, -8.5, 1, 0, 26), C.end(-20,-34,0,1,6.1), C.end(-12,17,0,-1,14
         B.end(16,22,0,-1,10.1), B.end(157,21,0,-1,9.1), A.end(-75,23,0,-1,6.1),
         A.end(-24.5,-23,0,1,9.6), A.end(3,22,0,-1,6.1),
         A.end(82, -22, 0, 1, 7.1), A.end(161, -22, 0, 1, 6.1),
-        A.end(239,-23,0,1,9.1), A.end(232.5,23,0,-1,8.6), A.end(366,5.5,-1,0,16)]
+        A.end(366,5.5,-1,0,16)]
 plan.write('public/city/catalunya.json', A, ends, sunk=TOP, dips=dips, fine=.8,
            note='Extensions from 10 cm ICGC orthophotos. Kerbs under trees and cars, heights, pavement type, bus and lane paint spacing estimated. Garage ramps flat; hedge shown as ground cover. Speed symbols and hidden paint omitted.')

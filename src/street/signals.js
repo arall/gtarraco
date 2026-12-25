@@ -55,19 +55,22 @@ export class Signals {
     this.show();
   }
 
+  /** A single head for people or bicycles sits on top of its post; all others hang beside it. */
   post(post, out, y) {
-    const [x, z] = post.p, tall = post.arms?.length, c = post.green ? PAINTED : STEEL, base = new THREE.Matrix4().makeTranslation(x, y, z), turn = post.yaw;
+    const [x, z] = post.p, tall = post.arms?.length, lone = !tall && /^(w|b)n?$/.test(post.k), c = post.green ? PAINTED : STEEL, base = new THREE.Matrix4().makeTranslation(x, y, z), turn = post.yaw;
     const put = (list) => out.solid.push(...list.map((g) => g.applyMatrix4(base)));
-    put([rod(0.12, 0, 0.02, c), rod(tall ? 0.085 : 0.062, 0, 0.55, post.green ? c : FOOT), rod(tall ? 0.075 : 0.055, 0.55, tall ? 4.2 : post.low + 0.85, c)]);
+    put([rod(0.12, 0, 0.02, c), rod(tall ? 0.085 : 0.062, 0, 0.55, post.green ? c : FOOT), rod(tall ? 0.075 : 0.055, 0.55, tall ? 4.2 : lone ? post.low + 0.02 : post.low + 0.85, c)]);
     const cars = /c/.test(post.k), foot = /w/.test(post.k), bikes = /b/.test(post.k), clock = [post.g, post.axis];
-    // The front for cars hangs on the side of the road, the one for people looks across it.
-    if (cars) { this.head(out, base, turn, -0.24, post.low, { clock, board: /o/.test(post.k) }); this.head(out, base, turn, 0, 1.15, { clock, size: 0.42, ahead: 0.1 }); }
-    if (foot) this.head(out, base, turn - Math.PI / 2, cars ? -0.24 : 0, post.low - (cars ? 0.2 : 0), { clock, walk: true, count: /n/.test(post.k), ahead: cars ? 0 : 0.14 });
-    if (bikes) this.head(out, base, turn - Math.PI / 2, 0.26, post.low, { clock, walk: true, plain: true });
+    // As seen on most posts: the light for people hangs towards the road, the one for cars at the other side of the post.
+    const walk = post.walk ?? turn - Math.PI / 2, side = Math.sin(walk - turn), cross = [post.g, post.cross ?? post.axis], both = cars && (foot || bikes), same = Math.cos(walk - turn) > 0.7, back = Math.cos(walk - turn) < -0.7;
+    const hang = !both ? 0 : same ? 0.17 : back ? 0 : 0.24 * Math.sign(side);
+    if (cars) { this.head(out, base, turn, both ? -hang : 0.24, post.low, { clock, board: /o/.test(post.k), ahead: back ? 0.14 : 0 }); this.head(out, base, turn, 0, 1.15, { clock, size: 0.42, ahead: 0.1 }); }
+    if (foot) this.head(out, base, walk, hang, post.low - (cars ? 0.2 : 0), { clock: cross, walk: true, count: /n/.test(post.k), ahead: lone || (cars && !back) ? 0 : 0.14 });
+    if (bikes) this.head(out, base, walk, foot || cars ? 0.26 : 0, post.low, { clock: cross, walk: true, plain: true, ahead: lone || foot || cars ? 0 : 0.14 });
     for (const a of post.arms || []) {
       const dx = a.p[0] - x, dz = a.p[1] - z, l = Math.hypot(dx, dz), h = a.low + 0.62, at = (f, v) => new THREE.Vector3(dx * f, v, dz * f), bend = Math.min(1.5, l * 0.4) / l;
       put([paint(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([at(0, 4.1), at(bend * 0.12, h - 0.75), at(bend * 0.45, h - 0.22), at(bend, h - 0.03), at(1, h)], false, 'centripetal'), 14, 0.05, 7), c)]);
-      this.head(out, new THREE.Matrix4().makeTranslation(a.p[0], y, a.p[1]), a.yaw, 0, a.low, { clock, board: a.board, big: true, ahead: 0.14 });
+      this.head(out, new THREE.Matrix4().makeTranslation(a.p[0], y, a.p[1]), a.yaw, 0, a.low, { clock: [post.g, a.axis], board: a.board, big: true, ahead: 0.14 });
     }
   }
 

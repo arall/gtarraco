@@ -54,7 +54,7 @@ A light less than 7 m behind a junction is left out: those before the junction s
 - People, guessed: tones of skin and hair, shares of colours, heights, how age changes clothes, how many are about (`PER` in `crowd.js`).
 - Traffic, read (OpenStreetMap): lanes, directions, lights, give way, forbidden turns. Guessed: speeds where none is given, which lights change together, how many cars are about (`PER` in `traffic.js`).
 - Traffic lights, read off the panoramas of the ICGC: places, heights, kinds (`scripts/signals_find.py`, then `signals_detect.py`, which sees many more and also looked where the map has no light; `signals_place.py`, `signals_views.py`, a review by eye, `signals_build.py`; the last needs what the others leave in `local/signals/`).
-  By rule: where they look, the sides of the heads. One place is guessed (`guess`). Rounds of 90 s are those of three junctions of Carrer Torres Jordi (mobility plan of the town, 2012); how they are shared out is guessed.
+  Where they look was read from four sides each (`signals_sides.py`). By rule: the sides of the heads, and those over the road. One place is guessed (`guess`). Rounds of 90 s are those of three junctions of Carrer Torres Jordi (mobility plan of the town, 2012); how they are shared out is guessed.
 - Guessed: how many seats are taken (`CHAIRS`, `BENCHES`), how often people stop to talk (`TALK`).
 - The last plate of every year is from memory.
 

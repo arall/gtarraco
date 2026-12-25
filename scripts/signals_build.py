@@ -3,9 +3,10 @@
 usage: signals_build.py      after signals_place.py, signals_views.py and the review by eye; and again after scripts/roads.py with lanes.mjs
 Reads local/signals/posts_reviewed.json and review.json, and posts2_reviewed.json and review2.json: what the second look (signals_detect.py) added.
 Numbers below are places in posts_reviewed.json, those over 5000 in posts2_reviewed.json, over 7000 in posts3_reviewed.json (streets where the map has no light): what the pictures show at each.
-Writes { posts: [{ p: [x, z], k, yaw, low, g, axis, green?, guess?, arms?: [{ p, low, yaw, board? }] }], groups }.
-k: c three lights for cars, w for people on foot, b for bicycles, n seconds left, o a black board behind. yaw: where the front for cars looks (0 = +z).
-Read: places, heights, kinds. By rule: where they look (the lane beside them), sides of the heads on a post, small repeaters; `guess`: the place too.
+Writes { posts: [{ p: [x, z], k, yaw, low, g, axis, green?, guess?, walk?, cross?, arms?: [{ p, low, yaw, axis, board? }] }], groups }.
+k: c three lights for cars, w for people on foot, b for bicycles, n seconds left, o a black board behind. yaw: where the front for cars looks (0 = +z), walk: that for people.
+axis: of the clock of the cars it speaks to, cross: of the cars that people cross.
+Read: places, heights, kinds, where they look. By rule: sides of the heads on a post, small repeaters, those over the road; `guess`: the place too.
 In public/cars/roads.json it sets `stop` of the lanes; a fourth member marks those that the map did not have.
 """
 import json
@@ -114,10 +115,20 @@ for x, z in NO_PICTURES:
     u = lane[3]
     posts[len(posts) + 3000] = {'p': [round(x - u[1] * 4, 2), round(z + u[0] * 4, 2)], 'k': 'c', 'low': 2.2, 'arms': [], 'guess': 1}
 
-# Where they look, and the lanes that wait for them
+# Where they look, read on the sheets of signals_sides.py: turned by k quarters from the rule of that time, in signals_sides.json
+sides, sheet = json.load(open('local/signals/review_sides.json')), json.load(open('local/signals/signals_sides.json'))['posts']
+for p in posts.values():
+    far, n = min((math.dist(p['p'], q['p']), n) for n, q in enumerate(sheet))
+    if far < 0.3:
+        side = lambda what, rule: sheet[n]['yaw'] + sides[what].get(str(n), rule) * math.pi / 2
+        p['k'] = sides['kind'].get(str(n), p['k'])
+        a, p['walk'] = side('cars', 0), side('walk', 3)
+        p['look'] = -math.sin(a), -math.cos(a)
+
+# The lanes that wait for them
 added = moved = 0
 for p in posts.values():
-    way = p['arms'][0]['way'] if p['arms'] else p.get('way')
+    way = p.pop('look', None) or (p['arms'][0]['way'] if p['arms'] else p.get('way'))
     lane = lane_near(*p['p'], 10, way) or (None if way else lane_near(*p['p'], 40))
     p['way'] = way or (lane[3] if lane else (0, -1))
     p['rank'] = RANK.index(lane[1]['k']) if lane else 0
@@ -170,9 +181,16 @@ for i, s in enumerate(spots):
 for g, members in enumerate(groups.values()):
     main = max(members, key=lambda s: s[2])[1]
     for _, u, _, what in members:
-        axis = int(abs(u[0] * main[1] - u[1] * main[0]) > 0.707)
+        across = lambda u: int(abs(u[0] * main[1] - u[1] * main[0]) > 0.707)
+        axis = across(u)
         if 'way' in what:
             what['g'], what['axis'], what['yaw'] = g, axis, yaw(what['way'])
+            # people walk towards their light, across the cars that go at right angles to them
+            w = what.pop('walk', what['yaw'] - math.pi / 2)
+            if set(what['k']) & set('wb'):
+                what['walk'], what['cross'] = round(math.atan2(math.sin(w), math.cos(w)), 3), across((math.cos(w), -math.sin(w)))
+            for a in what['arms']:
+                a['axis'] = across(a['way'])
         else:
             what['stop'][1:3] = [g, axis]
 roads['groups'] = len(groups)

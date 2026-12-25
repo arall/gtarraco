@@ -32,6 +32,7 @@ import { failed, loaded, loading } from './progress.js';
 import { note, streetView } from './review.js';
 import { ALL, Sight } from './sight.js';
 import { Shade } from './shade.js';
+import { compileAhead } from './shaders.js';
 import { phone, shed } from './lean.js';
 import { loadCars } from './street/cars.js';
 import { Crowd, loadWalks } from './street/crowd.js';
@@ -219,6 +220,7 @@ for (const old of [oldKerbs, oldLines, ...trees.userData.pits]) paving.userData.
 scene.add(paving, oldKerbs, oldLines);
 for (const p of paving.userData.walls) p.slice(1).forEach((q, i) => blocks.add(p[i], q, ground.at(...q) + 0.5));
 for (const [x, z] of paving.userData.cubes) for (const e of [0.2, -0.2]) blocks.add([x - 0.2, z - e], [x + 0.2, z + e], ground.at(x, z) + 0.6);
+compileAhead(renderer, scene, camera, scene);
 
 performance.mark('ride:actors');
 const bike = new Bike(), cars = await loadCars(ground, blocks), crowd = new Crowd(ground, blocks, wardrobe, walks);

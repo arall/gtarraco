@@ -94,95 +94,7 @@
      }
     }
    ],
-   "windows": [
-    {
-     "x0": 1.02,
-     "x1": 3.24,
-     "h0": 3.8,
-     "h1": 6.51,
-     "frame": {
-      "skin": {
-       "m": "metal_painted",
-       "t": [
-        235,
-        233,
-        223
-       ]
-      },
-      "leaves": 2
-     },
-     "depth": 0.38,
-     "head": "segment",
-     "rise": 0.85,
-     "surround": {
-      "style": "flat",
-      "skin": {
-       "m": "stucco_smooth",
-       "t": [
-        166,
-        95,
-        66
-       ]
-      },
-      "w": 0.24,
-      "out": 0.04
-     },
-     "glass": "dark"
-    },
-    {
-     "x0": 4.86,
-     "x1": 7.08,
-     "h0": 3.8,
-     "h1": 6.51,
-     "frame": {
-      "skin": {
-       "m": "metal_painted",
-       "t": [
-        235,
-        233,
-        223
-       ]
-      },
-      "leaves": 2
-     },
-     "depth": 0.38,
-     "head": "segment",
-     "rise": 0.85,
-     "surround": {
-      "style": "flat",
-      "skin": {
-       "m": "stucco_smooth",
-       "t": [
-        166,
-        95,
-        66
-       ]
-      },
-      "w": 0.24,
-      "out": 0.04
-     },
-     "glass": "dark"
-    }
-   ],
    "extras": [
-    {
-     "x0": 1.37,
-     "x1": 2.89,
-     "h0": 3.92,
-     "h1": 5.92,
-     "type": "poster",
-     "style": "picture",
-     "out": 0.01
-    },
-    {
-     "x0": 5.21,
-     "x1": 6.73,
-     "h0": 3.92,
-     "h1": 5.92,
-     "type": "poster",
-     "style": "picture",
-     "out": 0.01
-    },
     {
      "x0": 0,
      "x1": 3.96,
@@ -267,6 +179,244 @@
        208,
        198
       ]
+     }
+    },
+    {
+     "x0": 1.02,
+     "x1": 3.24,
+     "h0": 3.8,
+     "h1": 6.51,
+     "kind": "porch",
+     "head": "segment",
+     "rise": 0.85,
+     "thick": 0.2,
+     "deep": 0.32,
+     "inner": [
+      1.02,
+      3.24
+     ],
+     "wall": {
+      "m": "stucco_smooth",
+      "t": [
+       232,
+       218,
+       191
+      ]
+     },
+     "reveal": {
+      "m": "stucco_smooth",
+      "t": [
+       232,
+       218,
+       191
+      ]
+     },
+     "light": 0.84,
+     "back": {
+      "skin": {
+       "m": "stucco_smooth",
+       "t": [
+        232,
+        218,
+        191
+       ]
+      },
+      "windows": [
+       {
+        "x0": 1.3299999999999998,
+        "x1": 2.9299999999999997,
+        "h0": 3.8299999999999996,
+        "h1": 5.97,
+        "depth": 0.1,
+        "frame": {
+         "skin": {
+          "m": "metal_painted",
+          "t": [
+           229,
+           228,
+           217
+          ]
+         },
+         "leaves": 2
+        },
+        "glass": "dark"
+       }
+      ],
+      "extras": [
+       {
+        "x0": 1.39,
+        "x1": 2.8699999999999997,
+        "h0": 3.9299999999999997,
+        "h1": 5.87,
+        "type": "poster",
+        "style": "picture",
+        "out": 0.02
+       }
+      ]
+     },
+     "surround": {
+      "style": "flat",
+      "skin": {
+       "m": "stucco_smooth",
+       "t": [
+        166,
+        95,
+        66
+       ]
+      },
+      "w": 0.24,
+      "out": 0.04
+     }
+    },
+    {
+     "x0": 4.86,
+     "x1": 7.08,
+     "h0": 3.8,
+     "h1": 6.51,
+     "kind": "porch",
+     "head": "segment",
+     "rise": 0.85,
+     "thick": 0.2,
+     "deep": 0.32,
+     "inner": [
+      4.86,
+      7.08
+     ],
+     "wall": {
+      "m": "stucco_smooth",
+      "t": [
+       232,
+       218,
+       191
+      ]
+     },
+     "reveal": {
+      "m": "stucco_smooth",
+      "t": [
+       232,
+       218,
+       191
+      ]
+     },
+     "light": 0.84,
+     "back": {
+      "skin": {
+       "m": "stucco_smooth",
+       "t": [
+        232,
+        218,
+        191
+       ]
+      },
+      "windows": [
+       {
+        "x0": 5.170000000000001,
+        "x1": 6.7700000000000005,
+        "h0": 3.8299999999999996,
+        "h1": 5.97,
+        "depth": 0.1,
+        "frame": {
+         "skin": {
+          "m": "metal_painted",
+          "t": [
+           229,
+           228,
+           217
+          ]
+         },
+         "leaves": 2
+        },
+        "glass": "dark"
+       }
+      ],
+      "extras": [
+       {
+        "x0": 5.23,
+        "x1": 6.710000000000001,
+        "h0": 3.9299999999999997,
+        "h1": 5.87,
+        "type": "poster",
+        "style": "picture",
+        "out": 0.02
+       }
+      ]
+     },
+     "surround": {
+      "style": "flat",
+      "skin": {
+       "m": "stucco_smooth",
+       "t": [
+        166,
+        95,
+        66
+       ]
+      },
+      "w": 0.24,
+      "out": 0.04
+     }
+    }
+   ],
+   "balconies": [
+    {
+     "x0": 1.23,
+     "x1": 3.03,
+     "h": 3.815,
+     "out": 0.34,
+     "slab": {
+      "thick": 0.12,
+      "style": "plain",
+      "skin": {
+       "m": "concrete",
+       "t": [
+        222,
+        214,
+        199
+       ]
+      }
+     },
+     "rail": {
+      "type": "iron",
+      "style": "rings",
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        229,
+        228,
+        217
+       ]
+      },
+      "h": 1.01
+     }
+    },
+    {
+     "x0": 5.07,
+     "x1": 6.870000000000001,
+     "h": 3.815,
+     "out": 0.34,
+     "slab": {
+      "thick": 0.12,
+      "style": "plain",
+      "skin": {
+       "m": "concrete",
+       "t": [
+        222,
+        214,
+        199
+       ]
+      }
+     },
+     "rail": {
+      "type": "iron",
+      "style": "rings",
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        229,
+        228,
+        217
+       ]
+      },
+      "h": 1.01
      }
     }
    ]

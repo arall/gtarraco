@@ -17,12 +17,13 @@
       "base": {
         "top": 1.56,
         "skin": {
-          "m": "ashlar_rough",
+          "m": "ashlar",
           "t": [
-            161,
-            142,
-            120
-          ]
+            183,
+            167,
+            146
+          ],
+          "wear": 0.04
         }
       },
       "trims": [
@@ -498,7 +499,7 @@
           "x1": 4.92,
           "h0": 0,
           "h1": 2.87,
-          "kind": "shop",
+          "kind": "door",
           "skin": {
             "m": "metal_painted",
             "t": [
@@ -507,7 +508,28 @@
               57
             ]
           },
-          "inside": "office"
+          "inside": "dark",
+          "style": "dark glass both side panes",
+          "leaves": 2,
+          "depth": 0.25,
+          "fanlight": 0.52
+        }
+      ],
+      "bands": [
+        {
+          "x0": 0,
+          "x1": 6.79,
+          "h0": -0.26,
+          "h1": 0.79,
+          "skin": {
+            "m": "concrete",
+            "t": [
+              164,
+              161,
+              154
+            ]
+          },
+          "out": 0.025
         }
       ]
     }

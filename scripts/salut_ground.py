@@ -68,7 +68,6 @@ marks.lay(plan, E[-1], outline, ['yellow'])
 marks = Marks()
 marks.line('yellow', 2, -3, 26, -3, .11)
 marks.lay(plan, E[0], outline, ['yellow'])
-ends = [W[0].end(0, 0, 1, 0, 3), W[-1].end(W[-1].len, 0, -1, 0, 3),
-        E[0].end(0, 0, 1, 0, 5.5)]
+ends = [W[0].end(0, 0, 1, 0, 3), W[-1].end(W[-1].len, 0, -1, 0, 3)]
 plan.write('public/city/salut.json', W[0], ends, sunk=0,
            note='Widths below trees and parked cars, extent of worn asphalt and paint under shadows estimated.')

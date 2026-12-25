@@ -58,7 +58,7 @@
           "h0": 2.55,
           "h1": 3.79,
           "type": "sign",
-          "text": "",
+          "text": "El Rincón | Extremeño",
           "board": [
             52,
             66,
@@ -69,13 +69,13 @@
             234,
             225
           ],
-          "font": "bold"
+          "font": "script"
         },
         {
           "x0": 11.33,
           "x1": 14.14,
           "h0": 2.51,
-          "h1": 4.25,
+          "h1": 3.35,
           "type": "sign",
           "text": "PTD  NAILS",
           "board": [
@@ -158,6 +158,41 @@
             234,
             225
           ]
+        },
+        {
+          "x0": 18.31,
+          "x1": 20.23,
+          "h0": 3.05,
+          "h1": 3.41,
+          "type": "sign",
+          "text": "COLOM 5-7",
+          "board": [
+            234,
+            230,
+            217
+          ],
+          "ink": [
+            81,
+            77,
+            73
+          ],
+          "font": "bold"
+        },
+        {
+          "x0": 14.57,
+          "x1": 18.16,
+          "h0": 2.42,
+          "h1": 2.81,
+          "type": "awning",
+          "out": 0.68,
+          "skin": {
+            "m": "metal_painted",
+            "t": [
+              41,
+              78,
+              133
+            ]
+          }
         }
       ],
       "ground": [
@@ -232,14 +267,15 @@
           "h1": 2.52,
           "kind": "roller",
           "skin": {
-            "m": "granite",
+            "m": "metal_painted",
             "t": [
-              183,
-              170,
-              153
+              120,
+              119,
+              119
             ]
           },
-          "style": "sheet"
+          "style": "full mesh",
+          "inside": "dark"
         },
         {
           "x0": 20.79,
@@ -298,13 +334,32 @@
           "skin": {
             "m": "metal_painted",
             "t": [
-              238,
-              234,
-              225
+              56,
+              53,
+              57
             ]
           },
-          "style": "old iron and glass double door plain bars bell",
-          "fanlight": 0.44
+          "style": "dark glass",
+          "inside": "dark",
+          "leaves": 2,
+          "depth": 0.51,
+          "fanlight": 0.52
+        },
+        {
+          "x0": 11.44,
+          "x1": 14.12,
+          "h0": 3.37,
+          "h1": 4.25,
+          "kind": "window",
+          "skin": {
+            "m": "metal_painted",
+            "t": [
+              41,
+              40,
+              44
+            ]
+          },
+          "style": "vent"
         }
       ],
       "bands": [
@@ -3558,6 +3613,22 @@
             ]
           },
           "out": 1.36
+        },
+        {
+          "x0": 0,
+          "x1": 26.98,
+          "h0": 4.61,
+          "h1": 4.8,
+          "type": "slab_edge",
+          "skin": {
+            "m": "stucco_smooth",
+            "t": [
+              237,
+              228,
+              211
+            ]
+          },
+          "out": 1.34
         }
       ]
     }

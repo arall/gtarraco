@@ -42,7 +42,8 @@ def build():
         axis = Street(F.at(*a), F.at(*b))
         bounds.append(axis.rect(0, -half - 2, axis.len, half + 2))
         roads.append(axis.rect(-1, -half, axis.len + 2, half))
-        ends.append(axis.end(axis.len, 0, -1, 0, half + 2))
+        if b != (220, -18):
+            ends.append(axis.end(axis.len, 0, -1, 0, half + 2))
     for s, span in [(214.7, 17), (443.8, 12)]:
         bounds.append(F.rect(s - span - 2, -11, s + span + 2, 11))
         roads.append(F.poly([(s - span, -3), (s + 1, -11), (s + span, -3),

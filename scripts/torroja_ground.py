@@ -2,12 +2,14 @@
 
 ICGC drive 1942, ground projections 3–10 m ahead, corrected for grade.
 The orthophoto at (390,-535) confirms the straight alongside the car park.
-Stop after the western hump and before the eastern side street. Distances
+Extensions: ICGC ortho at 15 cm, origins (140,-590) and (530,-490),
+checked against drives 0093, 1942 and 0798. Distances
 to the white line and both verges are interpolated between clear views.
 The stone wall itself and the ground behind it are outside the survey.
 """
 import numpy as np
-from shapely.geometry import LineString, Polygon
+from shapely.geometry import LineString, Point, Polygon
+from shapely.ops import unary_union
 
 from ground_plan import Plan, Street, smooth
 
@@ -45,7 +47,43 @@ def strip(a, b, section=slice(None)):
 
 
 back = kerb - 1.94
-outline = strip(back, toe)
+def extension(index, points, widths):
+    # Follow the paint, inheriting the exact cut across the original survey.
+    line = np.array(smooth([trace(centre)[index], *points]))
+    tangent = np.gradient(line, axis=0)
+    tangent /= np.linalg.norm(tangent, axis=1)[:, None]
+    sign = 1 if index == -1 else -1
+    tangent[0] = direction[index] * sign
+    cross = sign * np.column_stack((-tangent[:, 1], tangent[:, 0]))
+    station = np.r_[0, np.cumsum(np.linalg.norm(np.diff(line, axis=0), axis=1))]
+    start = [0, *(a[index] - centre[index] for a in (back, kerb, tar, toe))]
+    s, *offset = np.array([start, *widths]).T
+    edges = [line + cross * np.interp(station, s, values)[:, None] for values in offset]
+    for edge, a in zip(edges, (back, kerb, tar, toe)):
+        edge[0] = trace(a)[index]
+    outer, curb, inner, wall = edges
+    area = Polygon(np.vstack((outer, wall[::-1])))
+    return area, edges, LineString(line), [*line[-1], *-tangent[-1], 7.5]
+
+
+# Westbound: parking along the school, wall between the parallel streets.
+west = extension(0, [(351, -558), (341, -566.8), (333, -570.6), (325, -572.3),
+                     (317, -571.9), (309, -568.9), (281, -558.1), (250, -547.8),
+                     (210, -532.9), (169, -517.5)],
+                 [(13, -5.2, -3.2, 3.2, 3.9), (38, -5.1, -3.2, 3.3, 4),
+                  (56, -5.2, -3.2, 5.3, 7.2), (103, -4.4, -3.1, 5.4, 7.5),
+                  (120, -3.5, -3.1, 5.2, 7.2), (196, -3.5, -3.1, 5.1, 7)])
+# Eastbound: two entrances to the car park, bend by the pool, then the wall.
+east = extension(-1, [(605.6, -471), (607, -459), (606, -448), (602, -437),
+                      (596, -428), (584, -417), (557, -394), (551, -389),
+                      (547, -381), (547.6, -375), (553.5, -364), (566, -342),
+                      (581.5, -314), (600.4, -278)],
+                 [(12, -5.1, -3.2, 3.1, 3.8), (38, -5.3, -3.3, 3.2, 3.8),
+                  (63, -4.3, -3.2, 3.2, 3.6), (101, -4.4, -3.2, 3.2, 3.7),
+                  (120, -5.2, -3.2, 3.3, 4.9), (158, -5.1, -3.2, 5.1, 6.8),
+                  (205, -5.3, -3.2, 5, 6.8), (229, -5.4, -3.2, 3.2, 4.9)])
+outline = unary_union([strip(back, toe), west[0], east[0]])
+assert outline.is_valid and outline.geom_type == 'Polygon'
 plan = Plan(outline)
 axis = Street(track[5], track[8])
 plan.lay('road', outline, 0, axis)
@@ -61,6 +99,40 @@ nodes[1:-1] = [4 * i for i in nodes[1:-1]]
 for a, b in zip(nodes, nodes[1:]):
     plan.lay('panot', strip(back, kerb, slice(a, b + 1)), .12, Street(path[a], path[b]))
 plan.game_kerb('granite', LineString(trace(kerb)), strip(back, kerb), .12, .17)
-ends = [[*trace(centre)[i], *(sign * direction[i]), 6] for i, sign in [(0, 1), (-1, -1)]]
+ends = []
+for area, edges, line, end in (west, east):
+    outer, curb, inner, wall = edges
+    ends.append(end)
+    plan.lay('white', line.buffer(.055, cap_style='flat').intersection(area), 0, axis)
+    for side, (rim, limit) in enumerate(((curb, outer), (inner, wall))):
+        # Interrupt raised kerbs at the visible driveways. Narrow shoulders
+        # retain a flush concrete channel against the wall.
+        runs = []
+        for i in range(len(rim) - 1):
+            s = line.project(LineString(rim[i:i+2]).centroid)
+            access = (line is east[2] and side == 0 and
+                      (6 < s < 15 or 34 < s < 44 or 180 < s < 191))
+            if access:
+                continue
+            raised = np.linalg.norm(limit[i] - rim[i]) > 1.1
+            if runs and runs[-1][1] == i and raised == runs[-1][2]:
+                runs[-1][1] += 1
+            else:
+                runs.append([i, i+1, raised])
+        for a, b, raised in runs:
+            edge = LineString(rim[a:b+1])
+            shape = Polygon(np.vstack((rim[a:b+1], limit[a:b+1][::-1])))
+            plan.lay('panot' if raised else 'gutter', shape, .12 if raised else 0,
+                     Street(rim[a], rim[b]))
+            if raised:
+                plan.game_kerb('granite', edge, shape, .12, .17)
+
+# Crossings read off the orthophoto. Align each with the local road tangent.
+for line, spot, count in [(west[2], (278, -557), 6), (east[2], (565, -347), 7)]:
+    s = line.project(Point(spot))
+    crossing = Street(line.interpolate(s).coords[0], line.interpolate(s+1).coords[0])
+    for i in range(count):
+        t = i - (count - 1) / 2
+        plan.lay('white', crossing.rect(-1.6, t-.23, 1.6, t+.23), 0, crossing)
 plan.write('public/city/torroja.json', axis, ends,
-           note='ICGC 1942. Interpolated widths between cameras, estimated 12 cm kerb. Tree pits not surveyed.')
+           note='ICGC 1942, 0093, 0798 and ortho. Interpolated widths beneath cars and trees; estimated 12 cm kerb. Tree pits and speed bumps omitted.')

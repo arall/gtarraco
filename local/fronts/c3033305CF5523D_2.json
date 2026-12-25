@@ -22,53 +22,68 @@
           "h1": 3.19,
           "kind": "door",
           "skin": {
-            "m": "wood_varnished",
+            "m": "metal_painted",
             "t": [
-              99,
-              70,
-              56
+              120,
+              119,
+              119
             ]
           },
-          "style": "old iron and glass double door plain bars bell",
-          "fanlight": 0.44
+          "style": "dark glass",
+          "inside": "dark",
+          "leaves": 1,
+          "depth": 0.38,
+          "fanlight": 0.73
         },
         {
           "x0": 2.24,
           "x1": 5.57,
           "h0": 0,
-          "h1": 3.46,
-          "kind": "glazing",
+          "h1": 2.25,
+          "kind": "roller",
           "skin": {
             "m": "metal_painted",
             "t": [
-              56,
-              53,
-              57
+              41,
+              40,
+              44
             ]
           },
-          "grid": {
-            "cols": 2,
-            "rows": 3
-          },
-          "panel": 0.57,
-          "inside": "dark"
+          "style": "chain grille sheet to 0.98 m",
+          "inside": "dark",
+          "depth": 0.26
         }
       ],
       "bands": [
         {
-          "x0": 1.81,
-          "x1": 2.22,
-          "h0": 0,
-          "h1": 3.16,
+          "x0": 2.24,
+          "x1": 5.57,
+          "h0": 2.25,
+          "h1": 3.46,
           "skin": {
-            "m": "brick_brown",
+            "m": "shutter_metal",
             "t": [
-              173,
-              133,
-              103
+              41,
+              40,
+              41
             ]
           },
-          "out": 0.01
+          "out": 0.025
+        },
+        {
+          "x0": 5.57,
+          "x1": 5.79,
+          "h0": 0,
+          "h1": 3.46,
+          "skin": {
+            "m": "metal_painted",
+            "t": [
+              41,
+              40,
+              44
+            ]
+          },
+          "out": 0.055
         }
       ],
       "extras": [
@@ -85,16 +100,17 @@
             44
           ],
           "ink": [
-            238,
-            234,
-            225
+            240,
+            157,
+            83
           ],
           "font": "serif",
-          "out": 0.19
+          "out": 0.19,
+          "style": "outlined"
         },
         {
-          "x0": 5.26,
-          "x1": 5.35,
+          "x0": 5.81,
+          "x1": 5.9,
           "h0": 0,
           "h1": 14.05,
           "type": "downpipe",
@@ -114,6 +130,71 @@
           "h0": 3.95,
           "h1": 4.04,
           "type": "cables"
+        },
+        {
+          "x0": 1.13,
+          "x1": 1.3199999999999998,
+          "h0": 3.24,
+          "h1": 3.43,
+          "type": "house_number",
+          "text": "20"
+        },
+        {
+          "x0": 2.52,
+          "x1": 5.31,
+          "h0": 1.04,
+          "h1": 1.94,
+          "type": "mural",
+          "style": "sunflower",
+          "skin": {
+            "m": "metal_painted",
+            "t": [
+              41,
+              40,
+              44
+            ]
+          },
+          "ink": [
+            230,
+            175,
+            48
+          ]
+        },
+        {
+          "x0": 3.04,
+          "x1": 4.12,
+          "h0": 2.75,
+          "h1": 3.42,
+          "type": "sign",
+          "text": "MUMO",
+          "board": [
+            41,
+            39,
+            44
+          ],
+          "ink": [
+            238,
+            234,
+            225
+          ],
+          "font": "serif",
+          "out": 0.21
+        },
+        {
+          "x0": 0.14,
+          "x1": 4.88,
+          "h0": 4.39,
+          "h1": 5.3,
+          "type": "shade",
+          "skin": {
+            "m": "fabric",
+            "t": [
+              128,
+              94,
+              77
+            ]
+          },
+          "out": 0.86
         }
       ],
       "balconies": [
@@ -230,7 +311,7 @@
           },
           "blind": {
             "type": "roller",
-            "down": 0.1,
+            "down": 0.34,
             "skin": {
               "m": "metal_painted",
               "t": [
@@ -273,7 +354,7 @@
           },
           "blind": {
             "type": "roller",
-            "down": 0.07,
+            "down": 0.42,
             "skin": {
               "m": "metal_painted",
               "t": [
@@ -487,6 +568,23 @@
             ]
           },
           "out": 0.09
+        },
+        {
+          "x0": 1.8,
+          "x1": 2.23,
+          "h0": 0,
+          "h1": 3.21,
+          "type": "pilaster",
+          "skin": {
+            "m": "stucco_smooth",
+            "t": [
+              237,
+              228,
+              211
+            ]
+          },
+          "out": 0.12,
+          "style": "fluted"
         }
       ]
     }

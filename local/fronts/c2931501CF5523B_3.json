@@ -1,6 +1,6 @@
 {
  "wall": "c2931501CF5523B_3",
- "note": "Asisa corner tower; returns and concealed ground bays estimated.",
+ "note": "Asisa tower. Continuous chamfered galleries on edge 4; screened glazing and slotted shutters. Hidden bays estimated.",
  "sections": [
   {
    "x0": 0,
@@ -189,13 +189,13 @@
       "rows": 2
      },
      "transom": 0,
-     "inside": "office",
-     "panel": 0.14
+     "inside": "dark",
+     "panel": 0
     },
     {
      "x0": 4.55,
      "x1": 6.28,
-     "h0": 0.06,
+     "h0": 1.43,
      "h1": 4.88,
      "kind": "glazing",
      "skin": {
@@ -210,12 +210,12 @@
      "head": "segment",
      "rise": 0.16,
      "grid": {
-      "cols": 2,
-      "rows": 2
+      "rows": 1,
+      "cols": 2
      },
-     "transom": 2.34,
-     "inside": "office",
-     "panel": 0.14
+     "transom": 0,
+     "inside": "dark",
+     "panel": 0
     },
     {
      "x0": 1.46,
@@ -225,14 +225,33 @@
      "kind": "roller",
      "skin": {
       "t": [
-       176,
-       174,
-       168
+       168,
+       167,
+       160
       ],
-      "m": "metal_painted"
+      "m": "shutter_metal"
      },
-     "style": "half mesh half sheet",
-     "depth": 0.04
+     "style": "perforated sheet to 0.63 m",
+     "depth": 0.04,
+     "inside": "dark"
+    },
+    {
+     "x0": 4.55,
+     "x1": 6.28,
+     "h0": 0.055,
+     "h1": 1.43,
+     "skin": {
+      "t": [
+       181,
+       151,
+       98
+      ],
+      "m": "metal_brushed"
+     },
+     "kind": "window",
+     "leaves": 1,
+     "style": "blue frosted glass",
+     "inside": "dark"
     }
    ],
    "windows": [
@@ -684,8 +703,8 @@
     {
      "x0": 0,
      "x1": 6.92,
-     "h0": 5.119999999999999,
-     "h1": 5.319999999999999,
+     "h0": 5.112,
+     "h1": 5.312,
      "type": "string",
      "skin": {
       "t": [
@@ -695,7 +714,7 @@
       ],
       "m": "granite"
      },
-     "out": 0.24,
+     "out": 0.13,
      "style": "plain"
     },
     {

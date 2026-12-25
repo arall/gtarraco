@@ -1,6 +1,6 @@
 {
  "wall": "c2931506CF5533A_2",
- "note": "Three brick elevations, pale vertical window strips and restaurant on chamfer. Corner rails approximate.",
+ "note": "Brick corner block. All three balcony wraps belong to the chamfer; SOM CUBANOS window bands and painted emblem approximated.",
  "sections": [
   {
    "x0": 0,
@@ -44,25 +44,85 @@
       "m": "ashlar"
      },
      "out": 0.035
+    },
+    {
+     "x0": 11.89,
+     "x1": 15.38,
+     "h0": 0.65,
+     "h1": 1.18,
+     "skin": {
+      "t": [
+       222,
+       216,
+       202
+      ],
+      "m": "marble"
+     },
+     "out": 0.014
+    },
+    {
+     "x0": 16.23,
+     "x1": 20.28,
+     "h0": 0.65,
+     "h1": 1.18,
+     "skin": {
+      "t": [
+       222,
+       216,
+       202
+      ],
+      "m": "marble"
+     },
+     "out": 0.014
     }
    ],
    "ground": [
     {
      "x0": 0.71,
      "x1": 5.34,
-     "h0": 0.06,
-     "h1": 4.36,
-     "kind": "shop",
+     "h0": 0.075,
+     "h1": 3.69,
      "skin": {
       "t": [
-       44,
-       43,
-       47
+       48,
+       48,
+       50
       ],
       "m": "metal_painted"
      },
-     "style": "no poster",
-     "inside": "cafe"
+     "kind": "porch",
+     "thick": 0.21,
+     "deep": 2.14,
+     "wall": {
+      "t": [
+       85,
+       70,
+       53
+      ],
+      "m": "wood_painted"
+     },
+     "light": 0.52,
+     "back": {
+      "ground": [
+       {
+        "x0": 0.82,
+        "x1": 5.22,
+        "h0": 0.09,
+        "h1": 3.47,
+        "skin": {
+         "t": [
+          48,
+          48,
+          50
+         ],
+         "m": "metal_painted"
+        },
+        "kind": "shop",
+        "style": "no poster",
+        "inside": "cafe"
+       }
+      ]
+     }
     },
     {
      "x0": 7.05,
@@ -93,20 +153,101 @@
       "ground": [
        {
         "x0": 7.86,
-        "x1": 10.01,
+        "x1": 8.514999999999999,
         "h0": 0.14,
-        "h1": 3.02,
-        "kind": "door",
+        "h1": 2.29,
         "skin": {
          "t": [
-          176,
-          174,
-          168
+          244,
+          241,
+          231
          ],
          "m": "metal_painted"
         },
-        "style": "dark glass double door",
-        "fanlight": 0.82
+        "kind": "glazing",
+        "grid": {
+         "rows": 1,
+         "cols": 1
+        },
+        "inside": "dark",
+        "depth": 0.1
+       },
+       {
+        "x0": 8.53,
+        "x1": 9.37,
+        "h0": 0.14,
+        "h1": 2.29,
+        "skin": {
+         "t": [
+          244,
+          241,
+          231
+         ],
+         "m": "metal_painted"
+        },
+        "kind": "door",
+        "depth": 0.1,
+        "style": "plain metal flush",
+        "leaves": 1
+       },
+       {
+        "x0": 9.385,
+        "x1": 10.01,
+        "h0": 0.14,
+        "h1": 2.29,
+        "skin": {
+         "t": [
+          244,
+          241,
+          231
+         ],
+         "m": "metal_painted"
+        },
+        "kind": "glazing",
+        "grid": {
+         "rows": 1,
+         "cols": 1
+        },
+        "inside": "dark",
+        "depth": 0.1
+       },
+       {
+        "x0": 7.86,
+        "x1": 10.01,
+        "h0": 2.31,
+        "h1": 3.03,
+        "skin": {
+         "t": [
+          244,
+          241,
+          231
+         ],
+         "m": "metal_painted"
+        },
+        "kind": "glazing",
+        "grid": {
+         "rows": 1,
+         "cols": 3
+        },
+        "inside": "dark",
+        "depth": 0.1
+       }
+      ],
+      "extras": [
+       {
+        "x0": 7.79,
+        "x1": 10.08,
+        "h0": 3.18,
+        "h1": 3.56,
+        "type": "sign",
+        "text": "EDIFICI CATALUNYA | 15  17",
+        "board": null,
+        "ink": [
+         86,
+         72,
+         60
+        ],
+        "font": "serif"
        }
       ]
      }
@@ -114,7 +255,7 @@
     {
      "x0": 11.89,
      "x1": 15.38,
-     "h0": 0.71,
+     "h0": 1.19,
      "h1": 4.24,
      "kind": "glazing",
      "skin": {
@@ -130,13 +271,14 @@
       "cols": 2,
       "rows": 2
      },
-     "inside": "bar",
-     "panel": 0.43
+     "inside": "dark",
+     "panel": 0,
+     "depth": 0.23
     },
     {
      "x0": 16.23,
      "x1": 20.28,
-     "h0": 0.71,
+     "h0": 1.19,
      "h1": 4.24,
      "kind": "glazing",
      "skin": {
@@ -152,8 +294,9 @@
       "cols": 2,
       "rows": 2
      },
-     "inside": "bar",
-     "panel": 0.43
+     "inside": "dark",
+     "panel": 0,
+     "depth": 0.23
     },
     {
      "x0": 21.19,
@@ -174,12 +317,13 @@
       "cols": 2,
       "rows": 2
      },
-     "inside": "bar",
+     "inside": "dark",
      "door": {
       "x0": 21.4,
       "x1": 22.96,
       "h1": 2.49
-     }
+     },
+     "depth": 0.23
     }
    ],
    "windows": [
@@ -1332,15 +1476,15 @@
       }
      },
      "slab": {
-      "thick": 0.17,
+      "thick": 0.135,
       "style": "plain",
       "skin": {
        "t": [
-        226,
-        218,
-        201
+        198,
+        195,
+        186
        ],
-       "m": "stucco_smooth"
+       "m": "concrete"
       }
      }
     },
@@ -1363,15 +1507,15 @@
       }
      },
      "slab": {
-      "thick": 0.17,
+      "thick": 0.135,
       "style": "plain",
       "skin": {
        "t": [
-        226,
-        218,
-        201
+        198,
+        195,
+        186
        ],
-       "m": "stucco_smooth"
+       "m": "concrete"
       }
      }
     },
@@ -1394,15 +1538,15 @@
       }
      },
      "slab": {
-      "thick": 0.17,
+      "thick": 0.135,
       "style": "plain",
       "skin": {
        "t": [
-        226,
-        218,
-        201
+        198,
+        195,
+        186
        ],
-       "m": "stucco_smooth"
+       "m": "concrete"
       }
      }
     },
@@ -1425,15 +1569,15 @@
       }
      },
      "slab": {
-      "thick": 0.17,
+      "thick": 0.135,
       "style": "plain",
       "skin": {
        "t": [
-        226,
-        218,
-        201
+        198,
+        195,
+        186
        ],
-       "m": "stucco_smooth"
+       "m": "concrete"
       }
      }
     },
@@ -1456,15 +1600,15 @@
       }
      },
      "slab": {
-      "thick": 0.17,
+      "thick": 0.135,
       "style": "plain",
       "skin": {
        "t": [
-        226,
-        218,
-        201
+        198,
+        195,
+        186
        ],
-       "m": "stucco_smooth"
+       "m": "concrete"
       }
      }
     },
@@ -1487,15 +1631,15 @@
       }
      },
      "slab": {
-      "thick": 0.17,
+      "thick": 0.135,
       "style": "plain",
       "skin": {
        "t": [
-        226,
-        218,
-        201
+        198,
+        195,
+        186
        ],
-       "m": "stucco_smooth"
+       "m": "concrete"
       }
      }
     },
@@ -1518,15 +1662,15 @@
       }
      },
      "slab": {
-      "thick": 0.17,
+      "thick": 0.135,
       "style": "plain",
       "skin": {
        "t": [
-        226,
-        218,
-        201
+        198,
+        195,
+        186
        ],
-       "m": "stucco_smooth"
+       "m": "concrete"
       }
      }
     },
@@ -1549,15 +1693,15 @@
       }
      },
      "slab": {
-      "thick": 0.17,
+      "thick": 0.135,
       "style": "plain",
       "skin": {
        "t": [
-        226,
-        218,
-        201
+        198,
+        195,
+        186
        ],
-       "m": "stucco_smooth"
+       "m": "concrete"
       }
      }
     },
@@ -1580,108 +1724,15 @@
       }
      },
      "slab": {
-      "thick": 0.17,
+      "thick": 0.135,
       "style": "plain",
       "skin": {
        "t": [
-        226,
-        218,
-        201
+        198,
+        195,
+        186
        ],
-       "m": "stucco_smooth"
-      }
-     }
-    },
-    {
-     "x0": 21.1,
-     "x1": 23.88,
-     "h": 5,
-     "out": 0.59,
-     "rail": {
-      "type": "iron",
-      "style": "plain",
-      "h": 1.02,
-      "skin": {
-       "t": [
-        44,
-        43,
-        47
-       ],
-       "m": "metal_painted"
-      }
-     },
-     "slab": {
-      "thick": 0.17,
-      "style": "plain",
-      "skin": {
-       "t": [
-        226,
-        218,
-        201
-       ],
-       "m": "stucco_smooth"
-      }
-     }
-    },
-    {
-     "x0": 21.1,
-     "x1": 23.88,
-     "h": 7.94,
-     "out": 0.59,
-     "rail": {
-      "type": "iron",
-      "style": "plain",
-      "h": 1.02,
-      "skin": {
-       "t": [
-        44,
-        43,
-        47
-       ],
-       "m": "metal_painted"
-      }
-     },
-     "slab": {
-      "thick": 0.17,
-      "style": "plain",
-      "skin": {
-       "t": [
-        226,
-        218,
-        201
-       ],
-       "m": "stucco_smooth"
-      }
-     }
-    },
-    {
-     "x0": 21.1,
-     "x1": 23.88,
-     "h": 10.88,
-     "out": 0.59,
-     "rail": {
-      "type": "iron",
-      "style": "plain",
-      "h": 1.02,
-      "skin": {
-       "t": [
-        44,
-        43,
-        47
-       ],
-       "m": "metal_painted"
-      }
-     },
-     "slab": {
-      "thick": 0.17,
-      "style": "plain",
-      "skin": {
-       "t": [
-        226,
-        218,
-        201
-       ],
-       "m": "stucco_smooth"
+       "m": "concrete"
       }
      }
     }
@@ -1741,22 +1792,272 @@
    ],
    "extras": [
     {
-     "x0": 0.73,
-     "x1": 5.31,
-     "h0": 3.77,
-     "h1": 4.31,
+     "x0": 0.72,
+     "x1": 5.32,
+     "h0": 3.74,
+     "h1": 4.33,
      "type": "sign",
-     "text": "cafè JARABO",
+     "text": "",
      "board": [
-      44,
-      43,
-      47
+      46,
+      40,
+      32
      ],
      "ink": [
-      193,
-      161,
-      118
+      244,
+      241,
+      231
      ]
+    },
+    {
+     "x0": 1.47,
+     "x1": 2.62,
+     "h0": 3.84,
+     "h1": 4.24,
+     "type": "sign",
+     "text": "circus",
+     "board": null,
+     "ink": [
+      223,
+      190,
+      134
+     ],
+     "font": "script"
+    },
+    {
+     "x0": 2.64,
+     "x1": 4.25,
+     "h0": 3.87,
+     "h1": 4.19,
+     "type": "sign",
+     "text": "TARRACO",
+     "board": null,
+     "ink": [
+      225,
+      218,
+      193
+     ],
+     "font": "serif"
+    },
+    {
+     "type": "bar",
+     "line": [
+      [
+       0.8,
+       1.11,
+       -0.11
+      ],
+      [
+       5.26,
+       1.11,
+       -0.11
+      ]
+     ],
+     "skin": {
+      "t": [
+       130,
+       96,
+       59
+      ],
+      "m": "wood_varnished"
+     },
+     "w": 0.44,
+     "d": 0.09
+    },
+    {
+     "type": "bar",
+     "line": [
+      [
+       0.96,
+       0.075,
+       -0.12
+      ],
+      [
+       0.96,
+       1.1,
+       -0.12
+      ]
+     ],
+     "skin": {
+      "t": [
+       48,
+       48,
+       50
+      ],
+      "m": "metal_painted"
+     },
+     "w": 0.08,
+     "d": 0.08,
+     "xs": [
+      0.96,
+      2.76,
+      4.83
+     ]
+    },
+    {
+     "type": "bar",
+     "line": [
+      [
+       11.955,
+       3.43,
+       -0.126
+      ],
+      [
+       15.315000000000001,
+       3.43,
+       -0.126
+      ]
+     ],
+     "skin": {
+      "t": [
+       114,
+       125,
+       124
+      ],
+      "m": "metal_painted"
+     },
+     "w": 0.028,
+     "d": 0.051999999999999984,
+     "hs": [
+      3.43,
+      3.53,
+      3.63,
+      3.73,
+      3.83,
+      3.93,
+      4.03
+     ]
+    },
+    {
+     "x0": 11.955,
+     "x1": 15.315000000000001,
+     "h0": 2.58,
+     "h1": 3.1100000000000003,
+     "type": "sign",
+     "text": "SOM CUBANOS",
+     "board": [
+      119,
+      130,
+      130
+     ],
+     "ink": [
+      61,
+      54,
+      51
+     ],
+     "out": -0.137,
+     "font": "serif",
+     "spacing": 0.19
+    },
+    {
+     "type": "bar",
+     "line": [
+      [
+       16.295,
+       3.43,
+       -0.126
+      ],
+      [
+       20.215,
+       3.43,
+       -0.126
+      ]
+     ],
+     "skin": {
+      "t": [
+       114,
+       125,
+       124
+      ],
+      "m": "metal_painted"
+     },
+     "w": 0.028,
+     "d": 0.051999999999999984,
+     "hs": [
+      3.43,
+      3.53,
+      3.63,
+      3.73,
+      3.83,
+      3.93,
+      4.03
+     ]
+    },
+    {
+     "x0": 16.295,
+     "x1": 20.215,
+     "h0": 2.58,
+     "h1": 3.1100000000000003,
+     "type": "sign",
+     "text": "SOM CUBANOS",
+     "board": [
+      119,
+      130,
+      130
+     ],
+     "ink": [
+      61,
+      54,
+      51
+     ],
+     "out": -0.137,
+     "font": "serif",
+     "spacing": 0.19
+    },
+    {
+     "type": "bar",
+     "line": [
+      [
+       21.255000000000003,
+       3.43,
+       -0.126
+      ],
+      [
+       23.244999999999997,
+       3.43,
+       -0.126
+      ]
+     ],
+     "skin": {
+      "t": [
+       114,
+       125,
+       124
+      ],
+      "m": "metal_painted"
+     },
+     "w": 0.028,
+     "d": 0.051999999999999984,
+     "hs": [
+      3.43,
+      3.53,
+      3.63,
+      3.73,
+      3.83,
+      3.93,
+      4.03
+     ]
+    },
+    {
+     "x0": 21.255000000000003,
+     "x1": 23.244999999999997,
+     "h0": 2.58,
+     "h1": 3.1100000000000003,
+     "type": "sign",
+     "text": "SOM CUBANOS",
+     "board": [
+      119,
+      130,
+      130
+     ],
+     "ink": [
+      61,
+      54,
+      51
+     ],
+     "out": -0.137,
+     "font": "serif",
+     "spacing": 0.19
     }
    ],
    "base": {

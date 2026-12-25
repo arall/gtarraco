@@ -126,6 +126,26 @@
           "font": "serif",
           "style": "curved top outlined",
           "rise": 0.42
+        },
+        {
+          "x0": 3.74,
+          "x1": 4.83,
+          "h0": 0.77,
+          "h1": 1.4,
+          "type": "sign",
+          "text": "MÉDOL | DISPONIBLE",
+          "board": [
+            238,
+            234,
+            229
+          ],
+          "ink": [
+            55,
+            51,
+            60
+          ],
+          "font": "bold",
+          "out": 0.024
         }
       ],
       "trims": [
@@ -165,18 +185,19 @@
         {
           "x0": 0,
           "x1": 6.17,
-          "h0": 2.4,
-          "h1": 2.51,
-          "type": "string",
+          "h0": 2.36,
+          "h1": 2.53,
+          "type": "cornice",
           "skin": {
             "m": "metal_painted",
             "t": [
-              56,
-              53,
-              57
+              41,
+              40,
+              44
             ]
           },
-          "out": 0.31
+          "out": 0.31,
+          "style": "moulded"
         }
       ],
       "ground": [
@@ -228,7 +249,8 @@
               57
             ]
           },
-          "style": "sheet"
+          "style": "full mesh",
+          "inside": "dark"
         }
       ],
       "balconies": [
@@ -251,7 +273,7 @@
           },
           "rail": {
             "type": "iron",
-            "style": "horizontal",
+            "style": "plain",
             "skin": {
               "m": "metal_painted",
               "t": [
@@ -343,8 +365,7 @@
             "leaves": 2
           },
           "blind": {
-            "type": "roller",
-            "down": 0.11,
+            "type": "louvre_open",
             "skin": {
               "m": "metal_painted",
               "t": [
@@ -352,7 +373,8 @@
                 53,
                 57
               ]
-            }
+            },
+            "square": true
           },
           "sill": null
         },

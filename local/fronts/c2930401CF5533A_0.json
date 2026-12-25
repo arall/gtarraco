@@ -1,17 +1,17 @@
 {
  "wall": "c2930401CF5533A_0",
- "note": "Short return: pink corner with stacked low guards and narrow brick staircase. Top cut off in plates.",
+ "note": "Cafeteria Cristina Bar under the pink corner bay, beige brick stairs on the right.",
  "sections": [
   {
    "x0": 0,
    "x1": 4.59,
    "top": 15.55,
    "skin": {
-    "m": "brick_yellow",
+    "m": "brick_thin",
     "t": [
-     200,
-     158,
-     128
+     212,
+     194,
+     168
     ]
    },
    "bands": [
@@ -23,9 +23,9 @@
      "skin": {
       "m": "stucco_smooth",
       "t": [
-       225,
-       189,
-       181
+       236,
+       208,
+       201
       ]
      },
      "out": 0.78
@@ -321,16 +321,29 @@
     {
      "x0": 0.37,
      "x1": 3.62,
-     "h0": 0,
+     "h0": -0.15,
      "h1": 2.65,
      "kind": "roller",
      "skin": {
       "m": "metal_painted",
       "t": [
-       147,
-       153,
-       155
+       182,
+       185,
+       184
       ]
+     },
+     "surround": {
+      "style": "flat",
+      "w": 0.11,
+      "out": 0.035,
+      "skin": {
+       "m": "stucco_smooth",
+       "t": [
+        182,
+        113,
+        88
+       ]
+      }
      }
     }
    ],
@@ -341,7 +354,7 @@
      "h0": 3.82,
      "h1": 4.14,
      "type": "slab_edge",
-     "out": 0.91,
+     "out": 0.13,
      "skin": {
       "m": "metal_painted",
       "t": [
@@ -354,32 +367,64 @@
    ],
    "extras": [
     {
-     "x0": 0.76,
-     "x1": 3.45,
-     "h0": 2.74,
-     "h1": 3.12,
-     "type": "sign",
-     "text": "",
-     "board": [
-      54,
-      54,
-      57
-     ],
-     "ink": [
-      232,
-      228,
-      217
-     ],
-     "font": "bold",
-     "out": 0.1
-    },
-    {
      "x0": 0,
      "x1": 4.59,
      "h0": 3.49,
      "h1": 3.62,
      "type": "cables",
      "out": 0.09
+    },
+    {
+     "x0": 0.37,
+     "x1": 3.62,
+     "h0": 2.7,
+     "h1": 3.17,
+     "type": "sign",
+     "text": "Cristina",
+     "board": [
+      68,
+      66,
+      67
+     ],
+     "ink": [
+      232,
+      228,
+      217
+     ],
+     "font": "script",
+     "out": 0.1
+    },
+    {
+     "x0": 0.44,
+     "x1": 1.29,
+     "h0": 2.84,
+     "h1": 3.06,
+     "type": "sign",
+     "text": "Cafeteria",
+     "board": null,
+     "ink": [
+      232,
+      228,
+      217
+     ],
+     "font": "sans",
+     "out": 0.1
+    },
+    {
+     "x0": 2.84,
+     "x1": 3.49,
+     "h0": 2.83,
+     "h1": 3.06,
+     "type": "sign",
+     "text": "Bar",
+     "board": null,
+     "ink": [
+      232,
+      228,
+      217
+     ],
+     "font": "sans",
+     "out": 0.1
     }
    ],
    "balconies": [
@@ -387,9 +432,9 @@
      "x0": 0.02,
      "x1": 2.15,
      "h": 4.8,
-     "out": 1.02,
+     "out": 0.13,
      "slab": {
-      "thick": 0.17,
+      "thick": 0.065,
       "skin": {
        "m": "metal_painted",
        "t": [
@@ -418,9 +463,9 @@
      "x0": 0.02,
      "x1": 2.15,
      "h": 7.79,
-     "out": 1.02,
+     "out": 0.13,
      "slab": {
-      "thick": 0.17,
+      "thick": 0.065,
       "skin": {
        "m": "metal_painted",
        "t": [
@@ -449,9 +494,9 @@
      "x0": 0.02,
      "x1": 2.15,
      "h": 10.78,
-     "out": 1.02,
+     "out": 0.13,
      "slab": {
-      "thick": 0.17,
+      "thick": 0.065,
       "skin": {
        "m": "metal_painted",
        "t": [
@@ -480,9 +525,9 @@
      "x0": 0.02,
      "x1": 2.15,
      "h": 13.77,
-     "out": 1.02,
+     "out": 0.13,
      "slab": {
-      "thick": 0.17,
+      "thick": 0.065,
       "skin": {
        "m": "metal_painted",
        "t": [

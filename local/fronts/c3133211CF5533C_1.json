@@ -1,6 +1,6 @@
 {
  "wall": "c3133211CF5533C_1",
- "note": "White block on charcoal mezzanine. Scaffolding and neighbouring wall obscure shopfronts; portal and retail inferred in part from Catastro.",
+ "note": "White block above tan mezzanine; shutters partly obscured by street furniture. Portal position estimated.",
  "sections": [
   {
    "x0": 0,
@@ -17,11 +17,11 @@
    "base": {
     "top": 5.89,
     "skin": {
-     "m": "granite",
+     "m": "travertine",
      "t": [
-      104,
-      101,
-      99
+      186,
+      150,
+      115
      ]
     }
    },
@@ -994,25 +994,6 @@
      "out": 1.88
     },
     {
-     "x0": 7.85,
-     "x1": 10.1,
-     "h0": 2.45,
-     "h1": 3.3,
-     "type": "sign",
-     "text": "mode",
-     "board": [
-      41,
-      43,
-      49
-     ],
-     "ink": [
-      246,
-      240,
-      221
-     ],
-     "font": "sans"
-    },
-    {
      "x0": 6,
      "x1": 6.24,
      "h0": 1.87,
@@ -1026,16 +1007,15 @@
      "x1": 3.99,
      "h0": 0.08,
      "h1": 3.2,
-     "kind": "shop",
+     "kind": "roller",
      "skin": {
-      "m": "metal_painted",
+      "m": "shutter_metal",
       "t": [
-       55,
-       55,
-       55
+       175,
+       174,
+       168
       ]
-     },
-     "inside": "food"
+     }
     },
     {
      "x0": 4.37,
@@ -1058,16 +1038,15 @@
      "x1": 11.59,
      "h0": 0.08,
      "h1": 3.22,
-     "kind": "shop",
+     "kind": "roller",
      "skin": {
-      "m": "metal_painted",
+      "m": "shutter_metal",
       "t": [
-       55,
-       55,
-       55
+       175,
+       174,
+       168
       ]
-     },
-     "inside": "rails"
+     }
     }
    ]
   }

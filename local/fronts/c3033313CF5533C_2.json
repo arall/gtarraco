@@ -31,20 +31,19 @@
           "x1": 4.05,
           "h0": 0,
           "h1": 3.71,
-          "kind": "glazing",
+          "kind": "window",
           "skin": {
             "m": "metal_painted",
             "t": [
-              238,
-              234,
-              225
+              56,
+              53,
+              57
             ]
           },
-          "grid": {
-            "cols": 1,
-            "rows": 1
-          },
-          "inside": "bright"
+          "inside": "dark",
+          "style": "frosted glass",
+          "leaves": 1,
+          "depth": 0.21
         },
         {
           "x0": 4.08,
@@ -67,30 +66,29 @@
           "x1": 7.27,
           "h0": 0,
           "h1": 3.71,
-          "kind": "glazing",
+          "kind": "window",
           "skin": {
             "m": "metal_painted",
             "t": [
-              238,
-              234,
-              225
+              56,
+              53,
+              57
             ]
           },
-          "grid": {
-            "cols": 1,
-            "rows": 1
-          },
-          "inside": "bright"
+          "inside": "dark",
+          "style": "frosted glass",
+          "leaves": 1,
+          "depth": 0.21
         }
       ],
       "extras": [
         {
-          "x0": 1.56,
+          "x0": 2.49,
           "x1": 7.29,
-          "h0": 3.71,
+          "h0": 4.05,
           "h1": 4.61,
           "type": "sign",
-          "text": "EL CENTRO DE REFORMA | TARRAGONA",
+          "text": "EL CENTRO DE REFORMA",
           "board": [
             222,
             221,
@@ -109,6 +107,46 @@
           "h0": 5.13,
           "h1": 5.22,
           "type": "cables"
+        },
+        {
+          "x0": 2.49,
+          "x1": 7.29,
+          "h0": 3.71,
+          "h1": 4.05,
+          "type": "sign",
+          "text": "TARRAGONA",
+          "board": [
+            222,
+            221,
+            217
+          ],
+          "ink": [
+            39,
+            38,
+            43
+          ],
+          "font": "bold",
+          "spacing": 0.34
+        },
+        {
+          "x0": 2.54,
+          "x1": 3.34,
+          "h0": 1.9,
+          "h1": 2.28,
+          "type": "sign",
+          "text": "DISPONIBLE",
+          "board": [
+            234,
+            232,
+            223
+          ],
+          "ink": [
+            183,
+            49,
+            46
+          ],
+          "font": "bold",
+          "out": -0.12
         }
       ],
       "trims": [
@@ -203,11 +241,11 @@
           "h1": 9.16,
           "type": "slab_edge",
           "skin": {
-            "m": "granite",
+            "m": "metal_painted",
             "t": [
-              183,
-              170,
-              153
+              120,
+              119,
+              119
             ]
           },
           "out": 1.23
@@ -253,11 +291,11 @@
           "h1": 12.68,
           "type": "slab_edge",
           "skin": {
-            "m": "granite",
+            "m": "metal_painted",
             "t": [
-              183,
-              170,
-              153
+              120,
+              119,
+              119
             ]
           },
           "out": 1.23
@@ -445,12 +483,13 @@
           "out": 1.05,
           "slab": {
             "skin": {
-              "m": "stucco_smooth",
+              "m": "concrete",
               "t": [
-                221,
-                205,
-                178
-              ]
+                224,
+                217,
+                201
+              ],
+              "wear": 0.28
             },
             "style": "plain",
             "thick": 0.19
@@ -490,12 +529,13 @@
           "out": 1.05,
           "slab": {
             "skin": {
-              "m": "stucco_smooth",
+              "m": "concrete",
               "t": [
-                221,
-                205,
-                178
-              ]
+                224,
+                217,
+                201
+              ],
+              "wear": 0.28
             },
             "style": "plain",
             "thick": 0.19
@@ -535,37 +575,38 @@
           "out": 1.21,
           "slab": {
             "skin": {
-              "m": "stucco_smooth",
+              "m": "concrete",
               "t": [
-                237,
-                228,
-                211
-              ]
+                224,
+                217,
+                201
+              ],
+              "wear": 0.28
             },
             "style": "plain",
             "thick": 0.22
           },
           "rail": {
-            "type": "iron",
+            "type": "solid",
             "style": "plain",
             "skin": {
-              "m": "metal_painted",
+              "m": "metal_brushed",
               "t": [
-                238,
-                234,
-                225
+                186,
+                187,
+                184
               ]
             },
-            "h": 1.02
+            "h": 0.3
           },
           "closed": {
             "h1": 8.93,
             "frame": {
               "m": "metal_painted",
               "t": [
-                238,
-                234,
-                225
+                189,
+                209,
+                215
               ]
             }
           }
@@ -577,12 +618,13 @@
           "out": 1.05,
           "slab": {
             "skin": {
-              "m": "stucco_smooth",
+              "m": "concrete",
               "t": [
-                221,
-                205,
-                178
-              ]
+                224,
+                217,
+                201
+              ],
+              "wear": 0.28
             },
             "style": "plain",
             "thick": 0.19
@@ -622,12 +664,13 @@
           "out": 1.05,
           "slab": {
             "skin": {
-              "m": "stucco_smooth",
+              "m": "concrete",
               "t": [
-                221,
-                205,
-                178
-              ]
+                224,
+                217,
+                201
+              ],
+              "wear": 0.28
             },
             "style": "plain",
             "thick": 0.19
@@ -667,40 +710,58 @@
           "out": 1.21,
           "slab": {
             "skin": {
-              "m": "stucco_smooth",
+              "m": "concrete",
               "t": [
-                237,
-                228,
-                211
-              ]
+                224,
+                217,
+                201
+              ],
+              "wear": 0.28
             },
             "style": "plain",
             "thick": 0.22
           },
           "rail": {
-            "type": "iron",
+            "type": "solid",
             "style": "plain",
             "skin": {
-              "m": "metal_painted",
+              "m": "metal_brushed",
               "t": [
-                238,
-                234,
-                225
+                186,
+                187,
+                184
               ]
             },
-            "h": 1.02
+            "h": 0.3
           },
           "closed": {
             "h1": 12.45,
             "frame": {
               "m": "metal_painted",
               "t": [
-                238,
-                234,
-                225
+                189,
+                209,
+                215
               ]
             }
           }
+        }
+      ],
+      "bands": [
+        {
+          "x0": 1.56,
+          "x1": 2.49,
+          "h0": 3.71,
+          "h1": 4.61,
+          "skin": {
+            "m": "metal_painted",
+            "t": [
+              41,
+              40,
+              44
+            ]
+          },
+          "out": 0.096
         }
       ]
     }

@@ -1,1 +1,12 @@
-{"ok": true, "round": 2, "faults": ["Minor: _4 the roller now reaches a shallow tread. The photographed gallery has mostly vertical rods and occasional ornament; the full-width diamond pattern is too prominent."]}
+{
+ "ok": false,
+ "round": 2,
+ "faults": [
+  "_4, shop sign: the game reads Piticuxa; the plate and the Catastro photograph read Piticuixa.",
+  "_4, upper render: crimson-pink in the game; the photographs show orange salmon. Solve with tint_from_check.py.",
+  "_4, both galleries: full-width diamond rails in the game; the photographs show plain vertical bars with occasional ornaments.",
+  "_4, shop opening: a fully lowered grey roller in the game; the current panorama shows a pale framed glazed door with a grey pane.",
+  "_4, PENDING: the only panorama is very oblique. The right window axis, right gallery ends and house door cannot be verified within 0.2 m."
+ ],
+ "note": "Final review: _4, shop sign: the game reads Piticuxa; the plate and the Catastro photograph read Piticuixa."
+}

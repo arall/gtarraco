@@ -1,1 +1,13 @@
-{"ok":true,"round":2,"faults":["_0, x=0.37–3.62 m: mejora, reducir la altura de Cafeteria y Bar respecto a Cristina. La pendiente corta las últimas lamas a la derecha. En _1 la oblicua confirma el cuerpo saliente con guardas bajas; el umbral del 19 queda fuera del encuadre."]}
+{
+ "ok": false,
+ "round": 2,
+ "faults": [
+  "_1 and _0, pink render: far too saturated in the comparison and all four street views. The photographs show a pale, greyish pink. Solve it with tint_from_check.py on patches in the same light.",
+  "_1, window surrounds and the panel between the two dark ground floor windows: the photograph has terracotta red surrounds and a dark red panel. The game has both in pink, so the panel reads as a blank pink sheet.",
+  "_1, low guards of the paired bays: pale thin metal in the photograph, black in the game. The edge under the bay is dark red in the photograph and pink in the game.",
+  "_0, underside of the corner bay: a flat dark brown board hangs across the pink face and stops short of its left end. The photograph has a red moulded edge right round the bay. Remove the board and carry the edge round the corner.",
+  "Nice after that: brick of _1 is too yellow and even; Cafeteria and Bar are too large beside Cristina.",
+  "PENDING: the comparison cuts off the top of _0; its roof edge is not verified."
+ ],
+ "note": "Final review: _1 and _0, pink render: far too saturated in the comparison and all four street views. The photographs show a pale, greyish pink. Solve it with tint_from_check.py on patches in the same light."
+}

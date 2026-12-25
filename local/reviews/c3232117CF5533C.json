@@ -1,1 +1,10 @@
-{"ok": false, "round": 2, "faults": ["_2, x≈1.05–2.47, cinco pisos: en ambas comparativas de plaza sigue viéndose ladrillo continuo donde la foto muestra cinco huecos de terraza a la izquierda de la tribuna. Verificar los huecos desde cerca y su continuidad a distancia; las vistas libres solo muestran PANISHOP, ya corregido."]}
+{
+ "ok": false,
+ "round": 2,
+ "faults": [
+  "_2, whole front: the brick is too red. Same lower balcony band, median sRGB: photograph 141,119,105; game 146,102,87. Solve the tint with tint_from_check.py; the real brick is a beige-pink.",
+  "_2, x=1.05-2.47, five storeys: openings now exist, but still read as small black holes in continuous brick. On the first floor the opening ends at h=7.21 m against about 7.7 m in v0, and on the second at 10.17 against about 10.5. Correct the heights and show the deep recess.",
+  "_2, undersides of the left balconies: dark in the photographs, brick-coloured in the game, so the stepped terraces disappear at a distance. Give the slabs a dark soffit."
+ ],
+ "note": "Final review: _2, whole front: the brick is too red. Same lower balcony band, median sRGB: photograph 141,119,105; game 146,102,87. Solve the tint with tint_from_check.py; the real brick is a beige-pink."
+}

@@ -1,1 +1,8 @@
-{"ok":true,"round":1,"faults":["PLAN: _1, right end towards 02: paving rises in sharp triangular spikes against the rear wall in both pedestrian views. No panorama covers _1. Catastro shows the doors on Enrajolat opposite this edge; the plain rear treatment is accepted with its height and finish unverified."]}
+{
+ "ok": false,
+ "round": 1,
+ "faults": [
+  "_1, whole front: approval withdrawn because the required photograph/game comparison cannot be made. house_views.py --plan returns \"no panorama sees it\", with no files selected; houses.json records 0 views and there are no plates or check picture. The Catastro photograph shows the Carrer de l'Enrajolat front on the opposite side, not _1, so there is no photographic evidence at all for the openings, height, finish or colour of this wall. To mend first: obtain a permitted street view of this wall, then run house_check.mjs and review again. This is missing evidence, not a measured modelling error.",
+  "PLAN: _1, right end towards 02: paving rises in sharp triangular spikes against the rear wall in both pedestrian views. No panorama covers _1. Catastro shows the doors on Enrajolat opposite this edge; the plain rear treatment is accepted with its height and finish unverified."
+ ]
+}

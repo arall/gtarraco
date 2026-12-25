@@ -1,1 +1,11 @@
-{"ok":true,"round":2,"faults":["_0, optional: lower the grey double door threshold at x=10.27–11.63 to meet the downhill paving. The photo shows a narrow stone lip. The courtyard returns _5 and _6 remain obscured in the reference."]}
+{
+ "ok": false,
+ "round": 2,
+ "faults": [
+  "_0, PENDING: no valid frontal street view. _0__0 was taken from inside the house opposite and shows none of this front. _0__1 is partly blocked on the right by the opposite wall; it shows the front only aslant. The comparison covers only the lower right part of the front.",
+  "_0, x about 9.3-10.2 m, left of the grey double door: the photograph shows a blocked opening with a stone jamb and a bare orange stone patch beside the door; the game has plain render there.",
+  "_0, ground floor: render reads mauve-grey in the comparison; the photograph is a warmer brown-grey. Solve it with tint_from_check.py on patches in the same light.",
+  "_5: no photographic reference. _6: the only photograph shows a nearer wall, so the court elevation cannot be verified."
+ ],
+ "note": "Final review: _0, PENDING: no valid frontal street view. _0__0 was taken from inside the house opposite and shows none of this front. _0__1 is partly blocked on the right by the opposite wall; it shows the front only aslant. The comparison covers only the lower right part of the front."
+}

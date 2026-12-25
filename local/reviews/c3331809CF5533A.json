@@ -1,1 +1,12 @@
-{"ok":true,"round":2,"faults":["PLAN: _3, 18.68 m party wall still exposed across the gap at 3331808. Check the adjoining parcel. Both doors on _4 are clear and the stone surround is now distinct from the render."]}
+{
+ "ok": false,
+ "round": 2,
+ "faults": [
+  "_4, upper render: purple-brown in the game, grey-brown in the photograph. Solve with tint_from_check.py on patches in the same light.",
+  "_4, street door: open iron bars with a few angular lines in the photograph; the game has a dense scrolled door and a separate scrolled fanlight.",
+  "_4, garage arch: broad smooth stone surround in the photograph; the game has small separate blocks. The added ring handles are not in the photograph.",
+  "PLAN: _3 is a blank 18.68 m wall open to the street. The photographs from that spot show the neighbour's pink front with windows and a balcony. Check the missing building at 3331808.",
+  "PENDING: the real _3 is not visible in any plate, and the top of _4 is cut off in the comparison; neither is verified."
+ ],
+ "note": "Final review: _4, upper render: purple-brown in the game, grey-brown in the photograph. Solve with tint_from_check.py on patches in the same light."
+}

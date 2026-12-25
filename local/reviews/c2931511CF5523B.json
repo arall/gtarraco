@@ -1,1 +1,12 @@
-{"ok":false,"round":1,"faults":["_1, x=4.08–7.49 m: sustituir el garaje de cuarterones por el frente acristalado blanco de cafetería con puerta a la derecha y persiana gris de lamas parcialmente bajada. El rótulo negro se lee Copenhaguen, con Cafeteria y Restaurant a los lados. Mantener la pintada oscura solo sobre las lamas.","_1, x=2.09–3.55 m: retranquear la entrada del 29, oscurecer la carpintería a bronce y fijar las cifras al vidrio; en la oblicua flotan frente al hueco. Aclarar el ladrillo de los pisos a terracota y usar separadores de vidrio translúcido en las dos primeras plantas."]}
+{
+ "ok": false,
+ "round": 2,
+ "faults": [
+  "_1, brick: saturated orange red with strong contrast between bricks; the photographs show an even, paler terracotta. Solve it with tint_from_check.py on patches in the same light.",
+  "_1, x=0-0.52, h=3.39-13.96: a strip of cream stone blocks. The photographs show no such stone: the pale grey beige brick of the neighbour meets the terracotta brick there.",
+  "_1, cafe front below the half shutter, x=4.1-7.5, h=0-1.47: the photographs have a frosted white pane with RESTAURANT & CAFETERIA at the left and a white framed glass door at the right. The game shows an empty, brightly lit orange room behind clear glass.",
+  "_1, house door 29, x=2.09-3.55: slim framed glass nearly down to the ground in the photographs; the game has a heavy brown frame and a solid brown bottom panel.",
+  "Nice after that: the balcony dividers are pale grey to white in the photographs, sky blue in the game; the tag on the shutter lacks its pale outline and shading."
+ ],
+ "note": "Final review: _1, brick: saturated orange red with strong contrast between bricks; the photographs show an even, paler terracotta. Solve it with tint_from_check.py on patches in the same light."
+}

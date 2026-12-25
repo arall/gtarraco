@@ -1,1 +1,13 @@
-{"ok": true, "round": 2, "faults": ["CODE: _2, guardas de las dos ventanas izquierdas x≈1.04–3.1. En soler_2fix aún sobresale mampostería bajo la primera pese a base=0. src/fronts/ground.js:1214 dibuja siempre desde h0−0.40 hasta h0+base. Catastro muestra solo hierro y alféizar fino.", "PLAN: _6 aparece en una rendija entre edificios en las dos vistas. Sin placa; comprobar si procede contarla como frente de calle."]}
+{
+ "ok": false,
+ "round": 2,
+ "faults": [
+  "_2, render: salmon pink in the game, pale beige-peach in both photographs. Solve with tint_from_check.py on patches in the same light.",
+  "_2, both wide windows: a block of rubble masonry stands out under each one. The photographs show only a low iron guard inside the white surround. The earlier review traced this to CODE: src/fronts/ground.js, but it is plainly wrong from the street.",
+  "_2, balconies: pale smooth slabs in the photograph, grey stone in the game.",
+  "_2, plinth: pale worn stone in the photograph, darker grey granite in the game. The hanging ASISTED sign has a dark case in the photograph and a white one in the game.",
+  "PLAN: _6 shows only as a blank strip in a gap between buildings. Check whether it should count as a street front.",
+  "PENDING: _6 has no plate, panorama or comparison; it cannot be verified."
+ ],
+ "note": "Final review: _2, render: salmon pink in the game, pale beige-peach in both photographs. Solve with tint_from_check.py on patches in the same light."
+}

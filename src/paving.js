@@ -1,5 +1,5 @@
 import { shed, shedTexture } from './lean.js';
-import { PAGE, RIMMED, drawClearing, sizeOf } from './clearing.js';
+import { ACROSS, PAGE, RIMMED, SHEET, drawClearing, sizeOf } from './clearing.js';
 import * as THREE from 'three';
 import { NOISE } from './ground.js';
 import { stack } from './surfaces.js';
@@ -684,11 +684,11 @@ const drawBeside = (list, size) => new Promise((done) => {
 
 /** Keeps the old ground out of the surveyed stretches, by a picture of them. `ready`: it has been drawn; nothing may be shown before. */
 function clearing(list) {
-  const size = sizeOf(list), { x0, z0, PX, cols, rows } = size, mask = new THREE.DataArrayTexture(null, RIMMED, RIMMED, 1), index = new THREE.DataTexture(null, cols, rows, THREE.RedIntegerFormat, THREE.UnsignedShortType);
+  const size = sizeOf(list), { x0, z0, PX, cols, rows } = size, mask = new THREE.DataArrayTexture(null, SHEET, SHEET, 1), index = new THREE.DataTexture(null, cols, rows, THREE.RedIntegerFormat, THREE.UnsignedShortType);
   mask.format = THREE.RGFormat; mask.minFilter = mask.magFilter = THREE.LinearFilter; mask.unpackAlignment = 1; shedTexture(mask);
   index.internalFormat = 'R16UI'; index.unpackAlignment = 2;
   const ready = drawBeside(list.map(({ outline, clear }) => ({ outline, clear })), size).then((made) => {
-    mask.image = { data: made.data, width: RIMMED, height: RIMMED, depth: made.data.length / RIMMED / RIMMED / 2 }; mask.needsUpdate = true;
+    mask.image = { data: made.data, width: SHEET, height: SHEET, depth: made.data.length / SHEET / SHEET / 2 }; mask.needsUpdate = true;
     index.image.data = made.index; index.needsUpdate = true;
   });
   const place = new THREE.Vector4(x0, z0, 1 / PX, 1 / PX), done = new Set();
@@ -712,7 +712,9 @@ vec2 goneAt(vec2 p) {
   ivec2 cell = ivec2(floor(p / ${PAGE}.)), all = textureSize(goneIndex, 0);
   if (min(cell.x, cell.y) < 0 || cell.x >= all.x || cell.y >= all.y) return vec2(0.);
   uint page = texelFetch(goneIndex, cell, 0).r;
-  return page == 0u ? vec2(0.) : textureLod(goneMask, vec3((p - vec2(cell) * ${PAGE}. + 1.) / ${RIMMED}., float(page - 1u)), 0.).rg;
+  if (page == 0u) return vec2(0.);
+  uint k = page - 1u; vec2 corner = vec2(float(k % ${ACROSS}u), float(k / ${ACROSS}u % ${ACROSS}u)) * ${RIMMED}.;
+  return textureLod(goneMask, vec3((corner + p - vec2(cell) * ${PAGE}. + 1.) / ${SHEET}., float(k / ${ACROSS ** 2}u)), 0.).rg;
 }
 void main() {
   if (goneAt(vGone).${terrain ? 'g' : 'r'} > .5${terrain ? ` && length(vSpot - cameraPosition) <= ${REACH.toFixed(1)} + ${RIM.toFixed(1)} * noise2(vSpot.xz * .12)` : ''}) discard;`);

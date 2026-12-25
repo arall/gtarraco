@@ -1,6 +1,8 @@
 /** Metres a pixel of the picture; pixels a page of it is wide, and with a rim of its neighbours' pixels, so that they blend across. */
 const PX = 0.2;
 export const PAGE = 256, RIMMED = PAGE + 2;
+/** So many pages lie side by side in a layer, and as many below each other: a graphics card need not take more than 256 layers. */
+export const ACROSS = 4, SHEET = ACROSS * RIMMED;
 export function sizeOf(list) {
   const all = list.flatMap((d) => d.outline.flatMap((p) => p[0])), min = (i) => Math.floor(all.reduce((m, p) => Math.min(m, p[i]), 1e9)) - 2, max = (i) => Math.ceil(all.reduce((m, p) => Math.max(m, p[i]), -1e9)) + 2;
   const x0 = min(0), z0 = min(1), W = Math.round((max(0) - x0) / PX), H = Math.round((max(1) - z0) / PX);
@@ -44,7 +46,7 @@ export function drawClearing(list, { x0, z0, cols, rows }) {
       if (any(...span(du), ...span(dv))) pageAt(u + du, v + dv);
     }
   }
-  const data = new Uint8Array(pages.length * RIMMED * RIMMED * 2);
+  const data = new Uint8Array(Math.max(1, Math.ceil(pages.length / ACROSS ** 2)) * SHEET * SHEET * 2);
   for (let v = 0; v < rows; v++) for (let u = 0; u < cols; u++) {
     const n = index[v * cols + u];
     if (!n) continue;
@@ -53,7 +55,8 @@ export function drawClearing(list, { x0, z0, cols, rows }) {
       const X = u * PAGE + x - 1, Y = v * PAGE + y - 1, U = Math.floor(X / PAGE), V = Math.floor(Y / PAGE), other = U >= 0 && V >= 0 && U < cols && V < rows && pages[index[V * cols + U] - 1];
       if (other) for (const c of [0, 1]) page[(y * RIMMED + x) * 2 + c] = other[((Y - V * PAGE + 1) * RIMMED + X - U * PAGE + 1) * 2 + c];
     }
-    data.set(page, (n - 1) * page.length);
+    const k = n - 1, left = k % ACROSS * RIMMED, top = (Math.floor(k / ACROSS ** 2) * ACROSS + Math.floor(k / ACROSS) % ACROSS) * RIMMED;
+    for (let y = 0; y < RIMMED; y++) data.set(page.subarray(y * RIMMED * 2, (y + 1) * RIMMED * 2), ((top + y) * SHEET + left) * 2);
   }
   return { data, index };
 }

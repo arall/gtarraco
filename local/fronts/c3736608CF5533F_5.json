@@ -1,0 +1,120 @@
+{
+ "wall": "c3736608CF5533F_5",
+ "note": "Only two openings visible beyond the intervening wall; hidden parts left plain.",
+ "sections": [
+  {
+   "x0": 0,
+   "x1": 11.7,
+   "top": 13.26,
+   "skin": {
+    "m": "stucco_rough",
+    "t": [
+     226,
+     212,
+     185
+    ]
+   },
+   "windows": [
+    {
+     "x0": 7.25,
+     "x1": 8.51,
+     "h0": 8.09,
+     "h1": 9.31,
+     "frame": {
+      "skin": {
+       "m": "wood_varnished",
+       "t": [
+        92,
+        57,
+        38
+       ]
+      },
+      "leaves": 2,
+      "bars": 2
+     },
+     "depth": 0.29,
+     "sill": null,
+     "blind": {
+      "type": "roller",
+      "down": 0.32,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        119,
+        122,
+        120
+       ]
+      }
+     }
+    },
+    {
+     "x0": 10.03,
+     "x1": 11.06,
+     "h0": 3.97,
+     "h1": 5.74,
+     "frame": {
+      "skin": {
+       "m": "wood_varnished",
+       "t": [
+        92,
+        57,
+        38
+       ]
+      },
+      "leaves": 2,
+      "bars": 2
+     },
+     "depth": 0.29,
+     "sill": null,
+     "blind": {
+      "type": "persiana",
+      "skin": {
+       "m": "slats_wood",
+       "t": [
+        92,
+        112,
+        89
+       ]
+      },
+      "down": 0.42
+     }
+    }
+   ],
+   "balconies": [
+    {
+     "x0": 9.735,
+     "x1": 11.365,
+     "h": 3.97,
+     "out": 0.35,
+     "slab": {
+      "thick": 0.17,
+      "style": "moulded",
+      "skin": {
+       "m": "ashlar",
+       "t": [
+        193,
+        171,
+        143
+       ],
+       "wear": 0.2
+      }
+     },
+     "rail": {
+      "type": "iron",
+      "style": "plain",
+      "h": 1,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        42,
+        40,
+        38
+       ]
+      }
+     },
+     "plants": 0.18
+    }
+   ]
+  }
+ ]
+}

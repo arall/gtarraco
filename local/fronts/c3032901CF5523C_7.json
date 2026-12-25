@@ -1,0 +1,292 @@
+{
+ "wall": "c3032901CF5523C_7",
+ "note": "Terracotta chamfer with cream outline, stepped crown and inset panels; side levels follow sloping street.",
+ "sections": [
+  {
+   "x0": 0,
+   "x1": 1.6,
+   "top": 16.05,
+   "skin": {
+    "m": "stucco_smooth",
+    "t": [
+     202,
+     137,
+     107
+    ]
+   },
+   "base": {
+    "top": 0.98,
+    "skin": {
+     "m": "ashlar",
+     "t": [
+      201,
+      190,
+      173
+     ]
+    }
+   },
+   "windows": [
+    {
+     "x0": 0.0050000000000000044,
+     "x1": 0.695,
+     "h0": 4.97,
+     "h1": 6.85,
+     "frame": {
+      "skin": {
+       "m": "wood_varnished",
+       "t": [
+        85,
+        53,
+        43
+       ]
+      },
+      "leaves": 2
+     },
+     "blind": {
+      "type": "roller",
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        64,
+        58,
+        66
+       ]
+      },
+      "down": 0.65
+     },
+     "surround": {
+      "style": "flat",
+      "skin": {
+       "m": "stucco_smooth",
+       "t": [
+        235,
+        194,
+        163
+       ]
+      },
+      "w": 0.1,
+      "out": 0.025
+     },
+     "sill": null
+    },
+    {
+     "x0": 0.0050000000000000044,
+     "x1": 0.695,
+     "h0": 8.19,
+     "h1": 10.07,
+     "frame": {
+      "skin": {
+       "m": "wood_varnished",
+       "t": [
+        85,
+        53,
+        43
+       ]
+      },
+      "leaves": 2
+     },
+     "blind": {
+      "type": "roller",
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        64,
+        58,
+        66
+       ]
+      },
+      "down": 0.98
+     },
+     "surround": {
+      "style": "flat",
+      "skin": {
+       "m": "stucco_smooth",
+       "t": [
+        235,
+        194,
+        163
+       ]
+      },
+      "w": 0.1,
+      "out": 0.025
+     },
+     "sill": null
+    },
+    {
+     "x0": 0.0050000000000000044,
+     "x1": 0.695,
+     "h0": 11.41,
+     "h1": 13.29,
+     "frame": {
+      "skin": {
+       "m": "wood_varnished",
+       "t": [
+        85,
+        53,
+        43
+       ]
+      },
+      "leaves": 2
+     },
+     "blind": {
+      "type": "roller",
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        64,
+        58,
+        66
+       ]
+      },
+      "down": 0.15
+     },
+     "surround": {
+      "style": "flat",
+      "skin": {
+       "m": "stucco_smooth",
+       "t": [
+        235,
+        194,
+        163
+       ]
+      },
+      "w": 0.1,
+      "out": 0.025
+     },
+     "sill": null
+    }
+   ],
+   "ground": [],
+   "extras": [
+    {
+     "x0": 0,
+     "x1": 1.6,
+     "h0": 4.12,
+     "h1": 4.21,
+     "type": "cables",
+     "out": 0.09,
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       48,
+       43,
+       43
+      ]
+     }
+    },
+    {
+     "x0": 0.87,
+     "x1": 0.96,
+     "h0": 0,
+     "h1": 4,
+     "type": "downpipe",
+     "out": 0.12,
+     "skin": {
+      "m": "shutter_metal",
+      "t": [
+       125,
+       128,
+       127
+      ]
+     }
+    },
+    {
+     "x0": 0.54,
+     "x1": 0.87,
+     "h0": 3.16,
+     "h1": 3.51,
+     "type": "ac",
+     "style": "meter box",
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       234,
+       228,
+       214
+      ]
+     }
+    },
+    {
+     "type": "bar",
+     "line": [
+      [
+       0,
+       15.25,
+       0.058
+      ],
+      [
+       1.6,
+       15.25,
+       0.058
+      ]
+     ],
+     "w": 0.135,
+     "d": 0.045,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       248,
+       235,
+       209
+      ]
+     },
+     "style": "square"
+    }
+   ],
+   "trims": [
+    {
+     "x0": 0,
+     "x1": 1.6,
+     "h0": 15.85,
+     "h1": 16.05,
+     "type": "string",
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       248,
+       235,
+       209
+      ]
+     },
+     "out": 0.18
+    },
+    {
+     "x0": 0,
+     "x1": 0.74,
+     "h0": 7.18,
+     "h1": 7.95,
+     "type": "panel",
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       235,
+       194,
+       163
+      ]
+     },
+     "out": 0.025,
+     "style": "sunk"
+    },
+    {
+     "x0": 0,
+     "x1": 0.74,
+     "h0": 10.399999999999999,
+     "h1": 11.17,
+     "type": "panel",
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       235,
+       194,
+       163
+      ]
+     },
+     "out": 0.025,
+     "style": "sunk"
+    }
+   ],
+   "balconies": [],
+   "bands": []
+  }
+ ]
+}

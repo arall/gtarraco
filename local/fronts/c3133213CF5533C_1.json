@@ -1,0 +1,324 @@
+{
+ "wall": "c3133213CF5533C_1",
+ "note": "Low three-sided corner, terracotta arch bands and undulating crest. Closed shutters and posters, returns to the square.",
+ "sections": [
+  {
+   "x0": 0,
+   "x1": 7.56,
+   "top": 8.85,
+   "skin": {
+    "m": "stucco_smooth",
+    "t": [
+     235,
+     207,
+     181
+    ]
+   },
+   "trims": [
+    {
+     "x0": 0,
+     "x1": 7.56,
+     "h0": 7.39,
+     "h1": 7.57,
+     "type": "cornice",
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       166,
+       95,
+       66
+      ]
+     },
+     "out": 0.23,
+     "style": "moulded"
+    },
+    {
+     "x0": 0,
+     "x1": 7.56,
+     "h0": 5.63,
+     "h1": 5.76,
+     "type": "string",
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       166,
+       95,
+       66
+      ]
+     },
+     "out": 0.12
+    },
+    {
+     "x0": 0,
+     "x1": 7.56,
+     "h0": 8.72,
+     "h1": 8.85,
+     "type": "string",
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       166,
+       95,
+       66
+      ]
+     },
+     "out": 0.1
+    },
+    {
+     "x0": 0.54,
+     "x1": 7,
+     "h0": 8.85,
+     "h1": 9.61,
+     "type": "gable",
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       235,
+       207,
+       181
+      ]
+     },
+     "out": 0.08,
+     "style": "bell",
+     "coping": {
+      "h": 0.15,
+      "out": 0.12,
+      "skin": {
+       "m": "stucco_smooth",
+       "t": [
+        166,
+        95,
+        66
+       ]
+      }
+     }
+    },
+    {
+     "x0": 3.08,
+     "x1": 4.35,
+     "h0": 7.92,
+     "h1": 9.19,
+     "type": "relief",
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       166,
+       95,
+       66
+      ]
+     },
+     "out": 0.08,
+     "style": "rosette"
+    },
+    {
+     "x0": 0.2,
+     "x1": 0.59,
+     "h0": 7.5,
+     "h1": 9.13,
+     "type": "pilaster",
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       166,
+       95,
+       66
+      ]
+     },
+     "out": 0.12
+    },
+    {
+     "x0": 6.96,
+     "x1": 7.35,
+     "h0": 7.5,
+     "h1": 9.13,
+     "type": "pilaster",
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       166,
+       95,
+       66
+      ]
+     },
+     "out": 0.12
+    }
+   ],
+   "windows": [
+    {
+     "x0": 1.07,
+     "x1": 3.29,
+     "h0": 3.87,
+     "h1": 6.58,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        235,
+        233,
+        223
+       ]
+      },
+      "leaves": 2
+     },
+     "depth": 0.38,
+     "head": "segment",
+     "rise": 0.85,
+     "surround": {
+      "style": "flat",
+      "skin": {
+       "m": "stucco_smooth",
+       "t": [
+        166,
+        95,
+        66
+       ]
+      },
+      "w": 0.24,
+      "out": 0.04
+     },
+     "glass": "dark"
+    },
+    {
+     "x0": 4.42,
+     "x1": 6.64,
+     "h0": 3.87,
+     "h1": 6.58,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        235,
+        233,
+        223
+       ]
+      },
+      "leaves": 2
+     },
+     "depth": 0.38,
+     "head": "segment",
+     "rise": 0.85,
+     "surround": {
+      "style": "flat",
+      "skin": {
+       "m": "stucco_smooth",
+       "t": [
+        166,
+        95,
+        66
+       ]
+      },
+      "w": 0.24,
+      "out": 0.04
+     },
+     "glass": "dark"
+    }
+   ],
+   "extras": [
+    {
+     "x0": 1.42,
+     "x1": 2.94,
+     "h0": 3.99,
+     "h1": 5.99,
+     "type": "poster",
+     "style": "picture",
+     "out": 0.01
+    },
+    {
+     "x0": 4.77,
+     "x1": 6.29,
+     "h0": 3.99,
+     "h1": 5.99,
+     "type": "poster",
+     "style": "picture",
+     "out": 0.01
+    },
+    {
+     "x0": 4,
+     "x1": 7.56,
+     "h0": 3,
+     "h1": 3.67,
+     "type": "sign",
+     "text": "Sirvent",
+     "board": [
+      82,
+      51,
+      43
+     ],
+     "ink": [
+      246,
+      240,
+      221
+     ],
+     "font": "script"
+    },
+    {
+     "x0": 1,
+     "x1": 3.68,
+     "h0": 2.89,
+     "h1": 3.23,
+     "type": "sign",
+     "text": "ONCE",
+     "board": [
+      85,
+      133,
+      65
+     ],
+     "ink": [
+      246,
+      240,
+      221
+     ],
+     "font": "bold"
+    },
+    {
+     "x0": 1.11,
+     "x1": 2.37,
+     "h0": 0.64,
+     "h1": 2.76,
+     "type": "poster",
+     "style": "picture"
+    },
+    {
+     "x0": 0,
+     "x1": 7.56,
+     "h0": 7.23,
+     "h1": 7.44,
+     "type": "cable"
+    }
+   ],
+   "ground": [
+    {
+     "x0": 4.21,
+     "x1": 7.18,
+     "h0": 0.22,
+     "h1": 3.26,
+     "kind": "roller",
+     "skin": {
+      "m": "shutter_metal",
+      "t": [
+       212,
+       208,
+       198
+      ]
+     }
+    },
+    {
+     "x0": 0.18,
+     "x1": 3.91,
+     "h0": 0.08,
+     "h1": 3.25,
+     "kind": "shop",
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       235,
+       233,
+       223
+      ]
+     },
+     "inside": "dark"
+    }
+   ]
+  }
+ ]
+}

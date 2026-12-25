@@ -1,0 +1,169 @@
+{
+  "wall": "c3033312CF5533C_2",
+  "note": "Very narrow rear strip with barred low window and glazed cantilever; top horizontal rail.",
+  "sections": [
+    {
+      "x0": 0,
+      "x1": 1.87,
+      "top": 10.76,
+      "skin": {
+        "m": "stucco_rough",
+        "t": [
+          206,
+          198,
+          182
+        ]
+      },
+      "windows": [
+        {
+          "x0": 0.02,
+          "x1": 1.84,
+          "h0": 0.61,
+          "h1": 2.79,
+          "frame": {
+            "skin": {
+              "m": "metal_painted",
+              "t": [
+                238,
+                234,
+                225
+              ]
+            },
+            "leaves": 3
+          },
+          "blind": {
+            "type": "roller",
+            "down": 0,
+            "skin": {
+              "m": "metal_painted",
+              "t": [
+                238,
+                234,
+                225
+              ]
+            }
+          },
+          "grille": {
+            "style": "bars",
+            "skin": {
+              "m": "metal_painted",
+              "t": [
+                238,
+                234,
+                225
+              ]
+            },
+            "out": 0.06
+          }
+        },
+        {
+          "x0": 0.16,
+          "x1": 1.82,
+          "h0": 4.27,
+          "h1": 6.17,
+          "frame": {
+            "skin": {
+              "m": "metal_painted",
+              "t": [
+                238,
+                234,
+                225
+              ]
+            },
+            "leaves": 2
+          },
+          "blind": {
+            "type": "roller",
+            "down": 0,
+            "skin": {
+              "m": "metal_painted",
+              "t": [
+                238,
+                234,
+                225
+              ]
+            }
+          },
+          "glass": "curtain"
+        }
+      ],
+      "bands": [
+        {
+          "x0": 0.04,
+          "x1": 1.87,
+          "h0": 3.17,
+          "h1": 6.33,
+          "skin": {
+            "m": "granite",
+            "t": [
+              183,
+              170,
+              153
+            ]
+          },
+          "out": 0.51
+        }
+      ],
+      "extras": [
+        {
+          "x0": 0,
+          "x1": 1.87,
+          "h0": 6.57,
+          "h1": 6.66,
+          "type": "cables"
+        }
+      ],
+      "balconies": [
+        {
+          "x0": 0.01,
+          "x1": 1.86,
+          "h": 9.78,
+          "out": 0.09,
+          "slab": {
+            "skin": {
+              "m": "granite",
+              "t": [
+                183,
+                170,
+                153
+              ]
+            },
+            "style": "plain",
+            "thick": 0.19
+          },
+          "rail": {
+            "type": "iron",
+            "style": "horizontal",
+            "skin": {
+              "m": "metal_painted",
+              "t": [
+                238,
+                234,
+                225
+              ]
+            },
+            "h": 1.02
+          }
+        }
+      ],
+      "trims": [
+        {
+          "x0": 0,
+          "x1": 1.87,
+          "h0": 10.68,
+          "h1": 10.76,
+          "type": "string",
+          "skin": {
+            "m": "granite",
+            "t": [
+              183,
+              170,
+              153
+            ]
+          },
+          "out": 0.09
+        }
+      ]
+    }
+  ]
+}

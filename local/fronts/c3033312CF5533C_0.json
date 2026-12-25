@@ -1,0 +1,422 @@
+{
+  "wall": "c3033312CF5533C_0",
+  "note": "Black and White double arched shop fascia under two unlike continuous iron balconies.",
+  "sections": [
+    {
+      "x0": 0,
+      "x1": 6.57,
+      "top": 11.64,
+      "skin": {
+        "m": "stucco_rough",
+        "t": [
+          214,
+          209,
+          197
+        ]
+      },
+      "base": {
+        "top": 3.94,
+        "skin": {
+          "m": "panel",
+          "t": [
+            169,
+            161,
+            157
+          ]
+        }
+      },
+      "bands": [
+        {
+          "x0": 0,
+          "x1": 6.57,
+          "h0": 0,
+          "h1": 0.68,
+          "skin": {
+            "m": "granite",
+            "t": [
+              183,
+              170,
+              153
+            ]
+          },
+          "out": 0.01
+        }
+      ],
+      "extras": [
+        {
+          "x0": 0,
+          "x1": 6.57,
+          "h0": 3.93,
+          "h1": 4.02,
+          "type": "cables"
+        },
+        {
+          "x0": 6.23,
+          "x1": 6.32,
+          "h0": 0,
+          "h1": 11.19,
+          "type": "downpipe",
+          "skin": {
+            "m": "granite",
+            "t": [
+              183,
+              170,
+              153
+            ]
+          },
+          "sleeve": true
+        },
+        {
+          "x0": 1.11,
+          "x1": 4.97,
+          "h0": 3.28,
+          "h1": 3.9,
+          "type": "sign",
+          "text": "Black and White",
+          "board": [
+            239,
+            228,
+            212
+          ],
+          "ink": [
+            50,
+            40,
+            51
+          ],
+          "font": "script"
+        },
+        {
+          "x0": 0.24,
+          "x1": 2.94,
+          "h0": 2.53,
+          "h1": 3.2,
+          "type": "sign",
+          "text": "Barbería",
+          "board": [
+            41,
+            38,
+            46
+          ],
+          "ink": [
+            242,
+            231,
+            213
+          ],
+          "font": "serif",
+          "style": "curved top outlined",
+          "rise": 0.42
+        },
+        {
+          "x0": 2.94,
+          "x1": 5.86,
+          "h0": 2.53,
+          "h1": 3.2,
+          "type": "sign",
+          "text": "Peluquería",
+          "board": [
+            41,
+            38,
+            46
+          ],
+          "ink": [
+            242,
+            231,
+            213
+          ],
+          "font": "serif",
+          "style": "curved top outlined",
+          "rise": 0.42
+        }
+      ],
+      "trims": [
+        {
+          "x0": 0,
+          "x1": 6.57,
+          "h0": 10.68,
+          "h1": 11.02,
+          "type": "cornice",
+          "skin": {
+            "m": "stucco_old",
+            "t": [
+              227,
+              219,
+              203
+            ]
+          },
+          "out": 0.32,
+          "style": "moulded"
+        },
+        {
+          "x0": 0,
+          "x1": 6.57,
+          "h0": 11.54,
+          "h1": 11.66,
+          "type": "string",
+          "skin": {
+            "m": "granite",
+            "t": [
+              183,
+              170,
+              153
+            ]
+          },
+          "out": 0.09
+        },
+        {
+          "x0": 0,
+          "x1": 6.17,
+          "h0": 2.4,
+          "h1": 2.51,
+          "type": "string",
+          "skin": {
+            "m": "metal_painted",
+            "t": [
+              56,
+              53,
+              57
+            ]
+          },
+          "out": 0.31
+        }
+      ],
+      "ground": [
+        {
+          "x0": 0.43,
+          "x1": 1.25,
+          "h0": 0,
+          "h1": 2.47,
+          "kind": "door",
+          "skin": {
+            "m": "metal_painted",
+            "t": [
+              56,
+              53,
+              57
+            ]
+          },
+          "style": "dark glass",
+          "leaves": 1
+        },
+        {
+          "x0": 1.91,
+          "x1": 2.65,
+          "h0": 0,
+          "h1": 2.47,
+          "kind": "door",
+          "skin": {
+            "m": "metal_painted",
+            "t": [
+              56,
+              53,
+              57
+            ]
+          },
+          "style": "dark glass",
+          "leaves": 1
+        },
+        {
+          "x0": 3.17,
+          "x1": 5.43,
+          "h0": 0,
+          "h1": 2.44,
+          "kind": "roller",
+          "skin": {
+            "m": "metal_painted",
+            "t": [
+              56,
+              53,
+              57
+            ]
+          },
+          "style": "sheet"
+        }
+      ],
+      "balconies": [
+        {
+          "x0": 0.09,
+          "x1": 5.68,
+          "h": 4.32,
+          "out": 0.51,
+          "slab": {
+            "skin": {
+              "m": "granite",
+              "t": [
+                183,
+                170,
+                153
+              ]
+            },
+            "style": "plain",
+            "thick": 0.19
+          },
+          "rail": {
+            "type": "iron",
+            "style": "horizontal",
+            "skin": {
+              "m": "metal_painted",
+              "t": [
+                56,
+                53,
+                57
+              ]
+            },
+            "h": 1.02
+          }
+        },
+        {
+          "x0": 0.09,
+          "x1": 5.68,
+          "h": 7.34,
+          "out": 0.51,
+          "slab": {
+            "skin": {
+              "m": "metal_painted",
+              "t": [
+                56,
+                53,
+                57
+              ]
+            },
+            "style": "plain",
+            "thick": 0.19
+          },
+          "rail": {
+            "type": "iron",
+            "style": "belly",
+            "skin": {
+              "m": "metal_painted",
+              "t": [
+                56,
+                53,
+                57
+              ]
+            },
+            "h": 1.02
+          }
+        }
+      ],
+      "windows": [
+        {
+          "x0": 0.97,
+          "x1": 2.08,
+          "h0": 4.32,
+          "h1": 6.38,
+          "frame": {
+            "skin": {
+              "m": "metal_painted",
+              "t": [
+                56,
+                53,
+                57
+              ]
+            },
+            "leaves": 2
+          },
+          "blind": {
+            "type": "roller",
+            "down": 1,
+            "skin": {
+              "m": "metal_painted",
+              "t": [
+                56,
+                53,
+                57
+              ]
+            }
+          },
+          "sill": null
+        },
+        {
+          "x0": 4.01,
+          "x1": 5.12,
+          "h0": 4.32,
+          "h1": 6.38,
+          "frame": {
+            "skin": {
+              "m": "metal_painted",
+              "t": [
+                56,
+                53,
+                57
+              ]
+            },
+            "leaves": 2
+          },
+          "blind": {
+            "type": "roller",
+            "down": 0.11,
+            "skin": {
+              "m": "metal_painted",
+              "t": [
+                56,
+                53,
+                57
+              ]
+            }
+          },
+          "sill": null
+        },
+        {
+          "x0": 0.97,
+          "x1": 2.08,
+          "h0": 7.34,
+          "h1": 9.4,
+          "frame": {
+            "skin": {
+              "m": "metal_painted",
+              "t": [
+                56,
+                53,
+                57
+              ]
+            },
+            "leaves": 2
+          },
+          "blind": {
+            "type": "roller",
+            "down": 0.11,
+            "skin": {
+              "m": "metal_painted",
+              "t": [
+                56,
+                53,
+                57
+              ]
+            }
+          },
+          "sill": null
+        },
+        {
+          "x0": 4.01,
+          "x1": 5.12,
+          "h0": 7.34,
+          "h1": 9.4,
+          "frame": {
+            "skin": {
+              "m": "metal_painted",
+              "t": [
+                56,
+                53,
+                57
+              ]
+            },
+            "leaves": 2
+          },
+          "blind": {
+            "type": "roller",
+            "down": 0.11,
+            "skin": {
+              "m": "metal_painted",
+              "t": [
+                56,
+                53,
+                57
+              ]
+            }
+          },
+          "sill": null
+        }
+      ]
+    }
+  ]
+}

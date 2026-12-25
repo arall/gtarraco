@@ -377,7 +377,7 @@ for k in kerbs:
         k['line'] = closed_right(k['line'])
 # To the north Assalt, Sant Francesc and Comte de Rius go on in side_streets_ground.py: no end there. Each end is only as wide as
 # its street: without a width it would run on across Carrer Unio (s 122 to 134), which goes on in unio_ground.py
-ENDS = [[*xz(s, 26), *(-N).round(5), half] for s, half in ((43, 14), (194, 9))]
+ENDS = [[*xz(194, 26), *(-N).round(5), 9]]
 GAME = affinity.affine_transform(WORLD, [D[0], N[0], D[1], N[1], *A])
 out = {
     'axis': [*A.tolist(), *B.tolist()], 'angle': round(ANGLE, 6),

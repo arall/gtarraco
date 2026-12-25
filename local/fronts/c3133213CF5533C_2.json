@@ -1,0 +1,198 @@
+{
+ "wall": "c3133213CF5533C_2",
+ "note": "Low three-sided corner, terracotta arch bands and undulating crest. Closed shutters and posters, returns to the square.",
+ "sections": [
+  {
+   "x0": 0,
+   "x1": 3.48,
+   "top": 9.24,
+   "skin": {
+    "m": "stucco_smooth",
+    "t": [
+     235,
+     207,
+     181
+    ]
+   },
+   "trims": [
+    {
+     "x0": 0,
+     "x1": 3.48,
+     "h0": 7.78,
+     "h1": 7.96,
+     "type": "cornice",
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       166,
+       95,
+       66
+      ]
+     },
+     "out": 0.23,
+     "style": "moulded"
+    },
+    {
+     "x0": 0,
+     "x1": 3.48,
+     "h0": 6.02,
+     "h1": 6.15,
+     "type": "string",
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       166,
+       95,
+       66
+      ]
+     },
+     "out": 0.12
+    },
+    {
+     "x0": 0,
+     "x1": 3.48,
+     "h0": 9.11,
+     "h1": 9.24,
+     "type": "string",
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       166,
+       95,
+       66
+      ]
+     },
+     "out": 0.1
+    }
+   ],
+   "windows": [
+    {
+     "x0": 0.23,
+     "x1": 2.45,
+     "h0": 4.26,
+     "h1": 6.97,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        235,
+        233,
+        223
+       ]
+      },
+      "leaves": 2
+     },
+     "depth": 0.38,
+     "head": "segment",
+     "rise": 0.85,
+     "surround": {
+      "style": "flat",
+      "skin": {
+       "m": "stucco_smooth",
+       "t": [
+        166,
+        95,
+        66
+       ]
+      },
+      "w": 0.24,
+      "out": 0.04
+     },
+     "glass": "dark"
+    }
+   ],
+   "balconies": [
+    {
+     "x0": 0.25,
+     "x1": 2.4,
+     "h": 4.29,
+     "out": 0.29,
+     "rail": {
+      "type": "iron",
+      "style": "rings",
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        235,
+        233,
+        223
+       ]
+      },
+      "h": 1.03
+     },
+     "slab": {
+      "thick": 0.18,
+      "style": "plain",
+      "skin": {
+       "m": "wood_varnished",
+       "t": [
+        105,
+        69,
+        53
+       ]
+      }
+     }
+    }
+   ],
+   "ground": [
+    {
+     "x0": 0.18,
+     "x1": 2.54,
+     "h0": 0.52,
+     "h1": 3.34,
+     "kind": "roller",
+     "skin": {
+      "m": "shutter_metal",
+      "t": [
+       85,
+       93,
+       94
+      ]
+     }
+    }
+   ],
+   "extras": [
+    {
+     "x0": 0,
+     "x1": 3.47,
+     "h0": 3.11,
+     "h1": 3.89,
+     "type": "awning",
+     "out": 1.19,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       235,
+       228,
+       214
+      ]
+     }
+    },
+    {
+     "x0": 0,
+     "x1": 3.48,
+     "h0": 7.62,
+     "h1": 7.83,
+     "type": "cable"
+    }
+   ],
+   "bands": [
+    {
+     "x0": 2.58,
+     "x1": 3.48,
+     "h0": 0,
+     "h1": 1.34,
+     "skin": {
+      "m": "concrete",
+      "t": [
+       171,
+       169,
+       164
+      ]
+     },
+     "out": 0.02
+    }
+   ]
+  }
+ ]
+}

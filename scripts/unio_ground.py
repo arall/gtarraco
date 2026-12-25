@@ -39,7 +39,8 @@ free = unary_union([p for p in polygons(reach.difference(houses()).difference(do
 outline = free.buffer(.7, join_style='mitre').intersection(reach).difference(done).buffer(0)
 outline = max(polygons(outline), key=lambda p: p.area)
 plan = Plan(outline)
-ends = [*[m.end(FAR, 0, -1, 0, 6) for m in MOUTHS]]
+# pons_ground.py continues the pavements of Armanyà and Pons d'Icart.
+ends = [m.end(FAR, 0, -1, 0, 6) for m in (REDING, ARDENYA, CERVANTES)]
 
 # ---------------------------------------------------------------- pavements: the kerb lines down the street, round into the streets it crosses
 A_L = [(4, -2.7), (20, -2.72), (35, -2.72), (50, -2.62), (60, -2.52), (66, -2.45)]

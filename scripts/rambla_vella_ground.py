@@ -37,7 +37,7 @@ outline = unary_union([p for p in getattr(outline, 'geoms', [outline]) if p.inte
 plan = Plan(outline)
 # Assalt, Sant Francesc, Comte de Rius and Girona go on in side_streets_ground.py, Sant Agustí and Maragall in verdaguer_ground.py: no end there
 ends = [WEST.end(-4, 0, 1, 0, 14), WEST.end(16, -19, 0, 1, 22), RERA.end(20, 0, -1, 0, 6),
-        CLARA.end(48, 0, -1, 0, 9), OLEGUER.end(24, 0, -1, 0, 4), END.end(40, -26, 0, 1, 20), END.end(59, 0, -1, 0, 28)]
+        OLEGUER.end(24, 0, -1, 0, 4), END.end(40, -26, 0, 1, 20), END.end(59, 0, -1, 0, 28)]
 
 # ---------------------------------------------------------------- blocks of pavement: the kerb line, then round behind the houses
 CENTRE = END.at(42, -12)

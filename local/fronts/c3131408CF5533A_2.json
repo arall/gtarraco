@@ -1,0 +1,440 @@
+{
+ "wall": "c3131408CF5533A_2",
+ "note": "Cooperativa Obrera Tarraconense. Two facets approximate the curved entrance and its inscription. Monochrome historical panels simplified.",
+ "sections": [
+  {
+   "x0": 0,
+   "x1": 2.55,
+   "top": 10.63,
+   "skin": {
+    "m": "tile_ceramic",
+    "t": [
+     218,
+     179,
+     114
+    ]
+   },
+   "trims": [
+    {
+     "x0": 0,
+     "x1": 2.705,
+     "h0": 10.17,
+     "h1": 10.63,
+     "type": "cornice",
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       204,
+       182,
+       154
+      ]
+     },
+     "out": 0.51,
+     "style": "moulded"
+    },
+    {
+     "x0": 0,
+     "x1": 2.61,
+     "h0": 10.0,
+     "h1": 10.08,
+     "type": "string",
+     "skin": {
+      "m": "ashlar",
+      "t": [
+       225,
+       208,
+       182
+      ]
+     },
+     "out": 0.16
+    }
+   ],
+   "extras": [
+    {
+     "x0": 0,
+     "x1": 2.55,
+     "h0": 4.92,
+     "h1": 5.02,
+     "type": "cables"
+    },
+    {
+     "x0": 1.35,
+     "x1": 2.55,
+     "h0": 3.42,
+     "h1": 4.44,
+     "type": "sign",
+     "text": "All Dirty",
+     "board": [
+      39,
+      39,
+      45
+     ],
+     "ink": [
+      218,
+      181,
+      108
+     ],
+     "font": "script",
+     "slant": true,
+     "style": "filling",
+     "out": 0.055
+    },
+    {
+     "x0": 0.03,
+     "x1": 2.52,
+     "h0": 9.605,
+     "h1": 9.888,
+     "type": "sign",
+     "text": "COOPERATIVA",
+     "board": null,
+     "ink": [
+      49,
+      65,
+      112
+     ],
+     "font": "serif",
+     "style": "filling"
+    },
+    {
+     "x0": 0.03,
+     "x1": 2.52,
+     "h0": 9.255,
+     "h1": 9.538,
+     "type": "sign",
+     "text": "TARRACO",
+     "board": null,
+     "ink": [
+      49,
+      65,
+      112
+     ],
+     "font": "serif",
+     "style": "filling"
+    },
+    {
+     "x0": 0,
+     "x1": 0.055,
+     "h0": 5.2,
+     "h1": 9.18,
+     "type": "bar",
+     "line": [
+      [
+       2.541,
+       5.2,
+       0.003
+      ],
+      [
+       2.541,
+       9.18,
+       0.003
+      ]
+     ],
+     "w": 0.075,
+     "d": 0.085,
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       36,
+       35,
+       41
+      ]
+     }
+    },
+    {
+     "x0": 0.93,
+     "x1": 1.05,
+     "h0": 3.05,
+     "h1": 3.65,
+     "type": "blade_sign",
+     "out": 0.72,
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       36,
+       35,
+       41
+      ]
+     },
+     "ink": [
+      218,
+      181,
+      108
+     ],
+     "style": "round",
+     "text": "All Dirty | Burgers",
+     "font": "script"
+    }
+   ],
+   "ground": [
+    {
+     "x0": 1.35,
+     "x1": 2.55,
+     "h0": 0,
+     "h1": 3.44,
+     "kind": "porch",
+     "thick": 0.025,
+     "deep": 0.65,
+     "inner": [
+      1.35,
+      2.55
+     ],
+     "floor": {
+      "m": "tile_ceramic",
+      "t": [
+       165,
+       154,
+       134
+      ]
+     },
+     "wall": {
+      "m": "ashlar",
+      "t": [
+       225,
+       208,
+       182
+      ]
+     },
+     "right": "open",
+     "plan": [
+      [
+       1.35,
+       -0.025
+      ],
+      [
+       1.49,
+       -0.69
+      ],
+      [
+       3.04,
+       -1.198
+      ],
+      [
+       3.507,
+       -0.734
+      ],
+      [
+       2.55,
+       -0.025
+      ]
+     ],
+     "back": {
+      "ground": [
+       {
+        "x0": 1.5,
+        "x1": 3.11,
+        "h0": 0.04,
+        "h1": 3.4,
+        "kind": "door",
+        "leaves": 2,
+        "style": "old wooden double door stepped panels",
+        "skin": {
+         "m": "wood_varnished",
+         "t": [
+          76,
+          53,
+          44
+         ]
+        },
+        "depth": 0.07
+       }
+      ]
+     }
+    }
+   ],
+   "windows": [
+    {
+     "x0": 0.355,
+     "x1": 0.965,
+     "h0": 1.14,
+     "h1": 3.34,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        50,
+        49,
+        52
+       ]
+      },
+      "leaves": 2,
+      "transom": 0
+     },
+     "head": "round",
+     "grille": {
+      "style": "bars",
+      "out": 0.01,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        50,
+        49,
+        52
+       ]
+      }
+     },
+     "glass": "dark"
+    },
+    {
+     "x0": 0.355,
+     "x1": 0.965,
+     "h0": 3.51,
+     "h1": 4.15,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        50,
+        49,
+        52
+       ]
+      },
+      "leaves": 2,
+      "transom": 0
+     },
+     "head": "circle",
+     "sill": null,
+     "glass": "dark"
+    },
+    {
+     "x0": 0.31,
+     "x1": 1.59,
+     "h0": 5.2,
+     "h1": 9.09,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        50,
+        49,
+        52
+       ]
+      },
+      "leaves": 2,
+      "transom": 0.91
+     },
+     "head": "round",
+     "surround": {
+      "style": "flat",
+      "skin": {
+       "m": "ashlar",
+       "t": [
+        225,
+        208,
+        182
+       ]
+      },
+      "w": 0.1,
+      "out": 0.035
+     },
+     "sill": null
+    },
+    {
+     "x0": 1.725,
+     "x1": 2.535,
+     "h0": 5.2,
+     "h1": 9.09,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        36,
+        35,
+        41
+       ]
+      },
+      "leaves": 1,
+      "transom": 0.85
+     },
+     "shoulders": 0.28,
+     "sill": null,
+     "depth": 0.045
+    }
+   ],
+   "balconies": [
+    {
+     "x0": 0.16,
+     "x1": 2.55,
+     "h": 5.2,
+     "out": 0.75,
+     "shape": "rounded",
+     "slab": {
+      "thick": 0.22,
+      "style": "plain",
+      "skin": {
+       "m": "ashlar",
+       "t": [
+        211,
+        188,
+        155
+       ]
+      }
+     },
+     "rail": {
+      "type": "iron",
+      "style": "mesh",
+      "h": 1.02,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        50,
+        49,
+        52
+       ]
+      },
+      "mesh": {
+       "m": "metal_painted",
+       "t": [
+        25,
+        24,
+        29
+       ]
+      }
+     },
+     "plants": 0,
+     "plan": [
+      [
+       0.16,
+       0
+      ],
+      [
+       0.16,
+       0.65
+      ],
+      [
+       1.26,
+       0.78
+      ],
+      [
+       2.67,
+       0.76
+      ],
+      [
+       3.86,
+       0.34
+      ],
+      [
+       4.87,
+       -0.46
+      ],
+      [
+       4.5,
+       -0.96
+      ]
+     ]
+    }
+   ],
+   "bands": [],
+   "base": {
+    "top": 5.02,
+    "skin": {
+     "m": "ashlar",
+     "t": [
+      225,
+      208,
+      182
+     ]
+    }
+   }
+  }
+ ]
+}

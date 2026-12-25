@@ -1,0 +1,334 @@
+{
+ "wall": "c3131420CF5533A_4",
+ "note": "Three shuttered lights in squared bay; shallow terrace above. Bay depth estimated from oblique plates; upper opening largely hidden.",
+ "sections": [
+  {
+   "x0": 0,
+   "x1": 5.78,
+   "top": 11.21,
+   "skin": {
+    "t": [220, 203, 188],
+    "m": "stucco_smooth"
+   },
+   "windows": [
+    {
+     "x0": 1.36,
+     "x1": 4.44,
+     "h0": 8.12,
+     "h1": 9.54,
+     "frame": {
+      "skin": {
+       "t": [238, 234, 224],
+       "m": "metal_painted"
+      },
+      "leaves": 2
+     },
+     "blind": {
+      "type": "roller",
+      "skin": {
+       "t": [250, 246, 234],
+       "m": "slats_roller"
+      },
+      "down": 0.97
+     }
+    }
+   ],
+   "ground": [
+    {
+     "x0": 0.92,
+     "x1": 3.65,
+     "h0": 0,
+     "h1": 2.81,
+     "kind": "roller",
+     "skin": {
+      "t": [119, 121, 119],
+      "m": "shutter_metal"
+     },
+     "style": "",
+     "depth": 0.24
+    },
+    {
+     "x0": 4.31,
+     "x1": 5.22,
+     "h0": 0,
+     "h1": 2.81,
+     "kind": "door",
+     "skin": {
+      "t": [118, 60, 50],
+      "m": "wood_painted"
+     },
+     "style": "old iron and glass door with low panel",
+     "depth": 0.24,
+     "fanlight": 0.47
+    }
+   ],
+   "extras": [
+    {
+     "x0": 4.73,
+     "x1": 4.91,
+     "h0": 3,
+     "h1": 3.2,
+     "type": "house_number",
+     "text": "8"
+    },
+    {
+     "x0": 0,
+     "x1": 5.78,
+     "h0": 3.23,
+     "h1": 3.34,
+     "type": "cables"
+    },
+    {
+     "x0": 1.13,
+     "x1": 3.57,
+     "h0": 0.58,
+     "h1": 1.96,
+     "type": "graffiti",
+     "style": "filled",
+     "ink": [37, 34, 41],
+     "fill": [111, 110, 111]
+    },
+    {
+     "x0": 3.76,
+     "x1": 4.02,
+     "h0": 1.54,
+     "h1": 1.97,
+     "type": "plaque",
+     "style": "no parking"
+    },
+    {
+     "x0": 1.38,
+     "x1": 1.87,
+     "h0": 9.96,
+     "h1": 10.21,
+     "type": "vent",
+     "xs": [
+      1.38,
+      4.02
+     ]
+    }
+   ],
+   "trims": [
+    {
+     "x0": 0,
+     "x1": 5.78,
+     "h0": 10.36,
+     "h1": 10.68,
+     "type": "cornice",
+     "skin": {
+      "t": [162, 92, 72],
+      "m": "brick_thin"
+     },
+     "out": 0.31,
+     "style": "moulded"
+    },
+    {
+     "x0": 0,
+     "x1": 5.78,
+     "h0": 9.74,
+     "h1": 9.81,
+     "type": "string",
+     "skin": {
+      "t": [162, 92, 72],
+      "m": "brick_thin"
+     },
+     "out": 0.05,
+     "style": "plain"
+    },
+    {
+     "x0": 1.56,
+     "x1": 1.88,
+     "h0": 3.43,
+     "h1": 4.01,
+     "type": "bracket",
+     "skin": {
+      "t": [162, 92, 72],
+      "m": "brick_thin"
+     },
+     "out": 0.55,
+     "style": "plain",
+     "xs": [
+      1.56,
+      4.03
+     ]
+    }
+   ],
+   "bands": [
+    {
+     "x0": 3.65,
+     "x1": 4.31,
+     "h0": 0.94,
+     "h1": 2.87,
+     "skin": {
+      "t": [162, 92, 72],
+      "m": "brick_thin"
+     }
+    }
+   ],
+   "balconies": [
+    {
+     "x0": 0.82,
+     "x1": 4.98,
+     "h": 4.18,
+     "out": 0.91,
+     "slab": {
+      "thick": 0.17,
+      "style": "moulded",
+      "skin": {
+       "t": [162, 92, 72],
+       "m": "brick_thin"
+      }
+     },
+     "closed": {
+      "h1": 7.95,
+      "wall": {
+       "t": [222, 211, 199],
+       "m": "stucco_smooth"
+      },
+      "windows": [
+       {
+        "x0": 0.34,
+        "x1": 1.19,
+        "h0": 0.58,
+        "h1": 2.62,
+        "frame": {
+         "skin": {
+          "t": [103, 65, 55],
+          "m": "wood_varnished"
+         },
+         "leaves": 2
+        },
+        "blind": {
+         "type": "roller",
+         "skin": {
+          "t": [96, 83, 80],
+          "m": "slats_roller"
+         },
+         "down": 0.98
+        },
+        "face": "front"
+       },
+       {
+        "x0": 1.66,
+        "x1": 2.51,
+        "h0": 0.58,
+        "h1": 2.62,
+        "frame": {
+         "skin": {
+          "t": [103, 65, 55],
+          "m": "wood_varnished"
+         },
+         "leaves": 2
+        },
+        "blind": {
+         "type": "roller",
+         "skin": {
+          "t": [96, 83, 80],
+          "m": "slats_roller"
+         },
+         "down": 0.98
+        },
+        "face": "front"
+       },
+       {
+        "x0": 2.98,
+        "x1": 3.83,
+        "h0": 0.58,
+        "h1": 2.62,
+        "frame": {
+         "skin": {
+          "t": [103, 65, 55],
+          "m": "wood_varnished"
+         },
+         "leaves": 2
+        },
+        "blind": {
+         "type": "roller",
+         "skin": {
+          "t": [96, 83, 80],
+          "m": "slats_roller"
+         },
+         "down": 0.98
+        },
+        "face": "front"
+       },
+       {
+        "x0": 0.11,
+        "x1": 0.7999999999999999,
+        "h0": 0.58,
+        "h1": 2.62,
+        "frame": {
+         "skin": {
+          "t": [103, 65, 55],
+          "m": "wood_varnished"
+         },
+         "leaves": 2
+        },
+        "blind": {
+         "type": "roller",
+         "skin": {
+          "t": [96, 83, 80],
+          "m": "slats_roller"
+         },
+         "down": 1
+        },
+        "face": "left"
+       },
+       {
+        "x0": 0.11,
+        "x1": 0.7999999999999999,
+        "h0": 0.58,
+        "h1": 2.62,
+        "frame": {
+         "skin": {
+          "t": [103, 65, 55],
+          "m": "wood_varnished"
+         },
+         "leaves": 2
+        },
+        "blind": {
+         "type": "roller",
+         "skin": {
+          "t": [96, 83, 80],
+          "m": "slats_roller"
+         },
+         "down": 1
+        },
+        "face": "right"
+       }
+      ]
+     }
+    },
+    {
+     "x0": 0.75,
+     "x1": 5.05,
+     "h": 8.12,
+     "out": 0.99,
+     "slab": {
+      "thick": 0.17,
+      "style": "moulded",
+      "skin": {
+       "t": [162, 92, 72],
+       "m": "brick_thin"
+      }
+     },
+     "rail": {
+      "type": "solid",
+      "h": 0.77,
+      "skin": {
+       "t": [238, 232, 219],
+       "m": "stucco_smooth"
+      }
+     }
+    }
+   ],
+   "base": {
+    "top": 0.94,
+    "skin": {
+     "t": [189, 177, 162],
+     "m": "granite"
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,82 @@
+{
+  "wall": "c3129807CF5532G_7",
+  "note": "Exposed strip of brick and white floor edges by the end window; old graffiti wall in foreground.",
+  "sections": [
+    {
+      "x0": 0,
+      "x1": 6.96,
+      "top": 18.06,
+      "skin": {
+        "m": "stucco_old",
+        "t": [
+          188,
+          170,
+          155
+        ],
+        "wear": 0.23
+      },
+      "windows": [],
+      "ground": [],
+      "extras": [],
+      "trims": [
+        {
+          "x0": 2.45,
+          "x1": 2.8,
+          "h0": 5.9,
+          "h1": 18.06,
+          "type": "pilaster",
+          "skin": {
+            "m": "stucco_smooth",
+            "t": [
+              223,
+              220,
+              209
+            ]
+          },
+          "out": 0.06
+        },
+        {
+          "x0": 0,
+          "x1": 2.46,
+          "h0": 5.98,
+          "h1": 6.23,
+          "type": "string",
+          "hs": [
+            5.98,
+            8.82,
+            11.66,
+            14.5,
+            17.34
+          ],
+          "skin": {
+            "m": "stucco_smooth",
+            "t": [
+              223,
+              220,
+              209
+            ]
+          },
+          "out": 0.06
+        }
+      ],
+      "bands": [
+        {
+          "x0": 0,
+          "x1": 2.52,
+          "h0": 0,
+          "h1": 18.06,
+          "skin": {
+            "m": "brick_red",
+            "t": [
+              202,
+              135,
+              102
+            ]
+          },
+          "out": 0.025
+        }
+      ],
+      "balconies": []
+    }
+  ]
+}

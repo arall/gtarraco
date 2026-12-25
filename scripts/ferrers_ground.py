@@ -141,7 +141,7 @@ MOUTH = Polygon([(14.6, -178.4), (21.9, -185), (19.7, -187.4), (12.4, -180.8)])
 outline = outline.union(MOUTH.difference(built)).buffer(.01, join_style='mitre').buffer(-.01, join_style='mitre')
 outline = unary_union([p for p in polygons(set_precision(outline, .001)) if p.area > .4 and p.intersects(walk.buffer(4))])
 plan = Plan(outline)
-ends = [LANE.end(14.5, 0, -1, 0, 4.5), [16.1, -184.2, .671, .741, 8]]
+ends = [[16.1, -184.2, .671, .741, 8]]
 
 # ---------------------------------------------------------------- surfaces
 lane = LANE.rect(-2, -4, 16, 6).difference(Polygon([(148, -74), (152, -70.6), (150.6, -68.6), (147, -66)]))

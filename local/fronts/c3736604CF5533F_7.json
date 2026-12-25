@@ -1,0 +1,84 @@
+{
+  "wall": "c3736604CF5533F_7",
+  "note": "Plain peach enclosure, cable following the tiled coping and a narrow stone edged gate; oblique plate appears stretched.",
+  "sections": [
+    {
+      "x0": 0,
+      "x1": 9.64,
+      "top": 3.27,
+      "skin": {
+        "m": "stucco_rough",
+        "t": [
+          224,
+          189,
+          160
+        ],
+        "wear": 0.19
+      },
+      "windows": [],
+      "ground": [
+        {
+          "x0": 4.53,
+          "x1": 5.67,
+          "h0": 0.09,
+          "h1": 1.9,
+          "kind": "door",
+          "depth": 0.27,
+          "style": "old iron and glass door plain bars to the ground",
+          "skin": {
+            "m": "metal_painted",
+            "t": [
+              53,
+              50,
+              48
+            ]
+          },
+          "surround": {
+            "style": "flat",
+            "w": 0.11,
+            "out": 0.022,
+            "skin": {
+              "m": "ashlar",
+              "t": [
+                196,
+                175,
+                145
+              ]
+            }
+          }
+        }
+      ],
+      "extras": [
+        {
+          "x0": 0,
+          "x1": 9.64,
+          "h0": 3.06,
+          "h1": 3.18,
+          "type": "cables",
+          "out": 0.085
+        }
+      ],
+      "trims": [
+        {
+          "x0": 0,
+          "x1": 9.64,
+          "h0": 3.2,
+          "h1": 3.27,
+          "type": "string",
+          "out": 0.07,
+          "skin": {
+            "m": "tile_ceramic",
+            "t": [
+              144,
+              76,
+              49
+            ]
+          },
+          "style": "plain"
+        }
+      ],
+      "balconies": [],
+      "bands": []
+    }
+  ]
+}

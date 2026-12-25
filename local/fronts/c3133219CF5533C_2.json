@@ -1,0 +1,253 @@
+{
+  "wall": "c3133219CF5533C_2",
+  "note": "DENEI: stone shop arches, coral brows and terrace balusters.",
+  "sections": [
+    {
+      "x0": 0,
+      "x1": 4.29,
+      "top": 8.25,
+      "skin": {
+        "m": "stucco_smooth",
+        "t": [
+          233,
+          229,
+          218
+        ]
+      },
+      "bands": [
+        {
+          "x0": 1.805,
+          "x1": 2.995,
+          "h0": 6.1,
+          "h1": 6.26,
+          "skin": {
+            "m": "stucco_smooth",
+            "t": [
+              187,
+              117,
+              95
+            ]
+          },
+          "out": 0.06
+        },
+        {
+          "x0": 1.805,
+          "x1": 1.9649999999999999,
+          "h0": 5.35,
+          "h1": 6.1,
+          "skin": {
+            "m": "stucco_smooth",
+            "t": [
+              187,
+              117,
+              95
+            ]
+          },
+          "out": 0.06
+        },
+        {
+          "x0": 2.835,
+          "x1": 2.995,
+          "h0": 5.35,
+          "h1": 6.1,
+          "skin": {
+            "m": "stucco_smooth",
+            "t": [
+              187,
+              117,
+              95
+            ]
+          },
+          "out": 0.06
+        }
+      ],
+      "windows": [
+        {
+          "x0": 1.9649999999999999,
+          "x1": 2.835,
+          "h0": 3.83,
+          "h1": 6.1,
+          "frame": {
+            "skin": {
+              "m": "stucco_smooth",
+              "t": [
+                237,
+                234,
+                224
+              ]
+            },
+            "leaves": 2
+          },
+          "sill": null,
+          "blind": {
+            "type": "roller",
+            "skin": {
+              "m": "stucco_smooth",
+              "t": [
+                237,
+                234,
+                224
+              ]
+            },
+            "down": 0.19
+          }
+        }
+      ],
+      "balconies": [
+        {
+          "x0": 1.13,
+          "x1": 3.65,
+          "h": 3.83,
+          "out": 0.47,
+          "slab": {
+            "thick": 0.17,
+            "skin": {
+              "m": "metal_painted",
+              "t": [
+                146,
+                70,
+                53
+              ]
+            },
+            "style": "plain"
+          },
+          "rail": {
+            "type": "iron",
+            "skin": {
+              "m": "metal_painted",
+              "t": [
+                44,
+                43,
+                44
+              ]
+            },
+            "h": 0.98,
+            "style": "turned"
+          }
+        }
+      ],
+      "ground": [
+        {
+          "x0": 1.04,
+          "x1": 3.85,
+          "h0": 0,
+          "h1": 2.77,
+          "kind": "roller",
+          "skin": {
+            "m": "shutter_metal",
+            "t": [
+              151,
+              149,
+              145
+            ]
+          },
+          "style": "chain grille",
+          "head": "segment",
+          "rise": 0.21
+        }
+      ],
+      "trims": [
+        {
+          "x0": 0,
+          "x1": 4.29,
+          "h0": 6.52,
+          "h1": 6.65,
+          "type": "cornice",
+          "skin": {
+            "m": "stucco_smooth",
+            "t": [
+              187,
+              117,
+              95
+            ]
+          },
+          "out": 0.1,
+          "style": "plain"
+        },
+        {
+          "x0": 0,
+          "x1": 4.29,
+          "h0": 7.11,
+          "h1": 7.36,
+          "type": "cornice",
+          "skin": {
+            "m": "stucco_smooth",
+            "t": [
+              187,
+              117,
+              95
+            ]
+          },
+          "out": 0.29,
+          "style": "dentils"
+        },
+        {
+          "x0": 0,
+          "x1": 4.29,
+          "h0": 7.36,
+          "h1": 8.25,
+          "type": "balustrade",
+          "skin": {
+            "m": "stucco_smooth",
+            "t": [
+              187,
+              117,
+              95
+            ]
+          },
+          "out": 0.12
+        },
+        {
+          "x0": 2.2199999999999998,
+          "x1": 2.58,
+          "h0": 6.7,
+          "h1": 7.03,
+          "type": "relief",
+          "skin": {
+            "m": "stucco_smooth",
+            "t": [
+              187,
+              117,
+              95
+            ]
+          },
+          "out": 0.09,
+          "style": "rosette"
+        }
+      ],
+      "extras": [
+        {
+          "x0": 1.35,
+          "x1": 3.35,
+          "h0": 2.91,
+          "h1": 3.43,
+          "type": "sign",
+          "text": "DENEI",
+          "board": [
+            44,
+            43,
+            44
+          ],
+          "ink": [
+            237,
+            234,
+            224
+          ],
+          "out": 0.1,
+          "font": "bold"
+        }
+      ],
+      "base": {
+        "top": 3.53,
+        "skin": {
+          "m": "ashlar",
+          "t": [
+            205,
+            189,
+            169
+          ]
+        }
+      }
+    }
+  ]
+}

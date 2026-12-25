@@ -11,7 +11,7 @@ from scipy.spatial import cKDTree
 import icgc
 
 # The part of town that gets real facades: west, north, east, south in the game's metres.
-AREA = (-660, -480, 480, 430)
+AREA = (-660, -480, 480, 540)
 REACH = 38.0
 # The panoramas are turned a little against the plan: median over 77 of them, from the level edges of the fronts.
 TURN = math.radians(1.1)
@@ -53,9 +53,12 @@ class World:
         listing = list(icgc.listing().values())
         x, z = utm(np.array([p['lat'] for p in listing]), np.array([p['lon'] for p in listing]))
         keep = (x > AREA[0] - 40) & (x < AREA[2] + 40) & (z > AREA[1] - 40) & (z < AREA[3] + 40)
-        self.file = [p['file'] for p, k in zip(listing, keep) if k]
-        self.info = [p for p, k in zip(listing, keep) if k]
-        self.eye = np.column_stack([x, [p['alt'] for p in listing], z])[keep]
+        # street_levels.py refers to the original cameras by index. Append the
+        # southern extension after the old coverage (430 m plus its 40 m margin).
+        order = np.r_[np.flatnonzero(keep & (z < 470)), np.flatnonzero(keep & (z >= 470))]
+        self.info = [listing[i] for i in order]
+        self.file = [p['file'] for p in self.info]
+        self.eye = np.column_stack([x, [p['alt'] for p in listing], z])[order]
         self.tree = cKDTree(self.eye[:, [0, 2]])
         w, h = int(2500 / CELL), int(1900 / CELL)
         roof = Image.new('F', (w, h), -99.0)

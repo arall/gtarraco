@@ -34,7 +34,13 @@ for path in sorted(glob.glob('local/fronts/c*.json')):
     try:
         spec = json.load(open(path))
         s = sorted(spec['sections'], key=lambda c: c['x0'])
-        assert s and all(c['x1'] > c['x0'] and c['top'] > 2 for c in s), 'empty section'
+        # A fenced yard can have a low plinth instead of a full storey.
+        low = any(c['top'] <= 2 for c in s)
+        house = 'local/houses/' + wall.split('_')[0] + '.json'
+        yard = low and os.path.exists(house) and any(
+            b.get('roof') == 'none' and str(b.get('wall')) == wall.split('_')[-1]
+            for b in json.load(open(house)).get('bodies', []))
+        assert s and all(c['x1'] > c['x0'] and c['top'] > (0 if yard else 2) for c in s), 'empty section'
         gaps = [round(b['x0'] - a['x1'], 2) for a, b in zip(s, s[1:]) if abs(b['x0'] - a['x1']) > 0.03]
         end = lens[wall] - s[-1]['x1']
         if gaps or s[0]['x0'] > 0.03 or abs(end) > 0.03:

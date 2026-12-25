@@ -1,6 +1,6 @@
 {
  "wall": "c3332218CF5533A_0",
- "note": "Red brick house of 1989: dark blue iron balconies with large crossed bars on pale concrete slabs, posts from the top balconies to a deep boarded eave, white shutter boxes; tall openings of the ground floor with a bronze beam, wire-mesh shutters, Itaca 2.0 and the Decorat furniture shop. The bars are one great X a panel, about 1 m wide: lozenge is the nearest word. The top balcony at the right goes round the corner.",
+ "note": "Red brick house of 1989: dark blue iron balconies with large crossed bars on pale concrete slabs, posts from the top balconies to a deep boarded eave, white shutter boxes; tall openings of the ground floor with a bronze beam, wire-mesh shutters, Itaca 2.0 and the Decorat furniture shop. The bars are one great X a panel, about 1 m wide: lozenge is the nearest word. The top balcony at the right goes round the corner. Generic counters and shelves approximate the occupied furniture showroom.",
  "sections": [
   {
    "x0": 0,
@@ -2119,7 +2119,7 @@
      "style": "closed full mesh shutter, no poster",
      "sign": null,
      "leaves": 1,
-     "inside": "empty"
+     "inside": "office"
     },
     {
      "kind": "window",
@@ -2181,7 +2181,7 @@
      "style": "one tall pane, fixed, frameless, no poster",
      "sign": null,
      "leaves": 1,
-     "inside": "empty"
+     "inside": "food"
     },
     {
      "kind": "window",
@@ -2243,7 +2243,7 @@
      "style": "one tall pane, fixed, frameless, no poster",
      "sign": null,
      "leaves": 1,
-     "inside": "empty"
+     "inside": "food"
     },
     {
      "kind": "window",
@@ -2328,7 +2328,7 @@
      "leaves": 1
     },
     {
-     "kind": "door",
+     "kind": "glazing",
      "x0": 10.75,
      "x1": 12.2,
      "h0": 0.1,
@@ -2343,9 +2343,9 @@
        200
       ]
      },
-     "style": "dark glass, horizontal bars, two leaves",
-     "sign": null,
-     "leaves": 2,
+     "grid": {"cols": 2, "rows": 4},
+     "bar": 0.095,
+     "door": {"x0": 10.81, "x1": 12.14, "h1": 2.32},
      "inside": "dark"
     }
    ],

@@ -1,0 +1,122 @@
+{
+  "wall": "c3636801CF5533F_8",
+  "note": "Broken lime with exposed brick and former blocked light",
+  "sections": [
+    {
+      "x0": 0,
+      "x1": 2.6,
+      "top": 8.81,
+      "skin": {
+        "m": "stucco_old",
+        "t": [
+          159,
+          146,
+          128
+        ],
+        "wear": 0.24
+      },
+      "trims": [
+        {
+          "x0": 0.75,
+          "x1": 1.73,
+          "h0": 2.53,
+          "h1": 2.68,
+          "type": "string",
+          "skin": {
+            "m": "brick_thin",
+            "t": [
+              159,
+              111,
+              85
+            ]
+          },
+          "out": 0.015
+        }
+      ],
+      "windows": [],
+      "ground": [],
+      "bands": [
+        {
+          "x0": 0.85,
+          "x1": 1.61,
+          "h0": 1.61,
+          "h1": 2.53,
+          "skin": {
+            "m": "stucco_old",
+            "t": [
+              159,
+              146,
+              128
+            ],
+            "wear": 0.24
+          },
+          "out": 0.008
+        }
+      ],
+      "extras": [
+        {
+          "x0": 0,
+          "x1": 1.06,
+          "h0": 4.2,
+          "h1": 7.63,
+          "type": "patch",
+          "skin": {
+            "m": "brick_thin",
+            "t": [
+              159,
+              111,
+              85
+            ]
+          }
+        },
+        {
+          "x0": 0.06,
+          "x1": 1.79,
+          "h0": 0.16,
+          "h1": 4.12,
+          "type": "patch",
+          "skin": {
+            "m": "stucco_old",
+            "t": [
+              198,
+              182,
+              154
+            ],
+            "wear": 0.24
+          }
+        },
+        {
+          "x0": 1.81,
+          "x1": 2.59,
+          "h0": 2.35,
+          "h1": 5.27,
+          "type": "patch",
+          "skin": {
+            "m": "rubble",
+            "t": [
+              186,
+              158,
+              129
+            ],
+            "shape": "flat",
+            "size": "medium"
+          }
+        }
+      ],
+      "balconies": [],
+      "base": {
+        "top": 4.64,
+        "skin": {
+          "m": "rubble",
+          "t": [
+            186,
+            158,
+            129
+          ],
+          "shape": "flat",
+          "size": "medium"
+        }
+      }
+    }
+  ]
+}

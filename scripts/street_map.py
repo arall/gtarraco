@@ -16,7 +16,7 @@ import math
 import os
 
 STEP, SIDE, TWIN, CELL = 2.0, 25.0, 16.0, 25.0
-PAVINGS = ['rambla', 'rambla_east', 'rambla_west', 'part_alta', 'yards', 'font', 'nau', 'rambla_vella', 'side_streets', 'verdaguer', 'balco', 'ferrers', 'coques', 'august', 'unio', 'prim']
+PAVINGS = json.load(open('src/pavings.json')) + ['balco', 'ferrers', 'prim']
 LANDMARKS = {'r20270010', 'c3836911CF5533F', 'c3833903CF5533D'}   # the cathedral, and houses kept as models (`leave` in plan_fixes.json)
 
 

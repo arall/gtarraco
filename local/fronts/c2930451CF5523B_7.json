@@ -1,0 +1,168 @@
+{
+ "wall": "c2930451CF5523B_7",
+ "note": "Sloped corrugated roof, barred garage and single high barred light.",
+ "sections": [
+  {
+   "x0": 0,
+   "x1": 7.01,
+   "top": 5.13,
+   "skin": {
+    "m": "stucco_old",
+    "t": [
+     219,
+     212,
+     199
+    ]
+   },
+   "bands": [],
+   "windows": [
+    {
+     "x0": 5,
+     "x1": 6.79,
+     "h0": 2.69,
+     "h1": 3.78,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        54,
+        54,
+        57
+       ]
+      },
+      "leaves": 2
+     },
+     "blind": {
+      "type": "roller",
+      "down": 0,
+      "skin": {
+       "m": "slats_roller",
+       "t": [
+        225,
+        222,
+        210
+       ]
+      }
+     },
+     "grille": {
+      "style": "bars",
+      "skin": {
+       "m": "concrete",
+       "t": [
+        184,
+        178,
+        167
+       ]
+      }
+     }
+    }
+   ],
+   "ground": [
+    {
+     "x0": 0.67,
+     "x1": 4.2,
+     "h0": 0.14,
+     "h1": 2.78,
+     "kind": "garage",
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       137,
+       142,
+       145
+      ]
+     }
+    }
+   ],
+   "trims": [
+    {
+     "x0": 0,
+     "x1": 7.01,
+     "h0": 5.13,
+     "h1": 5.94,
+     "type": "gable",
+     "out": 0.1,
+     "skin": {
+      "m": "stucco_old",
+      "t": [
+       219,
+       212,
+       199
+      ]
+     },
+     "style": "straight",
+     "points": [
+      [
+       0,
+       5.13
+      ],
+      [
+       7.01,
+       5.94
+      ]
+     ],
+     "coping": {
+      "h": 0.11,
+      "out": 0.16,
+      "skin": {
+       "m": "concrete",
+       "t": [
+        184,
+        178,
+        167
+       ]
+      }
+     }
+    }
+   ],
+   "extras": [
+    {
+     "x0": 0.76,
+     "x1": 4.15,
+     "h0": 2.28,
+     "h1": 2.71,
+     "type": "vent",
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       54,
+       54,
+       57
+      ]
+     }
+    },
+    {
+     "x0": 1.51,
+     "x1": 2.46,
+     "h0": 0.57,
+     "h1": 1.14,
+     "type": "graffiti",
+     "style": "tag"
+    },
+    {
+     "x0": 3.48,
+     "x1": 3.84,
+     "h0": 4.83,
+     "h1": 5.19,
+     "type": "alarm"
+    },
+    {
+     "x0": 0.39,
+     "x1": 0.51,
+     "h0": 0,
+     "h1": 5.08,
+     "type": "downpipe",
+     "skin": {
+      "m": "concrete",
+      "t": [
+       184,
+       178,
+       167
+      ]
+     }
+    }
+   ],
+   "balconies": []
+  }
+ ]
+}

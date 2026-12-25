@@ -1,0 +1,290 @@
+{
+  "wall": "c2931512CF5523B_1",
+  "note": "Five levels of blue glass guards, pale tiled projecting bays and buff brick over black polished shop piers. Recess depths approximate.",
+  "sections": [
+    {
+      "x0": 0,
+      "x1": 4.57,
+      "top": 19.86,
+      "skin": {
+        "m": "brick_thin",
+        "t": [
+          198,
+          168,
+          146
+        ]
+      },
+      "windows": [
+        {
+          "x0": 0.02,
+          "x1": 0.85,
+          "h0": 4.85,
+          "h1": 6.91,
+          "frame": {
+            "skin": {
+              "m": "metal_painted",
+              "t": [
+                146,
+                137,
+                123
+              ]
+            },
+            "leaves": 2,
+            "transom": 0
+          },
+          "hs": [
+            4.85,
+            7.79,
+            10.73,
+            13.67,
+            16.61
+          ],
+          "depth": 0.84,
+          "blind": {
+            "type": "roller",
+            "skin": {
+              "m": "metal_painted",
+              "t": [
+                146,
+                137,
+                123
+              ]
+            },
+            "down": 0.51
+          },
+          "sill": null
+        },
+        {
+          "x0": 2.51,
+          "x1": 3.98,
+          "h0": 4.85,
+          "h1": 6.91,
+          "frame": {
+            "skin": {
+              "m": "metal_painted",
+              "t": [
+                146,
+                137,
+                123
+              ]
+            },
+            "leaves": 2,
+            "transom": 0
+          },
+          "hs": [
+            4.85,
+            7.79,
+            10.73,
+            13.67,
+            16.61
+          ],
+          "depth": 0.25,
+          "blind": {
+            "type": "roller",
+            "skin": {
+              "m": "metal_painted",
+              "t": [
+                146,
+                137,
+                123
+              ]
+            },
+            "down": 0.51
+          },
+          "sill": null
+        }
+      ],
+      "ground": [
+        {
+          "x0": 0.04,
+          "x1": 1.61,
+          "h0": 0.08,
+          "h1": 3.53,
+          "kind": "glazing",
+          "skin": {
+            "m": "metal_painted",
+            "t": [
+              159,
+              157,
+              150
+            ]
+          },
+          "grid": {
+            "cols": 1,
+            "rows": 2
+          },
+          "inside": "office"
+        },
+        {
+          "x0": 1.99,
+          "x1": 3.94,
+          "h0": 0.08,
+          "h1": 3.53,
+          "kind": "glazing",
+          "skin": {
+            "m": "metal_painted",
+            "t": [
+              159,
+              157,
+              150
+            ]
+          },
+          "grid": {
+            "cols": 1,
+            "rows": 2
+          },
+          "inside": "office"
+        }
+      ],
+      "extras": [
+        {
+          "x0": 0.04,
+          "x1": 1.61,
+          "h0": 1.63,
+          "h1": 2.18,
+          "type": "sign",
+          "text": "",
+          "board": [
+            194,
+            86,
+            67
+          ],
+          "ink": [
+            106,
+            47,
+            38
+          ],
+          "font": "script",
+          "out": 0.03
+        },
+        {
+          "x0": 1.99,
+          "x1": 3.94,
+          "h0": 1.63,
+          "h1": 2.18,
+          "type": "sign",
+          "text": "",
+          "board": [
+            194,
+            86,
+            67
+          ],
+          "ink": [
+            106,
+            47,
+            38
+          ],
+          "font": "script",
+          "out": 0.03
+        }
+      ],
+      "trims": [],
+      "bands": [
+        {
+          "x0": 0,
+          "x1": 2.05,
+          "h0": 4.04,
+          "h1": 19.86,
+          "skin": {
+            "m": "travertine",
+            "t": [
+              228,
+              222,
+              210
+            ]
+          },
+          "out": 1.02
+        }
+      ],
+      "balconies": [
+        {
+          "x0": 0.02,
+          "x1": 0.85,
+          "h": 4.85,
+          "out": 0.045,
+          "slab": {
+            "skin": {
+              "m": "travertine",
+              "t": [
+                228,
+                222,
+                210
+              ]
+            },
+            "style": "plain",
+            "thick": 0.065
+          },
+          "rail": {
+            "type": "glass",
+            "style": "plain",
+            "skin": {
+              "m": "metal_painted",
+              "t": [
+                41,
+                97,
+                142
+              ]
+            },
+            "h": 0.97
+          },
+          "hs": [
+            4.85,
+            7.79,
+            10.73,
+            13.67,
+            16.61
+          ]
+        },
+        {
+          "x0": 2.51,
+          "x1": 3.98,
+          "h": 4.85,
+          "out": 0.045,
+          "slab": {
+            "skin": {
+              "m": "travertine",
+              "t": [
+                228,
+                222,
+                210
+              ]
+            },
+            "style": "plain",
+            "thick": 0.065
+          },
+          "rail": {
+            "type": "glass",
+            "style": "plain",
+            "skin": {
+              "m": "metal_painted",
+              "t": [
+                41,
+                97,
+                142
+              ]
+            },
+            "h": 0.97
+          },
+          "hs": [
+            4.85,
+            7.79,
+            10.73,
+            13.67,
+            16.61
+          ]
+        }
+      ],
+      "base": {
+        "top": 3.74,
+        "skin": {
+          "m": "granite_polished",
+          "t": [
+            49,
+            47,
+            50
+          ]
+        }
+      }
+    }
+  ]
+}

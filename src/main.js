@@ -8,6 +8,7 @@ import { makeFurniture } from './furniture.js';
 import { Finisher } from './finish.js';
 import { makeTrees } from './trees.js';
 import { makePaving } from './paving.js';
+import pavingNames from './pavings.json';
 import { makeMonuments, tidySquares } from './landmarks/monuments.js';
 import { beginCathedral, levelSteps, makeCathedral } from './landmarks/cathedral.js';
 import { makeFont } from './landmarks/font.js';
@@ -105,7 +106,7 @@ const [city, heights, houseHeights, farHeights, mask, orto, farPhoto, street, st
   texture(base + 'ground.webp', limit), texture(base + 'orto.jpg', limit), texture(base + 'far.jpg', limit),
   file('street.json', 'json'), file('step.webp', 'blob').then((b) => createImageBitmap(b, { colorSpaceConversion: 'none' })), stack(SOIL, 'c'), stack(SOIL, 'n'), file('furniture.json', 'json'), file('no_trees.json', 'json'), texture(base + 'yards_ground.webp', limit),
   facades, loadAmphitheatre(base), file('circus.json', 'json'), loadBalco(), loadPalmeres(), loadFerrers(), loadPrim(),
-  Promise.all(['rambla', 'rambla_east', 'rambla_west', 'part_alta', 'yards', 'font', 'nau', 'rambla_vella', 'side_streets', 'verdaguer', 'coques', 'august', 'unio'].map(n => file(`${n}.json`, 'json'))),
+  Promise.all(pavingNames.map(n => file(`${n}.json`, 'json'))),
   location.search.includes('nowalls') ? [] : import('./landmarks/walls.js').then(async m => [m, await m.loadWalls()]).catch(e => (console.error('no Roman walls', e), [])),
   // Start the large static downloads before geometry construction occupies the main thread.
   file('cathedral.bin','arrayBuffer'), file('monuments.bin','arrayBuffer'), loadPeople(), loadWalks(), loadRoads(), loadSignals(),

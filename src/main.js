@@ -31,6 +31,7 @@ import { failed, loaded, loading } from './progress.js';
 import { note, streetView } from './review.js';
 import { ALL, Sight } from './sight.js';
 import { Shade } from './shade.js';
+import { phone, shed } from './lean.js';
 import { loadCars } from './street/cars.js';
 import { Crowd, loadWalks } from './street/crowd.js';
 import { Traffic, loadRoads } from './street/traffic.js';
@@ -49,11 +50,10 @@ const PLACES = [
 ];
 
 const $ = (s) => document.querySelector(s);
-const small = matchMedia('(pointer: coarse)').matches;
 const quick = location.hash.includes('skip');
 
 const renderer = new THREE.WebGLRenderer({ canvas: $('#view'), antialias: true, powerPreference: 'high-performance' });
-renderer.setPixelRatio(Math.min(devicePixelRatio, small ? 1.25 : 1.75));
+renderer.setPixelRatio(Math.min(devicePixelRatio, phone ? 1.25 : 1.75));
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFShadowMap;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -65,7 +65,7 @@ const camera = new THREE.PerspectiveCamera(68, 1, 0.08, 16000);
 const sun = new THREE.Vector3(0.66, 0.5, 0.58).normalize();
 const light = new THREE.DirectionalLight(0xfff1de, 4.0);
 light.castShadow = true;
-light.shadow.mapSize.setScalar(small ? 1024 : 2048);
+light.shadow.mapSize.setScalar(phone ? 1024 : 2048);
 Object.assign(light.shadow.camera, { left: -85, right: 85, top: 85, bottom: -85, near: 10, far: 500 });
 light.shadow.normalBias = 0.12;
 light.shadow.bias = -0.0004;
@@ -74,7 +74,11 @@ scene.add(light, light.target, new THREE.HemisphereLight(0xbccfe6, 0xb8a68c, 2.2
 async function texture(url, limit) {
   const blob = await (await fetch(url)).blob();
   let image = await createImageBitmap(blob, { colorSpaceConversion: 'none', premultiplyAlpha: 'none' });
-  if (image.width > limit) image = await createImageBitmap(image, { resizeWidth: limit, resizeHeight: Math.round(limit * image.height / image.width), resizeQuality: 'high' });
+  if (image.width > limit) {
+    const whole = image;
+    image = await createImageBitmap(whole, { resizeWidth: limit, resizeHeight: Math.round(limit * whole.height / whole.width), resizeQuality: 'high' });
+    whole.close();
+  }
   const t = new THREE.Texture(image);
   t.flipY = false;
   t.anisotropy = 8;
@@ -84,7 +88,7 @@ async function texture(url, limit) {
 
 const base = import.meta.env.BASE_URL + 'city/';
 const file = (name, kind) => fetch(base + name).then((r) => { if (!r.ok) throw new Error(name); return r[kind](); });
-const limit = Math.min(renderer.capabilities.maxTextureSize, small ? 3072 : 8192);
+const limit = Math.min(renderer.capabilities.maxTextureSize, phone ? 2048 : 8192);
 
 await loading('files');
 const photos = await loadFacades();
@@ -227,11 +231,12 @@ const sight = new Sight();
 sight.wall(city, ground, relief, new Set([...skip, ...city.buildings.filter((b) => buildings.userData.porches.through(b.id)).map((b) => b.id)]));
 scene.traverse((o) => { if (o.isLight) o.layers.enableAll(); else o.layers.enable(ALL); });
 for (const o of scene.children) if (o !== actors) sight.add(o);
+for (const o of scene.children) if (o !== actors && o !== cars.group) shed(o, o !== relief?.group);
 if (relief) relief.mirrors = (x, z) => sight.mirror(x, z);
 paving.userData.changed = (come, gone) => { if (gone) sight.drop(gone); if (come) sight.add(come); };
 const shade = new Shade(renderer, scene, light, sun, actors);
 cars.changed = () => shade.soon();
-if (relief) relief.changed = relief.fronts.changed = (come, gone, distant) => { if (gone) sight.drop(gone); if (come) { sight.add(come); if (!distant) shade.soon(); } };
+if (relief) relief.changed = relief.fronts.changed = (come, gone, distant) => { if (gone) sight.drop(gone); if (come) { sight.add(come); shed(come, false); if (!distant) shade.soon(); } };
 
 // ---------------------------------------------------------------- riding
 const me = { mode: 'bike', stamp: 0, x: 0, z: 0, y: 0, yaw: 0, v: 0, steer: 0, pitch: 0, lean: 0, rolled: 0, pedal: 0 };
@@ -635,6 +640,12 @@ frame(0);
 relief?.reflect(renderer, scene, me.x, me.y, me.z);
 cathedral.userData.warm(renderer);
 relief?.fronts.fades.warm(renderer, scene, relief.group);
+if (phone) {
+  for (const t of [orto, roofPhoto, mask, farPhoto, yards]) renderer.initTexture(t);
+  for (const t of [orto, mask, farPhoto, yards]) t.image.close();
+  // The card has lost what is no longer kept here.
+  view.addEventListener('webglcontextrestored', () => location.reload());
+}
 let last = performance.now();
 renderer.setAnimationLoop((now) => {
   const dt = Math.min(0.05, (now - last) / 1000);

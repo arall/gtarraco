@@ -1,7 +1,8 @@
 import * as THREE from 'three';
 import { random } from './buildings.js';
+import { phone } from './lean.js';
 
-const WIDE = 4096, TALL = 4096, GAP = 6;
+const WIDE = 4096, TALL = 4096, GAP = 6, SCALE = phone ? 0.5 : 1;
 const SANS = 'Avenir, Helvetica, sans-serif', FAT = '"Arial Black", "Avenir Next", Impact, sans-serif', THIN = '"Avenir Next Condensed", "Arial Narrow", sans-serif', HAND = 'hand';
 
 /** Letters as a spray can draws them: strokes in a box one wide and one tall, y downwards. */
@@ -350,8 +351,9 @@ const SHEETS = {
 /** All of them painted into one picture. `at(name, u0, u1)` gives the part of it that a sheet takes: [left, foot, right, top]. */
 export function paintSheets() {
   const canvas = document.createElement('canvas'), spots = {};
-  canvas.width = WIDE; canvas.height = TALL;
+  canvas.width = WIDE * SCALE; canvas.height = TALL * SCALE;
   const k = canvas.getContext('2d'), list = Object.entries(SHEETS).map(([name, [w, h, fine, draw]]) => ({ name, draw, w: Math.round(w * fine), h: Math.round(h * fine) })).sort((a, b) => b.h - a.h || (a.name < b.name ? -1 : 1));
+  k.scale(SCALE, SCALE);
   let x = GAP, y = GAP, row = 0;
   list.forEach(({ name, draw, w, h }) => {
     if (x + w + GAP > WIDE) { x = GAP; y += row + GAP * 2; row = 0; }

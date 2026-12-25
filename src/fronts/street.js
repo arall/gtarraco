@@ -4,6 +4,7 @@ import { streetOf } from './floors.js';
 import { make } from './make.js';
 import { Patch, dropPiece, flat } from './tiles.js';
 import { Fades, meshes } from './fade.js';
+import { phone } from '../lean.js';
 
 const NEAR = 60, DROP = 80, CLOSE = 24, LEAVE = 32, AT_ONCE = 2, REST = 3;
 /** Far fronts stand in tiles of TILE metres as far as REACH; beyond LOSE they are flat, in lots of LOT metres. */
@@ -28,7 +29,7 @@ export class StreetFronts {
   async build(group) {
     this.group = group;
     this.materials = await createMaterials();
-    this.letters = new Letters();
+    this.letters = new Letters(phone ? 1024 : 2048, 8);
     await loadParts();
     const lots = new Map(), into = (map, size, f) => { const key = `${Math.floor(f.x / size)},${Math.floor(f.z / size)}`; if (!map.has(key)) map.set(key, []); map.get(key).push(f); };
     const tiles = new Map();

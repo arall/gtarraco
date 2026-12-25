@@ -44,7 +44,15 @@ function levels(data, ground, step) {
   const sides = slopes.map(([x, z]) => x * slopes[0][2] + z * slopes[0][3]), middle = (sides[0] + sides[1]) / 2;
   const fall = (x, z) => { if (!slopes.length) return 0; const [sx, sz, dx, dz, wide, deep] = slopes[x * slopes[0][2] + z * slopes[0][3] < middle ? 0 : 1]; return deep * Math.min(1, Math.max(0, ((x - sx) * dx + (z - sz) * dz) / wide)); };
   /** Metres from the nearest end of the survey. */
-  const way = (x, z) => { let f = 99; for (const [ex, ez, dx, dz, half = 999] of ends) { const v = (x - ex) * dx + (z - ez) * dz; if (v > -2.5 && Math.abs((x - ex) * dz - (z - ez) * dx) < half) f = Math.min(f, v); } return f; };
+  const E = Float64Array.from(ends.flatMap(([ex, ez, dx, dz, half = 999]) => [ex, ez, dx, dz, half]));   // asked for by the hundred thousand
+  const way = (x, z) => {
+    let f = 99;
+    for (let i = 0; i < E.length; i += 5) {
+      const u = x - E[i], w = z - E[i + 1], v = u * E[i + 2] + w * E[i + 3];
+      if (v > -2.5 && v < f && Math.abs(u * E[i + 3] - w * E[i + 2]) < E[i + 4]) f = v;
+    }
+    return f;
+  };
   const end = (x, z) => ease((way(x, z) - blend) / FADE);
   const dropped = (x, z, h) => {
     if (h < 0.05 || h > 0.2) return h;
@@ -151,7 +159,12 @@ function* layAreas(mould, { data, ground, level, follow }, list, far) {
   // Of one tile only what reaches into it is cut up.
   const [tx, tz] = mould.only ? mould.only.split(',').map((v) => v * TILE) : [], mine = (polys) => (mould.only ? polys.filter((q) => q.some((v) => v[0] >= tx) && q.some((v) => v[0] <= tx + TILE) && q.some((v) => v[1] >= tz) && q.some((v) => v[1] <= tz + TILE)) : polys);
   // Corners belong to several pieces.
-  const known = new Map(), once = (x, z, h, make) => { const key = `${x},${z},${h}`; let v = known.get(key); if (!v) known.set(key, v = make(x, z, h)); return v; };
+  const known = new Map(), once = (x, z, h, make) => {
+    let row = known.get(x); if (!row) known.set(x, row = new Map());
+    let list = row.get(z); if (!list) row.set(z, list = []);
+    for (let i = 0; i < list.length; i += 2) if (list[i] === h) return list[i + 1];
+    const v = make(x, z, h); list.push(h, v); return v;
+  };
   const up = (x, z, h) => {
     const e = 0.12, w = 2.5, g = (dx, dz) => (ground.at(x + dx * w, z + dz * w) - ground.at(x - dx * w, z - dz * w)) / w / 2 + (level.area(x + dx * e, z + dz * e, h) - level.area(x - dx * e, z - dz * e, h)) / e / 2;
     const nx = -g(1, 0), nz = -g(0, 1), l = Math.hypot(nx, 1, nz);

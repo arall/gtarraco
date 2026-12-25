@@ -7,10 +7,30 @@ const sites = [
   [88,-58,'Plaça de la Font'], [-110,540,'Estació de Tarragona'], [140,-410,'Camp de Mart'],
   [-837,665,'Museu del Port'], [400,330,'Platja del Miracle'], [345,-95,"Museu d’Art Modern"],
   [350,-25,'Museu Arqueològic'], [120,208,'Teatre Tarragona'], [-94,190,'Teatre Metropol'],
-  [-16,-118,'Ajuntament de Tarragona'], [104,-91,'Plaça dels Sedassos'], [-204,56,'Rambla Nova'],
+  [-16,-118,'Ajuntament de Tarragona'], [104,-91,'Plaça dels Sedassos'],
+  [-429,-93,'Font del Centenari'], [-318,-18,'Els Despullats'], [-44,-175,'Columna romana'],
+  [77,133,'Monument a Jacint Verdaguer'], [221,80,'Torre de les Monges'], [265,53,'Circ romà'],
+  [71,-158,'Casa Castellarnau'], [507,-197,'Casa Canals'], [346,-413,'Capella de Sant Pau'],
+  [119,-142,'Casa Montoliu'], [-410,-119,'Casa de la Punxa'], [93,40,'Església de Sant Agustí'],
+  [154,-249,'Sant Miquel del Pla'], [-218,322,'Palau Firal i de Congressos'],
+  [154,296,'Monument a Roger de Llúria'],
 ];
-const areas = [[210,-160,'Part Alta'],[-410,-135,'Eixample'],[-300,470,'Part Baixa'],[-975,590,'El Serrallo'],
-  [550,289,'El Miracle'],[-855,-307,'Imperial Tàrraco'],[120,190,'Rambla Nova'],[-130,65,'Rambla Nova'],[140,-510,'Camp de Mart']];
+// Approximate municipal registration zones traced from the 1:40,000 plan (August 2013):
+// https://www.tarragona.cat/la-ciutat/poblacio/fitxers/altres/plano-zones-empadronament
+// Rows: zone number, label x/z, closed boundary in game metres.
+import areas from './barris.json';
+const names = {1:'Part Alta',2:'Eixample',3:'Barris Marítims',4:'Nou Eixample Nord',5:'Nou Eixample Sud',12:'Barris de Llevant'};
+function district(x,z) {
+  for (const [id,,,ring] of areas) {
+    let inside = false;
+    for (let i=2;i<ring.length;i+=2) {
+      const a=ring[i-1], b=ring[i+1];
+      if ((a>z)!==(b>z) && x<ring[i-2]+(ring[i]-ring[i-2])*(z-a)/(b-a)) inside=!inside;
+    }
+    if (inside) return names[id];
+  }
+  return 'Tarragona';
+}
 
 function plan(city, ground) {
   const sheet = document.createElement('canvas'), c = sheet.getContext('2d');
@@ -42,7 +62,7 @@ function plan(city, ground) {
   return sheet;
 }
 
-export function atlas(city, ground, me, keys) {
+export function atlas(city, ground, me, keys, teleport) {
   const $ = s => document.querySelector(s), mini = $('#map'), dialog = $('#atlas'), canvas = $('#atlas canvas');
   const sheet = plan(city,ground), {x0,z0} = city.grid;
   let x, z, zoom;
@@ -66,7 +86,9 @@ export function atlas(city, ground, me, keys) {
       if (Math.abs(u)+r>w/2 || Math.abs(v)>h/2-16 || boxes.some(([a,b,d])=>Math.abs(u-a)<r+d && Math.abs(v-b)<23)) return;
       boxes.push([u,v,r]); c.fillStyle = color; c.strokeText(name,u,v+4); c.fillText(name,u,v+4);
     }
-    if (full && scale<1.4) for (const [a,b,n] of areas.slice(0,6)) label(n.toUpperCase(),(a-x)*scale,(b-z)*scale,'#435865',16);
+    if (full && scale<1.4) for (const [id,a,b] of areas) {
+      label(names[id].toUpperCase(),(a-x)*scale,(b-z)*scale,'#435865',16);
+    }
     const angle = full ? 0 : me.yaw, cos = Math.cos(angle), sin = Math.sin(angle);
     for (const [a,b,n] of sites) {
       const u = ((a-cx)*cos-(b-cz)*sin)*scale, v = ((b-cz)*cos+(a-cx)*sin)*scale;
@@ -85,13 +107,14 @@ export function atlas(city, ground, me, keys) {
     c.translate(px,py); if (full) c.rotate(-me.yaw);
     c.fillStyle = '#1261d6'; c.beginPath(); c.moveTo(0,-12); c.lineTo(9,10); c.lineTo(0,6); c.lineTo(-9,10); c.closePath(); c.stroke(); c.fill();
   }
-  function update() {
+  function update(street) {
     draw(false);
     const dist = ([a,b]) => Math.hypot(me.x-a,me.z-b);
     const nearest = list => list.reduce((a,b)=>dist(a)<dist(b)?a:b);
-    const site = nearest(sites);
-    $('#district').textContent = nearest(areas)[2];
-    $('#nearby').textContent = dist(site)<130 ? `${site[2]} · ${Math.round(dist(site))} m` : '';
+    const area = district(me.x,me.z);
+    $('#district').textContent = area === street ? '' : area;
+    const site = nearest(sites.filter(([, ,name])=>name!==area && name!==street && !name.startsWith('Plaça ')));
+    $('#nearby').textContent = dist(site)<=30 ? `${site[2]} · ${Math.round(dist(site))} m` : '';
   }
   function center() { x=me.x; z=me.z; draw(true); }
   mini.onclick = () => { keys.clear(); dialog.showModal(); zoom=.85; center(); };
@@ -114,14 +137,30 @@ export function atlas(city, ground, me, keys) {
     const [a,b=a] = fingers.values();
     return [(a.clientX+b.clientX-innerWidth)/2,(a.clientY+b.clientY-innerHeight)/2,Math.max(1,Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY))];
   }
-  canvas.onpointerdown = e => { canvas.setPointerCapture(e.pointerId); fingers.set(e.pointerId,e); };
+  let tap = null;
+  canvas.onpointerdown = e => {
+    canvas.setPointerCapture(e.pointerId); fingers.set(e.pointerId,e);
+    tap = fingers.size===1 && e.button===0 ? e : null;
+  };
+  canvas.onpointerup = e => {
+    if (!tap || tap.pointerId!==e.pointerId || Math.hypot(e.clientX-tap.clientX,e.clientY-tap.clientY)>6) return;
+    tap = null;
+    const ok = teleport(x+(e.clientX-innerWidth/2)/zoom,z+(e.clientY-innerHeight/2)/zoom);
+    if (ok) {
+      dialog.close(); mini.blur();
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
+        $('#view').animate([{opacity:0},{opacity:1}],300);
+    } else $('#atlas aside').textContent = t('atlasBlocked');
+  };
   canvas.onpointermove = e => {
     if (!fingers.has(e.pointerId)) return;
+    if (tap && Math.hypot(e.clientX-tap.clientX,e.clientY-tap.clientY)>6) tap=null;
+    $('#atlas aside').textContent = t('atlasHelp');
     const [a,b,d] = gesture(); fingers.set(e.pointerId,e);
     const [u,v,r] = gesture(); move(r/d,u,v,u-a,v-b);
   };
   canvas.onlostpointercapture = e => fingers.delete(e.pointerId);
-  dialog.onclose = () => fingers.clear();
+  dialog.onclose = () => { fingers.clear(); tap=null; $('#atlas aside').textContent=t('atlasHelp'); };
   addEventListener('resize',()=>{ if (dialog.open) draw(true); });
   return { update, get open() { return dialog.open; } };
 }

@@ -435,6 +435,36 @@ function soar(dt) {
 
 // ---------------------------------------------------------------- camera
 const eye = new THREE.Vector3(), aim = new THREE.Vector3(), chase = new THREE.Vector3();
+let arriving = false;
+function teleport(x, z) {
+  if (!ground.inside(x,z,12) || ground.at(x,z)<0) return false;
+  const carMode = me.mode === 'car';
+  const clear = (a,b) => ground.inside(a,b,12) && ground.at(a,b)>=0 &&
+    Math.hypot(a+429.1,b+92.6)>8 && Math.hypot(a-154.43,b-295.94)>4 &&
+    !push({x:a,z:b}, carMode ? 2.4 : .8, ground.top(a,b)+.5) && !inHouse(a,b);
+  let yaw = me.yaw;
+  if (carMode || !clear(x,z)) {
+    const options = [];
+    for (const road of carMode ? city.roads : [...city.streets,...city.roads]) {
+      if (road.k?.startsWith('motorway')) continue;
+      for (let i=1;i<road.p.length;i++) {
+        const [a,b] = road.p[i-1], dx = road.p[i][0]-a, dz = road.p[i][1]-b;
+        const u = Math.max(0,Math.min(1,((x-a)*dx+(z-b)*dz)/(dx*dx+dz*dz || 1)));
+        const X = a+u*dx, Z = b+u*dz, d = Math.hypot(X-x,Z-z);
+        if (d<85) options.push({X,Z,d,yaw:carMode ? Math.atan2(-dx,-dz) : Math.atan2(X-x,Z-z)});
+      }
+    }
+    const spot = options.sort((a,b)=>a.d-b.d).find(p=>clear(p.X,p.Z));
+    if (!spot) return false;
+    x=spot.X; z=spot.Z; yaw=spot.yaw;
+  }
+  fly.on=false; put(x,z,yaw);
+  arriving = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  intro = arriving ? 0 : 1;
+  tick = 0;
+  return true;
+}
+
 function film(dt) {
   if (fly.on) {
     camera.position.set(me.x, fly.y, me.z);
@@ -462,9 +492,10 @@ function film(dt) {
   }
   camera.up.set(0, 1, 0);
   if (intro < 1) {
-    intro = Math.min(1, intro + dt / 6);
+    intro = Math.min(1, intro + dt / (arriving ? 1.65 : 6));
     const s = 1 - intro * intro * (3 - 2 * intro);
-    const h = s ** 2 * 620, back = s * 560;
+    const h = s ** 2 * (arriving ? 145 : 620), back = s * (arriving ? 3 : 560);
+    if (intro === 1) arriving = false;
     eye.x += Math.sin(yaw + s * 0.9) * back; eye.z += Math.cos(yaw + s * 0.9) * back; eye.y += h;
     eye.y = Math.max(eye.y, ground.at(eye.x, eye.z) + 30 * Math.min(1, s * 8));
   }
@@ -475,13 +506,12 @@ function film(dt) {
 
 // ---------------------------------------------------------------- screen
 import { atlas } from './atlas.js';
-const navigation = atlas(city, ground, me, keys);
+const navigation = atlas(city, ground, me, keys, teleport);
 let tick = 0;
 function hud() {
   if (tick++ % 6) return;
   $('#speed span').textContent = Math.round(fly.on ? fly.y - me.y : Math.abs(me.v) * 3.6);
   $('#speed small').textContent = fly.on ? words('high') : 'km/h';
-  navigation.update();
   let best = 14, name = '';
   for (const s of city.streets) for (let i = 0; i + 1 < s.p.length; i++) {
     const [ax, az] = s.p[i], dx = s.p[i + 1][0] - ax, dz = s.p[i + 1][1] - az;
@@ -490,6 +520,7 @@ function hud() {
     if (d < best) { best = d; name = s.n; }
   }
   $('#street').textContent = name;
+  navigation.update(name);
 }
 
 PLACES.forEach((p, i) => {

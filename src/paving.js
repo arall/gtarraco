@@ -1,4 +1,4 @@
-import { shedTexture } from './lean.js';
+import { shed, shedTexture } from './lean.js';
 import * as THREE from 'three';
 import { NOISE } from './ground.js';
 import { stack } from './surfaces.js';
@@ -18,6 +18,9 @@ const SUNK = 0.12, FADE = 3, LIFT = 0.014;
 const TILE = 32, SEEN = 40, REACH = 230, RIM = 25;
 /** The stones of a tile are laid when the rider is AHEAD metres short of seeing them, SLICE ms a frame (LATE when they should be seen already, HURRY when he all but stands there), and taken up LEAVE metres after. */
 const AHEAD = 28, LEAVE = 56, SLICE = 1.5, LATE = 2.5, HURRY = 4;
+/** The plainer version of a stretch is begun when the eye is within SOON metres of it, FAR ms a frame, and must stand when it is within REACH + RIM:
+ *  the old terrain has a hole there. */
+const SOON = 700, FAR = 3;
 const placeOf = (x, z) => `${Math.floor(x / TILE)},${Math.floor(z / TILE)}`;
 /** In the plainer version these lie on the ground instead of being let into it. */
 const OVER = new Set(['white', 'yellow', 'blue', 'cobble', 'setts']), LAID = 100;
@@ -716,15 +719,15 @@ export async function makePaving(list, ground, cuts = []) {
   });
   // Landmarks may change `ground.at` later; the stones go on lying on the ground as it is now.
   const still = { at: ground.at.bind(ground), step: ground.step, x0: ground.x0, z0: ground.z0, nx: ground.nx, holes: ground.holes };
+  const waiting = new Set();
   const stretches = list.map((data) => {
-    const level = levels(data, still, (x, z) => top(x, z) - ground.at(x, z)), book = { data, ground: still, level, follow: along(data.kerbs) }, far = new Mould();
+    const level = levels(data, still, (x, z) => top(x, z) - ground.at(x, z)), book = { data, ground: still, level, follow: along(data.kerbs) };
     book.kerbs = kerbsOf(book);
-    for (const _ of layAreas(far, book, data.plain ? [...data.plain, ...data.areas.filter((q) => OVER.has(q.k)).map((q) => ({ ...q, laid: LAID }))] : data.areas, true));
-    for (const k of book.kerbs) k.far(far);
-    layCubes(far, book);
-    for (const [place, m] of raise(far, false)) tileAt(place).far.push(m);
     // A floor under it all, so that no light comes through the seams
     book.pieces = [...data.outline.map((p) => ({ k: 'mortar', h: 0, o: [0, 0], a: 0, p, under: 0.2 })), ...data.areas.map((q) => ({ ...q }))];
+    book.rim = [0, 1].map((i) => { const v = data.outline.flatMap((p) => p[0].map((q) => q[i])); return [Math.min(...v), Math.max(...v)]; });
+    book.y = still.at((book.rim[0][0] + book.rim[0][1]) / 2, (book.rim[1][0] + book.rim[1][1]) / 2);
+    waiting.add(book);
     // What belongs to which tile
     const share = (place) => { const { parts } = tileAt(place); if (!parts.has(book)) parts.set(book, { pieces: [], kerbs: [], cubes: false }); return parts.get(book); };
     for (const piece of book.pieces) {
@@ -735,6 +738,31 @@ export async function makePaving(list, ground, cuts = []) {
     for (const [x, z] of data.cubes) share(placeOf(x, z)).cubes = true;
     return { data, beds: [], ...standing(book) };
   });
+  /** The plainer version of a whole stretch, a little at a time. */
+  function* layFar(book) {
+    const { data } = book, far = new Mould(), areas = book.pieces.slice(data.outline.length);
+    yield* layAreas(far, book, data.plain ? [...data.plain, ...areas.filter((q) => OVER.has(q.k)).map((q) => ({ ...q, laid: LAID }))] : areas, true);
+    for (const k of book.kerbs) { k.far(far); yield; }
+    layCubes(far, book);
+    for (const [place, m] of raise(far, false)) {
+      const t = tileAt(place); t.y ??= still.at(t.x, t.z);
+      t.far.push(m); group.userData.changed?.(m, null); shed(m);
+    }
+    waiting.delete(book);
+  }
+  const awayFrom = ({ rim: [[x0, x1], [z0, z1]], y }, p) => Math.hypot(Math.max(x0 - p.x, p.x - x1, 0), p.y - y, Math.max(z0 - p.z, p.z - z1, 0));
+  /** Lays the stretches that come near. Heights differ within a stretch: 40 m to spare. */
+  const approach = (p) => {
+    let next = null, near = SOON;
+    for (const book of waiting) {
+      const d = awayFrom(book, p);
+      if (d < REACH + RIM + 40) { book.steps ??= layFar(book); while (!book.steps.next().done); } else if (d < near) { near = d; next = book; }
+    }
+    if (!next) return;
+    next.steps ??= layFar(next);
+    const until = performance.now() + FAR;
+    while (!next.steps.next().done && performance.now() < until);
+  };
   /** Lays the stones of a tile, a little at a time. */
   function* lay(t) {
     const moulds = [];
@@ -795,6 +823,7 @@ export async function makePaving(list, ground, cuts = []) {
     for (const m of t.near) group.userData.changed?.(m, null);
   };
   const update = (camera) => {
+    approach(camera.position);
     const next = show(camera);
     // Keep the coarse paving visible during startup and after jumps. Drop obsolete work.
     if (!next) { work = null; return; }

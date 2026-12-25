@@ -4,7 +4,7 @@ usage: signals_build.py      after signals_place.py, signals_views.py and the re
 Reads local/signals/posts_reviewed.json and review.json, and posts2_reviewed.json and review2.json: what the second look (signals_detect.py) added.
 Numbers below are places in posts_reviewed.json, those over 5000 in posts2_reviewed.json, over 7000 in posts3_reviewed.json (streets where the map has no light): what the pictures show at each.
 Writes { posts: [{ p: [x, z], k, yaw, low, g, axis, green?, guess?, walk?, cross?, arms?: [{ p, low, yaw, axis, board? }] }], groups }.
-k: c three lights for cars, w for people on foot, b for bicycles, n seconds left, o a black board behind. yaw: where the front for cars looks (0 = +z), walk: that for people.
+k: c three lights for cars, w for people on foot, b for bicycles, n seconds left, o a black board behind, a one amber lamp that blinks. yaw: where the front for cars looks (0 = +z), walk: that for people.
 axis: of the clock of the cars it speaks to, cross: of the cars that people cross.
 Read: places, heights, kinds, where they look. By rule: sides of the heads on a post, small repeaters, those over the road; `guess`: the place too.
 In public/cars/roads.json it sets `stop` of the lanes; a fourth member marks those that the map did not have.
@@ -33,6 +33,8 @@ OTHER.update({THIRD + i: k for k, l in KINDS3.items() for i in l})
 BOARD |= {THIRD + i for i in (3, 12, 23, 24, 44, 47, 52, 54, 58, 59, 68, 71, 84, 91, 92)}
 GREEN |= {THIRD + i for i in (0, 2, 4, 5, 6, 15, 22, 25, 37, 38, 39, 45, 46, 48, 49, 53, 57, 61)}
 RANK = ['service', 'living_street', 'residential', 'unclassified', 'tertiary', 'secondary', 'primary', 'round']
+# Plaça del General Prim, read one by one in the panoramas: x, z, kind, foot of the lowest head, where its front for cars (or its only lamp) looks
+PRIM = [(-301.35, 364.1, 'cwa', 2.5, (-.23, .97)), (-338.35, 352.95, 'a', 1.9, (.72, .69)), (-327.78, 323.82, 'wa', 1.77, (-.92, -.39))]
 NO_PICTURES = [(1148.7, -213.4)]            # on the map, where no panorama was taken
 
 roads = json.load(open(ROADS))
@@ -110,6 +112,10 @@ for i in sorted(high):
         arm['board'] = 1
     posts[j]['arms'].append(arm)
 
+for n, (x, z, k, low_, look) in enumerate(PRIM):        # in place of what the detectors found there
+    for j in [j for j, p in posts.items() if math.dist((x, z), p['p']) < 4 and not p['arms']]:
+        del posts[j]
+    posts[9000 + n] = {'p': [x, z], 'k': k, 'low': low_, 'arms': [], 'way': (-look[0], -look[1])}
 for x, z in NO_PICTURES:
     lane = lane_near(x, z, 12)
     u = lane[3]
@@ -117,7 +123,9 @@ for x, z in NO_PICTURES:
 
 # Where they look, read on the sheets of signals_sides.py: turned by k quarters from the rule of that time, in signals_sides.json
 sides, sheet = json.load(open('local/signals/review_sides.json')), json.load(open('local/signals/signals_sides.json'))['posts']
-for p in posts.values():
+for j, p in posts.items():
+    if j >= 9000:        # PRIM has its own
+        continue
     far, n = min((math.dist(p['p'], q['p']), n) for n, q in enumerate(sheet))
     if far < 0.3:
         side = lambda what, rule: sheet[n]['yaw'] + sides[what].get(str(n), rule) * math.pi / 2

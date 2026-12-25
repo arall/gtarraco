@@ -29,8 +29,8 @@ soft = lambda pts: smooth(pts, 2)
 
 # ---------------------------------------------------------------- the open space between the houses
 done = unary_union([Polygon(p[0], p[1:]).buffer(0) for p in json.load(open('public/city/rambla.json'))['outline']])
-LAST = E.at(57.5, 12), E.at(60.6, -16)        # the edge of the square
-before = Polygon([*LAST, E.at(30, -40), A.at(-10, -40), A.at(-10, 40), E.at(30, 40)])
+EDGE = [E.at(51.1, 9), (-318.8, 322), (-317.5, 327), (-314, 332.5), (-311, 336), (-305.3, 341.5)]        # here prim_ground.py goes on: no end
+before = Polygon([*EDGE, E.at(30, -40), A.at(-10, -40), A.at(-10, 40), E.at(30, 40), E.at(30, 9)])
 reach = unary_union([A.rect(4, -7, 72, 8), B.rect(-3, -7, 73, 8), C.rect(-3, -9, 60, 10), E.rect(-4, -12, 62, 10), F.rect(-22, -9, 36, 9), F.rect(34, -7.3, 60, 12), *[m.rect(-2, -7, FAR, 7) for m in MOUTHS]]).intersection(before)
 # number 37 and the wall with a gate before an empty plot: the plan has no front there
 reach = reach.difference(unary_union([C.rect(36, 7.9, 42.3, 14), E.rect(15.6, 7.2, 27.2, 14)]))
@@ -39,8 +39,7 @@ free = unary_union([p for p in polygons(reach.difference(houses()).difference(do
 outline = free.buffer(.7, join_style='mitre').intersection(reach).difference(done).buffer(0)
 outline = max(polygons(outline), key=lambda p: p.area)
 plan = Plan(outline)
-d = np.subtract(LAST[1], LAST[0]) / np.hypot(*np.subtract(LAST[1], LAST[0]))
-ends = [[*np.mean(LAST, axis=0), *((d[1], -d[0]) if (np.array([d[1], -d[0]]) @ E.d) < 0 else (-d[1], d[0])), 17], E.end(54, 10, 0, -1, 6), *[m.end(FAR, 0, -1, 0, 6) for m in MOUTHS]]
+ends = [*[m.end(FAR, 0, -1, 0, 6) for m in MOUTHS]]
 
 # ---------------------------------------------------------------- pavements: the kerb lines down the street, round into the streets it crosses
 A_L = [(4, -2.7), (20, -2.72), (35, -2.72), (50, -2.62), (60, -2.52), (66, -2.45)]
@@ -139,7 +138,6 @@ m.arrow(33.6, -2.9, 0, 4.7); m.arrow(33.9, .15, 5, 4.7)
 m.line('white', 41.4, -4.1, 41.4, 1.7, .34); m.dots(43, -3.9, 43, 2.4, 1.05); m.dots(45.65, -4.1, 45.65, 2.3, 1.05)
 m.line('yellow', 3.3, 2.55, 13, 2.45, .2, 1.05, .45); m.line('yellow', 13, 2.35, 13, 4.1, .14); m.zigzag('yellow', 3.3, 13, 1.95, 3.1, 4.3, .09)
 m.line('blue', 13.3, 2.35, 42.4, 1.6, .1, 1, .97); m.line('blue', 13.3, 2.35, 13.3, 3.3, .1); m.line('blue', 42.4, 1.6, 42.4, 3.4, .1); chair(m, 'blue', 14.4, 3.45)
-m.dots(51.9, 7.7, 56.2, 7, 1.25)
 put(E, m)
 m = Marks()
 m.line('blue', -14.4, -4.6, -14.4, -6.3, .1); m.line('blue', -14.2, -4.55, -3.7, -2.55, .1, 1, .97); m.line('blue', -3.2, -2.5, 16.8, -2.38, .1, 1, .97)
@@ -168,6 +166,7 @@ for street, spots in ((A, [(65.5, -2.15, .9, .42), (65.6, 3.8, 1, .42)]), (B, [(
     for q in spots:
         plan.lay('drain', street.rect(q[0] - q[2] / 2, q[1] - q[3] / 2, q[0] + q[2] / 2, q[1] + q[3] / 2).intersection(road), 0, street, q[:2])
 plan.lay('patch', A.rect(20.5, -.8, 21.7, 1.9).difference(A.shape(Point(20.9, -1).buffer(.36))).intersection(road), 0, A)
+plan.lay('patch', LineString([(-306.2, 321.6), (-316.2, 337.2)]).buffer(.16, cap_style='flat').intersection(road), 0, E)        # runs on over the square
 plan.lay('patch', A.poly([(38.9, 1.75), (40.8, -.1), (42.6, .2), (42.6, 1.75)]), 0, A)
 plan.lay('patch', B.poly([(32.6, -2.2), (33.4, -2.5), (38.6, .6), (38.2, 1.2)]), 0, B)
 

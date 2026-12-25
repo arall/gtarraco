@@ -66,6 +66,7 @@ export class Signals {
     const hang = !both ? 0 : same ? 0.17 : back ? 0 : 0.24 * Math.sign(side);
     if (cars) { this.head(out, base, turn, both ? -hang : 0.24, post.low, { clock, board: /o/.test(post.k), ahead: back ? 0.14 : 0 }); this.head(out, base, turn, 0, 1.15, { clock, size: 0.42, ahead: 0.1 }); }
     if (foot) this.head(out, base, walk, hang, post.low - (cars ? 0.2 : 0), { clock: cross, walk: true, count: /n/.test(post.k), ahead: lone || (cars && !back) ? 0 : 0.14 });
+    if (/a/.test(post.k)) this.head(out, base, foot && !cars ? walk : turn, cars ? hang : 0, post.low + (foot ? (cars ? 0.35 : 0.56) : 0), { clock, amber: true, ahead: cars ? 0 : 0.14 });   // over the light for people, where there is one
     if (bikes) this.head(out, base, walk, foot || cars ? 0.26 : 0, post.low, { clock: cross, walk: true, plain: true, ahead: lone || foot || cars ? 0 : 0.14 });
     for (const a of post.arms || []) {
       const dx = a.p[0] - x, dz = a.p[1] - z, l = Math.hypot(dx, dz), h = a.low + 0.62, at = (f, v) => new THREE.Vector3(dx * f, v, dz * f), bend = Math.min(1.5, l * 0.4) / l;
@@ -75,10 +76,11 @@ export class Signals {
   }
 
   /** One row of lights with its foot at height y, `aside` metres to its own left as one looks at it. */
-  head(out, base, yaw, aside, y, { clock, walk, plain, count, board, big, size = 1, ahead = 0 }) {
+  head(out, base, yaw, aside, y, { clock, amber, walk, plain, count, board, big, size = 1, ahead = 0 }) {
     const at = base.clone().multiply(new THREE.Matrix4().makeRotationY(yaw)).multiply(new THREE.Matrix4().makeTranslation(aside, y, ahead)).multiply(new THREE.Matrix4().makeScale(size, size, size)), solid = [];
     const lamp = (kind, what, px, py, pz, sx, sy = sx) => out[kind].push({ ...what, clock, at: at.clone().multiply(new THREE.Matrix4().compose(new THREE.Vector3(px, py, pz), new THREE.Quaternion(), new THREE.Vector3(sx, sy, 1))) });
-    if (walk) {
+    if (amber) { solid.push(box(0.27, 0.27, 0.17, 0, 0.135, 0, BODY), hood(0.112, 0, 0.135, 0.086, BODY)); lamp('disc', { amber }, 0, 0.135, 0.09, 0.1); }
+    else if (walk) {
       const cells = count ? 3 : 2; solid.push(box(0.27, cells * 0.27, 0.17, 0, cells * 0.135, 0, BODY));
       for (let i = 0; i < cells; i++) {
         const cy = (cells - i - 0.5) * 0.27; solid.push(box(0.22, 0.22, 0.004, 0, cy, 0.087, BLACK), box(0.26, 0.012, 0.13, 0, cy + 0.128, 0.15, BODY));
@@ -104,7 +106,8 @@ export class Signals {
         const colours = m.instanceColor.array;
         list.forEach((l, i) => {
           let c;
-          if (l.car !== undefined) { const p = 2 - phase(this.time, ...l.clock); c = (l.car === p ? ON : OFF)[l.car]; }
+          if (l.amber) c = (blink ? ON : OFF)[1];
+          else if (l.car !== undefined) { const p = 2 - phase(this.time, ...l.clock); c = (l.car === p ? ON : OFF)[l.car]; }
           else {
             const [p, left] = walkPhase(this.time, ...l.clock);
             if (l.digit) { const n = Math.min(99, Math.ceil(left)), d = Math.floor(n / l.digit) % 10; c = (l.digit === 1 || n > 9) && DIGITS[d].includes(l.bar) ? ON[p === 2 ? 0 : 2] : DARK; }

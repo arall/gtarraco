@@ -1,0 +1,255 @@
+{
+ "wall": "c3229424CF5532G_6",
+ "note": "Concave ochre front on the square, one of five facets; tiled eaves, strings and parapet run through. Blank wall beside the tall house, cable boxes.",
+ "sections": [
+  {
+   "x0": 0,
+   "x1": 2.02,
+   "top": 9.53,
+   "low": -2.6,
+   "skin": {
+    "m": "stucco_smooth",
+    "t": [
+     210,
+     175,
+     136
+    ],
+    "wear": 0.3
+   },
+   "bands": [
+    {
+     "x0": 0,
+     "x1": 1.53,
+     "h0": -2.6,
+     "h1": 1.46,
+     "skin": {
+      "m": "stucco_old",
+      "t": [
+       206,
+       192,
+       166
+      ],
+      "wear": 0.4
+     },
+     "out": 0.03
+    },
+    {
+     "x0": 0,
+     "x1": 0.07,
+     "h0": 1.46,
+     "h1": 8.16,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       224,
+       216,
+       200
+      ],
+      "wear": 0.35
+     },
+     "out": 0.01
+    }
+   ],
+   "trims": [
+    {
+     "type": "cornice",
+     "x0": 0,
+     "x1": 2.02,
+     "h0": 8.14,
+     "h1": 8.41,
+     "out": 0.24,
+     "skin": {
+      "m": "roof_tile",
+      "t": [
+       200,
+       180,
+       150
+      ],
+      "wear": 0.3
+     },
+     "style": "eaves_tile"
+    },
+    {
+     "type": "string",
+     "x0": 0,
+     "x1": 2.02,
+     "h0": 4.99,
+     "h1": 5.13,
+     "out": 0.05,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       224,
+       216,
+       200
+      ],
+      "wear": 0.35
+     },
+     "style": "plain"
+    },
+    {
+     "type": "string",
+     "x0": 0,
+     "x1": 1.53,
+     "h0": 3.06,
+     "h1": 3.2,
+     "out": 0.04,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       224,
+       216,
+       200
+      ],
+      "wear": 0.35
+     },
+     "style": "plain"
+    }
+   ],
+   "windows": [],
+   "balconies": [],
+   "ground": [
+    {
+     "kind": "hole",
+     "gap": true,
+     "bare": true,
+     "x0": 1.8,
+     "x1": 2.02,
+     "h0": 0.92,
+     "h1": 4.44,
+     "head": "flat",
+     "depth": 0.02
+    }
+   ],
+   "extras": [
+    {
+     "type": "cables",
+     "x0": 0,
+     "x1": 2.02,
+     "h0": 4.84,
+     "h1": 4.95,
+     "out": 0.06,
+     "skin": {
+      "m": "plain",
+      "t": [
+       50,
+       46,
+       42
+      ]
+     }
+    },
+    {
+     "type": "ac",
+     "x0": 0.55,
+     "x1": 0.8,
+     "h0": 4.41,
+     "h1": 4.81,
+     "out": 0.12,
+     "style": "plain",
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       196,
+       192,
+       180
+      ]
+     }
+    },
+    {
+     "type": "ac",
+     "x0": 0.3,
+     "x1": 0.52,
+     "h0": 4.5,
+     "h1": 4.85,
+     "out": 0.1,
+     "style": "plain",
+     "skin": {
+      "m": "plain",
+      "t": [
+       50,
+       46,
+       42
+      ]
+     }
+    },
+    {
+     "type": "bar",
+     "line": [
+      [
+       0.34,
+       4.5,
+       0.05
+      ],
+      [
+       0.28,
+       4.16,
+       0.07
+      ],
+      [
+       0.36,
+       3.9,
+       0.06
+      ],
+      [
+       0.42,
+       4.21,
+       0.07
+      ],
+      [
+       0.4,
+       4.5,
+       0.05
+      ]
+     ],
+     "w": 0.016,
+     "d": 0.016,
+     "style": "square",
+     "skin": {
+      "m": "plain",
+      "t": [
+       50,
+       46,
+       42
+      ]
+     }
+    },
+    {
+     "type": "bar",
+     "line": [
+      [
+       0.46,
+       4.5,
+       0.05
+      ],
+      [
+       0.52,
+       4.26,
+       0.06
+      ],
+      [
+       0.44,
+       4.01,
+       0.06
+      ],
+      [
+       0.38,
+       4.5,
+       0.05
+      ]
+     ],
+     "w": 0.016,
+     "d": 0.016,
+     "style": "square",
+     "skin": {
+      "m": "plain",
+      "t": [
+       50,
+       46,
+       42
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

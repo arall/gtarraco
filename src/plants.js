@@ -125,6 +125,47 @@ const KINDS = {
   begonia: (l) => l.bush(0.42, 0.42, 260, 0.075, 0.055, [[96, 112, 62], [122, 92, 66], [84, 100, 56]], { box: 0.7, foot: 0, wild: 0.6, flowers: [[214, 46, 36], 300, 0.062] }),
   /** Box clipped to a ball, on the stem of a planter */
   ball: (l) => l.bush(0.46, 0.9, 1300, 0.05, 0.032, [[58, 84, 48], [74, 100, 58], [48, 70, 42], [92, 116, 66]], { wild: 0.25, foot: 0 }),
+  /** Blue oat grass, a dense tuft; last for the same reason */
+  blue: (l) => l.tuft(170, 0.72, 0.012, 0.95, 0.9, [84, 104, 100], [140, 160, 156], { spread: 0.16, rare: [176, 164, 122], share: 0.12 }),
+  /** Crown of a dwarf fan palm, one metre about its heart: single fans on their stalks, with air between them */
+  fanpalm(l) {
+    const n = 34, fingers = l.fine ? 15 : 6, stalk = lin([104, 116, 66]);
+    for (let i = 0; i < n; i++) {
+      const q = (i + 0.5) / n, yaw = i * 2.39996 + 0.5 * l.rnd(), a = 1.35 - 2 * q + 0.25 * (l.rnd() - 0.5), out = [Math.cos(yaw) * Math.cos(a), Math.sin(a), Math.sin(yaw) * Math.cos(a)], side = [-Math.sin(yaw), 0, Math.cos(yaw)], up = [-Math.cos(yaw) * Math.sin(a), Math.cos(a), -Math.sin(yaw) * Math.sin(a)];
+      const reach = 0.4 + 0.16 * l.rnd(), size = 0.42 + 0.12 * l.rnd(), old = q > 0.93, tone = lin(old ? [146, 122, 78] : [[82, 106, 58], [98, 122, 64], [66, 90, 52]][i % 3]).map((v) => v * (0.62 + 0.5 * (1 - q)) * (0.85 + 0.3 * l.rnd())), at = (r, t, h) => out.map((v, k) => v * (reach + r) + side[k] * t + up[k] * h), nor = out.map((v, k) => v * 0.5 + up[k] * 0.5 + (k === 1 ? 0.6 : 0));
+      l.face([[0, 0, 0], at(0, 0.012, 0), at(0, -0.012, 0)], nor, stalk);
+      for (let j = 0; j < fingers; j++) {
+        const b = (j + 0.5) / fingers * 3.9 - 1.95, w = 1.95 / fingers, long = size * (0.95 - 0.1 * (b / 1.95) ** 2 + 0.1 * l.rnd()), P = (r, c, h) => at(Math.cos(c) * r, Math.sin(c) * r, h - 0.05 * Math.abs(b)), tip = P(long, b, -0.22 * long * (0.5 + l.rnd())), dark = tone.map((v) => v * 0.68);
+        l.face([[...at(0, 0, 0)], P(long * 0.62, b - w, 0), P(long * 0.66, b, 0.02)], nor, dark); l.face([[...at(0, 0, 0)], P(long * 0.66, b, 0.02), P(long * 0.62, b + w, 0)], nor, tone);
+        l.face([P(long * 0.62, b - w, 0), tip, P(long * 0.66, b, 0.02)], nor, dark); l.face([P(long * 0.66, b, 0.02), tip, P(long * 0.62, b + w, 0)], nor, tone);
+      }
+    }
+  },
+  /** Slim Italian cypress without its stem: 6.6 m high, 1.9 m wide, of close upright sprays */
+  spire(l) {
+    const H = 6.6, R = 0.95, wide = (t) => R * (t < 0.3 ? 0.4 + 0.6 * Math.sin(t / 0.3 * Math.PI / 2) : (1 - ((t - 0.3) / 0.7) ** 2.3) ** 0.85), fold = (a, t) => 1 + 0.07 * Math.sin(a * 5 + t * 4) + 0.05 * Math.sin(a * 9 - t * 13), nu = l.fine ? 14 : 8, nv = l.fine ? 14 : 8, heart = lin([26, 38, 28]).map((v) => v * 0.55), tones = [[46, 70, 48], [58, 84, 54], [38, 60, 44], [78, 104, 64]].map(lin);
+    const spot = (a, t, f) => { const r = wide(t) * fold(a, t) * f; return [Math.cos(a) * r, t * H, Math.sin(a) * r]; };
+    for (let i = 0; i < nu; i++) for (let j = 0; j < nv; j++) { const [a, b] = [i / nu * 2 * Math.PI, (i + 1) / nu * 2 * Math.PI], [t, u] = [j / nv, (j + 1) / nv], q = [spot(a, t, 0.86), spot(b, t, 0.86), spot(b, u, 0.86), spot(a, u, 0.86)], n = [Math.cos(a), 0.2, Math.sin(a)]; l.face([q[0], q[1], q[2]], n, heart); l.face([q[0], q[2], q[3]], n, heart); }
+    const count = l.fine ? 6500 : 800, grow = l.fine ? 1 : 2.2;
+    for (let i = 0; i < count; i++) {
+      const t = 0.985 * ((i + l.rnd()) / count) ** 1.12, a = i * 2.39996 + l.rnd(), f = 0.84 + 0.2 * l.rnd(), p = spot(a, t, f), c = Math.cos(a), s = Math.sin(a), long = (0.2 + 0.18 * l.rnd()) * grow, w = (0.02 + 0.016 * l.rnd()) * grow, e = 0.12 + 0.2 * l.rnd(), at = (h, o) => [p[0] + c * e * h - s * o, p[1] + h, p[2] + s * e * h + c * o];
+      const tone = tones[Math.floor(4 * l.rnd() ** 1.6)].map((v) => v * (0.45 + 0.75 * (f - 0.84) / 0.2) * (0.85 + 0.35 * l.rnd()) * (0.9 + 2.2 * (fold(a, t) - 1))), n = [c + 0.5 * (l.rnd() - 0.5), 0.35, s + 0.5 * (l.rnd() - 0.5)];
+      l.face([at(-long * 0.3, 0), at(long * 0.25, w), at(long, 0)], n, tone); l.face([at(-long * 0.3, 0), at(long, 0), at(long * 0.25, -w)], n, tone.map((v) => v * 0.8));
+    }
+  },
+  /** Blue oat grass grown together, with straw-coloured stalks over it */
+  oat(l) { l.tuft(300, 1.02, 0.018, 1.15, 1.1, [40, 58, 56], [78, 102, 100], { spread: 0.34, rare: [100, 120, 104], share: 0.2 }); l.tuft(9, 1.5, 0.011, 0.45, 0.25, [120, 112, 76], [196, 172, 122], { spread: 0.2 }); },
+  /** Red fountain grass: arching leaves under pinkish plumes; nearly two metres wide */
+  plume(l) {
+    l.tuft(330, 1.25, 0.015, 1.15, 1.5, [58, 48, 36], [126, 78, 64], { spread: 0.3, rare: [98, 98, 62], share: 0.2 });
+    for (let i = 0; i < (l.fine ? 90 : 40); i++) {
+      const a = i * 2.39996, q = 0.1 + 0.85 * Math.sqrt((i + 0.5) / 90) * (0.8 + 0.3 * l.rnd()), h = 1.15 + 0.3 * l.rnd(), c = Math.cos(a), s = Math.sin(a), P = (f) => [c * Math.sin(q) * h * f, Math.cos(q) * h * f, s * Math.sin(q) * h * f], tone = lin([[172, 116, 102], [152, 94, 82], [188, 138, 122]][i % 3]).map((v) => v * (0.75 + 0.35 * l.rnd()));
+      l.blade(0, 0, a, q, h, 0.01, 0, lin([104, 82, 62]), lin([164, 118, 100]));
+      for (let j = 0; j < (l.fine ? 5 : 2); j++) l.leaf(P(0.78 + 0.05 * j * (l.fine ? 1 : 2.4)), [c + l.rnd() - 0.5, 0.6, s + l.rnd() - 0.5], l.fine ? 0.075 : 0.14, l.fine ? 0.04 : 0.07, tone);
+    }
+  },
+  /** Dark evergreen clipped square, one metre high; set close it makes a hedge */
+  laurel: (l) => l.bush(0.66, 1.05, 1300, 0.085, 0.045, [[54, 80, 46], [68, 96, 54], [44, 66, 40], [92, 120, 70]], { box: 0.9, foot: 0, wild: 0.6 }),
 };
 
 function leafMaterial() {

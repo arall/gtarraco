@@ -4,6 +4,7 @@ const KEY = 'tarragona.language', NAMES = { ca: 'Català', es: 'Español', en: '
 
 const TEXTS = {
   ca: {
+    atlasHelp: 'Arrossega per moure · Roda o pessiga per fer zoom · Esc per sortir', centerMap: 'Centra', closeMap: 'Tanca',
     language: 'Idioma', loading: 'Carregant…',
     help: 'W/↑ pedalar · S/↓ frenar · A D girar\nMaj esprintar · C càmera · R tornar al carrer\nArrossega per mirar\nF volar o aterrar (Maj pujar, Ctrl baixar)\nE baixar o pujar a la bici o a un cotxe · B cridar la bici\nG veure a Street View · N anotar un error',
     cathedral: 'Catedral', amphitheatre: 'Amfiteatre', beach: 'Platja', high: 'm d\'alçada',
@@ -15,6 +16,7 @@ const TEXTS = {
     done: '{km} km acabats: terra i cases dels dos costats', begun: '{km} km començats', not: '{km} km sense començar, de {all}', houses: '{n} cases aprovades',
   },
   es: {
+    atlasHelp: 'Arrastra para mover · Rueda o pellizca para ampliar · Esc para salir', centerMap: 'Centrar', closeMap: 'Cerrar',
     language: 'Idioma', loading: 'Cargando…',
     help: 'W/↑ pedalear · S/↓ frenar · A D girar\nMayús esprintar · C cámara · R volver a la calle\nArrastra para mirar\nF volar o aterrizar (Mayús subir, Ctrl bajar)\nE bajar o subir a la bici o a un coche · B llamar a la bici\nG ver en Street View · N anotar un error',
     cathedral: 'Catedral', amphitheatre: 'Anfiteatro', beach: 'Playa', high: 'm de altura',
@@ -26,6 +28,7 @@ const TEXTS = {
     done: '{km} km terminados: suelo y casas de los dos lados', begun: '{km} km empezados', not: '{km} km sin empezar, de {all}', houses: '{n} casas aprobadas',
   },
   en: {
+    atlasHelp: 'Drag to move · Scroll or pinch to zoom · Esc to exit', centerMap: 'Recenter', closeMap: 'Close',
     language: 'Language', loading: 'Loading…',
     help: 'W/↑ pedal · S/↓ brake · A D steer\nShift sprint · C camera · R back to the street\nDrag to look around\nF fly or land (Shift up, Ctrl down)\nE get on or off the bike, or in or out of a car · B call the bike\nG open in Street View · N report a mistake',
     cathedral: 'Cathedral', amphitheatre: 'Amphitheatre', beach: 'Beach', high: 'm high',

@@ -474,28 +474,14 @@ function film(dt) {
 }
 
 // ---------------------------------------------------------------- screen
-const map = $('#map').getContext('2d');
-const chart = document.createElement('canvas');
-{
-  chart.width = 1250; chart.height = 950;
-  const c = chart.getContext('2d');
-  c.drawImage(orto.image, 0, 0, 1250, 950);
-  c.fillStyle = '#0005'; c.fillRect(0, 0, 1250, 950);
-  c.lineCap = c.lineJoin = 'round'; c.strokeStyle = '#fff'; c.globalAlpha = 0.85;
-  for (const s of city.streets) { c.lineWidth = 1.4; c.beginPath(); s.p.forEach(([x, z], i) => c[i ? 'lineTo' : 'moveTo']((x - ground.x0) / 2, (z - ground.z0) / 2)); c.stroke(); }
-}
+import { atlas } from './atlas.js';
+const navigation = atlas(city, ground, me, keys);
 let tick = 0;
 function hud() {
   if (tick++ % 6) return;
   $('#speed span').textContent = Math.round(fly.on ? fly.y - me.y : Math.abs(me.v) * 3.6);
   $('#speed small').textContent = fly.on ? words('high') : 'km/h';
-  map.setTransform(1, 0, 0, 1, 0, 0);
-  map.fillStyle = '#23506b'; map.fillRect(0, 0, 340, 340);
-  map.translate(170, 170); map.scale(2.2, 2.2); map.rotate(me.yaw);
-  map.drawImage(chart, -(me.x - ground.x0) / 2, -(me.z - ground.z0) / 2);
-  map.setTransform(1, 0, 0, 1, 170, 170);
-  map.fillStyle = '#e8392f'; map.strokeStyle = '#fff'; map.lineWidth = 3;
-  map.beginPath(); map.moveTo(0, -14); map.lineTo(10, 11); map.lineTo(0, 5); map.lineTo(-10, 11); map.closePath(); map.fill(); map.stroke();
+  navigation.update();
   let best = 14, name = '';
   for (const s of city.streets) for (let i = 0; i + 1 < s.p.length; i++) {
     const [ax, az] = s.p[i], dx = s.p[i + 1][0] - ax, dz = s.p[i + 1][1] - az;
@@ -622,7 +608,7 @@ let last = performance.now();
 renderer.setAnimationLoop((now) => {
   const dt = Math.min(0.05, (now - last) / 1000);
   last = now;
-  frame(dt);
+  if (!navigation.open) frame(dt);
 });
 loaded();
 $('#loading').classList.add('gone');

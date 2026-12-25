@@ -41,8 +41,10 @@ canvas#view { position: fixed; inset: 0; width: 100%; height: 100%; display: blo
 <div id="places"></div>
 <div id="help" class="pill" data-t="help"></div>
 <div id="note" class="pill"></div>
-<canvas id="map" width="340" height="340"></canvas>
-<div id="street" class="pill"></div>
+<canvas id="map" width="340" height="340" role="button" tabindex="0"></canvas>
+<div id="location" class="pill"><strong id="district"></strong><div id="street"></div></div>
+<div id="nearby" class="pill"></div>
+<dialog id="atlas"><canvas></canvas><nav><button data-t="closeMap"></button><button data-t="centerMap"></button><button>+</button><button>−</button></nav><aside data-t="atlasHelp"></aside></dialog>
 <div id="speed" class="pill"><span>0</span> <small>km/h</small></div>
 <div id="credit">© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · <span data-t="terrain"></span>: CC BY 4.0 <a href="https://www.scne.es/">scne.es</a> · LiDAR Territorial: CC BY 4.0 <a href="https://www.icgc.cat/">ICGC</a> · <span data-t="vehicles"></span>: <a href="https://www.dgt.es/">DGT</a>, CC BY 4.0 · <span data-t="population"></span>: <a href="https://www.idescat.cat/">Idescat</a></div>
 <div id="loading"><b>GTArraco</b><div id="bar"><i></i></div><span data-t="loading">Carregant…</span></div>

@@ -8,3 +8,6 @@
 - `src/paving.js` lays the plainer version of a stretch when the eye comes within 700 m, a few milliseconds a frame. Within 295 m it is finished at once, for the old terrain has a hole there.
 - The cathedral (`src/landmarks/cathedral_worker.js`) and the surveyed trees (`src/trees_worker.js`) are made in workers. A part that asks for heights of the ground stays in the main thread: landmarks change `ground.at` and `ground.top` by wrapping them, and functions cannot be sent to a worker.
 - `src/shaders.js` has the shaders compiled while the town is built.
+- Buildings: `src/buildings.js` decides in the main thread (ground, fronts, blocks, porches) and writes a list of jobs; `src/shells.js` makes walls, roofs and terraces of it in a worker. What is added there must be plain data: no functions, no `ground`.
+- `src/clearing_worker.js` draws the picture of where the old ground goes, in pages of 51 m; only places with a surveyed street have one. Sixteen pages make a layer: a graphics card need not take more than 256 layers, and the town has some 700 pages. `paving.userData.ready` tells when it is there, and nothing may be shown before.
+- `ground.top` looks only at the stretches near a place. Ask for it by the ten thousand only where it is needed (`plan` in `src/atlas.js` does so near the sea).

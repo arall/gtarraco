@@ -40,7 +40,8 @@ function plan(city, ground) {
   c.translate(-x0,-z0);
   c.fillStyle = '#87c7dc';
   for (let z=z0; z<z0+sheet.height; z+=step) for (let x=x0; x<x0+sheet.width; x+=step)
-    if (ground.top(x,z)<0) c.fillRect(x,z,step,step);
+    // Nothing that lies on the terrain is 3 m lower than it: only near the sea is the exact height asked for.
+    if (ground.h[Math.round((z-z0)/step)*nx+Math.round((x-x0)/step)]<3 && ground.top(x,z)<0) c.fillRect(x,z,step,step);
   c.fillStyle = '#c9c4ba';
   for (const b of city.buildings) {
     c.beginPath();

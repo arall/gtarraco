@@ -16,10 +16,10 @@ const median = (list) => { // of [value, weight]
 };
 
 /** One house: where its walls end (`top`), and what `finish` puts on them. */
-class House {
+export class House {
   constructor(b, told, colours = []) {
     const plan = ringOf(b.r[0]), [ox, oz] = plan[0], v = ringOf(told.v).map(([x, z]) => [ox + x / 100, oz + z / 100]);
-    Object.assign(this, { b, plan, v, eaves: told.e });
+    Object.assign(this, { b, plan, v, data: told, colours, eaves: [...told.e] });
     this.faces = told.f.map(({ k, p, r, q }, i) => {
       const rings = r.map((c, i) => {
         const turned = area(c.map((n) => v[n])) > 0 === (i > 0), up = q?.[i] || c.map(() => 0), n = c.length;
@@ -30,7 +30,7 @@ class House {
       const seen = colours[i] || null, kind = seen?.[0];
       // What the photograph shows clearly goes before the guess of the laser.
       const clay = k === 't' ? kind !== 'm' && kind !== 'g' && kind !== 'p' : k === 's' && kind === 't';
-      return { k, seen, clay, tint: seen ? albedo(seen) : undefined, p: [p[0] - p[1] * ox - p[2] * oz, p[1], p[2]], rings, size, y: new Map(), tiles: (x, z) => [z * g[0] - x * g[1], Math.max(-4, (x * g[0] + z * g[1]) * long - low)] };
+      return { k, seen, clay, tint: seen ? albedo(seen) : undefined, p: [p[0] - p[1] * ox - p[2] * oz, p[1], p[2]], rings, size, y: new Map(), lay: { g, long, low } };
     });
     this.heights();
     const edges = new Map();
@@ -84,7 +84,10 @@ class House {
   }
 
   /** How high the wall reaches over the end `n` of a side. */
-  over({ f, up }, n) { return f.y.get(n) + (f.k === 'o' ? up || OPEN : f.k === 'f' ? Math.max(up, KERB) : 0); }
+  over({ f, up }, n) {
+    if (this.flush) return f.y.get(n) + (f.k === 'o' ? OPEN : f.k === 'f' ? KERB : 0);   // nothing of it above the described front
+    return f.y.get(n) + (f.k === 'o' ? up || OPEN : f.k === 'f' ? Math.max(up, KERB) : 0);
+  }
 
   /** The height at which the wall under each edge ends: that of its lowest wide part. What stands higher is added by `finish`. */
   end() {
@@ -135,11 +138,20 @@ class House {
     }
     this.heights(); this.end();
     plan.forEach((_, i) => { if (told[i]) this.eaves[i] = 0; });
-    this.over = ({ f }, n) => f.y.get(n) + (f.k === 'o' ? OPEN : f.k === 'f' ? KERB : 0);   // nothing of it above the front
+    this.flush = true;
   }
 
-  /** Roof, parapets, and the walls above the ends of the lower ones. `blank(a, e, [ya, ye], [Ya, Ye])` makes a bare wall. */
-  finish({ blank, rim, clay, terraces, ground, tone, seed, year, bare, street, frontOf }) {
+  /** What a worker needs to have the same house again: see `again`. */
+  plainly() { return { r: this.plan.flat(), f: this.b.f[0], data: this.data, colours: this.colours, p: this.faces.map((f) => f.p), pins: this.pins, told: this.told, eaves: this.eaves, flush: this.flush }; }
+  static again({ r, f, data, colours, p, pins, told, eaves, flush }) {
+    const h = new House({ r: [r], f: [f] }, data, colours);
+    h.faces.forEach((q, i) => { q.p = p[i]; }); Object.assign(h, { pins, told, eaves, flush }); h.heights();
+    return h;
+  }
+
+  /** Roof, parapets, and the walls above the ends of the lower ones. `blank(a, e, [ya, ye], [Ya, Ye])` makes a bare wall.
+   *  `fronts`: for every side of every wall the height its front reaches; `buried`: for open faces the ground there. */
+  finish({ blank, rim, clay, terraces, buried, tone, seed, year, bare, street, fronts }) {
     const { v, plan } = this, out = plan.map((_, i) => {
       const a = plan[i], e = plan[(i + 1) % plan.length], l = Math.hypot(e[0] - a[0], e[1] - a[1]) || 1, n = [(e[1] - a[1]) / l, -(e[0] - a[0]) / l], main = this.walls[i].reduce((m, q) => (!m || q.len > m.len ? q : m), null);
       if (!main || main.f.k === 'o' || main.f.k === 'f' || this.eaves[i] < 0) return 0;
@@ -150,16 +162,16 @@ class House {
     const ends = spread(plan, out);
     this.walls.forEach((sides, i) => {
       const a = plan[i], e = plan[(i + 1) % plan.length], l = Math.hypot(e[0] - a[0], e[1] - a[1]) || 1, n = [(e[1] - a[1]) / l, -(e[0] - a[0]) / l];
-      for (const q of sides) {
-        const A = v[q.a], E = v[q.e], y = [q.f.y.get(q.a), q.f.y.get(q.e)], top = [this.over(q, q.a), this.over(q, q.e)], from = frontOf(i, (A[0] + E[0]) / 2, (A[1] + E[1]) / 2);
+      sides.forEach((q, side) => {
+        const A = v[q.a], E = v[q.e], y = [q.f.y.get(q.a), q.f.y.get(q.e)], top = [this.over(q, q.a), this.over(q, q.e)], from = fronts[i][side];
         blank(A, E, [from, from], top);
         if (q.f.k === 'f' && !this.told?.[i]) rim(A, E, y[0], Math.max(...top));
-        if (q.f.k === 'o') { rim(A, E, Math.min(...y) - 0.5, Math.max(from, ...top)); continue; }
-        if (q.f.k === 'f' || out[i] < 0.04) continue;
+        if (q.f.k === 'o') { rim(A, E, Math.min(...y) - 0.5, Math.max(from, ...top)); return; }
+        if (q.f.k === 'f' || out[i] < 0.04) return;
         const far = (p) => (Math.hypot(p[0] - a[0], p[1] - a[1]) < 0.02 ? ends[i] : Math.hypot(p[0] - e[0], p[1] - e[1]) < 0.02 ? ends[(i + 1) % plan.length] : [p[0] + n[0] * out[i], p[1] + n[1] * out[i]]);
         const C = far(A), D = far(E), rise = (p, s, h) => h + q.f.p[1] * (p[0] - s[0]) + q.f.p[2] * (p[1] - s[1]);
         clay.eave(q.f, [C, D, E, A], [rise(C, A, y[0]), rise(D, E, y[1]), y[1], y[0]], n, tone, SLAB, q.f.tint);
-      }
+      });
     });
     for (const q of this.steps) {
       if (q.f.k === 'o') continue;
@@ -182,7 +194,7 @@ class House {
       if (f.seen?.[5]) for (const [x, z, long, wide, turn] of f.seen[5]) terraces.skylight(x, this.plane(f, x, z), z, long, wide, turn, f.p);
       if (f.clay) { clay.face(f, f.rings.map(({ c }) => c.map((i) => [v[i][0], f.y.get(i), v[i][1]])), tone, f.tint); continue; }
       const y = this.middle(f);
-      if (f.k === 'o' && y < Math.max(...rings[0].map((p) => ground.at(...p))) + 0.03) continue;
+      if (f.k === 'o' && y < buried[this.faces.indexOf(f)] + 0.03) continue;
       const high = f.k === 's' || f.k === 't' ? new Map(f.rings.flatMap(({ c }) => c.map((i) => [`${v[i]}`, f.y.get(i)]))) : null;
       terraces.add(rings, y, { seen: f.seen, seed: seed + 64 * ++n, year, street, told: this.told ? plan.map((p, i) => [p, plan[(i + 1) % plan.length]]).filter((_, i) => this.told[i]) : [], bare: bare || f.k !== 'f', heads: false, slope: high && { high, normal: new THREE.Vector3(-f.p[1], 1, -f.p[2]).normalize().toArray() } });
     }
@@ -196,7 +208,7 @@ export class Measured {
   of(b) {
     const told = this.roofs[b.id], ring = b.r[0];
     if (!told || b.r.length > 1 || b.yard || told.o[0] !== ring.length / 2 || Math.abs(ring.reduce((s, c) => s + c, 0) * 100 - told.o[1]) > 2) return null;
-    const house = new House(b, { ...told, e: [...told.e] }, this.colours?.faces(b.id, told));
+    const house = new House(b, told, this.colours?.faces(b.id, told));
     if (house.odd || house.roof === null || house.open > 0.7 || house.roof - b.m < 1.8) return null;
     this.used++;
     return house;

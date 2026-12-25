@@ -1,4 +1,5 @@
 import { shed, shedTexture } from './lean.js';
+import { ACROSS, PAGE, RIMMED, SHEET, drawClearing, sizeOf } from './clearing.js';
 import * as THREE from 'three';
 import { NOISE } from './ground.js';
 import { stack } from './surfaces.js';
@@ -43,7 +44,15 @@ function levels(data, ground, step) {
   const sides = slopes.map(([x, z]) => x * slopes[0][2] + z * slopes[0][3]), middle = (sides[0] + sides[1]) / 2;
   const fall = (x, z) => { if (!slopes.length) return 0; const [sx, sz, dx, dz, wide, deep] = slopes[x * slopes[0][2] + z * slopes[0][3] < middle ? 0 : 1]; return deep * Math.min(1, Math.max(0, ((x - sx) * dx + (z - sz) * dz) / wide)); };
   /** Metres from the nearest end of the survey. */
-  const way = (x, z) => { let f = 99; for (const [ex, ez, dx, dz, half = 999] of ends) { const v = (x - ex) * dx + (z - ez) * dz; if (v > -2.5 && Math.abs((x - ex) * dz - (z - ez) * dx) < half) f = Math.min(f, v); } return f; };
+  const E = Float64Array.from(ends.flatMap(([ex, ez, dx, dz, half = 999]) => [ex, ez, dx, dz, half]));   // asked for by the hundred thousand
+  const way = (x, z) => {
+    let f = 99;
+    for (let i = 0; i < E.length; i += 5) {
+      const u = x - E[i], w = z - E[i + 1], v = u * E[i + 2] + w * E[i + 3];
+      if (v > -2.5 && v < f && Math.abs(u * E[i + 3] - w * E[i + 2]) < E[i + 4]) f = v;
+    }
+    return f;
+  };
   const end = (x, z) => ease((way(x, z) - blend) / FADE);
   const dropped = (x, z, h) => {
     if (h < 0.05 || h > 0.2) return h;
@@ -150,7 +159,12 @@ function* layAreas(mould, { data, ground, level, follow }, list, far) {
   // Of one tile only what reaches into it is cut up.
   const [tx, tz] = mould.only ? mould.only.split(',').map((v) => v * TILE) : [], mine = (polys) => (mould.only ? polys.filter((q) => q.some((v) => v[0] >= tx) && q.some((v) => v[0] <= tx + TILE) && q.some((v) => v[1] >= tz) && q.some((v) => v[1] <= tz + TILE)) : polys);
   // Corners belong to several pieces.
-  const known = new Map(), once = (x, z, h, make) => { const key = `${x},${z},${h}`; let v = known.get(key); if (!v) known.set(key, v = make(x, z, h)); return v; };
+  const known = new Map(), once = (x, z, h, make) => {
+    let row = known.get(x); if (!row) known.set(x, row = new Map());
+    let list = row.get(z); if (!list) row.set(z, list = []);
+    for (let i = 0; i < list.length; i += 2) if (list[i] === h) return list[i + 1];
+    const v = make(x, z, h); list.push(h, v); return v;
+  };
   const up = (x, z, h) => {
     const e = 0.12, w = 2.5, g = (dx, dz) => (ground.at(x + dx * w, z + dz * w) - ground.at(x - dx * w, z - dz * w)) / w / 2 + (level.area(x + dx * e, z + dz * e, h) - level.area(x - dx * e, z - dz * e, h)) / e / 2;
     const nx = -g(1, 0), nz = -g(0, 1), l = Math.hypot(nx, 1, nz);
@@ -653,36 +667,39 @@ function standing({ data, level, kerbs, pieces }) {
     for (let k = 0; k < 4; k++) { const p = k & 1, q = k >> 1, w = (p ? a : 1 - a) * (q ? b : 1 - b), l = liftAt(i + p, j + q); if (l > -5) { sum += l * w; all += w; } }
     return all > 0.4 ? sum / all : null;
   };
-  return { height, local, world, inside: (x, z) => height(x, z) !== null };
+  // Beyond these four corners `height` is null.
+  const ends = [[u0, v0], [u0 + nu * CELL, v0], [u0 + nu * CELL, v0 + nv * CELL], [u0, v0 + nv * CELL]].map((q) => world(...q)), bounds = [0, 1].flatMap((i) => [Math.min(...ends.map((q) => q[i])) - 0.5, Math.max(...ends.map((q) => q[i])) + 0.5]);
+  return { height, local, world, bounds, inside: (x, z) => height(x, z) !== null };
 }
 
-/** One picture of where the old ground goes: red for all that stood on it, green for the terrain, which stays a little longer at the ends. */
+const drawBeside = (list, size) => new Promise((done) => {
+  const here = (e) => { console.error('clearing worker', e?.message); done(drawClearing(list, size)); };
+  try {
+    const w = new Worker(new URL('./clearing_worker.js', import.meta.url), { type: 'module' });
+    w.onmessage = ({ data }) => { w.terminate(); done(data); };
+    w.onerror = (e) => { w.terminate(); here(e); };
+    w.postMessage({ list, size });
+  } catch (e) { here(e); }
+});
+
+/** Keeps the old ground out of the surveyed stretches, by a picture of them. `ready`: it has been drawn; nothing may be shown before. */
 function clearing(list) {
-  const PX = 0.2, all = list.flatMap((d) => d.outline.flatMap((p) => p[0])), min = (i) => Math.floor(all.reduce((m, p) => Math.min(m, p[i]), 1e9)) - 2, max = (i) => Math.ceil(all.reduce((m, p) => Math.max(m, p[i]), -1e9)) + 2;
-  const x0 = min(0), z0 = min(1), W = Math.round((max(0) - x0) / PX), H = Math.round((max(1) - z0) / PX), data = new Uint8Array(W * H * 2);
-  for (const d of list) {
-    const rim = d.outline.flatMap((p) => p[0]), a = Math.floor((Math.min(...rim.map((p) => p[0])) - x0) / PX) - 2, b = Math.floor((Math.min(...rim.map((p) => p[1])) - z0) / PX) - 2;
-    const w = Math.ceil((Math.max(...rim.map((p) => p[0])) - x0) / PX) + 2 - a, h = Math.ceil((Math.max(...rim.map((p) => p[1])) - z0) / PX) + 2 - b;
-    const c = document.createElement('canvas'); c.width = w; c.height = h;
-    const k = c.getContext('2d', { willReadFrequently: true });
-    [d.outline, d.clear].forEach((shape, channel) => {
-      k.fillStyle = '#000'; k.fillRect(0, 0, w, h); k.fillStyle = '#fff';
-      for (const p of shape) { k.beginPath(); for (const r of p) { r.forEach(([x, z], i) => k[i ? 'lineTo' : 'moveTo']((x - x0) / PX - a, (z - z0) / PX - b)); k.closePath(); } k.fill('evenodd'); }
-      const px = k.getImageData(0, 0, w, h).data;
-      for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) { const q = ((j + b) * W + i + a) * 2 + channel; data[q] = Math.max(data[q], px[(j * w + i) * 4]); }
-    });
-  }
-  const mask = new THREE.DataTexture(data, W, H, THREE.RGFormat);
-  mask.minFilter = mask.magFilter = THREE.LinearFilter; mask.unpackAlignment = 1; mask.needsUpdate = true; shedTexture(mask);
-  const place = new THREE.Vector4(x0, z0, 1 / (W * PX), 1 / (H * PX)), done = new Set();
-  return (object, terrain = false) => object.traverse(({ material: m }) => {
+  const size = sizeOf(list), { x0, z0, PX, cols, rows } = size, mask = new THREE.DataArrayTexture(null, SHEET, SHEET, 1), index = new THREE.DataTexture(null, cols, rows, THREE.RedIntegerFormat, THREE.UnsignedShortType);
+  mask.format = THREE.RGFormat; mask.minFilter = mask.magFilter = THREE.LinearFilter; mask.unpackAlignment = 1; shedTexture(mask);
+  index.internalFormat = 'R16UI'; index.unpackAlignment = 2;
+  const ready = drawBeside(list.map(({ outline, clear }) => ({ outline, clear })), size).then((made) => {
+    mask.image = { data: made.data, width: SHEET, height: SHEET, depth: made.data.length / SHEET / SHEET / 2 }; mask.needsUpdate = true;
+    index.image.data = made.index; index.needsUpdate = true;
+  });
+  const place = new THREE.Vector4(x0, z0, 1 / PX, 1 / PX), done = new Set();
+  const clear = (object, terrain = false) => object.traverse(({ material: m }) => {
     if (!m || done.has(m)) return;
     done.add(m);
     const before = m.onBeforeCompile, key = `clear${terrain}${before}`;
     m.customProgramCacheKey = () => key;
     m.onBeforeCompile = (shader, renderer) => {
       before.call(m, shader, renderer);
-      shader.uniforms.goneMask = { value: mask }; shader.uniforms.gonePlace = { value: place };
+      shader.uniforms.goneMask = { value: mask }; shader.uniforms.goneIndex = { value: index }; shader.uniforms.gonePlace = { value: place };
       shader.vertexShader = shader.vertexShader.replace('void main() {', 'varying vec2 vGone; uniform vec4 gonePlace;\nvoid main() {').replace('#include <project_vertex>', `#include <project_vertex>
         { vec4 w = vec4(transformed, 1.);
         #ifdef USE_INSTANCING
@@ -690,14 +707,26 @@ function clearing(list) {
         #endif
         vGone = ((modelMatrix * w).xz - gonePlace.xy) * gonePlace.zw; }`);
       if (terrain) shader.vertexShader = shader.vertexShader.replace('varying vec2 vGone;', 'varying vec2 vGone; varying vec3 vSpot;').replace('vGone = ((', 'vSpot = (modelMatrix * w).xyz; vGone = ((');
-      shader.fragmentShader = shader.fragmentShader.replace('void main() {', `varying vec2 vGone; uniform sampler2D goneMask;${terrain ? ' varying vec3 vSpot;' : ''}\nvoid main() {
-  if (texture2D(goneMask, vGone).${terrain ? 'g' : 'r'} > .5${terrain ? ` && length(vSpot - cameraPosition) <= ${REACH.toFixed(1)} + ${RIM.toFixed(1)} * noise2(vSpot.xz * .12)` : ''}) discard;`);
+      shader.fragmentShader = shader.fragmentShader.replace('void main() {', `varying vec2 vGone; precision highp sampler2DArray; precision highp usampler2D; uniform sampler2DArray goneMask; uniform usampler2D goneIndex;${terrain ? ' varying vec3 vSpot;' : ''}
+vec2 goneAt(vec2 p) {
+  ivec2 cell = ivec2(floor(p / ${PAGE}.)), all = textureSize(goneIndex, 0);
+  if (min(cell.x, cell.y) < 0 || cell.x >= all.x || cell.y >= all.y) return vec2(0.);
+  uint page = texelFetch(goneIndex, cell, 0).r;
+  if (page == 0u) return vec2(0.);
+  uint k = page - 1u; vec2 corner = vec2(float(k % ${ACROSS}u), float(k / ${ACROSS}u % ${ACROSS}u)) * ${RIMMED}.;
+  return textureLod(goneMask, vec3((corner + p - vec2(cell) * ${PAGE}. + 1.) / ${SHEET}., float(k / ${ACROSS ** 2}u)), 0.).rg;
+}
+void main() {
+  if (goneAt(vGone).${terrain ? 'g' : 'r'} > .5${terrain ? ` && length(vSpot - cameraPosition) <= ${REACH.toFixed(1)} + ${RIM.toFixed(1)} * noise2(vSpot.xz * .12)` : ''}) discard;`);
     };
     m.needsUpdate = true;
   });
+  return { clear, ready };
 }
 
 const within = (ring, x, z) => { let odd = false; for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) { const [ax, az] = ring[i], [bx, bz] = ring[j]; if (az > z !== bz > z && x < (bx - ax) * (z - az) / (bz - az) + ax) odd = !odd; } return odd; };
+
+const boxes = new WeakMap(), boxOf = (ring) => { if (!boxes.has(ring)) boxes.set(ring, [0, 1].flatMap((i) => [Math.min(...ring.map((p) => p[i])), Math.max(...ring.map((p) => p[i]))])); return boxes.get(ring); };
 
 /**
  * The real ground of the surveyed stretches, from the plans that scripts/*_ground.py write. Call it before anything is stood on
@@ -774,14 +803,17 @@ export async function makePaving(list, ground, cuts = []) {
     }
     return moulds;
   }
-  ground.top = (x, z) => { for (const s of stretches) { const h = s.height(x, z); if (h !== null) return ground.at(x, z) + h; } return top(x, z); };
-  const at = (x, z) => stretches.find((s) => s.inside(x, z));
+  // Which stretches reach into which cell, in the order of the list: heights are asked for by the ten thousand, and most are not near any.
+  const cellOf = (v) => Math.floor(v / TILE), about = new Map(), nobody = [], near = (x, z) => about.get(cellOf(x) * 65536 + cellOf(z)) || nobody;
+  for (const s of stretches) for (let i = cellOf(s.bounds[0]); i <= cellOf(s.bounds[1]); i++) for (let j = cellOf(s.bounds[2]); j <= cellOf(s.bounds[3]); j++) { const key = i * 65536 + j; if (!about.has(key)) about.set(key, []); about.get(key).push(s); }
+  ground.top = (x, z) => { for (const s of near(x, z)) { const h = s.height(x, z); if (h !== null) return ground.at(x, z) + h; } return top(x, z); };
+  const at = (x, z) => near(x, z).find((s) => s.inside(x, z));
 
   const copings = list.flatMap((d) => d.kerbs.filter((k) => k.k === 'coping' || k.k === 'bench').map((k) => k.p));
   for (const s of stretches) s.beds = s.data.kerbs.filter((k) => k.k === 'coping').map((k) => { const q = k.p.map(([x, z]) => s.local(x, z)); return [0, 1].flatMap((i) => [Math.min(...q.map((v) => v[i])), Math.max(...q.map((v) => v[i]))]); });
   /** The surveyed trees take the place of those that the aerial survey saw in the stretch. */
   const plant = (trees) => [...trees.filter(([x, z]) => stretches.every(({ data, local, inside }) => {
-    if (data.bare) return !data.bare.some((r) => within(r, x, z));
+    if (data.bare) return !data.bare.some((r) => { const b = boxOf(r); return x >= b[0] && x <= b[1] && z >= b[2] && z <= b[3] && within(r, x, z); });
     const [u, v] = local(x, z), r = data.rows;
     return !inside(x, z) && !(r && u > r[0] && u < r[1] && v > r[2] && v < r[3]);
   })), ...list.flatMap((d) => (d.trees || []).map((t) => [...t.at, t.h, 0, t]))];
@@ -830,6 +862,6 @@ export async function makePaving(list, ground, cuts = []) {
     if (work && Math.max(Math.abs(work.t.x-camera.position.x),Math.abs(work.t.z-camera.position.z)) > TILE/2+SEEN+AHEAD) work = null;
     build(next, performance.now() + (next.wide < 8 ? HURRY : next.wide < SEEN ? LATE : SLICE));
   };
-  Object.assign(group.userData, { clear: clearing([...list, ...cuts.map((r) => ({ outline: [[r]], clear: [[r]] }))]), inside: (x, z) => !!at(x, z), plant, shift, update, walls: copings, cubes: list.flatMap((d) => d.cubes) });
+  Object.assign(group.userData, clearing([...list, ...cuts.map((r) => ({ outline: [[r]], clear: [[r]] }))]), { inside: (x, z) => !!at(x, z), plant, shift, update, walls: copings, cubes: list.flatMap((d) => d.cubes) });
   return group;
 }

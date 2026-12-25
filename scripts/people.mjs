@@ -4,7 +4,8 @@
 import { writeFileSync } from 'node:fs';
 import * as THREE from 'three';
 import { MeshoptSimplifier as M } from 'three/addons/libs/meshopt_simplifier.module.js';
-import { blob, block, crumple, pack, person, shell, slab, standing, tube, within } from '../src/landmarks/figure.js';
+import { blob, block, crumple, pack, person, shell, slab, standing, tube } from '../src/landmarks/figure.js';
+import { portrait } from './people_portrait.mjs';
 
 await M.ready;
 const REST = { ...standing(), lWrist: [0.4, 0.93, 0.05], rWrist: [-0.4, 0.93, 0.05] }, X = [1, 0, 0], both = (f) => [1, -1].flatMap(f), G = (group) => ({ group });
@@ -41,13 +42,12 @@ const hem = (y, w, to) => (p) => {
 const PIECES = {};
 for (const sex of ['man', 'woman']) {
   const w = sex === 'woman', add = (name, parts, near, far, keep, end) => { PIECES[`${sex}_${name}`] = [parts, near, far, keep, end]; };
-  const bare = nude(sex, { without: ['legs'] }).filter((p) => p.name !== 'head').map((p) => (/Hand/.test(p.name) ? { ...p, fine: 0.5 } : p));
+  const bare = nude(sex, { without: ['legs'] }).filter((p) => p.name !== 'head').map((p) => (/Hand/.test(p.name) ? { ...p, fine: 0.32 } : p));
   // as much of the body as a top leaves free
-  const neck = ([x, y, z]) => y > (z < 0 ? 1.468 : 1.44) && Math.abs(x) < 0.08;
-  add('skin_open', bare, 1900, 260, ([x, y]) => y > 1.33 || Math.abs(x) > 0.2);
-  add('skin_tee', bare, 1500, 220, (p) => neck(p) || (Math.abs(p[0]) > 0.215 && p[1] < 1.3)); add('skin_long', bare, 900, 120, (p) => neck(p) || (Math.abs(p[0]) > 0.3 && p[1] < 0.98));
+  add('skin_open', bare, 1900, 260, ([x, y]) => (y > 1.33 && y < 1.457) || Math.abs(x) > 0.2);
+  add('skin_tee', bare, 1500, 220, (p) => (Math.abs(p[0]) > 0.215 && p[1] < 1.3)); add('skin_long', bare, 900, 120, (p) => (Math.abs(p[0]) > 0.3 && p[1] < 0.98));
   for (const [n, cut] of [['legs', 0.66], ['calves', 0.36]]) add(n, nude(sex, { without: ['arms', 'head'] }).filter((p) => p.name === 'body'), n === 'legs' ? 900 : 450, 130, ([, y]) => y < cut);
-  for (const hair of w ? ['long', 'tail', 'fringe', 'short'] : ['short', 'bald', 'cap']) add(`head_${hair}`, nude(sex, { hair, face: 'fine', without: ['legs', 'arms'] }).filter((p) => p.name === 'head').map((p) => ({ ...p, fine: 0.36 })), 2600, 260);
+  for (const hair of w ? ['long', 'tail', 'fringe', 'short'] : ['short', 'bald', 'cap']) add(`head_${hair}`, null, 10500, 540);
   add('top_tee', part([...trunk(w, 0.9, w ? 1 : 1.03), ...bust(w), ...sleeve(w, w ? 0.5 : 0.72, 0.066)], soft), 1300, 200, undefined, hem(0.9, w, w ? 0.5 : 0.72));
   add('top_shirt', part([...trunk(w, 0.87, 1.05, 1.08), ...bust(w), ...sleeve(w, 0.8, 0.07), ...collar], soft), 1700, 220, undefined, hem(0.87, w, 0.8));
   add('top_long', part([...trunk(w, 0.87, 1.05, 1.08), ...bust(w), ...sleeve(w, 1.9, 0.046), ...collar], soft), 2000, 260, undefined, hem(0.87, w, 1.9));
@@ -66,21 +66,34 @@ PIECES.bag_pack = [part([block([0, 1.22, -0.2], [0.14, 0.2, 0.075], 0.05), ...bo
 PIECES.bag_cross = [part([block([0.2, 0.93, 0.04], [0.045, 0.085, 0.11], 0.03), ...tube([[0.19, 1.0, 0.07], [0.09, 1.14, 0.142], [-0.04, 1.32, 0.15], [-0.125, 1.475, 0.01], [-0.05, 1.33, -0.13], [0.08, 1.14, -0.135], [0.19, 1.0, -0.02]], Array(7).fill([0.016, 0.01]), X, 0.006, G('s'))], undefined, 0.5), 900, 110];
 PIECES.bag_tote = [part([block([0.225, 1.0, -0.02], [0.04, 0.15, 0.15], 0.03), ...tube([[0.215, 1.12, 0.06], [0.165, 1.482, 0.02], [0.165, 1.482, -0.04], [0.215, 1.12, -0.1]], Array(4).fill([0.014, 0.01]), X, 0.006, G('s'))], undefined, 0.5), 700, 100];
 
-/** Of heads `hollow` says instead what is hair: all that lies over the bald skull. */
-const hairy = (name, g) => {
-  const sex = name.split('_')[0], skull = nude(sex, { hair: 'bald', face: 'fine', without: ['legs', 'arms'] }).find((p) => p.name === 'head'), P = g.attributes.position, H = g.attributes.hollow;
-  for (let i = 0; i < P.count; i++) { const p = [P.getX(i), P.getY(i), P.getZ(i)]; H.setX(i, !within(skull, p, -0.004) && !(p[1] < 1.695 && p[2] > (sex === 'man' || Math.abs(p[0]) < 0.062 ? 0.0 : 0.06)) ? 1 : 0); }
-};
+// Cloth under tension at the waist, elbows and knees. Shade the troughs before simplification.
+function drape(g, name) {
+  const { position:p, normal:n, hollow:h } = g.attributes, top = name.includes('top');
+  const bell = x => Math.exp(-x*x);
+  for (let i=0; i<p.count; i++) {
+    const x=p.getX(i), y=p.getY(i), z=p.getZ(i), a=Math.atan2(x,z);
+    const seam = top ? bell((y-1.024)/.104) + .5*bell((y-1.205)/.12) : bell((y-.47)/.08)+bell((y-.139)/.058)+.55*bell((y-.815)/.076);
+    const crease = Math.sin(102*y+3*Math.sin(3*a+y*9)+11*x) * seam;
+    const amount = .0032*crease + .0022*Math.sin(13*a+5*y)*bell((y-1.09)/.24);
+    p.setXYZ(i,x+n.getX(i)*amount,y+n.getY(i)*amount,z+n.getZ(i)*amount);
+    h.setX(i,h.getX(i)*(1+.25*Math.min(0,crease)));
+  }
+  g.computeVertexNormals();
+}
 const out = {}; let near = 0;
 for (const [name, [parts, a, b, keep, end]] of Object.entries(PIECES)) {
+  if (!parts) {
+    const g = portrait(name.startsWith('woman'), name.split('_')[2]);
+    out[name]=thin(g,a); out[`${name}_far`]=thin(g,b); near+=out[name].index.count/3; continue;
+  }
   const hide = keep && ((p) => !keep(p));
   const make = (cell, detail) => {
     const g = shell(parts, cell, { hide, detail }), P = g.attributes.position;
     if (end) for (let i = 0; i < P.count; i++) P.setXYZ(i, ...end([P.getX(i), P.getY(i), P.getZ(i)]));
-    if (/_head_/.test(name)) hairy(name, g);
+    if (detail && /_top_|_low_/.test(name)) drape(g,name);
     return g;
   };
-  out[name] = thin(make(0.017, true), a); out[`${name}_far`] = thin(make(0.03, false), b); near += out[name].index.count / 3;
+  out[name] = thin(make(0.011, true), a * (/skin/.test(name) ? 2.8 : 2)); out[`${name}_far`] = thin(make(0.03, false), b); near += out[name].index.count / 3;
 }
 const bytes = pack(out); writeFileSync('public/people/pieces.bin', bytes);
 console.log(Object.keys(PIECES).length, 'pieces,', near, 'triangles,', (bytes.length / 1e6).toFixed(2), 'MB');

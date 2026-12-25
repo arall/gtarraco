@@ -29,6 +29,12 @@ Read it from photographs with a free licence and add them to the list below. Nev
 **A new garment:** a line in `scripts/people.mjs`, run it, then its name and share in `wardrobe.json`. Another season is another set of shares.
 Look at people with `people.html?n=24&seed=1&v=1.3`, or `PAGE=people node scripts/car_shot.mjs out.png "n=12&away=7"`.
 
+`scripts/people_portrait.mjs` builds the head from cross sections in millimetres. `scripts/people.mjs` bakes its relief and the folds of garments before simplifying both levels of detail. The `hollow` byte stores local occlusion; on the head, values below half represent skin and the upper range is for hair and caps. Run `node scripts/people.mjs` to regenerate `pieces.bin`.
+
+`walker.js` varies the jaw, waist and shoulders before skinning. Hats and glasses are cached shapes in the same mesh; distant people lose glasses and keep a simpler brim. Prints, weave and stitching use the cloth's rest coordinates. Accessory shares, body proportions and the timing of short stops on wide pavements are guesses.
+
+The feet follow a support interval and a return arc. Hip and knee angles follow the ankle target on level ground; the two feet do not sample kerbs separately. `node scripts/people_check.mjs` captures the player standing, walking, running and stopping in third person under `local/people_check/`. The fixed player outfit gets the cyclist's helmet and glasses (`rider: true` also selects these explicitly).
+
 **Parked cars:** `python3 scripts/parking.py`, then `node scripts/parking_fit.mjs` (needs `npm run dev`): it moves cars off the pavements of the surveyed streets, whose
 kerbs are not those of the map, leaves out places with no room, and then draws every car along a kerb up to it, 3 cm off and turned with it, whatever its width. Look at the street from above afterwards. Run both before the lanes when streets or paving change.
 

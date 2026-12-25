@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { Front, Letters, Yard, opening, shade as tone, skin } from '../fronts/core.js';
+import { Front, Letters, Yard, assemble, opening, shade as tone, skin } from '../fronts/core.js';
 import { makePlants } from '../plants.js';
 import { raisePalms } from './palms.js';
 import { mural, museum, museumRing } from './museum.js';
@@ -444,6 +444,8 @@ function along(k, ground) {
   const g = k.front([253.8, 40.2], [258.3, 38]), y = 49.15, L = g.len;
   g.box(0, L, y, y + 1.2, -0.03, 0.03, S.steel); for (const x of [0, L / 2 - 0.05, L]) g.box(x - 0.05, x + 0.05, y - 0.3, y + 2.75, -0.05, 0.05, S.steel); g.box(0, L, y + 2.68, y + 2.75, -0.03, 0.03, S.steel);
   if (k.fine) { for (let x = 0.12; x < L; x += 0.12) g.box(x - 0.008, x + 0.008, y + 1.2, y + 2.7, -0.01, 0.01, S.steel); for (let h = 1.35; h < 2.7; h += 0.15) g.box(0, L, y + h - 0.008, y + h + 0.008, -0.012, 0.012, S.steel); }
+}
+function vaults(k) {
   // the yard as the laser saw it: the way of the visitors, the earth beside it, and what is left of the vaults
   const F = fields.yard, ring = [[250.9, 39.4], [253.5, 39.9], [258.2, 37.2], [265, 33.1], [275, 27.6], [285, 21.7], [291, 18.7], [296.3, 16.1], [284.4, 7.2], [280.6, 4.6], [278.3, 6.6], [274.3, 11.6], [269.8, 17.6], [267.2, 18.6], [262.6, 12.9], [256.4, 17.6], [249, 23.7], [241.9, 29.6], [247.8, 34.9]];
   const way = [[252, 38.4], [258, 34.9], [264, 31.3], [270, 28], [276.6, 24], [281, 20.6], [283.4, 17.6], [284.6, 16]], ruinOf = (x, z) => x > 270.4 && along_(way, x, z) > 1.05;
@@ -625,12 +627,54 @@ export function digCircus(terrain, ground, data) {
 /** [middle, how far from it the full version is shown, what is built]: apart, so that each is hidden when houses or walls cover it. */
 const PARTS = [[[302, -3], 95, [pretori]], [[320, -8], 70, [court]], [[297, 9], 70, [ramp]], [[276, 26], 80, [along]], [[221, 80], 90, [monges]], [[222, 74], 85, [lawn]], [[228, 46], 80, [cavea]], [[208, 42], 80, [pit]], [[208, 22], 60, [(k, g) => posts(k, g, 0)]], [[312, -30], 75, [(k, g) => posts(k, g, 1)]], [[281, -7], 65, [corner]], [[346, -12], 110, [museum]], [[241, 16], 80, [mural]],
   [[230, -27], 75, [trinquet]], [[236, -28], 70, [terrace]], [[234, -4], 70, [trinquetGarden]], [[114, -107], 75, [sedassos]], [[84, -130], 70, [yards]]];
-export function circusHead(ground, blocks, materials) {
-  const group = new THREE.Group(), letters = new Letters(1024), sites = PARTS.map(([at, reach, make]) => {
-    const [near, far] = [true, false].map((fine) => { const k = new Site(fine); for (const m of make) m(k, ground); const g = k.build(materials, letters); group.add(g); return g; });
+// Only pieces independent of the street height overrides can be built from the survey alone.
+const detail = { cavea, vaults, pretori, ramp, monges, mural };
+export function circusDetail(name, survey) {
+  if (survey) fields = Object.fromEntries(Object.entries(survey).map(([key, f]) => [key, Object.assign(Object.create(Field.prototype), f)]));
+  const k = new Site(true);
+  detail[name](k);
+  return k.yard.pack();
+}
+
+export function circusHead(ground, blocks, materials, startWorker) {
+  const group = new THREE.Group(), letters = new Letters(1024), pending = new Map();
+  let worker;
+  try { worker = startWorker?.(); } catch (error) { console.warn(error); }
+  const sites = PARTS.map(([at, reach, make]) => {
+    const name = Object.keys(detail).find(key => detail[key] === make[0] || (key === 'vaults' && make[0] === along));
+    const [near, far] = [true, false].map((fine) => {
+      const k = new Site(fine);
+      for (const m of make) if (!fine || !worker || m !== detail[name]) m(k, ground);
+      if (make[0] === along && (!fine || !worker)) vaults(k);
+      const g = k.build(materials, letters); group.add(g); return g;
+    });
     near.visible = false;
-    return { at, reach, near, far };
+    const site = { at, reach, near, far, ready: !worker || !name };
+    if (!site.ready) pending.set(name, site);
+    return site;
   });
+  if (worker) {
+    const install = (name, packed) => {
+      const site = pending.get(name), g = assemble(packed, materials, letters);
+      const bounds = new Map(Object.values(packed.parts).map(p => [p.points.position, p.bounds]));
+      for (const m of g.children) {
+        m.castShadow = true;
+        const b = bounds.get(m.geometry.attributes.position.array);
+        if (!b) continue;
+        m.geometry.boundingBox = new THREE.Box3(new THREE.Vector3(...b[0]), new THREE.Vector3(...b[1]));
+        m.geometry.boundingSphere = new THREE.Sphere(new THREE.Vector3(...b[2]), b[3]);
+      }
+      site.near.add(g); group.userData.changed?.(g);
+      site.ready = true; pending.delete(name);
+      if (!pending.size) worker.terminate();
+    };
+    worker.onmessage = ({ data }) => install(data.name, data.packed);
+    worker.onerror = () => {
+      worker.terminate();
+      for (const name of pending.keys()) install(name, circusDetail(name));
+    };
+    worker.postMessage({ fields, names: [...pending.keys()] });
+  }
   group.name = 'circus';
   // the low hedge on the lawn and the ivy on the bank, leaf by leaf
   const hedge = [[243.7, 63.4], [243.1, 64.6], [242.5, 65.9], [241.9, 67.2], [241.4, 68.5], [241.1, 69.8], [240.9, 71.1], [241.3, 72.3], [239.7, 70.6], [239, 69.4]].map(([x, z], i) => ['copper', x, z, 0.45 + hash(i, 3) * 0.3, 0.85 + hash(i, 4) * 0.25, 0.55 + hash(i, 5) * 0.2]), ivy = [];
@@ -648,7 +692,7 @@ export function circusHead(ground, blocks, materials) {
   /** The full version near by; tells whether something changed, for the shadows. */
   group.userData.update = (camera) => {
     const { position: p } = camera; let fresh = false; const close = Math.hypot(p.x - 278.8, p.z + 10.2) < 30; if (close !== palmsNear.visible) { palmsNear.visible = close; palmsFar.visible = !close; fresh = true; } for (const q of plants) q.userData.update(camera);
-    for (const s of sites) { const d = Math.hypot(p.x - s.at[0], p.z - s.at[1]), near = d < s.reach + (s.near.visible ? 8 : 0); if (near !== s.near.visible) { s.near.visible = near; s.far.visible = !near; fresh = true; } }
+    for (const s of sites) { const d = Math.hypot(p.x - s.at[0], p.z - s.at[1]), near = s.ready && d < s.reach + (s.near.visible ? 8 : 0); if (near !== s.near.visible) { s.near.visible = near; s.far.visible = !near; fresh = true; } }
     return fresh;
   };
   return group;

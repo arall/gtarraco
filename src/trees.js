@@ -114,12 +114,14 @@ function leafMaterial(map, time, own, fill = 0.28) {
       vec4 leaf = texture2D(map, vMapUv);
       // Smaller pictures of the leaves hold less and less of them; give back what is lost, and undo the dark rim.
       leaf.rgb /= max(leaf.a, .05);
-      leaf.a *= 1. + max(0., log2(max(length(dFdx(vMapUv)), length(dFdy(vMapUv))) * 512.)) * ${fill};
+      float footprint = max(length(dFdx(vMapUv)), length(dFdy(vMapUv))) * 512.;
+      leaf.a *= 1. + clamp(log2(footprint), 0., 6.) * ${fill};
       vec3 flatN = normalize(cross(dFdx(vViewPosition), dFdy(vViewPosition)));
-      if (abs(dot(flatN, normalize(vViewPosition))) < .22) discard;
+      // Thin a spray gradually as it turns edge-on, instead of losing it all at once.
+      leaf.a *= smoothstep(.06, .32, abs(dot(flatN, normalize(vViewPosition))));
       diffuseColor *= leaf;`)
       .replace('#include <normal_fragment_begin>', 'vec3 normal = normalize(vNormal); vec3 nonPerturbedNormal = normal;')
-      .replace('#include <emissivemap_fragment>', `totalEmissiveRadiance += diffuseColor.rgb * ${own ? 'vec3(.12, .13, .07)' : 'vec3(.07, .08, .03)'};`);
+      .replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance += diffuseColor.rgb * vec3(.19, .20, .12);');
   };
   return m;
 }
@@ -352,7 +354,9 @@ function grow(tree, y0, seed, heaps) {
     const deep = Math.min(1, n.length()), dark = s.shade ?? 0.42, shade = tint * (dark + (1 - dark) * deep * deep) * (0.86 + 0.14 * Math.max(-1, Math.min(1, n.y))) * (0.84 + rnd() * 0.32), tone = s.tone.map((v) => v * shade), warm = 0.94 + rnd() * 0.12;
     tone[0] *= warm;
     n.normalize().add(p.set(q[0] - c.at[0], q[1] - c.at[1], q[2] - c.at[2]).multiplyScalar(0.5 / spread)).add(p.set(0, 0.25, 0));
-    for (const [heap, grown] of i % 3 ? [[near[kind], 1]] : [[near[kind], 1], [far[kind], s.closed ? 1.5 : 1.62]]) {
+    // Rotate the sample within each triple: a fixed stride can skip entire clumps when count is divisible by three.
+    const keep = i % 3 === Math.floor(i / 3) % 3;
+    for (const [heap, grown] of keep ? [[near[kind], 1], [far[kind], s.closed ? 1.5 : 1.62]] : [[near[kind], 1]]) {
       const start = heap.position.length / 3;
       for (const [u, v] of [[0, 0], [1, 0], [1, 1], [0, 1]]) {
         p.set((u - 0.5) * size * grown, (v - 0.5) * size * grown, 0).applyMatrix4(m);
@@ -457,7 +461,8 @@ export function makeTrees(city, ground, mask) {
       for (const m of l.far) m.visible = !near;
     }
     for (const l of levelsOwn) {
-      const near = l.centre.distanceTo(camera.position) < 48;
+      const near = l.centre.distanceToSquared(camera.position) < (l.fine ? 52 : 48) ** 2;
+      l.fine = near;
       for (const m of l.near) m.visible = near;
       for (const m of l.far) m.visible = !near;
     }

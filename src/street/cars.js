@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { SHADOW } from '../sight.js';
-import { RIMS, kind, plate, wheel, wheelMaterial } from './car.js';
+import { RIMS, kind, plate, steeringHub, wheel, wheelMaterial } from './car.js';
 
 const REACH = 170, MOST = 110, AGAIN = 12;   // metres that cars are drawn, how many at most, metres to go before looking again
 
@@ -39,6 +39,7 @@ export class Cars {
     for (const [name, entry] of Object.entries(catalogue)) {
       const k = this.kinds[name] = kind(entry), m = k.mesh = new THREE.InstancedMesh(k.body, k.material, 24);
       m.setColorAt(0, new THREE.Color()); k.codes = new THREE.InstancedBufferAttribute(new Float32Array(48), 2); k.body.setAttribute('code', k.codes); this.show(m);
+      k.farBody = k.distant().setAttribute('code', k.codes);
     }
     for (const c of this.all) this.stop(c);
     for (const rim of Object.keys(RIMS)) this.wheels[rim] = this.show(new THREE.InstancedMesh(wheel(1, rim), this.round, MOST * 4));
@@ -76,8 +77,10 @@ export class Cars {
     const near = this.all.map((c) => [Math.hypot(c.x - x, c.z - z), c]).filter(([d]) => d < REACH).sort((a, b) => a[0] - b[0]).slice(0, MOST), m = new THREE.Matrix4(), one = new THREE.Matrix4();
     for (const k of Object.values(this.kinds)) k.mesh.count = 0;
     for (const w of Object.values(this.wheels)) w.count = 0;
-    for (const [, c] of near) {
+    for (const [distance, c] of near) {
       const k = this.kinds[c.name], i = k.mesh.count, rims = this.wheels[k.rim];
+      // Nearest instance chooses detail for its whole batch, keeping one draw per model.
+      if (!i) k.mesh.geometry = distance < 39 ? k.body : k.farBody;
       if (i === k.mesh.instanceMatrix.count) continue;
       k.mesh.count++; k.mesh.setMatrixAt(i, this.place(c, m)); k.mesh.setColorAt(i, c.colour); k.codes.setXY(i, c.code.x, c.code.y);
       for (const q of [-1, 1]) for (const a of k.axles) rims.setMatrixAt(rims.count++, one.makeRotationY(q < 0 ? Math.PI : 0).scale(new THREE.Vector3(k.radius, k.radius, k.radius)).setPosition(q * k.track, k.radius, a - k.L / 2).premultiply(m));
@@ -94,7 +97,7 @@ export class Cars {
     material.color.copy(c.colour);
     group.add(new THREE.Mesh(k.body, material));
     const wheels = k.axles.flatMap((a, i) => [-1, 1].map((q) => {
-      const hub = new THREE.Group(), w = new THREE.Mesh(this.wheels[k.rim].geometry, this.round);
+      const hub = i ? new THREE.Group() : steeringHub(k, q), w = new THREE.Mesh(this.wheels[k.rim].geometry, this.round);
       hub.position.set(q * k.track, k.radius, a - k.L / 2); w.scale.setScalar(k.radius); if (q < 0) w.rotation.y = Math.PI;
       hub.add(w); group.add(hub); return { hub, w, q, front: !i };
     }));

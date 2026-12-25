@@ -1,4 +1,5 @@
 import { shed, shedTexture } from './lean.js';
+import { drawClearing, sizeOf } from './clearing.js';
 import * as THREE from 'three';
 import { NOISE } from './ground.js';
 import { stack } from './surfaces.js';
@@ -658,26 +659,23 @@ function standing({ data, level, kerbs, pieces }) {
   return { height, local, world, bounds, inside: (x, z) => height(x, z) !== null };
 }
 
-/** One picture of where the old ground goes: red for all that stood on it, green for the terrain, which stays a little longer at the ends. */
+const drawBeside = (list, size) => new Promise((done) => {
+  const here = (e) => { console.error('clearing worker', e?.message); done(drawClearing(list, size)); };
+  try {
+    const w = new Worker(new URL('./clearing_worker.js', import.meta.url), { type: 'module' });
+    w.onmessage = ({ data }) => { w.terminate(); done(data); };
+    w.onerror = (e) => { w.terminate(); here(e); };
+    w.postMessage({ list, size });
+  } catch (e) { here(e); }
+});
+
+/** Keeps the old ground out of the surveyed stretches, by a picture of them. `ready`: it has been drawn; nothing may be shown before. */
 function clearing(list) {
-  const PX = 0.2, all = list.flatMap((d) => d.outline.flatMap((p) => p[0])), min = (i) => Math.floor(all.reduce((m, p) => Math.min(m, p[i]), 1e9)) - 2, max = (i) => Math.ceil(all.reduce((m, p) => Math.max(m, p[i]), -1e9)) + 2;
-  const x0 = min(0), z0 = min(1), W = Math.round((max(0) - x0) / PX), H = Math.round((max(1) - z0) / PX), data = new Uint8Array(W * H * 2);
-  for (const d of list) {
-    const rim = d.outline.flatMap((p) => p[0]), a = Math.floor((Math.min(...rim.map((p) => p[0])) - x0) / PX) - 2, b = Math.floor((Math.min(...rim.map((p) => p[1])) - z0) / PX) - 2;
-    const w = Math.ceil((Math.max(...rim.map((p) => p[0])) - x0) / PX) + 2 - a, h = Math.ceil((Math.max(...rim.map((p) => p[1])) - z0) / PX) + 2 - b;
-    const c = document.createElement('canvas'); c.width = w; c.height = h;
-    const k = c.getContext('2d', { willReadFrequently: true });
-    [d.outline, d.clear].forEach((shape, channel) => {
-      k.fillStyle = '#000'; k.fillRect(0, 0, w, h); k.fillStyle = '#fff';
-      for (const p of shape) { k.beginPath(); for (const r of p) { r.forEach(([x, z], i) => k[i ? 'lineTo' : 'moveTo']((x - x0) / PX - a, (z - z0) / PX - b)); k.closePath(); } k.fill('evenodd'); }
-      const px = k.getImageData(0, 0, w, h).data;
-      for (let j = 0; j < h; j++) for (let i = 0, q = ((j + b) * W + a) * 2 + channel, o = j * w * 4; i < w; i++, q += 2, o += 4) if (px[o] > data[q]) data[q] = px[o];
-    });
-  }
-  const mask = new THREE.DataTexture(data, W, H, THREE.RGFormat);
-  mask.minFilter = mask.magFilter = THREE.LinearFilter; mask.unpackAlignment = 1; mask.needsUpdate = true; shedTexture(mask);
+  const size = sizeOf(list), { x0, z0, W, H, PX } = size, mask = new THREE.DataTexture(null, W, H, THREE.RGFormat);
+  mask.minFilter = mask.magFilter = THREE.LinearFilter; mask.unpackAlignment = 1; shedTexture(mask);
+  const ready = drawBeside(list.map(({ outline, clear }) => ({ outline, clear })), size).then((data) => { mask.image.data = data; mask.needsUpdate = true; });
   const place = new THREE.Vector4(x0, z0, 1 / (W * PX), 1 / (H * PX)), done = new Set();
-  return (object, terrain = false) => object.traverse(({ material: m }) => {
+  const clear = (object, terrain = false) => object.traverse(({ material: m }) => {
     if (!m || done.has(m)) return;
     done.add(m);
     const before = m.onBeforeCompile, key = `clear${terrain}${before}`;
@@ -697,6 +695,7 @@ function clearing(list) {
     };
     m.needsUpdate = true;
   });
+  return { clear, ready };
 }
 
 const within = (ring, x, z) => { let odd = false; for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) { const [ax, az] = ring[i], [bx, bz] = ring[j]; if (az > z !== bz > z && x < (bx - ax) * (z - az) / (bz - az) + ax) odd = !odd; } return odd; };
@@ -837,6 +836,6 @@ export async function makePaving(list, ground, cuts = []) {
     if (work && Math.max(Math.abs(work.t.x-camera.position.x),Math.abs(work.t.z-camera.position.z)) > TILE/2+SEEN+AHEAD) work = null;
     build(next, performance.now() + (next.wide < 8 ? HURRY : next.wide < SEEN ? LATE : SLICE));
   };
-  Object.assign(group.userData, { clear: clearing([...list, ...cuts.map((r) => ({ outline: [[r]], clear: [[r]] }))]), inside: (x, z) => !!at(x, z), plant, shift, update, walls: copings, cubes: list.flatMap((d) => d.cubes) });
+  Object.assign(group.userData, clearing([...list, ...cuts.map((r) => ({ outline: [[r]], clear: [[r]] }))]), { inside: (x, z) => !!at(x, z), plant, shift, update, walls: copings, cubes: list.flatMap((d) => d.cubes) });
   return group;
 }

@@ -221,7 +221,7 @@ for (const old of [oldKerbs, oldLines, ...trees.userData.pits]) paving.userData.
 scene.add(paving, oldKerbs, oldLines);
 for (const p of paving.userData.walls) p.slice(1).forEach((q, i) => blocks.add(p[i], q, ground.at(...q) + 0.5));
 for (const [x, z] of paving.userData.cubes) for (const e of [0.2, -0.2]) blocks.add([x - 0.2, z - e], [x + 0.2, z + e], ground.at(x, z) + 0.6);
-await Promise.all([trees.userData.grown, buildings.userData.stand]);
+await Promise.all([trees.userData.grown, buildings.userData.stand, paving.userData.ready]);
 compileAhead(renderer, scene, camera, scene);
 
 performance.mark('ride:actors');

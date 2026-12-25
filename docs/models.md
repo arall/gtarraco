@@ -4,7 +4,9 @@ A blind test of 24 December 2026: nine models, the same five houses (seven walls
 **In short: Opus 5.6 first, Sonnet 5.6 close behind. GPT-6.1 Sol is usable when its work is corrected. The cheap models tried here cost
 more in corrections than they save.**
 
-![Every wall by every model](models.jpg)
+See also the [GPT-6.3 Astra follow-up](#gpt-63-astra) with Opus and Sonnet on the same seven walls.
+
+![Every wall by the original nine models](models.jpg)
 
 The photographs the models worked from are not shown, because none enter this repository (`docs/data.md`). To compare with the real
 houses, open them in Street View. These links are only for looking: the models did not use Google's pictures, which may be of another year.
@@ -91,7 +93,34 @@ For all five houses together.
 - Sonnet drew five rounds of pictures, not all of them of every wall; the others were held to two.
 - The reviewer was Opus 5.6 itself, without knowing that models were being compared. A liking for its own style cannot be ruled out.
 - All ran in OpenCode with default settings: the Claude and GPT models through a router on subscriptions, the open ones through Ollama Cloud.
-- GPT-6.2 and 6.3 existed but could not be reached.
+- GPT-6.2 and 6.3 were unavailable on 24 December.
+
+## GPT-6.3 Astra
+
+On 25 December 2026 we rendered Astra's new descriptions alongside the original Opus and Sonnet descriptions
+in the same game build. The rows follow the street links above. The first three walls now fit in full.
+
+![Seven walls by Opus 5.6, Sonnet 5.6 and GPT-6.3 Astra, from left to right](models-astra.jpg)
+
+A fresh reviewer compared 21 unnamed renders with the photographs. We shuffled the letters for each wall.
+Structure counted for 50%, detail for 30% and colour for 20%. Compare scores within this review only.
+The reviewer was another session of GPT-6.3 Astra, so a preference for its own style is possible.
+Each wall passed at 8.5 or above, needed small mends from 7 to under 8.5, and needed redoing below 7.
+
+| Model | Overall | Structure | Detail | Colour | Pass | Small mends | Redo | Without the hidden wall |
+|---|---|---|---|---|---|---|---|---|
+| Claude Sonnet 5.6 | 8.7 | 8.9 | 8.6 | 8.6 | 6 | 1 | 0 | 8.7 |
+| Claude Opus 5.6 | 7.9 | 8.6 | 7.0 | 7.4 | 2 | 5 | 0 | 8.0 |
+| GPT-6.3 Astra | 7.1 | 7.9 | 5.9 | 7.1 | 0 | 6 | 1 | 7.7 |
+
+**Astra needed corrections on every wall.** On the six visible walls it often missed awnings, planters and
+balcony brackets. On the hidden wall (row 4, 3.6/10) it replaced the arched galleries with three columns of
+balcony doors. Only one photograph clearly showed the galleries behind the fence.
+
+Astra took 7 minutes for all five houses, with two rounds of checks and no extra prompts.
+OpenCode recorded 549,631 input tokens (349,730 cached) and 8,265 output tokens through the final report.
+The router listed no API price. Astra had the wall photographs but lacked the full panoramas for matching
+camera angles and checking colour. Opus still had the benefit of earlier corrections.
 
 ## Adding a model
 1. Copy the project to a folder outside the repository, without the descriptions, house files, reviews and checks of the five houses:

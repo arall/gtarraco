@@ -4,3 +4,7 @@
 - With `#skip` the game waits for all scans (`scansReady`), so that pictures taken by the scripts can be compared. `front.html` does the same.
 - `ground`, `step` and `yards_ground` in `public/city/` are masks: they are kept as lossless WebP, never lossy. `scripts/build_city.py` and `scripts/yards.py` write them.
 - Compare loading times with a server that compresses, as GitHub Pages does, on a quiet machine, and take turns between the two versions: times drift by several seconds as the machine warms up.
+- The loading screen shows `public/cover.webp`, the first picture of the opening flight. `scripts/cover.mjs` makes it again when the town has changed much.
+- `src/paving.js` lays the plainer version of a stretch when the eye comes within 700 m, a few milliseconds a frame. Within 295 m it is finished at once, for the old terrain has a hole there.
+- The cathedral (`src/landmarks/cathedral_worker.js`) and the surveyed trees (`src/trees_worker.js`) are made in workers. A part that asks for heights of the ground stays in the main thread: landmarks change `ground.at` and `ground.top` by wrapping them, and functions cannot be sent to a worker.
+- `src/shaders.js` has the shaders compiled while the town is built.

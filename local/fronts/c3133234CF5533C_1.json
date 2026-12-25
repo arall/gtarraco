@@ -1,0 +1,184 @@
+{
+  "wall": "c3133234CF5533C_1",
+  "note": "Low cream wall with charcoal geometric strips, recessed service door.",
+  "sections": [
+    {
+      "x0": 0,
+      "x1": 7.77,
+      "top": 5.47,
+      "skin": {
+        "m": "stucco_smooth",
+        "t": [
+          226,
+          198,
+          168
+        ]
+      },
+      "bands": [
+        {
+          "x0": 0.52,
+          "x1": 7.04,
+          "h0": 3,
+          "h1": 3.08,
+          "skin": {
+            "m": "metal_painted",
+            "t": [
+              44,
+              43,
+              44
+            ]
+          },
+          "out": 0.025
+        },
+        {
+          "x0": 2.42,
+          "x1": 2.51,
+          "h0": 0.93,
+          "h1": 3.65,
+          "skin": {
+            "m": "metal_painted",
+            "t": [
+              44,
+              43,
+              44
+            ]
+          },
+          "out": 0.025
+        },
+        {
+          "x0": 3.68,
+          "x1": 3.82,
+          "h0": 0.94,
+          "h1": 3.06,
+          "skin": {
+            "m": "metal_painted",
+            "t": [
+              44,
+              43,
+              44
+            ]
+          },
+          "out": 0.025
+        }
+      ],
+      "windows": [],
+      "balconies": [],
+      "ground": [
+        {
+          "x0": 0.54,
+          "x1": 2.41,
+          "h0": 0,
+          "h1": 2.99,
+          "kind": "porch",
+          "skin": {
+            "m": "metal_painted",
+            "t": [
+              44,
+              43,
+              44
+            ]
+          },
+          "deep": 1.86,
+          "thick": 0.26,
+          "wall": {
+            "m": "stucco_smooth",
+            "t": [
+              226,
+              198,
+              168
+            ]
+          },
+          "ceiling": {
+            "style": "beams",
+            "skin": {
+              "m": "metal_painted",
+              "t": [
+                44,
+                43,
+                44
+              ]
+            },
+            "h": 3
+          },
+          "back": {
+            "ground": [
+              {
+                "x0": 0.77,
+                "x1": 2.33,
+                "h0": 0,
+                "h1": 2.27,
+                "kind": "door",
+                "leaves": 2,
+                "style": "flush",
+                "skin": {
+                  "m": "metal_painted",
+                  "t": [
+                    44,
+                    43,
+                    44
+                  ]
+                }
+              }
+            ],
+            "extras": [
+              {
+                "x0": 1.48,
+                "x1": 2.04,
+                "h0": 1.33,
+                "h1": 1.79,
+                "type": "plaque",
+                "skin": {
+                  "m": "metal_painted",
+                  "t": [
+                    146,
+                    70,
+                    53
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "trims": [
+        {
+          "x0": 0,
+          "x1": 7.77,
+          "h0": 3.55,
+          "h1": 3.72,
+          "type": "cornice",
+          "skin": {
+            "m": "metal_painted",
+            "t": [
+              44,
+              43,
+              44
+            ]
+          },
+          "out": 0.1,
+          "style": "plain"
+        }
+      ],
+      "extras": [
+        {
+          "x0": 0.26,
+          "x1": 0.49,
+          "h0": 3.39,
+          "h1": 3.61,
+          "type": "camera"
+        }
+      ],
+      "base": {
+        "top": 0.95,
+        "skin": {
+          "m": "granite_polished",
+          "t": [
+            60,
+            58,
+            60
+          ]
+        }
+      }
+    }
+  ]
+}

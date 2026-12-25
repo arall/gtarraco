@@ -1,0 +1,235 @@
+{
+ "wall": "c2930403CF5533A_1",
+ "note": "Abacus corner in the plan split from the overhanging residential block. Rear garage and shop depth approximate.",
+ "sections": [
+  {
+   "x0": 0,
+   "x1": 14.83,
+   "top": 6.67,
+   "skin": {
+    "m": "stucco_smooth",
+    "t": [
+     228,
+     214,
+     193
+    ]
+   },
+   "bands": [],
+   "windows": [
+    {
+     "x0": 1.73,
+     "x1": 3.6,
+     "h0": 4.91,
+     "h1": 6.48,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        232,
+        228,
+        217
+       ]
+      },
+      "leaves": 2
+     },
+     "blind": {
+      "type": "roller",
+      "down": 0.5,
+      "skin": {
+       "m": "slats_roller",
+       "t": [
+        225,
+        222,
+        210
+       ]
+      }
+     }
+    },
+    {
+     "x0": 5.76,
+     "x1": 7.63,
+     "h0": 4.91,
+     "h1": 6.48,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        232,
+        228,
+        217
+       ]
+      },
+      "leaves": 2
+     },
+     "blind": {
+      "type": "roller",
+      "down": 0.5,
+      "skin": {
+       "m": "slats_roller",
+       "t": [
+        225,
+        222,
+        210
+       ]
+      }
+     }
+    },
+    {
+     "x0": 9.84,
+     "x1": 11.71,
+     "h0": 4.91,
+     "h1": 6.48,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        232,
+        228,
+        217
+       ]
+      },
+      "leaves": 2
+     },
+     "blind": {
+      "type": "roller",
+      "down": 0.5,
+      "skin": {
+       "m": "slats_roller",
+       "t": [
+        225,
+        222,
+        210
+       ]
+      }
+     }
+    }
+   ],
+   "ground": [
+    {
+     "x0": 0.06,
+     "x1": 14.54,
+     "h0": 0,
+     "h1": 4.17,
+     "kind": "porch",
+     "skin": {
+      "m": "concrete",
+      "t": [
+       184,
+       178,
+       167
+      ]
+     },
+     "thick": 0.29,
+     "deep": 2.6,
+     "piers": {
+      "style": "round",
+      "w": 0.56,
+      "at": [
+       4.81,
+       8.28
+      ],
+      "capital": "none",
+      "skin": {
+       "m": "concrete",
+       "t": [
+        184,
+        178,
+        167
+       ]
+      }
+     },
+     "left": "open",
+     "back": {
+      "ground": [
+       {
+        "x0": 0.1,
+        "x1": 7,
+        "h0": 0,
+        "h1": 3.68,
+        "kind": "shop",
+        "skin": {
+         "m": "metal_painted",
+         "t": [
+          54,
+          54,
+          57
+         ]
+        },
+        "inside": "office"
+       },
+       {
+        "x0": 8.7,
+        "x1": 14.32,
+        "h0": 0,
+        "h1": 2.55,
+        "kind": "garage",
+        "skin": {
+         "m": "metal_painted",
+         "t": [
+          54,
+          54,
+          57
+         ]
+        }
+       }
+      ],
+      "extras": [
+       {
+        "x0": 1.15,
+        "x1": 5.16,
+        "h0": 2.66,
+        "h1": 3.6,
+        "type": "sign",
+        "text": "Abacus",
+        "board": [
+         54,
+         54,
+         57
+        ],
+        "ink": [
+         232,
+         228,
+         217
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "trims": [],
+   "extras": [],
+   "balconies": [
+    {
+     "x0": 2.12,
+     "x1": 12.92,
+     "h": 4.91,
+     "out": 0.95,
+     "slab": {
+      "thick": 0.17,
+      "skin": {
+       "m": "ashlar",
+       "t": [
+        212,
+        199,
+        181
+       ]
+      }
+     },
+     "rail": {
+      "type": "iron",
+      "style": "rings",
+      "h": 1,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        54,
+        54,
+        57
+       ]
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

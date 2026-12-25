@@ -4,6 +4,8 @@ Surveyed: the Rambla Nova (pilot), the upper town round the block of Carrer Majo
 `s` runs along the axis of a street, `t` to its right hand, metres.
 
 ## Files
+Register new standalone surveys in `src/pavings.json`. The game, parking fitter and street map use this list. Balcó, Ferrers and Prim have their own loaders.
+
 | file | does |
 |---|---|
 | `scripts/ground_views.py` | top views for reading: `ortho` (ICGC, 5 cm a pixel), `mosaic` (panoramas on the ground plane, 0.5-2 cm), `ruled` |
@@ -15,9 +17,21 @@ Surveyed: the Rambla Nova (pilot), the upper town round the block of Carrer Majo
 | `scripts/rambla_east_ground.py` | Rambla Nova, s 209.5 to 488, up to the edge of the Balco; beds, gratings and trees from `rambla_east.py`; writes `public/city/rambla_east.json` |
 | `scripts/rambla_west_ground.py` | Rambla Nova, s -350 to -3, with its trees; writes `public/city/rambla_west.json` |
 | `scripts/street_levels.py` | true levels of streets whose 4 m terrain was wrong, set in `public/city/ground.bin`; the houses keep `ground_houses.bin` |
+| `scripts/prim_sud_levels.py STAGING` | After the other levels, copy `public/city/ground.bin` and `local/panos.json` to STAGING. Check `STAGING/candidate/ground.bin` at the pedestrian entrance and garage south of Prim before copying it to `public/city/ground.bin`. The grade between the panorama endpoints is estimated from thresholds. |
 | `scripts/font_ground.py` | Plaça de la Font, Sant Domènec, Salines, Arcs, Palma, Sant Fructuós, the road at its foot, the mouths of Cuirateries and Trinquet; writes `public/city/font.json` |
 | `scripts/ferrers_ground.py`, `src/landmarks/ferrers.js` | foot of Carrer Major, Plaça dels Sedassos, both ends of Ferrers, with finer heights in `ferrers.bin`; steps, walls and rails |
 | `scripts/prim_ground.py`, `src/landmarks/prim.js` | Plaça del General Prim, with finer heights by the church in `prim.bin`; steps, walls, signs and what stands there |
+| `scripts/prim_sud_ground.py` | Rebolledo, Apodaca and the pedestrian connection south of Prim. Run after `prim_ground.py` and the grade correction. |
+| `scripts/pons_ground.py` | Pons d'Icart and Armanyà, continuing the mouths in `unio_ground.py`. |
+| `scripts/ripoll_ground.py`, `scripts/forum_ground.py` | Plaça d'en Ripoll and the approach to Plaça del Fòrum from Ventallols. |
+| `scripts/roser_ground.py`, `scripts/reding_ground.py` | Baixada del Roser and Reding by the Mercat Central. |
+| `scripts/enrejolat_ground.py`, `scripts/riudecols_ground.py` | Enrejolat from Nau and Riudecols from Abat to the square. |
+| `scripts/casals_ground.py`, `scripts/cartagena_ground.py` | Pau Casals between August and the Rambla; Cartagena west and Apodaca down to Reial after `prim_sud_ground.py`. |
+| `scripts/corsini_ground.py`, `scripts/palau_ground.py`, `scripts/claustre_ground.py`, `scripts/trinquet_ground.py` | Plaça Corsini, Sant Pau, Pla de Palau, Mare de Déu del Claustre, Trinquet Vell and Santa Clara. |
+| `scripts/governador_ground.py`, `scripts/soler_ground.py`, `scripts/rera_ground.py`, `scripts/reial_ground.py` | Governador González, Soler, Rera Sant Domènec and Reial at Apodaca. |
+| `scripts/fortuny_ground.py`, `scripts/carros_ground.py`, `scripts/catalunya_ground.py`, `scripts/casanova_ground.py` | Fortuny, Plaça dels Carros, Avinguda de Catalunya and the first stretch of Passeig Marítim de Rafael Casanova. |
+| `scripts/gasometre_ground.py`, `scripts/roma_ground.py` | Gasòmetre from Prim past Soler, Plaça Imperial Tàrraco and Avinguda de Roma to Vidal i Barraquer. |
+| `scripts/vidal_ground.py`, `scripts/imperial_ground.py`, `scripts/augusta_ground.py`, `scripts/torroja_ground.py` | Vidal i Barraquer, western Rambla, Via Augusta and Passeig de Torroja. |
 | `src/landmarks/font.js` | what stands on that square: steps of the town hall, great lamps, planters, gate of the alley, ways down to the car park, awnings, benches, posts |
 | `scripts/yards_ground.py` | school yards and the pavement before their fence; writes `public/city/yards.json` |
 | `scripts/ground_textures.py` | CC0 scans from Poly Haven into `public/tex/ground` |

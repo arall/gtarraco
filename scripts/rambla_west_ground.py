@@ -27,7 +27,7 @@ free = reach.difference(unary_union([houses(), yards]))
 free = max(polygons(free), key=lambda p: p.area)
 outline = max(polygons(free.buffer(.7, join_style='mitre').intersection(reach).difference(yards.buffer(-.02)).buffer(0)), key=lambda p: p.area)
 plan = Plan(outline)
-ends = [AXIS.end(S0, -12, 1, 0, 26), AXIS.end(-334.5, -46, 0, 1, 7), AXIS.end(-192, -46, 0, 1, 33), AXIS.end(-67, -46, 0, 1, 20), AXIS.end(-215, 19, 0, -1, 22), AXIS.end(-67, 24, 0, -1, 20)]
+ends = [AXIS.end(-334.5, -46, 0, 1, 7), AXIS.end(-211, -46, 0, 1, 14), AXIS.end(-67, -46, 0, 1, 20), AXIS.end(-215, 19, 0, -1, 22), AXIS.end(-67, 24, 0, -1, 20)]
 
 side = unary_union([
     poly([(S0 - 2, -29.7)] + smooth([(-346.5, -29.7), (-343, -30.3), (-340.8, -31.9), (-339.6, -33.6), (-339, -36), (-339, -38)]) + [(-339, -50), (S0 - 2, -50)]),

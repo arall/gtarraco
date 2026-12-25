@@ -71,6 +71,8 @@ street draw a free view from the pavement, 4 to 8 m before the ground floor, and
 or a flat sheet of wall? Does pavement, step or floor stick through? Does anything stand out that the photograph does not have? `python3 scripts/hidden_doors.py <house>` finds bodies that
 cover openings; a body that reaches the outline takes its corners from `local/city.json` to the centimetre. No shape is faked by piling up things made for something else (flags, posters): report the missing word.
 The reviewer looks at these views too: a house is not approved from pictures of its walls alone.
+Use `view:WALL__NAME,...` for a close view within 24 m of the named wall, for example `view:c3229202CF5532G_1__portal,...`.
+The camera waits for the detailed front to load and the transition to finish.
 
 Look at the new picture after every correction: several of the worst faults of the first zones were made while correcting others.
 Pictures older than the description tell nothing; trees are left out on purpose.

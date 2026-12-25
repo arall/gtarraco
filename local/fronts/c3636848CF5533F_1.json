@@ -1,0 +1,248 @@
+{
+  "wall": "c3636848CF5533F_1",
+  "note": "Patched lane wall with three small openings",
+  "sections": [
+    {
+      "x0": 0,
+      "x1": 6.73,
+      "top": 8.42,
+      "skin": {
+        "m": "stucco_old",
+        "t": [
+          204,
+          182,
+          149
+        ],
+        "wear": 0.24
+      },
+      "trims": [
+        {
+          "x0": 0,
+          "x1": 6.73,
+          "h0": 8.18,
+          "h1": 8.42,
+          "type": "cornice",
+          "skin": {
+            "m": "ashlar",
+            "t": [
+              198,
+              173,
+              144
+            ]
+          },
+          "out": 0.22,
+          "style": "moulded"
+        }
+      ],
+      "windows": [
+        {
+          "x0": 1.93,
+          "x1": 2.51,
+          "h0": 2.09,
+          "h1": 2.89,
+          "depth": 0.3,
+          "frame": {
+            "skin": {
+              "m": "wood_old",
+              "t": [
+                92,
+                59,
+                46
+              ]
+            },
+            "leaves": 1
+          },
+          "glass": "dark",
+          "grille": {
+            "style": "bars",
+            "skin": {
+              "m": "metal_painted",
+              "t": [
+                54,
+                49,
+                46
+              ]
+            },
+            "out": 0.055
+          }
+        },
+        {
+          "x0": 1.78,
+          "x1": 2.75,
+          "h0": 4.45,
+          "h1": 5.36,
+          "depth": 0.48,
+          "frame": {
+            "skin": {
+              "m": "wood_old",
+              "t": [
+                92,
+                59,
+                46
+              ]
+            },
+            "leaves": 2
+          },
+          "glass": "dark",
+          "grille": null,
+          "surround": {
+            "style": "flat",
+            "w": 0.13,
+            "out": 0.022,
+            "skin": {
+              "m": "stucco_old",
+              "t": [
+                217,
+                198,
+                168
+              ],
+              "wear": 0.24
+            }
+          }
+        },
+        {
+          "x0": 2.03,
+          "x1": 2.59,
+          "h0": 7.45,
+          "h1": 8.11,
+          "depth": 0.46,
+          "frame": {
+            "skin": {
+              "m": "wood_old",
+              "t": [
+                92,
+                59,
+                46
+              ]
+            },
+            "leaves": 1
+          },
+          "glass": "dark",
+          "grille": null
+        }
+      ],
+      "ground": [],
+      "bands": [
+        {
+          "x0": 0,
+          "x1": 6.73,
+          "h0": -0.45,
+          "h1": 0.97,
+          "skin": {
+            "m": "stucco_old",
+            "t": [
+              99,
+              93,
+              85
+            ],
+            "wear": 0.24
+          },
+          "out": 0.008
+        }
+      ],
+      "extras": [
+        {
+          "x0": 0.19,
+          "x1": 1.84,
+          "h0": 1.89,
+          "h1": 2.7,
+          "type": "patch",
+          "skin": {
+            "m": "stucco_old",
+            "t": [
+              159,
+              146,
+              128
+            ],
+            "wear": 0.24
+          }
+        },
+        {
+          "x0": 0,
+          "x1": 6.73,
+          "h0": 3.07,
+          "h1": 3.25,
+          "type": "cables"
+        },
+        {
+          "x0": 0,
+          "x1": 6.73,
+          "h0": 6.67,
+          "h1": 6.85,
+          "type": "cables"
+        },
+        {
+          "x0": 4.98,
+          "x1": 5.075,
+          "h0": -0.35,
+          "h1": 3.7,
+          "type": "downpipe",
+          "skin": {
+            "m": "metal_painted",
+            "t": [
+              139,
+              138,
+              129
+            ]
+          },
+          "sleeve": true
+        },
+        {
+          "x0": 0.22,
+          "x1": 0.58,
+          "h0": 2.58,
+          "h1": 2.76,
+          "type": "camera"
+        },
+        {
+          "x0": 2.59,
+          "x1": 4.53,
+          "h0": 1.89,
+          "h1": 2.7,
+          "type": "patch",
+          "skin": {
+            "m": "stucco_old",
+            "t": [
+              159,
+              146,
+              128
+            ],
+            "wear": 0.24
+          }
+        },
+        {
+          "x0": 5.53,
+          "x1": 6.15,
+          "h0": 3.34,
+          "h1": 3.69,
+          "type": "sign",
+          "text": "CARRER DE | L’ARC D’EN TODÀ",
+          "board": [
+            227,
+            221,
+            202
+          ],
+          "ink": [
+            82,
+            64,
+            52
+          ],
+          "font": "serif"
+        }
+      ],
+      "balconies": [],
+      "base": {
+        "top": 2.19,
+        "skin": {
+          "m": "stucco_old",
+          "t": [
+            159,
+            146,
+            128
+          ],
+          "wear": 0.24
+        }
+      }
+    }
+  ]
+}

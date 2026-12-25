@@ -53,7 +53,8 @@ free = unary_union([p for p in getattr(free, 'geoms', [free]) if p.intersects(wa
 outline = free.buffer(.7, join_style='mitre').intersection(reach).difference(old).difference(pits).buffer(0)
 outline = unary_union([p for p in getattr(outline, 'geoms', [outline]) if p.intersects(walk)])
 plan = Plan(outline)
-ends = [PALLOL.end(9.5, 0, -1, 0, 12), COMTE.end(14, 0, -1, 0, 5), MEDIONA.end(22, 0, -1, 0, 5), DESTRAL.end(25, 0, -1, 0, 4.5), NATZARET.end(19, 0, -1, 0, 5), NAU_END.end(34, 0, -1, 0, 7), ENR_E.end(58, 0, -1, 0, 7)]        # both ends of Ferrers go on in ferrers_ground.py
+# Ferrers and Enrejolat continue in their own surveys.
+ends = [PALLOL.end(9.5, 0, -1, 0, 12), COMTE.end(14, 0, -1, 0, 5), MEDIONA.end(22, 0, -1, 0, 5), DESTRAL.end(25, 0, -1, 0, 4.5), NATZARET.end(19, 0, -1, 0, 5), NAU_END.end(34, 0, -1, 0, 7)]
 
 # ---------------------------------------------------------------- the lanes: dark slabs in courses across; Enrajolat and Ferrers paler
 plan.lay('sandy', outline, TOP, CAV)

@@ -4,6 +4,7 @@
 //   "WALL?view=close&cx=3&ch=1.7..."    the same with a view of its own (docs/fronts.md)
 //   "view:NAME,x,h,z,tx,th,tz[,fov]"    the whole game from x, z and h metres over the ground, looking at tx, tz and th (over the ground there; above the sea when over 30)
 // PORT=5240 takes the game of another worktree.
+// Name a close view WALL__NAME to wait for the full front and its fade before taking the shot.
 //   "air:NAME,x,z,size"                 from straight above, a square of so many metres
 import { execFile } from 'node:child_process';
 import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -38,7 +39,15 @@ const town = async () => {
       const [kind, rest] = v.split(':'), [name, ...at] = rest.split(','), n = at.map(Number), air = kind === 'air';
       await page.setViewport(air ? { width: 1000, height: 1000 } : { width: 1280, height: 800 });
       await page.evaluate(([x, , z, tx, , tz], [ax, az], air) => (air ? game.put(ax, az, 0) : game.put(x, z, Math.atan2(x - tx, z - tz))), n, n, air);
-      await new Promise((r) => setTimeout(r, air ? 3000 : 8000));
+      const wall = !air && /^(c\w{14}_\d+)__/.exec(name)?.[1];
+      if (wall) {
+        await page.waitForFunction(key => {
+          const f = game.relief.fronts.all.find(front => front.key === key);
+          if (!f || f.failed) throw new Error(`Missing front ${key}`);
+          return !!f.near && !f.mid && !f.fade && !f.asked && !f.coming;
+        }, { timeout: 90000 }, wall);
+        await new Promise(resolve => setTimeout(resolve, 650));
+      } else await new Promise((r) => setTimeout(r, air ? 3000 : 8000));
       const data = await page.evaluate((n, air) => {
         const { camera: c, ground, scene, finisher, renderer } = game, was = [c.fov, c.near, scene.fog.near, scene.fog.far];
         if (air) {

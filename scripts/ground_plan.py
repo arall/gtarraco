@@ -181,21 +181,34 @@ class Plan:
         for s, t, w, *d in spots:
             self.lay(kind, street.shape(Point(s, t).buffer(w, quad_segs=6)) if kind == 'lid' else street.rect(s - w / 2, t - (d[0] if d else w) / 2, s + w / 2, t + (d[0] if d else w) / 2), h, street, (s, t))
 
+    def _store_kerb(self, kind, line, h, w):
+        # Millimetre rounding can collapse neighbouring vertices. A zero-length
+        # edge has no normal and makes the game discard the whole mesh.
+        points = []
+        for x, z in line.coords:
+            p = [round(float(x), 3), round(float(z), 3)]
+            if not points or p != points[-1]:
+                points.append(p)
+        if len(points) < 2:
+            return
+        self.kerbs.append({'k': kind, 'h': h, 'w': w, 'p': points})
+        self.pieces.append(('void', line.buffer(w, single_sided=True, join_style='mitre'), 0, (0, 0), 0))
+
     def kerb(self, kind, street, pts, h, w):
         """The higher side on the right hand of the line."""
         line = street.shape(LineString(pts))
-        self.kerbs.append({'k': kind, 'h': h, 'w': w, 'p': [[round(float(v), 3) for v in c] for c in line.coords]})
-        self.pieces.append(('void', line.buffer(w, single_sided=True, join_style='mitre'), 0, (0, 0), 0))
+        self._store_kerb(kind, line, h, w)
 
     def game_kerb(self, kind, line, high, h, w):
         """Along a line in the game's metres, turned so that the ground of `high` is on its right hand."""
         a, b = line.interpolate(line.length / 2 - .05), line.interpolate(line.length / 2 + .05)
         n = a.distance(b)
+        if not n:
+            return
         at = lambda k: Point((a.x + b.x) / 2 - (b.y - a.y) / n * k, (a.y + b.y) / 2 + (b.x - a.x) / n * k)
         if high.distance(at(.1)) > high.distance(at(-.1)):
             line = LineString(line.coords[::-1])
-        self.kerbs.append({'k': kind, 'h': h, 'w': w, 'p': [[round(float(v), 3) for v in c] for c in line.coords]})
-        self.pieces.append(('void', line.buffer(w, single_sided=True, join_style='mitre'), 0, (0, 0), 0))
+        self._store_kerb(kind, line, h, w)
 
     def edges(self, shape, road, kind, h, w):
         """Kerbs wherever a raised surface meets the road."""

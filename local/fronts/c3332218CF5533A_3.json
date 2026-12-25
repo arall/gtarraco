@@ -1,6 +1,6 @@
 {
  "wall": "c3332218CF5533A_3",
- "note": "Short side of the brick house of 1989: two balconies a floor with large crossed bars, the top one coming round the corner (written on wall _0), Decorat window and a second one behind wire mesh.",
+ "note": "Short side of the brick house of 1989: two balconies a floor with large crossed bars, the top one coming round the corner (written on wall _0), Decorat window and a second one behind wire mesh. Generic counter and shelves stand in for the furniture display; the interior behind the mesh is estimated.",
  "sections": [
   {
    "x0": 0,
@@ -555,7 +555,7 @@
      "style": "one tall pane, fixed, frameless, no poster",
      "sign": null,
      "leaves": 1,
-     "inside": "empty"
+     "inside": "food"
     },
     {
      "kind": "window",
@@ -617,7 +617,7 @@
      "style": "closed full mesh shutter, no poster",
      "sign": null,
      "leaves": 1,
-     "inside": "empty"
+     "inside": "office"
     },
     {
      "kind": "window",
@@ -662,6 +662,11 @@
     }
    ],
    "extras": [
+    {
+     "type": "net", "style": "thin",
+     "x0": 4.57, "x1": 6.89, "h0": 6.48, "h1": 7.38, "out": 0.55,
+     "skin": {"m": "fabric", "t": [42, 44, 58]}
+    },
     {
      "type": "sign",
      "x0": 1.71,

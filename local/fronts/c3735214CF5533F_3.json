@@ -1,0 +1,407 @@
+{
+  "wall": "c3735214CF5533F_3",
+  "note": "Red panelled door, studded plank gate and two belly rails. true_at v0/v1 slab fronts at 3.21 and 6.10 m; v2 obscured by lamp. Upper slab at about 8.76 m interpreted as terrace edge. Colours and concealed upper details estimated.",
+  "sections": [
+    {
+      "x0": 0,
+      "x1": 5,
+      "top": 9.48,
+      "skin": {
+        "m": "stucco_rough",
+        "t": [
+          226,
+          213,
+          188
+        ],
+        "wear": 0.17
+      },
+      "base": {
+        "top": 0.94,
+        "skin": {
+          "m": "ashlar_rough",
+          "t": [
+            183,
+            158,
+            124
+          ]
+        }
+      },
+      "bands": [
+        {
+          "x0": 0,
+          "x1": 0.74,
+          "h0": 0.94,
+          "h1": 2.03,
+          "skin": {
+            "m": "masonry_old",
+            "t": [
+              181,
+              156,
+              127
+            ]
+          }
+        },
+        {
+          "x0": 0.86,
+          "x1": 1.09,
+          "h0": 0,
+          "h1": 1.8,
+          "out": 0.019,
+          "skin": {
+            "m": "travertine",
+            "t": [
+              210,
+              193,
+              166
+            ],
+            "turn": 1
+          }
+        },
+        {
+          "x0": 1.98,
+          "x1": 2.21,
+          "h0": 0,
+          "h1": 1.8,
+          "out": 0.019,
+          "skin": {
+            "m": "travertine",
+            "t": [
+              210,
+              193,
+              166
+            ],
+            "turn": 1
+          }
+        },
+        {
+          "x0": 0.86,
+          "x1": 2.21,
+          "h0": 1.8,
+          "h1": 2.03,
+          "out": 0.019,
+          "skin": {
+            "m": "travertine",
+            "t": [
+              210,
+              193,
+              166
+            ],
+            "turn": 0
+          }
+        }
+      ],
+      "ground": [
+        {
+          "kind": "door",
+          "x0": 1.09,
+          "x1": 1.98,
+          "h0": 0.03,
+          "h1": 1.8,
+          "depth": 0.42,
+          "leaves": 1,
+          "style": "old wooden door six panels knocker",
+          "skin": {
+            "m": "wood_varnished",
+            "t": [
+              107,
+              43,
+              32
+            ]
+          }
+        },
+        {
+          "kind": "door",
+          "x0": 2.84,
+          "x1": 4.58,
+          "h0": 0,
+          "h1": 2.81,
+          "head": "segment",
+          "rise": 0.19,
+          "depth": 0.28,
+          "leaves": 2,
+          "style": "old wooden double door plank studded no knob",
+          "skin": {
+            "m": "wood_old",
+            "t": [
+              183,
+              121,
+              68
+            ]
+          },
+          "surround": {
+            "style": "flat",
+            "w": 0.19,
+            "out": 0.015,
+            "skin": {
+              "m": "travertine",
+              "t": [
+                211,
+                195,
+                169
+              ]
+            }
+          }
+        }
+      ],
+      "windows": [
+        {
+          "x0": 1.31,
+          "x1": 1.75,
+          "h0": 2.1,
+          "h1": 2.49,
+          "glass": "dark",
+          "frame": {
+            "leaves": 1,
+            "skin": {
+              "m": "metal_painted",
+              "t": [
+                43,
+                42,
+                38
+              ]
+            }
+          },
+          "grille": {
+            "style": "ornate",
+            "out": 0.025
+          },
+          "sill": null
+        },
+        {
+          "x0": 1.08,
+          "x1": 2.1,
+          "h0": 4.06,
+          "h1": 5.42,
+          "hs": [
+            4.06,
+            6.94
+          ],
+          "depth": 0.31,
+          "frame": {
+            "leaves": 2,
+            "skin": {
+              "m": "metal_painted",
+              "t": [
+                231,
+                228,
+                218
+              ]
+            }
+          },
+          "sill": {
+            "out": 0.12,
+            "skin": {
+              "m": "tile_ceramic",
+              "t": [
+                112,
+                64,
+                43
+              ]
+            }
+          }
+        },
+        {
+          "x0": 3.29,
+          "x1": 4.36,
+          "h0": 3.21,
+          "h1": 5.59,
+          "hs": [
+            3.21,
+            6.1
+          ],
+          "depth": 0.24,
+          "frame": {
+            "leaves": 2,
+            "skin": {
+              "m": "metal_painted",
+              "t": [
+                216,
+                213,
+                196
+              ]
+            }
+          },
+          "sill": null
+        }
+      ],
+      "balconies": [
+        {
+          "x0": 2.82,
+          "x1": 4.66,
+          "h": 3.21,
+          "out": 0.8,
+          "slab": {
+            "thick": 0.16,
+            "style": "moulded",
+            "skin": {
+              "m": "ashlar",
+              "t": [
+                208,
+                187,
+                154
+              ]
+            }
+          },
+          "rail": {
+            "type": "iron",
+            "style": "belly",
+            "h": 1.01,
+            "skin": {
+              "m": "metal_painted",
+              "t": [
+                43,
+                45,
+                48
+              ]
+            }
+          }
+        },
+        {
+          "x0": 3.01,
+          "x1": 4.67,
+          "h": 6.1,
+          "out": 0.76,
+          "slab": {
+            "thick": 0.15,
+            "style": "moulded",
+            "skin": {
+              "m": "ashlar",
+              "t": [
+                208,
+                187,
+                154
+              ]
+            }
+          },
+          "rail": {
+            "type": "iron",
+            "style": "belly",
+            "h": 1,
+            "skin": {
+              "m": "metal_painted",
+              "t": [
+                43,
+                45,
+                48
+              ]
+            }
+          }
+        },
+        {
+          "x0": 3.09,
+          "x1": 4.63,
+          "h": 8.76,
+          "out": 0.47,
+          "slab": {
+            "thick": 0.14,
+            "style": "plain",
+            "skin": {
+              "m": "concrete",
+              "t": [
+                218,
+                202,
+                176
+              ]
+            }
+          },
+          "rail": {
+            "type": "iron",
+            "style": "plain",
+            "h": 0.96,
+            "skin": {
+              "m": "metal_painted",
+              "t": [
+                43,
+                45,
+                48
+              ]
+            }
+          }
+        }
+      ],
+      "extras": [
+        {
+          "type": "cables",
+          "x0": 0,
+          "x1": 5,
+          "h0": 3.09,
+          "h1": 3.2
+        },
+        {
+          "type": "vent",
+          "x0": 1.42,
+          "x1": 1.64,
+          "h0": 2.78,
+          "h1": 3,
+          "skin": {
+            "m": "metal_painted",
+            "t": [
+              62,
+              59,
+              53
+            ]
+          }
+        },
+        {
+          "type": "downpipe",
+          "x0": 4.83,
+          "x1": 4.96,
+          "h0": 0,
+          "h1": 9.48,
+          "skin": {
+            "m": "metal_painted",
+            "t": [
+              224,
+              216,
+              197
+            ]
+          }
+        },
+        {
+          "type": "bar",
+          "line": [
+            [
+              2.62,
+              5.83,
+              0.06
+            ],
+            [
+              3.12,
+              5.83,
+              0.06
+            ],
+            [
+              3.2,
+              5.74,
+              0.06
+            ],
+            [
+              3.2,
+              3.27,
+              0.06
+            ]
+          ],
+          "w": 0.055,
+          "style": "round",
+          "skin": {
+            "m": "metal_painted",
+            "t": [
+              209,
+              202,
+              182
+            ]
+          }
+        },
+        {
+          "type": "lamp",
+          "x0": 0.05,
+          "x1": 0.55,
+          "h0": 4.02,
+          "h1": 5.8,
+          "out": 1.48,
+          "style": "long arm with scrolls"
+        }
+      ]
+    }
+  ]
+}

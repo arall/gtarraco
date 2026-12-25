@@ -187,7 +187,8 @@ def whole_kerb(kind, line, high, h, w):
     p = [q for i, q in enumerate(p) if not 0 < i < len(p) - 1 or turn(p[i - 1], q, p[i + 1]) > -.5]
     lay_kerb(kind, LineString(p), high, h, w)
 plan.game_kerb = whole_kerb
-ends = [G.end(30, 0, -1, 0, 8), K.end(18, 0, -1, 0, 7), R.end(44, 0, -1, 0, 8), P.end(24, 0, -1, 0, 9)]
+# Rebolledo and Apodaca continue in prim_sud_ground.py.
+ends = [K.end(18, 0, -1, 0, 7)]
 
 # ---------------------------------------------------------------- pavements
 FOOT = [STAIRS.at(FLIGHT, 1.98), STAIRS.at(FLIGHT, -2.02)]

@@ -1,0 +1,516 @@
+{
+  "wall": "c3033304CF5523D_2",
+  "note": "Ochre render with split iron rails and tiled shop hood; highest balcony behind parapet line.",
+  "sections": [
+    {
+      "x0": 0,
+      "x1": 5.66,
+      "top": 15.13,
+      "skin": {
+        "m": "stucco_old",
+        "t": [
+          226,
+          194,
+          159
+        ]
+      },
+      "base": {
+        "top": 3.42,
+        "skin": {
+          "m": "brick_red",
+          "t": [
+            172,
+            113,
+            88
+          ]
+        }
+      },
+      "trims": [
+        {
+          "x0": 0,
+          "x1": 5.66,
+          "h0": 3.26,
+          "h1": 3.6,
+          "type": "cornice",
+          "skin": {
+            "m": "roof_tile",
+            "t": [
+              172,
+              103,
+              76
+            ]
+          },
+          "out": 0.4,
+          "style": "eaves_tile"
+        },
+        {
+          "x0": 0.87,
+          "x1": 3.88,
+          "h0": 13.65,
+          "h1": 13.96,
+          "type": "panel",
+          "skin": {
+            "m": "stucco_smooth",
+            "t": [
+              221,
+              205,
+              178
+            ]
+          },
+          "out": 0.08,
+          "style": "raised"
+        },
+        {
+          "x0": 0,
+          "x1": 5.66,
+          "h0": 14.99,
+          "h1": 15.11,
+          "type": "string",
+          "skin": {
+            "m": "stucco_smooth",
+            "t": [
+              221,
+              205,
+              178
+            ]
+          },
+          "out": 0.09
+        }
+      ],
+      "extras": [
+        {
+          "x0": 0,
+          "x1": 5.66,
+          "h0": 3.61,
+          "h1": 3.7,
+          "type": "cables"
+        },
+        {
+          "x0": 1.69,
+          "x1": 5.17,
+          "h0": 2.52,
+          "h1": 2.99,
+          "type": "sign",
+          "text": "ELIAN     PERRUQUERIA",
+          "board": [
+            83,
+            77,
+            80
+          ],
+          "ink": [
+            238,
+            234,
+            225
+          ],
+          "font": "serif"
+        },
+        {
+          "x0": 5.41,
+          "x1": 5.5,
+          "h0": 0,
+          "h1": 14.68,
+          "type": "downpipe",
+          "skin": {
+            "m": "granite",
+            "t": [
+              183,
+              170,
+              153
+            ]
+          },
+          "sleeve": true
+        }
+      ],
+      "ground": [
+        {
+          "x0": 0.29,
+          "x1": 1.29,
+          "h0": 0,
+          "h1": 2.75,
+          "kind": "door",
+          "skin": {
+            "m": "wood_varnished",
+            "t": [
+              99,
+              70,
+              56
+            ]
+          },
+          "style": "old iron and glass double door plain bars bell",
+          "fanlight": 0.44
+        },
+        {
+          "x0": 1.93,
+          "x1": 5.06,
+          "h0": 0,
+          "h1": 2.54,
+          "kind": "roller",
+          "skin": {
+            "m": "metal_painted",
+            "t": [
+              56,
+              53,
+              57
+            ]
+          },
+          "style": "sheet"
+        }
+      ],
+      "balconies": [
+        {
+          "x0": 0.34,
+          "x1": 4.71,
+          "h": 4.13,
+          "out": 0.68,
+          "slab": {
+            "skin": {
+              "m": "stucco_smooth",
+              "t": [
+                221,
+                205,
+                178
+              ]
+            },
+            "style": "plain",
+            "thick": 0.32
+          },
+          "rail": {
+            "type": "iron",
+            "style": "plain",
+            "skin": {
+              "m": "metal_painted",
+              "t": [
+                56,
+                53,
+                57
+              ]
+            },
+            "h": 1.02
+          }
+        },
+        {
+          "x0": 0.34,
+          "x1": 4.71,
+          "h": 7.34,
+          "out": 0.68,
+          "slab": {
+            "skin": {
+              "m": "stucco_smooth",
+              "t": [
+                221,
+                205,
+                178
+              ]
+            },
+            "style": "plain",
+            "thick": 0.32
+          },
+          "rail": {
+            "type": "iron",
+            "style": "plain",
+            "skin": {
+              "m": "metal_painted",
+              "t": [
+                56,
+                53,
+                57
+              ]
+            },
+            "h": 1.02
+          }
+        },
+        {
+          "x0": 0.34,
+          "x1": 4.71,
+          "h": 10.55,
+          "out": 0.68,
+          "slab": {
+            "skin": {
+              "m": "stucco_smooth",
+              "t": [
+                221,
+                205,
+                178
+              ]
+            },
+            "style": "plain",
+            "thick": 0.32
+          },
+          "rail": {
+            "type": "iron",
+            "style": "plain",
+            "skin": {
+              "m": "metal_painted",
+              "t": [
+                56,
+                53,
+                57
+              ]
+            },
+            "h": 1.02
+          }
+        }
+      ],
+      "windows": [
+        {
+          "x0": 0.91,
+          "x1": 1.97,
+          "h0": 4.13,
+          "h1": 6.42,
+          "frame": {
+            "skin": {
+              "m": "wood_varnished",
+              "t": [
+                99,
+                70,
+                56
+              ]
+            },
+            "leaves": 2
+          },
+          "blind": {
+            "type": "roller",
+            "down": 0.32,
+            "skin": {
+              "m": "granite",
+              "t": [
+                183,
+                170,
+                153
+              ]
+            }
+          },
+          "surround": {
+            "style": "flat",
+            "skin": {
+              "m": "stucco_smooth",
+              "t": [
+                210,
+                173,
+                140
+              ]
+            },
+            "w": 0.13,
+            "out": 0.04
+          },
+          "sill": null
+        },
+        {
+          "x0": 2.97,
+          "x1": 4.03,
+          "h0": 4.13,
+          "h1": 6.42,
+          "frame": {
+            "skin": {
+              "m": "wood_varnished",
+              "t": [
+                99,
+                70,
+                56
+              ]
+            },
+            "leaves": 2
+          },
+          "blind": {
+            "type": "roller",
+            "down": 0.32,
+            "skin": {
+              "m": "granite",
+              "t": [
+                183,
+                170,
+                153
+              ]
+            }
+          },
+          "surround": {
+            "style": "flat",
+            "skin": {
+              "m": "stucco_smooth",
+              "t": [
+                210,
+                173,
+                140
+              ]
+            },
+            "w": 0.13,
+            "out": 0.04
+          },
+          "sill": null
+        },
+        {
+          "x0": 0.91,
+          "x1": 1.97,
+          "h0": 7.34,
+          "h1": 9.63,
+          "frame": {
+            "skin": {
+              "m": "wood_varnished",
+              "t": [
+                99,
+                70,
+                56
+              ]
+            },
+            "leaves": 2
+          },
+          "blind": {
+            "type": "roller",
+            "down": 0.08,
+            "skin": {
+              "m": "granite",
+              "t": [
+                183,
+                170,
+                153
+              ]
+            }
+          },
+          "surround": {
+            "style": "flat",
+            "skin": {
+              "m": "stucco_smooth",
+              "t": [
+                210,
+                173,
+                140
+              ]
+            },
+            "w": 0.13,
+            "out": 0.04
+          },
+          "sill": null
+        },
+        {
+          "x0": 2.97,
+          "x1": 4.03,
+          "h0": 7.34,
+          "h1": 9.63,
+          "frame": {
+            "skin": {
+              "m": "wood_varnished",
+              "t": [
+                99,
+                70,
+                56
+              ]
+            },
+            "leaves": 2
+          },
+          "blind": {
+            "type": "roller",
+            "down": 0.08,
+            "skin": {
+              "m": "granite",
+              "t": [
+                183,
+                170,
+                153
+              ]
+            }
+          },
+          "surround": {
+            "style": "flat",
+            "skin": {
+              "m": "stucco_smooth",
+              "t": [
+                210,
+                173,
+                140
+              ]
+            },
+            "w": 0.13,
+            "out": 0.04
+          },
+          "sill": null
+        },
+        {
+          "x0": 0.91,
+          "x1": 1.97,
+          "h0": 10.55,
+          "h1": 12.84,
+          "frame": {
+            "skin": {
+              "m": "wood_varnished",
+              "t": [
+                99,
+                70,
+                56
+              ]
+            },
+            "leaves": 2
+          },
+          "blind": {
+            "type": "roller",
+            "down": 0.42,
+            "skin": {
+              "m": "granite",
+              "t": [
+                183,
+                170,
+                153
+              ]
+            }
+          },
+          "surround": {
+            "style": "flat",
+            "skin": {
+              "m": "stucco_smooth",
+              "t": [
+                210,
+                173,
+                140
+              ]
+            },
+            "w": 0.13,
+            "out": 0.04
+          },
+          "sill": null
+        },
+        {
+          "x0": 2.97,
+          "x1": 4.03,
+          "h0": 10.55,
+          "h1": 12.84,
+          "frame": {
+            "skin": {
+              "m": "wood_varnished",
+              "t": [
+                99,
+                70,
+                56
+              ]
+            },
+            "leaves": 2
+          },
+          "blind": {
+            "type": "roller",
+            "down": 0.42,
+            "skin": {
+              "m": "granite",
+              "t": [
+                183,
+                170,
+                153
+              ]
+            }
+          },
+          "surround": {
+            "style": "flat",
+            "skin": {
+              "m": "stucco_smooth",
+              "t": [
+                210,
+                173,
+                140
+              ]
+            },
+            "w": 0.13,
+            "out": 0.04
+          },
+          "sill": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,566 @@
+{
+ "wall": "c3133214CF5533C_1",
+ "note": "Three unequal arches over Piscolabis and the bars. Terraces hide the ground sills.",
+ "sections": [
+  {
+   "x0": 0,
+   "x1": 13.18,
+   "top": 9.59,
+   "skin": {
+    "m": "stucco_old",
+    "t": [
+     225,
+     201,
+     151
+    ]
+   },
+   "bands": [
+    {
+     "x0": 5.02,
+     "x1": 8.69,
+     "h0": 0,
+     "h1": 9.59,
+     "skin": {
+      "m": "stucco_old",
+      "t": [
+       203,
+       191,
+       165
+      ]
+     },
+     "out": 0.02
+    },
+    {
+     "x0": 8.7,
+     "x1": 13.18,
+     "h0": 0,
+     "h1": 4.59,
+     "skin": {
+      "m": "granite",
+      "t": [
+       95,
+       94,
+       86
+      ]
+     },
+     "out": 0.02
+    }
+   ],
+   "trims": [
+    {
+     "x0": 0,
+     "x1": 13.18,
+     "h0": 8.04,
+     "h1": 8.22,
+     "type": "cornice",
+     "skin": {
+      "m": "stucco_old",
+      "t": [
+       203,
+       191,
+       165
+      ]
+     },
+     "out": 0.23,
+     "style": "moulded"
+    },
+    {
+     "x0": 0,
+     "x1": 13.18,
+     "h0": 6.52,
+     "h1": 6.68,
+     "type": "string",
+     "skin": {
+      "m": "stucco_old",
+      "t": [
+       203,
+       191,
+       165
+      ]
+     },
+     "out": 0.14
+    },
+    {
+     "x0": 0.41,
+     "x1": 5.04,
+     "h0": 9.59,
+     "h1": 9.91,
+     "type": "gable",
+     "skin": {
+      "m": "stucco_old",
+      "t": [
+       225,
+       201,
+       151
+      ]
+     },
+     "out": 0.08,
+     "style": "segment",
+     "coping": {
+      "h": 0.13,
+      "out": 0.08,
+      "skin": {
+       "m": "stucco_old",
+       "t": [
+        203,
+        191,
+        165
+       ]
+      }
+     }
+    },
+    {
+     "x0": 8.39,
+     "x1": 12.65,
+     "h0": 9.59,
+     "h1": 9.91,
+     "type": "gable",
+     "skin": {
+      "m": "stucco_old",
+      "t": [
+       225,
+       201,
+       151
+      ]
+     },
+     "out": 0.08,
+     "style": "segment",
+     "coping": {
+      "h": 0.13,
+      "out": 0.08,
+      "skin": {
+       "m": "stucco_old",
+       "t": [
+        203,
+        191,
+        165
+       ]
+      }
+     }
+    },
+    {
+     "x0": 0.08,
+     "x1": 0.34,
+     "h0": 4.68,
+     "h1": 9.72,
+     "type": "pilaster",
+     "skin": {
+      "m": "stucco_old",
+      "t": [
+       203,
+       191,
+       165
+      ]
+     },
+     "out": 0.12
+    },
+    {
+     "x0": 4.77,
+     "x1": 5.03,
+     "h0": 4.68,
+     "h1": 9.72,
+     "type": "pilaster",
+     "skin": {
+      "m": "stucco_old",
+      "t": [
+       203,
+       191,
+       165
+      ]
+     },
+     "out": 0.12
+    },
+    {
+     "x0": 8.41,
+     "x1": 8.67,
+     "h0": 4.68,
+     "h1": 9.72,
+     "type": "pilaster",
+     "skin": {
+      "m": "stucco_old",
+      "t": [
+       203,
+       191,
+       165
+      ]
+     },
+     "out": 0.12
+    },
+    {
+     "x0": 12.76,
+     "x1": 13.02,
+     "h0": 4.68,
+     "h1": 9.72,
+     "type": "pilaster",
+     "skin": {
+      "m": "stucco_old",
+      "t": [
+       203,
+       191,
+       165
+      ]
+     },
+     "out": 0.12
+    }
+   ],
+   "windows": [
+    {
+     "x0": 1.41,
+     "x1": 4.26,
+     "h0": 4.78,
+     "h1": 7.47,
+     "frame": {
+      "skin": {
+       "m": "wood_varnished",
+       "t": [
+        105,
+        69,
+        53
+       ]
+      },
+      "leaves": 2
+     },
+     "depth": 0.19,
+     "head": "segment",
+     "rise": 0.85,
+     "surround": {
+      "style": "flat",
+      "skin": {
+       "m": "stucco_old",
+       "t": [
+        203,
+        191,
+        165
+       ]
+      },
+      "w": 0.16,
+      "out": 0.04
+     },
+     "glass": "dark"
+    },
+    {
+     "x0": 5.43,
+     "x1": 7.83,
+     "h0": 4.78,
+     "h1": 7.47,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        235,
+        233,
+        223
+       ]
+      },
+      "leaves": 2
+     },
+     "depth": 0.19,
+     "head": "segment",
+     "rise": 0.85,
+     "surround": {
+      "style": "flat",
+      "skin": {
+       "m": "stucco_old",
+       "t": [
+        203,
+        191,
+        165
+       ]
+      },
+      "w": 0.16,
+      "out": 0.04
+     },
+     "glass": "dark"
+    },
+    {
+     "x0": 9.39,
+     "x1": 11.87,
+     "h0": 4.78,
+     "h1": 7.47,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        235,
+        233,
+        223
+       ]
+      },
+      "leaves": 2
+     },
+     "depth": 0.19,
+     "head": "segment",
+     "rise": 0.85,
+     "surround": {
+      "style": "flat",
+      "skin": {
+       "m": "stucco_old",
+       "t": [
+        203,
+        191,
+        165
+       ]
+      },
+      "w": 0.16,
+      "out": 0.04
+     },
+     "glass": "dark"
+    }
+   ],
+   "balconies": [
+    {
+     "x0": 1.82,
+     "x1": 3.88,
+     "h": 4.8,
+     "out": 0.42,
+     "rail": {
+      "type": "iron",
+      "style": "rings",
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        55,
+        55,
+        55
+       ]
+      },
+      "h": 1.03
+     },
+     "slab": {
+      "thick": 0.18,
+      "style": "plain",
+      "skin": {
+       "m": "stucco_old",
+       "t": [
+        203,
+        191,
+        165
+       ]
+      }
+     }
+    },
+    {
+     "x0": 5.84,
+     "x1": 7.45,
+     "h": 4.8,
+     "out": 0.42,
+     "rail": {
+      "type": "iron",
+      "style": "rings",
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        55,
+        55,
+        55
+       ]
+      },
+      "h": 1.03
+     },
+     "slab": {
+      "thick": 0.18,
+      "style": "plain",
+      "skin": {
+       "m": "stucco_old",
+       "t": [
+        203,
+        191,
+        165
+       ]
+      }
+     }
+    },
+    {
+     "x0": 9.8,
+     "x1": 11.49,
+     "h": 4.8,
+     "out": 0.42,
+     "rail": {
+      "type": "iron",
+      "style": "rings",
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        55,
+        55,
+        55
+       ]
+      },
+      "h": 1.03
+     },
+     "slab": {
+      "thick": 0.18,
+      "style": "plain",
+      "skin": {
+       "m": "stucco_old",
+       "t": [
+        203,
+        191,
+        165
+       ]
+      }
+     }
+    }
+   ],
+   "ground": [
+    {
+     "x0": 1.53,
+     "x1": 3.96,
+     "h0": 0.08,
+     "h1": 3.73,
+     "kind": "shop",
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       55,
+       55,
+       55
+      ]
+     },
+     "inside": "cafe"
+    },
+    {
+     "x0": 5.74,
+     "x1": 7.79,
+     "h0": 0.08,
+     "h1": 3.89,
+     "kind": "shop",
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       55,
+       55,
+       55
+      ]
+     },
+     "inside": "restaurant"
+    },
+    {
+     "x0": 9.46,
+     "x1": 11.67,
+     "h0": 0.08,
+     "h1": 3.79,
+     "kind": "roller",
+     "skin": {
+      "m": "shutter_metal",
+      "t": [
+       212,
+       208,
+       198
+      ]
+     }
+    }
+   ],
+   "extras": [
+    {
+     "x0": 0.92,
+     "x1": 4.73,
+     "h0": 3.78,
+     "h1": 4.56,
+     "type": "sign",
+     "text": "PISCOLABIS",
+     "board": [
+      145,
+      41,
+      54
+     ],
+     "ink": [
+      246,
+      240,
+      221
+     ],
+     "font": "serif"
+    },
+    {
+     "x0": 5.55,
+     "x1": 8.1,
+     "h0": 3.78,
+     "h1": 4.52,
+     "type": "sign",
+     "text": "BARRET",
+     "board": [
+      88,
+      47,
+      50
+     ],
+     "ink": [
+      246,
+      240,
+      221
+     ],
+     "font": "condensed"
+    },
+    {
+     "x0": 1.43,
+     "x1": 4.26,
+     "h0": 6.56,
+     "h1": 6.94,
+     "type": "awning",
+     "skin": {
+      "m": "fabric",
+      "t": [
+       135,
+       50,
+       57
+      ]
+     },
+     "out": 0.54
+    },
+    {
+     "x0": 8.9,
+     "x1": 12.62,
+     "h0": 3.62,
+     "h1": 4.4,
+     "type": "awning",
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       55,
+       55,
+       55
+      ]
+     },
+     "out": 0.52
+    },
+    {
+     "x0": 0.29,
+     "x1": 1.37,
+     "h0": 1.94,
+     "h1": 2.89,
+     "type": "poster",
+     "skin": {
+      "m": "fabric",
+      "t": [
+       135,
+       50,
+       57
+      ]
+     }
+    },
+    {
+     "x0": 0,
+     "x1": 13.18,
+     "h0": 4.43,
+     "h1": 4.63,
+     "type": "cables"
+    },
+    {
+     "x0": 4.96,
+     "x1": 5.05,
+     "h0": 0,
+     "h1": 8.17,
+     "type": "downpipe",
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       119,
+       116,
+       108
+      ]
+     },
+     "sleeve": true
+    }
+   ]
+  }
+ ]
+}

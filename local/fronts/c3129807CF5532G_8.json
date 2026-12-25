@@ -1,0 +1,169 @@
+{
+  "wall": "c3129807CF5532G_8",
+  "note": "Narrow return with four single shuttered lights and white concrete lintels.",
+  "sections": [
+    {
+      "x0": 0,
+      "x1": 1.85,
+      "top": 17.18,
+      "skin": {
+        "m": "brick_red",
+        "t": [
+          202,
+          135,
+          102
+        ]
+      },
+      "windows": [
+        {
+          "x0": 0.33,
+          "x1": 1.06,
+          "h0": 6.1,
+          "h1": 7.8,
+          "frame": {
+            "skin": {
+              "m": "metal_painted",
+              "t": [
+                229,
+                228,
+                220
+              ]
+            },
+            "leaves": 1
+          },
+          "depth": 0.14,
+          "blind": {
+            "type": "roller",
+            "down": 1,
+            "skin": {
+              "m": "slats_roller",
+              "t": [
+                113,
+                64,
+                52
+              ]
+            }
+          }
+        },
+        {
+          "x0": 0.33,
+          "x1": 1.06,
+          "h0": 8.94,
+          "h1": 10.64,
+          "frame": {
+            "skin": {
+              "m": "metal_painted",
+              "t": [
+                229,
+                228,
+                220
+              ]
+            },
+            "leaves": 1
+          },
+          "depth": 0.14,
+          "blind": {
+            "type": "roller",
+            "down": 0.4,
+            "skin": {
+              "m": "slats_roller",
+              "t": [
+                113,
+                64,
+                52
+              ]
+            }
+          }
+        },
+        {
+          "x0": 0.33,
+          "x1": 1.06,
+          "h0": 11.78,
+          "h1": 13.48,
+          "frame": {
+            "skin": {
+              "m": "metal_painted",
+              "t": [
+                229,
+                228,
+                220
+              ]
+            },
+            "leaves": 1
+          },
+          "depth": 0.14,
+          "hs": [
+            11.78,
+            14.62
+          ],
+          "blind": {
+            "type": "roller",
+            "down": 0.78,
+            "skin": {
+              "m": "slats_roller",
+              "t": [
+                197,
+                184,
+                169
+              ]
+            }
+          }
+        }
+      ],
+      "ground": [],
+      "extras": [
+        {
+          "x0": 0,
+          "x1": 1.25,
+          "h0": 4.97,
+          "h1": 5.109999999999999,
+          "type": "cables",
+          "out": 0.11
+        }
+      ],
+      "trims": [
+        {
+          "x0": 1.09,
+          "x1": 1.44,
+          "h0": 5.1,
+          "h1": 17.18,
+          "type": "pilaster",
+          "out": 0.025,
+          "skin": {
+            "m": "stucco_smooth",
+            "t": [
+              223,
+              220,
+              209
+            ]
+          }
+        },
+        {
+          "x0": 0.29,
+          "x1": 1.85,
+          "h0": 5.1,
+          "h1": 5.35,
+          "type": "string",
+          "hs": [
+            5.1,
+            7.94,
+            10.78,
+            13.62,
+            16.46
+          ],
+          "out": 0.035,
+          "skin": {
+            "m": "stucco_smooth",
+            "t": [
+              223,
+              220,
+              209
+            ]
+          }
+        }
+      ],
+      "bands": [],
+      "balconies": []
+    }
+  ]
+}

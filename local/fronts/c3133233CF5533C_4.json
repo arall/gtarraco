@@ -1,0 +1,149 @@
+{
+  "wall": "c3133233CF5533C_4",
+  "note": "Blind warehouse, double-height recessed metal vehicle gate on right.",
+  "sections": [
+    {
+      "x0": 0,
+      "x1": 13.68,
+      "top": 8.52,
+      "skin": {
+        "m": "stucco_old",
+        "t": [
+          226,
+          222,
+          213
+        ]
+      },
+      "bands": [],
+      "windows": [],
+      "balconies": [],
+      "ground": [
+        {
+          "x0": 6.3,
+          "x1": 7.89,
+          "h0": 0,
+          "h1": 2.06,
+          "kind": "roller",
+          "skin": {
+            "m": "shutter_metal",
+            "t": [
+              151,
+              149,
+              145
+            ]
+          }
+        },
+        {
+          "x0": 8.4,
+          "x1": 13.25,
+          "h0": 0,
+          "h1": 3.66,
+          "kind": "porch",
+          "skin": {
+            "m": "metal_painted",
+            "t": [
+              44,
+              43,
+              44
+            ]
+          },
+          "thick": 0.28,
+          "deep": 1.62,
+          "wall": {
+            "m": "stucco_smooth",
+            "t": [
+              237,
+              234,
+              224
+            ]
+          },
+          "back": {
+            "ground": [
+              {
+                "x0": 8.43,
+                "x1": 13.22,
+                "h0": 0,
+                "h1": 2.43,
+                "kind": "garage",
+                "skin": {
+                  "m": "shutter_metal",
+                  "t": [
+                    151,
+                    149,
+                    145
+                  ]
+                }
+              }
+            ],
+            "extras": [
+              {
+                "x0": 8.48,
+                "x1": 13.17,
+                "h0": 2.48,
+                "h1": 3.56,
+                "type": "vent"
+              },
+              {
+                "x0": 9.64,
+                "x1": 12.25,
+                "h0": 0.74,
+                "h1": 1.83,
+                "type": "graffiti",
+                "style": "tag",
+                "ink": [
+                  44,
+                  43,
+                  44
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "trims": [
+        {
+          "x0": 0,
+          "x1": 13.68,
+          "h0": 8.43,
+          "h1": 8.52,
+          "type": "cornice",
+          "skin": {
+            "m": "shutter_metal",
+            "t": [
+              151,
+              149,
+              145
+            ]
+          },
+          "out": 0.1,
+          "style": "plain"
+        }
+      ],
+      "extras": [
+        {
+          "x0": 0,
+          "x1": 13.68,
+          "h0": 3.87,
+          "h1": 4.05,
+          "type": "cable"
+        },
+        {
+          "x0": 2.32,
+          "x1": 3.71,
+          "h0": 0.79,
+          "h1": 1.43,
+          "type": "graffiti",
+          "style": "tag"
+        },
+        {
+          "x0": 7.97,
+          "x1": 8.29,
+          "h0": 2.12,
+          "h1": 2.65,
+          "type": "plaque",
+          "style": "no parking"
+        }
+      ]
+    }
+  ]
+}

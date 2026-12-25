@@ -1,0 +1,570 @@
+{
+ "wall": "c2931501CF5523B_0",
+ "note": "Asisa corner tower; returns and concealed ground bays estimated.",
+ "sections": [
+  {
+   "x0": 0,
+   "x1": 3.33,
+   "top": 25.1,
+   "skin": {
+    "t": [
+     185,
+     180,
+     167
+    ],
+    "m": "stucco_smooth"
+   },
+   "bands": [],
+   "ground": [
+    {
+     "x0": 0.55,
+     "x1": 2.76,
+     "h0": 0.06,
+     "h1": 4.180000000000001,
+     "kind": "glazing",
+     "skin": {
+      "t": [
+       181,
+       151,
+       98
+      ],
+      "m": "metal_brushed"
+     },
+     "style": "",
+     "head": "segment",
+     "rise": 0.16,
+     "grid": {
+      "cols": 2,
+      "rows": 2
+     },
+     "transom": 1.74,
+     "inside": "office",
+     "panel": 0.14
+    }
+   ],
+   "windows": [
+    {
+     "x0": 0.81,
+     "x1": 2.52,
+     "h0": 4.86,
+     "h1": 6.86,
+     "frame": {
+      "skin": {
+       "t": [
+        181,
+        151,
+        98
+       ],
+       "m": "metal_brushed"
+      },
+      "leaves": 2
+     }
+    },
+    {
+     "x0": 0.81,
+     "x1": 2.52,
+     "h0": 7.66,
+     "h1": 9.66,
+     "frame": {
+      "skin": {
+       "t": [
+        237,
+        234,
+        222
+       ],
+       "m": "metal_painted"
+      },
+      "leaves": 2
+     },
+     "blind": {
+      "type": "roller",
+      "down": 0.2,
+      "skin": {
+       "t": [
+        216,
+        210,
+        196
+       ],
+       "m": "slats_roller"
+      }
+     }
+    },
+    {
+     "x0": 0.81,
+     "x1": 2.52,
+     "h0": 10.46,
+     "h1": 12.46,
+     "frame": {
+      "skin": {
+       "t": [
+        237,
+        234,
+        222
+       ],
+       "m": "metal_painted"
+      },
+      "leaves": 2
+     },
+     "blind": {
+      "type": "roller",
+      "down": 1,
+      "skin": {
+       "t": [
+        216,
+        210,
+        196
+       ],
+       "m": "slats_roller"
+      }
+     }
+    },
+    {
+     "x0": 0.81,
+     "x1": 2.52,
+     "h0": 13.26,
+     "h1": 15.26,
+     "frame": {
+      "skin": {
+       "t": [
+        237,
+        234,
+        222
+       ],
+       "m": "metal_painted"
+      },
+      "leaves": 2
+     },
+     "blind": {
+      "type": "roller",
+      "down": 1,
+      "skin": {
+       "t": [
+        216,
+        210,
+        196
+       ],
+       "m": "slats_roller"
+      }
+     }
+    },
+    {
+     "x0": 0.81,
+     "x1": 2.52,
+     "h0": 16.06,
+     "h1": 18.06,
+     "frame": {
+      "skin": {
+       "t": [
+        237,
+        234,
+        222
+       ],
+       "m": "metal_painted"
+      },
+      "leaves": 2
+     },
+     "blind": {
+      "type": "roller",
+      "down": 0.36,
+      "skin": {
+       "t": [
+        216,
+        210,
+        196
+       ],
+       "m": "slats_roller"
+      }
+     }
+    },
+    {
+     "x0": 0.81,
+     "x1": 2.52,
+     "h0": 18.86,
+     "h1": 20.86,
+     "frame": {
+      "skin": {
+       "t": [
+        237,
+        234,
+        222
+       ],
+       "m": "metal_painted"
+      },
+      "leaves": 2
+     },
+     "blind": {
+      "type": "roller",
+      "down": 0.95,
+      "skin": {
+       "t": [
+        216,
+        210,
+        196
+       ],
+       "m": "slats_roller"
+      }
+     }
+    },
+    {
+     "x0": 0.81,
+     "x1": 2.52,
+     "h0": 21.66,
+     "h1": 23.66,
+     "frame": {
+      "skin": {
+       "t": [
+        237,
+        234,
+        222
+       ],
+       "m": "metal_painted"
+      },
+      "leaves": 2
+     },
+     "blind": {
+      "type": "roller",
+      "down": 0.6,
+      "skin": {
+       "t": [
+        216,
+        210,
+        196
+       ],
+       "m": "slats_roller"
+      }
+     }
+    }
+   ],
+   "balconies": [
+    {
+     "x0": 0,
+     "x1": 3.33,
+     "h": 4.86,
+     "out": 0.54,
+     "rail": {
+      "type": "iron",
+      "style": "plain",
+      "h": 1.02,
+      "skin": {
+       "t": [
+        87,
+        88,
+        91
+       ],
+       "m": "granite_polished"
+      }
+     },
+     "slab": {
+      "thick": 0.17,
+      "style": "plain",
+      "skin": {
+       "t": [
+        153,
+        150,
+        145
+       ],
+       "m": "granite"
+      }
+     },
+     "plants": 0
+    },
+    {
+     "x0": 0,
+     "x1": 3.33,
+     "h": 7.66,
+     "out": 0.54,
+     "rail": {
+      "type": "iron",
+      "style": "plain",
+      "h": 1.02,
+      "skin": {
+       "t": [
+        87,
+        88,
+        91
+       ],
+       "m": "granite_polished"
+      }
+     },
+     "slab": {
+      "thick": 0.17,
+      "style": "plain",
+      "skin": {
+       "t": [
+        153,
+        150,
+        145
+       ],
+       "m": "granite"
+      }
+     },
+     "plants": 0
+    },
+    {
+     "x0": 0,
+     "x1": 3.33,
+     "h": 10.46,
+     "out": 0.54,
+     "rail": {
+      "type": "iron",
+      "style": "plain",
+      "h": 1.02,
+      "skin": {
+       "t": [
+        87,
+        88,
+        91
+       ],
+       "m": "granite_polished"
+      }
+     },
+     "slab": {
+      "thick": 0.17,
+      "style": "plain",
+      "skin": {
+       "t": [
+        153,
+        150,
+        145
+       ],
+       "m": "granite"
+      }
+     },
+     "plants": 0
+    },
+    {
+     "x0": 0,
+     "x1": 3.33,
+     "h": 13.26,
+     "out": 0.54,
+     "rail": {
+      "type": "iron",
+      "style": "plain",
+      "h": 1.02,
+      "skin": {
+       "t": [
+        87,
+        88,
+        91
+       ],
+       "m": "granite_polished"
+      }
+     },
+     "slab": {
+      "thick": 0.17,
+      "style": "plain",
+      "skin": {
+       "t": [
+        153,
+        150,
+        145
+       ],
+       "m": "granite"
+      }
+     },
+     "plants": 0.42
+    },
+    {
+     "x0": 0,
+     "x1": 3.33,
+     "h": 16.06,
+     "out": 0.54,
+     "rail": {
+      "type": "iron",
+      "style": "plain",
+      "h": 1.02,
+      "skin": {
+       "t": [
+        87,
+        88,
+        91
+       ],
+       "m": "granite_polished"
+      }
+     },
+     "slab": {
+      "thick": 0.17,
+      "style": "plain",
+      "skin": {
+       "t": [
+        153,
+        150,
+        145
+       ],
+       "m": "granite"
+      }
+     },
+     "plants": 0
+    },
+    {
+     "x0": 0,
+     "x1": 3.33,
+     "h": 18.86,
+     "out": 0.54,
+     "rail": {
+      "type": "iron",
+      "style": "plain",
+      "h": 1.02,
+      "skin": {
+       "t": [
+        87,
+        88,
+        91
+       ],
+       "m": "granite_polished"
+      }
+     },
+     "slab": {
+      "thick": 0.17,
+      "style": "plain",
+      "skin": {
+       "t": [
+        153,
+        150,
+        145
+       ],
+       "m": "granite"
+      }
+     },
+     "plants": 0.42
+    },
+    {
+     "x0": 0,
+     "x1": 3.33,
+     "h": 21.66,
+     "out": 0.54,
+     "rail": {
+      "type": "iron",
+      "style": "plain",
+      "h": 1.02,
+      "skin": {
+       "t": [
+        87,
+        88,
+        91
+       ],
+       "m": "granite_polished"
+      }
+     },
+     "slab": {
+      "thick": 0.17,
+      "style": "plain",
+      "skin": {
+       "t": [
+        153,
+        150,
+        145
+       ],
+       "m": "granite"
+      }
+     },
+     "plants": 0
+    }
+   ],
+   "trims": [
+    {
+     "x0": 0,
+     "x1": 3.33,
+     "h0": 4.42,
+     "h1": 4.62,
+     "type": "string",
+     "skin": {
+      "t": [
+       153,
+       150,
+       145
+      ],
+      "m": "granite"
+     },
+     "out": 0.24,
+     "style": "plain"
+    },
+    {
+     "x0": 0,
+     "x1": 3.33,
+     "h0": 24.91,
+     "h1": 25.1,
+     "type": "cornice",
+     "skin": {
+      "t": [
+       153,
+       150,
+       145
+      ],
+      "m": "granite"
+     },
+     "out": 0.29,
+     "style": "plain"
+    },
+    {
+     "x0": 0,
+     "x1": 3.33,
+     "h0": 24.19,
+     "h1": 24.4,
+     "type": "cornice",
+     "skin": {
+      "t": [
+       153,
+       150,
+       145
+      ],
+      "m": "granite"
+     },
+     "out": 0.54,
+     "style": "plain"
+    }
+   ],
+   "extras": [
+    {
+     "x0": 2.52,
+     "x1": 2.65,
+     "h0": 2.9,
+     "h1": 3.54,
+     "type": "blade_sign",
+     "out": 1.08,
+     "text": "asisa+",
+     "board": [
+      237,
+      234,
+      222
+     ],
+     "ink": [
+      26,
+      53,
+      112
+     ]
+    },
+    {
+     "x0": 0.55,
+     "x1": 2.76,
+     "h0": 1.74,
+     "h1": 2.2800000000000002,
+     "type": "sign",
+     "text": "asisa+",
+     "board": [
+      237,
+      234,
+      222
+     ],
+     "ink": [
+      26,
+      53,
+      112
+     ],
+     "font": "bold"
+    }
+   ],
+   "base": {
+    "top": 4.45,
+    "skin": {
+     "t": [
+      180,
+      170,
+      155
+     ],
+     "m": "ashlar"
+    }
+   }
+  }
+ ]
+}

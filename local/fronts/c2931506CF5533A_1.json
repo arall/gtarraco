@@ -1,0 +1,387 @@
+{
+ "wall": "c2931506CF5533A_1",
+ "note": "Three brick elevations, pale vertical window strips and restaurant on chamfer. Corner rails approximate.",
+ "sections": [
+  {
+   "x0": 0,
+   "x1": 4.91,
+   "top": 14.92,
+   "skin": {
+    "t": [
+     172,
+     98,
+     77
+    ],
+    "m": "brick_thin"
+   },
+   "bands": [],
+   "ground": [
+    {
+     "x0": 0.65,
+     "x1": 4.24,
+     "h0": 0.06,
+     "h1": 4.24,
+     "kind": "glazing",
+     "skin": {
+      "t": [
+       44,
+       43,
+       47
+      ],
+      "m": "metal_painted"
+     },
+     "style": "",
+     "grid": {
+      "cols": 3,
+      "rows": 2
+     },
+     "door": {
+      "x0": 1.28,
+      "x1": 3.52,
+      "h1": 2.56
+     },
+     "transom": 2.56,
+     "inside": "restaurant"
+    }
+   ],
+   "windows": [
+    {
+     "x0": 1.49,
+     "x1": 3.41,
+     "h0": 5,
+     "h1": 7.13,
+     "frame": {
+      "skin": {
+       "t": [
+        237,
+        234,
+        222
+       ],
+       "m": "metal_painted"
+      },
+      "leaves": 2
+     },
+     "blind": {
+      "type": "roller",
+      "down": 0.97,
+      "skin": {
+       "t": [
+        216,
+        210,
+        196
+       ],
+       "m": "slats_roller"
+      }
+     },
+     "surround": {
+      "style": "flat",
+      "w": 0.07,
+      "out": 0.035,
+      "skin": {
+       "t": [
+        218,
+        205,
+        182
+       ],
+       "m": "ashlar"
+      }
+     }
+    },
+    {
+     "x0": 1.49,
+     "x1": 3.41,
+     "h0": 7.94,
+     "h1": 10.07,
+     "frame": {
+      "skin": {
+       "t": [
+        237,
+        234,
+        222
+       ],
+       "m": "metal_painted"
+      },
+      "leaves": 2
+     },
+     "blind": {
+      "type": "roller",
+      "down": 1,
+      "skin": {
+       "t": [
+        216,
+        210,
+        196
+       ],
+       "m": "slats_roller"
+      }
+     },
+     "surround": {
+      "style": "flat",
+      "w": 0.07,
+      "out": 0.035,
+      "skin": {
+       "t": [
+        218,
+        205,
+        182
+       ],
+       "m": "ashlar"
+      }
+     }
+    },
+    {
+     "x0": 1.49,
+     "x1": 3.41,
+     "h0": 10.88,
+     "h1": 13.010000000000002,
+     "frame": {
+      "skin": {
+       "t": [
+        237,
+        234,
+        222
+       ],
+       "m": "metal_painted"
+      },
+      "leaves": 2
+     },
+     "blind": {
+      "type": "roller",
+      "down": 0.43,
+      "skin": {
+       "t": [
+        216,
+        210,
+        196
+       ],
+       "m": "slats_roller"
+      }
+     },
+     "surround": {
+      "style": "flat",
+      "w": 0.07,
+      "out": 0.035,
+      "skin": {
+       "t": [
+        218,
+        205,
+        182
+       ],
+       "m": "ashlar"
+      }
+     }
+    }
+   ],
+   "balconies": [
+    {
+     "x0": 0,
+     "x1": 4.91,
+     "h": 5,
+     "out": 0.59,
+     "rail": {
+      "type": "iron",
+      "style": "plain",
+      "h": 1.02,
+      "skin": {
+       "t": [
+        44,
+        43,
+        47
+       ],
+       "m": "metal_painted"
+      }
+     },
+     "slab": {
+      "thick": 0.17,
+      "style": "plain",
+      "skin": {
+       "t": [
+        226,
+        218,
+        201
+       ],
+       "m": "stucco_smooth"
+      }
+     }
+    },
+    {
+     "x0": 0,
+     "x1": 4.91,
+     "h": 7.94,
+     "out": 0.59,
+     "rail": {
+      "type": "iron",
+      "style": "plain",
+      "h": 1.02,
+      "skin": {
+       "t": [
+        44,
+        43,
+        47
+       ],
+       "m": "metal_painted"
+      }
+     },
+     "slab": {
+      "thick": 0.17,
+      "style": "plain",
+      "skin": {
+       "t": [
+        226,
+        218,
+        201
+       ],
+       "m": "stucco_smooth"
+      }
+     }
+    },
+    {
+     "x0": 0,
+     "x1": 4.91,
+     "h": 10.88,
+     "out": 0.59,
+     "rail": {
+      "type": "iron",
+      "style": "plain",
+      "h": 1.02,
+      "skin": {
+       "t": [
+        44,
+        43,
+        47
+       ],
+       "m": "metal_painted"
+      }
+     },
+     "slab": {
+      "thick": 0.17,
+      "style": "plain",
+      "skin": {
+       "t": [
+        226,
+        218,
+        201
+       ],
+       "m": "stucco_smooth"
+      }
+     }
+    }
+   ],
+   "trims": [
+    {
+     "x0": 0,
+     "x1": 4.91,
+     "h0": 13.71,
+     "h1": 13.93,
+     "type": "cornice",
+     "skin": {
+      "t": [
+       226,
+       218,
+       201
+      ],
+      "m": "stucco_smooth"
+     },
+     "out": 0.72,
+     "style": "plain"
+    },
+    {
+     "x0": 0,
+     "x1": 4.91,
+     "h0": 14.86,
+     "h1": 14.95,
+     "type": "string",
+     "skin": {
+      "t": [
+       171,
+       163,
+       151
+      ],
+      "m": "concrete"
+     },
+     "out": 0.09,
+     "style": "plain"
+    },
+    {
+     "x0": 0,
+     "x1": 4.91,
+     "h0": 4.62,
+     "h1": 4.76,
+     "type": "string",
+     "skin": {
+      "t": [
+       171,
+       163,
+       151
+      ],
+      "m": "concrete"
+     },
+     "out": 0.09,
+     "style": "plain"
+    }
+   ],
+   "extras": [
+    {
+     "x0": 2,
+     "x1": 2.97,
+     "h0": 2.93,
+     "h1": 3.83,
+     "type": "sign",
+     "text": "HABANA",
+     "board": [
+      46,
+      57,
+      91
+     ],
+     "ink": [
+      239,
+      154,
+      87
+     ]
+    },
+    {
+     "x0": 0.13,
+     "x1": 0.61,
+     "h0": 0.16,
+     "h1": 1.3,
+     "type": "poster",
+     "style": "black frame picture"
+    },
+    {
+     "x0": 4.28,
+     "x1": 4.78,
+     "h0": 0.2,
+     "h1": 1.34,
+     "type": "poster",
+     "skin": {
+      "t": [
+       44,
+       43,
+       47
+      ],
+      "m": "metal_painted"
+     }
+    },
+    {
+     "x0": 4.49,
+     "x1": 4.74,
+     "h0": 2.19,
+     "h1": 2.45,
+     "type": "house_number",
+     "text": "21"
+    }
+   ],
+   "base": {
+    "top": 4.69,
+    "skin": {
+     "t": [
+      214,
+      194,
+      163
+     ],
+     "m": "travertine"
+    }
+   }
+  }
+ ]
+}

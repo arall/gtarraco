@@ -1,0 +1,333 @@
+{
+ "wall": "c2930451CF5523B_0",
+ "note": "Dark fascia and bronze vacant glazing under two balconies. Plate crops the upper building; deep parcel also covers low back garages.",
+ "sections": [
+  {
+   "x0": 0,
+   "x1": 9.72,
+   "top": 7.06,
+   "skin": {
+    "m": "stucco_old",
+    "t": [
+     223,
+     201,
+     173
+    ]
+   },
+   "bands": [],
+   "windows": [
+    {
+     "x0": 4.04,
+     "x1": 5.01,
+     "h0": 4.82,
+     "h1": 6.53,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        232,
+        228,
+        217
+       ]
+      },
+      "leaves": 2
+     },
+     "blind": {
+      "type": "roller",
+      "down": 0,
+      "skin": {
+       "m": "slats_roller",
+       "t": [
+        225,
+        222,
+        210
+       ]
+      }
+     },
+     "surround": {
+      "style": "flat",
+      "w": 0.27,
+      "out": 0.035,
+      "skin": {
+       "m": "stucco_smooth",
+       "t": [
+        196,
+        143,
+        113
+       ]
+      }
+     }
+    },
+    {
+     "x0": 1.36,
+     "x1": 2.58,
+     "h0": 3.84,
+     "h1": 6.54,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        232,
+        228,
+        217
+       ]
+      },
+      "leaves": 2
+     },
+     "blind": {
+      "type": "roller",
+      "down": 0.92,
+      "skin": {
+       "m": "slats_roller",
+       "t": [
+        225,
+        222,
+        210
+       ]
+      }
+     },
+     "surround": {
+      "style": "flat",
+      "w": 0.21,
+      "out": 0.035,
+      "skin": {
+       "m": "stucco_smooth",
+       "t": [
+        196,
+        143,
+        113
+       ]
+      }
+     }
+    },
+    {
+     "x0": 6.8,
+     "x1": 8.02,
+     "h0": 3.84,
+     "h1": 6.54,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        232,
+        228,
+        217
+       ]
+      },
+      "leaves": 2
+     },
+     "blind": {
+      "type": "roller",
+      "down": 0,
+      "skin": {
+       "m": "slats_roller",
+       "t": [
+        225,
+        222,
+        210
+       ]
+      }
+     },
+     "surround": {
+      "style": "flat",
+      "w": 0.21,
+      "out": 0.035,
+      "skin": {
+       "m": "stucco_smooth",
+       "t": [
+        196,
+        143,
+        113
+       ]
+      }
+     }
+    }
+   ],
+   "ground": [
+    {
+     "x0": 0.15,
+     "x1": 2.99,
+     "h0": 0,
+     "h1": 2.28,
+     "kind": "glazing",
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       145,
+       119,
+       96
+      ]
+     },
+     "inside": "empty",
+     "grid": {
+      "cols": 2,
+      "rows": 1
+     },
+     "transom": 1.77
+    },
+    {
+     "x0": 3.18,
+     "x1": 5.88,
+     "h0": 0,
+     "h1": 2.28,
+     "kind": "glazing",
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       145,
+       119,
+       96
+      ]
+     },
+     "inside": "empty",
+     "grid": {
+      "cols": 2,
+      "rows": 1
+     },
+     "transom": 1.77
+    },
+    {
+     "x0": 6.16,
+     "x1": 9.43,
+     "h0": 0,
+     "h1": 2.28,
+     "kind": "glazing",
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       145,
+       119,
+       96
+      ]
+     },
+     "inside": "empty",
+     "grid": {
+      "cols": 2,
+      "rows": 1
+     },
+     "transom": 1.77
+    }
+   ],
+   "trims": [],
+   "extras": [
+    {
+     "x0": 0,
+     "x1": 9.72,
+     "h0": 3.43,
+     "h1": 3.56,
+     "type": "cables",
+     "out": 0.09
+    },
+    {
+     "x0": 1,
+     "x1": 4.41,
+     "h0": 2.45,
+     "h1": 3.25,
+     "type": "sign",
+     "text": "",
+     "board": [
+      54,
+      54,
+      57
+     ],
+     "ink": [
+      232,
+      228,
+      217
+     ],
+     "font": "bold",
+     "out": 0.1
+    },
+    {
+     "x0": 0.84,
+     "x1": 3.12,
+     "h0": 3.86,
+     "h1": 4.84,
+     "type": "net",
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       37,
+       67,
+       65
+      ]
+     },
+     "out": 0.8
+    }
+   ],
+   "balconies": [
+    {
+     "x0": 0.86,
+     "x1": 3.08,
+     "h": 3.84,
+     "out": 0.77,
+     "slab": {
+      "thick": 0.17,
+      "skin": {
+       "m": "ashlar",
+       "t": [
+        212,
+        199,
+        181
+       ]
+      }
+     },
+     "rail": {
+      "type": "iron",
+      "style": "rings",
+      "h": 1,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        54,
+        54,
+        57
+       ]
+      }
+     }
+    },
+    {
+     "x0": 6.3,
+     "x1": 8.52,
+     "h": 3.84,
+     "out": 0.77,
+     "slab": {
+      "thick": 0.17,
+      "skin": {
+       "m": "ashlar",
+       "t": [
+        212,
+        199,
+        181
+       ]
+      }
+     },
+     "rail": {
+      "type": "iron",
+      "style": "rings",
+      "h": 1,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        54,
+        54,
+        57
+       ]
+      }
+     }
+    }
+   ],
+   "base": {
+    "top": 3.44,
+    "skin": {
+     "m": "metal_painted",
+     "t": [
+      41,
+      39,
+      43
+     ]
+    }
+   }
+  }
+ ]
+}

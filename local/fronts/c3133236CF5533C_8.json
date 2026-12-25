@@ -1,0 +1,76 @@
+{
+  "wall": "c3133236CF5533C_8",
+  "note": "Open demolition site behind green construction mesh. Internal party-wall scars omitted.",
+  "sections": [
+    {
+      "x0": 0,
+      "x1": 22.22,
+      "top": 0.12,
+      "skin": {
+        "m": "concrete",
+        "t": [
+          87,
+          90,
+          81
+        ]
+      },
+      "bands": [],
+      "windows": [],
+      "balconies": [],
+      "ground": [],
+      "trims": [],
+      "extras": [
+        {
+          "x0": 0,
+          "x1": 22.22,
+          "h0": 0.04,
+          "h1": 1.4,
+          "type": "fence",
+          "skin": {
+            "m": "shutter_metal",
+            "t": [
+              151,
+              149,
+              145
+            ]
+          },
+          "style": "railing",
+          "out": 0.05
+        },
+        {
+          "x0": 0,
+          "x1": 22.22,
+          "h0": 0.01,
+          "h1": 1.44,
+          "type": "net",
+          "skin": {
+            "m": "fabric",
+            "t": [
+              48,
+              77,
+              68
+            ]
+          },
+          "out": 0.11,
+          "style": "see-through"
+        },
+        {
+          "x0": 5.58,
+          "x1": 6.03,
+          "h0": 0.72,
+          "h1": 1.06,
+          "type": "plaque",
+          "skin": {
+            "m": "stucco_smooth",
+            "t": [
+              212,
+              171,
+              56
+            ]
+          },
+          "out": 0.15
+        }
+      ]
+    }
+  ]
+}

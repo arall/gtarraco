@@ -53,7 +53,7 @@ to an agent together with the name of a batch. The loop is: read the plates, wri
 then someone else reviews into `local/reviews/`. Solve heights with `true_at.py` before writing any: this saved whole rounds.
 
 **What is open:** `mapa.html` in the running game shows every street as done, begun or not begun, with its share; `scripts/street_map.py` works it out from
-`local/reviews/` and the surveyed pavings (a new paving must be added to its list `PAVINGS`). The README lists the ways to help.
+`local/reviews/` and the surveyed pavings (register standalone surveys in `src/pavings.json`). The README lists the ways to help.
 
 **A new zone**
 1. Agree on who takes it. Add its polygon to `local/zones.json` under a new name; do not touch the polygons that exist.

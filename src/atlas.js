@@ -121,7 +121,10 @@ export function atlas(city, ground, me, keys, teleport) {
   mini.onkeydown = e => { if (['Enter',' '].includes(e.key)) { e.preventDefault(); mini.click(); } };
   const title = () => mini.setAttribute('aria-label',mini.title=t('map'));
   title(); onLanguage(title);
-  dialog.onkeydown = e => e.stopPropagation();
+  dialog.onkeydown = e => {
+    e.stopPropagation();
+    if (e.code === 'KeyM' && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey) dialog.close();
+  };
   function move(factor,u=0,v=0,dx=0,dz=0) {
     const next = Math.max(.25,Math.min(5,zoom*factor));
     x = Math.max(x0,Math.min(x0+sheet.width,x+(u-dx)/zoom-u/next));

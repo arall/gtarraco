@@ -90,6 +90,8 @@ export class Yard {
   build(materials, letters, far) { return assemble(this.pack(), materials, letters, far); }
 }
 
+const PRIMES = [12.9898, 78.233, 37.719, 4.1414, 9.77], FLAT = [0, 0, 0];
+
 /** One wall: `left` and `right` are its ends [x, z] seen from the street, `foot` the height of the pavement. */
 export class Front {
   /** `mid`: the fine version made coarsely, for some 25 to 60 m. */
@@ -102,32 +104,35 @@ export class Front {
   }
 
   /** Always the same number, 0 to 1, for the same arguments. */
-  dice(...n) { const v = Math.sin(n.reduce((s, q, i) => s + q * [12.9898, 78.233, 37.719, 4.1414, 9.77][i % 5], this.seed * 3.17)) * 43758.5453; return v - Math.floor(v); }
+  dice() { let s = this.seed * 3.17; for (let i = 0; i < arguments.length; i++) s += arguments[i] * PRIMES[i % 5]; const v = Math.sin(s) * 43758.5453; return v - Math.floor(v); }
 
   world(x, h, o) { return [this.left[0] + this.X[0] * x + this.O[0] * o, this.foot + h, this.left[1] + this.X[1] * x + this.O[1] * o]; }
   turn(x, h, o) { return [this.X[0] * x + this.O[0] * o, h, this.X[1] * x + this.O[1] * o]; }
 
-  /** A triangle of the solid: corners [x, h, o]; its normal is worked out unless given (one, or one a corner). */
+  /** A triangle of the solid: corners [x, h, o]; its normal is worked out unless given (one, or one a corner). Millions are made while loading, so it makes no lists of its own. */
   tri(a, b, c, s, normals) {
     const t = this.yard.parts.solid;
     let n = normals;
     if (!n || typeof n[0] === 'number') {
-      const u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], v = [c[0] - a[0], c[1] - a[1], c[2] - a[2]];
-      let q = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]];
-      const l = Math.hypot(...q);
+      const u0 = b[0] - a[0], u1 = b[1] - a[1], u2 = b[2] - a[2], v0 = c[0] - a[0], v1 = c[1] - a[1], v2 = c[2] - a[2];
+      let x = u1 * v2 - u2 * v1, h = u2 * v0 - u0 * v2, o = u0 * v1 - u1 * v0;
+      const l = Math.hypot(x, h, o);
       if (l < 1e-9) return;
-      q = q.map((k) => k / l);
-      if (n && q[0] * n[0] + q[1] * n[1] + q[2] * n[2] < 0) q = q.map((k) => -k);   // a single normal is a hint of the side
-      n = [q, q, q];
+      x /= l; h /= l; o /= l;
+      if (n && x * n[0] + h * n[1] + o * n[2] < 0) { x = -x; h = -h; o = -o; }   // a single normal is a hint of the side
+      FLAT[0] = x; FLAT[1] = h; FLAT[2] = o; n = null;
     }
     if (!s.lin) s.lin = new THREE.Color().setRGB(...s.t.map((k) => k / 255), THREE.SRGBColorSpace).toArray();
     const layer = STONES * stonesOf(s, this.zone) + (LAYER[s.m] ?? LAYER.plain) + (s.turn ? TURNED : 0) + (typeof s.wear === 'number' ? 0.05 + 0.9 * Math.min(1, Math.max(0, s.wear)) : 0);
-    [a, b, c].forEach((p, i) => {
-      const m = n[i], ax = Math.abs(m[0]), ah = Math.abs(m[1]), ao = Math.abs(m[2]);
-      t.position.push(...this.world(...p)); t.normal.push(...this.turn(...m));
-      t.at.push(...(ah > ax && ah > ao ? [p[0], p[2]] : ax > ao ? [p[2], p[1]] : [p[0], p[1]]));
-      t.tint.push(...s.lin); t.layer.push(layer); t.drip.push(...(this.under ? [this.under - p[1], this.runs] : [99, 0]));
-    });
+    const { X, O, left } = this, { lin } = s;
+    for (let i = 0; i < 3; i++) {
+      const p = i === 0 ? a : i === 1 ? b : c, m = n ? n[i] : FLAT, ax = Math.abs(m[0]), ah = Math.abs(m[1]), ao = Math.abs(m[2]), top = ah > ax && ah > ao, side = !top && ax > ao;
+      t.position.push(left[0] + X[0] * p[0] + O[0] * p[2], this.foot + p[1], left[1] + X[1] * p[0] + O[1] * p[2]);
+      t.normal.push(X[0] * m[0] + O[0] * m[2], m[1], X[1] * m[0] + O[1] * m[2]);
+      t.at.push(side ? p[2] : p[0], top ? p[2] : p[1]);
+      t.tint.push(lin[0], lin[1], lin[2]); t.layer.push(layer);
+      if (this.under) t.drip.push(this.under - p[1], this.runs); else t.drip.push(99, 0);
+    }
   }
 
   /** Four corners in turn; `hint` is a rough direction [x, h, o] towards the side it is seen from. */

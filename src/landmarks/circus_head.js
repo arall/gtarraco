@@ -38,12 +38,13 @@ class Wall extends Front {
   }
 }
 
-export const hash = (...n) => { const v = Math.sin(n.reduce((s, q, i) => s + q * [12.9898, 78.233, 37.719, 4.1414][i % 4], 7.31)) * 43758.5453; return v - Math.floor(v); };
+const PRIMES = [12.9898, 78.233, 37.719, 4.1414];
+export function hash() { let s = 7.31; for (let i = 0; i < arguments.length; i++) s += arguments[i] * PRIMES[i % 4]; const v = Math.sin(s) * 43758.5453; return v - Math.floor(v); }
+const ease = (t) => t * t * (3 - 2 * t), mix = (a, b, t) => a + (b - a) * t, layer = (i, j, c, u, v) => mix(mix(hash(i, j, c), hash(i + 1, j, c), u), mix(hash(i, j + 1, c), hash(i + 1, j + 1, c), u), v);
 /** Soft noise about 0, from -0.5 to 0.5. */
 export function noise(x, y, z = 0) {
-  const i = Math.floor(x), j = Math.floor(y), k = Math.floor(z), e = (t) => t * t * (3 - 2 * t), u = e(x - i), v = e(y - j), w = e(z - k), mix = (a, b, t) => a + (b - a) * t;
-  const g = (c) => mix(mix(hash(i, j, c), hash(i + 1, j, c), u), mix(hash(i, j + 1, c), hash(i + 1, j + 1, c), u), v);
-  return mix(g(k), g(k + 1), w) - 0.5;
+  const i = Math.floor(x), j = Math.floor(y), k = Math.floor(z), u = ease(x - i), v = ease(y - j), w = ease(z - k);
+  return mix(layer(i, j, k, u, v), layer(i, j, k + 1, u, v), w) - 0.5;
 }
 export const rough = (x, y, z, big = 1) => noise(x / big, y / big, z / big) * 0.65 + noise(x / big * 2.7 + 9, y / big * 2.7, z / big * 2.7) * 0.35;
 /** Broken rock, 0 to 1: beds that dip one way, split by cracks. */

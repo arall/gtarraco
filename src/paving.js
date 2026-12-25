@@ -253,24 +253,20 @@ function kerbsOf({ data, ground, level }) {
     };
     const n = Math.max(1, Math.round(total / long)), cuts = Array.from({ length: n + 1 }, (_, i) => (i && i < n ? (i + (rnd() - 0.5) * vary) : i) * total / n);
     const stones = Array.from({ length: n }, (_, i) => { const from = cuts[i] + 0.004, to = cuts[i + 1] - 0.004, m = post((from + to) / 2); return { from, to, tone: rnd(), place: placeOf(m.x, m.z) }; });
-    // The top of it for the wheels: how high it stands at x, z over the old terrain, or -9.
-    const top = (x, z) => {
-      let best = -9;
-      dir.forEach(([dx, dz, l], i) => {
-        const s = (x - p[i][0]) * dx + (z - p[i][1]) * dz, o = (z - p[i][1]) * dx - (x - p[i][0]) * dz;
-        if (o < 0 || o > w || s < -w || s > l + w) return;
-        // Between the mitres at both ends
-        const [a, b] = ends[i];
-        if (s < a * o - 1e-3 || s > l + b * o + 1e-3) return;
-        let r = 0; while (r < section.length - 2 && section[r + 1][0] < o) r++;
-        const [[o0, y0], [o1, y1]] = [section[r], section[r + 1]], t = o1 > o0 ? Math.min(1, Math.max(0, (o - o0) / (o1 - o0))) : 1, f = Math.min(l, Math.max(0, s));
-        best = Math.max(best, level.kerb(p[i][0] + dx * f, p[i][1] + dz * f, y0 + (y1 - y0) * t, foot, k === 'coping' && !flat));
-      });
-      return best;
-    };
+    // The top of it for the wheels, one for each stretch between two corners: how high it stands at x, z over the old terrain, or -9.
+    const tops = dir.map(([dx, dz, l], i) => (x, z) => {
+      const s = (x - p[i][0]) * dx + (z - p[i][1]) * dz, o = (z - p[i][1]) * dx - (x - p[i][0]) * dz;
+      if (o < 0 || o > w || s < -w || s > l + w) return -9;
+      // Between the mitres at both ends
+      const [a, b] = ends[i];
+      if (s < a * o - 1e-3 || s > l + b * o + 1e-3) return -9;
+      let r = 0; while (r < section.length - 2 && section[r + 1][0] < o) r++;
+      const [[o0, y0], [o1, y1]] = [section[r], section[r + 1]], t = o1 > o0 ? Math.min(1, Math.max(0, (o - o0) / (o1 - o0))) : 1, f = Math.min(l, Math.max(0, s));
+      return level.kerb(p[i][0] + dx * f, p[i][1] + dz * f, y0 + (y1 - y0) * t, foot, k === 'coping' && !flat);
+    });
     const lean = (s, i) => { const q = post(s); return q.ox * dir[i][0] + q.oz * dir[i][1]; }, ends = dir.map((_, i) => [lean(start[i], i), lean(start[i + 1] - 1e-5, i)]);
     return {
-      p, w, stones, top, places: new Set(Array.from({ length: Math.ceil(total) + 1 }, (_, i) => { const q = post(Math.min(total, i)); return placeOf(q.x, q.z); })),
+      p, w, stones, tops, places: new Set(Array.from({ length: Math.ceil(total) + 1 }, (_, i) => { const q = post(Math.min(total, i)); return placeOf(q.x, q.z); })),
       stone: (mould, { from, to, tone }) => body(mould, from, to, section, tone, true, false),
       bed: (mould) => body(mould, 0, total, low, -1, !ring, false, true),
       far: (mould) => body(mould, 0, total, k === 'bench' ? section : [section[0], section[section.length > 5 ? 3 : 2], section[section.length - 1]], 0.5, false, true),
@@ -629,29 +625,29 @@ function standing({ data, level, kerbs, pieces }) {
   const filled = (rings) => {
     const rows = new Map();
     for (const r of rings) r.forEach((a, i) => { const b = r[(i + 1) % r.length]; for (let v = Math.floor(Math.min(a[1], b[1]) / WIDE); v <= Math.floor(Math.max(a[1], b[1]) / WIDE); v++) { if (!rows.has(v)) rows.set(v, []); rows.get(v).push([a, b]); } });
-    return (x, z) => { let odd = false; for (const [[ax, az], [bx, bz]] of rows.get(Math.floor(z / WIDE)) || none) if (az > z !== bz > z && x < (bx - ax) * (z - az) / (bz - az) + ax) odd = !odd; return odd; };
+    return (x, z) => { let odd = false; const row = rows.get(Math.floor(z / WIDE)) || none; for (let i = 0; i < row.length; i++) { const a = row[i][0], b = row[i][1], ax = a[0], az = a[1], bx = b[0], bz = b[1]; if (az > z !== bz > z && x < (bx - ax) * (z - az) / (bz - az) + ax) odd = !odd; } return odd; };
   };
   // What the porches take out
   const gone = new Map();
   for (const r of data.cuts || []) { const f = filled([r]), [xs, zs] = [0, 1].map((i) => r.map((q) => Math.floor(q[i] / WIDE))); for (let i = Math.min(...xs); i <= Math.max(...xs); i++) for (let j = Math.min(...zs); j <= Math.max(...zs); j++) { const key = i * 65536 + j; if (!gone.has(key)) gone.set(key, []); gone.get(key).push(f); } }
-  const cut = (x, z) => (gone.get(Math.floor(x / WIDE) * 65536 + Math.floor(z / WIDE)) || none).some((f) => f(x, z));
+  const cut = (x, z) => { const list = gone.get(Math.floor(x / WIDE) * 65536 + Math.floor(z / WIDE)) || none; for (let i = 0; i < list.length; i++) if (list[i](x, z)) return true; return false; };
   for (const { p, h, under = 0 } of pieces) { const f = filled(p); put(p[0], 0, (x, z) => (f(x, z) && !cut(x, z) ? level.area(x, z, h) - under : -9)); }
-  for (const k of kerbs) k.p.slice(1).forEach((q, i) => put([k.p[i], q], k.w * 1.7, k.top));
+  for (const k of kerbs) k.p.slice(1).forEach((q, i) => put([k.p[i], q], k.w * 1.7, k.tops[i]));
   for (const [x, z, w, h, d] of data.cubes) put([[x, z]], Math.hypot(w, d) / 2, (px, pz) => (Math.abs((px - x) * c + (pz - z) * s) < w / 2 && Math.abs((pz - z) * c - (px - x) * s) < d / 2 ? level.area(x, z, 0.12) + h - 0.02 : -9));
   const SIDE = 64, blocks = new Map();
   const liftAt = (i, j) => {
     const key = Math.floor(j / SIDE) * 65536 + Math.floor(i / SIDE), k = (j % SIDE) * SIDE + i % SIDE;
     let block = blocks.get(key);
     if (!block) blocks.set(key, block = new Float32Array(SIDE * SIDE).fill(NaN));
-    if (block[k] !== block[k]) { const [x, z] = world(u0 + i * CELL, v0 + j * CELL); let most = -9; for (const what of cells.get(Math.floor(x / WIDE) * 65536 + Math.floor(z / WIDE)) || none) most = Math.max(most, what(x, z)); block[k] = most; }
+    if (block[k] !== block[k]) { const u = u0 + i * CELL, v = v0 + j * CELL, x = ax + u * c - v * s, z = az + u * s + v * c, list = cells.get(Math.floor(x / WIDE) * 65536 + Math.floor(z / WIDE)) || none; let most = -9; for (let q = 0; q < list.length; q++) most = Math.max(most, list[q](x, z)); block[k] = most; }
     return block[k];
   };
-  /** Height over the old terrain, or null outside. */
+  /** Height over the old terrain, or null outside. Asked for so often while loading that it must make no lists: Safari is very slow at throwing them away. */
   const height = (x, z) => {
-    const [u, v] = local(x, z), fu = (u - u0) / CELL, fv = (v - v0) / CELL, i = Math.floor(fu), j = Math.floor(fv), a = fu - i, b = fv - j;
+    const u = (x - ax) * c + (z - az) * s, v = (z - az) * c - (x - ax) * s, fu = (u - u0) / CELL, fv = (v - v0) / CELL, i = Math.floor(fu), j = Math.floor(fv), a = fu - i, b = fv - j;
     if (i < 0 || j < 0 || i > nu - 2 || j > nv - 2) return null;
     let sum = 0, all = 0;
-    for (const [p, q, w] of [[i, j, (1 - a) * (1 - b)], [i + 1, j, a * (1 - b)], [i, j + 1, (1 - a) * b], [i + 1, j + 1, a * b]]) { const l = liftAt(p, q); if (l > -5) { sum += l * w; all += w; } }
+    for (let k = 0; k < 4; k++) { const p = k & 1, q = k >> 1, w = (p ? a : 1 - a) * (q ? b : 1 - b), l = liftAt(i + p, j + q); if (l > -5) { sum += l * w; all += w; } }
     return all > 0.4 ? sum / all : null;
   };
   return { height, local, world, inside: (x, z) => height(x, z) !== null };

@@ -3,7 +3,7 @@ import { Ground, makeFar, makeKerbs, makeLines, makeSea, makeSky, makeTerrain } 
 import { makeBuildings, makeWalls } from './buildings.js';
 import { loadFacades } from './facades.js';
 import { Relief } from './relief.js';
-import { houseMaterial, stack } from './surfaces.js';
+import { calmScans, fetchScans, houseMaterial, scansReady, stack } from './surfaces.js';
 import { makeFurniture } from './furniture.js';
 import { Finisher } from './finish.js';
 import { makeTrees } from './trees.js';
@@ -95,9 +95,10 @@ const photos = await loadFacades();
 const SOIL = ['asphalt', 'plaster', 'earth'];
 const [city, heights, houseHeights, farHeights, mask, orto, farPhoto, street, steps, soil, soilBumps, things, noTrees, yards] = await Promise.all([
   photos?.city ?? file('city.json', 'json'), file('ground.bin', 'arrayBuffer'), file('ground_houses.bin', 'arrayBuffer'), file('far.bin', 'arrayBuffer'),
-  texture(base + 'ground.png', limit), texture(base + 'orto.jpg', limit), texture(base + 'far.jpg', limit),
-  file('street.json', 'json'), file('step.png', 'blob').then((b) => createImageBitmap(b, { colorSpaceConversion: 'none' })), stack(SOIL, 'c'), stack(SOIL, 'n'), file('furniture.json', 'json'), file('no_trees.json', 'json'), texture(base + 'yards_ground.png', limit),
+  texture(base + 'ground.webp', limit), texture(base + 'orto.jpg', limit), texture(base + 'far.jpg', limit),
+  file('street.json', 'json'), file('step.webp', 'blob').then((b) => createImageBitmap(b, { colorSpaceConversion: 'none' })), stack(SOIL, 'c'), stack(SOIL, 'n'), file('furniture.json', 'json'), file('no_trees.json', 'json'), texture(base + 'yards_ground.webp', limit),
 ]).catch((e) => { failed('failed'); throw e; });
+fetchScans();
 orto.colorSpace = farPhoto.colorSpace = THREE.SRGBColorSpace;
 // Bitmaps keep their first row on top: meshes with v pointing up need it turned over.
 const turned = (t) => { const c = t.clone(); c.repeat.y = -1; c.offset.y = 1; c.needsUpdate = true; return c; };
@@ -646,6 +647,8 @@ if (phone) {
   // The card has lost what is no longer kept here.
   view.addEventListener('webglcontextrestored', () => location.reload());
 }
+// Pictures taken by the scripts start with #skip and want every scan; a rider sees them come during the flight.
+if (quick) await scansReady(); else calmScans();
 let last = performance.now();
 renderer.setAnimationLoop((now) => {
   const dt = Math.min(0.05, (now - last) / 1000);

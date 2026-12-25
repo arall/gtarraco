@@ -10,7 +10,7 @@ import re
 import subprocess
 import sys
 
-PICTURES = [r'public/tex/.+\.jpg', r'public/city/(amphitheatre|balco|ground|palmeres|seafront|step|walls|yards_ground)\.png', r'public/city/(far|orto)\.jpg', r'data/orto_(far|near)\.jpg', r'docs/models\.jpg',
+PICTURES = [r'public/tex/.+\.jpg', r'public/city/(amphitheatre|balco|palmeres|seafront|walls)\.png', r'public/city/(ground|step|yards_ground)\.webp', r'public/city/(far|orto)\.jpg', r'data/orto_(far|near)\.jpg', r'docs/models\.jpg',
             r'data/mdsn_[ev]025\.bin']   # the last: heights of the national LiDAR, kept as TIFF
 LOCAL = [r'local/(city|city_blocks|zones|batches|plan_fixes|colours|roofs|roof_colours)\.json', r'local/fronts/c\w+_\d+\.json', r'local/(houses|reviews)/c\w+\.json', r'local/plates/houses\.json', r'local/relief/relief\.json', r'local/facades/index\.json', r'local/landmarks/\w+/\w+\.md']
 MAGIC = [b'\xff\xd8\xff', b'\x89PNG', b'GIF8', b'II*\0', b'MM\0*', b'BM', b'%PDF', b'PK\x03\x04', b'\x1f\x8b', b'LASF', b'\x93NUMPY']

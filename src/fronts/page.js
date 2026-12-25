@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { Front, Letters, Yard, buildFront, loadParts, seedOf } from './core.js';
 import { createMaterials } from './materials.js';
+import { scansReady } from '../surfaces.js';
 
 // ?wall=NAME&view=front|street|close&w=..&h=..&far  (far: the version for a distance; mid: the one between)
 const q = new URLSearchParams(location.search), W = +(q.get('w') || 1000), H = +(q.get('h') || 1000), view = q.get('view') || 'front';
@@ -31,6 +32,7 @@ try {
     const cx = +(q.get('cx') || -2), ch = +(q.get('ch') || 1.7), co = +(q.get('co') || 8);
     camera.position.set(cx, ch, co); camera.lookAt(+(q.get('tx') || len * 0.5), +(q.get('th') || Math.min(8, top * 0.42)), 0);
   }
+  await scansReady();
   renderer.render(scene, camera);
   window.done = { triangles: renderer.info.render.triangles, solid: yard.parts.solid.layer.length / 3 };
 } catch (e) { console.error(e.message); window.done = { error: e.message }; }

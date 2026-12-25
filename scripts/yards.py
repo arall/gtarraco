@@ -1,4 +1,4 @@
-"""What lies on the ground where no street, pavement or lawn does: writes public/city/yards_ground.png for src/ground.js.
+"""What lies on the ground where no street, pavement or lawn does: writes public/city/yards_ground.webp for src/ground.js.
 
 python3 scripts/yards.py     after parcels.py or build_city.py; a few seconds
 
@@ -18,7 +18,7 @@ from scipy import ndimage as ndi
 from views import utm
 
 Image.MAX_IMAGE_PIXELS = None
-OUT = 'public/city/yards_ground.png'
+OUT = 'public/city/yards_ground.webp'
 
 city = json.load(open('local/city.json'))
 g = city['grid']
@@ -69,5 +69,5 @@ out[..., 2] = parks | (town & wide & ~grown & ~earth)
 out[..., 1] = np.where(town & grown & ~parks, 1, np.where(earth, 0.62, 0))
 out[..., 0] = town & (out[..., 1:].sum(2) == 0)
 out = np.stack([cv2.GaussianBlur(out[..., k], (0, 0), 0.8) for k in range(3)], 2)
-Image.fromarray((out * 255).round().astype(np.uint8)).save(OUT, optimize=True)
+Image.fromarray((out * 255).round().astype(np.uint8)).save(OUT, lossless=True, exact=True, quality=100, method=6)
 print({n: int((out[..., k] > 0.5)[houses == 0].sum()) for k, n in enumerate(('hard', 'green', 'asphalt'))}, 'm2; car parks', int(parks.sum()))

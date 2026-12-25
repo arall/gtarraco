@@ -8,19 +8,54 @@ const SCANS = ['plaster', 'stone', 'brick', 'wood'];
 const METRES = [2.2, 2.6, 1.5, 1.1];
 const SIZE = phone ? 512 : 1024;
 
-export async function stack(names, part) {
-  const data = new Uint8Array(SIZE * SIZE * 4 * names.length);
-  const c = document.createElement('canvas');
-  c.width = c.height = SIZE;
-  const k = c.getContext('2d', { willReadFrequently: true });
-  const images = await Promise.all(names.map(async (n) => createImageBitmap(await (await fetch(`${import.meta.env.BASE_URL}tex/${n}_${part}.jpg`)).blob(), { colorSpaceConversion: 'none', imageOrientation: 'flipY' })));
-  images.forEach((im, i) => { k.drawImage(im, 0, 0, SIZE, SIZE); data.set(k.getImageData(0, 0, SIZE, SIZE).data, i * SIZE * SIZE * 4); im.close(); });
-  c.width = c.height = 1;
+/** What stands in for a scan until it has come: its mean, so that nothing changes colour when it does. Slopes of `fronts/` keep roughness and hollows in blue. */
+const mean = (name, part) => (part === 'c' ? [127, 127, 127, 255] : [128, 128, name.startsWith('fronts/') ? 128 : 245, 255]);
+const stacks = new Map(), arrivals = [];
+let release, paced = false;
+const released = new Promise((done) => { release = done; });
+const turn = () => new Promise((done) => { if (!paced) { done(); return; } requestAnimationFrame(done); setTimeout(done, 200); });
+
+/** The scans begin to come: call it when what the first picture needs has been read. `calm`: one a frame, for the ride has begun. */
+export const fetchScans = () => release();
+export const calmScans = () => { paced = true; };
+/** All scans are there; for pictures that are compared. */
+export async function scansReady() { release(); await Promise.all(arrivals); }
+
+/** Scans as the layers of one texture. It can be used at once: the scans follow. */
+export function stack(names, part) {
+  const key = `${part}:${names.join(',')}`;
+  if (!stacks.has(key)) stacks.set(key, makeStack(names, part));
+  return stacks.get(key);
+}
+
+let line = Promise.resolve();
+function makeStack(names, part) {
+  const layer = SIZE * SIZE * 4, data = new Uint8Array(layer * names.length), whole = new Uint32Array(data.buffer);
+  names.forEach((n, i) => whole.fill(new Uint32Array(Uint8Array.from(mean(n, part)).buffer)[0], i * SIZE * SIZE, (i + 1) * SIZE * SIZE));
   const t = new THREE.DataArrayTexture(data, SIZE, SIZE, names.length);
   t.wrapS = t.wrapT = THREE.RepeatWrapping;
   t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter;
   t.generateMipmaps = true; t.anisotropy = 8; t.needsUpdate = true;
-  return shedTexture(t);
+  let onCard = false, missing = names.length;
+  t.onUpdate = () => { onCard = true; };
+  const come = async (n, i) => {
+    await released;
+    const answer = await fetch(`${import.meta.env.BASE_URL}tex/${n}_${part}.jpg`, { priority: 'low' });
+    if (!answer.ok) throw new Error(`${n}_${part}.jpg`);
+    const image = await createImageBitmap(await answer.blob(), { colorSpaceConversion: 'none', imageOrientation: 'flipY' });
+    await (line = line.then(turn).then(() => {
+      const c = document.createElement('canvas'); c.width = c.height = SIZE;
+      const k = c.getContext('2d', { willReadFrequently: true });
+      k.drawImage(image, 0, 0, SIZE, SIZE); image.close();
+      data.set(k.getImageData(0, 0, SIZE, SIZE).data, i * layer); c.width = c.height = 1;
+      // The first time all layers go to the card, later only those that are new.
+      if (onCard) t.addLayerUpdate(i);
+      if (!--missing) shedTexture(t);
+      t.needsUpdate = true;
+    }));
+  };
+  names.forEach((n, i) => arrivals.push(come(n, i).catch((e) => console.error('scan', e.message))));
+  return t;
 }
 
 // Faces are wound either way; their normals are always right.

@@ -75,7 +75,7 @@ K = np.zeros((H, W), np.uint8)
 def paint(kind, m): K[m] = KINDS.index(kind)
 paint('lawn', inside & (along(FOOT)[0] < 5))
 # The square keeps the paving of the town where the old picture has it; its dark shadows of the photograph become slabs too
-town = Image.open('public/city/ground.png').convert('RGB'); f = town.size[0] / ((grid['nx'] - 1) * st); T = np.asarray(town)
+town = Image.open('public/city/ground.webp').convert('RGB'); f = town.size[0] / ((grid['nx'] - 1) * st); T = np.asarray(town)
 paved = T[np.clip(((gz - grid['z0']) * f).astype(int), 0, T.shape[0] - 1), np.clip(((gx - grid['x0']) * f).astype(int), 0, T.shape[1] - 1)][..., :2].max(-1) > 110
 paint('slabs', mask([(28, -258), (41, -253.5), (50.5, -243.8), (57, -241), (46, -227), (30, -227)]) & ~paved); paint('lawn', within)
 d, _ = along([(57, -245.7), (62.6, -250.8), (67, -257.5), (80, -269), (89.5, -282), (94, -291), (95, -308)]); paint('slabs', within & (d < 2.6))

@@ -4,9 +4,9 @@ A blind test of 24 December 2026: nine models, the same five houses (seven walls
 **In short: Opus 5.6 first, Sonnet 5.6 close behind. GPT-6.1 Sol is usable when its work is corrected. The cheap models tried here cost
 more in corrections than they save.**
 
-See also the [GPT-6.3 Astra follow-up](#gpt-63-astra) with Opus and Sonnet on the same seven walls.
+The first three columns show the models in the [GPT-6.3 Astra follow-up](#gpt-63-astra). Each row shows the same wall across all ten models.
 
-![Every wall by the original nine models](models.jpg)
+![Seven walls rendered by all ten models, with GPT-6.3 Astra in the third column](models.jpg)
 
 The photographs the models worked from are not shown, because none enter this repository (`docs/data.md`). To compare with the real
 houses, open them in Street View. These links are only for looking: the models did not use Google's pictures, which may be of another year.
@@ -20,8 +20,6 @@ houses, open them in Street View. These links are only for looking: the models d
 | 5 | `c3634322CF5533D_2` | [Carrer Sant Domènec](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=41.117419%2C1.255035&heading=19&pitch=20&fov=90) |
 | 6 | `c3634205CF5533D_0` | [Carrer Sant Domènec](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=41.117402%2C1.255104&heading=199&pitch=20&fov=90) |
 | 7 | `c3634205CF5533D_2` | [Plaça de la Font](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=41.117201%2C1.254972&heading=31&pitch=20&fov=90) |
-
-The right edge of the first three walls is cut off in this picture, for all models alike.
 
 ## Marks
 From 0 to 10, given by one reviewer who saw 63 unnamed pictures, mixed anew for every wall. Structure counted most.
@@ -98,9 +96,7 @@ For all five houses together.
 ## GPT-6.3 Astra
 
 On 25 December 2026 we rendered Astra's new descriptions alongside the original Opus and Sonnet descriptions
-in the same game build. The rows follow the street links above. The first three walls now fit in full.
-
-![Seven walls by Opus 5.6, Sonnet 5.6 and GPT-6.3 Astra, from left to right](models-astra.jpg)
+in the same game build. See the first three columns of the [full comparison](models.jpg).
 
 A fresh reviewer compared 21 unnamed renders with the photographs. We shuffled the letters for each wall.
 Structure counted for 50%, detail for 30% and colour for 20%. Compare scores within this review only.

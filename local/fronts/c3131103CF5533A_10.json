@@ -208,7 +208,8 @@
             ],
             "m": "metal_painted"
           },
-          "style": "chain grille"
+          "style": "chain grille",
+          "inside": "dark"
         }
       ],
       "extras": [
@@ -253,6 +254,22 @@
             220
           ],
           "style": "curved top"
+        },
+        {
+          "x0": 0.48,
+          "x1": 0.93,
+          "h0": 0.37,
+          "h1": 1.16,
+          "type": "ac",
+          "style": "meter box",
+          "skin": {
+            "t": [
+              131,
+              129,
+              120
+            ],
+            "m": "shutter_metal"
+          }
         }
       ],
       "trims": [
@@ -296,7 +313,7 @@
           "rail": {
             "type": "iron",
             "h": 1.02,
-            "style": "rings",
+            "style": "plain",
             "skin": {
               "t": [
                 54,
@@ -304,7 +321,9 @@
                 51
               ],
               "m": "metal_painted"
-            }
+            },
+            "foot": "scrolls",
+            "foot_h": 0.21
           }
         },
         {
@@ -328,7 +347,7 @@
           "rail": {
             "type": "iron",
             "h": 1.02,
-            "style": "rings",
+            "style": "plain",
             "skin": {
               "t": [
                 54,
@@ -336,7 +355,9 @@
                 51
               ],
               "m": "metal_painted"
-            }
+            },
+            "foot": "scrolls",
+            "foot_h": 0.21
           }
         },
         {
@@ -360,7 +381,7 @@
           "rail": {
             "type": "iron",
             "h": 1.02,
-            "style": "rings",
+            "style": "plain",
             "skin": {
               "t": [
                 54,
@@ -368,7 +389,9 @@
                 51
               ],
               "m": "metal_painted"
-            }
+            },
+            "foot": "scrolls",
+            "foot_h": 0.21
           }
         }
       ],

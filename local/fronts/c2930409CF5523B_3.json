@@ -880,25 +880,33 @@
     {
      "x0": 0.48,
      "x1": 2.33,
-     "h0": 0,
+     "h0": 0.16,
      "h1": 2.83,
-     "kind": "door",
+     "kind": "glazing",
+     "grid": {
+      "cols": 3,
+      "rows": 1
+     },
      "skin": {
       "m": "metal_painted",
       "t": [
-       54,
-       54,
-       57
+       232,
+       228,
+       217
       ]
      },
-     "style": "dark glass double door bell",
-     "leaves": 2,
-     "fanlight": 0.45
+     "door": {
+      "x0": 0.91,
+      "x1": 1.89,
+      "h1": 2.33
+     },
+     "transom": 2.33,
+     "inside": "dark"
     },
     {
      "x0": 6.38,
      "x1": 9.81,
-     "h0": 0,
+     "h0": -0.32,
      "h1": 2.35,
      "kind": "roller",
      "skin": {
@@ -964,7 +972,11 @@
      "h0": 0.35,
      "h1": 2.11,
      "type": "graffiti",
-     "style": "filled"
+     "ink": [
+      55,
+      53,
+      59
+     ]
     },
     {
      "x0": 6.26,
@@ -972,7 +984,7 @@
      "h0": 2.37,
      "h1": 2.83,
      "type": "sign",
-     "text": "SUPERMERCADO",
+     "text": "CARNICERÍA",
      "board": [
       232,
       228,
@@ -989,8 +1001,8 @@
     {
      "x0": 0,
      "x1": 3.03,
-     "h0": 3.48,
-     "h1": 21.99,
+     "h0": 3.65,
+     "h1": 21.4,
      "type": "net",
      "skin": {
       "m": "fabric",
@@ -1001,13 +1013,13 @@
       ]
      },
      "style": "thin",
-     "out": 1.41
+     "out": 1.42
     },
     {
      "x0": 5.49,
      "x1": 8.52,
-     "h0": 3.48,
-     "h1": 21.99,
+     "h0": 3.65,
+     "h1": 21.4,
      "type": "net",
      "skin": {
       "m": "fabric",
@@ -1018,7 +1030,15 @@
       ]
      },
      "style": "thin",
-     "out": 1.41
+     "out": 1.42
+    },
+    {
+     "x0": 2.51,
+     "x1": 2.8,
+     "h0": 2.14,
+     "h1": 2.38,
+     "type": "house_number",
+     "text": "44"
     }
    ],
    "balconies": [

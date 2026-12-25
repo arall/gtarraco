@@ -1,6 +1,6 @@
 {
  "wall": "c2930403CF5533A_9",
- "note": "Exposed infill in concrete frame behind corrugated site hoarding. Parcel depth and state of construction uncertain.",
+ "note": "Continuous corrugated screen in v0. Sale boards visible in a different panorama have been omitted.",
  "sections": [
   {
    "x0": 0,
@@ -48,7 +48,7 @@
     {
      "x0": 0,
      "x1": 24.23,
-     "h0": 0,
+     "h0": -0.51,
      "h1": 4.25,
      "skin": {
       "m": "shutter_metal",
@@ -59,6 +59,22 @@
       ]
      },
      "out": 0.25
+    },
+    {
+     "x0": 0,
+     "x1": 6.92,
+     "h0": 4.25,
+     "h1": 7.17,
+     "skin": {
+      "m": "brick_thin",
+      "t": [
+       213,
+       180,
+       155
+      ],
+      "wear": 0.24
+     },
+     "out": 0.03
     }
    ],
    "windows": [],
@@ -68,7 +84,7 @@
      "x0": 0,
      "x1": 24.23,
      "h0": 7.17,
-     "h1": 7.51,
+     "h1": 7.91,
      "type": "string",
      "out": 0.13,
      "skin": {
@@ -81,48 +97,7 @@
      }
     }
    ],
-   "extras": [
-    {
-     "x0": 9.2,
-     "x1": 14.56,
-     "h0": 1,
-     "h1": 3.14,
-     "type": "sign",
-     "text": "En | Venda",
-     "board": [
-      140,
-      176,
-      186
-     ],
-     "ink": [
-      54,
-      54,
-      57
-     ],
-     "font": "bold",
-     "out": 0.29
-    },
-    {
-     "x0": 16,
-     "x1": 23,
-     "h0": 1.2,
-     "h1": 3.28,
-     "type": "sign",
-     "text": "Solvia",
-     "board": [
-      54,
-      54,
-      57
-     ],
-     "ink": [
-      232,
-      228,
-      217
-     ],
-     "font": "bold",
-     "out": 0.3
-    }
-   ],
+   "extras": [],
    "balconies": []
   }
  ]

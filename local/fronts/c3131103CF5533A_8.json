@@ -208,7 +208,8 @@
             ],
             "m": "metal_painted"
           },
-          "style": "chain grille"
+          "style": "chain grille",
+          "inside": "dark"
         }
       ],
       "extras": [
@@ -241,7 +242,7 @@
           "h0": 7.33,
           "h1": 8.33,
           "type": "net",
-          "out": 0.62,
+          "out": 0.628,
           "skin": {
             "t": [
               51,
@@ -250,7 +251,7 @@
             ],
             "m": "slats_roller"
           },
-          "style": "thin"
+          "style": "rounded"
         },
         {
           "x0": 1.71,
@@ -270,6 +271,29 @@
             220
           ],
           "style": "curved top"
+        },
+        {
+          "x0": 5.09,
+          "x1": 5.63,
+          "h0": 1.06,
+          "h1": 1.68,
+          "type": "plaque",
+          "style": "no parking"
+        },
+        {
+          "x0": 5.12,
+          "x1": 5.61,
+          "h0": 0.41,
+          "h1": 0.88,
+          "type": "plaque",
+          "skin": {
+            "t": [
+              174,
+              146,
+              112
+            ],
+            "m": "metal_painted"
+          }
         }
       ],
       "trims": [
@@ -313,7 +337,7 @@
           "rail": {
             "type": "iron",
             "h": 1.02,
-            "style": "rings",
+            "style": "plain",
             "skin": {
               "t": [
                 54,
@@ -321,7 +345,9 @@
                 51
               ],
               "m": "metal_painted"
-            }
+            },
+            "foot": "scrolls",
+            "foot_h": 0.21
           }
         },
         {
@@ -345,7 +371,7 @@
           "rail": {
             "type": "iron",
             "h": 1.02,
-            "style": "rings",
+            "style": "plain",
             "skin": {
               "t": [
                 54,
@@ -353,7 +379,9 @@
                 51
               ],
               "m": "metal_painted"
-            }
+            },
+            "foot": "scrolls",
+            "foot_h": 0.21
           }
         },
         {
@@ -377,7 +405,7 @@
           "rail": {
             "type": "iron",
             "h": 1.02,
-            "style": "rings",
+            "style": "plain",
             "skin": {
               "t": [
                 54,
@@ -385,7 +413,9 @@
                 51
               ],
               "m": "metal_painted"
-            }
+            },
+            "foot": "scrolls",
+            "foot_h": 0.21
           }
         }
       ],

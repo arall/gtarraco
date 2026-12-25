@@ -1,1 +1,13 @@
-{"ok":false,"round":1,"faults":["_0, x=0.37–3.62 m: el tablero está vacío. Recuperar Cafeteria Cristina Bar, con Cristina en cursiva blanca, jambas rojizas y persiana gris clara.","_0 y _1: los pisos vuelan como balcones abiertos. Adelantar el paño rosa con sus ventanas hasta la línea del cuerpo saliente y dejar guardas bajas de poco vuelo en los antepechos. En _1 agrupar las ventanas de dos en dos con pilar central, añadir las jardineras de la derecha y unir las dos ventanas del bajo con el panel rosa.","_1, x=1.13–2.23 m: bajar el umbral a la acera, prolongar el zócalo gris hasta el suelo y recuperar el recercado terracota y la placa 19. Aclarar el rosa y cambiar el ladrillo naranja por ladrillo fino beige."]}
+{
+ "ok": false,
+ "round": 2,
+ "faults": [
+  "_1 and _0, pink render: far too saturated in the comparison and all four street views. The photographs show a pale, greyish pink. Solve it with tint_from_check.py on patches in the same light.",
+  "_1, window surrounds and the panel between the two dark ground floor windows: the photograph has terracotta red surrounds and a dark red panel. The game has both in pink, so the panel reads as a blank pink sheet.",
+  "_1, low guards of the paired bays: pale thin metal in the photograph, black in the game. The edge under the bay is dark red in the photograph and pink in the game.",
+  "_0, underside of the corner bay: a flat dark brown board hangs across the pink face and stops short of its left end. The photograph has a red moulded edge right round the bay. Remove the board and carry the edge round the corner.",
+  "Nice after that: brick of _1 is too yellow and even; Cafeteria and Bar are too large beside Cristina.",
+  "PENDING: the comparison cuts off the top of _0; its roof edge is not verified."
+ ],
+ "note": "Final review: _1 and _0, pink render: far too saturated in the comparison and all four street views. The photographs show a pale, greyish pink. Solve it with tint_from_check.py on patches in the same light."
+}

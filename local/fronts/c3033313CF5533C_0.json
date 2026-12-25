@@ -18,42 +18,38 @@
         {
           "x0": 1.74,
           "x1": 5.13,
-          "h0": 0,
-          "h1": 5.31,
-          "kind": "glazing",
+          "h0": 0.31,
+          "h1": 2.71,
+          "kind": "roller",
           "skin": {
             "m": "metal_brushed",
             "t": [
-              82,
-              81,
-              90
+              186,
+              187,
+              184
             ]
           },
-          "depth": 0.68,
-          "grid": {
-            "cols": 2,
-            "rows": 2
-          },
-          "transom": 2.63,
-          "door": {
-            "x0": 2.34,
-            "x1": 4.5,
-            "h1": 2.56
-          },
+          "depth": 0.41,
           "inside": "dark",
-          "surround": {
-            "style": "flat",
-            "skin": {
-              "m": "granite",
-              "t": [
-                183,
-                170,
-                153
-              ]
-            },
-            "w": 0.33,
-            "out": 0.04
-          }
+          "style": "chain grille sheet to 0.49 m"
+        },
+        {
+          "x0": 1.74,
+          "x1": 5.13,
+          "h0": 3.01,
+          "h1": 5.31,
+          "kind": "window",
+          "skin": {
+            "m": "metal_painted",
+            "t": [
+              120,
+              119,
+              119
+            ]
+          },
+          "leaves": 1,
+          "depth": 0.4,
+          "inside": "dark"
         }
       ],
       "extras": [
@@ -79,6 +75,26 @@
             ]
           },
           "sleeve": true
+        },
+        {
+          "x0": 2.31,
+          "x1": 3.19,
+          "h0": 1.54,
+          "h1": 1.93,
+          "type": "sign",
+          "text": "DISPONIBLE",
+          "board": [
+            235,
+            235,
+            231
+          ],
+          "ink": [
+            189,
+            64,
+            54
+          ],
+          "font": "bold",
+          "out": -0.24
         }
       ],
       "trims": [
@@ -165,6 +181,38 @@
           },
           "out": 0.19,
           "style": "capital"
+        },
+        {
+          "x0": 1.7,
+          "x1": 5.17,
+          "h0": 0.01,
+          "h1": 0.17,
+          "type": "plinth",
+          "skin": {
+            "m": "granite",
+            "t": [
+              183,
+              170,
+              153
+            ]
+          },
+          "out": 0.38
+        },
+        {
+          "x0": 1.7,
+          "x1": 5.17,
+          "h0": 0.17,
+          "h1": 0.31,
+          "type": "plinth",
+          "skin": {
+            "m": "granite",
+            "t": [
+              183,
+              170,
+              153
+            ]
+          },
+          "out": 0.21
         }
       ],
       "balconies": [
@@ -403,6 +451,23 @@
             "out": 0.04
           },
           "sill": null
+        }
+      ],
+      "bands": [
+        {
+          "x0": 1.74,
+          "x1": 5.13,
+          "h0": 2.71,
+          "h1": 3.01,
+          "skin": {
+            "m": "metal_brushed",
+            "t": [
+              186,
+              187,
+              184
+            ]
+          },
+          "out": 0.01
         }
       ]
     }

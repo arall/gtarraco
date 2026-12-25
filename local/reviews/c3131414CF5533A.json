@@ -1,1 +1,9 @@
-{"ok":true,"round":1,"faults":["_8, mejora: estrechar la palabra helvete dentro del fondo negro de x≈2.52–5 m, reducir el vuelo del tablero para que parezca pintado y recuperar los tres pequeños focos bajo la losa de h=4.38 m. Aclarar el amarillo hacia arena.","_8, sin panoramas ni comparativa: Catastro confirma el rótulo, la reja, el portal del 17 y cuatro balcones corridos bajo alero de madera. La foto corta ambos umbrales; en las dos vistas del juego se ven las hojas despejadas. Vuelos y altura del alero estimados."]}
+{
+ "ok": false,
+ "round": 1,
+ "faults": [
+  "_8, whole front: approval withdrawn because the required photograph/game comparison cannot be made. house_views.py --plan returns \"no panorama sees it\", with no files selected; houses.json records 0 views and there are no plates or check picture. The Catastro photograph is a single oblique view: it shows the helvete sign, grille, door and four continuous balconies, but crops both thresholds, so their level, the projections and eaves height cannot be verified. To mend first: obtain a permitted street view of this wall, then run house_check.mjs and review again. This is missing evidence, not a measured modelling error.",
+  "_8, mejora: estrechar la palabra helvete dentro del fondo negro de x≈2.52–5 m, reducir el vuelo del tablero para que parezca pintado y recuperar los tres pequeños focos bajo la losa de h=4.38 m. Aclarar el amarillo hacia arena.",
+  "_8, sin panoramas ni comparativa: Catastro confirma el rótulo, la reja, el portal del 17 y cuatro balcones corridos bajo alero de madera. La foto corta ambos umbrales; en las dos vistas del juego se ven las hojas despejadas. Vuelos y altura del alero estimados."
+ ]
+}

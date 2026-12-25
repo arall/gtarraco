@@ -48,7 +48,7 @@
           "sill": null,
           "surround": {
             "style": "flat",
-            "w": 0.24,
+            "w": 0.075,
             "out": 0.032,
             "skin": {
               "t": [
@@ -92,7 +92,7 @@
           "sill": null,
           "surround": {
             "style": "flat",
-            "w": 0.24,
+            "w": 0.075,
             "out": 0.032,
             "skin": {
               "t": [
@@ -136,7 +136,7 @@
           "sill": null,
           "surround": {
             "style": "flat",
-            "w": 0.24,
+            "w": 0.075,
             "out": 0.032,
             "skin": {
               "t": [
@@ -180,7 +180,7 @@
           "sill": null,
           "surround": {
             "style": "flat",
-            "w": 0.09,
+            "w": 0.075,
             "out": 0.032,
             "skin": {
               "t": [
@@ -191,6 +191,52 @@
               "m": "stucco_smooth"
             }
           }
+        },
+        {
+          "x0": 1.64,
+          "x1": 3.01,
+          "h0": 2.46,
+          "h1": 3.2,
+          "frame": {
+            "skin": {
+              "t": [
+                54,
+                53,
+                51
+              ],
+              "m": "metal_painted"
+            },
+            "leaves": 2
+          },
+          "blind": {
+            "type": "roller",
+            "down": 0,
+            "skin": {
+              "t": [
+                237,
+                233,
+                220
+              ],
+              "m": "stucco_smooth"
+            }
+          },
+          "depth": 0.19,
+          "sill": null,
+          "head": "segment",
+          "rise": 0.16,
+          "glass": "dark",
+          "grille": {
+            "style": "bars",
+            "skin": {
+              "t": [
+                54,
+                53,
+                51
+              ],
+              "m": "metal_painted"
+            },
+            "out": 0.01
+          }
         }
       ],
       "ground": [
@@ -198,34 +244,21 @@
           "x0": 1.64,
           "x1": 3.01,
           "h0": 0,
-          "h1": 3.16,
+          "h1": 2.31,
           "kind": "door",
           "skin": {
             "t": [
-              95,
-              59,
-              43
+              54,
+              53,
+              51
             ],
-            "m": "wood_varnished"
+            "m": "metal_painted"
           },
-          "style": "old iron and glass double door",
-          "leaves": 2,
-          "fanlight": 0.67,
-          "head": "segment",
-          "rise": 0.21,
-          "surround": {
-            "style": "flat",
-            "w": 0.21,
-            "out": 0.032,
-            "skin": {
-              "t": [
-                181,
-                158,
-                132
-              ],
-              "m": "ashlar"
-            }
-          }
+          "style": "dark glass horizontal bars",
+          "leaves": 1,
+          "fanlight": 0,
+          "head": "flat",
+          "depth": 0.24
         }
       ],
       "extras": [
@@ -270,10 +303,58 @@
             "m": "ashlar"
           },
           "style": "moulded"
+        },
+        {
+          "x0": 1.48,
+          "x1": 3.17,
+          "h0": 2.31,
+          "h1": 2.46,
+          "type": "string",
+          "out": 0.065,
+          "skin": {
+            "t": [
+              181,
+              158,
+              132
+            ],
+            "m": "ashlar"
+          },
+          "style": "plain"
         }
       ],
       "balconies": [],
-      "bands": [],
+      "bands": [
+        {
+          "x0": 1.48,
+          "x1": 1.64,
+          "h0": 0,
+          "h1": 3.2,
+          "skin": {
+            "t": [
+              181,
+              158,
+              132
+            ],
+            "m": "ashlar"
+          },
+          "out": 0.016
+        },
+        {
+          "x0": 3.01,
+          "x1": 3.17,
+          "h0": 0,
+          "h1": 3.2,
+          "skin": {
+            "t": [
+              181,
+              158,
+              132
+            ],
+            "m": "ashlar"
+          },
+          "out": 0.016
+        }
+      ],
       "base": {
         "top": 3.77,
         "skin": {

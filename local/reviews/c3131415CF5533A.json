@@ -1,1 +1,10 @@
-{"ok":true,"round":1,"faults":["_4, mejora: añadir barrotes al montante de la puerta azul x=0.91–2.17 m y la ranura del buzón. Prolongar el zócalo hasta la acera a la derecha del cierre, x=6.94–7.61 m, donde asoma una franja salmón.","CODE: _4, una línea fina cruza la hoja azul y la reja de tijera a la altura de la moldura del zócalo en la vista oblicua.","_4, sin panoramas ni comparativa: Catastro y dos vistas del juego. Se distinguen el 19, los dos accesos, las bandas pizarra y los cuatro balcones corridos. La perspectiva impide confirmar vuelos y altura exacta del alero."]}
+{
+ "ok": false,
+ "round": 1,
+ "faults": [
+  "_4, whole front: approval withdrawn because the required photograph/game comparison cannot be made. house_views.py --plan returns \"no panorama sees it\", with no files selected; houses.json records 0 views and there are no plates or check picture. The Catastro photograph is a single oblique view: it shows the blue door, folding grille, slate bands and four continuous balconies, but cannot verify projections or eaves height. To mend first: obtain a permitted street view of this wall, then run house_check.mjs and review again. This is missing evidence, not a measured modelling error.",
+  "_4, mejora: añadir barrotes al montante de la puerta azul x=0.91–2.17 m y la ranura del buzón. Prolongar el zócalo hasta la acera a la derecha del cierre, x=6.94–7.61 m, donde asoma una franja salmón.",
+  "CODE: _4, una línea fina cruza la hoja azul y la reja de tijera a la altura de la moldura del zócalo en la vista oblicua.",
+  "_4, sin panoramas ni comparativa: Catastro y dos vistas del juego. Se distinguen el 19, los dos accesos, las bandas pizarra y los cuatro balcones corridos. La perspectiva impide confirmar vuelos y altura exacta del alero."
+ ]
+}

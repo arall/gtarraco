@@ -8,9 +8,9 @@
       "top": 15.18,
       "skin": {
         "t": [
-          203,
-          134,
-          106
+          222,
+          161,
+          139
         ],
         "m": "stucco_smooth",
         "wear": 0.09
@@ -285,7 +285,7 @@
         {
           "x0": 1.79,
           "x1": 3.85,
-          "h0": 0.38,
+          "h0": -0.034,
           "h1": 2.12,
           "kind": "roller",
           "skin": {
@@ -296,7 +296,9 @@
             ],
             "m": "shutter_metal"
           },
-          "style": ""
+          "style": "",
+          "inside": "dark",
+          "depth": 0.35
         },
         {
           "x0": 7.07,
@@ -306,14 +308,14 @@
           "kind": "door",
           "skin": {
             "t": [
-              95,
-              59,
-              43
+              54,
+              53,
+              51
             ],
-            "m": "wood_varnished"
+            "m": "metal_painted"
           },
-          "style": "old wooden door six panels",
-          "depth": 0.26
+          "style": "dark glass plain bars low panel",
+          "depth": 0.27
         }
       ],
       "extras": [
@@ -365,15 +367,48 @@
           "x1": 6.78,
           "h0": 1.28,
           "h1": 1.94,
-          "type": "plaque",
+          "type": "poster",
           "skin": {
             "t": [
-              237,
-              233,
-              220
+              223,
+              219,
+              207
             ],
-            "m": "stucco_smooth"
-          }
+            "m": "metal_painted"
+          },
+          "style": "black frame plain"
+        },
+        {
+          "type": "bar",
+          "line": [
+            [
+              5.63,
+              1.41,
+              0.09
+            ],
+            [
+              6.62,
+              1.41,
+              0.09
+            ]
+          ],
+          "w": 0.015,
+          "skin": {
+            "t": [
+              54,
+              53,
+              51
+            ],
+            "m": "metal_painted"
+          },
+          "hs": [
+            1.41,
+            1.47,
+            1.53,
+            1.59,
+            1.72,
+            1.78
+          ]
         }
       ],
       "trims": [
@@ -393,23 +428,6 @@
             "m": "stucco_smooth"
           },
           "style": "moulded"
-        },
-        {
-          "x0": 0,
-          "x1": 8.05,
-          "h0": 0,
-          "h1": 0.68,
-          "type": "plinth",
-          "out": 0.04,
-          "skin": {
-            "t": [
-              181,
-              158,
-              132
-            ],
-            "m": "ashlar"
-          },
-          "style": "plain"
         }
       ],
       "balconies": [
@@ -420,8 +438,8 @@
           "out": 0.86,
           "shape": "straight",
           "slab": {
-            "thick": 0.17,
-            "style": "moulded",
+            "thick": 0.105,
+            "style": "plain",
             "skin": {
               "t": [
                 237,
@@ -434,7 +452,7 @@
           "rail": {
             "type": "iron",
             "h": 1.02,
-            "style": "rings",
+            "style": "lozenge",
             "skin": {
               "t": [
                 54,
@@ -442,7 +460,9 @@
                 51
               ],
               "m": "metal_painted"
-            }
+            },
+            "foot": "rings",
+            "foot_h": 0.15
           }
         },
         {
@@ -452,8 +472,8 @@
           "out": 0.86,
           "shape": "straight",
           "slab": {
-            "thick": 0.17,
-            "style": "moulded",
+            "thick": 0.105,
+            "style": "plain",
             "skin": {
               "t": [
                 237,
@@ -466,7 +486,7 @@
           "rail": {
             "type": "iron",
             "h": 1.02,
-            "style": "rings",
+            "style": "lozenge",
             "skin": {
               "t": [
                 54,
@@ -474,11 +494,40 @@
                 51
               ],
               "m": "metal_painted"
-            }
+            },
+            "foot": "rings",
+            "foot_h": 0.15
           }
         }
       ],
-      "bands": []
+      "bands": [
+        {
+          "x0": 0,
+          "x1": 8.05,
+          "h0": -0.42,
+          "h1": 0.61,
+          "skin": {
+            "t": [
+              177,
+              119,
+              92
+            ],
+            "m": "stucco_smooth"
+          },
+          "out": 0
+        }
+      ],
+      "base": {
+        "top": 3.52,
+        "skin": {
+          "t": [
+            199,
+            144,
+            102
+          ],
+          "m": "stucco_smooth"
+        }
+      }
     }
   ]
 }

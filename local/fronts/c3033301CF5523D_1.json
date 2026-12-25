@@ -17,12 +17,13 @@
       "base": {
         "top": 1.05,
         "skin": {
-          "m": "ashlar_rough",
+          "m": "ashlar",
           "t": [
-            161,
-            142,
-            120
-          ]
+            183,
+            167,
+            146
+          ],
+          "wear": 0.04
         }
       },
       "trims": [
@@ -739,7 +740,7 @@
           "x1": 5.9,
           "h0": 1.18,
           "h1": 2.44,
-          "kind": "glazing",
+          "kind": "window",
           "skin": {
             "m": "metal_painted",
             "t": [
@@ -748,10 +749,27 @@
               57
             ]
           },
-          "grid": {
-            "cols": 3,
-            "rows": 1
-          }
+          "style": "dark glass",
+          "inside": "dark",
+          "leaves": 3,
+          "depth": 0.24
+        }
+      ],
+      "bands": [
+        {
+          "x0": 0,
+          "x1": 11.55,
+          "h0": -0.26,
+          "h1": 0.28,
+          "skin": {
+            "m": "concrete",
+            "t": [
+              164,
+              161,
+              154
+            ]
+          },
+          "out": 0.025
         }
       ]
     }

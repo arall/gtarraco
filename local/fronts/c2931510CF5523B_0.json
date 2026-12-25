@@ -1,6 +1,6 @@
 {
  "wall": "c2931510CF5523B_0",
- "note": "Pink upper wall with russet iron cages above a grey shop.",
+ "note": "Pale rose walls and recessed vertical panels above pearl granite. Saló 27 Perruquers.",
  "sections": [
   {
    "x0": 0,
@@ -8,17 +8,48 @@
    "top": 14.82,
    "skin": {
     "t": [
-     216,
-     185,
-     170
+     233,
+     211,
+     197
     ],
     "m": "stucco_smooth"
    },
-   "bands": [],
+   "bands": [
+    {
+     "x0": 1.79,
+     "x1": 3.01,
+     "h0": 6.515,
+     "h1": 7.976,
+     "skin": {
+      "t": [
+       206,
+       182,
+       168
+      ],
+      "m": "stucco_smooth"
+     },
+     "out": 0.003
+    },
+    {
+     "x0": 5.47,
+     "x1": 6.69,
+     "h0": 6.515,
+     "h1": 7.976,
+     "skin": {
+      "t": [
+       206,
+       182,
+       168
+      ],
+      "m": "stucco_smooth"
+     },
+     "out": 0.003
+    }
+   ],
    "ground": [
     {
      "x0": 1.14,
-     "x1": 2.29,
+     "x1": 1.972,
      "h0": 0.06,
      "h1": 3.04,
      "kind": "door",
@@ -31,7 +62,9 @@
       "m": "wood_varnished"
      },
      "style": "old wooden door two panels",
-     "fanlight": 0.88
+     "fanlight": 0.88,
+     "depth": 0.23,
+     "leaves": 1
     },
     {
      "x0": 2.92,
@@ -47,7 +80,29 @@
       ],
       "m": "metal_painted"
      },
-     "style": "folding scissor grille"
+     "style": "folding scissor grille",
+     "inside": "dark"
+    },
+    {
+     "x0": 1.983,
+     "x1": 2.29,
+     "h0": 0.065,
+     "h1": 3.04,
+     "skin": {
+      "t": [
+       48,
+       48,
+       50
+      ],
+      "m": "metal_painted"
+     },
+     "kind": "glazing",
+     "grid": {
+      "rows": 1,
+      "cols": 1
+     },
+     "inside": "dark",
+     "depth": 0.23
     }
    ],
    "windows": [
@@ -400,94 +455,94 @@
      "x0": 0,
      "x1": 8.14,
      "h0": 4.38,
-     "h1": 4.449999999999999,
+     "h1": 4.412,
      "type": "string",
      "skin": {
       "t": [
-       171,
-       163,
-       151
+       212,
+       190,
+       175
       ],
-      "m": "concrete"
+      "m": "stucco_smooth"
      },
-     "out": 0.045,
+     "out": 0.012,
      "style": "plain"
     },
     {
      "x0": 0,
      "x1": 8.14,
      "h0": 7.8500000000000005,
-     "h1": 7.92,
+     "h1": 7.882000000000001,
      "type": "string",
      "skin": {
       "t": [
-       171,
-       163,
-       151
+       212,
+       190,
+       175
       ],
-      "m": "concrete"
+      "m": "stucco_smooth"
      },
-     "out": 0.045,
+     "out": 0.012,
      "style": "plain"
     },
     {
      "x0": 0,
      "x1": 8.14,
      "h0": 10.879999999999999,
-     "h1": 10.95,
+     "h1": 10.911999999999999,
      "type": "string",
      "skin": {
       "t": [
-       171,
-       163,
-       151
+       212,
+       190,
+       175
       ],
-      "m": "concrete"
+      "m": "stucco_smooth"
      },
-     "out": 0.045,
+     "out": 0.012,
      "style": "plain"
     },
     {
      "x0": 0,
      "x1": 8.14,
      "h0": 13.53,
-     "h1": 13.58,
+     "h1": 13.562,
      "type": "string",
      "skin": {
       "t": [
-       171,
-       163,
-       151
+       212,
+       190,
+       175
       ],
-      "m": "concrete"
+      "m": "stucco_smooth"
      },
-     "out": 0.045,
+     "out": 0.012,
      "style": "plain"
     },
     {
      "x0": 0,
      "x1": 8.14,
      "h0": 14.71,
-     "h1": 14.83,
+     "h1": 14.742,
      "type": "string",
      "skin": {
       "t": [
-       171,
-       163,
-       151
+       212,
+       190,
+       175
       ],
-      "m": "concrete"
+      "m": "stucco_smooth"
      },
-     "out": 0.09,
+     "out": 0.012,
      "style": "plain"
     }
    ],
    "extras": [
     {
-     "x0": 1.46,
-     "x1": 1.95,
-     "h0": 2.28,
-     "h1": 2.59,
+     "x0": 1.441,
+     "x1": 1.686,
+     "h0": 2.427,
+     "h1": 2.585,
      "type": "sign",
      "text": "27",
      "board": null,
@@ -495,7 +550,8 @@
       237,
       234,
       222
-     ]
+     ],
+     "out": -0.176
     },
     {
      "x0": 3.64,
@@ -503,11 +559,11 @@
      "h0": 3.33,
      "h1": 3.77,
      "type": "sign",
-     "text": "27",
+     "text": "",
      "board": [
-      54,
-      45,
-      46
+      61,
+      44,
+      45
      ],
      "ink": [
       237,
@@ -521,15 +577,119 @@
      "h0": 4.140000000000001,
      "h1": 4.3,
      "type": "cables"
+    },
+    {
+     "x0": 3.89,
+     "x1": 4.75,
+     "h0": 3.4,
+     "h1": 3.716,
+     "type": "sign",
+     "text": "Saló",
+     "board": null,
+     "ink": [
+      244,
+      241,
+      231
+     ],
+     "weight": "light"
+    },
+    {
+     "x0": 4.76,
+     "x1": 5,
+     "h0": 3.54,
+     "h1": 3.725,
+     "type": "sign",
+     "text": "27",
+     "board": null,
+     "ink": [
+      244,
+      241,
+      231
+     ],
+     "weight": "light"
+    },
+    {
+     "x0": 5.61,
+     "x1": 6.54,
+     "h0": 3.412,
+     "h1": 3.565,
+     "type": "sign",
+     "text": "Perruquers",
+     "board": null,
+     "ink": [
+      244,
+      241,
+      231
+     ],
+     "weight": "light",
+     "spacing": 0.13
+    },
+    {
+     "type": "bar",
+     "line": [
+      [
+       1.769,
+       6.51,
+       0.026
+      ],
+      [
+       1.769,
+       7.98,
+       0.026
+      ]
+     ],
+     "skin": {
+      "t": [
+       233,
+       211,
+       197
+      ],
+      "m": "stucco_smooth"
+     },
+     "w": 0.055,
+     "d": 0.065,
+     "xs": [
+      1.769,
+      3.0309999999999997
+     ]
+    },
+    {
+     "type": "bar",
+     "line": [
+      [
+       5.449,
+       6.51,
+       0.026
+      ],
+      [
+       5.449,
+       7.98,
+       0.026
+      ]
+     ],
+     "skin": {
+      "t": [
+       233,
+       211,
+       197
+      ],
+      "m": "stucco_smooth"
+     },
+     "w": 0.055,
+     "d": 0.065,
+     "xs": [
+      5.449,
+      6.711
+     ]
     }
    ],
    "base": {
     "top": 4.3,
     "skin": {
      "t": [
-      153,
-      150,
-      145
+      200,
+      197,
+      188
      ],
      "m": "granite"
     }

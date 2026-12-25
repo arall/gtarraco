@@ -1,1 +1,7 @@
-{"ok":true,"round":1,"faults":[]}
+{
+ "ok": false,
+ "round": 1,
+ "faults": [
+  "_6, whole front: approval withdrawn because the required photograph/game comparison cannot be made. house_views.py --plan returns \"no panorama sees it\", with no files selected; houses.json records 0 views and there are no plates or check picture. The Catastro photograph is a single oblique view: it shows the brick piers, stone base, shutters and three balconies, but cannot verify heights, spacing or projections. To mend first: obtain a permitted street view of this wall, then run house_check.mjs and review again. This is missing evidence, not a measured modelling error."
+ ]
+}

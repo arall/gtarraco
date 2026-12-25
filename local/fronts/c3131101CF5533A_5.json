@@ -2122,7 +2122,7 @@
           "x0": 9.06,
           "x1": 11.88,
           "h0": 0,
-          "h1": 4.32,
+          "h1": 1.94,
           "kind": "glazing",
           "skin": {
             "t": [
@@ -2134,16 +2134,16 @@
           },
           "style": "",
           "grid": {
-            "cols": 4,
-            "rows": 5
+            "cols": 3,
+            "rows": 1
           },
-          "inside": "office"
+          "inside": "dark"
         },
         {
           "x0": 12.7,
           "x1": 15.52,
           "h0": 0,
-          "h1": 4.32,
+          "h1": 1.94,
           "kind": "glazing",
           "skin": {
             "t": [
@@ -2155,16 +2155,16 @@
           },
           "style": "",
           "grid": {
-            "cols": 4,
-            "rows": 5
+            "cols": 3,
+            "rows": 1
           },
-          "inside": "office"
+          "inside": "dark"
         },
         {
           "x0": 16.15,
           "x1": 18.97,
           "h0": 0,
-          "h1": 4.32,
+          "h1": 1.94,
           "kind": "glazing",
           "skin": {
             "t": [
@@ -2176,16 +2176,16 @@
           },
           "style": "",
           "grid": {
-            "cols": 4,
-            "rows": 5
+            "cols": 3,
+            "rows": 1
           },
-          "inside": "office"
+          "inside": "dark"
         },
         {
           "x0": 19.96,
           "x1": 23.71,
-          "h0": 0,
-          "h1": 4.31,
+          "h0": -0.845,
+          "h1": 4.165,
           "kind": "porch",
           "skin": {
             "t": [
@@ -2197,7 +2197,95 @@
           },
           "style": "",
           "deep": 0,
-          "thick": 0.35
+          "thick": 0.35,
+          "floor": {
+            "t": [
+              151,
+              147,
+              138
+            ],
+            "m": "granite"
+          },
+          "wall": {
+            "t": [
+              181,
+              158,
+              132
+            ],
+            "m": "ashlar"
+          },
+          "inner": [
+            19.88,
+            23.71
+          ],
+          "right": "open",
+          "ceiling": {
+            "h": 4.325
+          },
+          "level": -0.845
+        },
+        {
+          "x0": 9.06,
+          "x1": 11.88,
+          "h0": 2.44,
+          "h1": 4.27,
+          "kind": "glazing",
+          "skin": {
+            "t": [
+              54,
+              53,
+              51
+            ],
+            "m": "metal_painted"
+          },
+          "style": "",
+          "grid": {
+            "cols": 4,
+            "rows": 3
+          },
+          "inside": "dark"
+        },
+        {
+          "x0": 12.7,
+          "x1": 15.52,
+          "h0": 2.44,
+          "h1": 4.27,
+          "kind": "glazing",
+          "skin": {
+            "t": [
+              54,
+              53,
+              51
+            ],
+            "m": "metal_painted"
+          },
+          "style": "",
+          "grid": {
+            "cols": 4,
+            "rows": 3
+          },
+          "inside": "dark"
+        },
+        {
+          "x0": 16.15,
+          "x1": 18.97,
+          "h0": 2.44,
+          "h1": 4.27,
+          "kind": "glazing",
+          "skin": {
+            "t": [
+              54,
+              53,
+              51
+            ],
+            "m": "metal_painted"
+          },
+          "style": "",
+          "grid": {
+            "cols": 4,
+            "rows": 3
+          },
+          "inside": "dark"
         }
       ],
       "extras": [
@@ -3715,22 +3803,64 @@
           "out": 0.77
         },
         {
-          "x0": 9,
-          "x1": 19.94,
-          "h0": 1.89,
-          "h1": 2.39,
+          "x0": 8.9,
+          "x1": 12.04,
+          "h0": 1.91,
+          "h1": 2.42,
           "type": "sign",
           "text": "mundoabuelo",
           "board": [
-            27,
-            65,
-            112
+            28,
+            61,
+            103
           ],
           "ink": [
-            240,
-            161,
-            96
-          ]
+            247,
+            171,
+            87
+          ],
+          "style": "filling",
+          "out": 0.14
+        },
+        {
+          "x0": 12.54,
+          "x1": 15.68,
+          "h0": 1.91,
+          "h1": 2.42,
+          "type": "sign",
+          "text": "mundoabuelo",
+          "board": [
+            28,
+            61,
+            103
+          ],
+          "ink": [
+            247,
+            171,
+            87
+          ],
+          "style": "filling",
+          "out": 0.14
+        },
+        {
+          "x0": 15.99,
+          "x1": 19.13,
+          "h0": 1.91,
+          "h1": 2.42,
+          "type": "sign",
+          "text": "mundoabuelo",
+          "board": [
+            28,
+            61,
+            103
+          ],
+          "ink": [
+            247,
+            171,
+            87
+          ],
+          "style": "filling",
+          "out": 0.14
         }
       ],
       "trims": [
@@ -3870,39 +4000,6 @@
           "plants": 0
         },
         {
-          "x0": 20.715,
-          "x1": 23.69,
-          "h": 5,
-          "out": 0.72,
-          "shape": "straight",
-          "slab": {
-            "thick": 0.17,
-            "style": "moulded",
-            "skin": {
-              "t": [
-                208,
-                195,
-                170
-              ],
-              "m": "stucco_smooth"
-            }
-          },
-          "rail": {
-            "type": "iron",
-            "h": 1.02,
-            "style": "turned",
-            "skin": {
-              "t": [
-                181,
-                148,
-                133
-              ],
-              "m": "metal_painted"
-            }
-          },
-          "plants": 0
-        },
-        {
           "x0": 9.3,
           "x1": 11.22,
           "h": 7.88,
@@ -4002,39 +4099,6 @@
           "plants": 0.37
         },
         {
-          "x0": 20.715,
-          "x1": 23.69,
-          "h": 7.88,
-          "out": 0.72,
-          "shape": "straight",
-          "slab": {
-            "thick": 0.17,
-            "style": "moulded",
-            "skin": {
-              "t": [
-                208,
-                195,
-                170
-              ],
-              "m": "stucco_smooth"
-            }
-          },
-          "rail": {
-            "type": "iron",
-            "h": 1.02,
-            "style": "turned",
-            "skin": {
-              "t": [
-                181,
-                148,
-                133
-              ],
-              "m": "metal_painted"
-            }
-          },
-          "plants": 0.37
-        },
-        {
           "x0": 9.3,
           "x1": 11.22,
           "h": 10.76,
@@ -4103,39 +4167,6 @@
         {
           "x0": 15.705,
           "x1": 18.795,
-          "h": 10.76,
-          "out": 0.72,
-          "shape": "straight",
-          "slab": {
-            "thick": 0.17,
-            "style": "moulded",
-            "skin": {
-              "t": [
-                208,
-                195,
-                170
-              ],
-              "m": "stucco_smooth"
-            }
-          },
-          "rail": {
-            "type": "iron",
-            "h": 1.02,
-            "style": "turned",
-            "skin": {
-              "t": [
-                181,
-                148,
-                133
-              ],
-              "m": "metal_painted"
-            }
-          },
-          "plants": 0
-        },
-        {
-          "x0": 20.715,
-          "x1": 23.69,
           "h": 10.76,
           "out": 0.72,
           "shape": "straight",
@@ -4235,39 +4266,6 @@
         {
           "x0": 16.29,
           "x1": 18.21,
-          "h": 13.64,
-          "out": 0.72,
-          "shape": "straight",
-          "slab": {
-            "thick": 0.17,
-            "style": "moulded",
-            "skin": {
-              "t": [
-                208,
-                195,
-                170
-              ],
-              "m": "stucco_smooth"
-            }
-          },
-          "rail": {
-            "type": "iron",
-            "h": 1.02,
-            "style": "turned",
-            "skin": {
-              "t": [
-                181,
-                148,
-                133
-              ],
-              "m": "metal_painted"
-            }
-          },
-          "plants": 0
-        },
-        {
-          "x0": 21.3,
-          "x1": 23.22,
           "h": 13.64,
           "out": 0.72,
           "shape": "straight",

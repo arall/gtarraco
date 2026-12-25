@@ -1,20 +1,66 @@
 {
  "wall": "c2930435CF5533A_1",
- "note": "Rear elevation across fenced lot. Only the two stacks of service windows discernible; adjacent party wall boundaries uncertain.",
+ "note": "Rear iron door below right grille visible in v0. Sill and grade estimated because the oblique image clips the foot.",
  "sections": [
   {
    "x0": 0,
    "x1": 25.72,
    "top": 21.98,
    "skin": {
-    "m": "brick_thin",
+    "m": "stucco_smooth",
     "t": [
-     212,
-     172,
-     152
+     223,
+     180,
+     159
     ]
    },
-   "bands": [],
+   "bands": [
+    {
+     "x0": 0,
+     "x1": 25.72,
+     "h0": 3.32,
+     "h1": 4.07,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       213,
+       156,
+       136
+      ]
+     },
+     "out": 0.01
+    },
+    {
+     "x0": 0,
+     "x1": 25.72,
+     "h0": 4.07,
+     "h1": 6.75,
+     "skin": {
+      "m": "brick_thin",
+      "t": [
+       216,
+       182,
+       151
+      ]
+     },
+     "out": 0.01
+    },
+    {
+     "x0": 0,
+     "x1": 25.72,
+     "h0": -1.59,
+     "h1": 0.48,
+     "skin": {
+      "m": "ashlar_rough",
+      "t": [
+       170,
+       161,
+       152
+      ]
+     },
+     "out": 0.028
+    }
+   ],
    "windows": [
     {
      "x0": 5.82,
@@ -49,9 +95,9 @@
       "skin": {
        "m": "metal_painted",
        "t": [
-        54,
-        54,
-        57
+        232,
+        228,
+        217
        ]
       }
      }
@@ -89,9 +135,9 @@
       "skin": {
        "m": "metal_painted",
        "t": [
-        54,
-        54,
-        57
+        232,
+        228,
+        217
        ]
       }
      }
@@ -457,7 +503,37 @@
      "grille": null
     }
    ],
-   "ground": [],
+   "ground": [
+    {
+     "x0": 13.79,
+     "x1": 15.19,
+     "h0": -0.65,
+     "h1": 1.33,
+     "kind": "door",
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       54,
+       54,
+       57
+      ]
+     },
+     "style": "dark glass crossed bars",
+     "surround": {
+      "style": "flat",
+      "w": 0.15,
+      "out": 0.035,
+      "skin": {
+       "m": "concrete",
+       "t": [
+        184,
+        178,
+        167
+       ]
+      }
+     }
+    }
+   ],
    "trims": [
     {
      "x0": 0,
@@ -511,7 +587,7 @@
    ],
    "balconies": [],
    "base": {
-    "top": 6.76,
+    "top": 3.32,
     "skin": {
      "m": "brick_red",
      "t": [

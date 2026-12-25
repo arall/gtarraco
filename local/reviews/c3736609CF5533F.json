@@ -1,1 +1,11 @@
-{"ok":true,"round":2,"faults":[]}
+{
+ "ok": false,
+ "round": 2,
+ "faults": [
+  "_0, x=4.58-4.74, h=3.12-3.29: house number is wrong. The comparison photograph reads 2; the description and the game say 9.",
+  "_0, whole front: render is clearly too pink in the comparison (described sRGB 224,194,177); the photograph is orange-peach. Solve it with tint_from_check.py.",
+  "_0, house door x=4.16-5.14: the photograph has a brown door with straight vertical bars over mesh and a small scrolled fanlight; the game has a black door with scrolls all over the glass.",
+  "_0, PENDING: no valid street view. _0__0 and _0__1 were taken from inside or behind the building opposite and do not show this front. The meeting of doors and pavement could not be checked there."
+ ],
+ "note": "Final review: _0, x=4.58-4.74, h=3.12-3.29: house number is wrong. The comparison photograph reads 2; the description and the game say 9."
+}

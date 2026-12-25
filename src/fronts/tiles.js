@@ -8,9 +8,20 @@ class Cut {
   constructor(index, cuts) { this.all = index; this.cuts = cuts; this.now = new THREE.BufferAttribute(index.slice(), 1); this.out = new Set(); }
   show(i, on) {
     if (on !== this.out.has(i)) return;
-    const from = this.cuts[i], count = this.cuts[i + 1] - from;
-    if (on) { this.out.delete(i); this.now.array.set(this.all.subarray(from, from + count), from); } else { this.out.add(i); this.now.array.fill(0, from, from + count); }
-    if (count) { this.now.addUpdateRange(from, count); this.now.needsUpdate = true; }
+    const count = this.cuts[i + 1] - this.cuts[i];
+    if (on) this.out.delete(i); else this.out.add(i);
+    if (!count) return;
+    // Keep active indices contiguous. Hidden walls cost no vertex work, even inside a visible tile.
+    let start = this.cuts[i];
+    for (const j of this.out) if (j < i) start -= this.cuts[j+1] - this.cuts[j];
+    const g = this.mesh.geometry, end = Math.min(this.all.length, g.drawRange.count);
+    if (on) {
+      this.now.array.copyWithin(start + count, start, end);
+      this.now.array.set(this.all.subarray(this.cuts[i], this.cuts[i+1]), start);
+    } else this.now.array.copyWithin(start, start + count, end);
+    const next = end + (on ? count : -count);
+    g.setDrawRange(0, next);
+    if (next > start) { this.now.addUpdateRange(start, next - start); this.now.needsUpdate = true; }
   }
 }
 
@@ -48,7 +59,7 @@ export class Patch {
 
   /** Wall `i` in the picture and among what throws shadows. */
   show(i, seen, cast = seen) {
-    for (const [list, on] of [[this.seen, seen], [this.cast, cast]]) for (const c of list) { c.show(i, on); c.mesh.visible = c.out.size < c.cuts.length - 1; }
+    for (const [list, on] of [[this.seen, seen], [this.cast, cast]]) for (const c of list) { c.show(i, on); c.mesh.visible = c.mesh.geometry.drawRange.count > 0; }
   }
 
   /** Wall `i` by itself, for the time it takes to change; it borrows the points of the whole. */

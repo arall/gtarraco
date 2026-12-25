@@ -180,7 +180,9 @@ export class Sight {
         }
       }
     }
-    for (let r = 0; r < RAYS; r++) for (let s = 1, at = r * STEPS + 1; s < STEPS; s++, at++) if (high[at] < high[at - 1]) high[at] = high[at - 1];
+    for (let r = this.from; r <= Math.min(this.to, this.from + RAYS - 1); r++) {
+      for (let s = 1, at = (r % RAYS) * STEPS + 1; s < STEPS; s++, at++) if (high[at] < high[at - 1]) high[at] = high[at - 1];
+    }
   }
 
   /** The rays between two points, from the first (0 to RAYS) to the last, which may lie past the turn. */

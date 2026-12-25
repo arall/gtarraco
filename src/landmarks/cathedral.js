@@ -181,9 +181,12 @@ const PARTS = [['crown', [crown], [-3, -3.4], 48], ['portal', [portalOf], [-5, -
 const BEHIND = new Set(['cloister', 'palace', 'pla', 'paul', 'orchard']), ASIDE = new Set(['nave', 'south', 'ground']);
 const FINEST = 2, FINE = 7;   // statues shown at their best (within 6 m) and in the middle version (within 13 m) at once
 
-export async function makeCathedral(city, ground, blocks, materials, base) {
-  const r = await fetch(`${base}cathedral.bin`); if (!r.ok) throw new Error('cathedral.bin');
-  const shapes = unpack(await r.arrayBuffer()), group = new THREE.Group(), stone = statuary(), white = statuary([0.6, 0.56, 0.49]), leaded = leadedGlass(), pairs = [], figures = [], statues = [];
+export async function makeCathedral(city, ground, blocks, materials, base, data) {
+  if (!data) {
+    const r = await fetch(`${base}cathedral.bin`); if (!r.ok) throw new Error('cathedral.bin');
+    data = await r.arrayBuffer();
+  }
+  const shapes = unpack(data), group = new THREE.Group(), stone = statuary(), white = statuary([0.6, 0.56, 0.49]), leaded = leadedGlass(), pairs = [], figures = [], statues = [];
   group.name = 'seu';
   // The light version always stands there and throws the shadows; when the full one is shown the eye does not see it (`off`, src/sight.js).
   const named = (o, name, casts) => o.traverse((m) => { m.name = `seu ${name}`; if (m.isMesh) { m.castShadow = casts; m.receiveShadow = true; } });

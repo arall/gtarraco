@@ -1,5 +1,10 @@
 {
- "seat_ibiza_3": {"name": "SEAT Ibiza (6L)", "brand": "SEAT", "model": "IBIZA", "years": [2002, 2008], "size": [3.953, 1.698, 1.441, 2.46], "body": "hatch"},
+  "seat_ibiza_3": {"name": "SEAT Ibiza (6L)", "brand": "SEAT", "model": "IBIZA", "years": [2002, 2008], "size": [3.953, 1.698, 1.441, 2.46], "body": "hatch", "look": {
+    "note": "Estimated profile and trim, not surveyed.", "rim": "cover", "post": "paint", "front": 0.53,
+    "profile": {"nose": 0.535, "top": [0.46, 0.96], "end": [0.865, 0.918]},
+    "panes": [[0.299, 0.55, 0.545], [0.568, 0.808, 0.738]],
+    "tails": {"shape": [[0.66, 0.495], [0.99, 0.53], [0.99, 0.66], [0.75, 0.627]], "wrap": [0.28, 0.65]}
+  }},
  "seat_ibiza_4": {"name": "SEAT Ibiza (6J)", "brand": "SEAT", "model": "IBIZA", "years": [2008, 2017], "size": [4.052, 1.693, 1.445, 2.469], "body": "hatch", "look": {
   "profile": {"nose": 0.565, "cowl": [0.255, 0.675], "top": [0.47, 0.965], "end": [0.87, 0.925], "glass": [0.955, 0.67]},
   "belt": [[0, 0.58], [0.3, 0.62], [0.85, 0.685]],
@@ -21,7 +26,12 @@
   "tails": {"shape": [[0.5, 0.575], [0.99, 0.53], [0.99, 0.625], [0.5, 0.635]], "wrap": [0.3, 0.63]},
   "plate": [0.385, 0.36],
   "marks": [["face", "hole", [[0, 0.445], [0.33, 0.445], [0.4, 0.54], [0, 0.54]], {"mesh": true, "rim": "chrome"}], ["face", "hole", [[0, 0.19], [0.6, 0.19], [0.62, 0.32], [0, 0.32]], {"mesh": true}], ["face", "trim", [[0.68, 0.2], [0.95, 0.26], [0.93, 0.31], [0.7, 0.29]]], ["face", "lamp", [[0.82, 0.245], [0.9, 0.255], [0.9, 0.285], [0.82, 0.28]]], ["face", "badge", [0, 0.495], {"form": "letter", "say": "S", "r": 0.05}], ["back", "badge", [0, 0.61], {"form": "letter", "say": "S", "r": 0.05}], ["back", "text", [0, 0.52], {"say": "I B I Z A", "high": 0.034}]]}},
- "seat_leon_2": {"name": "SEAT León (1P)", "brand": "SEAT", "model": "LEON", "years": [2005, 2012], "size": [4.315, 1.768, 1.455, 2.578], "body": "hatch"},
+  "seat_leon_2": {"name": "SEAT León (1P)", "brand": "SEAT", "model": "LEON", "years": [2005, 2012], "size": [4.315, 1.768, 1.455, 2.578], "body": "hatch", "look": {
+    "note": "Estimated profile and trim.", "rim": "twin", "front": 0.525,
+    "profile": {"nose": 0.52, "cowl": [0.222, 0.635], "top": [0.468, 0.96], "peak": 0.59, "end": [0.862, 0.913]},
+    "panes": [[0.263, 0.347, 0.35], [0.36, 0.55, 0.55], [0.57, 0.807, 0.744]],
+    "belt": [[0, 0.55], [0.35, 0.59], [0.79, 0.69]], "doors": [0.292, 0.56, 0.781]
+  }},
  "seat_leon_3": {"name": "SEAT León (5F)", "brand": "SEAT", "model": "LEON", "years": [2012, 2020], "size": [4.263, 1.816, 1.459, 2.618], "body": "hatch", "look": {
   "profile": {"nose": 0.55, "cowl": [0.255, 0.65], "top": [0.475, 0.965], "end": [0.88, 0.92], "glass": [0.957, 0.66]},
   "belt": [[0, 0.57], [0.3, 0.6], [0.85, 0.675]],
@@ -32,7 +42,12 @@
   "tails": {"shape": [[0.44, 0.57], [0.99, 0.52], [0.99, 0.61], [0.42, 0.625]], "wrap": [0.32, 0.61]},
   "plate": [0.37, 0.37],
   "marks": [["face", "hole", [[0, 0.43], [0.3, 0.43], [0.38, 0.53], [0, 0.53]], {"mesh": true, "rim": "chrome"}], ["face", "hole", [[0, 0.2], [0.55, 0.2], [0.62, 0.31], [0, 0.31]], {"mesh": true}], ["face", "trim", [[0.7, 0.2], [0.93, 0.21], [0.93, 0.29], [0.68, 0.27]]], ["face", "lamp", [[0.78, 0.225], [0.89, 0.23], [0.89, 0.265], [0.78, 0.26]]], ["face", "badge", [0, 0.48], {"form": "letter", "say": "S", "r": 0.05}], ["back", "badge", [0, 0.605], {"form": "letter", "say": "S", "r": 0.05}], ["back", "text", [0, 0.525], {"say": "L E O N", "high": 0.032}]]}},
- "seat_arona": {"name": "SEAT Arona", "brand": "SEAT", "model": "ARONA", "years": [2017, 2030], "size": [4.138, 1.78, 1.543, 2.552], "body": "suv"},
+  "seat_arona": {"name": "SEAT Arona", "brand": "SEAT", "model": "ARONA", "years": [2017, 2030], "size": [4.138, 1.78, 1.543, 2.552], "body": "suv", "look": {
+    "note": "Estimated profile, lights and trim.", "front": 0.516, "rim": "dark", "wheel": 0.329,
+    "profile": {"nose": 0.579, "cowl": [0.25, 0.668], "end": [0.887, 0.953], "glass": [0.964, 0.663]},
+    "lamps": {"shape": [[0.48, 0.475], [0.99, 0.509], [0.99, 0.59], [0.58, 0.555]], "wrap": [0.42, 0.597]},
+    "tails": {"shape": [[0.5, 0.555], [0.99, 0.53], [0.99, 0.646], [0.47, 0.624]], "wrap": [0.32, 0.64]}
+  }},
  "dacia_sandero_2": {"name": "Dacia Sandero II", "brand": "DACIA", "model": "SANDERO", "years": [2012, 2020], "size": [4.057, 1.733, 1.523, 2.589], "body": "hatch", "look": {
   "profile": {"nose": 0.59, "cowl": [0.24, 0.67], "top": [0.44, 0.965], "end": [0.875, 0.935], "glass": [0.955, 0.675]},
   "belt": [[0, 0.59], [0.3, 0.62], [0.88, 0.68]],
@@ -70,7 +85,12 @@
   "tails": {"shape": [[0.44, 0.53], [0.99, 0.515], [0.99, 0.63], [0.46, 0.6]], "wrap": [0.28, 0.64]},
   "plate": [0.33, 0.33],
   "marks": [["face", "hole", [[0, 0.47], [0.42, 0.47], [0.48, 0.54], [0, 0.54]], {"bars": 2}], ["face", "hole", [[0, 0.2], [0.66, 0.2], [0.72, 0.35], [0, 0.35]], {"bars": 5}], ["face", "badge", [0.84, 0.265], {"form": "round", "r": 0.05}], ["face", "badge", [-0.84, 0.265], {"form": "round", "r": 0.05}], ["face", "badge", [0, 0.51], {"form": "diamond", "r": 0.1}], ["back", "badge", [0, 0.62], {"form": "diamond", "r": 0.075}], ["back", "text", [0, 0.525], {"say": "C L I O", "high": 0.034}], ["side", "trim", [[0.31, 0.2], [0.7, 0.2], [0.68, 0.25]]]]}},
- "renault_megane_2": {"name": "Renault Mégane II", "brand": "RENAULT", "model": "MEGANE(?!.*SCENIC)", "years": [2002, 2008], "size": [4.209, 1.777, 1.457, 2.625], "body": "hatch"},
+  "renault_megane_2": {"name": "Renault Mégane II", "brand": "RENAULT", "model": "MEGANE(?!.*SCENIC)", "years": [2002, 2008], "size": [4.209, 1.777, 1.457, 2.625], "body": "hatch", "look": {
+    "note": "Estimated stepped rear glass and trim.", "front": 0.54, "tail": 0.795,
+    "profile": {"nose": 0.53, "end": [0.86, 0.947], "glass": [0.893, 0.689]},
+    "panes": [[0.292, 0.546, 0.55], [0.568, 0.786, 0.757]],
+    "tails": {"shape": [[0.52, 0.548], [0.99, 0.53], [0.99, 0.653], [0.66, 0.648]], "wrap": [0.405, 0.659]}
+  }},
  "volkswagen_golf_5": {"name": "Volkswagen Golf V", "brand": "VOLKSWAGEN", "model": "GOLF", "years": [2003, 2008], "size": [4.204, 1.759, 1.485, 2.578], "body": "hatch"},
  "volkswagen_golf_7": {"name": "Volkswagen Golf VII", "brand": "VOLKSWAGEN", "model": "GOLF", "years": [2012, 2020], "size": [4.255, 1.799, 1.452, 2.62], "body": "hatch", "look": {
   "profile": {"nose": 0.55, "cowl": [0.24, 0.65], "top": [0.445, 0.965], "end": [0.89, 0.945], "glass": [0.957, 0.665]},
@@ -123,7 +143,14 @@
   "tails": {"shape": [[0.6, 0.475], [0.99, 0.52], [0.99, 0.665], [0.76, 0.63]], "wrap": [0.32, 0.66]},
   "plate": [0.34, 0.52],
   "marks": [["face", "hole", [[0, 0.17], [0.66, 0.17], [0.6, 0.28], [0.3, 0.44], [0, 0.44]], {"mesh": true, "rim": "chrome"}], ["face", "hole", [[0, 0.465], [0.33, 0.465], [0.36, 0.5], [0, 0.5]], {}], ["face", "trim", [[0.78, 0.24], [0.92, 0.27], [0.9, 0.36], [0.84, 0.36]]], ["face", "badge", [0, 0.485], {"form": "round", "r": 0.055}], ["back", "chrome", [[0, 0.585], [0.5, 0.58]], {"line": 0.03}], ["back", "badge", [0, 0.64], {"form": "round", "r": 0.05}], ["back", "text", [0.45, 0.52], {"say": "YARIS", "high": 0.028}]]}},
- "toyota_chr_1": {"name": "Toyota C-HR", "brand": "TOYOTA", "model": "C-HR", "years": [2016, 2023], "size": [4.36, 1.795, 1.555, 2.64], "body": "suv"},
+  "toyota_chr_1": {"name": "Toyota C-HR", "brand": "TOYOTA", "model": "C-HR", "years": [2016, 2023], "size": [4.36, 1.795, 1.555, 2.64], "body": "suv", "look": {
+    "note": "Estimated coupe roof, rising shoulder, lights and trim.", "rim": "dark", "front": 0.53, "lean": 0.429, "tail": 0.815,
+    "profile": {"nose": 0.54, "cowl": [0.251, 0.648], "top": [0.469, 0.966], "peak": 0.564, "end": [0.806, 0.915], "glass": [0.946, 0.704]},
+    "belt": [[0, 0.555], [0.3, 0.612], [0.56, 0.644], [0.8, 0.77], [0.98, 0.695]],
+    "panes": [[0.31, 0.552, 0.55], [0.575, 0.742, 0.769]], "doors": [0.301, 0.562, 0.762],
+    "lamps": {"shape": [[0.39, 0.453], [0.985, 0.5], [0.99, 0.605], [0.5, 0.506]], "wrap": [0.62, 0.606]},
+    "tails": {"shape": [[0.553, 0.53], [0.999, 0.52], [0.999, 0.684], [0.435, 0.658]], "wrap": [0.44, 0.698]}
+  }},
  "toyota_yaris_cross": {"name": "Toyota Yaris Cross", "brand": "TOYOTA", "model": "YARIS CROSS", "years": [2021, 2030], "size": [4.18, 1.765, 1.595, 2.56], "body": "suv"},
  "kia_sportage_4": {"name": "Kia Sportage (QL)", "brand": "KIA", "model": "SPORTAGE", "years": [2016, 2021], "size": [4.48, 1.855, 1.645, 2.67], "body": "suv"},
  "hyundai_tucson_3": {"name": "Hyundai Tucson (TL)", "brand": "HYUNDAI", "model": "TUCSON", "years": [2015, 2020], "size": [4.475, 1.85, 1.65, 2.67], "body": "suv"},

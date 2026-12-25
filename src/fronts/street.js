@@ -46,7 +46,13 @@ export class StreetFronts {
     const w = new Worker(new URL('./worker.js', import.meta.url), { type: 'module' });
     this.hired = new Promise((ready) => {
       w.onmessage = ({ data }) => { if (data.ready) { this.worker = w; ready(); return; } this.back(data.id, data.made); };
-      w.onerror = (e) => { console.error('front worker', e.message); this.worker = null; this.asked = 0; for (const f of this.all) f.asked = false; for (const t of this.tiles.values()) t.asked = false; ready(); };
+      w.onerror = (e) => {
+        console.error('front worker', e.message);
+        w.terminate(); this.worker = null; this.asked = 0;
+        for (const f of this.all) f.asked = false;
+        for (const t of this.tiles.values()) { t.asked = false; t.done?.(); t.done = null; }
+        ready();
+      };
     });
   }
 
@@ -89,12 +95,27 @@ export class StreetFronts {
 
   /** Orders the tiles round a place before the ride begins. */
   async ahead(x, z) {
-    await this.hired; this.x = x; this.z = z;
-    this.first = [...this.tiles.values()].filter((t) => Math.hypot(t.x - x, t.z - z) < 200).map((t) => new Promise((done) => { t.done = done; this.want(t); }));
+    await this.hired;
+    if (this.started) return; // Normal streaming took over while the worker loaded.
+    this.x = x; this.z = z;
+    // The full city already has flat walls. Only the player's immediate surroundings block startup.
+    const distance = t => Math.hypot(t.x - x, t.z - z);
+    this.first = [...this.tiles.values()].filter(t => distance(t) < 100)
+      .sort((a,b) => distance(a) - distance(b))
+      .map(t => new Promise(done => { t.done = done; this.want(t); }));
   }
 
   /** They stand when the first picture is drawn. */
-  async ready() { await this.begun; await Promise.all(this.first || []); while (this.come.length) { const { t, made } = this.come.shift(); this.stand(t, made); } }
+  async ready() {
+    let timer;
+    const nearby = Promise.resolve(this.begun).then(() => Promise.all(this.first || []));
+    await Promise.race([nearby, new Promise(resolve => { timer = setTimeout(resolve, 350); })]);
+    this.started = true;
+    clearTimeout(timer);
+    this.first = null;
+    for (const t of this.tiles.values()) t.done = null;
+    while (this.come.length) { const { t, made } = this.come.shift(); this.stand(t, made); }
+  }
 
   /** Takes the near version out of what is looked after; it is still in the picture, but throws no shadow. Tells whether it was in sight. */
   loosen(f) { const old = f.near, list = meshes(old), seen = list.some((m) => m.layers.mask & 1); this.changed?.(null, old); for (const m of list) m.layers.set(0); f.near = null; return seen; }
@@ -158,7 +179,7 @@ export class StreetFronts {
       if (Math.hypot(f.x - x, f.z - z) < DROP || away(f, x, z) < NEAR) this.show(f, assemble(made, this.materials, this.letters), f.wanted);
       this.letters.free(made.held);
     }
-    if (next && this.asked < AT_ONCE) { const { f, mid } = next; f.asked = true; f.wanted = mid; this.asked++; this.ask(this.all.indexOf(f), [f], true, mid); } else if (tile && !flying) {
+    if (next && this.asked < AT_ONCE) { const { f, mid } = next; f.asked = true; f.wanted = mid; this.asked++; this.ask(this.all.indexOf(f), [f], true, mid); } else if (tile && flying < 2 && this.come.length < 4) {
       const until = performance.now() + 2, { walls } = tile.t;
       let f;
       while ((f = walls.find((w) => w.street === undefined)) && performance.now() < until) this.tread(f);

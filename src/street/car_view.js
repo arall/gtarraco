@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { kind, plate, wheel, wheelMaterial } from './car.js';
+import { kind, plate, steeringHub, wheel, wheelMaterial } from './car.js';
 
 // cars.html : the cars of the catalogue side by side, to look at them while describing. ?cars=a,b picks some, ?yaw=30&up=1.4&away=8 sets the eye.
 const ask = new URLSearchParams(location.search), catalogue = await (await fetch('/cars/catalogue.json')).json();
@@ -17,7 +17,13 @@ names.forEach((n, i) => {
   const k = done[n] = kind(catalogue[n], +(ask.get('wide') || 1024)), g = new THREE.Group(), body = new THREE.Mesh(k.body, k.alone(plate(catalogue[n].years[0] + 1, (i * 0.37) % 1, (i * 0.61 + 0.123) % 1))), w1 = wheel(k.radius, k.rim);
   body.material.color.set(ask.get('paint') ? '#' + ask.get('paint') : PAINTS[i % PAINTS.length]);
   g.add(body);
-  for (const q of [-1, 1]) for (const a of k.axles) { const w = new THREE.Mesh(w1, round); w.position.set(q * k.track, k.radius, a - k.L / 2); if (q < 0) w.rotation.y = Math.PI; g.add(w); }
+  for (const q of [-1, 1]) for (const a of k.axles) {
+    const w = new THREE.Mesh(w1, round), front = a === k.axles[0], hub = front ? steeringHub(k, q) : new THREE.Group();
+    hub.position.set(q * k.track, k.radius, a - k.L / 2);
+    if (front) hub.rotation.y = Number(ask.get('steer')) * Math.PI / 180;
+    w.rotation.set(-q * Number(ask.get('rolled')) / k.radius, q < 0 ? Math.PI : 0, 0, 'YXZ');
+    hub.add(w); g.add(hub);
+  }
   g.traverse((m) => { m.castShadow = m.receiveShadow = true; });
   g.position.set((i % across - (Math.min(across, names.length) - 1) / 2) * 3.2, 0, (Math.floor(i / across) - (Math.ceil(names.length / across) - 1) / 2) * 6.5);
   scene.add(g);

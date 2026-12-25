@@ -16,7 +16,7 @@ const SUNK = 0.12, FADE = 3, LIFT = 0.014;
 /** Tiles of this size show every stone within SEEN, a plainer version up to REACH, and beyond it the old terrain comes back, in patches over RIM metres. */
 const TILE = 32, SEEN = 40, REACH = 230, RIM = 25;
 /** The stones of a tile are laid when the rider is AHEAD metres short of seeing them, SLICE ms a frame (LATE when they should be seen already, HURRY when he all but stands there), and taken up LEAVE metres after. */
-const AHEAD = 28, LEAVE = 56, SLICE = 2, LATE = 4, HURRY = 10;
+const AHEAD = 28, LEAVE = 56, SLICE = 1.5, LATE = 2.5, HURRY = 4;
 const placeOf = (x, z) => `${Math.floor(x / TILE)},${Math.floor(z / TILE)}`;
 /** In the plainer version these lie on the ground instead of being let into it. */
 const OVER = new Set(['white', 'yellow', 'blue', 'cobble', 'setts']), LAID = 100;
@@ -647,10 +647,14 @@ function standing({ data, level, kerbs, pieces }) {
   };
   /** Height over the old terrain, or null outside. */
   const height = (x, z) => {
-    const [u, v] = local(x, z), fu = (u - u0) / CELL, fv = (v - v0) / CELL, i = Math.floor(fu), j = Math.floor(fv), a = fu - i, b = fv - j;
+    const u = (x - ax) * c + (z - az) * s, v = (z - az) * c - (x - ax) * s;
+    const fu = (u - u0) / CELL, fv = (v - v0) / CELL, i = Math.floor(fu), j = Math.floor(fv), a = fu - i, b = fv - j;
     if (i < 0 || j < 0 || i > nu - 2 || j > nv - 2) return null;
     let sum = 0, all = 0;
-    for (const [p, q, w] of [[i, j, (1 - a) * (1 - b)], [i + 1, j, a * (1 - b)], [i, j + 1, (1 - a) * b], [i + 1, j + 1, a * b]]) { const l = liftAt(p, q); if (l > -5) { sum += l * w; all += w; } }
+    for (let k = 0; k < 4; k++) {
+      const l = liftAt(i + (k & 1), j + (k >> 1));
+      if (l > -5) { const w = (k & 1 ? a : 1 - a) * (k & 2 ? b : 1 - b); sum += l * w; all += w; }
+    }
     return all > 0.4 ? sum / all : null;
   };
   return { height, local, world, inside: (x, z) => height(x, z) !== null };
@@ -769,18 +773,19 @@ export async function makePaving(list, ground, cuts = []) {
     return [bed ? [f[0], ...s.world(u, v < -12 ? bed[3] + 0.3 : bed[2] - 0.3), ...f.slice(3)] : f];
   }), ...list.flatMap((d) => d.things || [])];
   for (const t of tiles.values()) t.y = ground.at(t.x, t.z);
-  let work = null, begun = false;
+  let work = null;
   const show = (camera) => {
     let next = null;
     for (const t of tiles.values()) {
-      const [dx, dz] = [t.x - camera.position.x, t.z - camera.position.z].map(Math.abs), dy = camera.position.y - t.y, wide = Math.max(dx, dz) - TILE / 2, low = dy < 60;
+      const dx = Math.abs(t.x - camera.position.x), dz = Math.abs(t.z - camera.position.z), dy = camera.position.y - t.y, wide = Math.max(dx, dz) - TILE / 2, low = dy < 60;
       if (t.near && wide > SEEN + LEAVE) { for (const m of t.near) { group.remove(m); group.userData.changed?.(null, m); m.geometry.dispose(); } t.near = null; }
       if (!t.near && t.parts.size && low && wide < SEEN + AHEAD && (!next || wide < next.wide)) next = { t, wide };
       // Until its stones lie, a tile keeps the plainer version.
       const close = wide < SEEN && low && t.near?.length > 0;
       if (t.near) for (const m of t.near) m.visible = close;
-      const off = Math.hypot(Math.max(0, dx - TILE / 2), dy, Math.max(0, dz - TILE / 2)), end = Math.hypot(dx + TILE / 2, dy, dz + TILE / 2);
-      for (const m of t.far) { m.visible = !close && off < REACH + RIM; m.material = m.userData.looks[end > REACH ? 1 : 0]; }
+      const off2 = Math.max(0,dx-TILE/2)**2 + dy*dy + Math.max(0,dz-TILE/2)**2;
+      const end2 = (dx+TILE/2)**2 + dy*dy + (dz+TILE/2)**2;
+      for (const m of t.far) { m.visible = !close && off2 < (REACH+RIM)**2; m.material = m.userData.looks[end2 > REACH*REACH ? 1 : 0]; }
     }
     return next;
   };
@@ -797,9 +802,11 @@ export async function makePaving(list, ground, cuts = []) {
     for (const m of t.near) group.userData.changed?.(m, null);
   };
   const update = (camera) => {
-    let next = show(camera);
-    // The first picture waits for all its stones.
-    if (!begun) { begun = true; while (next) { build(next, Infinity); next = show(camera); } } else if (next || work) build(next, performance.now() + (next?.wide < 8 ? HURRY : next?.wide < SEEN ? LATE : SLICE));
+    const next = show(camera);
+    // Keep the coarse paving visible during startup and after jumps. Drop obsolete work.
+    if (!next) { work = null; return; }
+    if (work && Math.max(Math.abs(work.t.x-camera.position.x),Math.abs(work.t.z-camera.position.z)) > TILE/2+SEEN+AHEAD) work = null;
+    build(next, performance.now() + (next.wide < 8 ? HURRY : next.wide < SEEN ? LATE : SLICE));
   };
   Object.assign(group.userData, { clear: clearing([...list, ...cuts.map((r) => ({ outline: [[r]], clear: [[r]] }))]), inside: (x, z) => !!at(x, z), plant, shift, update, walls: copings, cubes: list.flatMap((d) => d.cubes) });
   return group;

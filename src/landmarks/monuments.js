@@ -296,10 +296,13 @@ function carPark(ground, blocks, group) {
   group.add(hole, pit);
 }
 
-export async function makeMonuments(ground, blocks) {
-  const r = await fetch(`${import.meta.env.BASE_URL}city/monuments.bin`);
-  if (!r.ok) throw new Error('monuments.bin');
-  const shapes = unpack(await r.arrayBuffer()), group = new THREE.Group(), pairs = new Pairs(group);
+export async function makeMonuments(ground, blocks, data) {
+  if (!data) {
+    const r = await fetch(`${import.meta.env.BASE_URL}city/monuments.bin`);
+    if (!r.ok) throw new Error('monuments.bin');
+    data = await r.arrayBuffer();
+  }
+  const shapes = unpack(data), group = new THREE.Group(), pairs = new Pairs(group);
   group.name = 'monuments';
   castellers(shapes, ground, blocks, pairs);
   const plants = despullats(shapes, ground, blocks, pairs, group), water = { userData: { update: centenari(shapes, ground, blocks, pairs, group) } };

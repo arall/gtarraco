@@ -7,13 +7,19 @@ const SCANS = ['plaster', 'stone', 'brick', 'wood'];
 const METRES = [2.2, 2.6, 1.5, 1.1];
 const SIZE = 1024;
 
-export async function stack(names, part) {
+const stacks = new Map();
+export function stack(names, part) {
+  const key = `${part}:${names.join(',')}`;
+  if (!stacks.has(key)) stacks.set(key, readStack(names, part).catch(e => { stacks.delete(key); throw e; }));
+  return stacks.get(key);
+}
+async function readStack(names, part) {
   const data = new Uint8Array(SIZE * SIZE * 4 * names.length);
   const c = document.createElement('canvas');
   c.width = c.height = SIZE;
   const k = c.getContext('2d', { willReadFrequently: true });
   const images = await Promise.all(names.map(async (n) => createImageBitmap(await (await fetch(`${import.meta.env.BASE_URL}tex/${n}_${part}.jpg`)).blob(), { colorSpaceConversion: 'none', imageOrientation: 'flipY' })));
-  images.forEach((im, i) => { k.drawImage(im, 0, 0, SIZE, SIZE); data.set(k.getImageData(0, 0, SIZE, SIZE).data, i * SIZE * SIZE * 4); });
+  images.forEach((im, i) => { k.drawImage(im, 0, 0, SIZE, SIZE); im.close(); data.set(k.getImageData(0, 0, SIZE, SIZE).data, i * SIZE * SIZE * 4); });
   const t = new THREE.DataArrayTexture(data, SIZE, SIZE, names.length);
   t.wrapS = t.wrapT = THREE.RepeatWrapping;
   t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter;

@@ -186,18 +186,44 @@ export function makeFurniture(list, ground, blocks) {
     }
   }
   // Every single piece is fine or thin by its own distance.
+  let classify, pending = false, ready;
+  if (new URLSearchParams(location.search).get('lod') === 'gpu' && navigator.gpu) {
+    const points = [];
+    for (const p of pairs) for (let i=0; i<p.places.length; i+=16) points.push(p.places[i+12],p.places[i+14]);
+    import('./furniture_gpu.js').then(m => m.classifyOnGPU(new Float32Array(points)))
+      .then(fn => { classify = fn; }).catch(() => { classify = null; });
+  }
   const share = (eye) => {
-    const moved = !(eye.distanceTo(last) < STEP);
-    if (moved) last.copy(eye);
+    let moved = !(eye.distanceToSquared(last) < STEP * STEP), flags;
+    if (ready) {
+      if (eye.distanceToSquared(ready.eye) < STEP * STEP) {
+        flags = ready.flags; last.copy(ready.eye); moved = true;
+      }
+      ready = null;
+    }
+    if (moved && !flags && classify && eye.distanceToSquared(last) < 4 * STEP * STEP) {
+      if (!pending) {
+        pending = true;
+        const at = eye.clone();
+        classify(at.x,at.z,FINE).then(flags => { ready = { flags, eye: at }; })
+          .catch(() => { classify = null; }).finally(() => { pending = false; });
+      }
+      moved = false;
+    }
+    if (moved && !flags) last.copy(eye);
+    let offset = 0;
     for (const p of pairs) {
       if (moved) {
-        const n = [0, 0], was = p.near;
-        let near = '';
-        for (let i = 0; i < p.places.length; i += 16) if (Math.hypot(p.places[i + 12] - eye.x, p.places[i + 14] - eye.z) < FINE) near += i + ',';
-        if (near !== was) {
-          p.near = near;
-          const own = new Set(near.split(',').map((v) => (v === '' ? -1 : +v)));
-          for (let i = 0; i < p.places.length; i += 16) { const k = own.has(i) ? 0 : 1; [p.fine, p.thin][k][0].instanceMatrix.array.set(p.places.subarray(i, i + 16), 16 * n[k]++); }
+        let changed = !p.near;
+        p.near ??= new Uint8Array(p.places.length / 16);
+        for (let j = 0; j < p.near.length; j++) {
+          const fine = flags ? flags[offset+j] : +((p.places[j*16+12]-eye.x)**2 + (p.places[j*16+14]-eye.z)**2 < FINE*FINE);
+          if (p.near[j] !== fine) { p.near[j] = fine; changed = true; }
+        }
+        offset += p.near.length;
+        if (changed) {
+          const n = [0, 0];
+          for (let i = 0; i < p.places.length; i += 16) { const k = 1-p.near[i/16]; (k ? p.thin : p.fine)[0].instanceMatrix.array.set(p.places.subarray(i, i + 16), 16 * n[k]++); }
           [p.fine, p.thin].forEach((l, k) => { l[0].instanceMatrix.needsUpdate = true; for (const m of l) m.count = n[k]; });
         }
       }

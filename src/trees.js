@@ -274,14 +274,20 @@ function furrows(k, rnd) {
 
 class Heap {
   constructor() { Object.assign(this, { position: [], normal: [], uv: [], color: [], sway: [], index: [] }); }
-  mesh(material, sway) {
-    const g = new THREE.BufferGeometry();
-    for (const [n, size] of [['position', 3], ['normal', 3], ['uv', 2], ['color', 3], ...(sway ? [['sway', 1]] : [])]) g.setAttribute(n, new THREE.Float32BufferAttribute(this[n], size));
-    g.setIndex(this.index);
-    const m = new THREE.Mesh(g, material);
-    m.castShadow = m.receiveShadow = true;
-    return m;
+  pack(sway) {
+    const points = Object.fromEntries([['position', 3], ['normal', 3], ['uv', 2], ['color', 3], ...(sway ? [['sway', 1]] : [])].map(([n, size]) => [n, [new Float32Array(this[n]), size]]));
+    const box = new THREE.Box3().setFromArray(points.position[0]);
+    return { points, index: new Uint32Array(this.index), box: [box.min.toArray(), box.max.toArray()] };
   }
+}
+function stand({ points, index, box }, material) {
+  const g = new THREE.BufferGeometry();
+  for (const [n, [list, size]] of Object.entries(points)) g.setAttribute(n, new THREE.BufferAttribute(list, size));
+  g.setIndex(new THREE.BufferAttribute(index, 1));
+  g.boundingBox = new THREE.Box3(new THREE.Vector3(...box[0]), new THREE.Vector3(...box[1]));
+  const m = new THREE.Mesh(g, material);
+  m.castShadow = m.receiveShadow = true;
+  return m;
 }
 
 /** A bough along points [x, y, z, radius]. */
@@ -368,22 +374,41 @@ function grow(tree, y0, seed, heaps) {
   }
 }
 
-/** The surveyed trees, every one with a shape of its own, in pieces of the street. */
-function ownTrees(list, ground, time) {
+/** Grows the trees of every piece of the street: [[tree, height of the ground, seed] ...] each. Plain arrays, for a worker (trees_worker.js). */
+export function growAll(tiles) {
+  return tiles.map((trees) => {
+    const heaps = { near: {}, far: {} };
+    for (const [t, y, seed] of trees) {
+      for (const level of [heaps.near, heaps.far]) for (const k of ['wood', SPECIES[t.k].leaf]) level[k] ??= new Heap();
+      grow(t, y, seed, heaps);
+    }
+    return Object.fromEntries(Object.entries(heaps).map(([n, level]) => [n, Object.entries(level).map(([k, heap]) => [k, heap.pack(k !== 'wood')])]));
+  });
+}
+
+const growBeside = (tiles) => new Promise((done) => {
+  try {
+    const w = new Worker(new URL('./trees_worker.js', import.meta.url), { type: 'module' });
+    w.onmessage = ({ data }) => { w.terminate(); done(data); };
+    w.onerror = (e) => { console.error('tree worker', e.message); w.terminate(); done(growAll(tiles)); };
+    w.postMessage(tiles);
+  } catch { done(growAll(tiles)); }
+});
+
+/** The surveyed trees, every one with a shape of its own, in pieces of the street. They grow in a worker while the rest is built. */
+async function ownTrees(list, ground, time) {
   if (!list.length) return [];
   const leaves = Object.fromEntries(Object.entries(SPRAYS).map(([k, draw], i) => [k, leafMaterial(picture(draw, 7 + i, false, k === 'tipuana' ? 1024 : 512), time, true, k === 'tipuana' ? 0.1 : 0.28)]));
   const wood = new THREE.MeshLambertMaterial({ map: picture(furrows, 3, true), vertexColors: true }), tiles = new Map();
   list.forEach((t, i) => {
     const key = `${Math.floor(t[0] / 26)},${Math.floor(t[1] / 26)}`;
-    if (!tiles.has(key)) tiles.set(key, { trees: [], heaps: { near: {}, far: {} } });
-    const { trees, heaps } = tiles.get(key), y = ground.top(t[0], t[1]);
-    for (const level of [heaps.near, heaps.far]) for (const k of ['wood', SPECIES[t[4].k].leaf]) level[k] ??= new Heap();
-    grow(t[4], y, 100 + i * 7, heaps);
-    trees.push([t[0], y + 3, t[1]]);
+    if (!tiles.has(key)) tiles.set(key, []);
+    tiles.get(key).push([t[4], ground.top(t[0], t[1]), 100 + i * 7]);
   });
-  return [...tiles.values()].map(({ trees, heaps }) => {
-    const meshes = (level) => Object.entries(level).map(([k, heap]) => heap.mesh(k === 'wood' ? wood : leaves[k], k !== 'wood'));
-    return { centre: new THREE.Vector3(...[0, 1, 2].map((i) => trees.reduce((n, t) => n + t[i], 0) / trees.length)), near: meshes(heaps.near), far: meshes(heaps.far) };
+  const all = [...tiles.values()], grown = await growBeside(all);
+  return grown.map((level, i) => {
+    const spots = all[i].map(([t, y]) => [t.at[0], y + 3, t.at[1]]), meshes = (l) => l.map(([k, p]) => stand(p, k === 'wood' ? wood : leaves[k]));
+    return { centre: new THREE.Vector3(...[0, 1, 2].map((j) => spots.reduce((n, t) => n + t[j], 0) / spots.length)), near: meshes(level.near), far: meshes(level.far) };
   });
 }
 
@@ -429,9 +454,10 @@ export function makeTrees(city, ground, mask) {
     else levels.push({ centre, near: raise(shapes[kind].near), far: raise(shapes[kind].far) });
   }
 
-  const levelsOwn = ownTrees(own, ground, time);
+  const levelsOwn = [], growing = ownTrees(own, ground, time);
   for (const [x, z] of own) if (paved[(Math.floor(z - ground.z0) * 2500 + Math.floor(x - ground.x0)) * 4 + 1] > 127) pits.push([x, ground.top(x, z), z]);
-  for (const l of levelsOwn) group.add(...l.near, ...l.far);
+  /** Wait for it before the trees are looked after by others. */
+  group.userData.grown = growing.then((list) => { levelsOwn.push(...list); for (const l of list) group.add(...l.near, ...l.far); });
 
   // Trees in the pavement stand in a square of earth with a stone rim.
   const rim = [], earth = [];

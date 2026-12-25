@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { Front, MATERIALS, Yard, skin } from '../fronts/core.js';
+import { raise } from '../packed.js';
 
 /** Glass is drawn with a material of its own: faces of this skin are taken out of the stone when a part is built. */
 const PANES = MATERIALS.indexOf('tile_ceramic');
@@ -184,12 +185,17 @@ export class Kit {
 
   /** Someone to stand on wall f, looking out of it (or turned by `turn`). */
   stand(name, f, x, h, o, scale, turn = 0) { this.saints.push({ name, at: f.world(x, h, o), turn: Math.atan2(f.O[0], f.O[1]) + turn, scale }); }
-  build(materials, leaded) {
+  build(materials, leaded) { return Kit.raise(this.pack(), materials, leaded); }
+  /** Plain arrays, which a worker can hand over: the stone, and the leaded panes by themselves. */
+  pack() {
     const t = this.yard.parts.solid, panes = new Yard(), p = panes.parts.solid, sizes = Object.entries(t).map(([k, a]) => [k, a, a.length / t.layer.length]);
     const stone = Object.fromEntries(sizes.map(([k]) => [k, []]));
     for (let i = 0; i < t.layer.length; i += 3) { const to = Math.floor(t.layer[i]) === PANES ? p : stone; for (const [k, a, n] of sizes) for (let j = i * n; j < (i + 3) * n; j++) to[k].push(a[j]); }
     this.yard.parts.solid = stone;
-    const g = this.yard.build(materials); if (p.layer.length) g.add(...panes.build({ solid: leaded }).children);
+    return { stone: this.yard.pack(), panes: p.layer.length ? panes.pack() : null };
+  }
+  static raise({ stone, panes }, materials, leaded) {
+    const g = raise(stone, materials); if (panes) g.add(...raise(panes, { solid: leaded }).children);
     return g;
   }
 }

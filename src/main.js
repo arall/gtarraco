@@ -9,7 +9,7 @@ import { Finisher } from './finish.js';
 import { makeTrees } from './trees.js';
 import { makePaving } from './paving.js';
 import { makeMonuments, tidySquares } from './landmarks/monuments.js';
-import { levelSteps, makeCathedral } from './landmarks/cathedral.js';
+import { beginCathedral, levelSteps, makeCathedral } from './landmarks/cathedral.js';
 import { makeFont } from './landmarks/font.js';
 import { makeCoques } from './landmarks/coques.js';
 import { makeAugust, prepareAugust } from './landmarks/august.js';
@@ -94,6 +94,7 @@ const file = (name, kind) => fetch(base + name).then((r) => { if (!r.ok) throw n
 const limit = Math.min(renderer.capabilities.maxTextureSize, phone ? 2048 : 8192);
 
 await loading('files');
+const cathedralBegun = beginCathedral();
 const facades = loadFacades();
 const SOIL = ['asphalt', 'plaster', 'earth'];
 const [city, heights, houseHeights, farHeights, mask, orto, farPhoto, street, steps, soil, soilBumps, things, noTrees, yards,
@@ -183,7 +184,7 @@ for (const [x, z, h] of city.trees) {
 const circus = circusHead(ground, blocks, relief?.fronts.materials ?? await createMaterials(),
   () => new Worker(new URL('./landmarks/circus_worker.js', import.meta.url), { type: 'module' }));
 scene.add(circus);
-const cathedral = await makeCathedral(city, ground, blocks, relief?.fronts.materials ?? await createMaterials(), base, cathedralData);
+const cathedral = await makeCathedral(city, ground, blocks, relief?.fronts.materials ?? await createMaterials(), base, cathedralData, cathedralBegun);
 scene.add(cathedral);
 const balco = makeBalco(balcoPlan, ground, blocks, terrain, relief?.fronts.materials ?? await createMaterials());
 scene.add(balco);
@@ -237,6 +238,7 @@ mine.add(bike.group, walker.group); actors.add(mine, crowd.group); if (traffic) 
 scene.add(actors, cars.group);
 const groundContacts = contacts(scene, cars, traffic, crowd);
 
+await trees.userData.grown;
 // Nothing but the bike and the camera moves: all places are worked out once.
 scene.updateMatrixWorld(true);
 performance.mark('ride:visibility');

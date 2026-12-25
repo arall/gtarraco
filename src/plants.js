@@ -224,9 +224,16 @@ export function makePlants(list, soil, ground, { tile = TILE, reach = NEAR } = {
       inst.castShadow = inst.receiveShadow = true; inst.computeBoundingSphere(); group.add(inst);
       return inst;
     });
-    all.push(pair);
+    all.push({ near: pair[0], far: pair[1], fine: false });
   }
   if (soil.length) group.add(earth(soil, ground));
-  group.userData.update = (camera) => { for (const [near, far] of all) { const s = near.boundingSphere, d = s.center.distanceTo(camera.position) - s.radius; near.visible = d < reach; far.visible = d >= reach && d < SEEN; } };
+  group.userData.update = (camera) => {
+    for (const bed of all) {
+      const { near, far } = bed, s = near.boundingSphere, d = s.center.distanceToSquared(camera.position);
+      bed.fine = d < (s.radius + reach - (bed.fine ? 0 : 3)) ** 2;
+      near.visible = bed.fine;
+      far.visible = !bed.fine && d < (s.radius + SEEN) ** 2;
+    }
+  };
   return group;
 }

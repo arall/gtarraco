@@ -339,7 +339,14 @@ export function makePrim(data, ground, blocks, terrain, materials) {
   group.add(gridMesh(s, ground, [s.base], () => 0, terrain.userData.material));
   {        // the plot: rough grown earth; north of the wall the street's own ground
     const d = s.deep, cover = new THREE.DataTexture(new Uint8Array(60 * 36).fill(KINDS.indexOf('scrub')), 60, 36, THREE.RedFormat); cover.unpackAlignment = 1; cover.needsUpdate = true;
-    const low = (i, j) => [[0, 0], [1, 0], [0, 1], [1, 1]].some(([a, b]) => s.floor((d.x0 + (i + a) * d.step), d.z0 + (j + b) * d.step));
+    // Both meshes query the same corners repeatedly as the grid subdivides.
+    const sides = new Uint8Array(d.nx * d.nz);
+    const below = (i,j) => {
+      const key = j*d.nx+i;
+      if (!sides[key]) sides[key] = s.floor(d.x0+i*d.step, d.z0+j*d.step) ? 2 : 1;
+      return sides[key] === 2;
+    };
+    const low = (i,j) => below(i,j) || below(i+1,j) || below(i,j+1) || below(i+1,j+1);
     group.add(gridMesh(d, ground, [d.h], (i, j) => (low(i, j) ? null : 0), terrain.userData.material), gridMesh(d, ground, [d.h], (i, j) => (low(i, j) ? 0 : null), coverMaterial(terrain, cover, { x0: d.x0 - 4, z0: d.z0 - 4, px: 1 })));
   }
   lift(s, ground, s.at);        // from here on the steps count

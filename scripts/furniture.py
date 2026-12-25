@@ -12,7 +12,7 @@ import views
 
 world = views.World(plain=True)
 Image.MAX_IMAGE_PIXELS = None
-mask = np.asarray(Image.open('public/city/ground.png').resize((2500, 1900)))
+mask = np.asarray(Image.open('public/city/ground.webp').resize((2500, 1900)))
 KIND = {('highway', 'street_lamp'): 'lamp', ('highway', 'bus_stop'): 'stop', ('highway', 'traffic_signals'): 'signal', ('amenity', 'bench'): 'bench',
         ('amenity', 'waste_basket'): 'bin', ('amenity', 'recycling'): 'recycling', ('barrier', 'bollard'): 'bollard', ('amenity', 'drinking_water'): 'tap',
         ('amenity', 'bicycle_parking'): 'rack', ('amenity', 'post_box'): 'post', ('vending', 'parking_tickets'): 'meter'}

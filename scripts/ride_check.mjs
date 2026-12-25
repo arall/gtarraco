@@ -20,19 +20,26 @@ try {
   await page.setViewport({ width: 1440, height: 900 });
   await page.evaluateOnNewDocument(() => { window.WebSocket = class extends EventTarget { send() {} close() {} }; });
   const begin = Date.now();
-  await page.goto(`http://localhost:${port}/?plaza#skip`);
+  page.on('console', m => { if (m.type() === 'error' && /shader/i.test(m.text())) errors.add(m.text()); });
+  await page.goto(`http://localhost:${port}/?plaza&aa=${process.env.AA || 'taa'}&lod=${process.env.LOD || 'cpu'}#skip`);
   await page.waitForFunction('window.game', { timeout: 240000 });
   console.log(`starts in ${((Date.now() - begin) / 1000).toFixed(1)} s; load of the machine ${load()}`);
-  const show = (name, r) => console.log(`${name.padEnd(18)} ${String(r.fps).padStart(4)} fps, slowest 1 % ${String(r.low).padStart(3)} fps, over 33 ms ${String(r.long).padStart(3)} of ${r.frames}, draws ${r.draws} (most ${r.most}), ${r.tri} M triangles (most ${r.top})`);
+  console.log('GPU:', await page.evaluate(() => {
+    const gl = game.renderer.getContext(), info = gl.getExtension('WEBGL_debug_renderer_info');
+    return gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER);
+  }));
+  const show = (name, r) => console.log(`${name.padEnd(18)} ${String(r.fps).padStart(4)} fps, slowest 1 % ${String(r.low).padStart(3)} fps, over 33 ms ${String(r.long).padStart(3)} of ${r.frames}, draws ${r.draws} (most ${r.most}), ${r.tri} M triangles (most ${r.top}), ${r.size}, ${r.switches} resizes`);
   await page.evaluate(() => {
     /** Runs `each(seconds)` every frame until it says false; what the frames took. */
     window.measure = (each) => new Promise((done) => {
+      const { budget, target } = game.finisher, initial = budget?.changes ?? 0;
       const rows = []; let start = 0, last = 0;
       const step = () => {
         const t = performance.now(); if (!start) start = last = t; else { const { calls, triangles } = game.finisher.seen; rows.push([t - last, game.me.x, game.me.z, calls, triangles]); last = t; }
         if (each((t - start) / 1000)) return requestAnimationFrame(step);
         const by = (i) => rows.map((r) => r[i]).sort((a, b) => a - b), at = (v, s) => v[Math.min(v.length - 1, Math.floor(v.length * s))], ms = by(0), calls = by(3), tri = by(4);
-        done({ frames: rows.length, fps: Math.round(1000 / at(ms, 0.5)), low: Math.round(1000 / at(ms, 0.99)), long: ms.filter((v) => v > 33).length, draws: at(calls, 0.5), most: calls.at(-1), tri: (at(tri, 0.5) / 1e6).toFixed(2), top: (tri.at(-1) / 1e6).toFixed(2), worst: [...rows].sort((a, b) => b[0] - a[0]).slice(0, 5) });
+        done({ size: `${target.width}x${target.height}`, switches: (budget?.changes ?? 0) - initial,
+          frames: rows.length, fps: Math.round(1000 / at(ms, 0.5)), low: Math.round(1000 / at(ms, 0.99)), long: ms.filter((v) => v > 33).length, draws: at(calls, 0.5), most: calls.at(-1), tri: (at(tri, 0.5) / 1e6).toFixed(2), top: (tri.at(-1) / 1e6).toFixed(2), worst: [...rows].sort((a, b) => b[0] - a[0]).slice(0, 5) });
       };
       requestAnimationFrame(step);
     });

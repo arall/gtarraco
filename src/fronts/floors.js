@@ -110,7 +110,7 @@ export class Porches {
 
   /** A wall of the plan in pieces {a, e, s0, s1, lift}: over a porch it begins at `lift`, elsewhere lift is null. */
   over(a, e) {
-    const near = this.rooms.filter((p) => Math.min(...[p.L, p.E].map((q) => Math.hypot(q[0] - (a[0] + e[0]) / 2, q[1] - (a[1] + e[1]) / 2))) < 40);
+    const near = this.rooms.filter(({ L, E }) => Math.min(Math.hypot(L[0] - (a[0] + e[0]) / 2, L[1] - (a[1] + e[1]) / 2), Math.hypot(E[0] - (a[0] + e[0]) / 2, E[1] - (a[1] + e[1]) / 2)) < 40);
     const lines = (u, v) => near.flatMap((p) => { const [x0, o0] = p.own(u), [x1, o1] = p.own(v); return [[x0, x1, [p.X0 - 0.7, p.X0 + 0.05, p.X1 - 0.05, p.X1 + 0.7]], [o0, o1, [-0.05, -p.T - p.deep + 0.05]]].flatMap(([s, t, vs]) => vs.map((q) => (Math.abs(t - s) < 1e-6 ? -1 : (q - s) / (t - s)))); });
     return cutAt(lines)(a, e, (m) => { const p = near.find((q) => this.within(q, m, 0.7)); return { lift: p ? p.foot + p.H - 0.02 : null }; });
   }

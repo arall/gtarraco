@@ -44,7 +44,8 @@ export class Shade {
       bike.visible = shown;
       renderer.copyTextureToTexture(light.shadow.map.depthTexture, this.kept.depthTexture);
     }
-    const pose = bike.visible && [at.x, at.y, at.z, at.yaw, at.rolled, at.pedal, at.steer, at.lean, at.pitch, at.stamp].join();
+    // The animation stamp already changes on every pose, including when only pedestrians move.
+    const pose = bike.visible ? at.stamp : null;
     if (town || pose !== this.pose) {
       this.pose = pose;
       if (!town) renderer.copyTextureToTexture(this.kept.depthTexture, light.shadow.map.depthTexture);

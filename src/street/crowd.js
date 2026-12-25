@@ -46,6 +46,7 @@ export class Crowd {
       if (old) old.walker.dress(look); else { this.group.add(one.walker.group); this.all.push(one); }
       Object.assign(one, { e, from, to, x, z, side: (this.dice() * 1.4 - 0.4) * e.half, yaw: Math.atan2(p[0] - q[0], p[1] - q[1]), v: look.pace, pace: look.pace, stuck: 0, plan: null, zone: null, mate: null, rest: this.dice() * REST, held: 0, y: this.ground.top(x, z) });
       one.walker.phase = this.dice() * 6; one.walker.group.visible = true;
+      one.pause = 0; one.stroll = 18 + 48 * look.rhythm;
       return true;
     }
     return false;
@@ -131,6 +132,11 @@ export class Crowd {
         if (ahead > -c.long - 0.4 && ahead < reach && Math.abs(side) < wide + 0.3 && !(o.zone && c.yields?.has(o.zone)) && !(wait && Math.abs(side) > c.wide + 0.3)) { gx = q * cc + gx * 0.3; gz = -q * cs + gz * 0.3; hurry = Math.max(hurry, Math.abs(c.v) > 3 ? 2.6 : 1.1); }
         if (Math.abs(side) < c.wide + 0.25 && Math.abs(ahead) < c.long + 0.25) { const d = q * (c.wide + 0.27 - Math.abs(side)); pushed[0] += d * cc; pushed[1] -= d * cs; }
       }
+      if (hurry || wait || o.mate || o.zone) o.pause = 0;
+      else if ((o.stroll -= dt) <= 0 && o.e.half > 1 && along > 4 && along < l - 5) {
+        o.pause = 1.4 + this.dice() * 3; o.stroll = 35 + this.dice() * 55;
+      }
+      if (o.pause > 0) { o.pause -= dt; slow = 0; }
       if (hurry) this.part(o); else if (wait) slow = 0; else if (o.mate) {
         // face to face, an arm's length apart
         const p = o.mate, dx = p.x - o.x, dz = p.z - o.z, d = Math.hypot(dx, dz) || 1; gx = dx / d; gz = dz / d; slow = d > 1.15 ? 0.5 : 0;

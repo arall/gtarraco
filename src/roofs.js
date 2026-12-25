@@ -209,6 +209,7 @@ export class Roofs {
       mesh.castShadow = mesh.receiveShadow = true;
       group.add(mesh);
     }
+    this.pos = this.nor = this.at = this.tone = this.tint = null;
     return group;
   }
 }

@@ -3,13 +3,14 @@ import { Ground, makeFar, makeKerbs, makeLines, makeSea, makeSky, makeTerrain } 
 import { makeBuildings, makeWalls } from './buildings.js';
 import { loadFacades } from './facades.js';
 import { Relief } from './relief.js';
-import { houseMaterial, stack } from './surfaces.js';
+import { calmScans, fetchScans, houseMaterial, scansReady, stack } from './surfaces.js';
 import { makeFurniture } from './furniture.js';
 import { Finisher } from './finish.js';
 import { makeTrees } from './trees.js';
 import { makePaving } from './paving.js';
+import pavingNames from './pavings.json';
 import { makeMonuments, tidySquares } from './landmarks/monuments.js';
-import { levelSteps, makeCathedral } from './landmarks/cathedral.js';
+import { beginCathedral, levelSteps, makeCathedral } from './landmarks/cathedral.js';
 import { makeFont } from './landmarks/font.js';
 import { makeCoques } from './landmarks/coques.js';
 import { makeAugust, prepareAugust } from './landmarks/august.js';
@@ -26,14 +27,18 @@ import { loadFerrers, makeFerrers, prepareFerrers } from './landmarks/ferrers.js
 import { loadPalmeres, makePalmeres, palmeresThings, preparePalmeres } from './landmarks/palmeres.js';
 import { Blocks } from './blocks.js';
 import { Bike } from './bike.js';
+import { setupAudio } from './audio/index.js';
 import { onLanguage, t as words } from './i18n.js';
 import { failed, loaded, loading } from './progress.js';
 import { note, streetView } from './review.js';
 import { ALL, Sight } from './sight.js';
 import { Shade } from './shade.js';
+import { compileAhead } from './shaders.js';
+import { phone, shed } from './lean.js';
 import { loadCars } from './street/cars.js';
 import { Crowd, loadWalks } from './street/crowd.js';
 import { Traffic, loadRoads } from './street/traffic.js';
+import { contacts } from './street/contact.js';
 import { Signals, loadSignals } from './street/signals.js';
 import { Walker, loadPeople } from './street/walker.js';
 
@@ -49,11 +54,11 @@ const PLACES = [
 ];
 
 const $ = (s) => document.querySelector(s);
-const small = matchMedia('(pointer: coarse)').matches;
 const quick = location.hash.includes('skip');
 
-const renderer = new THREE.WebGLRenderer({ canvas: $('#view'), antialias: true, powerPreference: 'high-performance' });
-renderer.setPixelRatio(Math.min(devicePixelRatio, small ? 1.25 : 1.75));
+const legacyAA = new URLSearchParams(location.search).get('aa') === 'msaa';
+const renderer = new THREE.WebGLRenderer({ canvas: $('#view'), antialias: legacyAA, powerPreference: 'high-performance' });
+renderer.setPixelRatio(Math.min(devicePixelRatio, phone ? 1.25 : 1.75));
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFShadowMap;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -65,7 +70,7 @@ const camera = new THREE.PerspectiveCamera(68, 1, 0.08, 16000);
 const sun = new THREE.Vector3(0.66, 0.5, 0.58).normalize();
 const light = new THREE.DirectionalLight(0xfff1de, 4.0);
 light.castShadow = true;
-light.shadow.mapSize.setScalar(small ? 1024 : 2048);
+light.shadow.mapSize.setScalar(phone ? 1024 : 2048);
 Object.assign(light.shadow.camera, { left: -85, right: 85, top: 85, bottom: -85, near: 10, far: 500 });
 light.shadow.normalBias = 0.12;
 light.shadow.bias = -0.0004;
@@ -74,7 +79,11 @@ scene.add(light, light.target, new THREE.HemisphereLight(0xbccfe6, 0xb8a68c, 2.2
 async function texture(url, limit) {
   const blob = await (await fetch(url)).blob();
   let image = await createImageBitmap(blob, { colorSpaceConversion: 'none', premultiplyAlpha: 'none' });
-  if (image.width > limit) image = await createImageBitmap(image, { resizeWidth: limit, resizeHeight: Math.round(limit * image.height / image.width), resizeQuality: 'high' });
+  if (image.width > limit) {
+    const whole = image;
+    image = await createImageBitmap(whole, { resizeWidth: limit, resizeHeight: Math.round(limit * whole.height / whole.width), resizeQuality: 'high' });
+    whole.close();
+  }
   const t = new THREE.Texture(image);
   t.flipY = false;
   t.anisotropy = 8;
@@ -84,16 +93,25 @@ async function texture(url, limit) {
 
 const base = import.meta.env.BASE_URL + 'city/';
 const file = (name, kind) => fetch(base + name).then((r) => { if (!r.ok) throw new Error(name); return r[kind](); });
-const limit = Math.min(renderer.capabilities.maxTextureSize, small ? 3072 : 8192);
+const limit = Math.min(renderer.capabilities.maxTextureSize, phone ? 2048 : 8192);
 
 await loading('files');
-const photos = await loadFacades();
+const cathedralBegun = beginCathedral();
+const facades = loadFacades();
 const SOIL = ['asphalt', 'plaster', 'earth'];
-const [city, heights, houseHeights, farHeights, mask, orto, farPhoto, street, steps, soil, soilBumps, things, noTrees, yards] = await Promise.all([
-  photos?.city ?? file('city.json', 'json'), file('ground.bin', 'arrayBuffer'), file('ground_houses.bin', 'arrayBuffer'), file('far.bin', 'arrayBuffer'),
-  texture(base + 'ground.png', limit), texture(base + 'orto.jpg', limit), texture(base + 'far.jpg', limit),
-  file('street.json', 'json'), file('step.png', 'blob').then((b) => createImageBitmap(b, { colorSpaceConversion: 'none' })), stack(SOIL, 'c'), stack(SOIL, 'n'), file('furniture.json', 'json'), file('no_trees.json', 'json'), texture(base + 'yards_ground.png', limit),
+const [city, heights, houseHeights, farHeights, mask, orto, farPhoto, street, steps, soil, soilBumps, things, noTrees, yards,
+  photos, arena, circusGround, balcoPlan, palmeresPlan, ferrersPlan, primPlan, surveys, [walls, wallsPlan],
+  cathedralData, monumentData, wardrobe, walks, roads, lights] = await Promise.all([
+  facades.then(p => p?.city ?? file('city.json', 'json')), file('ground.bin', 'arrayBuffer'), file('ground_houses.bin', 'arrayBuffer'), file('far.bin', 'arrayBuffer'),
+  texture(base + 'ground.webp', limit), texture(base + 'orto.jpg', limit), texture(base + 'far.jpg', limit),
+  file('street.json', 'json'), file('step.webp', 'blob').then((b) => createImageBitmap(b, { colorSpaceConversion: 'none' })), stack(SOIL, 'c'), stack(SOIL, 'n'), file('furniture.json', 'json'), file('no_trees.json', 'json'), texture(base + 'yards_ground.webp', limit),
+  facades, loadAmphitheatre(base), file('circus.json', 'json'), loadBalco(), loadPalmeres(), loadFerrers(), loadPrim(),
+  Promise.all(pavingNames.map(n => file(`${n}.json`, 'json'))),
+  location.search.includes('nowalls') ? [] : import('./landmarks/walls.js').then(async m => [m, await m.loadWalls()]).catch(e => (console.error('no Roman walls', e), [])),
+  // Start the large static downloads before geometry construction occupies the main thread.
+  file('cathedral.bin','arrayBuffer'), file('monuments.bin','arrayBuffer'), loadPeople(), loadWalks(), loadRoads(), loadSignals(),
 ]).catch((e) => { failed('failed'); throw e; });
+fetchScans();
 orto.colorSpace = farPhoto.colorSpace = THREE.SRGBColorSpace;
 // Bitmaps keep their first row on top: meshes with v pointing up need it turned over.
 const turned = (t) => { const c = t.clone(); c.repeat.y = -1; c.offset.y = 1; c.needsUpdate = true; return c; };
@@ -103,23 +121,20 @@ await loading('ground');
 const ground = new Ground(city.grid, heights);
 ground.houses(houseHeights);
 ground.raise(steps);
-const arena = await loadAmphitheatre(base);
 prepare(arena, city, ground);
 // The survey took scaffolding, awnings and balcony plants for trees: scripts/false_trees.py lists them.
 const gone = new Set(noTrees.map(String));
 city.trees = city.trees.filter(([x, z]) => Math.hypot(x - 284, z + 238) > 17 && !gone.has(`${x},${z}`));
-const blocks = new Blocks(), circusGround = await file('circus.json', 'json');
+const blocks = new Blocks();
 clearCircus(city, ground, circusGround, photos, things);
-const [balcoPlan, palmeresPlan, ferrersPlan, primPlan] = await Promise.all([loadBalco(), loadPalmeres(), loadFerrers(), loadPrim()]);
 prepareBalco(balcoPlan, city, ground, street);
 preparePalmeres(palmeresPlan, city, ground, street, balcoPlan, things);
 // The Roman walls. ?nowalls leaves them out; if they cannot be loaded the game goes on without them.
-const [walls, wallsPlan] = location.search.includes('nowalls') ? [] : await import('./landmarks/walls.js').then(async (m) => [m, await m.loadWalls()]).catch((e) => (console.error('no Roman walls', e), []));
 if (walls) walls.prepareWalls(wallsPlan, city, ground, things, photos);
 prepareFerrers(ferrersPlan, ground, things);
 preparePrim(primPlan, ground, city);
 prepareAugust(city);
-const surveys = await Promise.all(['rambla', 'rambla_east', 'rambla_west', 'part_alta', 'yards', 'font', 'nau', 'rambla_vella', 'side_streets', 'verdaguer', 'coques', 'august', 'unio'].map((n) => file(`${n}.json`, 'json'))).then((l) => [...l, balcoPlan, palmeresPlan, ferrersPlan, primPlan]);
+surveys.push(balcoPlan, palmeresPlan, ferrersPlan, primPlan);
 levelSteps(ground, surveys, things, city);
 const paving = await makePaving(surveys, ground, [...(porchFloors(photos?.relief?.fronts, city, ground) ?? []), ...palmeresPlan.site.cuts]);
 city.trees = paving.userData.plant(city.trees);
@@ -154,6 +169,7 @@ if (photos) {
 ground.plain = false;
 buildings.userData.porches.teach();
 await loading('rest');
+performance.mark('ride:landmarks');
 scene.add(makeSky(sun), terrain, makeFar(city.far, farHeights, turned(farPhoto), ground), makeSea(ground, sun),
   buildings, makeWalls(city, ground, blocks, buildings.userData.walls),
   trees);
@@ -167,9 +183,10 @@ for (const [x, z, h] of city.trees) {
   blocks.add([x - r, z + r], [x + r, z - r], top);
 }
 
-const circus = circusHead(ground, blocks, relief?.fronts.materials ?? await createMaterials());
+const circus = circusHead(ground, blocks, relief?.fronts.materials ?? await createMaterials(),
+  () => new Worker(new URL('./landmarks/circus_worker.js', import.meta.url), { type: 'module' }));
 scene.add(circus);
-const cathedral = await makeCathedral(city, ground, blocks, relief?.fronts.materials ?? await createMaterials(), base);
+const cathedral = await makeCathedral(city, ground, blocks, relief?.fronts.materials ?? await createMaterials(), base, cathedralData, cathedralBegun);
 scene.add(cathedral);
 const balco = makeBalco(balcoPlan, ground, blocks, terrain, relief?.fronts.materials ?? await createMaterials());
 scene.add(balco);
@@ -193,8 +210,9 @@ const santJoan = relief && await makeSantJoan(blocks, relief.fronts.materials); 
 
 const furniture = makeFurniture(paving.userData.shift([...ownThings(balcoPlan, allThings), ...palmeresThings()]), ground, blocks);
 scene.add(furniture);
-const monuments = await makeMonuments(ground, blocks);
+const monuments = await makeMonuments(ground, blocks, monumentData);
 scene.add(monuments);
+performance.mark('ride:streets');
 
 // The stretches whose ground is the real one: the old one stays out of them.
 const [oldKerbs, oldLines] = [makeKerbs(street, ground, terrain.userData.material), makeLines(city, ground, street)];
@@ -203,8 +221,10 @@ for (const old of [oldKerbs, oldLines, ...trees.userData.pits]) paving.userData.
 scene.add(paving, oldKerbs, oldLines);
 for (const p of paving.userData.walls) p.slice(1).forEach((q, i) => blocks.add(p[i], q, ground.at(...q) + 0.5));
 for (const [x, z] of paving.userData.cubes) for (const e of [0.2, -0.2]) blocks.add([x - 0.2, z - e], [x + 0.2, z + e], ground.at(x, z) + 0.6);
+compileAhead(renderer, scene, camera, scene);
 
-const bike = new Bike(), [cars, wardrobe, walks, roads, lights] = await Promise.all([loadCars(ground, blocks), loadPeople(), loadWalks(), loadRoads(), loadSignals()]), crowd = new Crowd(ground, blocks, wardrobe, walks);
+performance.mark('ride:actors');
+const bike = new Bike(), cars = await loadCars(ground, blocks), crowd = new Crowd(ground, blocks, wardrobe, walks);
 // ?notraffic leaves the moving cars out.
 const traffic = location.search.includes('notraffic') ? null : new Traffic(ground, cars, roads);
 if (traffic) { traffic.meet(crowd); crowd.traffic = traffic; }
@@ -219,26 +239,33 @@ walker.group.visible = false;
 const actors = new THREE.Group(), mine = new THREE.Group();
 mine.add(bike.group, walker.group); actors.add(mine, crowd.group); if (traffic) actors.add(traffic.group);
 scene.add(actors, cars.group);
+const groundContacts = contacts(scene, cars, traffic, crowd);
 
+await trees.userData.grown;
 // Nothing but the bike and the camera moves: all places are worked out once.
 scene.updateMatrixWorld(true);
+performance.mark('ride:visibility');
 scene.matrixWorldAutoUpdate = false;
 const sight = new Sight();
 sight.wall(city, ground, relief, new Set([...skip, ...city.buildings.filter((b) => buildings.userData.porches.through(b.id)).map((b) => b.id)]));
 scene.traverse((o) => { if (o.isLight) o.layers.enableAll(); else o.layers.enable(ALL); });
+// Never sample the street probe while drawing into it.
+for (const root of [cars.group, actors]) root.traverse(o => o.layers.disable(ALL));
 for (const o of scene.children) if (o !== actors) sight.add(o);
+circus.userData.changed = o => sight.add(o);
+for (const o of scene.children) if (o !== actors && o !== cars.group) shed(o, o !== relief?.group);
 if (relief) relief.mirrors = (x, z) => sight.mirror(x, z);
 paving.userData.changed = (come, gone) => { if (gone) sight.drop(gone); if (come) sight.add(come); };
 const shade = new Shade(renderer, scene, light, sun, actors);
 cars.changed = () => shade.soon();
-if (relief) relief.changed = relief.fronts.changed = (come, gone, distant) => { if (gone) sight.drop(gone); if (come) { sight.add(come); if (!distant) shade.soon(); } };
+if (relief) relief.changed = relief.fronts.changed = (come, gone, distant) => { if (gone) sight.drop(gone); if (come) { sight.add(come); shed(come, false); if (!distant) shade.soon(); } };
 
 // ---------------------------------------------------------------- riding
 const me = { mode: 'bike', stamp: 0, x: 0, z: 0, y: 0, yaw: 0, v: 0, steer: 0, pitch: 0, lean: 0, rolled: 0, pedal: 0 };
 const keys = new Set();
 const look = { yaw: 0, pitch: 0, held: false };
 const touch = { on: false, x: 0 };
-let third = false, intro = quick ? 1 : 0;
+let third = false, intro = quick || matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : 0;
 
 const fly = { on: false, y: 0, rise: 0, vx: 0, vy: 0, vz: 0 };
 
@@ -258,7 +285,7 @@ function change() {
   if (me.mode === 'foot') {
     const c = cars.nearest(me.x, me.z), b = bike.group.position;
     if (Math.hypot(b.x - me.x, b.z - me.z) < 2 && (!c || Math.hypot(c.x - me.x, c.z - me.z) > 2.4)) { put(b.x, b.z, bike.group.rotation.y); me.mode = 'bike'; } else if (c) {
-      car = cars.take(c); mine.add(car.group); put(c.x, c.z, c.yaw); me.mode = 'car';
+      car = cars.take(c); reflectStreet(car.material); mine.add(car.group); put(c.x, c.z, c.yaw); me.mode = 'car';
     } else return;
     walker.group.visible = false;
   } else {
@@ -392,7 +419,8 @@ function pose(dt) {
     for (const { hub, w, q, front } of car.wheels) { if (front) hub.rotation.y = me.steer; w.rotation.set((q < 0 ? 1 : -1) * me.rolled / car.kind.radius, q < 0 ? Math.PI : 0, 0, 'YXZ'); }
   }
   bike.firstPerson(me.mode === 'bike' && !third && intro >= 1 && !fly.on); bike.rider(me.mode === 'bike');
-  actors.updateMatrixWorld(true);
+  // Crowd updates its own skeletons after pose(). Traffic uses world-space instances.
+  mine.updateMatrixWorld(true);
 }
 
 // ---------------------------------------------------------------- flying, to look at roofs and to get about; walls do not stop it
@@ -419,7 +447,7 @@ function land() {
 
 function soar(dt) {
   me.yaw += ((down('ArrowLeft') ? 1 : 0) - (down('ArrowRight') ? 1 : 0)) * 1.6 * dt;
-  const on = (down('KeyW', 'ArrowUp') ? 1 : 0) - (down('KeyS', 'ArrowDown') ? 1 : 0), side = (down('KeyD') ? 1 : 0) - (down('KeyA') ? 1 : 0), up = (down('ShiftLeft', 'ShiftRight') ? 1 : 0) - (down('ControlLeft', 'ControlRight') ? 1 : 0);
+  const on = (down('KeyW', 'ArrowUp') ? 1 : 0) - (down('KeyS', 'ArrowDown') ? 1 : 0), side = (down('KeyD') ? 1 : 0) - (down('KeyA') ? 1 : 0), up = (down('Space') ? 1 : 0) - (down('ControlLeft', 'ControlRight') ? 1 : 0);
   if (up) fly.rise = 0;
   // The higher, the faster: slow beside a roof, quick over the town.
   const speed = Math.min(160, 7 + 0.55 * (fly.y - me.y)) / Math.max(1, Math.hypot(on, side)), s = Math.sin(me.yaw), c = Math.cos(me.yaw), k = Math.min(1, dt * 6);
@@ -435,6 +463,36 @@ function soar(dt) {
 
 // ---------------------------------------------------------------- camera
 const eye = new THREE.Vector3(), aim = new THREE.Vector3(), chase = new THREE.Vector3();
+let arriving = false;
+function teleport(x, z) {
+  if (!ground.inside(x,z,12) || ground.at(x,z)<0) return false;
+  const carMode = me.mode === 'car';
+  const clear = (a,b) => ground.inside(a,b,12) && ground.at(a,b)>=0 &&
+    Math.hypot(a+429.1,b+92.6)>8 && Math.hypot(a-154.43,b-295.94)>4 &&
+    !push({x:a,z:b}, carMode ? 2.4 : .8, ground.top(a,b)+.5) && !inHouse(a,b);
+  let yaw = me.yaw;
+  if (carMode || !clear(x,z)) {
+    const options = [];
+    for (const road of carMode ? city.roads : [...city.streets,...city.roads]) {
+      if (road.k?.startsWith('motorway')) continue;
+      for (let i=1;i<road.p.length;i++) {
+        const [a,b] = road.p[i-1], dx = road.p[i][0]-a, dz = road.p[i][1]-b;
+        const u = Math.max(0,Math.min(1,((x-a)*dx+(z-b)*dz)/(dx*dx+dz*dz || 1)));
+        const X = a+u*dx, Z = b+u*dz, d = Math.hypot(X-x,Z-z);
+        if (d<85) options.push({X,Z,d,yaw:carMode ? Math.atan2(-dx,-dz) : Math.atan2(X-x,Z-z)});
+      }
+    }
+    const spot = options.sort((a,b)=>a.d-b.d).find(p=>clear(p.X,p.Z));
+    if (!spot) return false;
+    x=spot.X; z=spot.Z; yaw=spot.yaw;
+  }
+  fly.on=false; put(x,z,yaw);
+  arriving = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  intro = arriving ? 0 : 1;
+  tick = 0;
+  return true;
+}
+
 function film(dt) {
   if (fly.on) {
     camera.position.set(me.x, fly.y, me.z);
@@ -462,9 +520,10 @@ function film(dt) {
   }
   camera.up.set(0, 1, 0);
   if (intro < 1) {
-    intro = Math.min(1, intro + dt / 6);
+    intro = Math.min(1, intro + dt / (arriving ? 1.65 : 6));
     const s = 1 - intro * intro * (3 - 2 * intro);
-    const h = s ** 2 * 620, back = s * 560;
+    const h = s ** 2 * (arriving ? 145 : 620), back = s * (arriving ? 3 : 560);
+    if (intro === 1) arriving = false;
     eye.x += Math.sin(yaw + s * 0.9) * back; eye.z += Math.cos(yaw + s * 0.9) * back; eye.y += h;
     eye.y = Math.max(eye.y, ground.at(eye.x, eye.z) + 30 * Math.min(1, s * 8));
   }
@@ -474,28 +533,13 @@ function film(dt) {
 }
 
 // ---------------------------------------------------------------- screen
-const map = $('#map').getContext('2d');
-const chart = document.createElement('canvas');
-{
-  chart.width = 1250; chart.height = 950;
-  const c = chart.getContext('2d');
-  c.drawImage(orto.image, 0, 0, 1250, 950);
-  c.fillStyle = '#0005'; c.fillRect(0, 0, 1250, 950);
-  c.lineCap = c.lineJoin = 'round'; c.strokeStyle = '#fff'; c.globalAlpha = 0.85;
-  for (const s of city.streets) { c.lineWidth = 1.4; c.beginPath(); s.p.forEach(([x, z], i) => c[i ? 'lineTo' : 'moveTo']((x - ground.x0) / 2, (z - ground.z0) / 2)); c.stroke(); }
-}
+import { atlas } from './atlas.js';
+const navigation = atlas(city, ground, me, keys, teleport);
 let tick = 0;
 function hud() {
   if (tick++ % 6) return;
   $('#speed span').textContent = Math.round(fly.on ? fly.y - me.y : Math.abs(me.v) * 3.6);
   $('#speed small').textContent = fly.on ? words('high') : 'km/h';
-  map.setTransform(1, 0, 0, 1, 0, 0);
-  map.fillStyle = '#23506b'; map.fillRect(0, 0, 340, 340);
-  map.translate(170, 170); map.scale(2.2, 2.2); map.rotate(me.yaw);
-  map.drawImage(chart, -(me.x - ground.x0) / 2, -(me.z - ground.z0) / 2);
-  map.setTransform(1, 0, 0, 1, 170, 170);
-  map.fillStyle = '#e8392f'; map.strokeStyle = '#fff'; map.lineWidth = 3;
-  map.beginPath(); map.moveTo(0, -14); map.lineTo(10, 11); map.lineTo(0, 5); map.lineTo(-10, 11); map.closePath(); map.fill(); map.stroke();
   let best = 14, name = '';
   for (const s of city.streets) for (let i = 0; i + 1 < s.p.length; i++) {
     const [ax, az] = s.p[i], dx = s.p[i + 1][0] - ax, dz = s.p[i + 1][1] - az;
@@ -504,6 +548,7 @@ function hud() {
     if (d < best) { best = d; name = s.n; }
   }
   $('#street').textContent = name;
+  navigation.update(name);
 }
 
 PLACES.forEach((p, i) => {
@@ -520,6 +565,7 @@ addEventListener('keydown', (e) => {
   if (e.metaKey || e.ctrlKey || e.altKey) return;
   if (/^(Arrow|Space)/.test(e.code)) e.preventDefault();
   if (e.repeat) return;
+  if (e.code === 'KeyM') { $('#map').click(); return; }
   keys.add(e.code);
   if (e.code === 'KeyC') third = !third;
   if (e.code === 'KeyE' && !fly.on && intro >= 1) { if (me.mode === 'bike') third = true; change(); }
@@ -561,7 +607,7 @@ view.addEventListener('pointermove', (e) => {
 });
 for (const n of ['pointerup', 'pointercancel']) view.addEventListener(n, () => { touch.on = look.held = false; });
 
-const finisher = new Finisher(renderer, scene, camera);
+const finisher = new Finisher(renderer, scene, camera, !legacyAA);
 function resize() {
   renderer.setSize(innerWidth, innerHeight, false);
   finisher.resize(innerWidth, innerHeight);
@@ -573,9 +619,11 @@ addEventListener('resize', resize);
 resize();
 go(PLACES[1]);
 
+const updateAudio = setupAudio();
 const heading = new THREE.Vector3();
 finisher.before = (fresh) => { sight.update(camera); shade.update(me, heading, fresh); };
 function frame(dt) {
+  if (!arriving && (touch.on || down('KeyW','ArrowUp'))) intro = 1;
   if (fly.on) soar(dt); else if (intro >= 1) ({ bike: ride, foot: walk, car: drive })[me.mode](dt);
   pose(dt);
   const player = { x: me.x, z: me.z, yaw: me.yaw, v: fly.on ? 0 : me.v, ...{ bike: { long: 0.9, wide: 0.35 }, foot: { long: 0.25, wide: 0.3 }, car: { long: (car?.kind.L ?? 4) / 2, wide: (car?.kind.W ?? 2) / 2 } }[me.mode] };
@@ -587,6 +635,7 @@ function frame(dt) {
   }
   cars.update(me.x, me.z);
   film(dt);
+  groundContacts(camera, fly.on ? null : car, fly.on && me.mode === 'bike' ? null : bike, fly.on ? null : walker);
   buildings.userData.update(camera);
   photos?.update(me.x, me.z, renderer);
   trees.userData.update(camera);
@@ -607,23 +656,45 @@ function frame(dt) {
   ferrers.userData.update(camera);
   if (font.userData.update(camera)) shade.soon();
   camera.getWorldDirection(heading);
+  updateAudio(me, fly, heading, down('KeyW', 'ArrowUp') || touch.on, down('KeyS', 'ArrowDown'));
   if (relief && !relief.update(me.x, me.z)) relief.reflect(renderer, scene, me.x, me.y, me.z);
   finisher.render(false);
   hud();
 }
 
 // What is drawn for the first time is slow: the mirrors of the panes and the parts of the cathedral are drawn once before the ride.
+performance.mark('ride:fronts');
 await relief?.fronts.ready();
+performance.mark('ride:draw');
 frame(0);
+performance.mark('ride:probe');
 relief?.reflect(renderer, scene, me.x, me.y, me.z);
-cathedral.userData.warm(renderer);
-relief?.fronts.fades.warm(renderer, scene, relief.group);
+// Bodies share the windows' street probe. Cars only draw on the rider and shadow layers.
+function reflectStreet(material) {
+  const reflection = material.userData.cityReflection;
+  if (reflection && relief?.cube) reflection.value = relief.cube.texture;
+}
+for (const kind of Object.values(cars.kinds)) reflectStreet(kind.material);
+performance.mark('ride:warm');
+if (!(import.meta.env.VITE_RIDE_CHECK === '1' && new URLSearchParams(location.search).has('cold'))) {
+  cathedral.userData.warm(renderer);
+  relief?.fronts.fades.warm(renderer, scene, relief.group);
+}
+if (phone) {
+  for (const t of [orto, roofPhoto, mask, farPhoto, yards]) renderer.initTexture(t);
+  for (const t of [orto, mask, farPhoto, yards]) t.image.close();
+  // The card has lost what is no longer kept here.
+  view.addEventListener('webglcontextrestored', () => location.reload());
+}
+// Pictures taken by the scripts start with #skip and want every scan; a rider sees them come during the flight.
+if (quick) await scansReady(); else calmScans();
 let last = performance.now();
 renderer.setAnimationLoop((now) => {
   const dt = Math.min(0.05, (now - last) / 1000);
   last = now;
-  frame(dt);
+  if (!navigation.open) frame(dt);
 });
 loaded();
+performance.mark('ride:loaded');
 $('#loading').classList.add('gone');
-if (import.meta.env.DEV) window.game = { signals, sight, shade, relief, paving, finisher, scene, city, places: PLACES, cars, crowd, traffic, change, me, fly, look, keys, go: (i) => go(PLACES[i]), put, blocks, ground, camera, renderer, third: (on) => { third = on; } };
+if (import.meta.env.DEV || import.meta.env.VITE_RIDE_CHECK === '1') window.game = { signals, sight, shade, relief, paving, finisher, scene, city, places: PLACES, cars, crowd, traffic, change, me, fly, look, keys, go: (i) => go(PLACES[i]), put, blocks, ground, camera, renderer, third: (on) => { third = on; } };

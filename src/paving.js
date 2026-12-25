@@ -1,3 +1,4 @@
+import { shed, shedTexture } from './lean.js';
 import * as THREE from 'three';
 import { NOISE } from './ground.js';
 import { stack } from './surfaces.js';
@@ -16,7 +17,10 @@ const SUNK = 0.12, FADE = 3, LIFT = 0.014;
 /** Tiles of this size show every stone within SEEN, a plainer version up to REACH, and beyond it the old terrain comes back, in patches over RIM metres. */
 const TILE = 32, SEEN = 40, REACH = 230, RIM = 25;
 /** The stones of a tile are laid when the rider is AHEAD metres short of seeing them, SLICE ms a frame (LATE when they should be seen already, HURRY when he all but stands there), and taken up LEAVE metres after. */
-const AHEAD = 28, LEAVE = 56, SLICE = 2, LATE = 4, HURRY = 10;
+const AHEAD = 28, LEAVE = 56, SLICE = 1.5, LATE = 2.5, HURRY = 4;
+/** The plainer version of a stretch is begun when the eye is within SOON metres of it, FAR ms a frame, and must stand when it is within REACH + RIM:
+ *  the old terrain has a hole there. */
+const SOON = 700, FAR = 3;
 const placeOf = (x, z) => `${Math.floor(x / TILE)},${Math.floor(z / TILE)}`;
 /** In the plainer version these lie on the ground instead of being let into it. */
 const OVER = new Set(['white', 'yellow', 'blue', 'cobble', 'setts']), LAID = 100;
@@ -252,24 +256,20 @@ function kerbsOf({ data, ground, level }) {
     };
     const n = Math.max(1, Math.round(total / long)), cuts = Array.from({ length: n + 1 }, (_, i) => (i && i < n ? (i + (rnd() - 0.5) * vary) : i) * total / n);
     const stones = Array.from({ length: n }, (_, i) => { const from = cuts[i] + 0.004, to = cuts[i + 1] - 0.004, m = post((from + to) / 2); return { from, to, tone: rnd(), place: placeOf(m.x, m.z) }; });
-    // The top of it for the wheels: how high it stands at x, z over the old terrain, or -9.
-    const top = (x, z) => {
-      let best = -9;
-      dir.forEach(([dx, dz, l], i) => {
-        const s = (x - p[i][0]) * dx + (z - p[i][1]) * dz, o = (z - p[i][1]) * dx - (x - p[i][0]) * dz;
-        if (o < 0 || o > w || s < -w || s > l + w) return;
-        // Between the mitres at both ends
-        const [a, b] = ends[i];
-        if (s < a * o - 1e-3 || s > l + b * o + 1e-3) return;
-        let r = 0; while (r < section.length - 2 && section[r + 1][0] < o) r++;
-        const [[o0, y0], [o1, y1]] = [section[r], section[r + 1]], t = o1 > o0 ? Math.min(1, Math.max(0, (o - o0) / (o1 - o0))) : 1, f = Math.min(l, Math.max(0, s));
-        best = Math.max(best, level.kerb(p[i][0] + dx * f, p[i][1] + dz * f, y0 + (y1 - y0) * t, foot, k === 'coping' && !flat));
-      });
-      return best;
-    };
+    // The top of it for the wheels, one for each stretch between two corners: how high it stands at x, z over the old terrain, or -9.
+    const tops = dir.map(([dx, dz, l], i) => (x, z) => {
+      const s = (x - p[i][0]) * dx + (z - p[i][1]) * dz, o = (z - p[i][1]) * dx - (x - p[i][0]) * dz;
+      if (o < 0 || o > w || s < -w || s > l + w) return -9;
+      // Between the mitres at both ends
+      const [a, b] = ends[i];
+      if (s < a * o - 1e-3 || s > l + b * o + 1e-3) return -9;
+      let r = 0; while (r < section.length - 2 && section[r + 1][0] < o) r++;
+      const [[o0, y0], [o1, y1]] = [section[r], section[r + 1]], t = o1 > o0 ? Math.min(1, Math.max(0, (o - o0) / (o1 - o0))) : 1, f = Math.min(l, Math.max(0, s));
+      return level.kerb(p[i][0] + dx * f, p[i][1] + dz * f, y0 + (y1 - y0) * t, foot, k === 'coping' && !flat);
+    });
     const lean = (s, i) => { const q = post(s); return q.ox * dir[i][0] + q.oz * dir[i][1]; }, ends = dir.map((_, i) => [lean(start[i], i), lean(start[i + 1] - 1e-5, i)]);
     return {
-      p, w, stones, top, places: new Set(Array.from({ length: Math.ceil(total) + 1 }, (_, i) => { const q = post(Math.min(total, i)); return placeOf(q.x, q.z); })),
+      p, w, stones, tops, places: new Set(Array.from({ length: Math.ceil(total) + 1 }, (_, i) => { const q = post(Math.min(total, i)); return placeOf(q.x, q.z); })),
       stone: (mould, { from, to, tone }) => body(mould, from, to, section, tone, true, false),
       bed: (mould) => body(mould, 0, total, low, -1, !ring, false, true),
       far: (mould) => body(mould, 0, total, k === 'bench' ? section : [section[0], section[section.length > 5 ? 3 : 2], section[section.length - 1]], 0.5, false, true),
@@ -628,29 +628,29 @@ function standing({ data, level, kerbs, pieces }) {
   const filled = (rings) => {
     const rows = new Map();
     for (const r of rings) r.forEach((a, i) => { const b = r[(i + 1) % r.length]; for (let v = Math.floor(Math.min(a[1], b[1]) / WIDE); v <= Math.floor(Math.max(a[1], b[1]) / WIDE); v++) { if (!rows.has(v)) rows.set(v, []); rows.get(v).push([a, b]); } });
-    return (x, z) => { let odd = false; for (const [[ax, az], [bx, bz]] of rows.get(Math.floor(z / WIDE)) || none) if (az > z !== bz > z && x < (bx - ax) * (z - az) / (bz - az) + ax) odd = !odd; return odd; };
+    return (x, z) => { let odd = false; const row = rows.get(Math.floor(z / WIDE)) || none; for (let i = 0; i < row.length; i++) { const a = row[i][0], b = row[i][1], ax = a[0], az = a[1], bx = b[0], bz = b[1]; if (az > z !== bz > z && x < (bx - ax) * (z - az) / (bz - az) + ax) odd = !odd; } return odd; };
   };
   // What the porches take out
   const gone = new Map();
   for (const r of data.cuts || []) { const f = filled([r]), [xs, zs] = [0, 1].map((i) => r.map((q) => Math.floor(q[i] / WIDE))); for (let i = Math.min(...xs); i <= Math.max(...xs); i++) for (let j = Math.min(...zs); j <= Math.max(...zs); j++) { const key = i * 65536 + j; if (!gone.has(key)) gone.set(key, []); gone.get(key).push(f); } }
-  const cut = (x, z) => (gone.get(Math.floor(x / WIDE) * 65536 + Math.floor(z / WIDE)) || none).some((f) => f(x, z));
+  const cut = (x, z) => { const list = gone.get(Math.floor(x / WIDE) * 65536 + Math.floor(z / WIDE)) || none; for (let i = 0; i < list.length; i++) if (list[i](x, z)) return true; return false; };
   for (const { p, h, under = 0 } of pieces) { const f = filled(p); put(p[0], 0, (x, z) => (f(x, z) && !cut(x, z) ? level.area(x, z, h) - under : -9)); }
-  for (const k of kerbs) k.p.slice(1).forEach((q, i) => put([k.p[i], q], k.w * 1.7, k.top));
+  for (const k of kerbs) k.p.slice(1).forEach((q, i) => put([k.p[i], q], k.w * 1.7, k.tops[i]));
   for (const [x, z, w, h, d] of data.cubes) put([[x, z]], Math.hypot(w, d) / 2, (px, pz) => (Math.abs((px - x) * c + (pz - z) * s) < w / 2 && Math.abs((pz - z) * c - (px - x) * s) < d / 2 ? level.area(x, z, 0.12) + h - 0.02 : -9));
   const SIDE = 64, blocks = new Map();
   const liftAt = (i, j) => {
     const key = Math.floor(j / SIDE) * 65536 + Math.floor(i / SIDE), k = (j % SIDE) * SIDE + i % SIDE;
     let block = blocks.get(key);
     if (!block) blocks.set(key, block = new Float32Array(SIDE * SIDE).fill(NaN));
-    if (block[k] !== block[k]) { const [x, z] = world(u0 + i * CELL, v0 + j * CELL); let most = -9; for (const what of cells.get(Math.floor(x / WIDE) * 65536 + Math.floor(z / WIDE)) || none) most = Math.max(most, what(x, z)); block[k] = most; }
+    if (block[k] !== block[k]) { const u = u0 + i * CELL, v = v0 + j * CELL, x = ax + u * c - v * s, z = az + u * s + v * c, list = cells.get(Math.floor(x / WIDE) * 65536 + Math.floor(z / WIDE)) || none; let most = -9; for (let q = 0; q < list.length; q++) most = Math.max(most, list[q](x, z)); block[k] = most; }
     return block[k];
   };
-  /** Height over the old terrain, or null outside. */
+  /** Height over the old terrain, or null outside. Asked for so often while loading that it must make no lists: Safari is very slow at throwing them away. */
   const height = (x, z) => {
-    const [u, v] = local(x, z), fu = (u - u0) / CELL, fv = (v - v0) / CELL, i = Math.floor(fu), j = Math.floor(fv), a = fu - i, b = fv - j;
+    const u = (x - ax) * c + (z - az) * s, v = (z - az) * c - (x - ax) * s, fu = (u - u0) / CELL, fv = (v - v0) / CELL, i = Math.floor(fu), j = Math.floor(fv), a = fu - i, b = fv - j;
     if (i < 0 || j < 0 || i > nu - 2 || j > nv - 2) return null;
     let sum = 0, all = 0;
-    for (const [p, q, w] of [[i, j, (1 - a) * (1 - b)], [i + 1, j, a * (1 - b)], [i, j + 1, (1 - a) * b], [i + 1, j + 1, a * b]]) { const l = liftAt(p, q); if (l > -5) { sum += l * w; all += w; } }
+    for (let k = 0; k < 4; k++) { const p = k & 1, q = k >> 1, w = (p ? a : 1 - a) * (q ? b : 1 - b), l = liftAt(i + p, j + q); if (l > -5) { sum += l * w; all += w; } }
     return all > 0.4 ? sum / all : null;
   };
   return { height, local, world, inside: (x, z) => height(x, z) !== null };
@@ -673,7 +673,7 @@ function clearing(list) {
     });
   }
   const mask = new THREE.DataTexture(data, W, H, THREE.RGFormat);
-  mask.minFilter = mask.magFilter = THREE.LinearFilter; mask.unpackAlignment = 1; mask.needsUpdate = true;
+  mask.minFilter = mask.magFilter = THREE.LinearFilter; mask.unpackAlignment = 1; mask.needsUpdate = true; shedTexture(mask);
   const place = new THREE.Vector4(x0, z0, 1 / (W * PX), 1 / (H * PX)), done = new Set();
   return (object, terrain = false) => object.traverse(({ material: m }) => {
     if (!m || done.has(m)) return;
@@ -719,15 +719,15 @@ export async function makePaving(list, ground, cuts = []) {
   });
   // Landmarks may change `ground.at` later; the stones go on lying on the ground as it is now.
   const still = { at: ground.at.bind(ground), step: ground.step, x0: ground.x0, z0: ground.z0, nx: ground.nx, holes: ground.holes };
+  const waiting = new Set();
   const stretches = list.map((data) => {
-    const level = levels(data, still, (x, z) => top(x, z) - ground.at(x, z)), book = { data, ground: still, level, follow: along(data.kerbs) }, far = new Mould();
+    const level = levels(data, still, (x, z) => top(x, z) - ground.at(x, z)), book = { data, ground: still, level, follow: along(data.kerbs) };
     book.kerbs = kerbsOf(book);
-    for (const _ of layAreas(far, book, data.plain ? [...data.plain, ...data.areas.filter((q) => OVER.has(q.k)).map((q) => ({ ...q, laid: LAID }))] : data.areas, true));
-    for (const k of book.kerbs) k.far(far);
-    layCubes(far, book);
-    for (const [place, m] of raise(far, false)) tileAt(place).far.push(m);
     // A floor under it all, so that no light comes through the seams
     book.pieces = [...data.outline.map((p) => ({ k: 'mortar', h: 0, o: [0, 0], a: 0, p, under: 0.2 })), ...data.areas.map((q) => ({ ...q }))];
+    book.rim = [0, 1].map((i) => { const v = data.outline.flatMap((p) => p[0].map((q) => q[i])); return [Math.min(...v), Math.max(...v)]; });
+    book.y = still.at((book.rim[0][0] + book.rim[0][1]) / 2, (book.rim[1][0] + book.rim[1][1]) / 2);
+    waiting.add(book);
     // What belongs to which tile
     const share = (place) => { const { parts } = tileAt(place); if (!parts.has(book)) parts.set(book, { pieces: [], kerbs: [], cubes: false }); return parts.get(book); };
     for (const piece of book.pieces) {
@@ -738,6 +738,31 @@ export async function makePaving(list, ground, cuts = []) {
     for (const [x, z] of data.cubes) share(placeOf(x, z)).cubes = true;
     return { data, beds: [], ...standing(book) };
   });
+  /** The plainer version of a whole stretch, a little at a time. */
+  function* layFar(book) {
+    const { data } = book, far = new Mould(), areas = book.pieces.slice(data.outline.length);
+    yield* layAreas(far, book, data.plain ? [...data.plain, ...areas.filter((q) => OVER.has(q.k)).map((q) => ({ ...q, laid: LAID }))] : areas, true);
+    for (const k of book.kerbs) { k.far(far); yield; }
+    layCubes(far, book);
+    for (const [place, m] of raise(far, false)) {
+      const t = tileAt(place); t.y ??= still.at(t.x, t.z);
+      t.far.push(m); group.userData.changed?.(m, null); shed(m);
+    }
+    waiting.delete(book);
+  }
+  const awayFrom = ({ rim: [[x0, x1], [z0, z1]], y }, p) => Math.hypot(Math.max(x0 - p.x, p.x - x1, 0), p.y - y, Math.max(z0 - p.z, p.z - z1, 0));
+  /** Lays the stretches that come near. Heights differ within a stretch: 40 m to spare. */
+  const approach = (p) => {
+    let next = null, near = SOON;
+    for (const book of waiting) {
+      const d = awayFrom(book, p);
+      if (d < REACH + RIM + 40) { book.steps ??= layFar(book); while (!book.steps.next().done); } else if (d < near) { near = d; next = book; }
+    }
+    if (!next) return;
+    next.steps ??= layFar(next);
+    const until = performance.now() + FAR;
+    while (!next.steps.next().done && performance.now() < until);
+  };
   /** Lays the stones of a tile, a little at a time. */
   function* lay(t) {
     const moulds = [];
@@ -769,18 +794,19 @@ export async function makePaving(list, ground, cuts = []) {
     return [bed ? [f[0], ...s.world(u, v < -12 ? bed[3] + 0.3 : bed[2] - 0.3), ...f.slice(3)] : f];
   }), ...list.flatMap((d) => d.things || [])];
   for (const t of tiles.values()) t.y = ground.at(t.x, t.z);
-  let work = null, begun = false;
+  let work = null;
   const show = (camera) => {
     let next = null;
     for (const t of tiles.values()) {
-      const [dx, dz] = [t.x - camera.position.x, t.z - camera.position.z].map(Math.abs), dy = camera.position.y - t.y, wide = Math.max(dx, dz) - TILE / 2, low = dy < 60;
+      const dx = Math.abs(t.x - camera.position.x), dz = Math.abs(t.z - camera.position.z), dy = camera.position.y - t.y, wide = Math.max(dx, dz) - TILE / 2, low = dy < 60;
       if (t.near && wide > SEEN + LEAVE) { for (const m of t.near) { group.remove(m); group.userData.changed?.(null, m); m.geometry.dispose(); } t.near = null; }
       if (!t.near && t.parts.size && low && wide < SEEN + AHEAD && (!next || wide < next.wide)) next = { t, wide };
       // Until its stones lie, a tile keeps the plainer version.
       const close = wide < SEEN && low && t.near?.length > 0;
       if (t.near) for (const m of t.near) m.visible = close;
-      const off = Math.hypot(Math.max(0, dx - TILE / 2), dy, Math.max(0, dz - TILE / 2)), end = Math.hypot(dx + TILE / 2, dy, dz + TILE / 2);
-      for (const m of t.far) { m.visible = !close && off < REACH + RIM; m.material = m.userData.looks[end > REACH ? 1 : 0]; }
+      const off2 = Math.max(0,dx-TILE/2)**2 + dy*dy + Math.max(0,dz-TILE/2)**2;
+      const end2 = (dx+TILE/2)**2 + dy*dy + (dz+TILE/2)**2;
+      for (const m of t.far) { m.visible = !close && off2 < (REACH+RIM)**2; m.material = m.userData.looks[end2 > REACH*REACH ? 1 : 0]; }
     }
     return next;
   };
@@ -797,9 +823,12 @@ export async function makePaving(list, ground, cuts = []) {
     for (const m of t.near) group.userData.changed?.(m, null);
   };
   const update = (camera) => {
-    let next = show(camera);
-    // The first picture waits for all its stones.
-    if (!begun) { begun = true; while (next) { build(next, Infinity); next = show(camera); } } else if (next || work) build(next, performance.now() + (next?.wide < 8 ? HURRY : next?.wide < SEEN ? LATE : SLICE));
+    approach(camera.position);
+    const next = show(camera);
+    // Keep the coarse paving visible during startup and after jumps. Drop obsolete work.
+    if (!next) { work = null; return; }
+    if (work && Math.max(Math.abs(work.t.x-camera.position.x),Math.abs(work.t.z-camera.position.z)) > TILE/2+SEEN+AHEAD) work = null;
+    build(next, performance.now() + (next.wide < 8 ? HURRY : next.wide < SEEN ? LATE : SLICE));
   };
   Object.assign(group.userData, { clear: clearing([...list, ...cuts.map((r) => ({ outline: [[r]], clear: [[r]] }))]), inside: (x, z) => !!at(x, z), plant, shift, update, walls: copings, cubes: list.flatMap((d) => d.cubes) });
   return group;

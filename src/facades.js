@@ -15,14 +15,14 @@ export async function loadFacades() {
   try {
     // ?plaza shows the trial of houses rebuilt in relief; the private build always does.
     const base = import.meta.env.BASE_URL + 'local/', index = await (await fetch(`${base}facades/index.json`)).json(), trial = kept || index.open || new URLSearchParams(location.search).has('plaza');
-    const [city, relief] = await Promise.all(['city', 'relief'].map(async (n) => {
-      if (n === 'relief' && !trial) return null;
-      return (await fetch(`${base}${n === 'relief' ? 'relief/' : ''}${n}.json`)).json();
-    }));
-    if (relief) relief.fronts = await fetch(`${base}fronts_index.json`).then((r) => r.json()).catch(() => fetch(`${base}fronts.json`).then((r) => r.json())).catch(() => ({}));
-    // ?nolidar leaves out the roofs that the laser measured.
-    const roofs = trial && !new URLSearchParams(location.search).has('nolidar') && await fetch(`${base}roofs.json`).then((r) => r.json()).catch(() => null);
-    const colours = await fetch(`${base}roof_colours.json`).then((r) => r.json()).catch(() => null);
+    const read = name => fetch(`${base}${name}.json`).then(r => r.json());
+    const [city, relief, fronts, roofs, colours] = await Promise.all([
+      read('city'), trial && read('relief/relief'),
+      trial && read('fronts_index').catch(() => read('fronts')).catch(() => ({})),
+      trial && !new URLSearchParams(location.search).has('nolidar') && read('roofs').catch(() => null),
+      read('roof_colours').catch(() => null),
+    ]);
+    if (relief) relief.fronts = fronts;
     return new Facades(index, city, base, relief, roofs, colours);
   } catch {
     return null;

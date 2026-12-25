@@ -114,12 +114,14 @@ function leafMaterial(map, time, own, fill = 0.28) {
       vec4 leaf = texture2D(map, vMapUv);
       // Smaller pictures of the leaves hold less and less of them; give back what is lost, and undo the dark rim.
       leaf.rgb /= max(leaf.a, .05);
-      leaf.a *= 1. + max(0., log2(max(length(dFdx(vMapUv)), length(dFdy(vMapUv))) * 512.)) * ${fill};
+      float footprint = max(length(dFdx(vMapUv)), length(dFdy(vMapUv))) * 512.;
+      leaf.a *= 1. + clamp(log2(footprint), 0., 6.) * ${fill};
       vec3 flatN = normalize(cross(dFdx(vViewPosition), dFdy(vViewPosition)));
-      if (abs(dot(flatN, normalize(vViewPosition))) < .22) discard;
+      // Thin a spray gradually as it turns edge-on, instead of losing it all at once.
+      leaf.a *= smoothstep(.06, .32, abs(dot(flatN, normalize(vViewPosition))));
       diffuseColor *= leaf;`)
       .replace('#include <normal_fragment_begin>', 'vec3 normal = normalize(vNormal); vec3 nonPerturbedNormal = normal;')
-      .replace('#include <emissivemap_fragment>', `totalEmissiveRadiance += diffuseColor.rgb * ${own ? 'vec3(.12, .13, .07)' : 'vec3(.07, .08, .03)'};`);
+      .replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance += diffuseColor.rgb * vec3(.19, .20, .12);');
   };
   return m;
 }
@@ -272,14 +274,20 @@ function furrows(k, rnd) {
 
 class Heap {
   constructor() { Object.assign(this, { position: [], normal: [], uv: [], color: [], sway: [], index: [] }); }
-  mesh(material, sway) {
-    const g = new THREE.BufferGeometry();
-    for (const [n, size] of [['position', 3], ['normal', 3], ['uv', 2], ['color', 3], ...(sway ? [['sway', 1]] : [])]) g.setAttribute(n, new THREE.Float32BufferAttribute(this[n], size));
-    g.setIndex(this.index);
-    const m = new THREE.Mesh(g, material);
-    m.castShadow = m.receiveShadow = true;
-    return m;
+  pack(sway) {
+    const points = Object.fromEntries([['position', 3], ['normal', 3], ['uv', 2], ['color', 3], ...(sway ? [['sway', 1]] : [])].map(([n, size]) => [n, [new Float32Array(this[n]), size]]));
+    const box = new THREE.Box3().setFromArray(points.position[0]);
+    return { points, index: new Uint32Array(this.index), box: [box.min.toArray(), box.max.toArray()] };
   }
+}
+function stand({ points, index, box }, material) {
+  const g = new THREE.BufferGeometry();
+  for (const [n, [list, size]] of Object.entries(points)) g.setAttribute(n, new THREE.BufferAttribute(list, size));
+  g.setIndex(new THREE.BufferAttribute(index, 1));
+  g.boundingBox = new THREE.Box3(new THREE.Vector3(...box[0]), new THREE.Vector3(...box[1]));
+  const m = new THREE.Mesh(g, material);
+  m.castShadow = m.receiveShadow = true;
+  return m;
 }
 
 /** A bough along points [x, y, z, radius]. */
@@ -352,7 +360,9 @@ function grow(tree, y0, seed, heaps) {
     const deep = Math.min(1, n.length()), dark = s.shade ?? 0.42, shade = tint * (dark + (1 - dark) * deep * deep) * (0.86 + 0.14 * Math.max(-1, Math.min(1, n.y))) * (0.84 + rnd() * 0.32), tone = s.tone.map((v) => v * shade), warm = 0.94 + rnd() * 0.12;
     tone[0] *= warm;
     n.normalize().add(p.set(q[0] - c.at[0], q[1] - c.at[1], q[2] - c.at[2]).multiplyScalar(0.5 / spread)).add(p.set(0, 0.25, 0));
-    for (const [heap, grown] of i % 3 ? [[near[kind], 1]] : [[near[kind], 1], [far[kind], s.closed ? 1.5 : 1.62]]) {
+    // Rotate the sample within each triple: a fixed stride can skip entire clumps when count is divisible by three.
+    const keep = i % 3 === Math.floor(i / 3) % 3;
+    for (const [heap, grown] of keep ? [[near[kind], 1], [far[kind], s.closed ? 1.5 : 1.62]] : [[near[kind], 1]]) {
       const start = heap.position.length / 3;
       for (const [u, v] of [[0, 0], [1, 0], [1, 1], [0, 1]]) {
         p.set((u - 0.5) * size * grown, (v - 0.5) * size * grown, 0).applyMatrix4(m);
@@ -364,22 +374,41 @@ function grow(tree, y0, seed, heaps) {
   }
 }
 
-/** The surveyed trees, every one with a shape of its own, in pieces of the street. */
-function ownTrees(list, ground, time) {
+/** Grows the trees of every piece of the street: [[tree, height of the ground, seed] ...] each. Plain arrays, for a worker (trees_worker.js). */
+export function growAll(tiles) {
+  return tiles.map((trees) => {
+    const heaps = { near: {}, far: {} };
+    for (const [t, y, seed] of trees) {
+      for (const level of [heaps.near, heaps.far]) for (const k of ['wood', SPECIES[t.k].leaf]) level[k] ??= new Heap();
+      grow(t, y, seed, heaps);
+    }
+    return Object.fromEntries(Object.entries(heaps).map(([n, level]) => [n, Object.entries(level).map(([k, heap]) => [k, heap.pack(k !== 'wood')])]));
+  });
+}
+
+const growBeside = (tiles) => new Promise((done) => {
+  try {
+    const w = new Worker(new URL('./trees_worker.js', import.meta.url), { type: 'module' });
+    w.onmessage = ({ data }) => { w.terminate(); done(data); };
+    w.onerror = (e) => { console.error('tree worker', e.message); w.terminate(); done(growAll(tiles)); };
+    w.postMessage(tiles);
+  } catch { done(growAll(tiles)); }
+});
+
+/** The surveyed trees, every one with a shape of its own, in pieces of the street. They grow in a worker while the rest is built. */
+async function ownTrees(list, ground, time) {
   if (!list.length) return [];
   const leaves = Object.fromEntries(Object.entries(SPRAYS).map(([k, draw], i) => [k, leafMaterial(picture(draw, 7 + i, false, k === 'tipuana' ? 1024 : 512), time, true, k === 'tipuana' ? 0.1 : 0.28)]));
   const wood = new THREE.MeshLambertMaterial({ map: picture(furrows, 3, true), vertexColors: true }), tiles = new Map();
   list.forEach((t, i) => {
     const key = `${Math.floor(t[0] / 26)},${Math.floor(t[1] / 26)}`;
-    if (!tiles.has(key)) tiles.set(key, { trees: [], heaps: { near: {}, far: {} } });
-    const { trees, heaps } = tiles.get(key), y = ground.top(t[0], t[1]);
-    for (const level of [heaps.near, heaps.far]) for (const k of ['wood', SPECIES[t[4].k].leaf]) level[k] ??= new Heap();
-    grow(t[4], y, 100 + i * 7, heaps);
-    trees.push([t[0], y + 3, t[1]]);
+    if (!tiles.has(key)) tiles.set(key, []);
+    tiles.get(key).push([t[4], ground.top(t[0], t[1]), 100 + i * 7]);
   });
-  return [...tiles.values()].map(({ trees, heaps }) => {
-    const meshes = (level) => Object.entries(level).map(([k, heap]) => heap.mesh(k === 'wood' ? wood : leaves[k], k !== 'wood'));
-    return { centre: new THREE.Vector3(...[0, 1, 2].map((i) => trees.reduce((n, t) => n + t[i], 0) / trees.length)), near: meshes(heaps.near), far: meshes(heaps.far) };
+  const all = [...tiles.values()], grown = await growBeside(all);
+  return grown.map((level, i) => {
+    const spots = all[i].map(([t, y]) => [t.at[0], y + 3, t.at[1]]), meshes = (l) => l.map(([k, p]) => stand(p, k === 'wood' ? wood : leaves[k]));
+    return { centre: new THREE.Vector3(...[0, 1, 2].map((j) => spots.reduce((n, t) => n + t[j], 0) / spots.length)), near: meshes(level.near), far: meshes(level.far) };
   });
 }
 
@@ -425,9 +454,10 @@ export function makeTrees(city, ground, mask) {
     else levels.push({ centre, near: raise(shapes[kind].near), far: raise(shapes[kind].far) });
   }
 
-  const levelsOwn = ownTrees(own, ground, time);
+  const levelsOwn = [], growing = ownTrees(own, ground, time);
   for (const [x, z] of own) if (paved[(Math.floor(z - ground.z0) * 2500 + Math.floor(x - ground.x0)) * 4 + 1] > 127) pits.push([x, ground.top(x, z), z]);
-  for (const l of levelsOwn) group.add(...l.near, ...l.far);
+  /** Wait for it before the trees are looked after by others. */
+  group.userData.grown = growing.then((list) => { levelsOwn.push(...list); for (const l of list) group.add(...l.near, ...l.far); });
 
   // Trees in the pavement stand in a square of earth with a stone rim.
   const rim = [], earth = [];
@@ -457,7 +487,8 @@ export function makeTrees(city, ground, mask) {
       for (const m of l.far) m.visible = !near;
     }
     for (const l of levelsOwn) {
-      const near = l.centre.distanceTo(camera.position) < 48;
+      const near = l.centre.distanceToSquared(camera.position) < (l.fine ? 52 : 48) ** 2;
+      l.fine = near;
       for (const m of l.near) m.visible = near;
       for (const m of l.far) m.visible = !near;
     }

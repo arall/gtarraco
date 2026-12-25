@@ -277,7 +277,7 @@ reach = Image.fromarray(((ndi.distance_transform_edt(~way) < 7) * 255).astype('u
 apron = (np.asarray(house) > 127) & (np.asarray(reach) > 127) & (R < 128) & (G < 128)
 P = np.where(apron, 255, P)
 soft = [ndi.gaussian_filter(m.astype(np.float32), 1.3) for m in (R, P, np.where(P > 127, 0, G))]
-Image.fromarray(np.dstack(soft).round().astype('uint8')).save(f'{OUT}/ground.png', optimize=True)
+Image.fromarray(np.dstack(soft).round().astype('uint8')).save(f'{OUT}/ground.webp', lossless=True, exact=True, quality=100, method=6)
 
 measured = np.zeros(len(found))
 objects = ndi.find_objects(label, max_label=len(found))
@@ -520,6 +520,6 @@ for k in kerbs:
 edge = np.asarray(edge)
 far_off, (er, ec) = ndi.distance_transform_edt(edge == 0, return_indices=True)
 rise = np.where(road_1m, 0, edge[er, ec] * np.clip(1 - far_off / RAMP, 0, 1))
-Image.fromarray((rise * 1000).round().astype('uint8')).save(f'{OUT}/step.png', optimize=True)
+Image.fromarray((rise * 1000).round().astype('uint8')).save(f'{OUT}/step.webp', lossless=True, exact=True, quality=100, method=6)
 json.dump({'ramp': RAMP, 'kerbs': kerbs, 'crossings': crossings}, open(f'{OUT}/street.json', 'w'), separators=(',', ':'))
 print('STREET kerbs', len(kerbs), 'points', sum(map(len, kerbs)), 'crossings', len(crossings))

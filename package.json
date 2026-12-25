@@ -9,6 +9,7 @@
     "predev": "npm run fronts",
     "dev": "vite --port 5199 --strictPort",
     "build": "npm run fronts && vite build --mode open",
+    "build:tiles": "npm run fronts && VITE_PACKED=1 vite build --mode open && node scripts/bake_fronts.mjs",
     "prepare": "git config core.hooksPath .githooks || exit 0",
     "preview": "vite preview"
   },

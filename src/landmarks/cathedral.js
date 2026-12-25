@@ -4,9 +4,7 @@ import { CATHEDRAL } from '../seu.js';
 import { Front } from '../fronts/core.js';
 import { unpack } from './figure.js';
 import { Kit, LEVEL, SKIN, circle, hash, place, plan } from './cathedral_kit.js';
-import { crown, portalOf, wings } from './cathedral_front.js';
-import { cloister, east, nave, south } from './cathedral_body.js';
-import { orchard, palace, paulRange, plaRange } from './cathedral_close.js';
+import { MAKERS } from './cathedral_parts.js';
 
 /**
  * The cathedral with the great steps before it. `levelSteps` comes before the paving is made, `makeCathedral` after everything that stands on the ground.
@@ -177,19 +175,33 @@ function leadedGlass() {
 }
 
 // Name, makers, middle and how near the rider must be for the full version.
-const PARTS = [['crown', [crown], [-3, -3.4], 48], ['portal', [portalOf], [-5, -3.4], 34], ['wings', [wings], [-4, -3.4], 34], ['nave', [nave], [22, -3.5], 45], ['east', [east], [70, 4], 52], ['south', [south], [20, 24], 42], ['cloister', [cloister], [84, -45], 44], ['palace', [palace], [36, -66], 45], ['pla', [plaRange], [72, -84], 55], ['paul', [paulRange], [128, -45], 60], ['orchard', [orchard], [130, 8], 42]];
+const PARTS = [['crown', [MAKERS.crown], [-3, -3.4], 48], ['portal', [MAKERS.portal], [-5, -3.4], 34], ['wings', [MAKERS.wings], [-4, -3.4], 34], ['nave', [MAKERS.nave], [22, -3.5], 45], ['east', [MAKERS.east], [70, 4], 52], ['south', [MAKERS.south], [20, 24], 42], ['cloister', [MAKERS.cloister], [84, -45], 44], ['palace', [MAKERS.palace], [36, -66], 45], ['pla', [MAKERS.pla], [72, -84], 55], ['paul', [MAKERS.paul], [128, -45], 60], ['orchard', [MAKERS.orchard], [130, 8], 42]];
 const BEHIND = new Set(['cloister', 'palace', 'pla', 'paul', 'orchard']), ASIDE = new Set(['nave', 'south', 'ground']);
 const FINEST = 2, FINE = 7;   // statues shown at their best (within 6 m) and in the middle version (within 13 m) at once
 
-export async function makeCathedral(city, ground, blocks, materials, base) {
-  const r = await fetch(`${base}cathedral.bin`); if (!r.ok) throw new Error('cathedral.bin');
-  const shapes = unpack(await r.arrayBuffer()), group = new THREE.Group(), stone = statuary(), white = statuary([0.6, 0.56, 0.49]), leaded = leadedGlass(), pairs = [], figures = [], statues = [];
+/** Begins the parts that need nothing of the town, beside everything else that is loaded; null where no worker can do it. */
+export const beginCathedral = () => new Promise((done) => {
+  try {
+    const w = new Worker(new URL('./cathedral_worker.js', import.meta.url), { type: 'module' });
+    w.onmessage = ({ data }) => { w.terminate(); done(data); };
+    w.onerror = (e) => { console.error('cathedral worker', e.message); w.terminate(); done(null); };
+    w.postMessage(0);
+  } catch { done(null); }
+});
+
+export async function makeCathedral(city, ground, blocks, materials, base, data, begun) {
+  if (!data) {
+    const r = await fetch(`${base}cathedral.bin`); if (!r.ok) throw new Error('cathedral.bin');
+    data = await r.arrayBuffer();
+  }
+  const ready = await begun;
+  const shapes = unpack(data), group = new THREE.Group(), stone = statuary(), white = statuary([0.6, 0.56, 0.49]), leaded = leadedGlass(), pairs = [], figures = [], statues = [];
   group.name = 'seu';
   // The light version always stands there and throws the shadows; when the full one is shown the eye does not see it (`off`, src/sight.js).
   const named = (o, name, casts) => o.traverse((m) => { m.name = `seu ${name}`; if (m.isMesh) { m.castShadow = casts; m.receiveShadow = true; } });
   const hide = (o, off) => o.traverse((m) => { m.userData.off = off; });
   const add = (name, make, at, reach) => {
-    const [near, far] = [true, false].map((fine) => { const k = new Kit(fine); for (const m of make) m(k, ground); const g = k.build(materials, leaded); named(g, `${name} ${fine ? 'near' : 'far'}`, !fine); group.add(g); if (fine) figures.push(...k.saints); return g; });
+    const [near, far] = [true, false].map((fine) => { const made = ready?.[name]?.[fine ? 0 : 1], k = made || new Kit(fine); if (!made) for (const m of make) m(k, ground); const g = made ? Kit.raise(made.packed, materials, leaded) : k.build(materials, leaded); named(g, `${name} ${fine ? 'near' : 'far'}`, !fine); group.add(g); if (fine) figures.push(...k.saints); return g; });
     near.traverse((m) => { m.userData.fine = true; }); near.visible = false; pairs.push({ name, near, far, at: new THREE.Vector3(at[0], LEVEL + 3, at[1]), reach });
   };
   for (const [name, make, at, reach] of PARTS) add(name, make, place(...at), reach);

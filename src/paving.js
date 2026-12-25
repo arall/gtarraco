@@ -1,5 +1,5 @@
 import { shed, shedTexture } from './lean.js';
-import { drawClearing, sizeOf } from './clearing.js';
+import { PAGE, RIMMED, drawClearing, sizeOf } from './clearing.js';
 import * as THREE from 'three';
 import { NOISE } from './ground.js';
 import { stack } from './surfaces.js';
@@ -684,10 +684,14 @@ const drawBeside = (list, size) => new Promise((done) => {
 
 /** Keeps the old ground out of the surveyed stretches, by a picture of them. `ready`: it has been drawn; nothing may be shown before. */
 function clearing(list) {
-  const size = sizeOf(list), { x0, z0, W, H, PX } = size, mask = new THREE.DataTexture(null, W, H, THREE.RGFormat);
-  mask.minFilter = mask.magFilter = THREE.LinearFilter; mask.unpackAlignment = 1; shedTexture(mask);
-  const ready = drawBeside(list.map(({ outline, clear }) => ({ outline, clear })), size).then((data) => { mask.image.data = data; mask.needsUpdate = true; });
-  const place = new THREE.Vector4(x0, z0, 1 / (W * PX), 1 / (H * PX)), done = new Set();
+  const size = sizeOf(list), { x0, z0, PX, cols, rows } = size, mask = new THREE.DataArrayTexture(null, RIMMED, RIMMED, 1), index = new THREE.DataTexture(null, cols, rows, THREE.RedIntegerFormat, THREE.UnsignedShortType);
+  mask.format = THREE.RGFormat; mask.minFilter = mask.magFilter = THREE.LinearFilter; mask.unpackAlignment = 1; shedTexture(mask);
+  index.internalFormat = 'R16UI'; index.unpackAlignment = 2;
+  const ready = drawBeside(list.map(({ outline, clear }) => ({ outline, clear })), size).then((made) => {
+    mask.image = { data: made.data, width: RIMMED, height: RIMMED, depth: made.data.length / RIMMED / RIMMED / 2 }; mask.needsUpdate = true;
+    index.image.data = made.index; index.needsUpdate = true;
+  });
+  const place = new THREE.Vector4(x0, z0, 1 / PX, 1 / PX), done = new Set();
   const clear = (object, terrain = false) => object.traverse(({ material: m }) => {
     if (!m || done.has(m)) return;
     done.add(m);
@@ -695,7 +699,7 @@ function clearing(list) {
     m.customProgramCacheKey = () => key;
     m.onBeforeCompile = (shader, renderer) => {
       before.call(m, shader, renderer);
-      shader.uniforms.goneMask = { value: mask }; shader.uniforms.gonePlace = { value: place };
+      shader.uniforms.goneMask = { value: mask }; shader.uniforms.goneIndex = { value: index }; shader.uniforms.gonePlace = { value: place };
       shader.vertexShader = shader.vertexShader.replace('void main() {', 'varying vec2 vGone; uniform vec4 gonePlace;\nvoid main() {').replace('#include <project_vertex>', `#include <project_vertex>
         { vec4 w = vec4(transformed, 1.);
         #ifdef USE_INSTANCING
@@ -703,8 +707,15 @@ function clearing(list) {
         #endif
         vGone = ((modelMatrix * w).xz - gonePlace.xy) * gonePlace.zw; }`);
       if (terrain) shader.vertexShader = shader.vertexShader.replace('varying vec2 vGone;', 'varying vec2 vGone; varying vec3 vSpot;').replace('vGone = ((', 'vSpot = (modelMatrix * w).xyz; vGone = ((');
-      shader.fragmentShader = shader.fragmentShader.replace('void main() {', `varying vec2 vGone; uniform sampler2D goneMask;${terrain ? ' varying vec3 vSpot;' : ''}\nvoid main() {
-  if (texture2D(goneMask, vGone).${terrain ? 'g' : 'r'} > .5${terrain ? ` && length(vSpot - cameraPosition) <= ${REACH.toFixed(1)} + ${RIM.toFixed(1)} * noise2(vSpot.xz * .12)` : ''}) discard;`);
+      shader.fragmentShader = shader.fragmentShader.replace('void main() {', `varying vec2 vGone; precision highp sampler2DArray; precision highp usampler2D; uniform sampler2DArray goneMask; uniform usampler2D goneIndex;${terrain ? ' varying vec3 vSpot;' : ''}
+vec2 goneAt(vec2 p) {
+  ivec2 cell = ivec2(floor(p / ${PAGE}.)), all = textureSize(goneIndex, 0);
+  if (min(cell.x, cell.y) < 0 || cell.x >= all.x || cell.y >= all.y) return vec2(0.);
+  uint page = texelFetch(goneIndex, cell, 0).r;
+  return page == 0u ? vec2(0.) : textureLod(goneMask, vec3((p - vec2(cell) * ${PAGE}. + 1.) / ${RIMMED}., float(page - 1u)), 0.).rg;
+}
+void main() {
+  if (goneAt(vGone).${terrain ? 'g' : 'r'} > .5${terrain ? ` && length(vSpot - cameraPosition) <= ${REACH.toFixed(1)} + ${RIM.toFixed(1)} * noise2(vSpot.xz * .12)` : ''}) discard;`);
     };
     m.needsUpdate = true;
   });

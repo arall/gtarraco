@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { NOISE } from './ground.js';
 import { inset, simple, area } from './roofs.js';
 import { albedo } from './roof_colours.js';
+import { measured, shapeOf } from './packed.js';
 
 /** Flat roofs: drawn floors whose kind and colour follow the orthophoto, and what stands on them. */
 const KIND = { tile: 0, screed: 1, gravel: 2, sheet: 3, paint: 4 };
@@ -28,10 +29,15 @@ function away(x, z, edges) {
 }
 
 /** The colours of the orthophoto, read once. */
+/** The orthophoto as `Seen` wants it; a worker can take it. */
+export function smaller({ image }) {
+  const w = 2048, h = Math.round(w * image.height / image.width), c = new OffscreenCanvas(w, h);
+  c.getContext('2d', { willReadFrequently: true }).drawImage(image, 0, 0, w, h);   // the card would blend the points otherwise than before
+  return c.transferToImageBitmap();
+}
 class Seen {
   constructor(image, ground) {
-    const w = 2048, h = Math.round(w * image.height / image.width), c = document.createElement('canvas');
-    c.width = w; c.height = h;
+    const { width: w, height: h } = image, c = new OffscreenCanvas(w, h);
     const k = c.getContext('2d', { willReadFrequently: true });
     k.drawImage(image, 0, 0, w, h);
     Object.assign(this, { w, h, d: k.getImageData(0, 0, w, h).data, x0: ground.x0, z0: ground.z0, px: (ground.nx - 1) * ground.step / w, pz: (ground.nz - 1) * ground.step / h });
@@ -76,7 +82,8 @@ function floorSeen(seen, dice) {
 }
 
 export class Terraces {
-  constructor(orto, ground) { this.seen = new Seen(orto.image, ground); this.tiles = new Map(); this.things = {}; this.count = 0; }
+  /** `photo` from `smaller`; `ground`: x0, z0, nx, nz, step. */
+  constructor(photo, ground) { this.seen = new Seen(photo, ground); this.tiles = new Map(); this.things = {}; this.count = 0; }
 
   /**
    * A flat roof at height y; rings [[x, z], ...], the first one the outline, wound like the houses.
@@ -102,7 +109,7 @@ export class Terraces {
 
   /** One of glass and iron, where the photograph shows it; p: the plane of its roof. */
   skylight(x, y, z, long, wide, turn, p) {
-    (this.things.skylight ??= []).push([x, y, z, -turn * Math.PI / 180, [2 * long, 1, 2 * wide], [1, 1, 1], new THREE.Vector3(-p[1], 1, -p[2]).normalize()]);
+    (this.things.skylight ??= []).push([x, y, z, -turn * Math.PI / 180, [2 * long, 1, 2 * wide], [1, 1, 1], new THREE.Vector3(-p[1], 1, -p[2]).normalize().toArray()]);
     this.count++;
   }
 
@@ -143,30 +150,34 @@ export class Terraces {
     if (size > 45 && size < 500 && rnd() < 0.24) place('line', 1.9, 1.7, [1, 1, 1], pick([[1, 1, 1], [0.92, 0.95, 1], [1, 0.94, 0.86]]));
   }
 
-  build() {
-    const group = new THREE.Group(), floor = floorMaterial(), size = { position: 3, normal: 3, at: 2, tint: 3, flooring: 2 };
-    for (const t of this.tiles.values()) {
-      const g = new THREE.BufferGeometry();
-      for (const [k, n] of Object.entries(size)) g.setAttribute(k, new THREE.Float32BufferAttribute(t[k], n));
-      const m = new THREE.Mesh(g, floor);
+  pack() {
+    const size = { position: 3, normal: 3, at: 2, tint: 3, flooring: 2 };
+    return { floors: [...this.tiles.values()].map((t) => measured(Object.fromEntries(Object.entries(size).map(([k, n]) => [k, [new Float32Array(t[k]), n]])))), things: this.things };
+  }
+}
+
+/** The meshes of what `pack` gave. */
+export class Floors {
+  constructor({ floors, things }) {
+    const group = this.group = new THREE.Group(), floor = floorMaterial();
+    for (const t of floors) {
+      const m = new THREE.Mesh(shapeOf(t), floor);
       m.castShadow = m.receiveShadow = true;
       group.add(m);
     }
-    this.tiles = null;
     this.far = [];
     const stuff = new THREE.MeshLambertMaterial({ vertexColors: true }), matrix = new THREE.Matrix4(), q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0), lean = new THREE.Quaternion(), colour = new THREE.Color();
-    for (const [name, list] of Object.entries(this.things)) {
+    for (const [name, list] of Object.entries(things)) {
       const { geometry, reach, shadow } = THINGS[name](), cells = new Map(), cell = reach > 300 ? 200 : 120;
       for (const s of list) { const key = `${Math.floor(s[0] / cell)},${Math.floor(s[2] / cell)}`; if (!cells.has(key)) cells.set(key, []); cells.get(key).push(s); }
       for (const own of cells.values()) {
         const m = new THREE.InstancedMesh(geometry, stuff, own.length);
-        own.forEach(([x, y, z, turn, scale, tint, normal], i) => { q.setFromAxisAngle(up, turn); if (normal) q.premultiply(lean.setFromUnitVectors(up, normal)); m.setMatrixAt(i, matrix.compose(new THREE.Vector3(x, y, z), q, new THREE.Vector3(...scale))); m.setColorAt(i, colour.setRGB(...tint)); });
+        own.forEach(([x, y, z, turn, scale, tint, normal], i) => { q.setFromAxisAngle(up, turn); if (normal) q.premultiply(lean.setFromUnitVectors(up, new THREE.Vector3(...normal))); m.setMatrixAt(i, matrix.compose(new THREE.Vector3(x, y, z), q, new THREE.Vector3(...scale))); m.setColorAt(i, colour.setRGB(...tint)); });
         m.castShadow = shadow; m.receiveShadow = true; m.name = `terrace ${name}`;
         m.computeBoundingSphere();
         this.far.push([m, reach]); group.add(m);
       }
     }
-    return group;
   }
 
   update(camera) { for (const [m, reach] of this.far) m.visible = m.boundingSphere.center.distanceTo(camera.position) - m.boundingSphere.radius < reach; }

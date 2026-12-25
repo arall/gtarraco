@@ -76,6 +76,15 @@ export function measure(g, c) {
 const doors = (side) => (typeof side === 'object' && side ? (side.ground || []).filter((q) => q.kind === 'porch') : []), linked = (side) => side === 'open' || doors(side).length > 0;
 const cutAt = (list) => (a, e, f) => { const cuts = [...new Set([0, 1, ...list(a, e).filter((s) => s > 0.001 && s < 0.999)])].sort((p, q) => p - q), P = (s) => [mix(a[0], e[0], s), mix(a[1], e[1], s)]; return cuts.slice(1).map((s, i) => ({ s0: cuts[i], s1: s, a: P(cuts[i]), e: P(s), ...f(P((cuts[i] + s) / 2)) })); };
 
+const ownOf = ({ L, X }, [x, z]) => [(x - L[0]) * X[0] + (z - L[1]) * X[1], (z - L[1]) * X[0] - (x - L[0]) * X[1]];
+function within(p, at, more = 0) { const [x, o] = ownOf(p, at); return o < -0.05 && o > -p.T - p.deep + 0.05 && x > p.X0 + (linked(p.g.left) && more ? -more : 0.05) && x < p.X1 - (linked(p.g.right) && more ? -more : 0.05); }
+export function over(rooms, a, e) {
+  const mx = (a[0] + e[0]) / 2, mz = (a[1] + e[1]) / 2, near = rooms.filter(({ L, E }) => Math.min(Math.hypot(L[0] - mx, L[1] - mz), Math.hypot(E[0] - mx, E[1] - mz)) < 40);
+  if (!near.length) return [{ s0: 0, s1: 1, a, e, lift: null }];
+  const lines = (u, v) => near.flatMap((p) => { const [x0, o0] = ownOf(p, u), [x1, o1] = ownOf(p, v); return [[x0, x1, [p.X0 - 0.7, p.X0 + 0.05, p.X1 - 0.05, p.X1 + 0.7]], [o0, o1, [-0.05, -p.T - p.deep + 0.05]]].flatMap(([s, t, vs]) => vs.map((q) => (Math.abs(t - s) < 1e-6 ? -1 : (q - s) / (t - s)))); });
+  return cutAt(lines)(a, e, (m) => { const p = near.find((q) => within(q, m, 0.7)); return { lift: p ? p.foot + p.H - 0.02 : null }; });
+}
+
 /** All porches one can walk into: what the walls of the plan leave open for them, what stops the rider in them, and where he stands. */
 export class Porches {
   constructor(specs, city, ground) {
@@ -93,7 +102,7 @@ export class Porches {
           ground.plain = false;
           for (const q of p.at) q.open = q.x1 - q.x0 >= 1.2 && q.h1 - p.F > 1.9 && Math.abs(foot + p.F - ground.top(...world((q.x0 + q.x1) / 2, 0.4))) < 0.35 + 0.05;
           ground.plain = plain;
-          this.list.push(p);
+          p.X = X; this.list.push(p);
           if (!this.walls.has(key)) this.walls.set(key, []);
           this.walls.get(key).push(p);
         }
@@ -106,14 +115,13 @@ export class Porches {
   }
 
   /** Is a place in the room of a porch? `more`: how far to go on where its sides lead further. */
-  within(p, at, more = 0) { const [x, o] = p.own(at); return o < -0.05 && o > -p.T - p.deep + 0.05 && x > p.X0 + (linked(p.g.left) && more ? -more : 0.05) && x < p.X1 - (linked(p.g.right) && more ? -more : 0.05); }
+  within(p, at, more = 0) { return within(p, at, more); }
 
   /** A wall of the plan in pieces {a, e, s0, s1, lift}: over a porch it begins at `lift`, elsewhere lift is null. */
-  over(a, e) {
-    const near = this.rooms.filter(({ L, E }) => Math.min(Math.hypot(L[0] - (a[0] + e[0]) / 2, L[1] - (a[1] + e[1]) / 2), Math.hypot(E[0] - (a[0] + e[0]) / 2, E[1] - (a[1] + e[1]) / 2)) < 40);
-    const lines = (u, v) => near.flatMap((p) => { const [x0, o0] = p.own(u), [x1, o1] = p.own(v); return [[x0, x1, [p.X0 - 0.7, p.X0 + 0.05, p.X1 - 0.05, p.X1 + 0.7]], [o0, o1, [-0.05, -p.T - p.deep + 0.05]]].flatMap(([s, t, vs]) => vs.map((q) => (Math.abs(t - s) < 1e-6 ? -1 : (q - s) / (t - s)))); });
-    return cutAt(lines)(a, e, (m) => { const p = near.find((q) => this.within(q, m, 0.7)); return { lift: p ? p.foot + p.H - 0.02 : null }; });
-  }
+  over(a, e) { return over(this.rooms, a, e); }
+
+  /** The rooms as a worker can be told them; `over` takes them too. */
+  plain() { return this.rooms.map(({ L, E, X, X0, X1, T, H, deep, foot, g }) => ({ L, E, X, X0, X1, T, H, deep, foot, g: { left: g.left, right: g.right } })); }
 
   /** The parts of a wall of the plan that stop the rider; `key`: the wall, if it is described. */
   stops(a, e, key) {

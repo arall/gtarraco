@@ -2,14 +2,15 @@ import * as THREE from 'three';
 import { underPorch } from './seu.js';
 import { Roofs } from './roofs.js';
 import { restOn } from './relief.js';
-import { Terraces } from './terraces.js';
+import { Floors, smaller } from './terraces.js';
+import { LAYER, makeShells, quad, rim } from './shells.js';
+import { shapeOf } from './packed.js';
 import { Porches } from './fronts/floors.js';
 import { Measured } from './measured.js';
 import { RoofColours, albedo } from './roof_colours.js';
 
 const SIZE = 256;
 const TILE = 200;
-const LAYER = { balcony: 0, balconyB: 1, shutter: 2, shutterB: 3, modern: 4, modernB: 5, shop: 6, shopB: 7, shopC: 8, door: 9, plain: 10, stone: 11, stoneWindow: 12 };
 
 export function random(seed) {
   let s = (seed * 2654435761) >>> 0;
@@ -131,37 +132,9 @@ export class Tiles {
   constructor() { this.map = new Map(); }
   at(x, z) {
     const key = `${Math.floor(x / TILE)},${Math.floor(z / TILE)}`;
-    if (!this.map.has(key)) this.map.set(key, { pos: [], nor: [], uv: [], layer: [], tint: [], balconies: [] });
+    if (!this.map.has(key)) this.map.set(key, { place: this.map.size, pos: [], nor: [], uv: [], layer: [], tint: [], balconies: [] });
     return this.map.get(key);
   }
-}
-
-export function quad(t, a, b, y0, y1, uv, layer, tint) {
-  const dx = b[0] - a[0], dz = b[1] - a[1], l = Math.hypot(dx, dz) || 1;
-  const [u0, u1, v0, v1] = uv;
-  const [ya, yb] = Array.isArray(y0) ? y0 : [y0, y0];
-  t.pos.push(a[0], ya, a[1], b[0], y1, b[1], b[0], yb, b[1], a[0], ya, a[1], a[0], y1, a[1], b[0], y1, b[1]);
-  for (let i = 0; i < 6; i++) { t.nor.push(dz / l, 0, -dx / l); t.layer.push(layer); t.tint.push(...tint); }
-  t.uv.push(u0, v0, u1, v1, u1, v0, u0, v0, u0, v1, u1, v1);
-}
-
-/** A bare wall between two slanting lines, `lo` and `hi`: heights at a and at b. Where they cross it ends. */
-function slant(t, a, b, lo, hi, tint) {
-  const d = [hi[0] - lo[0], hi[1] - lo[1]];
-  if (Math.max(...d) < 0.02) return;
-  if (Math.min(...d) < 0) {
-    const s = d[0] / (d[0] - d[1]), m = [a[0] + (b[0] - a[0]) * s, a[1] + (b[1] - a[1]) * s], y = lo[0] + (lo[1] - lo[0]) * s;
-    if (d[0] > 0) slant(t, a, m, [lo[0], y], [hi[0], y], tint); else slant(t, m, b, [y, lo[1]], [y, hi[1]], tint);
-    return;
-  }
-  const dx = b[0] - a[0], dz = b[1] - a[1], l = Math.hypot(dx, dz) || 1, A = [a[0], lo[0], a[1]], B = [b[0], lo[1], b[1]], C = [b[0], hi[1], b[1]], D = [a[0], hi[0], a[1]];
-  for (const [p, u] of [[A, 0], [C, l], [B, l], [A, 0], [D, 0], [C, l]]) { t.pos.push(...p); t.nor.push(dz / l, 0, -dx / l); t.uv.push(u / 3, (p[1] - lo[0]) / 3); t.layer.push(LAYER.plain); t.tint.push(...tint); }
-}
-
-/** The same, but over a porch it begins at the ceiling. */
-function bare(t, porches, a, e, lo, hi, tint) {
-  const at = (v, s) => v[0] + (v[1] - v[0]) * s;
-  for (const q of porches.over(a, e)) slant(t, q.a, q.e, [q.s0, q.s1].map((s) => Math.max(at(lo, s), q.lift ?? -Infinity)), [at(hi, q.s0), at(hi, q.s1)], tint);
 }
 
 export function geometryOf(t) {
@@ -172,15 +145,6 @@ export function geometryOf(t) {
   g.setAttribute('layer', new THREE.Float32BufferAttribute(t.layer, 1));
   g.setAttribute('tint', new THREE.Float32BufferAttribute(t.tint, 3));
   return g;
-}
-
-/** The inner side and the top of a parapet along a-e, for who looks over a terrace. */
-function rim(t, a, e, y, top, tint) {
-  const l = Math.hypot(e[0] - a[0], e[1] - a[1]);
-  if (l < 1.5 || top - y < 0.3) return;
-  const nx = (e[1] - a[1]) / l * 0.2, nz = -(e[0] - a[0]) / l * 0.2, A = [a[0] - nx, a[1] - nz], E = [e[0] - nx, e[1] - nz];
-  quad(t, E, A, y, top, [0, l / 3, 0, 0.2], LAYER.plain, tint);
-  for (const p of [a, E, e, a, A, E]) { t.pos.push(p[0], top, p[1]); t.nor.push(0, 1, 0); t.uv.push(p[0] / 3, p[1] / 3); t.layer.push(LAYER.plain); t.tint.push(...tint); }
 }
 
 const linear = (hex) => new THREE.Color(hex).toArray();
@@ -237,7 +201,7 @@ function pieces(a, e, rings, more = []) {
 }
 
 /** A house of several bodies (`bodies` in local/houses/<house>.json, see docs/houses.md), each with its height and roof. */
-function makeBodies(list, b, k, { porches, t, clay, terraces, ground, blocks, relief, tint, tone, colours }) {
+function makeBodies(list, b, k, { porches, t, clay, jobs, ground, blocks, relief, tint, tone, colours }) {
   const plan = Array.from({ length: b.r[0].length / 2 }, (_, i) => [b.r[0][2 * i], b.r[0][2 * i + 1]]), walls = sides(plan), rings = [plan];
   const footOf = (i) => ground.at((walls[i][0][0] + walls[i][1][0]) / 2, (walls[i][0][1] + walls[i][1][1]) / 2);
   const snap = (p) => {
@@ -256,7 +220,7 @@ function makeBodies(list, b, k, { porches, t, clay, terraces, ground, blocks, re
   });
   const highest = (x, z, not) => bodies.reduce((m, c) => (c !== not && !c.open && inside(c.ring, x, z) && (!m || c.y > m.y) ? c : m), null);
   const outward = ({ a, e, len }) => [(e[1] - a[1]) / len, -(e[0] - a[0]) / len];
-  const blank = (a, e, y0, y1, c) => bare(t, porches, a, e, [y0, y0], [y1, y1], c?.tint ?? tint);
+  const blank = (a, e, y0, y1, c) => jobs.push(['bare', t.place, a, e, [y0, y0], [y1, y1], c?.tint ?? tint]);
 
   // First every side of every body: what stands before it, and so how its roof ends there.
   for (const c of bodies) {
@@ -285,7 +249,7 @@ function makeBodies(list, b, k, { porches, t, clay, terraces, ground, blocks, re
       if (!p.next) for (const q of porches.stops(p.a, p.e)) blocks.add(q.a, q.e, c.y);
     }
     if (c.tiled) continue;
-    terraces.add([c.ring], c.y, { seen: colours.body(b.id, list.indexOf(c.from)), seed: k * 16 + bodies.indexOf(c), year: b.y, street: walls.filter((_, i) => b.f[0][i] === '2'), told: walls.filter((_, i) => relief.fronts.has(`${b.id}_${i}`)) });
+    jobs.push(['floor', t.place, [c.ring], c.y, { seen: colours.body(b.id, list.indexOf(c.from)), seed: k * 16 + bodies.indexOf(c), year: b.y, street: walls.filter((_, i) => b.f[0][i] === '2'), told: walls.filter((_, i) => relief.fronts.has(`${b.id}_${i}`)) }]);
   }
 
   walls.forEach(([a, e], i) => {
@@ -347,9 +311,19 @@ function levelSlivers(city, ground, relief, seen) {
   return count;
 }
 
+const shellsBeside = (work) => new Promise((done) => {
+  const here = (e) => { console.error('shell worker', e?.message); done(makeShells(work)); };
+  try {
+    const w = new Worker(new URL('./shells_worker.js', import.meta.url), { type: 'module' });
+    w.onmessage = ({ data }) => { w.terminate(); work.photo.close(); done(data); };
+    w.onerror = (e) => { w.terminate(); here(e); };
+    w.postMessage(work);
+  } catch (e) { here(e); }
+});
+
 export function makeBuildings(city, ground, orto, blocks, skip, photos, relief) {
   const porches = new Porches(relief?.fronts.specs, city, ground);
-  const tiles = new Tiles(), clay = new Roofs(), terraces = new Terraces(orto, ground);
+  const tiles = new Tiles(), clay = new Roofs(), jobs = [];   // `clay` here only for houses of several bodies; the rest is left to shells.js
   const group = new THREE.Group();
   // Roofs that the laser saw. Houses described in several bodies keep those; landmarks have models of their own.
   const seen = new Map(), colours = new RoofColours(photos?.colours), laser = new Measured(photos?.roofs, colours);
@@ -390,7 +364,7 @@ export function makeBuildings(city, ground, orto, blocks, skip, photos, relief) 
     const shops = rnd() < (old ? 0.45 : 0.75);
     const parapet = known ? 0.15 : rise > 5 ? 0.7 : 0.2;   // described fronts end 0.15 m above their roof
     const bodies = known && relief.fronts.specs._houses?.[b.id]?.bodies;
-    if (bodies?.length) { makeBodies(bodies, b, k, { porches, t, clay, terraces, ground, blocks, relief, tint, tone: rnd(), colours }); return; }
+    if (bodies?.length) { makeBodies(bodies, b, k, { porches, t, clay, jobs, ground, blocks, relief, tint, tone: rnd(), colours }); return; }
 
     const rims = [];
     b.r.forEach((ring, ri) => {
@@ -438,7 +412,7 @@ export function makeBuildings(city, ground, orto, blocks, skip, photos, relief) 
         if (flag === '0' || len < 1.8 || height < 2.4 || (flag === '1' && b.id[0] === 'c')) {
           // Where the roof was measured the bare wall follows it, so that it never stands over the front beside it.
           if (house) { house.plain.add(i); continue; }
-          if (b.s) quad(t, a, e, low - 1.5, top, [0, len / 3, 0, (top - low + 1.5) / 3], LAYER.stone, tint); else bare(t, porches, a, e, [low - 1.5, low - 1.5], [top, top], tint);
+          if (b.s) quad(t, a, e, low - 1.5, top, [0, len / 3, 0, (top - low + 1.5) / 3], LAYER.stone, tint); else jobs.push(['bare', t.place, a, e, [low - 1.5, low - 1.5], [top, top], tint]);
           rims.push([a, e, top]);
           continue;
         }
@@ -469,40 +443,40 @@ export function makeBuildings(city, ground, orto, blocks, skip, photos, relief) 
     const year = b.y || relief?.year(k) || 0;
     if (house) {
       const plan = house.plan, foot = (i) => ground.at((plan[i][0] + plan[(i + 1) % plan.length][0]) / 2, (plan[i][1] + plan[(i + 1) % plan.length][1]) / 2);
-      house.finish({
-        blank: (a, e, lo, hi) => bare(t, porches, a, e, lo, hi, tint), rim: (a, e, y, top) => rim(t, a, e, y, top, tint), clay, terraces, ground, tone: rnd(), seed: k * 16, year, bare: b.s || rise < 5,
-        street: plan.map((p, i) => [p, plan[(i + 1) % plan.length]]).filter((_, i) => b.f[0][i] === '2'),
-        frontOf: (i, x, z) => {
-          const [ax, az] = plan[i], [ex, ez] = plan[(i + 1) % plan.length];
-          if (house.plain.has(i)) return Math.min(ground.at(ax, az), ground.at(ex, ez)) - 1.5;
-          const part = relief?.partAt(k, b, i, Math.hypot(ex - x, ez - z));
-          return part ? foot(i) + part.top : Math.max(Math.min(ground.at(ax, az), ground.at(ex, ez)) + 0.3, house.top[i] ?? b.t);
-        },
-      });
+      const frontOf = (i, x, z) => {
+        const [ax, az] = plan[i], [ex, ez] = plan[(i + 1) % plan.length];
+        if (house.plain.has(i)) return Math.min(ground.at(ax, az), ground.at(ex, ez)) - 1.5;
+        const part = relief?.partAt(k, b, i, Math.hypot(ex - x, ez - z));
+        return part ? foot(i) + part.top : Math.max(Math.min(ground.at(ax, az), ground.at(ex, ez)) + 0.3, house.top[i] ?? b.t);
+      };
+      jobs.push(['house', t.place, house.plainly(), tint, {
+        tone: rnd(), seed: k * 16, year, bare: !!b.s || rise < 5, street: plan.map((p, i) => [p, plan[(i + 1) % plan.length]]).filter((_, i) => b.f[0][i] === '2'),
+        fronts: house.walls.map((list, i) => list.map((q) => { const [A, E] = [house.v[q.a], house.v[q.e]]; return frontOf(i, (A[0] + E[0]) / 2, (A[1] + E[1]) / 2); })),
+        buried: house.faces.map((f) => (f.k === 'o' ? Math.max(...f.rings[0].c.map((n) => ground.at(...house.v[n]))) : 0)),
+      }]);
       return;
     }
     const look = colours.whole(b.id), told = relief?.fronts.specs._houses?.[b.id]?.roof, tiled = told ? told === 'tiled' : !b.s && b.r.length === 1 && (look?.[0] === 't' || ((year ? year < 1945 : old) && look?.[0] !== 'g' && look?.[0] !== 'm')) && rise > 4;
     const crown = known && relief.crown(k, b, ground);
-    if (tiled && clay.add(outer, crown ? crown.rest ?? b.t + (crown.on ? 0.06 : -0.55) : b.t, rnd(), crown?.out, crown?.own, undefined, albedo(look))) return;
-    for (const [a, e, top] of rims) rim(t, a, e, b.t, top, tint);
+    const clad = tiled && [outer, crown ? crown.rest ?? b.t + (crown.on ? 0.06 : -0.55) : b.t, rnd(), crown?.out, crown?.own, undefined, albedo(look)];
     const rings = b.r.map((r) => Array.from({ length: r.length / 2 }, (_, i) => [r[2 * i], r[2 * i + 1]])), pick = (f) => rings.flatMap((r, ri) => sides(r).filter((_, i) => f(ri, i)));
-    terraces.add(rings, b.t, { seen: look, seed: k * 16, year, bare: b.s || b.yard || rise < 5, street: pick((ri, i) => b.f[ri][i] === '2'), told: b.id[0] === 'c' ? pick((ri, i) => !ri && relief?.fronts.has(`${b.id}_${i}`)) : [] });
+    jobs.push(['roof', t.place, clad, rims, b.t, tint, [rings, b.t, { seen: look, seed: k * 16, year, bare: !!b.s || !!b.yard || rise < 5, street: pick((ri, i) => b.f[ri][i] === '2'), told: b.id[0] === 'c' ? pick((ri, i) => !ri && relief?.fronts.has(`${b.id}_${i}`)) : [] }]]);
   });
 
   porches.block(blocks);
   group.userData.porches = porches;
   // Party walls of two houses share a plane: only the outer face of each may show.
-  if (clay.pos.length) group.add(clay.build());
   const walls = facadeMaterial(THREE.FrontSide);
-  group.add(terraces.build());
-  const balcony = makeBalcony();
-  const far = [];
+  const balcony = makeBalcony(), far = [], { x0, z0, nx, nz, step } = ground;
+  let floors = null;
+  const work = { jobs, rooms: porches.plain(), clay: { ...clay }, grid: { x0, z0, nx, nz, step }, photo: smaller(orto), tiles: [...tiles.map.values()].map(({ pos, nor, uv, layer, tint }) => ({ pos, nor, uv, layer, tint })) };
+  /** Wait for it before the houses are looked after by others. */
+  group.userData.stand = shellsBeside(work).then((made) => {
+    if (made.clay.length) group.add(Roofs.raise(made.clay));
+    floors = new Floors(made); group.add(floors.group);
+    for (const t of made.walls) if (t) { const mesh = new THREE.Mesh(shapeOf(t), walls); mesh.castShadow = mesh.receiveShadow = true; group.add(mesh); }
+  });
   for (const t of tiles.map.values()) {
-    const mesh = new THREE.Mesh(geometryOf(t), walls);
-    t.pos = t.nor = t.uv = t.layer = t.tint = null;
-    mesh.castShadow = mesh.receiveShadow = true;
-    group.add(mesh);
-
     if (t.balconies.length) {
       const matrix = new THREE.Matrix4(), q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0);
       for (const part of balcony) {
@@ -519,7 +493,7 @@ export function makeBuildings(city, ground, orto, blocks, skip, photos, relief) 
     }
   }
   group.userData.update = (camera) => {
-    terraces.update(camera);
+    floors?.update(camera);
     for (const m of far) m.visible = m.boundingSphere.center.distanceTo(camera.position) - m.boundingSphere.radius < 380;
   };
   group.userData.walls = facadeMaterial();

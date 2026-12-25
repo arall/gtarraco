@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { measured, shapeOf } from './packed.js';
 
 /** Tiled roofs on the houses that would have one: the plan shrinks upward to its ridges, with eaves over the wall. Broad ones are flatter. */
 const TILE = 50, PITCH = 0.34, EAVES = 0.45, MOST = 3, LEAST = 0.2;
@@ -96,6 +97,9 @@ function slopes(ring) {
   return !todo.length && Math.abs(covered - whole) < whole * 0.01 ? { deep, bands } : null;
 }
 
+/** Where x, z lies on the tiles of a measured slope: along its eaves, and up. */
+const tilesOn = ({ lay: { g, long, low } }, x, z) => [z * g[0] - x * g[1], Math.max(-4, (x * g[0] + z * g[1]) * long - low)];
+
 /** The colour of a roof that nobody saw. */
 const claySome = (tone) => { const k = (tone * 7.3) % 1; return [0.38 + 0.08 * k, 0.21 + 0.08 * k, 0.135 + 0.07 * k]; };
 
@@ -142,7 +146,7 @@ export class Roofs {
   /** One slope as it was measured: `f` its plane y = p0 + p1 x + p2 z, `rings` its corners [x, y, z], holes after the outline. */
   face(f, rings, tone, tint = claySome(tone)) {
     const all = rings.flat(), n = Math.hypot(1, f.p[1], f.p[2]);
-    for (const t of THREE.ShapeUtils.triangulateShape(rings[0].map((p) => new THREE.Vector2(p[0], p[2])), rings.slice(1).map((r) => r.map((p) => new THREE.Vector2(p[0], p[2]))))) this.corner(t.map((i) => all[i]), [-f.p[1] / n, 1 / n, -f.p[2] / n], t.map((i) => f.tiles(all[i][0], all[i][2])), tone, tint);
+    for (const t of THREE.ShapeUtils.triangulateShape(rings[0].map((p) => new THREE.Vector2(p[0], p[2])), rings.slice(1).map((r) => r.map((p) => new THREE.Vector2(p[0], p[2]))))) this.corner(t.map((i) => all[i]), [-f.p[1] / n, 1 / n, -f.p[2] / n], t.map((i) => tilesOn(f, all[i][0], all[i][2])), tone, tint);
   }
 
   corner(points, nor, at, tone, tint) { points.forEach((p, i) => { this.pos.push(...p); this.nor.push(...nor); this.at.push(...at[i]); this.tone.push(tone); this.tint.push(...tint); }); }
@@ -162,20 +166,29 @@ export class Roofs {
   eave(f, q, y, n, tone, thick, tint = claySome(tone)) {
     const k = Math.hypot(1, f.p[1], f.p[2]), dark = [0, 1, 2, 3].map(() => [0, -9]), put = (list, nor, at) => { for (const t of [[0, 1, 2], [0, 2, 3]]) this.corner(t.map((i) => list[i]), nor, t.map((i) => at[i]), tone, tint); };
     const up = q.map((p, i) => [p[0], y[i], p[1]]), low = up.map(([a, b, c]) => [a, b - thick, c]);
-    put(up, [-f.p[1] / k, 1 / k, -f.p[2] / k], q.map((p) => f.tiles(...p)));
+    put(up, [-f.p[1] / k, 1 / k, -f.p[2] / k], q.map((p) => tilesOn(f, ...p)));
     put(low, [0, -1, 0], dark);
     put([low[0], low[1], up[1], up[0]], [n[0], 0, n[1]], dark);
   }
 
-  build() {
-    // By tiles, whole triangles each, so that what the houses hide is not drawn.
-    const { pos, nor, at, tone, tint } = this, tiles = new Map(), group = new THREE.Group();
+  /** Plain arrays by tiles, whole triangles each, so that what the houses hide is not drawn. */
+  pack() {
+    const { pos, nor, at, tone, tint } = this, tiles = new Map();
     for (let i = 0; i < tone.length; i += 3) {
       const x = (pos[3 * i] + pos[3 * i + 3] + pos[3 * i + 6]) / 3, z = (pos[3 * i + 2] + pos[3 * i + 5] + pos[3 * i + 8]) / 3, key = `${Math.floor(x / TILE)},${Math.floor(z / TILE)}`;
       if (!tiles.has(key)) tiles.set(key, []);
       tiles.get(key).push(i);
     }
-    const m = new THREE.MeshLambertMaterial({ side: THREE.DoubleSide });
+    this.pos = this.nor = this.at = this.tone = this.tint = null;
+    return [...tiles.values()].map((own) => measured(Object.fromEntries([['position', pos, 3], ['normal', nor, 3], ['at', at, 2], ['tone', tone, 1], ['tint', tint, 3]].map(([k, a, n]) => {
+      const to = new Float32Array(own.length * 3 * n);
+      own.forEach((i, j) => { for (let q = 0; q < 3 * n; q++) to[j * 3 * n + q] = a[i * n + q]; });
+      return [k, [to, n]];
+    }))));
+  }
+
+  static raise(tiles) {
+    const group = new THREE.Group(), m = new THREE.MeshLambertMaterial({ side: THREE.DoubleSide });
     m.onBeforeCompile = (s) => {
       s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec2 at; attribute float tone; attribute vec3 tint; varying vec2 vAt; varying float vTone; varying vec3 vTint;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvAt = at; vTone = tone; vTint = tint;');
       s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
@@ -198,18 +211,11 @@ export class Roofs {
         diffuseColor.rgb = vAt.y < -15. ? vTint * mix(1.08, .8 + .3 * smoothstep(0., .12, fract(vAt.x / .42)), 1. - smoothstep(.04, .2, fwidth(vAt.x))) : vAt.y < -5. ? vec3(.33, .25, .18) : clay;`)
         .replace('#include <normal_fragment_begin>', 'vec3 normal = normalize(vNormal); vec3 nonPerturbedNormal = normal;');
     };
-    for (const own of tiles.values()) {
-      const g = new THREE.BufferGeometry();
-      for (const [k, a, n] of [['position', pos, 3], ['normal', nor, 3], ['at', at, 2], ['tone', tone, 1], ['tint', tint, 3]]) {
-        const to = new Float32Array(own.length * 3 * n);
-        own.forEach((i, j) => { for (let q = 0; q < 3 * n; q++) to[j * 3 * n + q] = a[i * n + q]; });
-        g.setAttribute(k, new THREE.BufferAttribute(to, n));
-      }
-      const mesh = new THREE.Mesh(g, m);
+    for (const t of tiles) {
+      const mesh = new THREE.Mesh(shapeOf(t), m);
       mesh.castShadow = mesh.receiveShadow = true;
       group.add(mesh);
     }
-    this.pos = this.nor = this.at = this.tone = this.tint = null;
     return group;
   }
 }

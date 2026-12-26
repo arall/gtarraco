@@ -41,6 +41,9 @@ Green streets were made house by house. Elsewhere the fronts follow rules and ar
 | **Survey the ground of a street** | [docs/ground.md](docs/ground.md) | The same |
 | **Code** | "Known faults" in [AGENTS.md](AGENTS.md) | three.js |
 
+With Claude Code or OpenCode, open this folder and say what you want to do ("describe the houses of batch figueres_oest_1"). The skills in `.claude/skills/` lead everybody
+through the same steps: `new-zone`, `describe-house`, `review-house`, `survey-ground` and `submit-work`. With another tool, have it read those files.
+
 **The photographs are not here and must not be put here.** Everybody who describes houses fetches them for himself:
 [docs/data.md](docs/data.md) tells how, how much room they take, and on what terms. A check before each commit and in every pull request keeps them out.
 Say in an issue which street you take, so that it is not done twice.

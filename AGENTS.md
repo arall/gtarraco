@@ -48,6 +48,11 @@ Heights of houses are metres above the terrain as it was at first, `public/city/
 `ground.bin`, which may be corrected (`scripts/street_levels.py`): the houses stay where they were measured.
 A house is `c<first 14 characters of its Catastro reference>`; a wall is `<house>_<edge>`, seen from the street with x from the left.
 
+## Skills
+The steps of each kind of work, in order, are in `.claude/skills/<name>/SKILL.md`. Claude Code and OpenCode find them by themselves; with any other tool read the file and follow it.
+`new-zone` (choose a street, plates, batches), `describe-house`, `review-house` (by someone else than the author), `survey-ground`, `submit-work` (checks and pull request).
+They only give the order; the method stays in `docs/`. When it changes, change the doc, and the skill only if the order changes.
+
 ## Describing houses
 Read `docs/houses.md` (method and what a house must pass) and `docs/fronts.md` (vocabulary). `docs/house_brief.md` is the brief to give
 to an agent together with the name of a batch. The loop is: read the plates, write the JSON, `house_check.mjs`, correct,

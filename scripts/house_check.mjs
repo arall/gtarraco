@@ -89,14 +89,19 @@ for (const house of pending) {
     await wait(650);
     const url = await page.evaluate((v) => {
       const c = game.camera, fov = c.fov, hidden = [];
+      // The streaming position can put the rider between the lens and the wall.
+      const actors = game.crowd?.group?.parent;
+      if (actors?.visible && actors !== game.scene) { actors.visible = false; hidden.push(actors); }
       game.scene.traverse((o) => { if ((o.isInstancedMesh || o.isSkinnedMesh || o.name === 'trees') && o.visible) { o.visible = false; hidden.push(o); } });
-      c.position.set(...v.eye); c.up.set(0, 1, 0); c.fov = v.fov; c.updateProjectionMatrix();
-      c.lookAt(v.eye[0] + Math.sin(v.az) * Math.cos(v.pitch), v.eye[1] + Math.sin(v.pitch), v.eye[2] - Math.cos(v.az) * Math.cos(v.pitch));
-      c.updateMatrixWorld();
-      game.finisher.render();
-      const url = document.querySelector('#view').toDataURL('image/jpeg', 0.92);
-      hidden.forEach((o) => { o.visible = true; }); c.fov = fov; c.updateProjectionMatrix();
-      return url;
+      try {
+        c.position.set(...v.eye); c.up.set(0, 1, 0); c.fov = v.fov; c.updateProjectionMatrix();
+        c.lookAt(v.eye[0] + Math.sin(v.az) * Math.cos(v.pitch), v.eye[1] + Math.sin(v.pitch), v.eye[2] - Math.cos(v.az) * Math.cos(v.pitch));
+        c.updateMatrixWorld();
+        game.finisher.render();
+        return document.querySelector('#view').toDataURL('image/jpeg', 0.92);
+      } finally {
+        hidden.forEach((o) => { o.visible = true; }); c.fov = fov; c.updateProjectionMatrix();
+      }
     }, v);
     writeFileSync(`${dir}/${n}_g.jpg`, Buffer.from(url.split(',')[1], 'base64'));
   }

@@ -1,0 +1,678 @@
+{
+ "wall": "c3335103CF5533E_1",
+ "note": "Chamfer with projecting pale corner block, dark wraparound glazing and red medical supply fascia.",
+ "sections": [
+  {
+   "x0": 0,
+   "x1": 9.19,
+   "top": 17.66,
+   "skin": {
+    "m": "brick_thin",
+    "t": [
+     216,
+     216,
+     211
+    ],
+    "wear": 0.015
+   },
+   "bands": [
+    {
+     "x0": 0,
+     "x1": 6.75,
+     "h0": 4.07,
+     "h1": 17.66,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       238,
+       232,
+       222
+      ]
+     },
+     "out": 0.79
+    },
+    {
+     "x0": 0,
+     "x1": 9.19,
+     "h0": 3.43,
+     "h1": 4.08,
+     "skin": {
+      "m": "panel",
+      "t": [
+       214,
+       73,
+       40
+      ]
+     },
+     "out": 0.069
+    },
+    {
+     "x0": 0.01,
+     "x1": 0.24,
+     "h0": 5.66,
+     "h1": 6.89,
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       52,
+       50,
+       54
+      ]
+     },
+     "out": 0.815
+    },
+    {
+     "x0": 0.01,
+     "x1": 0.24,
+     "h0": 8.62,
+     "h1": 9.85,
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       52,
+       50,
+       54
+      ]
+     },
+     "out": 0.815
+    }
+   ],
+   "windows": [
+    {
+     "x0": 0.24,
+     "x1": 2.21,
+     "h0": 5.66,
+     "h1": 6.89,
+     "frame": {
+      "leaves": 2,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        52,
+        50,
+        54
+       ]
+      }
+     },
+     "blind": {
+      "type": "roller",
+      "skin": {
+       "m": "shutter_metal",
+       "t": [
+        57,
+        57,
+        59
+       ]
+      },
+      "down": 0.84
+     },
+     "depth": 0.31
+    },
+    {
+     "x0": 4.43,
+     "x1": 5.95,
+     "h0": 5.66,
+     "h1": 6.89,
+     "frame": {
+      "leaves": 2,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        52,
+        50,
+        54
+       ]
+      }
+     },
+     "blind": {
+      "type": "roller",
+      "skin": {
+       "m": "shutter_metal",
+       "t": [
+        57,
+        57,
+        59
+       ]
+      },
+      "down": 0.84
+     },
+     "depth": 0.31
+    },
+    {
+     "x0": 7.96,
+     "x1": 8.84,
+     "h0": 5.66,
+     "h1": 6.87,
+     "frame": {
+      "leaves": 2,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        52,
+        50,
+        54
+       ]
+      }
+     },
+     "blind": {
+      "type": "roller",
+      "skin": {
+       "m": "shutter_metal",
+       "t": [
+        57,
+        57,
+        59
+       ]
+      },
+      "down": 0.6
+     }
+    },
+    {
+     "x0": 0.24,
+     "x1": 2.21,
+     "h0": 8.62,
+     "h1": 9.85,
+     "frame": {
+      "leaves": 2,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        52,
+        50,
+        54
+       ]
+      }
+     },
+     "blind": {
+      "type": "roller",
+      "skin": {
+       "m": "shutter_metal",
+       "t": [
+        57,
+        57,
+        59
+       ]
+      },
+      "down": 0.84
+     },
+     "depth": 0.31
+    },
+    {
+     "x0": 4.43,
+     "x1": 5.95,
+     "h0": 8.62,
+     "h1": 9.85,
+     "frame": {
+      "leaves": 2,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        52,
+        50,
+        54
+       ]
+      }
+     },
+     "blind": {
+      "type": "roller",
+      "skin": {
+       "m": "shutter_metal",
+       "t": [
+        57,
+        57,
+        59
+       ]
+      },
+      "down": 0.84
+     },
+     "depth": 0.31
+    },
+    {
+     "x0": 7.96,
+     "x1": 8.84,
+     "h0": 8.62,
+     "h1": 9.83,
+     "frame": {
+      "leaves": 2,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        52,
+        50,
+        54
+       ]
+      }
+     },
+     "blind": {
+      "type": "roller",
+      "skin": {
+       "m": "shutter_metal",
+       "t": [
+        57,
+        57,
+        59
+       ]
+      },
+      "down": 0.6
+     }
+    },
+    {
+     "x0": 1.21,
+     "x1": 5.95,
+     "h0": 11.58,
+     "h1": 12.81,
+     "frame": {
+      "leaves": 4,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        52,
+        50,
+        54
+       ]
+      }
+     },
+     "blind": {
+      "type": "roller",
+      "skin": {
+       "m": "shutter_metal",
+       "t": [
+        57,
+        57,
+        59
+       ]
+      },
+      "down": 0.84
+     },
+     "depth": 0.31
+    },
+    {
+     "x0": 7.41,
+     "x1": 9.11,
+     "h0": 11.58,
+     "h1": 12.79,
+     "frame": {
+      "leaves": 2,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        52,
+        50,
+        54
+       ]
+      }
+     },
+     "blind": {
+      "type": "roller",
+      "skin": {
+       "m": "shutter_metal",
+       "t": [
+        57,
+        57,
+        59
+       ]
+      },
+      "down": 0.6
+     }
+    },
+    {
+     "x0": 1.21,
+     "x1": 5.95,
+     "h0": 14.54,
+     "h1": 15.77,
+     "frame": {
+      "leaves": 4,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        52,
+        50,
+        54
+       ]
+      }
+     },
+     "blind": {
+      "type": "roller",
+      "skin": {
+       "m": "shutter_metal",
+       "t": [
+        57,
+        57,
+        59
+       ]
+      },
+      "down": 0
+     },
+     "depth": 0.31
+    },
+    {
+     "x0": 7.41,
+     "x1": 9.11,
+     "h0": 14.54,
+     "h1": 15.75,
+     "frame": {
+      "leaves": 2,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        52,
+        50,
+        54
+       ]
+      }
+     },
+     "blind": {
+      "type": "roller",
+      "skin": {
+       "m": "shutter_metal",
+       "t": [
+        57,
+        57,
+        59
+       ]
+      },
+      "down": 0
+     }
+    }
+   ],
+   "balconies": [],
+   "ground": [
+    {
+     "x0": 0.6,
+     "x1": 3.04,
+     "h0": 0.45,
+     "h1": 3.4,
+     "kind": "shop",
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       52,
+       50,
+       54
+      ]
+     },
+     "inside": "dark",
+     "style": "display no poster"
+    },
+    {
+     "x0": 3.13,
+     "x1": 5.82,
+     "h0": 0.45,
+     "h1": 3.4,
+     "kind": "shop",
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       52,
+       50,
+       54
+      ]
+     },
+     "inside": "dark",
+     "style": "display no poster"
+    },
+    {
+     "x0": 6.65,
+     "x1": 8.49,
+     "h0": 0.21,
+     "h1": 3.4,
+     "kind": "shop",
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       52,
+       50,
+       54
+      ]
+     },
+     "inside": "dark",
+     "style": "display no poster"
+    }
+   ],
+   "extras": [
+    {
+     "x0": 0.69,
+     "x1": 2.95,
+     "h0": 2.79,
+     "h1": 3.32,
+     "type": "sign",
+     "text": "SUBMINISTRES | MÈDICS",
+     "board": [
+      226,
+      222,
+      209
+     ],
+     "ink": [
+      174,
+      53,
+      37
+     ],
+     "font": "serif"
+    },
+    {
+     "x0": 3.22,
+     "x1": 5.73,
+     "h0": 2.79,
+     "h1": 3.32,
+     "type": "sign",
+     "text": "PARAFARMÀCIA",
+     "board": [
+      226,
+      222,
+      209
+     ],
+     "ink": [
+      174,
+      53,
+      37
+     ],
+     "font": "serif"
+    },
+    {
+     "x0": 6.74,
+     "x1": 8.4,
+     "h0": 2.79,
+     "h1": 3.32,
+     "type": "sign",
+     "text": "PODOLOGIA",
+     "board": [
+      226,
+      222,
+      209
+     ],
+     "ink": [
+      174,
+      53,
+      37
+     ],
+     "font": "serif"
+    },
+    {
+     "x0": 0.2795,
+     "x1": 8.0545,
+     "h0": 3.5925,
+     "h1": 3.9175,
+     "type": "sign",
+     "text": "ORTOPÈDIA  CREUS",
+     "board": null,
+     "ink": [
+      255,
+      248,
+      233
+     ],
+     "font": "serif",
+     "out": 0.02
+    },
+    {
+     "type": "bar",
+     "line": [
+      [
+       8.35475,
+       3.755,
+       0.105
+      ],
+      [
+       8.7512,
+       3.755,
+       0.105
+      ]
+     ],
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       236,
+       234,
+       226
+      ]
+     },
+     "w": 0.025,
+     "d": 0.1339
+    },
+    {
+     "type": "bar",
+     "line": [
+      [
+       8.486,
+       3.755,
+       0.105
+      ],
+      [
+       8.61995,
+       3.755,
+       0.105
+      ]
+     ],
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       236,
+       234,
+       226
+      ]
+     },
+     "w": 0.025,
+     "d": 0.3965
+    },
+    {
+     "x0": 6.7,
+     "x1": 8.44,
+     "h0": 0.28,
+     "h1": 2.63,
+     "type": "painting",
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       35,
+       36,
+       43
+      ]
+     },
+     "out": 0.02,
+     "shapes": [
+      {
+       "t": [
+        67,
+        89,
+        134
+       ],
+       "box": [
+        0,
+        1,
+        0.05,
+        0.14
+       ]
+      },
+      {
+       "t": [
+        238,
+        140,
+        68
+       ],
+       "circle": [
+        0.18,
+        0.87,
+        0.067
+       ]
+      },
+      {
+       "t": [
+        187,
+        194,
+        194
+       ],
+       "points": [
+        [
+         0.05,
+         0.48
+        ],
+        [
+         0.2,
+         0.61
+        ],
+        [
+         0.75,
+         0.27
+        ],
+        [
+         0.6,
+         0.18
+        ]
+       ]
+      },
+      {
+       "t": [
+        182,
+        196,
+        205
+       ],
+       "circle": [
+        0.74,
+        0.61,
+        0.18
+       ]
+      },
+      {
+       "t": [
+        57,
+        75,
+        90
+       ],
+       "circle": [
+        0.74,
+        0.61,
+        0.13
+       ]
+      }
+     ]
+    },
+    {
+     "x0": 7.15,
+     "x1": 8.31,
+     "h0": 2.19,
+     "h1": 2.43,
+     "type": "sign",
+     "text": "ORLIMAN",
+     "board": null,
+     "ink": [
+      194,
+      172,
+      143
+     ],
+     "out": 0.065
+    }
+   ],
+   "trims": [],
+   "base": {
+    "top": 3.44,
+    "skin": {
+     "m": "granite",
+     "t": [
+      215,
+      211,
+      201
+     ]
+    }
+   }
+  }
+ ]
+}

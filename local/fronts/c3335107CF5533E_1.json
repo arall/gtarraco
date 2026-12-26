@@ -1,0 +1,402 @@
+{
+  "wall": "c3335107CF5533E_1",
+  "note": "Short return above Mini Market with a screened rail and striped awning.",
+  "sections": [
+    {
+      "x0": 0,
+      "x1": 6.0,
+      "top": 11.16,
+      "skin": {
+        "m": "stucco_smooth",
+        "t": [
+          222,
+          193,
+          142
+        ],
+        "wear": 0.11
+      },
+      "trims": [
+        {
+          "x0": 0,
+          "x1": 6.0,
+          "h0": 0,
+          "h1": 0.52,
+          "type": "plinth",
+          "skin": {
+            "m": "stucco_smooth",
+            "t": [
+              103,
+              79,
+              68
+            ]
+          },
+          "out": 0.025
+        },
+        {
+          "x0": 0,
+          "x1": 6.0,
+          "h0": 10.13,
+          "h1": 10.41,
+          "type": "cornice",
+          "skin": {
+            "m": "stucco_smooth",
+            "t": [
+              241,
+              225,
+              192
+            ]
+          },
+          "out": 0.16,
+          "style": "moulded"
+        },
+        {
+          "x0": 0,
+          "x1": 6.0,
+          "h0": 10.61,
+          "h1": 10.69,
+          "type": "string",
+          "skin": {
+            "m": "stucco_smooth",
+            "t": [
+              241,
+              225,
+              192
+            ]
+          },
+          "out": 0.08
+        }
+      ],
+      "windows": [
+        {
+          "x0": 2.56,
+          "x1": 3.56,
+          "h0": 3.74,
+          "h1": 6.27,
+          "frame": {
+            "skin": {
+              "m": "wood_varnished",
+              "t": [
+                81,
+                54,
+                42
+              ]
+            },
+            "leaves": 2
+          },
+          "surround": {
+            "style": "flat",
+            "w": 0.17,
+            "out": 0.035,
+            "skin": {
+              "m": "stucco_smooth",
+              "t": [
+                241,
+                225,
+                192
+              ]
+            }
+          },
+          "sill": null,
+          "blind": {
+            "type": "roller",
+            "down": 0.39,
+            "skin": {
+              "m": "slats_roller",
+              "t": [
+                92,
+                87,
+                82
+              ]
+            }
+          }
+        },
+        {
+          "x0": 2.56,
+          "x1": 3.56,
+          "h0": 7.43,
+          "h1": 9.56,
+          "frame": {
+            "skin": {
+              "m": "wood_varnished",
+              "t": [
+                81,
+                54,
+                42
+              ]
+            },
+            "leaves": 2
+          },
+          "surround": {
+            "style": "flat",
+            "w": 0.17,
+            "out": 0.035,
+            "skin": {
+              "m": "stucco_smooth",
+              "t": [
+                241,
+                225,
+                192
+              ]
+            }
+          },
+          "sill": null,
+          "blind": {
+            "type": "roller",
+            "down": 0.94,
+            "skin": {
+              "m": "slats_roller",
+              "t": [
+                92,
+                87,
+                82
+              ]
+            }
+          }
+        }
+      ],
+      "balconies": [
+        {
+          "x0": 2.01,
+          "x1": 4.11,
+          "h": 3.74,
+          "out": 0.71,
+          "slab": {
+            "skin": {
+              "m": "travertine",
+              "t": [
+                223,
+                207,
+                181
+              ]
+            },
+            "style": "moulded",
+            "thick": 0.16
+          },
+          "rail": {
+            "type": "iron",
+            "style": "plain",
+            "h": 1,
+            "skin": {
+              "m": "metal_painted",
+              "t": [
+                53,
+                51,
+                49
+              ]
+            }
+          },
+          "plants": 0.08
+        },
+        {
+          "x0": 2.34,
+          "x1": 3.78,
+          "h": 7.43,
+          "out": 0.46,
+          "slab": {
+            "skin": {
+              "m": "travertine",
+              "t": [
+                223,
+                207,
+                181
+              ]
+            },
+            "style": "moulded",
+            "thick": 0.16
+          },
+          "rail": {
+            "type": "iron",
+            "style": "plain",
+            "h": 1,
+            "skin": {
+              "m": "metal_painted",
+              "t": [
+                53,
+                51,
+                49
+              ]
+            }
+          },
+          "plants": 0.08
+        }
+      ],
+      "ground": [
+        {
+          "x0": 2,
+          "x1": 4.04,
+          "h0": 0,
+          "h1": 2.64,
+          "kind": "roller",
+          "skin": {
+            "m": "shutter_metal",
+            "t": [
+              47,
+              45,
+              46
+            ]
+          }
+        }
+      ],
+      "extras": [
+        {
+          "x0": 0,
+          "x1": 6.0,
+          "h0": 3.18,
+          "h1": 3.29,
+          "type": "cables",
+          "out": 0.1
+        },
+        {
+          "x0": 2.06,
+          "x1": 4.06,
+          "h0": 6.22,
+          "h1": 6.58,
+          "type": "awning",
+          "skin": {
+            "m": "fabric",
+            "t": [
+              219,
+              204,
+              173
+            ]
+          },
+          "style": "striped",
+          "out": 0.5
+        },
+        {
+          "x0": 2.05,
+          "x1": 4.08,
+          "h0": 3.8,
+          "h1": 4.78,
+          "type": "shade",
+          "out": 0.68,
+          "skin": {
+            "m": "fabric",
+            "t": [
+              175,
+              155,
+              134
+            ]
+          }
+        },
+        {
+          "x0": 0.53,
+          "x1": 5.14,
+          "h0": 2.78,
+          "h1": 3.22,
+          "type": "sign",
+          "text": "MINI MARKET",
+          "board": [
+            27,
+            32,
+            46
+          ],
+          "ink": [
+            239,
+            236,
+            222
+          ],
+          "text2": "7/7",
+          "ink2": [
+            56,
+            150,
+            185
+          ],
+          "font": "bold"
+        },
+        {
+          "x0": 5.14,
+          "x1": 5.97,
+          "h0": 2.79,
+          "h1": 3.19,
+          "type": "sign",
+          "text": "ALIMENTACIÓN",
+          "board": [
+            27,
+            32,
+            46
+          ],
+          "ink": [
+            239,
+            236,
+            222
+          ],
+          "font": "condensed"
+        },
+        {
+          "x0": 2,
+          "x1": 4,
+          "h0": 2.43,
+          "h1": 2.76,
+          "type": "sign",
+          "text": "MINI MARKET 7/7",
+          "board": [
+            27,
+            32,
+            46
+          ],
+          "ink": [
+            239,
+            236,
+            222
+          ]
+        },
+        {
+          "x0": 1,
+          "x1": 1.95,
+          "h0": 0.36,
+          "h1": 2.29,
+          "type": "poster",
+          "skin": {
+            "m": "metal_painted",
+            "t": [
+              27,
+              32,
+              46
+            ]
+          },
+          "style": "picture products"
+        },
+        {
+          "x0": 4.13,
+          "x1": 5.15,
+          "h0": 0.82,
+          "h1": 2.29,
+          "type": "poster",
+          "skin": {
+            "m": "metal_painted",
+            "t": [
+              27,
+              32,
+              46
+            ]
+          },
+          "style": "picture products"
+        },
+        {
+          "x0": 5.18,
+          "x1": 5.92,
+          "h0": 0.82,
+          "h1": 2.29,
+          "type": "poster",
+          "skin": {
+            "m": "metal_painted",
+            "t": [
+              27,
+              32,
+              46
+            ]
+          },
+          "style": "picture products"
+        },
+        {
+          "x0": 5.18,
+          "x1": 5.9,
+          "h0": 1.96,
+          "h1": 2.77,
+          "type": "vent"
+        }
+      ]
+    }
+  ]
+}

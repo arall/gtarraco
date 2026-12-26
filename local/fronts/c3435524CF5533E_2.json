@@ -1,0 +1,481 @@
+{
+  "wall": "c3435524CF5533E_2",
+  "note": "Corner kebab shop with dark iron balconies and a timber entrance.",
+  "sections": [
+    {
+      "x0": 0,
+      "x1": 8.88,
+      "top": 9.38,
+      "skin": {
+        "t": [
+          230,
+          222,
+          203
+        ],
+        "m": "stucco_old",
+        "wear": 0.17
+      },
+      "base": {
+        "top": 0.42,
+        "skin": {
+          "t": [
+            196,
+            184,
+            165
+          ],
+          "m": "ashlar_rough"
+        }
+      },
+      "trims": [
+        {
+          "x0": 0,
+          "x1": 8.88,
+          "h0": 9.16,
+          "h1": 9.38,
+          "type": "cornice",
+          "skin": {
+            "m": "stucco_smooth",
+            "t": [
+              212,
+              189,
+              174
+            ]
+          },
+          "out": 0.26,
+          "style": "moulded"
+        },
+        {
+          "x0": 0,
+          "x1": 8.88,
+          "h0": 9.38,
+          "h1": 10.110000000000001,
+          "type": "balustrade",
+          "skin": {
+            "t": [
+              227,
+              214,
+              193
+            ],
+            "m": "stucco_smooth"
+          },
+          "out": 0.08,
+          "style": "square"
+        }
+      ],
+      "extras": [
+        {
+          "x0": 0,
+          "x1": 8.88,
+          "h0": 2.58,
+          "h1": 2.7,
+          "type": "cables"
+        },
+        {
+          "x0": 0.21,
+          "x1": 3.12,
+          "h0": 2.23,
+          "h1": 2.61,
+          "type": "sign",
+          "text": "PIZZA DURUM KEBAB",
+          "board": [
+            164,
+            55,
+            48
+          ],
+          "ink": [
+            255,
+            255,
+            255
+          ],
+          "font": "bold",
+          "out": 0.1
+        },
+        {
+          "x0": 3.95,
+          "x1": 5.45,
+          "h0": 0.17,
+          "h1": 0.73,
+          "type": "patch",
+          "skin": {
+            "t": [
+              196,
+              184,
+              165
+            ],
+            "m": "ashlar_rough"
+          }
+        },
+        {
+          "x0": 5.41,
+          "x1": 7.62,
+          "h0": 3.09,
+          "h1": 3.99,
+          "type": "net",
+          "out": 0.55,
+          "skin": {
+            "m": "fabric",
+            "t": [
+              73,
+              63,
+              61
+            ]
+          }
+        }
+      ],
+      "ground": [
+        {
+          "x0": 0.3,
+          "x1": 3.02,
+          "h0": 0,
+          "h1": 2.25,
+          "kind": "gate",
+          "skin": {
+            "t": [
+              136,
+              135,
+              130
+            ],
+            "m": "metal_painted"
+          },
+          "style": "folding scissor grille",
+          "inside": "food"
+        },
+        {
+          "x0": 6.44,
+          "x1": 7.69,
+          "h0": 0,
+          "h1": 2.35,
+          "kind": "door",
+          "skin": {
+            "t": [
+              105,
+              69,
+              53
+            ],
+            "m": "wood_varnished"
+          },
+          "style": "old wooden door stepped panels fanlight",
+          "fanlight": 0.57
+        }
+      ],
+      "windows": [
+        {
+          "x0": 1.22,
+          "x1": 2.2199999999999998,
+          "h0": 3.06,
+          "h1": 5.41,
+          "frame": {
+            "skin": {
+              "t": [
+                105,
+                69,
+                53
+              ],
+              "m": "wood_varnished"
+            },
+            "leaves": 2,
+            "bars": 0
+          },
+          "blind": {
+            "type": "roller",
+            "down": 0.32,
+            "skin": {
+              "t": [
+                99,
+                84,
+                74
+              ],
+              "m": "slats_roller"
+            }
+          },
+          "depth": 0.26
+        },
+        {
+          "x0": 3.68,
+          "x1": 4.68,
+          "h0": 3.87,
+          "h1": 5.41,
+          "frame": {
+            "skin": {
+              "t": [
+                105,
+                69,
+                53
+              ],
+              "m": "wood_varnished"
+            },
+            "leaves": 2,
+            "bars": 0
+          },
+          "blind": {
+            "type": "roller",
+            "down": 0.32,
+            "skin": {
+              "t": [
+                99,
+                84,
+                74
+              ],
+              "m": "slats_roller"
+            }
+          },
+          "depth": 0.26
+        },
+        {
+          "x0": 6.02,
+          "x1": 7.02,
+          "h0": 3.06,
+          "h1": 5.41,
+          "frame": {
+            "skin": {
+              "t": [
+                105,
+                69,
+                53
+              ],
+              "m": "wood_varnished"
+            },
+            "leaves": 2,
+            "bars": 0
+          },
+          "blind": {
+            "type": "roller",
+            "down": 0.32,
+            "skin": {
+              "t": [
+                99,
+                84,
+                74
+              ],
+              "m": "slats_roller"
+            }
+          },
+          "depth": 0.26
+        },
+        {
+          "x0": 1.22,
+          "x1": 2.2199999999999998,
+          "h0": 6.19,
+          "h1": 8.540000000000001,
+          "frame": {
+            "skin": {
+              "t": [
+                105,
+                69,
+                53
+              ],
+              "m": "wood_varnished"
+            },
+            "leaves": 2,
+            "bars": 0
+          },
+          "blind": {
+            "type": "roller",
+            "down": 0.1,
+            "skin": {
+              "t": [
+                99,
+                84,
+                74
+              ],
+              "m": "slats_roller"
+            }
+          },
+          "depth": 0.26
+        },
+        {
+          "x0": 3.68,
+          "x1": 4.68,
+          "h0": 7.0,
+          "h1": 8.540000000000001,
+          "frame": {
+            "skin": {
+              "t": [
+                105,
+                69,
+                53
+              ],
+              "m": "wood_varnished"
+            },
+            "leaves": 2,
+            "bars": 0
+          },
+          "blind": {
+            "type": "roller",
+            "down": 0.1,
+            "skin": {
+              "t": [
+                99,
+                84,
+                74
+              ],
+              "m": "slats_roller"
+            }
+          },
+          "depth": 0.26
+        },
+        {
+          "x0": 6.02,
+          "x1": 7.02,
+          "h0": 6.19,
+          "h1": 8.540000000000001,
+          "frame": {
+            "skin": {
+              "t": [
+                105,
+                69,
+                53
+              ],
+              "m": "wood_varnished"
+            },
+            "leaves": 2,
+            "bars": 0
+          },
+          "blind": {
+            "type": "roller",
+            "down": 0.1,
+            "skin": {
+              "t": [
+                99,
+                84,
+                74
+              ],
+              "m": "slats_roller"
+            }
+          },
+          "depth": 0.26
+        }
+      ],
+      "balconies": [
+        {
+          "x0": 0.5599999999999999,
+          "x1": 2.87,
+          "h": 3.06,
+          "out": 0.67,
+          "shape": "straight",
+          "slab": {
+            "thick": 0.22,
+            "style": "moulded",
+            "skin": {
+              "m": "stucco_smooth",
+              "t": [
+                200,
+                171,
+                151
+              ]
+            }
+          },
+          "rail": {
+            "type": "iron",
+            "skin": {
+              "t": [
+                57,
+                53,
+                57
+              ],
+              "m": "metal_painted"
+            },
+            "h": 1,
+            "style": "rings"
+          }
+        },
+        {
+          "x0": 5.359999999999999,
+          "x1": 7.67,
+          "h": 3.06,
+          "out": 0.67,
+          "shape": "straight",
+          "slab": {
+            "thick": 0.22,
+            "style": "moulded",
+            "skin": {
+              "m": "stucco_smooth",
+              "t": [
+                200,
+                171,
+                151
+              ]
+            }
+          },
+          "rail": {
+            "type": "iron",
+            "skin": {
+              "m": "metal_painted",
+              "t": [
+                27,
+                26,
+                27
+              ]
+            },
+            "h": 1,
+            "style": "plain"
+          }
+        },
+        {
+          "x0": 0.5599999999999999,
+          "x1": 2.87,
+          "h": 6.19,
+          "out": 0.67,
+          "shape": "straight",
+          "slab": {
+            "thick": 0.22,
+            "style": "moulded",
+            "skin": {
+              "m": "stucco_smooth",
+              "t": [
+                200,
+                171,
+                151
+              ]
+            }
+          },
+          "rail": {
+            "type": "iron",
+            "skin": {
+              "t": [
+                57,
+                53,
+                57
+              ],
+              "m": "metal_painted"
+            },
+            "h": 1,
+            "style": "rings"
+          }
+        },
+        {
+          "x0": 5.359999999999999,
+          "x1": 7.67,
+          "h": 6.19,
+          "out": 0.67,
+          "shape": "straight",
+          "slab": {
+            "thick": 0.22,
+            "style": "moulded",
+            "skin": {
+              "m": "stucco_smooth",
+              "t": [
+                200,
+                171,
+                151
+              ]
+            }
+          },
+          "rail": {
+            "type": "iron",
+            "skin": {
+              "t": [
+                57,
+                53,
+                57
+              ],
+              "m": "metal_painted"
+            },
+            "h": 1,
+            "style": "rings"
+          }
+        }
+      ]
+    }
+  ]
+}

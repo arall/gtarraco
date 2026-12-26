@@ -38,13 +38,30 @@ const town = async () => {
     for (const v of views) {
       const [kind, rest] = v.split(':'), [name, ...at] = rest.split(','), n = at.map(Number), air = kind === 'air';
       await page.setViewport(air ? { width: 1000, height: 1000 } : { width: 1280, height: 800 });
-      await page.evaluate(([x, , z, tx, , tz], [ax, az], air) => (air ? game.put(ax, az, 0) : game.put(x, z, Math.atan2(x - tx, z - tz))), n, n, air);
       const wall = !air && /^(c\w{14}_\d+)__/.exec(name)?.[1];
+      await page.evaluate(([x, , z, tx, , tz], air, wall) => {
+        if (air) return game.put(x, z, 0);
+        const yaw = Math.atan2(x - tx, z - tz);
+        const front = wall && game.relief.fronts.all.find(f => f.key === wall);
+        if (!front) return game.put(x, z, yaw);
+        // Stream the full front even when a courtyard forces a distant viewpoint.
+        const dx = x - front.x, dz = z - front.z;
+        const scale = Math.min(1, 21 / Math.max(1, Math.hypot(dx, dz)));
+        game.put(front.x + dx * scale, front.z + dz * scale, yaw);
+      }, n, air, wall);
       if (wall) {
         await page.waitForFunction(key => {
           const f = game.relief.fronts.all.find(front => front.key === key);
           if (!f || f.failed) throw new Error(`Missing front ${key}`);
-          return !!f.near && !f.mid && !f.fade && !f.asked && !f.coming;
+          if (!f.near || f.mid || f.fade || f.asked || f.coming) return false;
+          // Oblique views include neighbours whose tiles may still be loading.
+          const { x, z, all } = game.relief.fronts;
+          return all.every(n => {
+            if (n.failed || (n.near && !n.fade && !n.coming) || (n.tile.far && !n.tile.none.has(n.place))) return true;
+            const [ax, az] = n.left, dx = n.right[0] - ax, dz = n.right[1] - az;
+            const t = Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz || 1)));
+            return Math.hypot(ax + t * dx - x, az + t * dz - z) >= 55;
+          });
         }, { timeout: 90000 }, wall);
         await new Promise(resolve => setTimeout(resolve, 650));
       } else await new Promise((r) => setTimeout(r, air ? 3000 : 8000));

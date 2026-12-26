@@ -27,7 +27,11 @@ export function porchFloors(specs, city, ground) {
     const ring = (...p) => out.push(p.map(([x, o]) => world(x, o)));
     ring([a, 0.005], [e, 0.005], [e, -T], [a, -T]);
     if (g.plan) for (const t of THREE.ShapeUtils.triangulateShape(g.plan.map((p) => new THREE.Vector2(...p)), [])) ring(...t.map((k) => g.plan[k]));
-    else if (deep) ring([X0 - 0.12, -T], [X1 + 0.12, -T], [X1 + 0.12, -T - deep - 0.12], [X0 - 0.12, -T - deep - 0.12]);
+    else if (deep) {
+      // At an open exit there is no back wall to hide a cut beyond the floor.
+      const end = -T - deep + (g.back === 'open' && Number.isFinite(g.exitLevel) ? 0.01 : -0.12);
+      ring([X0 - 0.12, -T], [X1 + 0.12, -T], [X1 + 0.12, end], [X0 - 0.12, end]);
+    }
     for (const q of doors(g.left)) { const t = q.thick ?? 0.5; ring([X0, -T - q.x0], [X0, -T - q.x1], [X0 - t - 0.1, -T - q.x1], [X0 - t - 0.1, -T - q.x0]); }
     for (const q of doors(g.right)) { const t = q.thick ?? 0.5; ring([X1, -T - deep + q.x0], [X1, -T - deep + q.x1], [X1 + t + 0.1, -T - deep + q.x1], [X1 + t + 0.1, -T - deep + q.x0]); }
   }
@@ -60,7 +64,12 @@ export function floorOf({ g, at, F, T, X0, X1, deep, face = 0 }, street) {
   const height = (x, o) => {
     if (!joins) return F;
     const df = D(x, face + 0.3); if (o >= back - 1e-4) return F + df;
-    const a = lim((back - o) / Math.max(0.3, back - o1), 0, 1); if (!right && !left) return F + df * (1 - a);
+    const a = lim((back - o) / Math.max(0.3, back - o1), 0, 1);
+    if (!right && !left) {
+      // A through passage may emerge on a higher street. Keep the entrance test local.
+      if (g.back === 'open' && Number.isFinite(g.exitLevel)) return mix(F + df, g.exitLevel, a);
+      return F + df * (1 - a);
+    }
     const b = lim((right ? X1 - x : x - X0) / (X1 - X0), 0, 1), dr = D(right ? X1 + T + 0.3 : X0 - T - 0.3, o); return F + (df * b * (1 - a) + dr * a * (1 - b)) / Math.max(1e-4, a + b);
   };
   return { joins, height };

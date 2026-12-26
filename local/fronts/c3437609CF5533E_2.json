@@ -1,0 +1,301 @@
+{
+  "wall": "c3437609CF5533E_2",
+  "note": "Straw yellow stucco, red mullions and four small vents above timber window grids.",
+  "sections": [
+    {
+      "x0": 0,
+      "x1": 6.79,
+      "top": 11.42,
+      "skin": {
+        "m": "stucco_rough",
+        "t": [
+          197,
+          186,
+          153
+        ]
+      },
+      "base": {
+        "top": 3.63,
+        "skin": {
+          "t": [
+            203,
+            180,
+            154
+          ],
+          "m": "rubble"
+        }
+      },
+      "trims": [
+        {
+          "x0": 0,
+          "x1": 6.79,
+          "h0": 11.25,
+          "h1": 11.39,
+          "type": "cornice",
+          "skin": {
+            "t": [
+              196,
+              184,
+              165
+            ],
+            "m": "ashlar_rough"
+          },
+          "out": 0.15,
+          "style": "plain"
+        },
+        {
+          "x0": 0.04,
+          "x1": 0.34,
+          "h0": 10.57,
+          "h1": 11.36,
+          "type": "pilaster",
+          "skin": {
+            "t": [
+              227,
+              214,
+              193
+            ],
+            "m": "stucco_smooth"
+          },
+          "out": 0.08,
+          "xs": [
+            0.04,
+            3.2,
+            6.45
+          ]
+        },
+        {
+          "x0": 0.34,
+          "x1": 6.47,
+          "h0": 9.92,
+          "h1": 10,
+          "type": "string",
+          "skin": {
+            "t": [
+              105,
+              69,
+              53
+            ],
+            "m": "wood_varnished"
+          },
+          "out": 0.08
+        }
+      ],
+      "extras": [
+        {
+          "x0": 0,
+          "x1": 6.79,
+          "h0": 3.68,
+          "h1": 3.8000000000000003,
+          "type": "cables"
+        },
+        {
+          "x0": 4.15,
+          "x1": 4.4,
+          "h0": 3.86,
+          "h1": 4.18,
+          "type": "alarm"
+        },
+        {
+          "x0": 1.65,
+          "x1": 4.21,
+          "h0": 1.54,
+          "h1": 2.17,
+          "type": "graffiti",
+          "ink": [
+            195,
+            185,
+            173
+          ]
+        },
+        {
+          "x0": 0.36,
+          "x1": 1.19,
+          "h0": 1.44,
+          "h1": 2.91,
+          "type": "poster",
+          "text": "FÈNIX"
+        },
+        {
+          "x0": 0.15,
+          "x1": 0.23,
+          "h0": 0,
+          "h1": 9.95,
+          "type": "downpipe",
+          "skin": {
+            "m": "metal_painted",
+            "t": [
+              229,
+              219,
+              201
+            ]
+          },
+          "sleeve": false
+        },
+        {
+          "x0": 1.44,
+          "x1": 1.65,
+          "h0": 10.06,
+          "h1": 10.27,
+          "type": "vent",
+          "xs": [
+            1.44,
+            2.7,
+            3.88,
+            5.12
+          ]
+        }
+      ],
+      "bands": [
+        {
+          "x0": 3.37,
+          "x1": 4.2,
+          "h0": 4.68,
+          "h1": 6.1,
+          "skin": {
+            "t": [
+              173,
+              109,
+              86
+            ],
+            "m": "brick_red"
+          },
+          "out": 0.02
+        },
+        {
+          "x0": 3.37,
+          "x1": 4.2,
+          "h0": 7.74,
+          "h1": 9.16,
+          "skin": {
+            "t": [
+              173,
+              109,
+              86
+            ],
+            "m": "brick_red"
+          },
+          "out": 0.02
+        }
+      ],
+      "windows": [
+        {
+          "x0": 1.85,
+          "x1": 3.37,
+          "h0": 4.68,
+          "h1": 6.09,
+          "frame": {
+            "skin": {
+              "t": [
+                105,
+                69,
+                53
+              ],
+              "m": "wood_varnished"
+            },
+            "leaves": 3,
+            "bars": 3
+          },
+          "blind": {
+            "type": "roller",
+            "down": 0,
+            "skin": {
+              "t": [
+                235,
+                232,
+                222
+              ],
+              "m": "metal_painted"
+            }
+          },
+          "xs": [
+            1.85,
+            4.2
+          ]
+        },
+        {
+          "x0": 1.85,
+          "x1": 3.37,
+          "h0": 7.74,
+          "h1": 9.15,
+          "frame": {
+            "skin": {
+              "t": [
+                105,
+                69,
+                53
+              ],
+              "m": "wood_varnished"
+            },
+            "leaves": 3,
+            "bars": 3
+          },
+          "blind": {
+            "type": "roller",
+            "down": 0,
+            "skin": {
+              "t": [
+                235,
+                232,
+                222
+              ],
+              "m": "metal_painted"
+            }
+          },
+          "xs": [
+            1.85,
+            4.2
+          ]
+        }
+      ],
+      "ground": [
+        {
+          "x0": 1.45,
+          "x1": 4.41,
+          "h0": 0,
+          "h1": 3.06,
+          "kind": "roller",
+          "skin": {
+            "t": [
+              48,
+              46,
+              49
+            ],
+            "m": "shutter_metal"
+          },
+          "style": "",
+          "surround": {
+            "style": "flat",
+            "w": 0.21,
+            "out": 0.035,
+            "skin": {
+              "t": [
+                230,
+                222,
+                210
+              ],
+              "m": "stucco_smooth"
+            }
+          }
+        },
+        {
+          "x0": 5.35,
+          "x1": 6.49,
+          "h0": 0,
+          "h1": 3.29,
+          "kind": "door",
+          "skin": {
+            "t": [
+              57,
+              53,
+              57
+            ],
+            "m": "metal_painted"
+          },
+          "style": "old iron and glass double door fanlight with scrolls",
+          "fanlight": 0.62
+        }
+      ]
+    }
+  ]
+}

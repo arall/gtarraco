@@ -77,6 +77,8 @@ cover openings; a body that reaches the outline takes its corners from `local/ci
 The reviewer looks at these views too: a house is not approved from pictures of its walls alone.
 Use `view:WALL__NAME,...` for a close view within 24 m of the named wall, for example `view:c3229202CF5532G_1__portal,...`.
 The camera waits for the detailed front to load and the transition to finish.
+For a named wall viewed from more than 21 m from its centre, `shots.mjs` loads detail from a closer point and keeps the requested camera coordinates for the image.
+It also waits for nearby houses within 55 m of the loading point to have a near model or a loaded tile, so oblique pictures include the neighbours.
 
 Look at the new picture after every correction: several of the worst faults of the first zones were made while correcting others.
 Pictures older than the description tell nothing; trees are left out on purpose.

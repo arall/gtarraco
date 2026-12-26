@@ -18,6 +18,7 @@ default), Spanish and English: add every text to `src/i18n.js`, or `src/jokes.js
 7. Building must be deterministic: `f.dice(...)` or `random(seed)`, never `Math.random`.
 8. Do not delete or overwrite work you did not make; several agents and people work at once.
 9. Commit messages carry no "Co-Authored-By" or "Generated with" lines for AI tools.
+10. If `local/dev.md` exists, read it: what only this developer has (machines, tools, accounts). It is not in git; name nothing of it in what is committed.
 
 ## Where things are
 | | |

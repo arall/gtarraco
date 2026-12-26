@@ -28,7 +28,7 @@ Register new standalone surveys in `src/pavings.json`. The game, parking fitter 
 | `scripts/enrejolat_ground.py`, `scripts/riudecols_ground.py` | Enrejolat from Nau and Riudecols from Abat to the square. |
 | `scripts/casals_ground.py`, `scripts/cartagena_ground.py` | Pau Casals between August and the Rambla; Cartagena west and Apodaca down to Reial after `prim_sud_ground.py`. |
 | `scripts/corsini_ground.py`, `scripts/palau_ground.py`, `scripts/claustre_ground.py`, `scripts/trinquet_ground.py` | Plaça Corsini, Sant Pau, Pla de Palau, Mare de Déu del Claustre, Trinquet Vell and Santa Clara. |
-| `scripts/governador_ground.py`, `scripts/soler_ground.py`, `scripts/rera_ground.py`, `scripts/reial_ground.py` | Governador González, Soler, Rera Sant Domènec and Reial at Apodaca. |
+| `scripts/governador_ground.py`, `scripts/soler_ground.py`, `scripts/rera_ground.py`, `scripts/reial_ground.py` | Governador González, Soler, Rera Sant Domènec and Reial with the beginning of Comerç; `reial_ground.py` runs after `jaume_ground.py` and `mar_ground.py`. |
 | `scripts/fortuny_ground.py`, `scripts/carros_ground.py`, `scripts/catalunya_ground.py`, `scripts/casanova_ground.py` | Fortuny, Plaça dels Carros, Avinguda de Catalunya and the first stretch of Passeig Marítim de Rafael Casanova. |
 | `scripts/gasometre_ground.py`, `scripts/roma_ground.py` | Gasòmetre from Prim past Soler, Plaça Imperial Tàrraco and Avinguda de Roma to Vidal i Barraquer. |
 | `scripts/vidal_ground.py`, `scripts/imperial_ground.py`, `scripts/augusta_ground.py`, `scripts/torroja_ground.py` | Vidal i Barraquer, western Rambla, Via Augusta and Passeig de Torroja. |

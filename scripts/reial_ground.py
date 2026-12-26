@@ -1,19 +1,22 @@
 """Reial and Anselm Clave from Rebolledo to the bend by the railway.
 
-Run after cartagena_ground.py. Remove the southern Apodaca end in the
+Run after cartagena_ground.py, with Jaume and Mar for the extensions.
+Remove the southern Apodaca end in the
 combined survey. Axis R is the ruler of the 7.5 cm ICGC ortho and the
 car panoramas (ground_views, project the cameras south of the old AREA).
 Guesses: paint under parked cars and trees, kerb heights and the extent
 of tiled surfaces at the Carros entrances. The square ends at t=19 here.
 """
 import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import numpy as np
 from shapely import set_precision
 from shapely.geometry import LineString, Point, Polygon
 from shapely.ops import unary_union
 
-from ground_plan import Marks, Plan, Street, houses, polygons
+from ground_plan import Marks, Plan, Street, houses, polygons, cleared, rings
 from prim_sud_levels import at
 
 R = Street((-376.3, 639.3), (-276.3, 664.8))
@@ -146,5 +149,95 @@ for st, start, end, left, right, n in [(REB, -10.6, -6.55, -8.7, .6, 9),
 plan.iron('cover', R, [(-42.9, -6.68, .47), (-40.51, -6.68, .44), (40.1, -6.92, .48)], TOP)
 plan.iron('drain', R, [(-44.15, -3.95, .65, .25), (102.7, -4.7, .63, .28)], 0)
 verify()
-plan.write('public/city/reial.json', R, ends, beside=[cartagena.intersection(outline.buffer(2))],
-           sunk=.12, fine=.55, grain=1, dips=dips)
+
+
+def footprint(data):
+    return unary_union([Polygon(p[0], p[1:]).buffer(0) for p in data['outline']])
+
+
+def extend():
+    # Keep the original survey's cuts and small details intact. Read the
+    # extensions on the 5 cm ortho (x=-980 through -340, z=460 and 620).
+    target = Path('public/city/reial.json')
+    neighbours = {n: footprint(json.loads(target.with_name(n + '.json').read_bytes()))
+                  for n in ('jaume', 'mar')}
+    done = unary_union([outline, *neighbours.values()])
+    bounds = [R.rect(-531, -10, -134.9, 3.8)]
+    sections = [(-532, -7.77, 1.83), (-516, -7.4, 1.35), (-480, -7.2, 1.3),
+                (-421, -7.15, 1.35), (-350, -7, 1.45), (-300, -6.9, 1.5),
+                (-230, -6.7, 1.4), (-160, -6.55, 1.3), (-134, -6.44, 1.16)]
+    roads = [R.poly([(s, a) for s, a, b in sections] + [(s, b) for s, a, b in reversed(sections)])]
+    # Continue the four links north from Mar on their surveyed axes.
+    for s, drift, half, width in [(-423.6, .015, 2.45, 4.1), (-316.1, 0, 2.45, 4.3),
+                                  (-231.7, -.015, 2.54, 4.6), (-163.7, -.19, 2.65, 5.5)]:
+        link = Street(R.at(s, 32.6), R.at(s + drift, 33.6))
+        bounds.append(link.rect(-33, -width, -12.5, width))
+        roads.append(link.rect(-34, -half, -12, half))
+    new_ends = []
+    for s, half in [(-467.5, 3.2), (-399, 3.3), (-317, 2.6), (-231, 2.7), (-158, 3.5)]:
+        bounds.append(R.rect(s-half-2, -17, s+half+2, 0))
+        roads.append(R.rect(s-half, -18, s+half, 0))
+        new_ends.append(R.end(s, -17, 0, 1, half+2))
+    # Clave turns into Comerc alongside the railway fence. Stop before
+    # the next junction, without cutting the original railway ground.
+    bounds.append(R.poly([(109.9, 4.4), (109.9, -9), (104, -9), (104, -26),
+                          (113, -26), (113, -19), (117, -19), (132, -55),
+                          (145, -55), (134, -31), (119, 4.4)]))
+    roads.append(R.poly([(109, 1.47), (109, -5.4), (106, -10), (106, -27),
+                         (110, -27), (110, -20), (112, -15), (118, -19),
+                         (133.4, -56), (140, -56), (124, -17), (119, -7), (114, -1)]))
+    new_ends.extend([R.end(108.5, -26, 0, 1, 4.6), R.end(138.5, -55, 0, 1, 7)])
+    limits = unary_union(bounds)
+    walls = built.intersection(limits.buffer(3)).buffer(-.7)
+    free = limits.difference(walls).difference(done.buffer(.001))
+    added = unary_union([p for p in polygons(free) if p.area > 100])
+    lanes = unary_union(roads).intersection(added)
+    walks = added.difference(lanes)
+    extra = Plan(added)
+    extra.lay('road', added, 0, R)
+    extra.lay('panot', walks, TOP, R)
+    extra.edges(walks, lanes, 'lime', TOP, .22)
+    marks = Marks()
+    for s in (-474, -392, -322, -310, -237, -226):
+        crossing(marks, R, s-2, s+2, -4.8, 1.15, 6)
+    for s in (-424, -316, -232, -158):
+        for i in range(-2, 3):
+            marks.line('white', s+i, 1.7, s+i, 5.4, .45)
+    for s in (-467, -399, -317, -231):
+        for i in range(-2, 3):
+            marks.line('white', s+i, -11, s+i, -7.6, .45)
+    for a, b in [(-529, -477), (-470, -429), (-418, -396), (-388, -326),
+                 (-307, -241), (-222, -164), (-152, -135)]:
+        marks.line('white', a, -2, b, -1.7, .12)
+    for i in range(10):
+        marks.line('white', 107+i*.75, -10-i*.88, 110+i*.75, -7.5-i*.88, .46)
+    marks.line('white', 117, -10, 136.5, -55, .13)
+    marks.lay(extra, R, lanes, ['white'])
+
+    # Write both plans independently so none of the existing areas is recut.
+    retained = ends[2:]
+    if target.exists():
+        # A neighbouring survey may already have retired a lateral end.
+        active = json.loads(target.read_bytes())['ends']
+        retained = [e for e in retained if any(np.linalg.norm(np.subtract(e[:2], p[:2])) < .01 for p in active)]
+    with TemporaryDirectory() as tmp:
+        path = Path(tmp) / 'reial.json'
+        plan.write(str(path), R, retained, sunk=.12, fine=.55, grain=1, dips=dips)
+        data = json.loads(path.read_bytes())
+        extra.write(str(path), R, new_ends)
+        extension = json.loads(path.read_bytes())
+    for key in ('outline', 'areas', 'plain', 'kerbs', 'ends'):
+        data[key].extend(extension[key])
+    mask = unary_union([outline, added, cartagena.intersection(outline.buffer(2)),
+                        *(g.intersection(added.buffer(5)) for g in neighbours.values())])
+    data['clear'] = [rings(p) for p in polygons(cleared(mask.buffer(.02), data['ends']))]
+    data['note'] = 'ICGC ortho. Estimated paving, kerb heights and obscured paint; east bend ends along the railway fence.'
+    written = footprint(extension)
+    assert written.disjoint(done)
+    for g in [outline, *neighbours.values()]:
+        print('Join', round(written.boundary.intersection(g.boundary.buffer(.003)).length, 2))
+    print('Added', round(written.area, 2))
+    target.write_text(json.dumps(data, separators=(',', ':')))
+
+
+extend()

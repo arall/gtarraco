@@ -1,0 +1,34 @@
+{
+  "ok": true,
+  "round": 2,
+  "faults": [
+    "Secondary, _2 stucco: still more orange than the photograph. Check row 0, pier at the left: photograph 204,151,114, game 197,113,75. Lower the saturation if the house is touched again.",
+    "Secondary, _2 menu boards x 0.40-0.74 and 4.03-4.37: plain black. The pale lines described on them do not show in the check or the street views; the photograph has white lettering and a round white label.",
+    "Secondary, _2: the screens are opaque, with broad folds and a ragged foot that lets light spots through. In the photograph the lower one is a taut translucent mesh behind the bars. The two lines of the shop sign are bolder than the thin letters of the photograph.",
+    "Secondary, _2 below h 0.91: smooth squared blocks; the photograph has rough rock-faced ones. The bricks above are a little redder than the grey-brown stone."
+  ],
+  "mended": [
+    "Roof edge raised from 12.78 to 13.9.",
+    "Both green screens are there.",
+    "The shop sign has logo and words side by side, with red triangle and edge; the blade sign is black with white nova.",
+    "Thin stone courses, dark shop with pale frames, panelled street door, menu boards and terracotta threshold."
+  ],
+  "note": "Approved: storeys, openings, balconies, screens and signs make the house recognisable. What remains is secondary and should be in its note. Seen: the check and the street views in local/zigzag2, all newer than the descriptions.",
+  "history": [
+    {
+      "ok": false,
+      "round": 1,
+      "faults": [
+        "_2, roof edge: too low. The wall plane beside the top slab (x 0.2-0.7) ends at h 13.9 in v0 and v2 and about 13.8 in v1, where no correction is needed (out 0); the description ends at 12.78, about 1.1 m lower. Raise the wall, and keep the top slab where it is.",
+        "_2, balconies at h 3.88 and 7.10: the dark green screens that cover both rails from end to end are not seen in the check nor in either street view, although two `net` extras are described. Bare rails with the windows showing change the house. Make them visible; the upper one is nearly opaque.",
+        "_2, shop sign x 0.88-4.00: the script 'nova' runs over PIZZA & PASTA and QUALITAT I ARTESANIA. In the photograph the logo has the left third (x about 1.0-1.7) and the two thin lines begin at x about 2.0. Give the lines a box of their own; add the red edge of the board and the red triangle of the logo.",
+        "_2, blade sign x 4.10-4.23: drawn white with pale, unreadable letters; the photograph has a black board with white 'nova' and a red edge. blade_sign takes its board from `skin`, not from `board`.",
+        "_2, stucco: too red and dark. Check row 0, same pier: photograph 204,151,114, game 167,103,82. Solve it with tint_from_check.py.",
+        "_2, ground floor: the stone is drawn as large golden rock-faced blocks. The photograph has thin, long, grey-brown courses, with larger blocks only below h about 0.9.",
+        "_2, shop x 0.87-3.99: a brightly lit orange bar shows behind the gate. The photograph is dark, with a pale glazed door and frames behind the brown gate.",
+        "Secondary: the two black menu boards beside the shop (x about 0.4-0.75 and 4.0-4.35, h 1.1-2.4) are missing, and the terracotta threshold is drawn as stone. The street door is dark panelled, not a sheet of glass."
+      ],
+      "note": "Number of storeys, windows, balconies and doors agree; the slabs agree with true_at.py (3.84, 7.05, 10.19). Seen: the check of 26 Dec, all street views in local/validwest4, the plates and the Catastro photograph."
+    }
+  ]
+}

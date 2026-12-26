@@ -1,0 +1,54 @@
+{
+ "ok": true,
+ "round": 3,
+ "by": "independent reviewer",
+ "faults": [
+  "Secondary, _2 stone up to h 2.50: right kind now, but the blocks are larger, more even and more orange than the flat mixed ones of the photograph (check row 2, sRGB median: photograph 142,110,87, game 161,127,102)",
+  "Secondary, _0 rails: open grid of thin bars; the photograph has a closer horizontal mesh",
+  "Secondary, _0 ground floor: paler and less sandy than the photograph; the horizontal joints show light and broken from a distance",
+  "Secondary, _2: underside of the jutting volume is a square step, the photograph has a short slanting edge",
+  "Not seen: the two top storeys of _0 are mostly behind leaves",
+  "PLAN: the check and local/esquina3 still draw the old cream wall beside _0, already removed from local/city.json; those pictures come from a game with the earlier plan"
+ ],
+ "note": "Passes. Mended: dark ground-floor windows with thin ochre frames, coursed stone in place of crazy paving, visible cream rails, second awning, plain dark pane in the house door, dark soffit. No box of the right recess shows beside the house in these views; the party wall as seen from the plot was not in this set. hidden_doors.py finds nothing covered.",
+ "history": [
+  {
+   "ok": false,
+   "round": 1,
+   "by": "independent reviewer",
+   "faults": [
+    "MUST _0, right end, h 3.32-15.38: the 1.44 m deep recesses at x 7.13-10.56 break through the oblique side of the house. Check of c2936318 and both its street views show cream boxes and a sawtooth edge on the party wall. Make them shallower or end them earlier",
+    "MUST _0, all balconies: black vertical bars. Photograph: pale cream-grey metal, panels of horizontal mesh in a frame (v0, h 3.44-4.38)",
+    "MUST _0, ground floor x 1.86-4.22, h 0.88-2.63: closed brown shutters, the right one part open. Photograph: two dark windows behind fine mesh grilles with ochre frames",
+    "MUST _0, door x 6.0-6.9: near-black glass. Photograph: ochre-yellow metal door with vertical bars over obscured glass and a solid low panel",
+    "MUST _0, foot of the wall: a grey concrete plinth 0.35 m high that no photograph shows, with a wedge of cream wall below it at the left where the street falls. Remove it; render runs to the pavement, with two fine horizontal joints at about h 1.1 and 2.4",
+    "MUST _2, shop opening: x 1.08-4.42, top 2.50 (true_at, three views, rest 0.02), described 0.92-4.87. Right edge 0.45 m out",
+    "MUST _2, house door: opening x 5.70-7.01, top 2.50 (three views left, two right), described 6.02-7.23. Both openings have deep splayed white reveals; the door is set back, with a grille light above and an aluminium low panel",
+    "MUST _2, facing of the ground floor: thin multicoloured brick up to h 3.2. Photograph: rough beige stone in irregular blocks, only up to h 2.50; plain render above to the jutting storeys",
+    "MUST _2, both slanting returns of the jutting volume: one window a storey on each side is missing (v1 shows the left ones, v2 and v3 the right ones, also check row 2 of c2936304)",
+    "MUST _2, behind the folding grille: brightly lit white room with ceiling lights and blue and black sheets. Photograph: dark shop front with glazed leaves; the grille has bands of lattice with plain bars between them",
+    "MUST colours: _2 too lilac (check row 2, sRGB median: photograph 160,125,105, game 132,114,107; tint_from_check without reference suggests about 218,175,141). _0 too yellow (row 1 ground floor 176,165,154 against 194,176,141). Solve again with a reference",
+    "NICE _2, top: parapet edge reads h 16.67 at 0.97 out, described 16.35, with a thin dark coping that is missing. Underside of the volume reads 3.75 at its front edge, described 3.46",
+    "NICE _2, upper windows: left edge reads x 1.47, game 1.34; first-floor window has two shutters at different heights",
+    "NICE _0: striped awnings, a planted trellis and doors set at an angle in the recesses; small dark vent at x 8.9, h 2.6",
+    "Not seen: the two top storeys of _0 are mostly behind leaves; their details were not confirmed"
+   ]
+  },
+  {
+   "ok": false,
+   "round": 2,
+   "by": "independent reviewer",
+   "faults": [
+    "MUST _0, ground-floor windows x 1.86-2.72 and 3.36-4.22, h 0.88-2.63: they read as solid ochre panels (check rows 0 and 1, both street views). Photograph: dark windows behind a fine dark mesh, only the thin frame ochre. The `net` carries the ochre of the frame: give it a dark grey skin and keep ochre for the frame",
+    "MUST _2, facing up to h 2.50: rounded polygonal stones like crazy paving, dark brown. Photograph: rough rectangular blocks of mixed sizes laid in level courses, beige. Check row 2, sRGB median: photograph 142,110,87, game 116,90,71. Use a squared rough stone (`ashlar_rough` or the like) and a lighter tint",
+    "MUST _0, all balcony rails: from the street they read as clear glass panels in white frames. Photograph: clearly visible cream-grey horizontal mesh, half closed to the eye. Use a denser drawing, for instance style `horizontal`, or a stronger mesh colour",
+    "NICE _2, house door: vertical bars over the glass of the leaf; the photograph has bars only in the fanlight, the leaf has one dark pane over an aluminium panel",
+    "NICE _2, underside of the jutting volume: a square step; photograph has a short slanting edge and a dark soffit",
+    "NICE _0, small window x 7.21-8.1: brown frame with a white blind box; photograph dark, plain, with a pale paper in one corner",
+    "NICE _0: only the first floor has an awning; v0 shows another on the second floor. The horizontal joints are a little too dark",
+    "Not seen: the two top storeys of _0 are mostly behind leaves. The party wall towards the plot was not drawn again in these views; by the plan the recess, 0.41 m deep and ending at x 10.19, now stays inside the house. Look at it when the plot is reviewed"
+   ],
+   "note": "Mended: recess on the right, ochre house door, grey plinth gone, fine joints, vent; on _2 shop opening 1.08-4.42 and door 5.70-7.01 with white reveals, dark interior behind the grille, render above 2.50, windows in both slanting returns, coping at 16.67, and the colours of both fronts."
+  }
+ ]
+}

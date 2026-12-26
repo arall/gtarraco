@@ -1,0 +1,59 @@
+{
+ "ok": false,
+ "round": 3,
+ "by": "independent reviewer",
+ "faults": [
+  "MUST _4: terrace centres at x 14.26–17.01 project 2.22 m instead of 1.34 above first, obscuring awnings and rails.",
+  "NICE: dark banner, bright yellow SALUT NATURAL board and brown awnings. Light shafts unresolved."
+ ],
+ "history": [
+  {
+   "ok": false,
+   "round": 1,
+   "by": "independent reviewer",
+   "faults": [
+    "MUST _1 and _4, every storey: the slab edges stand out twice. slab_edge `out` counts from the face of the band behind it, so 0.955 on _1 and 1.31 on _4 gives a shelf about 1 m beyond the bay, 1.8 on _1 and 2.5 m from the wall. In the plates the white edge is nearly flush with the mosaic. Give the edges over projecting bands about 0.06-0.08 and keep the full reach only in front of the terraces. This changes the whole house: beige shelves hide the green mosaic from the street. On _4 one corner of the slab solves at out 1.34 from the wall (rest 0.03). The crowns (0.99 and 1.38) have the same fault.",
+    "MUST _4, portal 123: x 7.71-10.08, a bronze metal door with side lights and its number. The game has two plain shop panes instead (7.27-9.00 and 9.28-10.41) and no door or number.",
+    "MUST _4, banner on the first terrace: it reads 'VA DE CASA' with 'HOME EXPERTS', x 11.66-14.66, top 6.49 (four views, rest 0.02). The game says 'viscasa', x 12.41-14.45, top 6.79.",
+    "MUST _1, x 17.48-20.64, head 4.06: the wide louvred opening above the garage is missing; the game has blank wall.",
+    "MUST _1, row of windows above the ground: heads are at 3.95-4.06 as far as x 20.6 and at 3.7 in the last two; described 3.58 throughout. The folding-grille bay is x 13.91-17.13, described 13.71-16.44. The last window is x 24.48-27.43, described 24.95-27.68.",
+    "MUST _1, kinds of opening: from the left, two aluminium windows, a tall narrow louvre, glass blocks with barred casement and vent, two bays with pale folding grilles, the louvre over the garage, two dark sliding windows. The game repeats one clear window before a lit office.",
+    "MUST _1, mezzanine: mostly glass blocks with small casements; only the two bays at the right have aluminium windows (head 6.14, described 5.84). The game has one dark ribbon.",
+    "MUST _1, base colour: shaded patches in the check are [126,127,126] in the photograph and [66,72,76] in the game. It is a light grey-green render, almost the tint of the wall above.",
+    "MUST _4, hair clinic: the red board is x 22.73-29.05 (rest 0.04), described to 28.48, and carries 'SVENSON' in ovals at both ends besides 'Centre Capil·lar'. Below are a door and two windows with large pictures; the game shows a hairdresser's room.",
+    "NICE _4, cafe: the board says 'Bar Cafeteria' in small script on a dark awning, with dark glass below. The game has a large plain 'Cafeteria' and a brown bar with bottles.",
+    "NICE _4, SALUT NATURAL: dark green letters on pale yellow with a green edge; grey on white in the game.",
+    "NICE _4, awnings: in the middle terrace only the left half at h about 11 is down and the others are nearly rolled up; the left terraces have three large orange ones at h about 17-24. The game has a row of alike brown-striped awnings across the full middle bay.",
+    "NICE _1, x 0-16.5: piers and shallow sunk panels round the cellar vents, and the red band inside the garage, are missing.",
+    "NICE colour, _4: mosaic in the check is [135,140,134] in the photograph and [102,114,120] in the game. Part is light; the blue cast and the vertical ribbing are not in the photograph.",
+    "PLAN: three open light shafts of about 3-5 m show in the orthophoto and are left out, as the note says. No street sees them."
+   ],
+   "note": "First review. Storeys, window columns, terrace places, the stepped rear outline and the garage opening (solved x 17.37-20.72) agree. Mend the slab edges first, then portal 123, the banner and the ground floor of _1. Check and all street views are newer than the descriptions; hidden_doors.py finds no covered openings. No separate Catastro photograph of this house is on the disk; only its parcel outline and data could be used."
+  },
+  {
+   "ok": false,
+   "round": 2,
+   "by": "independent reviewer",
+   "faults": [
+    "MUST _4, wide terraces x 11.86-19.27, every storey: floor and rail stand 2.13 m from the wall instead of 1.25, like loose white trays in front of the bays. The photographs have them flush. Cause: the thin divider band at x 15.565 (`out` 0.88) begins exactly at the terrace level `h`, and a balcony takes its wall face at its middle, so 0.88 is added. Start each divider about 0.02 above the terrace floor, or move it off the exact middle. The narrow terraces are right. The full-width awnings there are pushed out in the same way; the top one hangs in the air above the roof line.",
+    "MUST _4, banner on the first terrace: it still reads 'viscasa', x 12.41-14.45. The new text 'VA DE CASA | HOME EXPERTS' was put by mistake on an awning (x 11.66-14.66, h 6.35-6.49), which also shows as a strip across the banner. Remove that awning and give the text and x 11.66-14.66, top 6.49, to the sign.",
+    "MUST _4, x 22.73-29.05, h 13.97: an invented striped awning hangs across mosaic and windows, plain in the first comparison. It carries the text 'Centre Capil·lar', so the change meant for the clinic board landed on it. Remove it and widen the board, still x 22.83-28.48, to 22.73-29.05.",
+    "MUST _4, portal 121 and the two PSN shops: dark glass in all views; the game has bright white offices with desks, which stand out beside the mended portal 123.",
+    "NICE _4, roof edge: the pale crown lies below a strip of green mosaic, and the edge steps up and down with beige blocks over the terraces. The photographs have one straight pale edge at the very top. Let the crown end at the section top along the whole front.",
+    "NICE _4, SALUT NATURAL: dark green on pale yellow with a green edge in the photograph; grey on white in the game, with a lit room behind the grille.",
+    "NICE _4, awnings: the three on the left terraces are clear orange in the photograph and brown in the game.",
+    "NICE _4: the old 'Cafeteria' board is still described behind the new awning; take it out.",
+    "NICE _1, garage: the red band is about 0.25 m high in the photograph and a thin line in the game.",
+    "PLAN: the light shafts are left out, as the note says; no street sees them."
+   ],
+   "mended": [
+    "The slab edges are flush over the bays on both walls.",
+    "_1: every bay has its own kind of opening, with the louvre over the garage, folding grilles, narrow louvre, piers, sunk panels and mezzanine; heads and places as solved.",
+    "_1: base colour [121,128,121] against [126,127,126], before [66,72,76].",
+    "_4: portal 123 with its number, dark cafe with a 'Bar Cafeteria' awning, SVENSON ovals and clinic pictures.",
+    "_4: mosaic [132,139,131] against [135,140,134], before [102,114,120]."
+   ],
+   "note": "Second review. The service street is good. On the avenue two corrections were applied to awnings instead of signs. The Catastro photograph filed under this reference shows mostly the tan neighbour; the rear of this house is seen better in the one of 2935502, and agrees in outline and colour. Check and all street views are newer than the descriptions; hidden_doors.py finds no covered openings. Correction to round 1: the Catastro photograph was on the disk, under the reference without c."
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+{
+  "ok": false,
+  "round": 3,
+  "faults": [
+    "c3235413CF5533E_4, x 1.16-2.4, h 0.08-2.51: the entrance is an opaque turquoise leaf with a metal kick plate. The photograph shows greyish, translucent frosted glass, nearly without colour. In the check picture, sRGB 60,71,74 and 87,97,93 in the photograph against 111,150,142 and 109,148,140 in the game. Material and colour are plainly wrong at eye level in both street views: the house does not pass because of it. The house note admits the approximation, but a neutral grey would have been closer.",
+    "Secondary: the four posters are bare blue and red fields without the white parts and pictures of the photograph. The wood panel at x 0.24-1.18 is redder and darker than the pale brown, streaked one of the photograph. The upper guards lack their central scrolls, as the house note says."
+  ],
+  "mended": [
+    "The four stone slabs of the upper balconies are gone: shallow iron guards, open underneath, with a thin reddish sill.",
+    "The bottles are gone from the posters, now two on each side.",
+    "The asisa wordmarks are heavier and the plus is joined to them.",
+    "The interior behind the glazing is dark and the side panel is wood."
+  ],
+  "note": "Last review: not sent back again. What remains belongs in the note of the house.",
+  "history": [
+    {
+      "ok": false,
+      "round": 1,
+      "faults": [
+        "c3235413CF5533E_4: the limestone canopy above asisa breaks into three isolated blocks with deep gaps under the two rails. Restore a continuous projecting slab across the full 7 m, about 0.4 m thick, below the first rail feet. Both foot views show the cuts through the current h 3.27–3.97 trim.",
+        "Secondary: the right downpipe crosses the sign beside the plus. Keep it against the wall behind the board."
+      ]
+    },
+    {
+      "ok": false,
+      "round": 2,
+      "faults": [
+        "c3235413CF5533E_4, balconies at h 6.99 and 10.36, both columns: four stone slabs 0.52 m deep are drawn, with thick soffits. The photograph shows shallow iron guards held to the wall, open underneath, with only a thin reddish sill at the window. Remove the slabs and reduce the projection; measure it with true_at.py. Mend first.",
+        "_4, x 1.16-2.4: the entrance is dark glass in a grey frame. The photograph shows a pale, greenish frosted glass leaf, almost the full opening.",
+        "_4, x 3.39-3.94 and 5.71-6.26: the posters show bottles, in a health insurer's window. Replace them with plain blue, red and white fields, two on each side, without invented words.",
+        "Secondary: the asisa wordmarks are lighter and the plus smaller and more detached than in the photograph; the panel at x 0.24-1.18 lacks its brown wood grain; the office behind the glazing is too bright."
+      ],
+      "mended": [
+        "The canopy is one continuous slab over the full front.",
+        "The downpipe passes behind the sign."
+      ]
+    }
+  ]
+}

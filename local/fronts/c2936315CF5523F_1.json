@@ -1,0 +1,134 @@
+{
+ "wall": "c2936315CF5523F_1",
+ "note": "Grey corrugated sheeting between concrete uprights with a dark mesh and planting above. The foreground gate and stepped piers belong to the church.",
+ "sections": [
+  {
+   "x0": 0,
+   "x1": 5.84,
+   "top": 3.56,
+   "skin": {
+    "m": "metal_painted",
+    "t": [
+     149,
+     148,
+     143
+    ]
+   },
+   "extras": [
+    {
+     "type": "bar",
+     "line": [
+      [
+       0.01,
+       2.08,
+       0.04
+      ],
+      [
+       5.83,
+       2.08,
+       0.04
+      ]
+     ],
+     "w": 0.04,
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       197,
+       194,
+       182
+      ]
+     },
+     "d": 0.06,
+     "hs": [
+      2.08,
+      2.16,
+      2.24,
+      2.32,
+      2.4,
+      2.48,
+      2.56,
+      2.64,
+      2.72,
+      2.8,
+      2.88,
+      2.96,
+      3.04,
+      3.12,
+      3.2,
+      3.28,
+      3.36,
+      3.44,
+      3.52
+     ]
+    },
+    {
+     "type": "bar",
+     "line": [
+      [
+       0.15,
+       0.02,
+       0.1
+      ],
+      [
+       0.15,
+       4.41,
+       0.1
+      ]
+     ],
+     "w": 0.31,
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       205,
+       198,
+       184
+      ]
+     },
+     "xs": [
+      0.15,
+      2.92
+     ]
+    },
+    {
+     "type": "net",
+     "x0": 0,
+     "x1": 5.84,
+     "h0": 3.56,
+     "h1": 4.44,
+     "style": "see-through",
+     "out": 0.045,
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       63,
+       66,
+       59
+      ]
+     }
+    },
+    {
+     "type": "ivy",
+     "x0": 0,
+     "x1": 5.84,
+     "h0": 4.03,
+     "h1": 4.47,
+     "density": 1.7,
+     "drop": 0.78
+    }
+   ]
+  },
+  {
+   "x0": 5.84,
+   "x1": 6.61,
+   "top": 2.62,
+   "skin": {
+    "m": "stucco_rough",
+    "t": [
+     221,
+     206,
+     176
+    ]
+   }
+  }
+ ]
+}

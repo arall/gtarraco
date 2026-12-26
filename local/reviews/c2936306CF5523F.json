@@ -1,0 +1,51 @@
+{
+ "ok": true,
+ "round": 3,
+ "by": "independent reviewer",
+ "faults": [
+  "Secondary, sign: CAPRICHO'S now has its script and dots, but the word fills about half of the board; in the photograph nearly all of it, in lighter outlined letters",
+  "Secondary, terrace over the bay: the dark screening behind the left half of the rail can no longer be made out",
+  "Secondary, bay a little too crimson, brick a little too red (check row 0, sRGB median: photograph 152,132,122, game 141,88,71, haze in the photograph accounts for part)",
+  "Secondary, piers: joints finer than before but still read as thin dark lines, broken from afar; shutter graffiti remains thin loops"
+ ],
+ "note": "Passes. Mended: navy sheet before the terrace rail gone, sign, narrow side light on the left, frosted panes between brown rails, red strip beside the shutter gone, pale lattice leaves at the balcony doors (open left, closed right), band and brick calmer. Openings, bay and cornice agree with the photographs. hidden_doors.py finds nothing covered.",
+ "history": [
+  {
+   "ok": false,
+   "round": 1,
+   "by": "independent reviewer",
+   "faults": [
+    "MUST _2, three bay windows: bars over their whole height. Photograph: a low rail across the bottom third only, slightly bowed, with clear glass above; pale deep reveals and sills. Size and place of the openings are right",
+    "MUST _2, top of the bay: a deep pale moulded cornice is missing. true_at gives wall top h 6.95 and cornice edge 7.41, both about 1.0 out; the game has a thin white line and the terrace floor at 6.94. Top of the terrace rail: h 8.1, described 7.92",
+    "MUST _2, x 1.17-4.27, h 2.73-3.16: blank cream board. Photograph: sign CAPRICHO'S in purple script on white with coloured dots. The small second line cannot be read",
+    "MUST _2, h 2.75-3.7: brick shows from 3.35 to the balconies and the pink ground floor runs up to 3.33. Photograph: coral-red band h 2.75-3.25, then a pale grey ledge to about 3.5; no brick there",
+    "MUST _2, ground-floor piers: smooth pink stucco. Photograph: sandy, horizontally scored facing up to h 2.75, over a stone foot (check row 0, sRGB median 168,131,113 against 117,87,76 in the game)",
+    "MUST _2, house door x 5.2-6.4: almost black. Photograph: brown frame with pale frosted panes between horizontal rails, narrow side light and dark fanlight",
+    "MUST _2, x 1.09-4.32: lit white room with ceiling lights and blue and black sheets behind the gate. Photograph: closed, dark olive-grey behind a blue grille",
+    "MUST colours: upper render too crimson (tint_from_check, row 0, no reference: 237,133,93 for the present 202,113,95; confirm with a reference). Brick too olive and mixed: photograph is an even orange-red brick",
+    "MUST _2, balcony rails beside the bay: black. Photograph: pale grey, plain vertical bars. The left door stands with two open lattice leaves, the right one is behind a closed lattice; the game has plain doors with white blinds",
+    "NICE _2, second and third floors: surrounds yellowish with an even frame. Photograph: off-white deep reveals and a projecting sill",
+    "NICE _2, underside of balconies and bay: pale concrete with a thick edge, the photograph has a thin dark edge over a sloping dark grey soffit",
+    "NICE _2, terrace rail: dark screening on its left half, bare pale bars on the right",
+    "NICE _2, roller shutter: grey-brown and dark, its graffiti larger and fainter with yellow marks; the game has pale metal and one black scribble"
+   ]
+  },
+  {
+   "ok": false,
+   "round": 2,
+   "by": "independent reviewer",
+   "faults": [
+    "MUST _2, terrace over the bay, x 3.14-5.87, h 7.4-8.09: a solid bright navy sheet hangs before the rail and hides its bars (check row 0, both street views); it reads as a glass panel. Photograph: dark, nearly black screening behind the pale bars, which stay visible. Put it behind the rail (`out` under 1.13), with a neutral dark skin",
+    "MUST _2, sign x 1.17-4.27: CAPRICHO'S takes about 1.7 m of 3.1 m in small plain capitals on a white board, and none of the six coloured dots shows. Photograph: joined script over nearly the whole board (about 2.6 m), purple outline, dots in red, green and yellow all over. Enlarge the lettering, write it Capricho's, and bring the dots in front of the board, also between the letters",
+    "MUST _2, entrance x 5.21-6.41: the narrow fixed light is on the right (6.16-6.41). In v0 and in the check it is on the left (about 5.2-5.4), the leaf to the right of it. Mirror it",
+    "MUST _2, same door: clear glass with a view into a lit room and curtains. Photograph: pale frosted panes between about five brown rails, nothing to be seen behind",
+    "MUST _2, right side and foot of the roller shutter (x about 10.5, h 0.16-2.74): a bright red strip, the colour of the section showing in the reveal. Photograph: sandy grey reveal like the pier",
+    "NICE _2, balcony doors: grey louvred shutters. Photograph: pale metal lattice, the two leaves open at the left door and closed at the right one",
+    "NICE _2, brick [193,110,76]: too deep and red; check row 0, sRGB median: photograph 152,132,122, game 122,63,50 (haze in the photograph accounts for part). The bay and the band under the ledge are also somewhat too crimson",
+    "NICE _2, piers: seven dark joints 0.3 m apart read as large blocks; photograph has fine close horizontal scoring",
+    "NICE _2, shutter graffiti: tall thin loops; photograph has broad faded strokes with yellow marks at both sides"
+   ],
+   "note": "Mended: low bowed rails before the three bay windows, deep reveals and sills, moulded cornice on the bay at the measured height, coral band and grey ledge in place of the brick, sandy piers, dark interior behind the blue gate, pale balcony rails, dark thin slabs, and the upper render. Number, place and height of openings are right; hidden_doors.py finds nothing covered."
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "ok": true,
+ "round": 3,
+ "by": "independent reviewer",
+ "faults": [
+  "NICE: deep top recesses, blue spandrels, turquoise guards, beige soffit, prominent kick plates, handle and number."
+ ],
+ "history": [
+  {
+   "ok": false,
+   "round": 1,
+   "faults": [
+    "MUST _0 guards at h 3.72, 7.04 and 10.36: they are drawn as balconies jutting about 1 m beyond the white frame. In all views the frosted panes lie inside the frame, flush with the dark spandrels. Remove the projecting slabs and side returns.",
+    "MUST _0 height: frame corner read in v0, v1 and v2 solves at x 5.27, h 12.4, out 1.48. The game has top 13.62, x1 5.72 and out 1.04, so it is about 1.2 m too high and 0.45 m too far right. The plate was read without correcting for the projection.",
+    "MUST _0 upper rows, same cause: head of the top opening solves at h 11.4 (game 12.39), foot of the top glass at 9.6 (game 10.36), foot of the lowest at 3.5 (game 3.72), all at out 1.4-1.45. Solve every row again; right edge of the openings is x 4.67, not 5.12-5.14.",
+    "MUST _0 colour: white render has turned cream-yellow. Same strip under the first floor in the check: photograph [168,170,169], game [198,180,149].",
+    "MUST _0 door, x 0.78-1.85: solid white leaf with one upright row of five small square dark panes and a top light. The game has one large dark pane.",
+    "MUST _0 door foot: the two projecting grey steps do not exist; the threshold is almost level with the pavement.",
+    "MUST _0 guards: frosted pale green glass, two panes a storey with one joint in the middle. The game has clear glass in white frames with several posts.",
+    "MUST _0 sides of the projecting frame: v2 and v3 show the windows, frosted guards and dark spandrels returning on both sides behind the front pier. The game has blank cream sides. If a band cannot carry them, use `upper` with its sides.",
+    "NICE _0 garage: smooth black leaf with fine horizontal joints and three blank pale panes. The game has raised panels and three louvred vents.",
+    "NICE _0 right pier, x 5.53-5.79: white no-parking plate with the round blue and red sign, not a red alarm box. The small dark red box hangs further left, at the upper right corner of the garage.",
+    "NICE _0: thick black cables under the projecting frame and the thin red-brown edge along its top are missing.",
+    "The Catastro picture shows the older mosaic cladding; the white renovation of the panoramas is rightly followed."
+   ]
+  },
+  {
+   "ok": false,
+   "round": 2,
+   "faults": [
+    "MUST _0, all white render: now plainly lavender blue, from the street and in the check. Strip under the first floor: photograph [168,170,169], game [162,179,205]; right pier: photograph [165,166,172], game [154,171,199]. The skin [215,222,233] is over-corrected; start near a neutral [222,221,217] and solve it again with tint_from_check.py.",
+    "NICE _0 guards: too turquoise and opaque; the photographs show paler grey-green frosted glass. Try a lighter, less saturated tint.",
+    "NICE _0 garage: ribbed roller shutter; the real door is smooth black with four or five fine horizontal joints.",
+    "NICE _0 door: the grey kick plate at the foot is not in the photographs. The intercom hangs on the cheek of the door recess (v3), not on the front of the pier.",
+    "NICE _0 number 48: dark figures straight on the white wall, not a black plate."
+   ],
+   "note": "Mended: frame height, width and projection as solved in three views, all rows, flush guards, side windows, white door with five lights, false steps, cables, no-parking plate. Only the blue tint of the render holds the house back."
+  }
+ ]
+}

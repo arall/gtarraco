@@ -1,0 +1,53 @@
+{
+ "ok": true,
+ "round": 3,
+ "by": "independent reviewer",
+ "faults": [
+  "NICE: thin white line on the right folds, dark porch glass, simplified ad and tags, smooth red brick. CODE: distant moire. Court and roof steps estimated."
+ ],
+ "history": [
+  {
+   "ok": false,
+   "round": 1,
+   "by": "independent reviewer",
+   "faults": [
+    "MUST _1, top: one straight line at 16.56 in the game; the cladding is stepped. Read in v0 and v3: about h 19.3 from x 10 to 14.9, 18.5 to x 17.4 and 16.1 to the street corner. Left of x 10 the neighbour hides it. The body behind must follow the steps, also in the view of the street",
+    "MUST _1, banner: the large 'Un somni' / adventia advertisement hangs on this very wall, x about 16.5 to the corner at 20.4, h 5.5-13.3 (white above, picture in the middle, green foot). It is missing, and the house note wrongly places it beyond the lot",
+    "MUST _0 and _3, balconies and white strips: in the photograph the front is folded. Balconies come to a point in plan, white window strips stand aslant and broad brick cheeks show between them. In the game everything is square and parallel to the wall, so the white is far too broad and the brick nearly gone. Narrow the strips and give the brick its share as far as square parts allow (see CODE)",
+    "MUST _0 and _3, reach of the folds: tips solve at 1.25-1.69 out on _0 and 1.96-2.02 on _3 (three or four views, rest 0.02-0.09); the brick fins are described 0.91 and 1.23 out",
+    "MUST _0 and _3, top: tips solve at h 15.94-16.12 on _0 and 22.18-22.35 on _3, against 16.78 and 22.69. Solve both again on a second corner and lower the crown with its body. White railings run along the roof edge in the photograph and are missing",
+    "MUST _3, shop: solves at x 0.75-7.03, head 3.7; described 0.13-7.36. It is dark glass in black frames under a black fascia, with pale film below; the game shows a bright white office with ceiling lights",
+    "MUST _0, office windows: lower part is frosted grey glass, not brown solid panels, and the glass above is dark, not a lit office. The second window solves at x 6.73-8.91, described 6.47-9.19",
+    "MUST _3, undersides of the balconies: white plaster with a round lamp in the photograph, dark brown brick in the game; the same on _0",
+    "NICE _3, porch: ends near x 12.48 (two views only), described 12.08; its back has pale timber-coloured doors with letter boxes, not dark glass",
+    "NICE _0, garage: very dark inside; the game shows pale grey walls",
+    "NICE _1, cladding: upright ribs and level joints about every 1.5-2 m are not seen in the game; it reads as stained plaster. Graffiti at the foot is coloured (white, blue, pink), not one grey 'RUM'",
+    "NICE _3, first balcony: thick bushes and red geraniums hang over the rail; awning on the fourth is right in kind",
+    "PLAN: Catastro has a third low court of 42.7 m2, centre -334.9,-156.7 (part1, 2 storeys), now covered at 16.78 and 22.69, and a middle part of 105.5 m2, centre -324.7,-150.9 (part9), one storey higher than the parts by the street. Neither is seen from the street; check with the MDSN",
+    "CODE: slanting walls and balconies pointed in plan do not exist yet; this house needs them to look like itself"
+   ],
+   "note": "First review. Check and every roofwalk7 view are newer than the house and all its fronts; hidden_doors.py finds no covered openings. No Catastro photograph of this house is on the disk: its plan and storeys were used. Storeys, number of window columns and the brown brick with white rails agree. The boundary wall of the empty lot is not part of the house."
+  },
+  {
+   "ok": false,
+   "round": 2,
+   "by": "independent reviewer",
+   "faults": [
+    "MUST _1, advertisement x 16.46-20.34: no lettering shows in the game, in check rows 0 and 1. The white head has only an empty black bar and the green foot is bare, while the photograph reads 'PARC DE LLEVANT', 'Un somni', 'a 7 minuts de Tarragona', 'Xalets mediterranis a la teva mida' and 'adventia'. The five signs are in the description (out 0.19-0.198, board null, before a painting at out 0.123), so find why they are not drawn or are covered; the cause was not established here",
+    "MUST _3, two right-hand folds (tips x 8.85 and 10.91), every storey: upright white slots stand on the brick cheeks, plain in both street views and check row 3. The photograph has unbroken brick there. Probably the windows (depth 0.24, from 0.105 beside the tip) come through the thin wedge: begin them further from the tip or make them shallower, and look again",
+    "NICE _3, window strips: smooth and clean white in the photograph, stained grey beige concrete in the game. On _0 the weathered concrete is right",
+    "NICE _3, porch: pale timber and glass in thin frames with letter boxes in the photograph; the game has a dark old panelled door",
+    "NICE _0, garage: the Catastro photograph has pale walls with a red band; the newer panoramas are too dark to settle it",
+    "CODE: the ribs of the cladding make strong moire rings at a distance, also on c3134506CF5533E_3",
+    "PLAN: heights of the courts and depth of the roof steps are estimates, as the house note says; not seen from the street"
+   ],
+   "mended": [
+    "_1: stepped top, ribs and level joints, coloured graffiti; advertisement in the right place and size",
+    "_0 and _3: slanting window bays, broad brick cheeks, pointed balconies with toothed brick edges, white undersides with lamps, railings along the roof",
+    "_0 and _3: lower tops; _3 shop x 0.75-7.03 in dark glass with pale film; _0 frosted office windows and dark garage; plants on the first balcony",
+    "Roof: courts and the higher middle part"
+   ],
+   "note": "Second review. Check and all street views are newer than the house and its fronts; hidden_doors.py finds no covered openings. Correction to round 1: a Catastro photograph was on the disk, in local/tmp0z0y6v_j, and is used here. The folded fronts now make the house recognisable. Two plain faults keep it back: the blank advertisement and the white slots in the brick."
+  }
+ ]
+}

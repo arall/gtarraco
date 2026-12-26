@@ -1,0 +1,62 @@
+{
+ "ok": false,
+ "round": 3,
+ "faults": [
+  "c3235426CF5533E_8, the two long awnings, x 4.9-8.98, h 4.94-6.86 and 8.0-9.9: acid lemon yellow, the most striking thing on the front in all three comparisons and in _8__1. First comparison, sRGB: lowest 178,141,104 in the photograph against 203,191,57 in the game; second 206,169,121 against 203,190,61. The photographs show a worn, warm ochre yellow. The short awnings of the two top levels have the same tint.",
+  "c3235426CF5533E_9 and the walls beside it: the third comparison shows one continuous warm ochre party wall. The game breaks it into a pink _9 (193,154,132 against 242,199,158 in the photograph), a mustard wall behind it and a brown front wall, with hard colour changes at the corners.",
+  "c3235426CF5533E_8, balcony glass, all levels: still pale and slightly mauve in the comparisons, where the photographs show smoky blue panels. The dark recesses help only on the lower levels. CODE: the shared rail glass takes no tint, as the house note says; this part alone does not fail the house.",
+  "Secondary: c3235426CF5533E_8 render is now ochre but too brown and dark: bay return 142,107,79 in the photograph against 126,96,76 in the game, low spandrel 153,110,92 against 133,91,56. The underside of the bay is also darker, 109,96,90 against 77,63,53.",
+  "Secondary: c3235426CF5533E_8 shutter, the filled graffiti draws large letter shapes that the photograph does not have; it shows many small, dense tags in several colours. TGN is still level, where the photograph has it upright. On the bay return the lowest blind is pale and about half down in the photograph, grey and nearly up in the game.",
+  "PLAN: the open paved gap before _9 at street level remains; the photographs show the lower neighbour built against it. It does not fail this house.",
+  "PENDING: the height of _9 is not settled: 22.85 follows _8, while _9_v1 and _v2 read about 23.5. _9__3 looks through the inside of other bodies and proves nothing about this house."
+ ],
+ "mended": [
+  "Entrance moved to x 1.63-2.93, as measured.",
+  "Brick red and pink are gone from the front; slabs and undersides are brown.",
+  "Balcony recesses are dark, with pale glazing only on the fourth level from the top.",
+  "The two lower awnings hang steeply, to h 4.94 and 8.0.",
+  "The white strip and sliver between bay and balconies are covered by a dark metal post.",
+  "The second level of the bay has blue frames with small panes and no blind; blinds on the return now differ by level.",
+  "The blue spine shows a square tile grid from close by.",
+  "The step between the bay, 22.25-22.35, and the main wall, 22.85, is there.",
+  "Dark runoff streaks below the coping of _9; sign board raised to h 3.3, with a larger ÀPATS."
+ ],
+ "note": "Third and last review; not sent back again. Layout, openings, heights and form of _8 now agree with the photographs and the house is recognisable. It stays not approved for two plainly wrong colours: the lemon yellow awnings and the pink party wall broken into three colours. The remaining faults belong in the note of the house. Comparison and thirdE views are newer than the house and both fronts; hidden_doors.py finds no covered openings.",
+ "history": [
+  {
+   "ok": false,
+   "round": 2,
+   "faults": [
+    "c3235426CF5533E_8, bay spandrels, returns, balcony slabs and wall beside them, h 3.65-22.58: brick red to pink in all three comparisons and both street views; the photographs show warm orange ochre. In shade, third comparison, bay return: sRGB 142,107,79 in the photograph against 164,113,103 in the game. The balcony undersides are vivid orange, the photographs show dull brown; the underside of the bay is 109,96,90 against 175,132,106. Mend first, with tint_from_check.py on patches in the same light.",
+    "c3235426CF5533E_8, balconies x 4.8-9.06, all six levels: nearly white blinds behind clear, pale glass fill the recesses. The photographs show deep brown shade behind smoky blue panels; only the fourth level from the top has visible pale glazing. The round 1 request for smoky blue glass is not met: the rail tint changes only the frame.",
+    "c3235426CF5533E_8, second balcony from below: the awning stops at h 9.20; in _v0 and _v1 the yellow cloth hangs to about h 8.0, almost to the rail. The lowest awning also hangs steeply, close to the rail, in the photographs; the game spreads it out as a slope.",
+    "c3235426CF5533E_8, entrance: the opening is x 1.91-3.19 in the description; _v0, _v1 and _v2 solved with true_at.py put it at about x 1.63-2.93, so it stands some 0.27 m too far right, over the 0.2 m allowed.",
+    "c3235426CF5533E_8, right return of the bay, x 4.80: a bright white strip runs up beside every balcony and a white sliver shows under the joint of bay and first slab, in the first comparison and _8__0. The photographs have dark metal framing there. Find the cause and close the joint.",
+    "c3235426CF5533E_8, bay at the second level, h 7.74-9.79: the photographs show blue frames with small panes and no lowered blind, on the front and on the left return. The game has a grey blind and dark frames. On the return all six levels repeat the same short white blind; the photograph has grey blinds about half down on levels 3 to 5.",
+    "c3235426CF5533E_8, blue spine x 1.27-2.28: only upright joints are drawn, so it reads as ribbed sheet in _8__0 and _8__1 and flat blue in the comparisons. The small tile grid asked for in round 1 needs its horizontal joints too.",
+    "c3235426CF5533E_8, roof edges: solved in three views the spine ends at h 22.35 and the bay cornice at about 22.25, while the main wall reaches about 22.85 in all four views. The game ends everything at 22.58, so the step of about 0.5 m between bay and wall is lost.",
+    "Nice after that: _8 sign, TGN is small and upright beside a larger ÀPATS, with thinner outer words and more space between them; the board top is at about h 3.3, not 3.16. _8 shutter graffiti are denser and cover the full width. _9: the long dark runoff streaks below the coping are replaced by a faint band.",
+    "PLAN: _9__0, _9__1 and _9__2 show an open paved gap before _9 at street level, where the photographs show the lower neighbour built against it. It does not fail this house.",
+    "PENDING: the three _9 street views show only its lower wall, which the neighbour hides in reality. The exposed upper part is judged from the third comparison alone; its height is not settled, since _9_v1 and _v2 read about h 23.5 against 22.85 from _8."
+   ],
+   "mended": [
+    "The left return of the bay now has a window at each of the six levels.",
+    "The first front blind is pale beige with a white divider.",
+    "The entrance has a bronze frame, an upright division and a broad cross rail.",
+    "The travertine grain is upright and warmer.",
+    "TGN ÀPATS is orange between pale outer words."
+   ],
+   "note": "Fails round 2. The layout is recognisable and most of round 1 is mended, but the colour of the whole front, the white balcony recesses and the entrance position are plainly wrong. Comparison and street views are newer than the house and both fronts. No covered openings according to hidden_doors.py."
+  },
+  {
+   "ok": false,
+   "round": 1,
+   "faults": [
+    "_8 left projecting bay: the third check shows windows on the return at each level, beside the blue tiled corner. The game has a solid blue face. Restore the glazed return and make the narrow blue tile grid visible. The first front blind is pale beige with a white divider.",
+    "_8 x1.91–3.19: restore the recessed bronze framed entrance, vertical division and broad cross rail around h1 m. The single dark pane loses the door pattern. Turn the base travertine grain upright and lighten it toward warm honey.",
+    "_8 x4.64–8.67: restore the prominent orange TGN ÀPATS centre and smaller pale flanking words. The current uniform lettering drops TGN. Darken the balcony glass to smoky blue.",
+    "_9: the visible upper wall is plain with dark runoff at the coping. Both foot views face enclosed walls; use the third check for the exposed return. The low neighbour's openings do not belong on _9."
+   ]
+  }
+ ]
+}

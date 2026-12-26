@@ -1,0 +1,34 @@
+{
+ "ok": true,
+ "round": 3,
+ "faults": [
+  "NICE: _2 stone cladding: now flat and irregular, but the blocks are larger and the joints fainter than in the photograph, and it is lighter there (157,131,104 against 94,76,62 in shade above the shutters).",
+  "NICE: _2 bay centre: the glass blocks are opaque tiles, somewhat darker than in the photograph (168,153,126 against 206,189,159).",
+  "NICE: _2 x0-2.5, h3.91-6.7: the lowest left blind is brownish grey; the photograph has light beige.",
+  "NICE: _2 x3.83-5.22: La Piccola is in casual letters instead of the flowing script; menu dishes are schematic."
+ ],
+ "note": "Final review. Mended: closed white window with cross bar and curtains, no wall seen through it; warm glass-block grids with pale joints; irregular flat stone; varied menu strips; white border of the name board. Bay, openings and heights agree.",
+ "history": [
+  {
+   "ok": false,
+   "round": 1,
+   "faults": [
+    "_2 throughout: replace the small orange bricks with the pale irregular rectangular stone cladding visible beside the bay and around La Piccola. Restore the pink stone jamb beside the entrance.",
+    "_2 x0.67–5.16: both shutters read nearly navy; match the medium grey metal. Restore the black menu strips with stacked food pictures either side of the wide shutter. Keep the white-edged La Piccola board over the narrow shutter clear of the menu.",
+    "_2 bay centre: the two vertical glass-block strips read as dark iron ladders. Use pale translucent square grids with light joints. Restore the white cross frame on the first right window and the AC units on its return."
+   ]
+  },
+  {
+   "ok": false,
+   "round": 2,
+   "faults": [
+    "FIRST: _2 x about 4.3-5.7, h3.91-6.7, right front window of the lowest bay storey: one leaf is drawn open and the stone wall behind the bay shows through it. The photographs have a closed white window with a cross bar, two panes above and curtains. Close it and put a room or curtain behind.",
+    "FIRST: _2 bay centre, all four storeys: the glass-block strips read as blue-green panels with broken black dashes. The check picture measures about sRGB 206,189,159 in the photograph against 130,139,129 in the game. Use warm pale squares with light continuous joints, without blue panes or dark lines.",
+    "_2 whole wall: ashlar_rough gives large pillowed blocks in regular courses with dark joints. The photograph has flat stones of mixed sizes, fitted irregularly, with thin joints. This was asked for in round 1.",
+    "NICE: _2 x0.49-0.81 and x3.38-3.81: the menu strips repeat one round dish seven times each; the photograph has varied dishes, writing at the top and a large picture at the foot of the middle strip.",
+    "NICE: _2 x3.83-5.22: La Piccola lacks its flowing script and clear white border. The lowest left blind is beige, not white."
+   ],
+   "note": "Mended: grey shutters, menu strips, pink jamb, clear name board and both AC units. The stone sides were checked with true_at.py: 15.4 m on plate v0 is about 17.1 m at the wall plane, so their height is not a fault."
+  }
+ ]
+}

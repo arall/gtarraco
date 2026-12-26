@@ -1,0 +1,45 @@
+{
+ "ok": true,
+ "round": 2,
+ "by": "independent reviewer",
+ "faults": [
+  "NICE _2, door surrounds: a moulded hood stands over each door; the photographs have flat terracotta with blocks stepping out at head and foot",
+  "NICE _2, balcony slabs and surrounds: more orange than the brown terracotta of the photographs",
+  "NICE _2, right shop: the green scissor gate is too dark and thin against the black inside; clear green in the photograph",
+  "NICE _2, two red chairs on the upper left balcony and the dish on the roof are missing",
+  "NICE _2, to-let notice: the small line between heading and number, and the ends of the older name on the green board, are missing",
+  "NICE _2, downpipe: a short terracotta piece shows again below the grey foot",
+  "PLAN: Catastro gives the rear two storeys more; the house note explains why only a raised ridge is drawn. Nothing higher shows from the street"
+ ],
+ "mended": [
+  "Six separate balconies at the solved places, one bracket under the middle of each",
+  "Terracotta quoins at both ends; cream wall instead of orange",
+  "'Celtic House' with lines on the pink half; small tags without letters on the shutter",
+  "'EN LLOGUER 977 640 125' reads whole when seen aslant; dark shop behind the gate",
+  "Street door with glass, ironwork and paper; outdoor unit and aerial"
+ ],
+ "note": "Second review. Check and all street views are newer than the house and its fronts; hidden_doors.py finds no covered openings. Correction to round 1: a Catastro photograph was on the disk, in local/tmp0z0y6v_j, and is used here. Passed: all the faults that had to be mended are mended, and somebody in the street would recognise the house. Only niceties remain. The Catastro photograph confirms three doors a floor, separate balconies, quoins and flat surrounds.",
+ "history": [
+  {
+   "ok": false,
+   "round": 1,
+   "by": "independent reviewer",
+   "faults": [
+    "MUST _2, balconies: there are six separate ones, three on each floor, each before one door. Upper floor solved in two views: x 0.32-2.30, 2.91-5.05 and 5.38-7.51; the lower floor has the same places (right one from 5.52). The game joins two of them on each floor (0.20-4.83 and 2.93-7.60) and the front note, 'narrow and broad balconies change sides', is wrong",
+    "MUST _2, brackets: one stepped bracket under the middle of each balcony; the game has two scrolls near the ends",
+    "MUST _2, corners: terracotta quoins, long and short in turn, run up both ends of the upper floors and are missing",
+    "MUST _2, wall colour: orange in the game, pale cream in the photograph (check row 1, sunlit: photograph 217,196,174, game 192,160,127). Correct 234,213,182 with tint_from_check.py",
+    "MUST _2, left board: it reads 'Celtic House'; the game writes 'tic House'. The pink half has a heading and small lines of yellow text, now empty",
+    "MUST _2, left shutter: a huge yellow 'RUM' nearly fills it. Photograph: several small tags in yellow, red, lilac and white. Use small loops without letters",
+    "MUST _2, right board: letters of 'EN LLOGUER 977 640 125' break up when seen aslant (check row 1 and second street view), because three signs lie at the same out 0.12. Set them 0.01-0.02 apart",
+    "MUST _2, right shop: dark behind the green scissor gate; the game shows a bright white office, so the gate is hardly seen",
+    "NICE _2, door surrounds: flat terracotta with blocks that step out at head and foot; the game has a moulded hood over each door",
+    "NICE _2, street door: tall glass panes with ironwork over a solid foot, iron scrolls in the fanlight, papers on the glass; the game door is mostly plain wood",
+    "NICE _2, to-let notice: blue heading, dark grey number and a small line of text between; the green board shows at both sides with the ends of an older name",
+    "NICE _2, things that mark it: two red chairs on the upper left balcony, the outdoor unit on the lower left one, dish and aerial on the roof; the downpipe is terracotta above and grey below",
+    "PLAN: Catastro gives the rear part two storeys more than the street strip (part6, 6 against part2, 4); the game raises it 1.2 m only. Nothing higher shows from the street and the author read 13-14 m in the MDSN, so this alone does not fail the house"
+   ],
+   "note": "First review. Check and every roofwalk7 view are newer than the house and all its fronts; hidden_doors.py finds no covered openings. No Catastro photograph of this house is on the disk: its plan and storeys were used. A tree hides the middle; v1 and v3 show the right side, v0 and v2 the left. Three doors on a floor, both shops, cornice and height agree."
+  }
+ ]
+}

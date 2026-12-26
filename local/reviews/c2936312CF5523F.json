@@ -1,0 +1,44 @@
+{
+ "ok": true,
+ "round": 3,
+ "by": "independent reviewer",
+ "faults": [
+  "Minor: _1, x 0.58-2.88, top of the shutter threshold: still a strip of orange red render behind the new brown stone edge; worn brown stone in the photograph",
+  "Minor: _3, wall under the railing: dark, even crazy paving with a clean brick course; the photograph has worn render, rubble and brick mixed",
+  "Minor: _1, graffiti now in two rows of block letters, but its letters are not those of the photograph",
+  "Not seen: _4 has no panorama and _4__1 is almost all black; its grey render follows _3. The parapet of _1 (top 17.19) and the hidden left edges of the windows of _3 are estimates"
+ ],
+ "note": "Final review, passes. Mended since round 2: the floating rubble under the railing of _3 is gone, the wall now reaches the ground and the railing has plain upright bars.",
+ "history": [
+  {
+   "ok": false,
+   "round": 1,
+   "by": "independent reviewer",
+   "faults": [
+    "MUST _1, all ten rails: each `fence` stands on a block of pale rubble some 0.3-0.4 m high, seen in the check and both street views. The photographs have only slim black bars over a thin dark red sill. The description does not ask for the block, it comes with the fence: use plain iron rails of `balconies`, without spear tips",
+    "MUST _1, heights of the upper rows: heads solved in three views on the 1st and 5th floors (out about -0.13) lie at 5.04 and 16.10; the description has 5.21 and 16.53. The floors between, from single views with the same depth, come to about 7.8, 10.5 and 13.2 against 8.04, 10.87 and 13.70. Lower feet, rails, bands and piers likewise, then settle the top (now 17.64), which the plates crop",
+    "MUST _1, cheeks of the openings: red in the game in all recesses and in the shutter and door below. Photograph: cream upstairs, brown brick or render on the ground floor. Give each opening its `reveal`",
+    "MUST _3, x 2.1-4.27: the note calls the finish inferred, but plate v0 and check row 2 show this strip: weathered grey cream render (188,187,170 as seen), not red. Parts of windows show beside the neighbour's balconies, on the plate up to x 3.25: h 3.1-4.45, one with its foot near 5.95, a pale blind with its head near 9.8, one at h 14.5-15.7. Single oblique view, so positions are approximate; only x 0-2.1 is hidden",
+    "MUST _1, red render: dark crimson in the game, orange red in the photograph. The written 180,109,98 is close to what the plate gives (182,126,110 to 194,133,128), so correct it with `tint_from_check.py`",
+    "NICE _1, door x 4.49-5.55: brown frame, one broad rail at about h 1.0 and clear dark glass, number 55 and plates above; the game has many thin horizontal bars",
+    "NICE _1, blinds of the 2nd floor are brown, not white; the shutter below is brown grey, blue grey in the game",
+    "NICE _1, meter and cable boxes at both ends, about h 2.7-3.6, are missing, and the thick cable bundle runs under the first floor rails at about h 3.65; the game has cables at 6.32-6.45",
+    "NICE _1, right bay of the 3rd floor: dense climbing plants nearly up to the head; the planter hardly shows",
+    "Not seen: _4 has no panorama and its second street view is almost all black, so it confirms nothing. Its red finish is a guess; the grey render of _3 is the better one"
+   ]
+  },
+  {
+   "ok": false,
+   "round": 2,
+   "by": "independent reviewer",
+   "faults": [
+    "MUST _3, x 2.14-4.25, h about 1.4-1.8: a block of pale rubble hangs in the air under the railing, seen in the check, _3__0, _3__1 and _4__0. In plate v0 the railing stands on an old wall of rubble and brick that goes down to the ground. `fence` always draws rubble from 0.4 m below its h0, also with base 0 (src/fronts/ground.js). Replace it by plain bars, or a balcony rail, and draw the wall below it to the ground",
+    "NICE _3, same railing: plain upright bars in the photograph; the game has spear tips and scrolls",
+    "NICE _1, x 0.58-2.88, h 0-0.1: the threshold of the shutter is a strip of orange red render; the photograph has worn brown stone",
+    "NICE _1, graffiti: large block letters in two rows in the photograph, one thin scribble in the game",
+    "Not seen: _4 has no panorama, and _4__1 is again almost all black; its grey render follows _3. The parapet of _1 (top 17.19) is cropped in the plates and stays an estimate"
+   ],
+   "note": "One fault keeps it back: the floating rubble under the railing of _3. Mended since round 1: slim rails, heights of the upper rows, cheeks, orange red of the bands (check, same patch: photograph 146,80,59, game 160,74,56), grey render and windows of _3, door, boxes, cables and plants."
+  }
+ ]
+}

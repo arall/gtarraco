@@ -1,0 +1,34 @@
+{
+ "ok": true,
+ "round": 2,
+ "by": "independent reviewer",
+ "faults": [
+  "NICE _6, surrounds and cornice: more orange and saturated than the ochre of the photograph; correct with tint_from_check.py",
+  "NICE _6, sign over the canopy: EAT & DRINK runs from edge to edge of the board and is too large; in the photograph it leaves a wide margin on both sides",
+  "NICE _6, projecting sign: LA PATRONA is gold in the photograph, white in the game; seen from the left its face turns pale blue and the words are hard to read",
+  "NICE _6, tiles of the canopy: bright red brown in the game, dark brown in the photograph",
+  "NICE _6, door: the inner door shows a wide lozenge grille over a window; the photograph has a fine all-over pattern",
+  "NICE _6, ground floor: the pale mottling of the green stone is still missing",
+  "Not seen: the roof edge (top 12.92) is cropped in the plates and stays an estimate"
+ ],
+ "note": "Passes. Mended since round 1: tiled canopy, ochre render on frames and cheeks, open white door with its dark red light, projecting sign, heights of the upper windows, number and notices.",
+ "history": [
+  {
+   "ok": false,
+   "round": 1,
+   "by": "independent reviewer",
+   "faults": [
+    "MUST _6, x 0.34-4.71, h 2.87-3.06: the photographs show a small canopy of curved clay tiles with a scalloped edge under a white ledge; the game has a flat dark awning with pale metal brackets. Use `eaves_tile`",
+    "MUST _6, all six window surrounds: smooth ochre render, also on the deep cheeks; the game has pinkish grey travertine with a grain like wood. As seen the frame is 149,110,72 beside a wall of 149,129,101. Set surround and `reveal` in ochre stucco; the cornice at h 6.2-6.7 is ochre too",
+    "MUST _6, door x 3.74-4.59: a white panelled leaf stands open before a patterned inner door, with a dark red light above; the game has a scissor grille before a bright white room",
+    "MUST _6, left end, about h 3.3-4.6: the projecting sign LA PATRONA / EAT & DRINK / BRASERIA is missing: black faces, pale case, square to the street. Plain in v0, v2, v3 and the check",
+    "MUST _6, upper windows: outer heads of the surrounds solved in three views lie at 8.77 (2nd floor) and 11.92 (3rd floor); the description gives 8.57 and 11.58. Raise them about 0.2 and 0.35 m, and solve their feet and the roof edge in the same way",
+    "NICE _6, ground floor: dark green stone with pale mottling and clear horizontal grooves; the game is nearly plain blue black granite",
+    "NICE _6, sign: LA PATRONA is small and dull gold, EAT & DRINK larger and white; the game has both alike in cream. The ends of the board are blue",
+    "NICE _6, house number 53: dark tile with pale figures, white in the game; the red and green notices on the left pier are missing",
+    "NICE _6: thin horizontal joints in the render and the dark run stains under the roof edge are missing",
+    "Sources: the Catastro photograph of this house agrees on ochre frames, tiled canopy and number of openings. That of number 51 shows this house green and under works, an earlier state: do not take colours from it"
+   ]
+  }
+ ]
+}

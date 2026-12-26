@@ -1,0 +1,32 @@
+{
+ "ok": false,
+ "round": 3,
+ "faults": [
+  "c3235402CF5533E_0, first floor balcony x 0.42-11.53: the rail is unchanged since round 2. Uprights still stand about 0.5 m apart and it reads almost empty in the comparison and both street views; the photograph has a dense belly rail along the whole front. Possible CODE cause, not tested: the thinning of long belly rails in src/fronts/openings.js.",
+  "Minor: surrounds, slabs and cornices are now salmon, still somewhat pinker and more saturated than the photograph.",
+  "Minor: the granite of the piers is redder than the grey brown speckled stone; the upper right balcony doors have brown frames instead of white."
+ ],
+ "note": "Final review, not returned again. Fails only for the sparse first floor rail, which crosses almost the whole front. Mended: salmon tint, smooth granite piers, pale render beside the entrance, Natur House lettering and leaf marks, Atmosfera board.",
+ "history": [
+  {
+   "ok": false,
+   "round": 1,
+   "faults": [
+    "c3235402CF5533E_0, x 0.22–4.63 and 7.05–11.19 m: both closed shops are brightly lit behind their grilles. Darken the interiors and restore the dark green framing behind the Natur House mesh.",
+    "c3235402CF5533E_0, x 5.31–6.52 m: the entrance reads as a panelled wooden double door. Restore the narrow metal uprights over dark glass and the low crossbar visible under the fanlight.",
+    "c3235402CF5533E_0, left two bays: carry the pale striped blinds forward over the belly rails, especially on the first balcony."
+   ]
+  },
+  {
+   "ok": false,
+   "round": 2,
+   "faults": [
+    "c3235402CF5533E_0, surrounds, balcony slabs and cornices [210,146,118]: brick red in the comparison and both street views; the photograph has pale peach salmon. Correct with tint_from_check.py on patches in the same light.",
+    "c3235402CF5533E_0, first floor balcony x 0.42-11.53: uprights stand about 0.5 m apart, so the rail reads almost empty. The photograph has a dense belly rail, as on the two balconies above. Possible CODE cause: the thinning of long belly rails in src/fronts/openings.js; splitting the rail may avoid it.",
+    "c3235402CF5533E_0, below h 1.48: pale ashlar blocks with joints on every pier. The photograph has smooth speckled granite to the pavement on the shop piers, and plain pale render only beside the entrance.",
+    "Nice after that: Natur House lettering is thin and small and its leaf marks are round rosettes; the Atmosfera board is too dark a crimson; the upper balcony doors at right have white frames."
+   ],
+   "note": "Mended: dark shop interiors, green framing, glazed metal entrance and blinds over the rails."
+  }
+ ]
+}

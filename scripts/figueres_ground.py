@@ -1,4 +1,4 @@
-"""Run python scripts/figueres_ground.py after Roma, Imperial, Rovira and Rambla Vella.
+"""Run python scripts/figueres_ground.py after Roma, Imperial, Rovira, Rambla Vella and Cristina.
 
 Estanislau Figueres, west to east. ICGC 5 cm ortho, with ground projections
 of 7344463, 7344452, 7400156, 7344149, 7344137, 7396711, 7344424 and
@@ -6,10 +6,10 @@ of 7344463, 7344452, 7400156, 7344149, 7344137, 7396711, 7344424 and
 """
 import json
 
-from shapely.geometry import Polygon
-from shapely.ops import unary_union
+from shapely.geometry import LineString, Point, Polygon
+from shapely.ops import substring, unary_union
 
-from ground_plan import Marks, Plan, Street, houses, polygons
+from ground_plan import Marks, Plan, Street, houses, polygons, rings
 
 
 F = Street((-700, -300), (-140, -123))
@@ -19,6 +19,74 @@ SECTIONS = [(5, -5, 2.1), (16, -4.1, 2.1), (50, -3.55, 2.15),
             (325, -3.2, 2.75), (371, -3.15, 2.85), (425, -3, 2.95),
             (461, -4.45, 4.25), (487, -4.55, 4.3), (526, -4.7, 4.6),
             (571, -5.3, 4.45), (590, -5.65, 4.25)]
+
+
+def match_granite(data, kerb, granite):
+    # Cristina starts at full terrain height. Figueres is already sunk.
+    # Each run has one height; split on straights so bends retain their mitres.
+    line = LineString(kerb['p'])
+    cuts = [0, .23, .48, .70, .97, 1.21, 1.43, 1.70, 1.94,
+            2.14, 2.37, 2.62, 2.84, 3.09, 3.35, line.length]
+    runs = []
+    for i, (a, b) in enumerate(zip(cuts, cuts[1:])):
+        points = [[round(x, 4), round(z, 4)] for x, z in substring(line, a, b).coords]
+        h = round(data['sunk'] + granite['h'] * (1 - i / (len(cuts) - 2)), 3)
+        runs.append(dict(kerb, h=h, p=points))
+    runs[0].update(k=granite['k'], w=granite['w'])
+    index = data['kerbs'].index(kerb)
+    data['kerbs'][index:index + 1] = runs
+
+
+def join_cristina(data):
+    """Keep the surveyed house line and replace only the west return."""
+    with open('public/city/cristina.json') as f:
+        neighbour = json.load(f)
+    C = Street(neighbour['axis'][:2], neighbour['axis'][2:])
+    granite = next(k for k in neighbour['kerbs'] if Point(k['p'][-1]).distance(Point(C.at(0, -4.7))) < .05)
+    tip = granite['p'][-1]
+    side = Street(tip, granite['p'][-2])
+    # Cristina fades in over the first 2.6 m. Leave a backing there, up
+    # to the inner face of its granite, but no second kerb beneath it.
+    fade = neighbour['blend'] - .6
+    def shape(p):
+        return Polygon(p[0], p[1:]).buffer(0)
+
+    west = C.rect(fade, -8, 21, -4.5)
+    cut = unary_union([shape(p) for p in neighbour['outline']]) & west
+    for key in ('outline', 'clear'):
+        data[key] = [r for p in data[key] for r in
+                     ([rings(g) for g in polygons(shape(p) - cut)] if shape(p).intersects(cut) else [p])]
+
+    kerb = next(k for k in data['kerbs'] if LineString(k['p']).distance(Point(-272.27, -176.05)) < .1)
+    pts = kerb['p']
+    i = next(i for i, v in enumerate(pts) if Point(v).distance(Point(-287.66, -173.09)) < .1)
+    turn = [tip, side.at(-.35, 0), (-280.68, -169.19), (-281.27, -169.10),
+            (-281.94, -169.18), (-282.61, -169.48), (-283.35, -170.03),
+            (-284.57, -171.34), (-285.61, -172.18), (-286.58, -172.71)]
+    kerb['p'] = [[round(float(v), 3) for v in q] for q in turn] + pts[i:]
+    edge = LineString(kerb['p'][:len(turn) + 1])
+    stone = edge.buffer(kerb['w'], single_sided=True, join_style='mitre')
+    # Continue the inner edge under the fading slabs. Keep the centre of
+    # the junction and all the paint on the opposite side unchanged.
+    backing = side.rect(0, -granite['w'], fade + .1, 0)
+    apron = side.rect(0, 0, fade + .1, .2)
+    walk = Polygon([*turn, pts[i], (-283, -172.9), (-279.6, -172.9),
+                    side.at(3.2, -1.6), side.at(3.2, 0)])
+    assert walk.is_valid
+    for key in ('areas', 'plain'):
+        updated = []
+        for area in data[key]:
+            p = shape(area['p'])
+            if area['k'] == 'panot' and p.contains(Point(-281.5, -172)):
+                p = (p | walk) - cut - backing - stone
+            elif area['k'] == 'road' and p.contains(Point(-280, -169)):
+                p = (p | apron) - cut - walk - backing - stone
+            else:
+                updated.append(area)
+                continue
+            updated.extend(dict(area, p=rings(q)) for q in polygons(p) if q.area > .05)
+        data[key] = updated
+    match_granite(data, kerb, granite)
 
 
 def build():
@@ -52,6 +120,12 @@ def build():
     free = free.difference(houses().buffer(-.7, join_style='mitre'))
     outline = unary_union([p for p in polygons(free) if p.area > 4])
     carriageway = unary_union(roads)
+    # The west kerb turns around the short chamfer at Reina Maria Cristina.
+    # Keep both the junction flare and the through lane off the shop fronts.
+    corner = F.poly([(430, -3.28), (438.5, -3.15), (439.4, -3.28),
+                     (440.35, -3.64), (441.35, -4.21), (442.14, -4.89),
+                     (442.78, -5.72), (445.2, -10.72), (445, -12), (430, -12)])
+    carriageway = carriageway.difference(corner)
     road = outline.intersection(carriageway)
     walks = outline.difference(carriageway).buffer(-.003).buffer(.003)
     plan = Plan(outline)
@@ -80,6 +154,11 @@ def build():
     plan.iron('drain', F, [(270, -2.88, .75, .32), (270, 2.31, .75, .32)], 0)
     plan.write('public/city/figueres.json', F, ends, sunk=TOP,
                note='Estimated kerbs through deep shade, walk pattern and heights, corner radii and lane paint under cars. Existing paving retained at Imperial, Rovira and Rambla Vella.')
+    with open('public/city/figueres.json') as f:
+        data = json.load(f)
+    join_cristina(data)
+    with open('public/city/figueres.json', 'w') as f:
+        json.dump(data, f, separators=(',', ':'))
 
 
 if __name__ == '__main__':

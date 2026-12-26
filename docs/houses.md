@@ -65,6 +65,7 @@ A step of less than 0.8 m between two described walls needs no description: it t
 `node scripts/house_check.mjs <house>` writes `local/checks/<house>.jpg`: photograph left, game right, from the same spot
 with the same lens: the three longest walls and one of every other side. Look at short walls with `scripts/front_shot.mjs <wall>`.
 Trees and street furniture are missing in the game half on purpose.
+Each comparison waits up to 90 seconds for the selected wall's detailed front and its fade. If it never loads, the comparison fails.
 Use `python3 scripts/house_views.py --plan HOUSE ...` to list the required originals before rendering. Selection is independent of the disk cache. Restore only the missing files to `local/full/`. The checker archives previous comparisons under `local/checks/.previous-*`, publishes each complete JPEG atomically and returns an error on missing originals or absent sight lines. A house without a panorama cannot pass the comparison. A review needs a comparison and both street views newer than the house and every front.
 
 **Then in the whole game.** A picture of a wall alone shows neither the `bodies` of the house nor the pavement, and faults between them were approved that way. For every wall on a

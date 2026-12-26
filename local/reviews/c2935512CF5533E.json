@@ -1,0 +1,51 @@
+{
+ "ok": true,
+ "round": 3,
+ "by": "independent reviewer",
+ "faults": [
+  "NICE: courtyard and low closure restored. Thin blue seam at _7, pale court glazing and dashed joints on _15, plain blue-grey mosaic on _8. Window fragment on _5 of uncertain ownership."
+ ],
+ "history": [
+  {
+   "ok": false,
+   "round": 1,
+   "by": "independent reviewer",
+   "faults": [
+    "MUST _8 and _7, roof railings: three beams of pale rubble with spikes float in the air before the house (check rows 0, 1 and 3, also in the views of the neighbours). The `fence` has no `out` and its default is 2 m from the wall. Put them on the roof edge, without a visible rubble foot or spear tips",
+    "MUST _15, x 0-3.22 above h 4.2: this is an open court, not a flush white wall. The Catastro has one storey there (part1, 9.3 m2), and the plates show windows and sills aslant, on the side wall of the court. Now a flat white strip has five barred windows facing the street. Set the wall back, put the windows on the side wall and leave in front only the low cladding with planter and awning. The 21.2 body must not cover the court",
+    "MUST between _7 and _15: the game leaves a deep gap down to the ground with bare grey walls. In check row 3 the white base and the cladding up to about h 4.2 run on without a break; only above is it open. Close the low part",
+    "MUST _15, top 21.2: too low. In plates v0 and v1 the cladding goes on past a joint at h 23.0 up to the crop at about 23.6; the game shows bare beige bodies above 21.2. Solve the top from a photograph that is not cropped and clad up to it",
+    "MUST _8, centre windows, all twelve: grey bars cover them. Photograph: no such bars, but two broad lights with a post between them, blinds let down differently in each half and boxes of blinds outside",
+    "MUST _7 and _15, joints of the cladding: about 2.4-2.5 m apart for most of the height (on _15 near 5.45, 7.9, 10.4, 12.85, 15.3, 17.75, 20.25, 23.0); the description has 2.54 throughout, so the upper ones are up to 0.55 m too high",
+    "MUST _7 and _15, colour of the cladding: blue grey in the game (126,131,136), warm grey in the photograph (128,127,125). tint_from_check.py gives about 194,184,169 without a reference. The ribs every 0.19 m also shimmer; the real ones are much finer",
+    "MUST _8, cream parts x 0-3.14 and 10.15-14.16: orange yellow in the game, pale grey cream in the photograph",
+    "MUST _8, base h 0-3.02: dark brown veined blocks laid flat. Photograph: beige grey stone with fine upright streaks and no strong level joints",
+    "MUST _8, entrance x 6.08-7.99: glaring white frame and pale glass in the game. Photograph: grey metal frame, dark glass, narrow side lights and a dark panel with 58 above",
+    "NICE _8, BARBER MOHA: the board is almost black with grey white letters, a round badge between the words and one more sign after MOHA; the lowest metre of its shutter is closed sheet, with mesh only above",
+    "NICE _8, TOP MOVIL: the red strip below carries small lettering ('Venta de moviles', 'Casa de envios'), with pictures at both ends of the board; the orange signs beside the shop and at the corner are missing",
+    "NICE _8, balcony doors: reddish brown louvred shutters in the photograph, plain roller blinds in the game",
+    "NICE _7, foot near the street: the red and white painted corner is missing. The boundary wall with graffiti and the red gate are apart from the house",
+    "NICE _0 and _5, not confirmed: their plates seem to show cladding of another plane (joints of _0 fall about 3 m across the wall, those of _5 lie 3 m apart instead of 2.45). They prove neither the metal finish nor the 21.2 top; say so in the note",
+    "NICE roof: the inner court of the Catastro (part2, 8.1 m2, centre -538.1,-234.3) is covered; not seen from the street. The stepped upper roofs agree in kind with the Catastro, but shade in the orthophoto leaves their edges uncertain"
+   ]
+  },
+  {
+   "ok": false,
+   "round": 2,
+   "by": "independent reviewer",
+   "faults": [
+    "MUST _15, side court: its windows cannot be seen; check rows 2 and 3 show a blank beige slab beside the planter where the photographs have a column of windows. The bodies were cut at the wrong end: the court of the Catastro lies at x 0-3.28 of _15 (from -549.07,-239.36), but the bodies of 17.31, 21.2 and 24.1 leave out x 7.1-10.3 and still fill the court (the 21.2 one covers all 9.3 m2) in front of the windows of `upper`. Mirror the cut along the wall",
+    "MUST _15, x 7.1-10.3: by the same error only the 4.2 body stands behind the cladding there, although the front goes up to 24.1. The mirrored cut mends this too",
+    "MUST between _7 and _15: the gap still goes down to the pavement, with bare walls, in both street views of _0, _5 and _15. The 4.2 closure is in the house file but does not show; its ring lies outside the outline of the house. If a body cannot stand there, draw the low front as an `upper` or a wall of _7 or _15, or report it as PLAN:",
+    "NICE, street view _5__1: a scrap of pale window and two sills sticks out of the blank beige wall at the left. It may be one of the hidden court windows, or belong to the neighbour: look again after the court has been moved",
+    "NICE _15, left cheek of the court: glaring bluish white in the game, warm white render in the photographs",
+    "NICE _7 and _15: the fine upright ribs and joints of the cladding are gone, so it reads as smooth sheet; upright joints about every 0.8 m would be enough",
+    "NICE _15, planter: a clipped hedge under a thin board; the photographs show pots with loose plants under a sloping brown awning as wide as the court",
+    "NICE _8, centre: the mosaic reads as plain blue grey; the photographs show a speckled neutral grey, with thin dark lines at the floors",
+    "NICE _8, balcony slabs: undersides butter yellow, pale cream in the photographs",
+    "Not seen: top of _15 above 23.5, finish and top of _0 and _5"
+   ],
+   "note": "The street front _8 is good now; the side court keeps it back. Mended: roof railings, centre windows, colour and joints of the cladding, cream parts, stone base, entrance, both shop signs, painted corner, top of _15 carried up to 24.1 (estimate)."
+  }
+ ]
+}

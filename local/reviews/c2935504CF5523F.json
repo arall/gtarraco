@@ -1,0 +1,65 @@
+{
+  "ok": true,
+  "round": 3,
+  "faults": [
+    "Secondary, _2 top, x 0-0.66: the crest now ends at 25.5, but still stands as a small block above the lower wall behind it (check row 3). In the photograph the high part goes on to the left without a gap, up to about 27.8 at x 0-0.65. The note of _2 says that the height of the adjoining roof is uncertain.",
+    "Secondary, _4 facets: now a little too pink; the photograph is a paler pink-cream. The red curtains are missing.",
+    "Secondary, _1 render h 5.19-17.22: rather orange and clean. Check row 0, pier right of the left loggia: photograph 202,174,155, partly bleached by the sun, game 168,135,109. The dark stains of the photograph are faint.",
+    "Secondary, _1 loggias: the backs are blank wall, without the balcony doors and blinds of the photograph; the screens between the flats are grey piers instead of thin translucent panels.",
+    "Secondary, _1 ground floor: the copy shop is light behind its gate, dark in the photograph. The concrete is an even red-brown, without the paler pillars. RISR has thinner letters than the photograph, with a red outline instead of black. The garages are slightly yellow.",
+    "PLAN: the low yard wall with graffiti beyond _2 is still missing; the game has open pavement there. It does not by itself fail the house."
+  ],
+  "mended": [
+    "_1: the copy shop sign is blue, with pale blue COPISTERIA and the yellow round emblem.",
+    "_1: the mezzanine has opaque dark brown gridded panels with one narrow window a bay; check row 0: photograph 85,71,67, game 65,54,51.",
+    "_1: the render is lighter and goes on over the edge of the overhang.",
+    "_2: the spike up to 27.8 is gone, and the unread tags are loops without letters.",
+    "_1: the shutter is grey, with RISR in green, blue and yellow; more and more varied posters.",
+    "_4: the red awning is there; Randstad has its small cards on the poster; SYNLAB has its pale entrance and the blue flowers."
+  ],
+  "note": "Last review: approved, not sent back again. All five main faults of round 2 are mended, the first of _2 only in part. The zigzag, windows, balconies and shops of the Rambla front agree with the photograph. What remains is secondary or belongs to the plan, and should be in the note of the house. hidden_doors.py finds no covered opening. Seen: the check and the six street views in local/zigzag3, all newer than the descriptions.",
+  "history": [
+    {
+      "ok": false,
+      "round": 1,
+      "faults": [
+        "_4, x 11.57-19.74, all storeys: the zigzag is described the wrong way round. In all four views every facet that comes forward to the right is the solid panel, and every facet that goes back to the right has the glass or balcony. This is right up to x 11.57. From there `sides` 9, 11 and 13 (goes back, should be open) have the small openings, and 10, 12 and 14 (comes forward, should be solid) have the full windows and rails. Shift the pattern by one facet, so that bays 5 to 7 follow bays 1 to 4. This also removes the wide blank strip near the middle.",
+        "_4, right end, side 15 (x 19.74-20.50): blank. v3 shows a full column there: window on the first floor (h 6-9), balcony on the next, and so on alternating.",
+        "_4, cut-outs over the low solid panels: they must be on the same storey as the balcony to the right of the panel. Side 2 is cut at h 10.16, 16.14 and 22.12 but its balcony (side 3) is at 6.19, 12.17, 18.15 and 24.13: use 7.17, 13.15, 19.13 and 25.11. Side 6 is the reverse: its balcony (side 7) is at 9.18, 15.16 and 21.14.",
+        "_4 and _1, every balcony: a band of rubble stone about 0.5 m high stands under each rail, on both streets, and the rails have spear tips and scrolls. The photographs have straight plain bars and a smooth thin slab edge: red-brown on _4, stucco on _1. The band is the footing that the `fence` extra always draws; use plain balcony rails.",
+        "_2, silhouette: drawn as three level steps at 24, 21.2 and 18.8. In v0, corrected with true_at.py for the wall plane, the edge slopes: about 27.8 at x 0-0.65, a drop to 25.5, down to 24.05 at x 2.8, a drop and down to 21.1 at x 5.05, a drop and down to 18.75 at x 6.7. The top step is missing.",
+        "_2, x 0.14-6.91, h 0.28-2.36: ERUMRO is invented, in thin lines over the whole wall. The photograph has GUST in fat outlined letters at x about 3.3-4.9, a dark filled piece at 1.1-2.9 and small tags at the left. Write GUST and draw the unread ones as loops.",
+        "House, party wall beyond _2 (edge 3): grey-pink, where the photograph shows the same cream panels running on. Give the bodies `side` about 226,214,179.",
+        "_1, ground floor: the shop at x 12.46-15.92 is a bright glazed office; the photograph has brown paper behind every pane, many coloured posters at the left and two or three at the right. The two garages are white, not grey. The graffiti at x 8.56-11.97 reads like RISR in yellow-green and blue on red, not UMR in green and ochre.",
+        "_1, mezzanine h 3.35-4.84: six bands of dark glass with a white blind box. The photograph has brown walls of small glass blocks with one narrow window in each bay, louvres in the first, and brown pillars between them.",
+        "_1, stucco above h 5.19: grey-beige and clean; the photograph is rough ochre-brown render with dark weathering. tile_mosaic is not the material.",
+        "Secondary: _1 the loggias have blank backs without doors, and the full-height screen between two flats is only a post; COPISTERIA lacks the yellow 'a tres' emblem and is lighter blue. _4 the large red awnings at x about 10.3-13, h 16-18 are only thin edges and the red curtains are missing; SYNLAB is drawn as a white office and a chemist's shop with shelves, neither of which is in the photograph; the Randstad poster lacks its white cards; the street door is an open wooden one in a deep porch.",
+        "PLAN: the low yard wall with the graffiti goes on along the street beyond _2 in the photograph; the game has open pavement there. It does not by itself fail this house."
+      ],
+      "note": "Roof edges of _1 (17.2) and _4 (28.5-28.8), the peaks of the zigzag, the overhang and the grid of windows of _1 agree with true_at.py. hidden_doors.py finds no covered opening. The Catastro photograph shows only the left end of _1 and the yard wall. Seen: the check of 26 Dec, all street views in local/validwest4, the plates and the Catastro photograph."
+    },
+    {
+      "ok": false,
+      "round": 2,
+      "faults": [
+        "_1, copy shop sign x 16.36-20.22, h 2.32-2.88: worse than before. It is now a white board with pale grey COPISTERIA and only a thin blue edge; the photograph has a blue board with pale blue letters and a yellow round emblem. The two text signs have no `board: null`, so each draws its own white board over the blue one.",
+        "_2, top of the silhouette, x 0-0.65, h 25.5-27.8: a narrow spike stands alone against the sky (check row 3), because the wall beyond x 0 is some metres lower. In the photograph the high part goes on to the left behind it without a gap. Raise the body along edge 3 to meet it; if its height cannot be read, end the gable at 25.5 rather than leave the spike.",
+        "_1, mezzanine h 3.35-4.84: the glass blocks are clear panes with bright white curtains and lit rooms behind. The photograph has dull brown glass blocks with small square joints, nearly as dark as the wall. This row is plainly wrong from the street. Use an opaque dark brown gridded surface; the narrow windows and the louvres are right.",
+        "_1, h 5.19-17.22: the render is now too dark and evenly brown. Check row 0, pier right of the left loggia: photograph 202,174,155, game 123,99,77. The photograph is partly bleached by the sun, so do not take over the whole difference, but it is pale ochre with dark stains. The edge of the overhang is a clean beige strip; it should be the same render.",
+        "_2, x 0.09-2.90: the unread tags come out as letters (UMFE, UMR). `tag` without text invents signs; use graffiti without `style`, which draws loops.",
+        "Secondary, _1: the concrete below h 3.2 is grey; the photograph is brown. The graffiti has thin upright letters of one colour each on a red shutter; the photograph has fat letters, green above, blue in the middle and yellow below, on a grey shutter with red round them. The posters are few and all alike. The loggia screens are white posts instead of full-height panels.",
+        "Secondary, _4: the red awnings at h 16-18 are thin edges and the red curtains are missing. The facets are more orange than the pale pink-cream of the photograph. The Randstad cards are large blank sheets beside the poster instead of small ones on it. SYNLAB lacks its white entrance and the blue flowers on the right pane.",
+        "PLAN: the low yard wall with graffiti beyond _2 is still missing. It does not by itself fail the house."
+      ],
+      "mended": [
+        "_4 zigzag: solid and open facets now follow the photograph over all seven bays, and windows and balconies alternate correctly.",
+        "_4: the cut-outs are on the storey of their balcony, and the right end has its column.",
+        "The rubble bands and spear tips are gone from both streets; plain rails and smooth slab edges.",
+        "_2: sloping steps from 25.5 down to 18.7, and GUST. The party wall beyond has the cream colour.",
+        "_1: white garages, brown paper with posters, louvres and narrow windows on the mezzanine.",
+        "_4: SYNLAB is dark and the street door is an open wooden one in a porch."
+      ],
+      "note": "Sent back for the second and last time. The Rambla front is right; the faults to mend are the copy shop sign, the spike, the mezzanine, the render and the invented letters. hidden_doors.py finds no covered opening. Seen: the check and the street views in local/zigzag2, all newer than the descriptions."
+    }
+  ]
+}

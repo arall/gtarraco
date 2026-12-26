@@ -1,0 +1,56 @@
+{
+ "ok": false,
+ "round": 3,
+ "by": "independent reviewer",
+ "faults": [
+  "MUST _4: centre of wide terraces above first reaches 1.96 m instead of 1.08. Divider overlaps next slab profile sample.",
+  "NICE: uneven Denova lettering and irregular glass block joints. Service core location approximate."
+ ],
+ "history": [
+  {
+   "ok": false,
+   "round": 1,
+   "by": "independent reviewer",
+   "faults": [
+    "MUST _1 and _4, every storey: the slab edges stand out twice. slab_edge `out` counts from the face of the band behind it, so 1.065 on _1 and 1.08 on _4 gives a shelf about 1 m beyond the bay, 2.1 m from the wall. In the plates the white edge is nearly flush with the mosaic. Give the edges over projecting bands about 0.06-0.08 and keep the full reach only in front of the terraces. This changes the whole house: beige shelves hide the green mosaic from the street. The crowns (1.10 and 1.38) have the same fault.",
+    "MUST _1, h about 2.2-4.0: a whole row of large glass-block openings is missing. Solved: x 4.39-8.14 and x 13.12-16.76, heads 3.94-4.02; one more at the left end and one at the right end, from about x 17. They hold barred casements, louvres and a dark panel. The game shows blank wall there.",
+    "MUST _1, door 66: x 10.01-11.11, head 1.98 (four views, rest 0.02); described 9.78-10.68, head 2.30. The number 66 above it and the row of three small openings (barred, white casement, louvre) at about h 3 are missing.",
+    "MUST _1, recess, all storeys: the louvre is x 13.82-14.76, head 9.38 on the first storey; described 13.40-15.12, head 8.85, almost twice as wide. A small window right beside it, x about 14.93-15.78, head about 9.1, is missing on every storey.",
+    "MUST _1, recess window: its right side is x 11.28 (rest 0.06), described 11.97: about 0.7 m too far right. The left side is covered by an air conditioner in some views.",
+    "MUST _1, mezzanine: the two bays under the left wing are glass blocks with a small casement; ordinary aluminium windows begin at x 8.74, head about 6.6. The game has six equal dark ribbons with head 5.73.",
+    "MUST _1, recess top x 8.42-16.88: the pale crown reads h 50.0-51.7 in all three views tried (v0, v2, v3), about 2.7 m over the described 49. In the game recess and wings end level. Give the recess its own section and body height.",
+    "MUST _4, portal 125, x 8.82-12.61: a deep dark porch with an orange-brown wooden panel in its left half, a rail and two steps. The game has clear glazing before a bright white office.",
+    "MUST _4, tobacconist: open front with a raised folding grille, pale side leaves and wood within; the game has a black blind box. The board is bright red with large yellow letters and a logo; the game's is dull maroon.",
+    "MUST _4, estate agent x 4.52-8.35: 'mat' is only the end of the name after an m-shaped logo (it looks like 'flomat' or 'flumat'). Read it in the originals or leave the text out.",
+    "NICE _4: Denova has a white logo with a red dot, two red letters and property cards in the window. Central Café is in serif letters, with a white blind and a bar counter.",
+    "NICE _1: at least five air conditioners under the mezzanine windows, the thick cable bundle at the right wing and the pale graffiti band at about h 1.7 are missing.",
+    "NICE colour, _1: shaded base is [89,88,85] in the photograph and [66,73,76] in the game: too dark and too blue.",
+    "PLAN: allowing for the displacement of the aerial view, the light roof of the service core belongs about 2 m nearer the rear street than its body. The estimate is good to about 1 m."
+   ],
+   "note": "First review. The avenue has the right storeys, window columns and terrace width, and shop boards are in the right order. The service street needs its ground floor and recess read again, and the slab edges mended first. Check and all street views are newer than the descriptions; hidden_doors.py finds no covered openings. No separate Catastro photograph of this house is on the disk; only its parcel outline and data could be used."
+  },
+  {
+   "ok": false,
+   "round": 2,
+   "by": "independent reviewer",
+   "faults": [
+    "MUST _4, wide terraces x 4.70-13.36, every storey: floor and rail stand 1.90 m from the wall instead of 1.02, like loose white trays in front of the bays. The photographs have them flush. Cause: the thin divider band at x 9.03 (`out` 0.88) begins exactly at the terrace level `h`, and a balcony takes its wall face at its middle, so 0.88 is added. Start each divider about 0.02 above the terrace floor, or move it off the exact middle. The narrow terraces are right.",
+    "MUST _4, roof edge: the pale crown lies below a strip of green mosaic, and the edge steps up and down with beige blocks over the terraces. The photographs have one straight pale edge at the very top. Let the crown end at the section top along the whole front.",
+    "NICE _4, porch 125: the panel in the left half is a bright orange-brown in the photograph and almost black in the game.",
+    "NICE _4, agencies: dark glass with cards in the photograph; brightly lit white offices in the game. Denova's logo is a pair of rounded strokes with a red dot, not the letter m of the shop beside it.",
+    "NICE _4: Central Café is written in serif letters.",
+    "NICE _1, glass blocks: small even blocks in the photograph; larger panes of uneven tint in the game.",
+    "PLAN: position of the service core still good only to about 1 m."
+   ],
+   "mended": [
+    "The slab edges are flush over the bays on both walls.",
+    "_1: the row of glass-block openings, door 66 with its number, the three small openings, louvres with their small windows, mezzanine, air conditioners, cables and pale band are there and in place.",
+    "_1: recess window at x 9.79-11.28 and recess raised to 51.12 with its own body.",
+    "_4: dark porch at 125 with rail and steps, open tobacconist with folded grille and bright red board, Denova with red letters and cards, blind at the cafe.",
+    "The unreadable agency name is left out and said in the note.",
+    "Colours, _1: base [83,83,83] against [89,88,85], mosaic [122,131,130] against [130,139,135]."
+   ],
+   "note": "Second review. The service street is now recognisable and in place. Two faults hold the house back, both on the avenue and both small to mend. The Catastro photograph shows only the edge of this house, at its right, and agrees with it. Check and all street views are newer than the descriptions; hidden_doors.py finds no covered openings. Correction to round 1: the Catastro photograph was on the disk, under the reference without c."
+  }
+ ]
+}

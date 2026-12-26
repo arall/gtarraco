@@ -11,7 +11,7 @@ from scipy.spatial import cKDTree
 import icgc
 
 # The part of town that gets real facades: west, north, east, south in the game's metres.
-AREA = (-660, -480, 480, 540)
+AREA = (-680, -480, 480, 540)
 REACH = 38.0
 # The panoramas are turned a little against the plan: median over 77 of them, from the level edges of the fronts.
 TURN = math.radians(1.1)
@@ -55,7 +55,10 @@ class World:
         keep = (x > AREA[0] - 40) & (x < AREA[2] + 40) & (z > AREA[1] - 40) & (z < AREA[3] + 40)
         # street_levels.py refers to the original cameras by index. Append the
         # southern extension after the old coverage (430 m plus its 40 m margin).
-        order = np.r_[np.flatnonzero(keep & (z < 470)), np.flatnonzero(keep & (z >= 470))]
+        # Keep both groups stable when adding the western end of Figueres.
+        previous = keep & (x > -700)
+        order = np.r_[np.flatnonzero(previous & (z < 470)), np.flatnonzero(previous & (z >= 470)),
+                      np.flatnonzero(keep & ~previous)]
         self.info = [listing[i] for i in order]
         self.file = [p['file'] for p in self.info]
         self.eye = np.column_stack([x, [p['alt'] for p in listing], z])[order]

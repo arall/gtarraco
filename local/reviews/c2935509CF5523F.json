@@ -1,0 +1,44 @@
+{
+ "ok": true,
+ "round": 3,
+ "by": "independent reviewer",
+ "faults": [
+  "NICE: OREO oval restored. Saturated orange on _5 and _6, missing panel joints and thick pipe on _4, abrupt base transition."
+ ],
+ "history": [
+  {
+   "ok": false,
+   "round": 1,
+   "by": "independent reviewer",
+   "faults": [
+    "MUST _6, x 11.06-12.82, h 3-17.1: the smooth pale cream panels that wrap the corner are missing; the game has salmon render up to the edge. Plates v0-v2 and check rows 0-1 show them; left edge solved in three views at x 11.06. _4 has its half (x 0-1.65), so the corner is now of two materials",
+    "MUST _4, corner band x 0-1.65: golden, small blocks in the game. Photograph: smooth pale cream, large flush panels with fine joints. Use a smooth skin with joints, the same as on _6",
+    "MUST _5 and _6, slanting windows of the bay, all ten: black bars cover the whole window. Photograph: only a low dark guard over about the lowest 0.5 m, with blind and glass free above it",
+    "MUST _5 and _6, behind the balconies: one blind about 3 m wide lies flat on the back wall (_5 x 3.64-6.62, _6 x 1.95-4.73). Photograph: a smaller opening at the left of the back wall and a large glazed opening in a slanting inner wall that runs out to the nose of the bay. That wall and its glazing are missing",
+    "MUST _6, 3rd floor awning, h 10.92-11.46: an open green awning stands out 1.95 m. Photograph: a bare frame under the slab above, no cloth out",
+    "MUST _5, 1st floor awning: thin and sloping in the game; photograph: green cloth hanging almost upright before the balcony, about 1.3 m high, down to just above the rail",
+    "MUST _6, x 0.34-1.92: the graffiti reads as large letters 'RUM', which are not there. Photograph: small red and black scribbles. Draw loops without letters",
+    "MUST _5, shutter x 5.52-8.02: a pale wedge of wall shows under its foot where the pavement falls (both street views). Take the shutter down to the pavement",
+    "NICE _5 and _6, main render: pinker and duller than the photograph, which is light orange ochre. Solve again with tint_from_check.py on patches in the same light",
+    "NICE _6, OREO: the photograph has the word small at the top and a biscuit with pale splashes below; the game has a plain blue oval with the word in the middle",
+    "NICE _4, x 5.19-5.28: a stout brown pipe runs to the pavement; the plates show thin dark cables there. House number 52 over the shutter is missing",
+    "NICE _4, base: brown veined blocks in the game, plain grey cream panels in the photograph",
+    "NICE balcony rails: tan on _5, not black; dark brown on _6, several with sheeting behind the bars. The top balcony of _6 is full of plants",
+    "NICE roof: the two small one-storey courts of the Catastro (1.8 and 1.9 m2) are roofed at 18.8; not seen from the street"
+   ]
+  },
+  {
+   "ok": false,
+   "round": 2,
+   "by": "independent reviewer",
+   "faults": [
+    "MUST _6, OREO, x 8.13-10.63: now a dark blue rectangle with sharp corners, in the check and in both street views. Photograph: an oval board; round 1 had the shape right. The `painting` fills its whole box: keep the `sign` with style oval as the ground and put only word, biscuit and splashes on it, inside the oval",
+    "NICE _6, x 11.06-12.82, h 0-3.1: the pale panels run on down to the pavement in the photographs; in the game they stop at 3.1 over yellow cream render and a brown veined plinth, and _4 beside it is grey",
+    "NICE _5 and _6, main render: close in the sun (175,131,102 in the check against 192,148,105), a little too orange in the shade; the Catastro photograph shows it browner",
+    "NICE _5, 2nd floor awning (h 9.06-9.32): let out in the game, almost rolled up under the slab in the photographs",
+    "NICE _6, 1st floor balcony: dark sheeting behind the rail is missing"
+   ],
+   "note": "One fault keeps it back: the oval OREO board has become a square. Mended since round 1: pale panels at the corner, low guards on the bay windows, slanting glazed walls behind the balconies, both awnings, graffiti, foot of the shutter, colour of the rails, number 52."
+  }
+ ]
+}

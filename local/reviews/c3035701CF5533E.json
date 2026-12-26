@@ -1,0 +1,47 @@
+{
+ "ok": true,
+ "round": 3,
+ "by": "independent reviewer",
+ "faults": [
+  "NICE: plain red shutter, smooth ground slabs, faceted towers and heavy posts, simplified poster, prominent downpipe and garage frames."
+ ],
+ "history": [
+  {
+   "ok": false,
+   "round": 1,
+   "faults": [
+    "MUST _4 towers, x 0-2.8 and 13.2-16: each storey has three broad openings with slim stone piers between them; the game has six narrow slots a storey. Give each tower three wide green-blind windows a storey, about 1.8 m wide.",
+    "MUST _4 towers: the projecting curved ledge under every row of windows, the continuous curved iron rail before them and the jutting cap are missing; the game shows a smooth drum, with small separate grilles on some windows. Projection is also short: the pier corner solves at out 1.6-1.8 from the parcel line (v0, v1, v3), against 1.08.",
+    "MUST _4 top: raised stone parapets at x 2.7-4.5 and 10.5-12.3 reach about 14.3; iron railing only between them. The game has one level top at 13.62 with the railing over the whole width.",
+    "MUST _3 ends: pale coursed stone at x 0-2.0 and 13.1-14.09, from the ground floor to about 14.2. The game carries the pink render across the full 14.09 m.",
+    "MUST _5 colour: salmon-orange render has turned crimson. Shaded wall in the check: photograph [164,125,111], game [136,80,79]. The pink of _3 is also too red beside its grey-beige photograph. Correct both with tint_from_check.py.",
+    "MUST _5 garage, x 0.51-3.52: two grey metal leaves with horizontal louvres, a louvred top light and a wicket panel. The game has a sectional panelled garage door.",
+    "MUST _3 downpipe at x 1.73 runs down across the red roller (x 1.25-4.2). In the photographs the line at x 2.0 stops at the cables, about h 3.5; nothing crosses the shutter.",
+    "MUST _3, _4, _5 ground floor: small pale squared stones above a smooth beige ashlar foot, with broad smooth stone frames round the garage, shop and doors. The game has large golden bossed blocks, a blue-grey granite plinth and no frames.",
+    "MUST _3 roller: graffiti reads 'MR' in the game, which is not what is there. Use the real outlined lettering or loops without text. The white board above it (h 1.95-2.55) with the red LLOGUER label is missing.",
+    "MUST _4 shop poster: only the top is red; the middle is pale with red lines of text and EUROSPAR, the foot green. The game has a plain red board with two words and leaves the grey shutter bare below h 0.48. ES LLOGA is a small yellow label at the middle of the white board, with a red LLOGUER label at the right.",
+    "MUST _5 plaque x 4.24-4.43, h 1-1.86: remove. It is the ghost of the lamp post in the clean plate; no single view shows a plaque.",
+    "NICE _3 hoods: thin, flat pale plaster triangles with a small palmette, joined by fine lines at head and sill height. The game has heavy projecting classical pediments.",
+    "NICE _5: pale stone strip at x 0-0.3, white downpipe at about x 5.2 and number 50 over the door are missing; the two top blinds are green, not brown.",
+    "NICE _3: number 5 over the door is missing; the two ground-floor windows have crossed lattice, not upright bars.",
+    "CODE: first comparison of _4 shows only blank stone and no openings, though the second one shows them. The detailed front was not drawn in that view: this panel proves nothing and must be taken again."
+   ]
+  },
+  {
+   "ok": false,
+   "round": 2,
+   "faults": [
+    "MUST _4, both corner towers: a whole column of windows is missing on each. Left tower: face 3 is described, but x1 1.9028 passes the limit of that 1.911 m side (length less 0.01), so its three windows are dropped and the side towards the chamfer is blank stone. Set x1 to 1.88. Right tower: faces 1, 2, 3 should be 3, 4, 5, the mirror of the left one. Face 1 is only 0.15 m long and draws nothing; faces 4 and 5 towards _3 are blank; face 2, the inner return, has windows where the photographs show plain stone. Fit x1 to each side.",
+    "MUST _4, plan of both towers: the window edge next to the chamfer solves in v0, v1 and v3 at x 2.51, out 1.68 (left) and x 12.56, out 1.63 (right), rest 0.03 or less. The plan turns back at x 1.54 and 14.46, about 1 m too soon and on a long slant. Carry the front to about x 2.6 and 12.5 and return almost square to the wall; ledges, rails and cap must follow.",
+    "MUST _3 roller: the tag now reads 'MRO', still invented lettering. The style 'tag' draws letters even without text. Draw the fat pale outlined shapes as a `painting`, or leave them out.",
+    "MUST _4 top-floor windows, x 3.65-11.51, h 10.55-12.04: dark bars over the full height. All views show brown blinds with only thin white drying lines at the sill. Remove the three grilles.",
+    "MUST _5 white downpipe, x 4.98-5.07: it runs to the pavement along the door jamb. In v0 and v2 it ends beside the door head, at about h 2.35.",
+    "NICE _3, _4, _5 ground floor: loose dark dashes on wide slabs do not read as the small squared stones of the photographs. The colour and the smooth foot are now right.",
+    "NICE _4 poster: the last line, on the green strip, is cut in half by the pavement. Raise it or leave the words out.",
+    "NICE _4 tower railings have heavy corner posts with knobs; the real rail is thin and continuous. Three straight sides instead of a curve are accepted, as noted.",
+    "NICE _3 downpipe, x 13.07: brown and down to the pavement; the photographs show a grey pipe at about x 13.7 below the cables."
+   ],
+   "note": "Mended: stone parapets and ends, salmon and pink tints, flat hoods with palmettes, louvred garage, shop poster, stone frames, numbers, false plaque. The empty panel of round 1 is now drawn. The towers, which make this house, still hold it back."
+  }
+ ]
+}

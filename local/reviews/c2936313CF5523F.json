@@ -1,0 +1,56 @@
+{
+ "ok": true,
+ "round": 2,
+ "by": "independent reviewer",
+ "faults": [
+  "Secondary, first to mend, _0 HOTEL sign: it stands out too far and draws nearly twice as wide as in the photograph (check row 2). Read in four views, its outer edge solves to out 0.48-0.49 (rest 0.05-0.08), h about 7.2-12.9, x 0.96; described out 1.09, h 7.0-13.35, x 1.1-1.24. This was already so in round 1 and was missed there.",
+  "CODE: glass rails are still clear and faintly violet near by, with brick and doors showing through, and opaque blue-grey from afar (street view _0__0 of c2936315CF5523F). All photographs have frosted pale green-grey panes. Rail glass needs a frosted kind, alike near and far.",
+  "Secondary, _2 louvre bay x 4.44-7.5: slats are built, but only fine uneven lines show from the street and the bay still reads as a pale sheet. The photograph has regular dark gaps. Narrower slats (now 0.102 m high every 0.15 m, 0.135 m deep) would open them.",
+  "Secondary, _1 entrance: the place, shutter, pale frame and steps are right. _1_v2 shows orange-brown wood at the left behind the glass and a dark leaf at the right; the game has a dark panelled house door in the middle and a pane at the right. Cosmos is centred; in the photograph it is smaller and left of the middle.",
+  "Secondary, _0 shop sign: the logo, small lines, telephone numbers and dotted ends are left out; the second line is larger than in the photograph. The poster on the meter box does not show.",
+  "Secondary, brick: _0 [113,64,49] in the game against [120,80,65] in the photograph; _1 agrees, [116,70,55] against [114,68,54]. Single bricks vary more in tone than in the photographs.",
+  "PLAN: _1 is drawn about 0.9 m behind its real face, so the balconies do not meet the corner of _1 and _2 as in the photographs and the shop runs almost to the corner, without its left pier.",
+  "PLAN: continuous cream boundary walls before _1 and _2 where the photographs show brick, corrugated sheet, red railings and planting.",
+  "Not verified: the foot of _2 and the lower end of its downpipe, hidden in every photograph."
+ ],
+ "mended": [
+  "_0 and _1 now meet level at the corner, both 14.42 m; doors, balconies and canopy of _0 stand at the levels of _1.",
+  "_0 has its three small windows and the stair glazing runs from 4.28 to 13.08 m.",
+  "_2: doors, balconies, dividers, small windows and canopy are lowered and agree with the solved heights; the second column of small windows by the corner is there.",
+  "The small blade sign is white with a blue head; HOTEL is five boxes with thick letters.",
+  "The bright white entrance is replaced by a dark recess with half lowered shutter and steps.",
+  "Brick tint, shop width, shutter post, terracotta sill, faceted balconies, white and dark pipes, meter box and lintels are mended."
+ ],
+ "note": "Approved: recognised from the street, storeys and openings agree with the photographs. Put the remaining secondary faults in the note of the house. The HOTEL sign is a small correction worth making. Check and all six views in local/hotel2 are newer than the descriptions; hidden_doors.py finds no covered openings.",
+ "history": [
+  {
+   "ok": false,
+   "round": 1,
+   "by": "independent reviewer",
+   "faults": [
+    "MUST _0, roof edge: top 13.28 is about 1.1 m too low. It was read off the plate, whose camera is only 4 m away. At the wall plane the edge solves to about 14.5 m; _1 solves to 14.33 and the roof survey gives 14.47. In the photographs _0 and _1 meet level at the corner; the game has a 0.9 m step between their tops.",
+    "MUST _0, all storeys: balconies stand at 4.06 / 6.94 / 9.82, about 0.41 m below those of _1 (4.47 / 7.35 / 10.23), although the floors are the same. The third rail solves to h 11.28, out 0.55 (three views), which is the rail height of _1. Raise balconies, doors and blinds to match _1; canopy to about 12.8-13.0.",
+    "MUST _0, stair glazing: top solves to 13.05-13.09 and foot to 4.28 (four views); described 4.03-12.0. Its left edge is x 5.33, not 5.49.",
+    "MUST _0, small windows beside HOTEL: the photographs and Catastro show three, one a storey; only the first is described. Solved from v0: h 5.86-6.52, 8.77-9.37 and 11.68-12.34, right edge x 0.81. The one described stands at 5.42-6.01 and reaches x 1.23.",
+    "MUST _2, balcony storeys: everything about 0.55-0.7 m too high. Third door top solves to 11.43 (described 12.09), second to 8.45 (9.21), third rail top to about 10.3 (10.96), third small window about 10.73-11.32 (11.43-11.88). These agree with the floors of _1 once the 0.87 m difference in ground level is taken off. Lower balconies, doors, dividers, small windows and canopy together; the wall top 13.62 is right.",
+    "MUST _2, right end next to the corner with _1: a second column of small windows is missing. _1_v3 and Catastro show it between the right-hand doors and the corner, at least on the second and third storeys.",
+    "MUST _2, louvre bay, x 4.44-7.5: a smooth white sheet in both street views and in the check. The photograph has clear horizontal slats with dark gaps, about 0.15 m apart, a white frame and a deeper box on top. Build visible slats. It also goes on below h 4.75: _2_v1 still shows it at about 4.2.",
+    "MUST all balconies: the rails are clear glass and the brick and doors show through. All photographs have frosted pale green-grey panes that hide what is behind. If the rail cannot be frosted, report as CODE.",
+    "MUST _0, small blade sign x 4.42-4.57: all navy with TARRACO CONSULTING. The photograph (also _3_v3 of c2936315CF5523F) has a white board with a blue head reading TARRACO CONSULTING, then a scale and Abogados / Gestores / Traductores in dark letters.",
+    "MUST _1, entrance x 3.65-6: a clean white glazed front with a bright empty room. _1_v2 shows a deep dark recess with a partly lowered shutter across the top (about h 2.4-3.2), wood inside, a pale frame at the left, a dark leaf at the right and steps at the foot.",
+    "NICE brick: too dark and red in the game. Shaded patches in the check: _0 photograph [120,80,65], game [92,50,39]; _1 photograph [114,68,54], game [96,57,48]. Correct with tint_from_check.py.",
+    "NICE _0, shop: opening too narrow, x 0.48-4.14 (3.66 m); the photographs give about 4.5 m, right edge x 4.32. The shutter lacks its upright post near x 2.9, and the sill is pale terracotta, not wall brick.",
+    "NICE _0, balcony rails are smooth curves; the photograph has flat panes meeting at angles over a curved slab. The slab shape is right.",
+    "NICE _0, HOTEL: five separate boxes with thick letters in the photograph; one continuous board with thin letters in the game.",
+    "NICE _0, white downpipe stops in the air at h 3.33; in the photograph it turns right there and drops again to about 2.5. The dark pipe near x 6.6, down to the pavement, and the meter box with posters at x 5.8-6.4, h 0.3-1.4 are missing.",
+    "NICE _2, x 1.33-1.5: the downpipe ends in the air at h 5.7. Planting hides its foot in the photographs, but the game shows the bare wall: carry it down and say so in the note.",
+    "NICE _1, x 7.23-8: louvred vent in the game, a plain dark cabinet door in _1_v2. The cable at h 3.33-3.48 crosses the foot of the Cosmos sign.",
+    "NICE small windows: the photographs have deep brick recesses with pale lintels and sills; the game has flush cream frames.",
+    "PLAN: the real face of _1 stands about 0.9 m in front of the drawn wall (both roof corners solve to out 0.90), its corner with _2 is at about x 2.1, and _0 begins at about x -0.8. This is why the balconies of _1 and _2 do not meet the corner as in the photographs, and why the left pier of the shop looks wrong.",
+    "PLAN: continuous cream boundary walls in front of _1 and _2; the photographs show brick, corrugated sheet between concrete posts, red railings and planting.",
+    "PENDING: the foot of _2 is hidden by walls and planting in every view; its blank brick is a guess."
+   ],
+   "note": "First review. Mend heights of _0 and _2 first, using _1 as the common level, then the missing windows, slats and frosted rails. Check and all six street views are newer than the description; hidden_doors.py finds no covered openings."
+  }
+ ]
+}

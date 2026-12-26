@@ -1,0 +1,6320 @@
+{
+ "wall": "c2935501CF5523F_4",
+ "note": "Smooth grey service elevation with pale louvres and paired lights. The end wing by the avenue retains its green mosaic.",
+ "sections": [
+  {
+   "x0": 0,
+   "x1": 4.26,
+   "top": 50.7,
+   "skin": {
+    "m": "stucco_smooth",
+    "t": [
+     168,
+     163,
+     151
+    ]
+   },
+   "bands": [
+    {
+     "x0": 0,
+     "x1": 4.26,
+     "h0": 6.77,
+     "h1": 50.7,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       168,
+       163,
+       151
+      ]
+     },
+     "out": 1
+    }
+   ],
+   "ground": [
+    {
+     "x0": 0.91,
+     "x1": 2.28,
+     "h0": 1.48,
+     "h1": 3.75,
+     "kind": "glazing",
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       130,
+       128,
+       119
+      ]
+     },
+     "inside": "dark",
+     "grid": {
+      "cols": 1,
+      "rows": 1
+     },
+     "depth": 0.145,
+     "leaded": {
+      "style": "squares",
+      "cols": 8,
+      "rows": 14,
+      "colours": [
+       [
+        149,
+        149,
+        139
+       ],
+       [
+        151,
+        151,
+        143
+       ],
+       [
+        147,
+        148,
+        138
+       ]
+      ],
+      "lead": {
+       "m": "metal_painted",
+       "t": [
+        94,
+        95,
+        89
+       ]
+      },
+      "share": 1
+     }
+    },
+    {
+     "x0": 3.0,
+     "x1": 4.25,
+     "h0": 1.48,
+     "h1": 3.75,
+     "kind": "glazing",
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       130,
+       128,
+       119
+      ]
+     },
+     "inside": "dark",
+     "grid": {
+      "cols": 1,
+      "rows": 1
+     },
+     "depth": 0.145,
+     "leaded": {
+      "style": "squares",
+      "cols": 8,
+      "rows": 14,
+      "colours": [
+       [
+        149,
+        149,
+        139
+       ],
+       [
+        151,
+        151,
+        143
+       ],
+       [
+        147,
+        148,
+        138
+       ]
+      ],
+      "lead": {
+       "m": "metal_painted",
+       "t": [
+        94,
+        95,
+        89
+       ]
+      },
+      "share": 1
+     }
+    },
+    {
+     "x0": 2.28,
+     "x1": 3.0,
+     "h0": 1.48,
+     "h1": 3.75,
+     "kind": "glazing",
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       130,
+       128,
+       119
+      ]
+     },
+     "inside": "dark",
+     "grid": {
+      "cols": 2,
+      "rows": 1
+     },
+     "depth": 0.13
+    },
+    {
+     "x0": 0.88,
+     "x1": 4.12,
+     "h0": 4.55,
+     "h1": 6.27,
+     "kind": "glazing",
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       130,
+       128,
+       119
+      ]
+     },
+     "inside": "dark",
+     "grid": {
+      "cols": 4,
+      "rows": 1
+     }
+    }
+   ],
+   "extras": [
+    {
+     "x0": 0,
+     "x1": 4.26,
+     "h0": 4.08,
+     "h1": 4.26,
+     "type": "cables"
+    },
+    {
+     "type": "bar",
+     "line": [
+      [
+       2.325,
+       1.48,
+       -0.035
+      ],
+      [
+       2.325,
+       3.75,
+       -0.035
+      ]
+     ],
+     "w": 0.018,
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       56,
+       54,
+       50
+      ]
+     },
+     "xs": [
+      2.325,
+      2.435,
+      2.545,
+      2.655,
+      2.765,
+      2.875
+     ]
+    },
+    {
+     "x0": 1.21,
+     "x1": 4.03,
+     "h0": 3.93,
+     "h1": 4.55,
+     "type": "sign",
+     "text": "ESHKERI & GRAU | SOLICITORS",
+     "board": [
+      242,
+      240,
+      229
+     ],
+     "ink": [
+      34,
+      48,
+      90
+     ],
+     "out": 0.105
+    },
+    {
+     "x0": 0.94,
+     "x1": 4.05,
+     "h0": 0.43,
+     "h1": 0.72,
+     "type": "vent"
+    },
+    {
+     "type": "vent",
+     "x0": 1,
+     "x1": 1.89,
+     "h0": 8,
+     "h1": 9.3,
+     "hs": [
+      8.0,
+      10.91,
+      13.82,
+      16.73,
+      19.64,
+      22.55,
+      25.46,
+      28.37,
+      31.28,
+      34.19,
+      37.1,
+      40.01,
+      42.92,
+      45.83,
+      48.74
+     ],
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       225,
+       222,
+       210
+      ]
+     }
+    }
+   ],
+   "windows": [
+    {
+     "x0": 2,
+     "x1": 3.49,
+     "h0": 7.4,
+     "h1": 9.38,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        170,
+        161,
+        146
+       ]
+      },
+      "leaves": 2
+     },
+     "sill": null,
+     "depth": 0.31,
+     "blind": {
+      "type": "roller",
+      "down": 0.46,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        170,
+        161,
+        146
+       ]
+      }
+     }
+    },
+    {
+     "x0": 2,
+     "x1": 3.49,
+     "h0": 10.31,
+     "h1": 12.29,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        170,
+        161,
+        146
+       ]
+      },
+      "leaves": 2
+     },
+     "sill": null,
+     "depth": 0.31,
+     "blind": {
+      "type": "roller",
+      "down": 0.99,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        170,
+        161,
+        146
+       ]
+      }
+     }
+    },
+    {
+     "x0": 2,
+     "x1": 3.49,
+     "h0": 13.22,
+     "h1": 15.2,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        170,
+        161,
+        146
+       ]
+      },
+      "leaves": 2
+     },
+     "sill": null,
+     "depth": 0.31,
+     "blind": {
+      "type": "roller",
+      "down": 0.18,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        170,
+        161,
+        146
+       ]
+      }
+     }
+    },
+    {
+     "x0": 2,
+     "x1": 3.49,
+     "h0": 16.13,
+     "h1": 18.11,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        170,
+        161,
+        146
+       ]
+      },
+      "leaves": 2
+     },
+     "sill": null,
+     "depth": 0.31,
+     "blind": {
+      "type": "roller",
+      "down": 0.12,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        170,
+        161,
+        146
+       ]
+      }
+     }
+    },
+    {
+     "x0": 2,
+     "x1": 3.49,
+     "h0": 19.04,
+     "h1": 21.02,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        170,
+        161,
+        146
+       ]
+      },
+      "leaves": 2
+     },
+     "sill": null,
+     "depth": 0.31,
+     "blind": {
+      "type": "roller",
+      "down": 0.86,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        170,
+        161,
+        146
+       ]
+      }
+     }
+    },
+    {
+     "x0": 2,
+     "x1": 3.49,
+     "h0": 21.95,
+     "h1": 23.93,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        170,
+        161,
+        146
+       ]
+      },
+      "leaves": 2
+     },
+     "sill": null,
+     "depth": 0.31,
+     "blind": {
+      "type": "roller",
+      "down": 0.46,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        170,
+        161,
+        146
+       ]
+      }
+     }
+    },
+    {
+     "x0": 2,
+     "x1": 3.49,
+     "h0": 24.86,
+     "h1": 26.84,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        170,
+        161,
+        146
+       ]
+      },
+      "leaves": 2
+     },
+     "sill": null,
+     "depth": 0.31,
+     "blind": {
+      "type": "roller",
+      "down": 0.99,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        170,
+        161,
+        146
+       ]
+      }
+     }
+    },
+    {
+     "x0": 2,
+     "x1": 3.49,
+     "h0": 27.77,
+     "h1": 29.75,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        170,
+        161,
+        146
+       ]
+      },
+      "leaves": 2
+     },
+     "sill": null,
+     "depth": 0.31,
+     "blind": {
+      "type": "roller",
+      "down": 0.18,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        170,
+        161,
+        146
+       ]
+      }
+     }
+    },
+    {
+     "x0": 2,
+     "x1": 3.49,
+     "h0": 30.68,
+     "h1": 32.66,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        170,
+        161,
+        146
+       ]
+      },
+      "leaves": 2
+     },
+     "sill": null,
+     "depth": 0.31,
+     "blind": {
+      "type": "roller",
+      "down": 0.12,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        170,
+        161,
+        146
+       ]
+      }
+     }
+    },
+    {
+     "x0": 2,
+     "x1": 3.49,
+     "h0": 33.59,
+     "h1": 35.57,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        170,
+        161,
+        146
+       ]
+      },
+      "leaves": 2
+     },
+     "sill": null,
+     "depth": 0.31,
+     "blind": {
+      "type": "roller",
+      "down": 0.86,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        170,
+        161,
+        146
+       ]
+      }
+     }
+    },
+    {
+     "x0": 2,
+     "x1": 3.49,
+     "h0": 36.5,
+     "h1": 38.48,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        170,
+        161,
+        146
+       ]
+      },
+      "leaves": 2
+     },
+     "sill": null,
+     "depth": 0.31,
+     "blind": {
+      "type": "roller",
+      "down": 0.46,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        170,
+        161,
+        146
+       ]
+      }
+     }
+    },
+    {
+     "x0": 2,
+     "x1": 3.49,
+     "h0": 39.41,
+     "h1": 41.39,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        170,
+        161,
+        146
+       ]
+      },
+      "leaves": 2
+     },
+     "sill": null,
+     "depth": 0.31,
+     "blind": {
+      "type": "roller",
+      "down": 0.99,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        170,
+        161,
+        146
+       ]
+      }
+     }
+    },
+    {
+     "x0": 2,
+     "x1": 3.49,
+     "h0": 42.32,
+     "h1": 44.3,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        170,
+        161,
+        146
+       ]
+      },
+      "leaves": 2
+     },
+     "sill": null,
+     "depth": 0.31,
+     "blind": {
+      "type": "roller",
+      "down": 0.18,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        170,
+        161,
+        146
+       ]
+      }
+     }
+    },
+    {
+     "x0": 2,
+     "x1": 3.49,
+     "h0": 45.23,
+     "h1": 47.21,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        170,
+        161,
+        146
+       ]
+      },
+      "leaves": 2
+     },
+     "sill": null,
+     "depth": 0.31,
+     "blind": {
+      "type": "roller",
+      "down": 0.12,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        170,
+        161,
+        146
+       ]
+      }
+     }
+    },
+    {
+     "x0": 2,
+     "x1": 3.49,
+     "h0": 48.14,
+     "h1": 50.12,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        170,
+        161,
+        146
+       ]
+      },
+      "leaves": 2
+     },
+     "sill": null,
+     "depth": 0.31,
+     "blind": {
+      "type": "roller",
+      "down": 0.86,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        170,
+        161,
+        146
+       ]
+      }
+     }
+    }
+   ],
+   "trims": [
+    {
+     "x0": 0,
+     "x1": 4.26,
+     "h0": 6.78,
+     "h1": 6.96,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       231,
+       230,
+       224
+      ]
+     },
+     "out": 0.075,
+     "type": "slab_edge"
+    },
+    {
+     "x0": 0,
+     "x1": 4.26,
+     "h0": 9.69,
+     "h1": 9.87,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       231,
+       230,
+       224
+      ]
+     },
+     "out": 0.075,
+     "type": "slab_edge"
+    },
+    {
+     "x0": 0,
+     "x1": 4.26,
+     "h0": 12.6,
+     "h1": 12.78,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       231,
+       230,
+       224
+      ]
+     },
+     "out": 0.075,
+     "type": "slab_edge"
+    },
+    {
+     "x0": 0,
+     "x1": 4.26,
+     "h0": 15.51,
+     "h1": 15.69,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       231,
+       230,
+       224
+      ]
+     },
+     "out": 0.075,
+     "type": "slab_edge"
+    },
+    {
+     "x0": 0,
+     "x1": 4.26,
+     "h0": 18.42,
+     "h1": 18.6,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       231,
+       230,
+       224
+      ]
+     },
+     "out": 0.075,
+     "type": "slab_edge"
+    },
+    {
+     "x0": 0,
+     "x1": 4.26,
+     "h0": 21.33,
+     "h1": 21.51,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       231,
+       230,
+       224
+      ]
+     },
+     "out": 0.075,
+     "type": "slab_edge"
+    },
+    {
+     "x0": 0,
+     "x1": 4.26,
+     "h0": 24.24,
+     "h1": 24.42,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       231,
+       230,
+       224
+      ]
+     },
+     "out": 0.075,
+     "type": "slab_edge"
+    },
+    {
+     "x0": 0,
+     "x1": 4.26,
+     "h0": 27.15,
+     "h1": 27.33,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       231,
+       230,
+       224
+      ]
+     },
+     "out": 0.075,
+     "type": "slab_edge"
+    },
+    {
+     "x0": 0,
+     "x1": 4.26,
+     "h0": 30.06,
+     "h1": 30.24,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       231,
+       230,
+       224
+      ]
+     },
+     "out": 0.075,
+     "type": "slab_edge"
+    },
+    {
+     "x0": 0,
+     "x1": 4.26,
+     "h0": 32.97,
+     "h1": 33.15,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       231,
+       230,
+       224
+      ]
+     },
+     "out": 0.075,
+     "type": "slab_edge"
+    },
+    {
+     "x0": 0,
+     "x1": 4.26,
+     "h0": 35.88,
+     "h1": 36.06,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       231,
+       230,
+       224
+      ]
+     },
+     "out": 0.075,
+     "type": "slab_edge"
+    },
+    {
+     "x0": 0,
+     "x1": 4.26,
+     "h0": 38.79,
+     "h1": 38.97,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       231,
+       230,
+       224
+      ]
+     },
+     "out": 0.075,
+     "type": "slab_edge"
+    },
+    {
+     "x0": 0,
+     "x1": 4.26,
+     "h0": 41.7,
+     "h1": 41.88,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       231,
+       230,
+       224
+      ]
+     },
+     "out": 0.075,
+     "type": "slab_edge"
+    },
+    {
+     "x0": 0,
+     "x1": 4.26,
+     "h0": 44.61,
+     "h1": 44.79,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       231,
+       230,
+       224
+      ]
+     },
+     "out": 0.075,
+     "type": "slab_edge"
+    },
+    {
+     "x0": 0,
+     "x1": 4.26,
+     "h0": 47.52,
+     "h1": 47.7,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       231,
+       230,
+       224
+      ]
+     },
+     "out": 0.075,
+     "type": "slab_edge"
+    },
+    {
+     "x0": 0,
+     "x1": 4.26,
+     "h0": 50.52,
+     "h1": 50.7,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       231,
+       230,
+       224
+      ]
+     },
+     "out": 0.075,
+     "type": "slab_edge"
+    }
+   ],
+   "base": {
+    "top": 6.96,
+    "skin": {
+     "m": "stucco_smooth",
+     "t": [
+      160,
+      161,
+      153
+     ]
+    }
+   }
+  },
+  {
+   "x0": 4.26,
+   "x1": 13,
+   "top": 53.1,
+   "skin": {
+    "m": "stucco_smooth",
+    "t": [
+     168,
+     163,
+     151
+    ]
+   },
+   "bands": [
+    {
+     "x0": 4.26,
+     "x1": 13,
+     "h0": 6.77,
+     "h1": 50.7,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       168,
+       163,
+       151
+      ]
+     },
+     "out": 0.03
+    },
+    {
+     "x0": 4.26,
+     "x1": 13,
+     "h0": 50.7,
+     "h1": 53.1,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       215,
+       210,
+       191
+      ]
+     },
+     "out": 0.045
+    }
+   ],
+   "ground": [
+    {
+     "x0": 4.62,
+     "x1": 7.15,
+     "h0": 1.48,
+     "h1": 3.75,
+     "kind": "glazing",
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       130,
+       128,
+       119
+      ]
+     },
+     "inside": "dark",
+     "grid": {
+      "cols": 1,
+      "rows": 1
+     },
+     "depth": 0.145,
+     "leaded": {
+      "style": "squares",
+      "cols": 15,
+      "rows": 14,
+      "colours": [
+       [
+        149,
+        149,
+        139
+       ],
+       [
+        151,
+        151,
+        143
+       ],
+       [
+        147,
+        148,
+        138
+       ]
+      ],
+      "lead": {
+       "m": "metal_painted",
+       "t": [
+        94,
+        95,
+        89
+       ]
+      },
+      "share": 1
+     }
+    },
+    {
+     "x0": 7.87,
+     "x1": 8.37,
+     "h0": 1.48,
+     "h1": 3.75,
+     "kind": "glazing",
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       130,
+       128,
+       119
+      ]
+     },
+     "inside": "dark",
+     "grid": {
+      "cols": 1,
+      "rows": 1
+     },
+     "depth": 0.145,
+     "leaded": {
+      "style": "squares",
+      "cols": 3,
+      "rows": 14,
+      "colours": [
+       [
+        149,
+        149,
+        139
+       ],
+       [
+        151,
+        151,
+        143
+       ],
+       [
+        147,
+        148,
+        138
+       ]
+      ],
+      "lead": {
+       "m": "metal_painted",
+       "t": [
+        94,
+        95,
+        89
+       ]
+      },
+      "share": 1
+     }
+    },
+    {
+     "x0": 7.15,
+     "x1": 7.87,
+     "h0": 1.48,
+     "h1": 3.75,
+     "kind": "glazing",
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       130,
+       128,
+       119
+      ]
+     },
+     "inside": "dark",
+     "grid": {
+      "cols": 2,
+      "rows": 1
+     },
+     "depth": 0.13
+    },
+    {
+     "x0": 8.77,
+     "x1": 10.5,
+     "h0": 0,
+     "h1": 2.18,
+     "kind": "door",
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       56,
+       54,
+       50
+      ]
+     },
+     "style": "dark glass plain bars no bell",
+     "leaves": 2
+    },
+    {
+     "x0": 4.44,
+     "x1": 6.87,
+     "h0": 4.55,
+     "h1": 6.27,
+     "kind": "glazing",
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       130,
+       128,
+       119
+      ]
+     },
+     "inside": "dark",
+     "grid": {
+      "cols": 3,
+      "rows": 1
+     }
+    }
+   ],
+   "extras": [
+    {
+     "x0": 4.26,
+     "x1": 13,
+     "h0": 4.08,
+     "h1": 4.26,
+     "type": "cables"
+    },
+    {
+     "type": "bar",
+     "line": [
+      [
+       7.195,
+       1.48,
+       -0.035
+      ],
+      [
+       7.195,
+       3.75,
+       -0.035
+      ]
+     ],
+     "w": 0.018,
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       56,
+       54,
+       50
+      ]
+     },
+     "xs": [
+      7.195,
+      7.305,
+      7.415,
+      7.525,
+      7.635,
+      7.745
+     ]
+    },
+    {
+     "x0": 6.91,
+     "x1": 8.18,
+     "h0": 4.55,
+     "h1": 6.27,
+     "type": "vent",
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       56,
+       54,
+       50
+      ]
+     }
+    },
+    {
+     "x0": 7.25,
+     "x1": 8.32,
+     "h0": 2.76,
+     "h1": 3.62,
+     "type": "vent",
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       56,
+       54,
+       50
+      ]
+     }
+    },
+    {
+     "x0": 11.57,
+     "x1": 12.05,
+     "h0": 1.84,
+     "h1": 2.22,
+     "type": "vent",
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       56,
+       54,
+       50
+      ]
+     }
+    },
+    {
+     "x0": 4.94,
+     "x1": 8.05,
+     "h0": 0.43,
+     "h1": 0.72,
+     "type": "vent"
+    }
+   ],
+   "windows": [
+    {
+     "x0": 5.75,
+     "x1": 7.24,
+     "h0": 7.4,
+     "h1": 9.38,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        170,
+        161,
+        146
+       ]
+      },
+      "leaves": 2
+     },
+     "sill": null,
+     "depth": 0.31,
+     "blind": {
+      "type": "roller",
+      "down": 0.12,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        170,
+        161,
+        146
+       ]
+      }
+     }
+    },
+    {
+     "x0": 5.75,
+     "x1": 7.24,
+     "h0": 10.31,
+     "h1": 12.29,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        170,
+        161,
+        146
+       ]
+      },
+      "leaves": 2
+     },
+     "sill": null,
+     "depth": 0.31,
+     "blind": {
+      "type": "roller",
+      "down": 0.86,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        170,
+        161,
+        146
+       ]
+      }
+     }
+    },
+    {
+     "x0": 5.75,
+     "x1": 7.24,
+     "h0": 13.22,
+     "h1": 15.2,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        170,
+        161,
+        146
+       ]
+      },
+      "leaves": 2
+     },
+     "sill": null,
+     "depth": 0.31,
+     "blind": {
+      "type": "roller",
+      "down": 0.46,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        170,
+        161,
+        146
+       ]
+      }
+     }
+    },
+    {
+     "x0": 5.75,
+     "x1": 7.24,
+     "h0": 16.13,
+     "h1": 18.11,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        170,
+        161,
+        146
+       ]
+      },
+      "leaves": 2
+     },
+     "sill": null,
+     "depth": 0.31,
+     "blind": {
+      "type": "roller",
+      "down": 0.99,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        170,
+        161,
+        146
+       ]
+      }
+     }
+    },
+    {
+     "x0": 5.75,
+     "x1": 7.24,
+     "h0": 19.04,
+     "h1": 21.02,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        170,
+        161,
+        146
+       ]
+      },
+      "leaves": 2
+     },
+     "sill": null,
+     "depth": 0.31,
+     "blind": {
+      "type": "roller",
+      "down": 0.18,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        170,
+        161,
+        146
+       ]
+      }
+     }
+    },
+    {
+     "x0": 5.75,
+     "x1": 7.24,
+     "h0": 21.95,
+     "h1": 23.93,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        170,
+        161,
+        146
+       ]
+      },
+      "leaves": 2
+     },
+     "sill": null,
+     "depth": 0.31,
+     "blind": {
+      "type": "roller",
+      "down": 0.12,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        170,
+        161,
+        146
+       ]
+      }
+     }
+    },
+    {
+     "x0": 5.75,
+     "x1": 7.24,
+     "h0": 24.86,
+     "h1": 26.84,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        170,
+        161,
+        146
+       ]
+      },
+      "leaves": 2
+     },
+     "sill": null,
+     "depth": 0.31,
+     "blind": {
+      "type": "roller",
+      "down": 0.86,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        170,
+        161,
+        146
+       ]
+      }
+     }
+    },
+    {
+     "x0": 5.75,
+     "x1": 7.24,
+     "h0": 27.77,
+     "h1": 29.75,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        170,
+        161,
+        146
+       ]
+      },
+      "leaves": 2
+     },
+     "sill": null,
+     "depth": 0.31,
+     "blind": {
+      "type": "roller",
+      "down": 0.46,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        170,
+        161,
+        146
+       ]
+      }
+     }
+    },
+    {
+     "x0": 5.75,
+     "x1": 7.24,
+     "h0": 30.68,
+     "h1": 32.66,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        170,
+        161,
+        146
+       ]
+      },
+      "leaves": 2
+     },
+     "sill": null,
+     "depth": 0.31,
+     "blind": {
+      "type": "roller",
+      "down": 0.99,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        170,
+        161,
+        146
+       ]
+      }
+     }
+    },
+    {
+     "x0": 5.75,
+     "x1": 7.24,
+     "h0": 33.59,
+     "h1": 35.57,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        170,
+        161,
+        146
+       ]
+      },
+      "leaves": 2
+     },
+     "sill": null,
+     "depth": 0.31,
+     "blind": {
+      "type": "roller",
+      "down": 0.18,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        170,
+        161,
+        146
+       ]
+      }
+     }
+    },
+    {
+     "x0": 5.75,
+     "x1": 7.24,
+     "h0": 36.5,
+     "h1": 38.48,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        170,
+        161,
+        146
+       ]
+      },
+      "leaves": 2
+     },
+     "sill": null,
+     "depth": 0.31,
+     "blind": {
+      "type": "roller",
+      "down": 0.12,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        170,
+        161,
+        146
+       ]
+      }
+     }
+    },
+    {
+     "x0": 5.75,
+     "x1": 7.24,
+     "h0": 39.41,
+     "h1": 41.39,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        170,
+        161,
+        146
+       ]
+      },
+      "leaves": 2
+     },
+     "sill": null,
+     "depth": 0.31,
+     "blind": {
+      "type": "roller",
+      "down": 0.86,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        170,
+        161,
+        146
+       ]
+      }
+     }
+    },
+    {
+     "x0": 5.75,
+     "x1": 7.24,
+     "h0": 42.32,
+     "h1": 44.3,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        170,
+        161,
+        146
+       ]
+      },
+      "leaves": 2
+     },
+     "sill": null,
+     "depth": 0.31,
+     "blind": {
+      "type": "roller",
+      "down": 0.46,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        170,
+        161,
+        146
+       ]
+      }
+     }
+    },
+    {
+     "x0": 5.75,
+     "x1": 7.24,
+     "h0": 45.23,
+     "h1": 47.21,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        170,
+        161,
+        146
+       ]
+      },
+      "leaves": 2
+     },
+     "sill": null,
+     "depth": 0.31,
+     "blind": {
+      "type": "roller",
+      "down": 0.99,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        170,
+        161,
+        146
+       ]
+      }
+     }
+    },
+    {
+     "x0": 5.75,
+     "x1": 7.24,
+     "h0": 48.14,
+     "h1": 50.12,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        170,
+        161,
+        146
+       ]
+      },
+      "leaves": 2
+     },
+     "sill": null,
+     "depth": 0.31,
+     "blind": {
+      "type": "roller",
+      "down": 0.18,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        170,
+        161,
+        146
+       ]
+      }
+     }
+    },
+    {
+     "x0": 8.63,
+     "x1": 10.25,
+     "h0": 8.21,
+     "h1": 8.7,
+     "depth": 0.09,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        242,
+        240,
+        229
+       ]
+      },
+      "leaves": 2
+     },
+     "glass": "curtain",
+     "sill": null
+    },
+    {
+     "x0": 8.63,
+     "x1": 10.25,
+     "h0": 11.12,
+     "h1": 11.61,
+     "depth": 0.09,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        242,
+        240,
+        229
+       ]
+      },
+      "leaves": 2
+     },
+     "glass": "curtain",
+     "sill": null
+    },
+    {
+     "x0": 8.63,
+     "x1": 10.25,
+     "h0": 14.03,
+     "h1": 14.52,
+     "depth": 0.09,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        242,
+        240,
+        229
+       ]
+      },
+      "leaves": 2
+     },
+     "glass": "curtain",
+     "sill": null
+    },
+    {
+     "x0": 8.63,
+     "x1": 10.25,
+     "h0": 16.94,
+     "h1": 17.43,
+     "depth": 0.09,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        242,
+        240,
+        229
+       ]
+      },
+      "leaves": 2
+     },
+     "glass": "curtain",
+     "sill": null
+    },
+    {
+     "x0": 8.63,
+     "x1": 10.25,
+     "h0": 19.85,
+     "h1": 20.34,
+     "depth": 0.09,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        242,
+        240,
+        229
+       ]
+      },
+      "leaves": 2
+     },
+     "glass": "curtain",
+     "sill": null
+    },
+    {
+     "x0": 8.63,
+     "x1": 10.25,
+     "h0": 22.76,
+     "h1": 23.25,
+     "depth": 0.09,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        242,
+        240,
+        229
+       ]
+      },
+      "leaves": 2
+     },
+     "glass": "curtain",
+     "sill": null
+    },
+    {
+     "x0": 8.63,
+     "x1": 10.25,
+     "h0": 25.67,
+     "h1": 26.16,
+     "depth": 0.09,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        242,
+        240,
+        229
+       ]
+      },
+      "leaves": 2
+     },
+     "glass": "curtain",
+     "sill": null
+    },
+    {
+     "x0": 8.63,
+     "x1": 10.25,
+     "h0": 28.58,
+     "h1": 29.07,
+     "depth": 0.09,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        242,
+        240,
+        229
+       ]
+      },
+      "leaves": 2
+     },
+     "glass": "curtain",
+     "sill": null
+    },
+    {
+     "x0": 8.63,
+     "x1": 10.25,
+     "h0": 31.49,
+     "h1": 31.98,
+     "depth": 0.09,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        242,
+        240,
+        229
+       ]
+      },
+      "leaves": 2
+     },
+     "glass": "curtain",
+     "sill": null
+    },
+    {
+     "x0": 8.63,
+     "x1": 10.25,
+     "h0": 34.4,
+     "h1": 34.89,
+     "depth": 0.09,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        242,
+        240,
+        229
+       ]
+      },
+      "leaves": 2
+     },
+     "glass": "curtain",
+     "sill": null
+    },
+    {
+     "x0": 8.63,
+     "x1": 10.25,
+     "h0": 37.31,
+     "h1": 37.8,
+     "depth": 0.09,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        242,
+        240,
+        229
+       ]
+      },
+      "leaves": 2
+     },
+     "glass": "curtain",
+     "sill": null
+    },
+    {
+     "x0": 8.63,
+     "x1": 10.25,
+     "h0": 40.22,
+     "h1": 40.71,
+     "depth": 0.09,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        242,
+        240,
+        229
+       ]
+      },
+      "leaves": 2
+     },
+     "glass": "curtain",
+     "sill": null
+    },
+    {
+     "x0": 8.63,
+     "x1": 10.25,
+     "h0": 43.13,
+     "h1": 43.62,
+     "depth": 0.09,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        242,
+        240,
+        229
+       ]
+      },
+      "leaves": 2
+     },
+     "glass": "curtain",
+     "sill": null
+    },
+    {
+     "x0": 8.63,
+     "x1": 10.25,
+     "h0": 46.04,
+     "h1": 46.53,
+     "depth": 0.09,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        242,
+        240,
+        229
+       ]
+      },
+      "leaves": 2
+     },
+     "glass": "curtain",
+     "sill": null
+    },
+    {
+     "x0": 8.63,
+     "x1": 10.25,
+     "h0": 48.95,
+     "h1": 49.44,
+     "depth": 0.09,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        242,
+        240,
+        229
+       ]
+      },
+      "leaves": 2
+     },
+     "glass": "curtain",
+     "sill": null
+    }
+   ],
+   "trims": [
+    {
+     "x0": 4.26,
+     "x1": 13,
+     "h0": 6.78,
+     "h1": 6.96,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       231,
+       230,
+       224
+      ]
+     },
+     "out": 0.07,
+     "type": "slab_edge"
+    },
+    {
+     "x0": 4.26,
+     "x1": 13,
+     "h0": 9.69,
+     "h1": 9.87,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       231,
+       230,
+       224
+      ]
+     },
+     "out": 0.07,
+     "type": "slab_edge"
+    },
+    {
+     "x0": 4.26,
+     "x1": 13,
+     "h0": 12.6,
+     "h1": 12.78,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       231,
+       230,
+       224
+      ]
+     },
+     "out": 0.07,
+     "type": "slab_edge"
+    },
+    {
+     "x0": 4.26,
+     "x1": 13,
+     "h0": 15.51,
+     "h1": 15.69,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       231,
+       230,
+       224
+      ]
+     },
+     "out": 0.07,
+     "type": "slab_edge"
+    },
+    {
+     "x0": 4.26,
+     "x1": 13,
+     "h0": 18.42,
+     "h1": 18.6,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       231,
+       230,
+       224
+      ]
+     },
+     "out": 0.07,
+     "type": "slab_edge"
+    },
+    {
+     "x0": 4.26,
+     "x1": 13,
+     "h0": 21.33,
+     "h1": 21.51,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       231,
+       230,
+       224
+      ]
+     },
+     "out": 0.07,
+     "type": "slab_edge"
+    },
+    {
+     "x0": 4.26,
+     "x1": 13,
+     "h0": 24.24,
+     "h1": 24.42,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       231,
+       230,
+       224
+      ]
+     },
+     "out": 0.07,
+     "type": "slab_edge"
+    },
+    {
+     "x0": 4.26,
+     "x1": 13,
+     "h0": 27.15,
+     "h1": 27.33,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       231,
+       230,
+       224
+      ]
+     },
+     "out": 0.07,
+     "type": "slab_edge"
+    },
+    {
+     "x0": 4.26,
+     "x1": 13,
+     "h0": 30.06,
+     "h1": 30.24,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       231,
+       230,
+       224
+      ]
+     },
+     "out": 0.07,
+     "type": "slab_edge"
+    },
+    {
+     "x0": 4.26,
+     "x1": 13,
+     "h0": 32.97,
+     "h1": 33.15,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       231,
+       230,
+       224
+      ]
+     },
+     "out": 0.07,
+     "type": "slab_edge"
+    },
+    {
+     "x0": 4.26,
+     "x1": 13,
+     "h0": 35.88,
+     "h1": 36.06,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       231,
+       230,
+       224
+      ]
+     },
+     "out": 0.07,
+     "type": "slab_edge"
+    },
+    {
+     "x0": 4.26,
+     "x1": 13,
+     "h0": 38.79,
+     "h1": 38.97,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       231,
+       230,
+       224
+      ]
+     },
+     "out": 0.07,
+     "type": "slab_edge"
+    },
+    {
+     "x0": 4.26,
+     "x1": 13,
+     "h0": 41.7,
+     "h1": 41.88,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       231,
+       230,
+       224
+      ]
+     },
+     "out": 0.07,
+     "type": "slab_edge"
+    },
+    {
+     "x0": 4.26,
+     "x1": 13,
+     "h0": 44.61,
+     "h1": 44.79,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       231,
+       230,
+       224
+      ]
+     },
+     "out": 0.07,
+     "type": "slab_edge"
+    },
+    {
+     "x0": 4.26,
+     "x1": 13,
+     "h0": 47.52,
+     "h1": 47.7,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       231,
+       230,
+       224
+      ]
+     },
+     "out": 0.07,
+     "type": "slab_edge"
+    },
+    {
+     "x0": 4.26,
+     "x1": 13,
+     "h0": 50.52,
+     "h1": 50.7,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       231,
+       230,
+       224
+      ]
+     },
+     "out": 0.07,
+     "type": "slab_edge"
+    },
+    {
+     "x0": 4.26,
+     "x1": 13,
+     "h0": 52.93,
+     "h1": 53.1,
+     "type": "slab_edge",
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       231,
+       230,
+       224
+      ]
+     },
+     "out": 0.076
+    }
+   ],
+   "base": {
+    "top": 6.96,
+    "skin": {
+     "m": "stucco_smooth",
+     "t": [
+      160,
+      161,
+      153
+     ]
+    }
+   }
+  },
+  {
+   "x0": 13,
+   "x1": 33.4,
+   "top": 50.7,
+   "skin": {
+    "m": "stucco_smooth",
+    "t": [
+     168,
+     163,
+     151
+    ]
+   },
+   "bands": [
+    {
+     "x0": 13,
+     "x1": 26.13,
+     "h0": 6.77,
+     "h1": 50.7,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       168,
+       163,
+       151
+      ]
+     },
+     "out": 1
+    },
+    {
+     "x0": 29.29,
+     "x1": 33.4,
+     "h0": 6.77,
+     "h1": 50.7,
+     "skin": {
+      "m": "tile_mosaic",
+      "t": [
+       182,
+       181,
+       160
+      ]
+     },
+     "out": 1
+    }
+   ],
+   "ground": [
+    {
+     "x0": 13.27,
+     "x1": 13.4,
+     "h0": 1.48,
+     "h1": 3.75,
+     "kind": "glazing",
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       130,
+       128,
+       119
+      ]
+     },
+     "inside": "dark",
+     "grid": {
+      "cols": 1,
+      "rows": 1
+     },
+     "depth": 0.145,
+     "leaded": {
+      "style": "squares",
+      "cols": 1,
+      "rows": 14,
+      "colours": [
+       [
+        149,
+        149,
+        139
+       ],
+       [
+        151,
+        151,
+        143
+       ],
+       [
+        147,
+        148,
+        138
+       ]
+      ],
+      "lead": {
+       "m": "metal_painted",
+       "t": [
+        94,
+        95,
+        89
+       ]
+      },
+      "share": 1
+     }
+    },
+    {
+     "x0": 14.12,
+     "x1": 16.72,
+     "h0": 1.48,
+     "h1": 3.75,
+     "kind": "glazing",
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       130,
+       128,
+       119
+      ]
+     },
+     "inside": "dark",
+     "grid": {
+      "cols": 1,
+      "rows": 1
+     },
+     "depth": 0.145,
+     "leaded": {
+      "style": "squares",
+      "cols": 16,
+      "rows": 14,
+      "colours": [
+       [
+        149,
+        149,
+        139
+       ],
+       [
+        151,
+        151,
+        143
+       ],
+       [
+        147,
+        148,
+        138
+       ]
+      ],
+      "lead": {
+       "m": "metal_painted",
+       "t": [
+        94,
+        95,
+        89
+       ]
+      },
+      "share": 1
+     }
+    },
+    {
+     "x0": 13.4,
+     "x1": 14.12,
+     "h0": 1.48,
+     "h1": 3.75,
+     "kind": "glazing",
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       130,
+       128,
+       119
+      ]
+     },
+     "inside": "dark",
+     "grid": {
+      "cols": 2,
+      "rows": 1
+     },
+     "depth": 0.13
+    },
+    {
+     "x0": 17.16,
+     "x1": 20.89,
+     "h0": 1.48,
+     "h1": 3.75,
+     "kind": "glazing",
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       130,
+       128,
+       119
+      ]
+     },
+     "inside": "dark",
+     "grid": {
+      "cols": 1,
+      "rows": 1
+     },
+     "depth": 0.145,
+     "leaded": {
+      "style": "squares",
+      "cols": 23,
+      "rows": 14,
+      "colours": [
+       [
+        149,
+        149,
+        139
+       ],
+       [
+        151,
+        151,
+        143
+       ],
+       [
+        147,
+        148,
+        138
+       ]
+      ],
+      "lead": {
+       "m": "metal_painted",
+       "t": [
+        94,
+        95,
+        89
+       ]
+      },
+      "share": 1
+     }
+    },
+    {
+     "x0": 21.39,
+     "x1": 25.32,
+     "h0": 1.48,
+     "h1": 3.75,
+     "kind": "glazing",
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       130,
+       128,
+       119
+      ]
+     },
+     "inside": "dark",
+     "grid": {
+      "cols": 1,
+      "rows": 1
+     },
+     "depth": 0.145,
+     "leaded": {
+      "style": "squares",
+      "cols": 24,
+      "rows": 14,
+      "colours": [
+       [
+        149,
+        149,
+        139
+       ],
+       [
+        151,
+        151,
+        143
+       ],
+       [
+        147,
+        148,
+        138
+       ]
+      ],
+      "lead": {
+       "m": "metal_painted",
+       "t": [
+        94,
+        95,
+        89
+       ]
+      },
+      "share": 1
+     }
+    },
+    {
+     "x0": 25.77,
+     "x1": 29.03,
+     "h0": 1.48,
+     "h1": 3.75,
+     "kind": "glazing",
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       130,
+       128,
+       119
+      ]
+     },
+     "inside": "dark",
+     "grid": {
+      "cols": 1,
+      "rows": 1
+     },
+     "depth": 0.145,
+     "leaded": {
+      "style": "squares",
+      "cols": 20,
+      "rows": 14,
+      "colours": [
+       [
+        149,
+        149,
+        139
+       ],
+       [
+        151,
+        151,
+        143
+       ],
+       [
+        147,
+        148,
+        138
+       ]
+      ],
+      "lead": {
+       "m": "metal_painted",
+       "t": [
+        94,
+        95,
+        89
+       ]
+      },
+      "share": 1
+     }
+    },
+    {
+     "x0": 29.45,
+     "x1": 32.4,
+     "h0": 1.48,
+     "h1": 3.75,
+     "kind": "glazing",
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       130,
+       128,
+       119
+      ]
+     },
+     "inside": "dark",
+     "grid": {
+      "cols": 1,
+      "rows": 1
+     },
+     "depth": 0.145,
+     "leaded": {
+      "style": "squares",
+      "cols": 18,
+      "rows": 14,
+      "colours": [
+       [
+        149,
+        149,
+        139
+       ],
+       [
+        151,
+        151,
+        143
+       ],
+       [
+        147,
+        148,
+        138
+       ]
+      ],
+      "lead": {
+       "m": "metal_painted",
+       "t": [
+        94,
+        95,
+        89
+       ]
+      },
+      "share": 1
+     }
+    },
+    {
+     "x0": 26.29,
+     "x1": 29.1,
+     "h0": 4.55,
+     "h1": 6.27,
+     "kind": "glazing",
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       130,
+       128,
+       119
+      ]
+     },
+     "inside": "dark",
+     "grid": {
+      "cols": 4,
+      "rows": 1
+     }
+    },
+    {
+     "x0": 29.62,
+     "x1": 32.37,
+     "h0": 4.55,
+     "h1": 6.27,
+     "kind": "glazing",
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       130,
+       128,
+       119
+      ]
+     },
+     "inside": "dark",
+     "grid": {
+      "cols": 3,
+      "rows": 1
+     }
+    },
+    {
+     "x0": 13.3,
+     "x1": 14.4,
+     "h0": 4.55,
+     "h1": 6.39,
+     "kind": "glazing",
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       130,
+       128,
+       119
+      ]
+     },
+     "inside": "dark",
+     "grid": {
+      "cols": 1,
+      "rows": 1
+     },
+     "depth": 0.145,
+     "leaded": {
+      "style": "squares",
+      "cols": 7,
+      "rows": 11,
+      "colours": [
+       [
+        149,
+        149,
+        139
+       ],
+       [
+        151,
+        151,
+        143
+       ],
+       [
+        147,
+        148,
+        138
+       ]
+      ],
+      "lead": {
+       "m": "metal_painted",
+       "t": [
+        94,
+        95,
+        89
+       ]
+      },
+      "share": 1
+     }
+    },
+    {
+     "x0": 15.25,
+     "x1": 16.74,
+     "h0": 4.55,
+     "h1": 6.39,
+     "kind": "glazing",
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       130,
+       128,
+       119
+      ]
+     },
+     "inside": "dark",
+     "grid": {
+      "cols": 1,
+      "rows": 1
+     },
+     "depth": 0.145,
+     "leaded": {
+      "style": "squares",
+      "cols": 9,
+      "rows": 11,
+      "colours": [
+       [
+        149,
+        149,
+        139
+       ],
+       [
+        151,
+        151,
+        143
+       ],
+       [
+        147,
+        148,
+        138
+       ]
+      ],
+      "lead": {
+       "m": "metal_painted",
+       "t": [
+        94,
+        95,
+        89
+       ]
+      },
+      "share": 1
+     }
+    },
+    {
+     "x0": 14.4,
+     "x1": 15.25,
+     "h0": 4.55,
+     "h1": 6.39,
+     "kind": "glazing",
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       130,
+       128,
+       119
+      ]
+     },
+     "inside": "dark",
+     "grid": {
+      "cols": 2,
+      "rows": 1
+     },
+     "depth": 0.13
+    },
+    {
+     "x0": 17.16,
+     "x1": 18.55,
+     "h0": 4.55,
+     "h1": 6.39,
+     "kind": "glazing",
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       130,
+       128,
+       119
+      ]
+     },
+     "inside": "dark",
+     "grid": {
+      "cols": 1,
+      "rows": 1
+     },
+     "depth": 0.145,
+     "leaded": {
+      "style": "squares",
+      "cols": 8,
+      "rows": 11,
+      "colours": [
+       [
+        149,
+        149,
+        139
+       ],
+       [
+        151,
+        151,
+        143
+       ],
+       [
+        147,
+        148,
+        138
+       ]
+      ],
+      "lead": {
+       "m": "metal_painted",
+       "t": [
+        94,
+        95,
+        89
+       ]
+      },
+      "share": 1
+     }
+    },
+    {
+     "x0": 19.4,
+     "x1": 20.89,
+     "h0": 4.55,
+     "h1": 6.39,
+     "kind": "glazing",
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       130,
+       128,
+       119
+      ]
+     },
+     "inside": "dark",
+     "grid": {
+      "cols": 1,
+      "rows": 1
+     },
+     "depth": 0.145,
+     "leaded": {
+      "style": "squares",
+      "cols": 9,
+      "rows": 11,
+      "colours": [
+       [
+        149,
+        149,
+        139
+       ],
+       [
+        151,
+        151,
+        143
+       ],
+       [
+        147,
+        148,
+        138
+       ]
+      ],
+      "lead": {
+       "m": "metal_painted",
+       "t": [
+        94,
+        95,
+        89
+       ]
+      },
+      "share": 1
+     }
+    },
+    {
+     "x0": 18.55,
+     "x1": 19.4,
+     "h0": 4.55,
+     "h1": 6.39,
+     "kind": "glazing",
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       130,
+       128,
+       119
+      ]
+     },
+     "inside": "dark",
+     "grid": {
+      "cols": 2,
+      "rows": 1
+     },
+     "depth": 0.13
+    },
+    {
+     "x0": 21.39,
+     "x1": 22.64,
+     "h0": 4.55,
+     "h1": 6.39,
+     "kind": "glazing",
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       130,
+       128,
+       119
+      ]
+     },
+     "inside": "dark",
+     "grid": {
+      "cols": 1,
+      "rows": 1
+     },
+     "depth": 0.145,
+     "leaded": {
+      "style": "squares",
+      "cols": 8,
+      "rows": 11,
+      "colours": [
+       [
+        149,
+        149,
+        139
+       ],
+       [
+        151,
+        151,
+        143
+       ],
+       [
+        147,
+        148,
+        138
+       ]
+      ],
+      "lead": {
+       "m": "metal_painted",
+       "t": [
+        94,
+        95,
+        89
+       ]
+      },
+      "share": 1
+     }
+    },
+    {
+     "x0": 23.49,
+     "x1": 25.32,
+     "h0": 4.55,
+     "h1": 6.39,
+     "kind": "glazing",
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       130,
+       128,
+       119
+      ]
+     },
+     "inside": "dark",
+     "grid": {
+      "cols": 1,
+      "rows": 1
+     },
+     "depth": 0.145,
+     "leaded": {
+      "style": "squares",
+      "cols": 11,
+      "rows": 11,
+      "colours": [
+       [
+        149,
+        149,
+        139
+       ],
+       [
+        151,
+        151,
+        143
+       ],
+       [
+        147,
+        148,
+        138
+       ]
+      ],
+      "lead": {
+       "m": "metal_painted",
+       "t": [
+        94,
+        95,
+        89
+       ]
+      },
+      "share": 1
+     }
+    },
+    {
+     "x0": 22.64,
+     "x1": 23.49,
+     "h0": 4.55,
+     "h1": 6.39,
+     "kind": "glazing",
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       130,
+       128,
+       119
+      ]
+     },
+     "inside": "dark",
+     "grid": {
+      "cols": 2,
+      "rows": 1
+     },
+     "depth": 0.13
+    }
+   ],
+   "extras": [
+    {
+     "x0": 13,
+     "x1": 33.4,
+     "h0": 4.08,
+     "h1": 4.26,
+     "type": "cables"
+    },
+    {
+     "x0": 26.38,
+     "x1": 28.94,
+     "h0": 1.48,
+     "h1": 2.53,
+     "type": "sign",
+     "text": "ELTON JOHN    JOHN LENNON",
+     "board": [
+      237,
+      141,
+      54
+     ],
+     "ink": [
+      244,
+      241,
+      232
+     ]
+    },
+    {
+     "x0": 29.55,
+     "x1": 32.13,
+     "h0": 1.49,
+     "h1": 2.55,
+     "type": "sign",
+     "text": "2x1",
+     "board": [
+      237,
+      141,
+      54
+     ],
+     "ink": [
+      46,
+      42,
+      42
+     ]
+    },
+    {
+     "x0": 31,
+     "x1": 31.9,
+     "h0": 0.61,
+     "h1": 1.36,
+     "type": "graffiti"
+    },
+    {
+     "x0": 17.98,
+     "x1": 19.7,
+     "h0": 7.65,
+     "h1": 9.13,
+     "type": "vent",
+     "skin": {
+      "m": "concrete",
+      "t": [
+       222,
+       215,
+       201
+      ]
+     }
+    },
+    {
+     "x0": 17.98,
+     "x1": 19.7,
+     "h0": 10.56,
+     "h1": 12.04,
+     "type": "vent",
+     "skin": {
+      "m": "concrete",
+      "t": [
+       222,
+       215,
+       201
+      ]
+     }
+    },
+    {
+     "x0": 17.98,
+     "x1": 19.7,
+     "h0": 13.47,
+     "h1": 14.95,
+     "type": "vent",
+     "skin": {
+      "m": "concrete",
+      "t": [
+       222,
+       215,
+       201
+      ]
+     }
+    },
+    {
+     "x0": 17.98,
+     "x1": 19.7,
+     "h0": 16.38,
+     "h1": 17.86,
+     "type": "vent",
+     "skin": {
+      "m": "concrete",
+      "t": [
+       222,
+       215,
+       201
+      ]
+     }
+    },
+    {
+     "x0": 17.98,
+     "x1": 19.7,
+     "h0": 19.29,
+     "h1": 20.77,
+     "type": "vent",
+     "skin": {
+      "m": "concrete",
+      "t": [
+       222,
+       215,
+       201
+      ]
+     }
+    },
+    {
+     "x0": 17.98,
+     "x1": 19.7,
+     "h0": 22.2,
+     "h1": 23.68,
+     "type": "vent",
+     "skin": {
+      "m": "concrete",
+      "t": [
+       222,
+       215,
+       201
+      ]
+     }
+    },
+    {
+     "x0": 17.98,
+     "x1": 19.7,
+     "h0": 25.11,
+     "h1": 26.59,
+     "type": "vent",
+     "skin": {
+      "m": "concrete",
+      "t": [
+       222,
+       215,
+       201
+      ]
+     }
+    },
+    {
+     "x0": 17.98,
+     "x1": 19.7,
+     "h0": 28.02,
+     "h1": 29.5,
+     "type": "vent",
+     "skin": {
+      "m": "concrete",
+      "t": [
+       222,
+       215,
+       201
+      ]
+     }
+    },
+    {
+     "x0": 17.98,
+     "x1": 19.7,
+     "h0": 30.93,
+     "h1": 32.41,
+     "type": "vent",
+     "skin": {
+      "m": "concrete",
+      "t": [
+       222,
+       215,
+       201
+      ]
+     }
+    },
+    {
+     "x0": 17.98,
+     "x1": 19.7,
+     "h0": 33.84,
+     "h1": 35.32,
+     "type": "vent",
+     "skin": {
+      "m": "concrete",
+      "t": [
+       222,
+       215,
+       201
+      ]
+     }
+    },
+    {
+     "x0": 17.98,
+     "x1": 19.7,
+     "h0": 36.75,
+     "h1": 38.23,
+     "type": "vent",
+     "skin": {
+      "m": "concrete",
+      "t": [
+       222,
+       215,
+       201
+      ]
+     }
+    },
+    {
+     "x0": 17.98,
+     "x1": 19.7,
+     "h0": 39.66,
+     "h1": 41.14,
+     "type": "vent",
+     "skin": {
+      "m": "concrete",
+      "t": [
+       222,
+       215,
+       201
+      ]
+     }
+    },
+    {
+     "x0": 17.98,
+     "x1": 19.7,
+     "h0": 42.57,
+     "h1": 44.05,
+     "type": "vent",
+     "skin": {
+      "m": "concrete",
+      "t": [
+       222,
+       215,
+       201
+      ]
+     }
+    },
+    {
+     "x0": 17.98,
+     "x1": 19.7,
+     "h0": 45.48,
+     "h1": 46.96,
+     "type": "vent",
+     "skin": {
+      "m": "concrete",
+      "t": [
+       222,
+       215,
+       201
+      ]
+     }
+    },
+    {
+     "x0": 17.98,
+     "x1": 19.7,
+     "h0": 48.39,
+     "h1": 49.87,
+     "type": "vent",
+     "skin": {
+      "m": "concrete",
+      "t": [
+       222,
+       215,
+       201
+      ]
+     }
+    },
+    {
+     "type": "bar",
+     "line": [
+      [
+       13.445,
+       1.48,
+       -0.035
+      ],
+      [
+       13.445,
+       3.75,
+       -0.035
+      ]
+     ],
+     "w": 0.018,
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       56,
+       54,
+       50
+      ]
+     },
+     "xs": [
+      13.445,
+      13.555,
+      13.665,
+      13.775,
+      13.885,
+      13.995
+     ]
+    },
+    {
+     "x0": 13.33,
+     "x1": 15.37,
+     "h0": 3.03,
+     "h1": 3.69,
+     "type": "vent",
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       56,
+       54,
+       50
+      ]
+     }
+    },
+    {
+     "x0": 26.43,
+     "x1": 27.74,
+     "h0": 4.61,
+     "h1": 5.63,
+     "type": "vent",
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       56,
+       54,
+       50
+      ]
+     }
+    },
+    {
+     "x0": 29.5,
+     "x1": 33.34,
+     "h0": 4,
+     "h1": 4.62,
+     "type": "sign",
+     "text": "egarsat",
+     "board": [
+      209,
+      54,
+      51
+     ],
+     "ink": [
+      242,
+      240,
+      229
+     ],
+     "slant": true
+    },
+    {
+     "x0": 14.5,
+     "x1": 15.45,
+     "h0": 1.51,
+     "h1": 2.78,
+     "type": "painting",
+     "shapes": [
+      {
+       "t": [
+        242,
+        240,
+        229
+       ],
+       "text": "ELTON JOHN | + | JOHN LENNON",
+       "box": [
+        0.04,
+        0.96,
+        0.4,
+        0.94
+       ],
+       "weight": 800
+      },
+      {
+       "t": [
+        242,
+        240,
+        229
+       ],
+       "circle": [
+        0.5,
+        -0.17,
+        0.54
+       ]
+      },
+      {
+       "t": [
+        46,
+        44,
+        43
+       ],
+       "text": "2x1",
+       "box": [
+        0.22,
+        0.78,
+        0.02,
+        0.23
+       ],
+       "weight": 900
+      }
+     ],
+     "skin": {
+      "m": "panel",
+      "t": [
+       222,
+       91,
+       47
+      ]
+     },
+     "out": 0.035
+    },
+    {
+     "x0": 18.64,
+     "x1": 19.59,
+     "h0": 1.51,
+     "h1": 2.78,
+     "type": "painting",
+     "shapes": [
+      {
+       "t": [
+        242,
+        240,
+        229
+       ],
+       "text": "ELTON JOHN | + | JOHN LENNON",
+       "box": [
+        0.04,
+        0.96,
+        0.4,
+        0.94
+       ],
+       "weight": 800
+      },
+      {
+       "t": [
+        242,
+        240,
+        229
+       ],
+       "circle": [
+        0.5,
+        -0.17,
+        0.54
+       ]
+      },
+      {
+       "t": [
+        46,
+        44,
+        43
+       ],
+       "text": "2x1",
+       "box": [
+        0.22,
+        0.78,
+        0.02,
+        0.23
+       ],
+       "weight": 900
+      }
+     ],
+     "skin": {
+      "m": "panel",
+      "t": [
+       222,
+       91,
+       47
+      ]
+     },
+     "out": 0.035
+    },
+    {
+     "x0": 22.97,
+     "x1": 23.92,
+     "h0": 1.51,
+     "h1": 2.78,
+     "type": "painting",
+     "shapes": [
+      {
+       "t": [
+        242,
+        240,
+        229
+       ],
+       "text": "ELTON JOHN | + | JOHN LENNON",
+       "box": [
+        0.04,
+        0.96,
+        0.4,
+        0.94
+       ],
+       "weight": 800
+      },
+      {
+       "t": [
+        242,
+        240,
+        229
+       ],
+       "circle": [
+        0.5,
+        -0.17,
+        0.54
+       ]
+      },
+      {
+       "t": [
+        46,
+        44,
+        43
+       ],
+       "text": "2x1",
+       "box": [
+        0.22,
+        0.78,
+        0.02,
+        0.23
+       ],
+       "weight": 900
+      }
+     ],
+     "skin": {
+      "m": "panel",
+      "t": [
+       222,
+       91,
+       47
+      ]
+     },
+     "out": 0.035
+    }
+   ],
+   "windows": [
+    {
+     "x0": 14.26,
+     "x1": 15.75,
+     "h0": 7.4,
+     "h1": 9.38,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        170,
+        161,
+        146
+       ]
+      },
+      "leaves": 2
+     },
+     "sill": null,
+     "depth": 0.31,
+     "blind": {
+      "type": "roller",
+      "down": 0.18,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        170,
+        161,
+        146
+       ]
+      }
+     }
+    },
+    {
+     "x0": 22.91,
+     "x1": 24.4,
+     "h0": 7.4,
+     "h1": 9.38,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        170,
+        161,
+        146
+       ]
+      },
+      "leaves": 2
+     },
+     "sill": null,
+     "depth": 0.31,
+     "blind": {
+      "type": "roller",
+      "down": 0.46,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        170,
+        161,
+        146
+       ]
+      }
+     }
+    },
+    {
+     "x0": 14.26,
+     "x1": 15.75,
+     "h0": 10.31,
+     "h1": 12.29,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        170,
+        161,
+        146
+       ]
+      },
+      "leaves": 2
+     },
+     "sill": null,
+     "depth": 0.31,
+     "blind": {
+      "type": "roller",
+      "down": 0.12,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        170,
+        161,
+        146
+       ]
+      }
+     }
+    },
+    {
+     "x0": 22.91,
+     "x1": 24.4,
+     "h0": 10.31,
+     "h1": 12.29,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        170,
+        161,
+        146
+       ]
+      },
+      "leaves": 2
+     },
+     "sill": null,
+     "depth": 0.31,
+     "blind": {
+      "type": "roller",
+      "down": 0.99,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        170,
+        161,
+        146
+       ]
+      }
+     }
+    },
+    {
+     "x0": 14.26,
+     "x1": 15.75,
+     "h0": 13.22,
+     "h1": 15.2,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        170,
+        161,
+        146
+       ]
+      },
+      "leaves": 2
+     },
+     "sill": null,
+     "depth": 0.31,
+     "blind": {
+      "type": "roller",
+      "down": 0.86,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        170,
+        161,
+        146
+       ]
+      }
+     }
+    },
+    {
+     "x0": 22.91,
+     "x1": 24.4,
+     "h0": 13.22,
+     "h1": 15.2,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        170,
+        161,
+        146
+       ]
+      },
+      "leaves": 2
+     },
+     "sill": null,
+     "depth": 0.31,
+     "blind": {
+      "type": "roller",
+      "down": 0.18,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        170,
+        161,
+        146
+       ]
+      }
+     }
+    },
+    {
+     "x0": 14.26,
+     "x1": 15.75,
+     "h0": 16.13,
+     "h1": 18.11,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        170,
+        161,
+        146
+       ]
+      },
+      "leaves": 2
+     },
+     "sill": null,
+     "depth": 0.31,
+     "blind": {
+      "type": "roller",
+      "down": 0.46,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        170,
+        161,
+        146
+       ]
+      }
+     }
+    },
+    {
+     "x0": 22.91,
+     "x1": 24.4,
+     "h0": 16.13,
+     "h1": 18.11,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        170,
+        161,
+        146
+       ]
+      },
+      "leaves": 2
+     },
+     "sill": null,
+     "depth": 0.31,
+     "blind": {
+      "type": "roller",
+      "down": 0.12,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        170,
+        161,
+        146
+       ]
+      }
+     }
+    },
+    {
+     "x0": 14.26,
+     "x1": 15.75,
+     "h0": 19.04,
+     "h1": 21.02,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        170,
+        161,
+        146
+       ]
+      },
+      "leaves": 2
+     },
+     "sill": null,
+     "depth": 0.31,
+     "blind": {
+      "type": "roller",
+      "down": 0.99,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        170,
+        161,
+        146
+       ]
+      }
+     }
+    },
+    {
+     "x0": 22.91,
+     "x1": 24.4,
+     "h0": 19.04,
+     "h1": 21.02,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        170,
+        161,
+        146
+       ]
+      },
+      "leaves": 2
+     },
+     "sill": null,
+     "depth": 0.31,
+     "blind": {
+      "type": "roller",
+      "down": 0.86,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        170,
+        161,
+        146
+       ]
+      }
+     }
+    },
+    {
+     "x0": 14.26,
+     "x1": 15.75,
+     "h0": 21.95,
+     "h1": 23.93,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        170,
+        161,
+        146
+       ]
+      },
+      "leaves": 2
+     },
+     "sill": null,
+     "depth": 0.31,
+     "blind": {
+      "type": "roller",
+      "down": 0.18,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        170,
+        161,
+        146
+       ]
+      }
+     }
+    },
+    {
+     "x0": 22.91,
+     "x1": 24.4,
+     "h0": 21.95,
+     "h1": 23.93,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        170,
+        161,
+        146
+       ]
+      },
+      "leaves": 2
+     },
+     "sill": null,
+     "depth": 0.31,
+     "blind": {
+      "type": "roller",
+      "down": 0.46,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        170,
+        161,
+        146
+       ]
+      }
+     }
+    },
+    {
+     "x0": 14.26,
+     "x1": 15.75,
+     "h0": 24.86,
+     "h1": 26.84,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        170,
+        161,
+        146
+       ]
+      },
+      "leaves": 2
+     },
+     "sill": null,
+     "depth": 0.31,
+     "blind": {
+      "type": "roller",
+      "down": 0.12,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        170,
+        161,
+        146
+       ]
+      }
+     }
+    },
+    {
+     "x0": 22.91,
+     "x1": 24.4,
+     "h0": 24.86,
+     "h1": 26.84,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        170,
+        161,
+        146
+       ]
+      },
+      "leaves": 2
+     },
+     "sill": null,
+     "depth": 0.31,
+     "blind": {
+      "type": "roller",
+      "down": 0.99,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        170,
+        161,
+        146
+       ]
+      }
+     }
+    },
+    {
+     "x0": 14.26,
+     "x1": 15.75,
+     "h0": 27.77,
+     "h1": 29.75,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        170,
+        161,
+        146
+       ]
+      },
+      "leaves": 2
+     },
+     "sill": null,
+     "depth": 0.31,
+     "blind": {
+      "type": "roller",
+      "down": 0.86,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        170,
+        161,
+        146
+       ]
+      }
+     }
+    },
+    {
+     "x0": 22.91,
+     "x1": 24.4,
+     "h0": 27.77,
+     "h1": 29.75,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        170,
+        161,
+        146
+       ]
+      },
+      "leaves": 2
+     },
+     "sill": null,
+     "depth": 0.31,
+     "blind": {
+      "type": "roller",
+      "down": 0.18,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        170,
+        161,
+        146
+       ]
+      }
+     }
+    },
+    {
+     "x0": 14.26,
+     "x1": 15.75,
+     "h0": 30.68,
+     "h1": 32.66,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        170,
+        161,
+        146
+       ]
+      },
+      "leaves": 2
+     },
+     "sill": null,
+     "depth": 0.31,
+     "blind": {
+      "type": "roller",
+      "down": 0.46,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        170,
+        161,
+        146
+       ]
+      }
+     }
+    },
+    {
+     "x0": 22.91,
+     "x1": 24.4,
+     "h0": 30.68,
+     "h1": 32.66,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        170,
+        161,
+        146
+       ]
+      },
+      "leaves": 2
+     },
+     "sill": null,
+     "depth": 0.31,
+     "blind": {
+      "type": "roller",
+      "down": 0.12,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        170,
+        161,
+        146
+       ]
+      }
+     }
+    },
+    {
+     "x0": 14.26,
+     "x1": 15.75,
+     "h0": 33.59,
+     "h1": 35.57,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        170,
+        161,
+        146
+       ]
+      },
+      "leaves": 2
+     },
+     "sill": null,
+     "depth": 0.31,
+     "blind": {
+      "type": "roller",
+      "down": 0.99,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        170,
+        161,
+        146
+       ]
+      }
+     }
+    },
+    {
+     "x0": 22.91,
+     "x1": 24.4,
+     "h0": 33.59,
+     "h1": 35.57,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        170,
+        161,
+        146
+       ]
+      },
+      "leaves": 2
+     },
+     "sill": null,
+     "depth": 0.31,
+     "blind": {
+      "type": "roller",
+      "down": 0.86,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        170,
+        161,
+        146
+       ]
+      }
+     }
+    },
+    {
+     "x0": 14.26,
+     "x1": 15.75,
+     "h0": 36.5,
+     "h1": 38.48,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        170,
+        161,
+        146
+       ]
+      },
+      "leaves": 2
+     },
+     "sill": null,
+     "depth": 0.31,
+     "blind": {
+      "type": "roller",
+      "down": 0.18,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        170,
+        161,
+        146
+       ]
+      }
+     }
+    },
+    {
+     "x0": 22.91,
+     "x1": 24.4,
+     "h0": 36.5,
+     "h1": 38.48,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        170,
+        161,
+        146
+       ]
+      },
+      "leaves": 2
+     },
+     "sill": null,
+     "depth": 0.31,
+     "blind": {
+      "type": "roller",
+      "down": 0.46,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        170,
+        161,
+        146
+       ]
+      }
+     }
+    },
+    {
+     "x0": 14.26,
+     "x1": 15.75,
+     "h0": 39.41,
+     "h1": 41.39,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        170,
+        161,
+        146
+       ]
+      },
+      "leaves": 2
+     },
+     "sill": null,
+     "depth": 0.31,
+     "blind": {
+      "type": "roller",
+      "down": 0.12,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        170,
+        161,
+        146
+       ]
+      }
+     }
+    },
+    {
+     "x0": 22.91,
+     "x1": 24.4,
+     "h0": 39.41,
+     "h1": 41.39,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        170,
+        161,
+        146
+       ]
+      },
+      "leaves": 2
+     },
+     "sill": null,
+     "depth": 0.31,
+     "blind": {
+      "type": "roller",
+      "down": 0.99,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        170,
+        161,
+        146
+       ]
+      }
+     }
+    },
+    {
+     "x0": 14.26,
+     "x1": 15.75,
+     "h0": 42.32,
+     "h1": 44.3,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        170,
+        161,
+        146
+       ]
+      },
+      "leaves": 2
+     },
+     "sill": null,
+     "depth": 0.31,
+     "blind": {
+      "type": "roller",
+      "down": 0.86,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        170,
+        161,
+        146
+       ]
+      }
+     }
+    },
+    {
+     "x0": 22.91,
+     "x1": 24.4,
+     "h0": 42.32,
+     "h1": 44.3,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        170,
+        161,
+        146
+       ]
+      },
+      "leaves": 2
+     },
+     "sill": null,
+     "depth": 0.31,
+     "blind": {
+      "type": "roller",
+      "down": 0.18,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        170,
+        161,
+        146
+       ]
+      }
+     }
+    },
+    {
+     "x0": 14.26,
+     "x1": 15.75,
+     "h0": 45.23,
+     "h1": 47.21,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        170,
+        161,
+        146
+       ]
+      },
+      "leaves": 2
+     },
+     "sill": null,
+     "depth": 0.31,
+     "blind": {
+      "type": "roller",
+      "down": 0.46,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        170,
+        161,
+        146
+       ]
+      }
+     }
+    },
+    {
+     "x0": 22.91,
+     "x1": 24.4,
+     "h0": 45.23,
+     "h1": 47.21,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        170,
+        161,
+        146
+       ]
+      },
+      "leaves": 2
+     },
+     "sill": null,
+     "depth": 0.31,
+     "blind": {
+      "type": "roller",
+      "down": 0.12,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        170,
+        161,
+        146
+       ]
+      }
+     }
+    },
+    {
+     "x0": 14.26,
+     "x1": 15.75,
+     "h0": 48.14,
+     "h1": 50.12,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        170,
+        161,
+        146
+       ]
+      },
+      "leaves": 2
+     },
+     "sill": null,
+     "depth": 0.31,
+     "blind": {
+      "type": "roller",
+      "down": 0.99,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        170,
+        161,
+        146
+       ]
+      }
+     }
+    },
+    {
+     "x0": 22.91,
+     "x1": 24.4,
+     "h0": 48.14,
+     "h1": 50.12,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        170,
+        161,
+        146
+       ]
+      },
+      "leaves": 2
+     },
+     "sill": null,
+     "depth": 0.31,
+     "blind": {
+      "type": "roller",
+      "down": 0.86,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        170,
+        161,
+        146
+       ]
+      }
+     }
+    },
+    {
+     "x0": 26.72,
+     "x1": 28.31,
+     "h0": 7.0,
+     "h1": 9.15,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        97,
+        99,
+        101
+       ]
+      },
+      "leaves": 2
+     },
+     "sill": null,
+     "blind": {
+      "type": "roller",
+      "down": 0.25,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        97,
+        99,
+        101
+       ]
+      }
+     }
+    },
+    {
+     "x0": 26.72,
+     "x1": 28.31,
+     "h0": 9.91,
+     "h1": 12.06,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        97,
+        99,
+        101
+       ]
+      },
+      "leaves": 2
+     },
+     "sill": null,
+     "blind": {
+      "type": "roller",
+      "down": 0.25,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        97,
+        99,
+        101
+       ]
+      }
+     }
+    },
+    {
+     "x0": 26.72,
+     "x1": 28.31,
+     "h0": 12.82,
+     "h1": 14.97,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        97,
+        99,
+        101
+       ]
+      },
+      "leaves": 2
+     },
+     "sill": null,
+     "blind": {
+      "type": "roller",
+      "down": 0.25,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        97,
+        99,
+        101
+       ]
+      }
+     }
+    },
+    {
+     "x0": 26.72,
+     "x1": 28.31,
+     "h0": 15.73,
+     "h1": 17.88,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        97,
+        99,
+        101
+       ]
+      },
+      "leaves": 2
+     },
+     "sill": null,
+     "blind": {
+      "type": "roller",
+      "down": 0.25,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        97,
+        99,
+        101
+       ]
+      }
+     }
+    },
+    {
+     "x0": 26.72,
+     "x1": 28.31,
+     "h0": 18.64,
+     "h1": 20.79,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        97,
+        99,
+        101
+       ]
+      },
+      "leaves": 2
+     },
+     "sill": null,
+     "blind": {
+      "type": "roller",
+      "down": 0.25,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        97,
+        99,
+        101
+       ]
+      }
+     }
+    },
+    {
+     "x0": 26.72,
+     "x1": 28.31,
+     "h0": 21.55,
+     "h1": 23.7,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        97,
+        99,
+        101
+       ]
+      },
+      "leaves": 2
+     },
+     "sill": null,
+     "blind": {
+      "type": "roller",
+      "down": 0.25,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        97,
+        99,
+        101
+       ]
+      }
+     }
+    },
+    {
+     "x0": 26.72,
+     "x1": 28.31,
+     "h0": 24.46,
+     "h1": 26.61,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        97,
+        99,
+        101
+       ]
+      },
+      "leaves": 2
+     },
+     "sill": null,
+     "blind": {
+      "type": "roller",
+      "down": 0.25,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        97,
+        99,
+        101
+       ]
+      }
+     }
+    },
+    {
+     "x0": 26.72,
+     "x1": 28.31,
+     "h0": 27.37,
+     "h1": 29.52,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        97,
+        99,
+        101
+       ]
+      },
+      "leaves": 2
+     },
+     "sill": null,
+     "blind": {
+      "type": "roller",
+      "down": 0.25,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        97,
+        99,
+        101
+       ]
+      }
+     }
+    },
+    {
+     "x0": 26.72,
+     "x1": 28.31,
+     "h0": 30.28,
+     "h1": 32.43,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        97,
+        99,
+        101
+       ]
+      },
+      "leaves": 2
+     },
+     "sill": null,
+     "blind": {
+      "type": "roller",
+      "down": 0.25,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        97,
+        99,
+        101
+       ]
+      }
+     }
+    },
+    {
+     "x0": 26.72,
+     "x1": 28.31,
+     "h0": 33.19,
+     "h1": 35.34,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        97,
+        99,
+        101
+       ]
+      },
+      "leaves": 2
+     },
+     "sill": null,
+     "blind": {
+      "type": "roller",
+      "down": 0.25,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        97,
+        99,
+        101
+       ]
+      }
+     }
+    },
+    {
+     "x0": 26.72,
+     "x1": 28.31,
+     "h0": 36.1,
+     "h1": 38.25,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        97,
+        99,
+        101
+       ]
+      },
+      "leaves": 2
+     },
+     "sill": null,
+     "blind": {
+      "type": "roller",
+      "down": 0.25,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        97,
+        99,
+        101
+       ]
+      }
+     }
+    },
+    {
+     "x0": 26.72,
+     "x1": 28.31,
+     "h0": 39.01,
+     "h1": 41.16,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        97,
+        99,
+        101
+       ]
+      },
+      "leaves": 2
+     },
+     "sill": null,
+     "blind": {
+      "type": "roller",
+      "down": 0.25,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        97,
+        99,
+        101
+       ]
+      }
+     }
+    },
+    {
+     "x0": 26.72,
+     "x1": 28.31,
+     "h0": 41.92,
+     "h1": 44.07,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        97,
+        99,
+        101
+       ]
+      },
+      "leaves": 2
+     },
+     "sill": null,
+     "blind": {
+      "type": "roller",
+      "down": 0.25,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        97,
+        99,
+        101
+       ]
+      }
+     }
+    },
+    {
+     "x0": 26.72,
+     "x1": 28.31,
+     "h0": 44.83,
+     "h1": 46.98,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        97,
+        99,
+        101
+       ]
+      },
+      "leaves": 2
+     },
+     "sill": null,
+     "blind": {
+      "type": "roller",
+      "down": 0.25,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        97,
+        99,
+        101
+       ]
+      }
+     }
+    },
+    {
+     "x0": 26.72,
+     "x1": 28.31,
+     "h0": 47.74,
+     "h1": 49.89,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        97,
+        99,
+        101
+       ]
+      },
+      "leaves": 2
+     },
+     "sill": null,
+     "blind": {
+      "type": "roller",
+      "down": 0.25,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        97,
+        99,
+        101
+       ]
+      }
+     }
+    }
+   ],
+   "balconies": [
+    {
+     "x0": 26.13,
+     "x1": 29.29,
+     "h": 6.96,
+     "out": 1,
+     "rail": {
+      "type": "iron",
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        67,
+        66,
+        65
+       ]
+      },
+      "h": 1.05
+     },
+     "slab": {
+      "thick": 0.19,
+      "skin": {
+       "m": "stucco_smooth",
+       "t": [
+        231,
+        230,
+        224
+       ]
+      },
+      "style": "plain"
+     }
+    },
+    {
+     "x0": 26.13,
+     "x1": 29.29,
+     "h": 9.87,
+     "out": 1,
+     "rail": {
+      "type": "iron",
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        67,
+        66,
+        65
+       ]
+      },
+      "h": 1.05
+     },
+     "slab": {
+      "thick": 0.19,
+      "skin": {
+       "m": "stucco_smooth",
+       "t": [
+        231,
+        230,
+        224
+       ]
+      },
+      "style": "plain"
+     }
+    },
+    {
+     "x0": 26.13,
+     "x1": 29.29,
+     "h": 12.78,
+     "out": 1,
+     "rail": {
+      "type": "iron",
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        67,
+        66,
+        65
+       ]
+      },
+      "h": 1.05
+     },
+     "slab": {
+      "thick": 0.19,
+      "skin": {
+       "m": "stucco_smooth",
+       "t": [
+        231,
+        230,
+        224
+       ]
+      },
+      "style": "plain"
+     }
+    },
+    {
+     "x0": 26.13,
+     "x1": 29.29,
+     "h": 15.69,
+     "out": 1,
+     "rail": {
+      "type": "iron",
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        67,
+        66,
+        65
+       ]
+      },
+      "h": 1.05
+     },
+     "slab": {
+      "thick": 0.19,
+      "skin": {
+       "m": "stucco_smooth",
+       "t": [
+        231,
+        230,
+        224
+       ]
+      },
+      "style": "plain"
+     }
+    },
+    {
+     "x0": 26.13,
+     "x1": 29.29,
+     "h": 18.6,
+     "out": 1,
+     "rail": {
+      "type": "iron",
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        67,
+        66,
+        65
+       ]
+      },
+      "h": 1.05
+     },
+     "slab": {
+      "thick": 0.19,
+      "skin": {
+       "m": "stucco_smooth",
+       "t": [
+        231,
+        230,
+        224
+       ]
+      },
+      "style": "plain"
+     }
+    },
+    {
+     "x0": 26.13,
+     "x1": 29.29,
+     "h": 21.51,
+     "out": 1,
+     "rail": {
+      "type": "iron",
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        67,
+        66,
+        65
+       ]
+      },
+      "h": 1.05
+     },
+     "slab": {
+      "thick": 0.19,
+      "skin": {
+       "m": "stucco_smooth",
+       "t": [
+        231,
+        230,
+        224
+       ]
+      },
+      "style": "plain"
+     }
+    },
+    {
+     "x0": 26.13,
+     "x1": 29.29,
+     "h": 24.42,
+     "out": 1,
+     "rail": {
+      "type": "iron",
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        67,
+        66,
+        65
+       ]
+      },
+      "h": 1.05
+     },
+     "slab": {
+      "thick": 0.19,
+      "skin": {
+       "m": "stucco_smooth",
+       "t": [
+        231,
+        230,
+        224
+       ]
+      },
+      "style": "plain"
+     }
+    },
+    {
+     "x0": 26.13,
+     "x1": 29.29,
+     "h": 27.33,
+     "out": 1,
+     "rail": {
+      "type": "iron",
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        67,
+        66,
+        65
+       ]
+      },
+      "h": 1.05
+     },
+     "slab": {
+      "thick": 0.19,
+      "skin": {
+       "m": "stucco_smooth",
+       "t": [
+        231,
+        230,
+        224
+       ]
+      },
+      "style": "plain"
+     }
+    },
+    {
+     "x0": 26.13,
+     "x1": 29.29,
+     "h": 30.24,
+     "out": 1,
+     "rail": {
+      "type": "iron",
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        67,
+        66,
+        65
+       ]
+      },
+      "h": 1.05
+     },
+     "slab": {
+      "thick": 0.19,
+      "skin": {
+       "m": "stucco_smooth",
+       "t": [
+        231,
+        230,
+        224
+       ]
+      },
+      "style": "plain"
+     }
+    },
+    {
+     "x0": 26.13,
+     "x1": 29.29,
+     "h": 33.15,
+     "out": 1,
+     "rail": {
+      "type": "iron",
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        67,
+        66,
+        65
+       ]
+      },
+      "h": 1.05
+     },
+     "slab": {
+      "thick": 0.19,
+      "skin": {
+       "m": "stucco_smooth",
+       "t": [
+        231,
+        230,
+        224
+       ]
+      },
+      "style": "plain"
+     }
+    },
+    {
+     "x0": 26.13,
+     "x1": 29.29,
+     "h": 36.06,
+     "out": 1,
+     "rail": {
+      "type": "iron",
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        67,
+        66,
+        65
+       ]
+      },
+      "h": 1.05
+     },
+     "slab": {
+      "thick": 0.19,
+      "skin": {
+       "m": "stucco_smooth",
+       "t": [
+        231,
+        230,
+        224
+       ]
+      },
+      "style": "plain"
+     }
+    },
+    {
+     "x0": 26.13,
+     "x1": 29.29,
+     "h": 38.97,
+     "out": 1,
+     "rail": {
+      "type": "iron",
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        67,
+        66,
+        65
+       ]
+      },
+      "h": 1.05
+     },
+     "slab": {
+      "thick": 0.19,
+      "skin": {
+       "m": "stucco_smooth",
+       "t": [
+        231,
+        230,
+        224
+       ]
+      },
+      "style": "plain"
+     }
+    },
+    {
+     "x0": 26.13,
+     "x1": 29.29,
+     "h": 41.88,
+     "out": 1,
+     "rail": {
+      "type": "iron",
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        67,
+        66,
+        65
+       ]
+      },
+      "h": 1.05
+     },
+     "slab": {
+      "thick": 0.19,
+      "skin": {
+       "m": "stucco_smooth",
+       "t": [
+        231,
+        230,
+        224
+       ]
+      },
+      "style": "plain"
+     }
+    },
+    {
+     "x0": 26.13,
+     "x1": 29.29,
+     "h": 44.79,
+     "out": 1,
+     "rail": {
+      "type": "iron",
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        67,
+        66,
+        65
+       ]
+      },
+      "h": 1.05
+     },
+     "slab": {
+      "thick": 0.19,
+      "skin": {
+       "m": "stucco_smooth",
+       "t": [
+        231,
+        230,
+        224
+       ]
+      },
+      "style": "plain"
+     }
+    },
+    {
+     "x0": 26.13,
+     "x1": 29.29,
+     "h": 47.7,
+     "out": 1,
+     "rail": {
+      "type": "iron",
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        67,
+        66,
+        65
+       ]
+      },
+      "h": 1.05
+     },
+     "slab": {
+      "thick": 0.19,
+      "skin": {
+       "m": "stucco_smooth",
+       "t": [
+        231,
+        230,
+        224
+       ]
+      },
+      "style": "plain"
+     }
+    }
+   ],
+   "trims": [
+    {
+     "x0": 13,
+     "x1": 26.13,
+     "h0": 6.78,
+     "h1": 6.96,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       231,
+       230,
+       224
+      ]
+     },
+     "out": 0.075,
+     "type": "slab_edge"
+    },
+    {
+     "x0": 13,
+     "x1": 26.13,
+     "h0": 9.69,
+     "h1": 9.87,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       231,
+       230,
+       224
+      ]
+     },
+     "out": 0.075,
+     "type": "slab_edge"
+    },
+    {
+     "x0": 13,
+     "x1": 26.13,
+     "h0": 12.6,
+     "h1": 12.78,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       231,
+       230,
+       224
+      ]
+     },
+     "out": 0.075,
+     "type": "slab_edge"
+    },
+    {
+     "x0": 13,
+     "x1": 26.13,
+     "h0": 15.51,
+     "h1": 15.69,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       231,
+       230,
+       224
+      ]
+     },
+     "out": 0.075,
+     "type": "slab_edge"
+    },
+    {
+     "x0": 13,
+     "x1": 26.13,
+     "h0": 18.42,
+     "h1": 18.6,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       231,
+       230,
+       224
+      ]
+     },
+     "out": 0.075,
+     "type": "slab_edge"
+    },
+    {
+     "x0": 13,
+     "x1": 26.13,
+     "h0": 21.33,
+     "h1": 21.51,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       231,
+       230,
+       224
+      ]
+     },
+     "out": 0.075,
+     "type": "slab_edge"
+    },
+    {
+     "x0": 13,
+     "x1": 26.13,
+     "h0": 24.24,
+     "h1": 24.42,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       231,
+       230,
+       224
+      ]
+     },
+     "out": 0.075,
+     "type": "slab_edge"
+    },
+    {
+     "x0": 13,
+     "x1": 26.13,
+     "h0": 27.15,
+     "h1": 27.33,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       231,
+       230,
+       224
+      ]
+     },
+     "out": 0.075,
+     "type": "slab_edge"
+    },
+    {
+     "x0": 13,
+     "x1": 26.13,
+     "h0": 30.06,
+     "h1": 30.24,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       231,
+       230,
+       224
+      ]
+     },
+     "out": 0.075,
+     "type": "slab_edge"
+    },
+    {
+     "x0": 13,
+     "x1": 26.13,
+     "h0": 32.97,
+     "h1": 33.15,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       231,
+       230,
+       224
+      ]
+     },
+     "out": 0.075,
+     "type": "slab_edge"
+    },
+    {
+     "x0": 13,
+     "x1": 26.13,
+     "h0": 35.88,
+     "h1": 36.06,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       231,
+       230,
+       224
+      ]
+     },
+     "out": 0.075,
+     "type": "slab_edge"
+    },
+    {
+     "x0": 13,
+     "x1": 26.13,
+     "h0": 38.79,
+     "h1": 38.97,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       231,
+       230,
+       224
+      ]
+     },
+     "out": 0.075,
+     "type": "slab_edge"
+    },
+    {
+     "x0": 13,
+     "x1": 26.13,
+     "h0": 41.7,
+     "h1": 41.88,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       231,
+       230,
+       224
+      ]
+     },
+     "out": 0.075,
+     "type": "slab_edge"
+    },
+    {
+     "x0": 13,
+     "x1": 26.13,
+     "h0": 44.61,
+     "h1": 44.79,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       231,
+       230,
+       224
+      ]
+     },
+     "out": 0.075,
+     "type": "slab_edge"
+    },
+    {
+     "x0": 13,
+     "x1": 26.13,
+     "h0": 47.52,
+     "h1": 47.7,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       231,
+       230,
+       224
+      ]
+     },
+     "out": 0.075,
+     "type": "slab_edge"
+    },
+    {
+     "x0": 13,
+     "x1": 26.13,
+     "h0": 50.52,
+     "h1": 50.7,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       231,
+       230,
+       224
+      ]
+     },
+     "out": 0.075,
+     "type": "slab_edge"
+    },
+    {
+     "x0": 26.13,
+     "x1": 29.29,
+     "h0": 6.78,
+     "h1": 6.96,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       231,
+       230,
+       224
+      ]
+     },
+     "out": 1.065,
+     "type": "slab_edge"
+    },
+    {
+     "x0": 26.13,
+     "x1": 29.29,
+     "h0": 9.69,
+     "h1": 9.87,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       231,
+       230,
+       224
+      ]
+     },
+     "out": 1.065,
+     "type": "slab_edge"
+    },
+    {
+     "x0": 26.13,
+     "x1": 29.29,
+     "h0": 12.6,
+     "h1": 12.78,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       231,
+       230,
+       224
+      ]
+     },
+     "out": 1.065,
+     "type": "slab_edge"
+    },
+    {
+     "x0": 26.13,
+     "x1": 29.29,
+     "h0": 15.51,
+     "h1": 15.69,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       231,
+       230,
+       224
+      ]
+     },
+     "out": 1.065,
+     "type": "slab_edge"
+    },
+    {
+     "x0": 26.13,
+     "x1": 29.29,
+     "h0": 18.42,
+     "h1": 18.6,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       231,
+       230,
+       224
+      ]
+     },
+     "out": 1.065,
+     "type": "slab_edge"
+    },
+    {
+     "x0": 26.13,
+     "x1": 29.29,
+     "h0": 21.33,
+     "h1": 21.51,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       231,
+       230,
+       224
+      ]
+     },
+     "out": 1.065,
+     "type": "slab_edge"
+    },
+    {
+     "x0": 26.13,
+     "x1": 29.29,
+     "h0": 24.24,
+     "h1": 24.42,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       231,
+       230,
+       224
+      ]
+     },
+     "out": 1.065,
+     "type": "slab_edge"
+    },
+    {
+     "x0": 26.13,
+     "x1": 29.29,
+     "h0": 27.15,
+     "h1": 27.33,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       231,
+       230,
+       224
+      ]
+     },
+     "out": 1.065,
+     "type": "slab_edge"
+    },
+    {
+     "x0": 26.13,
+     "x1": 29.29,
+     "h0": 30.06,
+     "h1": 30.24,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       231,
+       230,
+       224
+      ]
+     },
+     "out": 1.065,
+     "type": "slab_edge"
+    },
+    {
+     "x0": 26.13,
+     "x1": 29.29,
+     "h0": 32.97,
+     "h1": 33.15,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       231,
+       230,
+       224
+      ]
+     },
+     "out": 1.065,
+     "type": "slab_edge"
+    },
+    {
+     "x0": 26.13,
+     "x1": 29.29,
+     "h0": 35.88,
+     "h1": 36.06,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       231,
+       230,
+       224
+      ]
+     },
+     "out": 1.065,
+     "type": "slab_edge"
+    },
+    {
+     "x0": 26.13,
+     "x1": 29.29,
+     "h0": 38.79,
+     "h1": 38.97,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       231,
+       230,
+       224
+      ]
+     },
+     "out": 1.065,
+     "type": "slab_edge"
+    },
+    {
+     "x0": 26.13,
+     "x1": 29.29,
+     "h0": 41.7,
+     "h1": 41.88,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       231,
+       230,
+       224
+      ]
+     },
+     "out": 1.065,
+     "type": "slab_edge"
+    },
+    {
+     "x0": 26.13,
+     "x1": 29.29,
+     "h0": 44.61,
+     "h1": 44.79,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       231,
+       230,
+       224
+      ]
+     },
+     "out": 1.065,
+     "type": "slab_edge"
+    },
+    {
+     "x0": 26.13,
+     "x1": 29.29,
+     "h0": 47.52,
+     "h1": 47.7,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       231,
+       230,
+       224
+      ]
+     },
+     "out": 1.065,
+     "type": "slab_edge"
+    },
+    {
+     "x0": 26.13,
+     "x1": 29.29,
+     "h0": 50.52,
+     "h1": 50.7,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       231,
+       230,
+       224
+      ]
+     },
+     "out": 1.065,
+     "type": "slab_edge"
+    },
+    {
+     "x0": 29.29,
+     "x1": 33.4,
+     "h0": 6.78,
+     "h1": 6.96,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       231,
+       230,
+       224
+      ]
+     },
+     "out": 0.075,
+     "type": "slab_edge"
+    },
+    {
+     "x0": 29.29,
+     "x1": 33.4,
+     "h0": 9.69,
+     "h1": 9.87,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       231,
+       230,
+       224
+      ]
+     },
+     "out": 0.075,
+     "type": "slab_edge"
+    },
+    {
+     "x0": 29.29,
+     "x1": 33.4,
+     "h0": 12.6,
+     "h1": 12.78,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       231,
+       230,
+       224
+      ]
+     },
+     "out": 0.075,
+     "type": "slab_edge"
+    },
+    {
+     "x0": 29.29,
+     "x1": 33.4,
+     "h0": 15.51,
+     "h1": 15.69,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       231,
+       230,
+       224
+      ]
+     },
+     "out": 0.075,
+     "type": "slab_edge"
+    },
+    {
+     "x0": 29.29,
+     "x1": 33.4,
+     "h0": 18.42,
+     "h1": 18.6,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       231,
+       230,
+       224
+      ]
+     },
+     "out": 0.075,
+     "type": "slab_edge"
+    },
+    {
+     "x0": 29.29,
+     "x1": 33.4,
+     "h0": 21.33,
+     "h1": 21.51,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       231,
+       230,
+       224
+      ]
+     },
+     "out": 0.075,
+     "type": "slab_edge"
+    },
+    {
+     "x0": 29.29,
+     "x1": 33.4,
+     "h0": 24.24,
+     "h1": 24.42,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       231,
+       230,
+       224
+      ]
+     },
+     "out": 0.075,
+     "type": "slab_edge"
+    },
+    {
+     "x0": 29.29,
+     "x1": 33.4,
+     "h0": 27.15,
+     "h1": 27.33,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       231,
+       230,
+       224
+      ]
+     },
+     "out": 0.075,
+     "type": "slab_edge"
+    },
+    {
+     "x0": 29.29,
+     "x1": 33.4,
+     "h0": 30.06,
+     "h1": 30.24,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       231,
+       230,
+       224
+      ]
+     },
+     "out": 0.075,
+     "type": "slab_edge"
+    },
+    {
+     "x0": 29.29,
+     "x1": 33.4,
+     "h0": 32.97,
+     "h1": 33.15,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       231,
+       230,
+       224
+      ]
+     },
+     "out": 0.075,
+     "type": "slab_edge"
+    },
+    {
+     "x0": 29.29,
+     "x1": 33.4,
+     "h0": 35.88,
+     "h1": 36.06,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       231,
+       230,
+       224
+      ]
+     },
+     "out": 0.075,
+     "type": "slab_edge"
+    },
+    {
+     "x0": 29.29,
+     "x1": 33.4,
+     "h0": 38.79,
+     "h1": 38.97,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       231,
+       230,
+       224
+      ]
+     },
+     "out": 0.075,
+     "type": "slab_edge"
+    },
+    {
+     "x0": 29.29,
+     "x1": 33.4,
+     "h0": 41.7,
+     "h1": 41.88,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       231,
+       230,
+       224
+      ]
+     },
+     "out": 0.075,
+     "type": "slab_edge"
+    },
+    {
+     "x0": 29.29,
+     "x1": 33.4,
+     "h0": 44.61,
+     "h1": 44.79,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       231,
+       230,
+       224
+      ]
+     },
+     "out": 0.075,
+     "type": "slab_edge"
+    },
+    {
+     "x0": 29.29,
+     "x1": 33.4,
+     "h0": 47.52,
+     "h1": 47.7,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       231,
+       230,
+       224
+      ]
+     },
+     "out": 0.075,
+     "type": "slab_edge"
+    },
+    {
+     "x0": 29.29,
+     "x1": 33.4,
+     "h0": 50.52,
+     "h1": 50.7,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       231,
+       230,
+       224
+      ]
+     },
+     "out": 0.075,
+     "type": "slab_edge"
+    }
+   ],
+   "base": {
+    "top": 6.96,
+    "skin": {
+     "m": "stucco_smooth",
+     "t": [
+      160,
+      161,
+      153
+     ]
+    }
+   }
+  }
+ ]
+}

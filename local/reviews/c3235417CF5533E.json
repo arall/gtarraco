@@ -1,0 +1,34 @@
+{
+ "ok": false,
+ "round": 3,
+ "faults": [
+  "_6 vehicle gate, x=1.68-5.49: important. The space behind the lattice is now a bright white room with a blue picture and two dark vents, none of them in the photographs. They show a dark, deep recess with a green object. The cream lattice loses its contrast and the entrance reads as a lit shop.",
+  "_6 porch, x=0.51-5.56: important. A flat grey wall still closes the space above both gates, and the side walls are near white. The photographs show an open dark recess under a grey ceiling.",
+  "_6 stair, x=0.6-1.6: steps now exist, but they are dark and narrow behind a scrolled gate with a diagonal brace. The photographs show broad pale brown steps behind plain upright bars.",
+  "_6 brick piers: the storey joints are now readable but too strong. They project as cream ledges with open ends, and those at h=4.08 hang below the piers. The photographs show flush, muted concrete bands.",
+  "Secondary: the parapets have horizontal board joints instead of vertical ribs and streaks."
+ ],
+ "note": "Corrected since round 2: brick colour, ochre downpipe, dark number plate, cream lattice bars, steps present. Final review: not sent back again; the faults above remain open. Reviewed from the comparison and the two thirdE street views, all newer than the front. hidden_doors.py: no covered openings.",
+ "history": [
+  {
+   "ok": false,
+   "round": 1,
+   "faults": [
+    "_6 x0.7–5.5: the porch reverses the grille contrast. Use a white scissor gate over a dark recess and restore the narrow gated stair entrance at left instead of a glass door. Add number 19 and the plaque on the left pier.",
+    "_6 x1–3: the four window bays appear filled with stone blocks. Clear the overlapping skin, expose roller blinds and the second row of glazing, and carry the pale horizontal joints across the brick piers at each floor."
+   ]
+  },
+  {
+   "ok": false,
+   "round": 2,
+   "faults": [
+    "_6 porch, x=0.51-5.56, h=0-3.55: must be mended first. The left gate now exists, but a flat dark back hides what identifies the entrance. The photographs show a flight of pale steps rising behind the gate at about x=0.7-1.6, a pale grey ceiling and a visible deep interior. The game has a black sheet above both gates and no stairs. Build the steps and lighten the ceiling.",
+    "_6 vehicle gate, x=1.68-5.49: the white scissor lattice is right in kind, but its bars are too thin and grey against the heavy cream lattice of both photographs, and a brown/blue glassy reflection shows behind it. Thicken and lighten the bars and use an open dark recess, without glass.",
+    "_6 brick piers, x=0.56-1.17 and 3.16-3.77: the pale storey joints near h=6.98, 9.88 and 12.78 are described but hardly read in either comparison. Make them stand out from the brick on the front and on the side returns.",
+    "_6 materials, secondary: brick is browner and darker than the photograph (check patches, sRGB: 151,116,107 photograph; 130,91,79 game, light not identical). The parapets need the ribbed concrete look and vertical pale streaks, not veined stone slabs with horizontal joints.",
+    "_6 right edge, secondary: the conspicuous ochre downpipe beside the loggias is missing. Number 19 is a small dark plate in the photograph, white in the game."
+   ],
+   "note": "Round 1 corrected: lattice direction, separate stair gate, number, plaque, window bays, blinds and second row of glazing. Reviewed from the current comparison, both street views and the plates. hidden_doors.py: no covered openings."
+  }
+ ]
+}

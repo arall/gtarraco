@@ -1,0 +1,52 @@
+{
+ "ok": true,
+ "round": 3,
+ "by": "independent reviewer",
+ "faults": [
+  "NICE: cool pink plaster, mauve base, missing blade figure, wide BRASILIA letters and thin arches. CODE: widely spaced rails. Small sixth floor and light wells omitted."
+ ],
+ "history": [
+  {
+   "ok": false,
+   "round": 1,
+   "by": "independent reviewer",
+   "faults": [
+    "MUST _2, ground floor: smooth grey brown plaster over a pale cream dado up to 0.78. The game has dark purple granite blocks with joints over a grey granite foot (check row 0: photograph 122,113,109, game 82,71,68). Change material and colour",
+    "MUST _2, wall colour above: strong pink in the game, dull brown pink in the photograph. Correct 206,168,153 with tint_from_check.py against the white pilasters",
+    "MUST _2, balcony brackets: photograph, floors 2 to 4: four short dark blue blocks each; under the first balcony larger blue scrolled ones. The game has thin black iron triangles everywhere",
+    "MUST _2, railings: bars about 0.13-0.15 apart with a full belly; the game has far fewer, so the balconies look empty. Use a denser railing, or report the pitch as CODE if it cannot be set",
+    "NICE _2, blade sign: a red shield with a white figure in a black frame on an iron arm, x about 3.5, h 2.4-3.1; the game has a plain red capsule",
+    "NICE _2, between board and first balcony: a row of small blind arches on short white columns, seen from x 2.5 to 5.5, h about 2.9-3.5, is missing",
+    "NICE _2, slab edges: smooth cream with a dark blue line; the game has rough beige stone",
+    "NICE _2, third balcony: dense plants at the left end, a tall one in the middle and red geraniums at the right; hardly seen in the game",
+    "NICE _2, shutter: stops short of the ground, with a dark gap and a sill below; the game takes it to the pavement",
+    "NICE _2, board: 'BRASILIA' in tall narrow letters and 'Bar-Restaurant / Pinol' (with n tilde) in a slanted serif; the game has wide plain and comic ones",
+    "NICE _2, parapet: brick-coloured coping with raised blocks at both ends and the middle; the game has the middle one only",
+    "PLAN: Catastro has a sixth storey of 16.3 m2 along the party wall with c3234411 (part5, centre -277.3,-139.2) and two small light wells; not in the game and not seen from the street"
+   ],
+   "note": "First review. Check and every roofwalk7 view are newer than the house and all its fronts; hidden_doors.py finds no covered openings. No Catastro photograph of this house is on the disk: its plan and storeys were used. Four floors of two doors, four balconies, opening places (shutter from x 0.67, door 4.89-5.76), height (18.69 left, 18.43 right, described 18.55) and name agree."
+  },
+  {
+   "ok": false,
+   "round": 2,
+   "by": "independent reviewer",
+   "faults": [
+    "MUST _2, wall above the ground floor: now dark plum brown, where the photographs have a light dusty pink. Check medians, wall / pilaster beside it: photograph row 0 194,157,146 / 243,227,194 and row 1 182,154,142 / 232,222,201; game 113,89,85 / 165,151,133. The wall is about 0.7-0.8 of the pilaster in the photograph and 0.6-0.7 in the game, so the present 183,150,133 as drawn is too dark even allowing for the light. Solve it again with tint_from_check.py against the pilasters",
+    "MUST _2, blind arches: the columns at x 2.67 and 3.35 fall on the red board (x 0.23-3.42) and leave white scraps and a piece of arch over it beside 'Piñol', plain in both street views. Begin the row to the right of the board",
+    "CODE _2, railings: bars are still about twice as far apart as in the photograph (0.13-0.15 m). The pitch of 'belly' grows with the length of the rail in src/fronts/openings.js and cannot be set in the description",
+    "NICE _2, balcony slabs: butter yellow edges and undersides; greyish cream in the photographs",
+    "NICE _2, blade sign: a blank red box; the photograph has a red shield with a white figure",
+    "NICE _2, 'BRASILIA': tall narrow letters in the photograph, wide ones in the game",
+    "NICE _2, dado: slightly orange, 171,144,117 against 163,147,136 in check row 0",
+    "PLAN: sixth storey of 16.3 m2 and two light wells of the Catastro are not drawn; no outline of them is seen from the street"
+   ],
+   "mended": [
+    "Ground floor in smooth grey brown plaster over a cream dado, in place of purple granite",
+    "Four blue brackets to each balcony, larger under the first; blue line along the slabs",
+    "Plants and red flowers on the third balcony; parapet blocks at both ends and the middle",
+    "Shutter stops short of the ground; 'Bar-Restaurant Piñol' in slanted serif; arches added"
+   ],
+   "note": "Second review. Check and all street views are newer than the house and its fronts; hidden_doors.py finds no covered openings. Correction to round 1: a Catastro photograph was on the disk, in local/tmp0z0y6v_j, and is used here. It shows the bar open and dark stone on the ground floor; the newer panoramas decide there. The house is close: the wall colour and the arches over the board keep it back. The railing alone would not."
+  }
+ ]
+}

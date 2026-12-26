@@ -7,6 +7,9 @@ Outlines that are wrong in the Catastro are corrected in local/plan_fixes.json, 
 game metres, wound like the one it replaces. Keep the number and order of its points, since walls are named by their edge.
 `leave` there lists houses that keep their old piece or a model of their own (the cathedral), `extra` houses to take from the Catastro although they lie outside the zones, `gone` old pieces to take away, `yards` old pieces that are only walled yards {id: {top: height of the wall, ring}}, `street` walls that count as street walls though the rule below misses them.
 `tops` {house: metres over the sea} are eaves measured by the LiDAR of the ICGC (scripts/roofs_lidar.py) where the roof survey was wrong.
+`replaced_walls` maps a parcel id to the two surveyed endpoints of a freestanding wall. Drop it only when the
+parcel is built and its boundary follows the entire line within 25 cm, including short returns. For c2936318CF5523F
+the graffiti enclosure (edges 3 and 4) replaces the 1.4 m block wall; the terrace seen behind it is set back.
 Walls that several panoramas see well count as street walls even when they lie behind a yard.
 The zones are polygons in local/zones.json, {name: [[x, z], ...]}; each run starts again from the blocks.
 """
@@ -169,6 +172,12 @@ def main():
             flags += str(sorted(votes)[2])
         city['buildings'].append({'id': m['id'], 'n': m['n'], 'b': m['b'], 't': m['t'], 'm': m['m'], 's': 0, 'f': [flags], 'y': m['y'], 'use': m['use'],
                                   'r': [[round(float(c), 2) for p in ring for c in p]]})
+    for m in made:
+        ends = corrections.get('replaced_walls', {}).get(m['id'])
+        if ends:
+            boundary = m['shape'].exterior.buffer(0.25)
+            city['walls'] = [w for w in city['walls'] if not (
+                [w['p'][0], w['p'][-1]] in (ends, ends[::-1]) and boundary.covers(LineString(w['p'])))]
     city['parcels_from'] = len(old)
     save(city)
     world, more = views.World(), 0

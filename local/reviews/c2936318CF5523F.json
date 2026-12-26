@@ -1,0 +1,46 @@
+{
+ "ok": true,
+ "round": 3,
+ "by": "independent reviewer",
+ "faults": [
+  "NICE _3: silver pieces now filled; generated lettering differs from the original, CALOS is too round and buuF too neat. Pale end strips remain, the left one stops above ground.",
+  "NICE _3: terrace, recess and canopy read together; parapet starts too far right and looks pink. Depth estimated through trees.",
+  "PLAN: missing rear windows of c2936306 and ribbed white party wall. The join to c2936305 is closed."
+ ],
+ "history": [
+  {
+   "ok": false,
+   "round": 1,
+   "by": "independent reviewer",
+   "faults": [
+    "PLAN: a blank cream wall 1.4 m high (`walls` entry 255 in local/city.json, from (-563.01, -280.35) to (-569.62, -292.96), 14.2 m) stands along the pavement in front of this plot and hides the lower half of _3 in the check and both street views. No photograph shows it: there is one coral wall with graffiti on the street",
+    "PLAN: _3 seems not to be the plane of the photographed wall. It lies about 45 degrees to the street line. The metal door, projected on _3, falls at x 5.30-6.12 from v0 and 3.04-3.74 from v2; on the street line v0 and v1 agree within 0.3 m (left edge 7.2-7.5 m from the c2936305 corner), v2 is still 1 m off. Settle the line from the panoramas, then put the graffiti wall there and remove the cream one",
+    "MUST, whole wall: whichever plane is right, from the pavement the player must see the coral graffiti wall. Now only a dark strip of it shows. On the street line its top reads about 2.7 m at the left end and 2.2-2.35 m at the door, above the local pavement",
+    "MUST, metal door missing: grey, covered with tags, about 0.7 m wide, top near 1.8 m on the street line. It stands between the pale graffiti and the large red one",
+    "MUST, above and behind the wall: the low coral parapet of the terrace, brown lattice screens, plants, and the scalloped canopy with awning are missing (v0, v1, check rows 0 and 1). The game shows a blank dark red wall of c2936306 there. If the terrace belongs to c2936306 or c2936307, report it there; its rear windows are missing too",
+    "MUST colour: wall too dark and red (check row 0, sRGB median: photograph 105,82,81 in shade, game 105,53,45). Wanted: dull orange-coral",
+    "NICE, graffiti: lettering made by the game (ERUMROEER, RWMR) is not in the photographs. Legible are buuF 014, FNC and CALOS; the rest should be loops. Large silver piece left of the door, CALOS in dark red with a blue-green outline to its right",
+    "Catastro: its photograph shows mainly the brick building next door, with only an end of the coral wall; it proves nothing about the rest"
+   ]
+  },
+  {
+   "ok": false,
+   "round": 2,
+   "by": "independent reviewer",
+   "faults": [
+    "MUST _3, silver pieces x 0.15-6.94, h 0.03-1.48: the game shows a tangle of grey wire loops (check rows 0 and 1, both street views). Photographs: two pieces of fat, closed letters, silver with a dark outline, the right one paler with blue and a yellow edge, and blue patches round them. Use one `filled` graffiti for each, as for CALOS, in place of the stacked loops",
+    "MUST _3, terrace parapet, `upper` plan from (0.1, -3.35) to (7.95, -6.45): its left part stands too far back and is cut short. In check row 0 the game's terrace begins at pixel 250 of the half, the photograph's near 110, right behind the end of c2936305. Right end agrees (true_at on v0 and v2: x 7.82, out -7.42). Taking the parapet top at 3.23 all along, v0, v1 and v2 put the line near (0.2, -0.7), (1.0, -2.0), (3.2, -3.4) and (7.8, -8.2). This is an estimate from one height: solve it again",
+    "MUST _3, canopy and awning over the terrace: two thin pale bars floating before a blank wall. Photographs (v0, v2): a continuous wavy canopy edge with a coral parapet above it, a shaded recess below and a cream awning at the right. They should follow the corrected line of the terrace",
+    "MUST _3, door x 7.03-7.66: clean new grey leaf with a bright handle, and a keypad beside it that no photograph shows. Photographs: worn metal covered with dark tags. The two tags described at `from` -0.026 do not show: bring them before the leaf, and add `no bell` to the style",
+    "NICE _3, lattice: foot 3.23 is right, top reads about 4.0 (v0 with v2, and v2 at the left), described 4.32. It looks like a dark transparent sheet; photograph has brown diagonal lattice, with denser panels like doors in the middle",
+    "NICE _3, wall colour [213,145,120]: reads salmon pink in the game, dull orange-brown in the photographs (check row 0, sRGB median: photograph 105,89,84 in shade, game 164,105,93 in more light). Solve with tint_from_check.py and a reference",
+    "NICE _3, both ends of the wall: a pale pink strip about 0.3 m wide beside the coral",
+    "NICE _3, lettering: LA VAGA! can be read under the right silver piece (about x 4.9-6.9) and is loops in the game; CALOS has pointed, joined letters, the game round separate ones; buuF is in small letters",
+    "CODE/PLAN, behind the plot on the right: photographs show a tall white party wall of ribbed sheets; the game has a cream front with balconies and a grey strip (old pieces 89559790). Not a fault of this house",
+    "PLAN, rear wall of c2936306 above the terrace: blank dark red, photographs show pale orange render with windows. To be settled with c2936306, not here",
+    "Not confirmed: the check and both views of local/solar2 still draw c2936305 in its old state (black rails, cream render, boxes through the party wall), although its description was changed before. The colour of the wall behind the terrace may be old as well. Reload the game before judging the neighbours; it does not touch the faults above"
+   ],
+   "note": "Mended: the cream wall is gone and the coral wall stands on the street line. Four views agree on the door (x 7.04-7.65, top 1.77, rest 0.02 at most), so the new plane is right; top of the wall 2.33 agrees too. CALOS, buuF 014 and FNC are in place, and terrace, lattice and plants exist. hidden_doors.py finds nothing covered. Catastro shows only the end of this wall."
+  }
+ ]
+}

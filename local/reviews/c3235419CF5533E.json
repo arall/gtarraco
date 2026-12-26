@@ -1,0 +1,35 @@
+{
+ "ok": false,
+ "round": 3,
+ "faults": [
+  "_9 balcony banner returns, x=3.90-4.85 and 8.87-9.82, h=4.94-5.62: important. They are detached boxes standing in the air beside the balcony, a dark one at left and a pale one at right, plain in the comparison and both street views. They do not follow the rounded balustrade, which stays bare at its ends. The photographs show one continuous banner wrapped round it.",
+  "_9 plinth shoulders, about x=3.7-4.05 and 9.7-10.05: the curve is now recognisable, but broken pale slivers and open joints show where it meets the raised plinth, and a white line runs along the lower moulding in the oblique view.",
+  "Secondary: the entrance canopies are present but read as two thin separate mouldings, lighter than the single deep canopy in the photographs. The word canmatt is heavier than the printed one."
+ ],
+ "note": "Corrected since round 2: right window column moved to the measured place, entrance canopies added, shared stone frame of the triple window, shallower base joints, both numbers 23. Final review: not sent back again; the faults above remain open. Reviewed from the comparison and the two thirdE street views, all newer than the front. hidden_doors.py: no covered openings.",
+ "history": [
+  {
+   "ok": false,
+   "round": 1,
+   "faults": [
+    "_9 x2.5–4 and 9.5–11: remove the two invented ground-floor fluted pilasters and capitals. Start fluting above the string course. Use shallow horizontal joints across the smooth base and raise the polished plinth under the three windows with a continuous projecting sill and stepped ends.",
+    "_9 central balcony: restore three broad openings, the two substantial brackets beneath the inner divisions and the stone balustrade visible in Catastro. The check shows a narrow central slit, end brackets and plain iron bars. Add the white/red rental banner seen in all panoramas.",
+    "_9 side windows: remove full-height bars and use low ornamental guards where visible. Restore number 23 beside the left entrance."
+   ]
+  },
+  {
+   "ok": false,
+   "round": 2,
+   "faults": [
+    "_9 above both entrances, about h=3.3-3.8: must be mended first. The broad projecting stone canopies in every plate are missing. They extend beyond each door frame, roughly x=0.2-3.2 and x=10.6-13.6 on the clean plate; solve the ends and projection in single views.",
+    "_9 right window column: moved about 0.3 m left. Four views put the outer surround edges at x=11.26 and 12.93 (rest 0.06 and 0.05 m); the JSON gives 10.93 and 12.70. Move all three storeys and their guards, and check the left column the same way.",
+    "_9 ground-floor triple window, x=4.3-9.4: the photographs have one shared stone frame with pilasters between the openings. The game has three separate frames with striped wall between them.",
+    "_9 polished plinth: the raised sill is present, but its ends are detached square blocks. The photographs have continuous curved shoulders running down into the lower moulding. _9__0 also shows a thin white line across the join at about h=1.18, x=4.04-9.69; remove it.",
+    "_9 base joints: nearly black, thin lines dominate the wall in every game view. Use shallow stone-coloured grooves.",
+    "_9 rental banner: a blank cream and red board stands over the front only. The photographs show a tensioned banner following the rounded balcony, with a dark left return, the readable word canmatt and a QR block. Restore these main parts; omit unreadable small text.",
+    "_9 left number, secondary: the plate at x=2.84-3.06 is cut by the door surround (outer edge x=2.85). Move it clear and use dark numerals without the white plate. The right entrance also carries 23."
+   ],
+   "note": "Round 1 corrected: ground-floor pilasters removed, three balcony openings, two brackets, balustrade and low side guards present. Reviewed from the current comparison, both street views and the plates. hidden_doors.py: no covered openings."
+  }
+ ]
+}

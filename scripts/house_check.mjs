@@ -72,8 +72,21 @@ for (const house of pending) {
   const views = JSON.parse(readFileSync(`${dir}/views.json`));
   if (!views.length) throw new Error(`${house}: no panorama sees it`);
   for (const [n, v] of views.entries()) {
-    await page.evaluate((v) => game.put(v.eye[0], v.eye[2], -v.az), v);
-    await wait(n ? 3000 : 6000);
+    await page.evaluate((v) => {
+      const front = game.relief.fronts.all.find(f => f.key === v.wall);
+      if (!front) throw new Error(`Missing front ${v.wall}`);
+      // Distant panoramas exceed the detail radius. Stream from closer to
+      // the wall, then render from the exact panorama position below.
+      const dx = v.eye[0] - front.x, dz = v.eye[2] - front.z;
+      const scale = Math.min(1, 16 / Math.max(1, Math.hypot(dx, dz)));
+      game.put(front.x + dx * scale, front.z + dz * scale, -v.az);
+    }, v);
+    await page.waitForFunction(key => {
+      const front = game.relief.fronts.all.find(f => f.key === key);
+      if (!front || front.failed) throw new Error(`Missing front ${key}`);
+      return !!front.near && !front.mid && !front.fade && !front.asked && !front.coming;
+    }, { timeout: 90000 }, v.wall);
+    await wait(650);
     const url = await page.evaluate((v) => {
       const c = game.camera, fov = c.fov, hidden = [];
       game.scene.traverse((o) => { if ((o.isInstancedMesh || o.isSkinnedMesh || o.name === 'trees') && o.visible) { o.visible = false; hidden.push(o); } });

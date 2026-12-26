@@ -1,0 +1,43 @@
+{
+ "ok": true,
+ "round": 3,
+ "by": "independent reviewer",
+ "faults": [
+  "NICE _2: roof rail fixed. Travertine too red, sale poster lacks small text, tags and cables simplified, balcony undersides too bright."
+ ],
+ "history": [
+  {
+   "ok": false,
+   "round": 1,
+   "by": "independent reviewer",
+   "mark": 3,
+   "faults": [
+    "MUST, _2, shape: x 6.06-10.37 is a rectangular box out 1.17 with a full right cheek. v2, v3 and Catastro show a wedge: sharp edge at the left (x about 6.8, h 4.35 in v2), tapering to the wall towards the right with no cheek. The left bay x 2.52-4.62 is slanted too. Describe both with upper.",
+    "MUST, _2, balconies: rectangular boxes. They are slanted, with the deepest corner at the left (v2 and Catastro); use plan.",
+    "MUST, _2, balcony colours: rails are nearly black and all undersides dark red. The real rails are pale metal uprights, undersides pale grey-cream, and only the slab edge is red-brown.",
+    "MUST, house, body top 27.27: it comes to about 1.2 m from the street edge and shows as a bright orange-red wall above the front in the check. Allowing for the lean of the roofs in the orthophoto, the terrace is about 3-4.5 m deep there. Move the ring back and do not paint street-side penthouse walls with side [179,106,82]: that is the brick of the west party wall; the penthouse is mostly white.",
+    "MUST, _2, wall tint: lilac brown. Same sunny patch in the check: photograph [142,115,86], game [173,146,123]. The real render is clearly more ochre; also draw the thin level joints at each storey.",
+    "MUST, _2, ground: the long metal box above both shutters is missing, with its two open dark housings (v2, h about 3.4-3.9). The base is brown-orange travertine with upright grain, not pale grey blocks.",
+    "MUST, _2, graffiti: the note calls them indistinct, but v2 and v3 clearly read KS! (black, blue outline) and KETA (cream, black outline). The game shows the same invented word twice.",
+    "MUST, _2, cable h 4.17-4.30: it crosses in the air before the jutting floor and runs beyond the corner of the house. In v2 it follows the underside and the wall, then drops at the right end.",
+    "MUST, _2, shutters: in the near check both stand clearly further right than in the photograph (about 95 pixels of 1000), while from afar they agree. Solve their edges again with true_at in v2 and v3 before moving them; v2 at out 0 gives x about 2.95-5.78 and 6.37-8.86 against 3.88-7.04 and 7.84-10.63, but the views do not fully agree.",
+    "NICE, _2, awnings: missing the green one over the window x 3.0-4.3 at h about 11.6 and the striped one under the right balcony at h about 9.6; the left one at h about 20.5 is striped.",
+    "NICE, _2, roof: low dark railing above the parapet, and the downpipes at the right end, are missing."
+   ]
+  },
+  {
+   "ok": false,
+   "round": 2,
+   "by": "independent reviewer",
+   "mark": 6,
+   "faults": [
+    "MUST _2, roof railing, extra `fence` x 1-10.38, h 24.25-24.83: it has no `out`, so it stands 2 m before the wall, and a fence without piers builds a rubble base from h 23.85 to 24.37. A long cream beam floats in the air before the roof, seen in both far checks and also from houses 17 and 20. Remove it and draw a thin dark rail with `bar` lines at the roof edge.",
+    "NICE _2, travertine base: too red and too even in the street views; the photograph is brown-orange with dark upright grain.",
+    "NICE _2, EN VENDA poster x 4.01-4.66: practically blank, its text is tiny. The words fill the board in v2.",
+    "NICE _2, upright cable x 11.59-11.73: regular clips make it look like a ladder.",
+    "NICE _2, tag under KETA: angular signs instead of thin handwriting."
+   ],
+   "note": "Mended: both bays are wedges, slanted balconies with pale rails and undersides, ochre wall (same patch far away: photograph 148,120,89, game 171,141,104, same hue), joints, shutter boxes, KS! and KETA, shutters now in place in the near check, cable along the wall, awnings, and the orange penthouse no longer shows over the front."
+  }
+ ]
+}

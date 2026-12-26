@@ -1,0 +1,44 @@
+{
+ "ok": true,
+ "round": 3,
+ "by": "independent reviewer",
+ "faults": [
+  "NICE: dull brick, pink entry and cream sill, simplified poster and stiff banner. Missing mouldings and notices."
+ ],
+ "history": [
+  {
+   "ok": false,
+   "round": 1,
+   "faults": [
+    "MUST _0 entrance, x 3.81-7.45: the shop glass turns the corner and runs back into the recess, with white-framed panes and folding grilles below and the blue, yellow and red picture above. The game has a plain grey room with one centred glazed door. Door and dark upper glazing stand at the back right in v1.",
+    "MUST _0 poster, x 0.09-3.86, h 2.72-5.04: a young man's head and shoulders with green hair at the left on a grey-green ground, yellow wedge at the right. The game has a blank brown disc on bright blue. Draw hair, face and shoulders as simple shapes; blue belongs mainly to the part that turns into the recess.",
+    "MUST _0 banner at x about 7.4: narrow cloth between two poles, half yellow and half blue, with PERRUQUERIA running along the blue half. The game has a blank, large solid blue board.",
+    "MUST _0 brick: photographs show orange-brown brick; the game shows dark crimson. Correct with tint_from_check.py on wall patches in the same light.",
+    "MUST _0 heights: window heads of the first floor solve at h 7.5 in v0, v1 and v2 (game 7.77); top balcony floor at 11.1 (game 11.37). Lower them and recheck the row between, whose floor must follow.",
+    "MUST _1 rear wing, x 0-6.7: top edge solves at h 6.7 in v0 and v1; front and body have 5.55. Raise both about 1.1 m.",
+    "MUST roof: the party wall shows a pitched roof with a tiled edge rising from both ends to a ridge at about h 16.6. The main body is `flat`, so the gable stands as a sheet before a flat roof. Give the main body a tiled roof and correct the note, which says flat terraces.",
+    "MUST _1 bands: horizontal bands and pale shaft (x 12.25-14) share out 0.02 and fight; striped patches show at both crossings in the street views. In the photographs the bands stop at the shaft: split them there.",
+    "MUST _1 pattern: light orange bands form a grid, with uprights at about x 7, 12.3, 14.1, 16.4 and 20.4 and another horizontal at h 13.6-13.8. The game has only three horizontals, in grey-brown. The lowest band also runs on over the rear wing.",
+    "NICE _1: pale render patch at x 20.6-23 below h 5, small vents in rows and dark rain stains under the roof edge and on the rear wing are missing. The shaft should run down behind the site fence, not end in a clean edge at h 2.",
+    "NICE _0 shop window: one large pane with SE VENDE and SE ALQUILA notices; the game divides it in three and has no notices. The logo at the right end of the blue name board is missing.",
+    "NICE _0 balconies: undersides are stepped mouldings, not flat slabs. The middle guard is pale grey masonry, less white than in the game.",
+    "NICE _0 porch: a cream sill crosses the entrance in front of the column; the photographs show a low reddish-brown floor and step."
+   ]
+  },
+  {
+   "ok": false,
+   "round": 2,
+   "faults": [
+    "MUST _0 entrance recess, x 3.81-7.45: back and right walls come out dark grey, about [81,83,87] in the street view. The photographs show pale off-white walls and ceiling. The skin is pale enough; raise `light` from 0.53 and check from the street.",
+    "MUST _0 banner, x 7.34: nearly white in the check and both street views of this house, about [204,190,179] and [173,182,195], its word barely visible. From the other side, in the check of c3035702CF5533E, it is rightly yellow and blue. The colours in the description are right, so this may be CODE: the lighting of `banner` cloth. If so report it, or use two opaque boards meanwhile.",
+    "MUST _0 shop notices: SE VENDE and SE ALQUILA are green boards; the photographs show black boards with cream letters and cream fields below.",
+    "MUST _0 middle balcony guards: too dark and cold, game [144, 145, 145], photograph [164, 155, 142] on the first floor. Use a paler warm grey.",
+    "MUST _0 shop window: a pale upright strip stands behind the glass at about x 3.3-3.5, in the check and both street views. The photographs have one clear pane there and the white corner post only at its end. Find what draws it, probably the left wall of the porch, and remove it.",
+    "NICE _0 entrance: a cream sill still crosses the foot in front of the red column; the photographs show a low reddish-brown step. The floor looks lilac grey, not reddish brown.",
+    "NICE _0 poster: recognisable now, but hair and face are hard-edged and the shoulders nearly black; the real shoulders are bare skin. The small yellow block under the red one is missing.",
+    "NICE _0 first-floor windows: white blind boxes over the panes are not in the photographs. Undersides of the balconies are still flat, not stepped."
+   ],
+   "note": "Mended: tiled roof and party gable, rear wing at 6.7 m, grid of bands without flicker, pale shaft and patch, vents, brick tint, floor and window heights, portrait, side glazing with grilles and mural in the recess. The party wall _1 passes; only the ground floor and guards of _0 hold the house back."
+  }
+ ]
+}

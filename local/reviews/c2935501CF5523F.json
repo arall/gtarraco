@@ -1,0 +1,58 @@
+{
+ "ok": false,
+ "round": 3,
+ "by": "independent reviewer",
+ "faults": [
+  "MUST _2: wide terraces above first still project 0.88 m too far at x 23.92–26.15. Divider overlaps next slab profile sample.",
+  "NICE _4: repeated posters and broken glass block joints."
+ ],
+ "history": [
+  {
+   "ok": false,
+   "round": 1,
+   "by": "independent reviewer",
+   "faults": [
+    "MUST _2 and _4, every storey: the slab edges stand out twice. slab_edge `out` counts from the face of the band behind it, so 1.08 on _2 and 1.065 on _4 gives a shelf about 1 m beyond the bay, 2.1 m from the wall. In the plates the white edge is nearly flush with the mosaic. Give the edges over projecting bands about 0.06-0.08 and keep the full reach only in front of the terraces. This changes the whole house: beige shelves hide the green mosaic from the street. The crowns (1.38 and 1.10) have the same fault.",
+    "MUST _2, x 16.45-19.97: the blue shutter carries two orange discs, the left with 'hola! ens coneixem de vista?', the right with a pair of glasses. The game writes a large '2x1' that is not there.",
+    "MUST _2, solicitors' board: it reads 'ESHKERI & GRAU', a large 'SOLICITORS' and 'SPANISH LEGAL ADVICE IN PLAIN ENGLISH'. The game says 'ENERI & GRAU'.",
+    "MUST _2, portal 127: the opening runs x 20.61-24.59 (three to four views, rest 0.03); described 20.47-23.75, 0.84 m short on the right. The double door is in the right half with a dark transom, and the left half has dark glass over a wooden panel. The game puts the door on the left and an office behind clear glass.",
+    "MUST _3, ground floor: the photograph has a closed panel with a large fashion poster at about x 0.3-2.1, an orange strip above it and a grey stone pier from about x 2.1 to the corner. The game has a clear shop window with a door across x 0.18-2.97. The mezzanine window also ends at about x 2.15, not 2.90.",
+    "MUST _4, door: x 8.77-10.50, head 2.18, two leaves (four views, rest 0.07). Described as one leaf, x 9.15-9.87.",
+    "MUST _4, glass-block openings: the first one right of the door is x 13.27-16.72, head 3.75; described from 13.98, 0.7 m short. Left of the door the single opening x 0.66-8.86 is at least two, one of them x 0.91-4.28, with a pier before the next, which ends at x 8.37. They are cloudy glass blocks with vents and small casements, not a clear grid with a lit office behind.",
+    "MUST _4, mezzanine: glass blocks with a small casement in the bays under the right wing; the game has the same clear dark ribbon in all nine bays. Under the recess only one bay has windows and a louvre, and the rest is blank wall.",
+    "MUST _4, signs: three upright orange posters are missing on the glass blocks, left edges x 14.50, 18.64 and 22.97, about 0.95 m wide, top 2.78. Also missing: the pale solicitors' sign x 1.21-4.03, top about 4.55, and the egarsat fascia at the street corner.",
+    "MUST _4, recess x 4.26-13: its top reads about 53.1 in v0, v2 and v3 if it lies in the plane of the wall; described 50.7. This is the front of the red-roofed volume. In the body it stands about 0.9 m behind the rear wall and begins too far east, at about x 1.3. Bring it to the recess front and fit it to the recess.",
+    "NICE _2 and _3, optician's fascia: small white 'òptica' and large purple 'activa' with the a in a disc, alternating with the disc alone. The game has one maroon text in one size.",
+    "NICE _2: the orange strips inside the shop windows (h 2.01-2.63) are described but do not show in the game.",
+    "NICE _3: glazed loggia with curtains on the second terrace (h about 10-12) and red awnings on several floors are missing.",
+    "NICE colour, _4: shaded mosaic in the check is [140,147,146] in the photograph and [112,126,132] in the game: too dark and too blue. The shaded slab undersides are far too beige."
+   ],
+   "note": "First review. Storey count, window columns on _2, terrace positions and overall height agree. Mend the doubled slab edges first. The aerial view is displaced by roughly 5 m east and 9 m south at roof height, so body positions are read to about 1 m. Check and all street views are newer than the descriptions; hidden_doors.py finds no covered openings. No separate Catastro photograph of this house is on the disk; only its parcel outline and data could be used."
+  },
+  {
+   "ok": false,
+   "round": 2,
+   "by": "independent reviewer",
+   "faults": [
+    "MUST _2, wide terraces x 20.56-29.36, every storey: floor and rail stand 1.90 m from the wall instead of 1.02, like loose white trays in front of the bays. The photographs have them flush. Cause: the thin divider band at x 24.96 (`out` 0.88) begins exactly at the terrace level `h`, and a balcony takes its wall face at its middle, so 0.88 is added. Start each divider about 0.02 above the terrace floor, or move it off the exact middle. The narrow terraces are right.",
+    "MUST _4, x 0 to about 26.1, all upper storeys: this is smooth grey render, not green mosaic. In the plates only the end wing by the corner (x 29.29-33.4) is green and grained: shaded medians in v0 are [71,74,73] on the middle wing and [68,86,86] on the end wing. The Catastro photograph, older, shows the same division, with the render tan. The game has one green mosaic throughout.",
+    "MUST _4, left wing, every storey: the pale louvre just left of the window (about x 1.0-1.9, h 8.0-9.3 on the first storey in v0 and v1) is missing.",
+    "MUST _2, roof edge: the pale crown lies below a strip of green mosaic, and the edge steps up and down with beige blocks over the terraces. The photographs have one straight pale edge at the very top. Let the crown end at the section top along the whole front.",
+    "NICE _4, recess: the pale two-pane light beside the window on every storey, seen in plates and Catastro, does not show in the street views.",
+    "NICE _4, base: shaded patch [96,102,108] in the photograph, [71,71,70] in the game; too dark.",
+    "NICE _4, glass blocks: small even blocks, all alike, in the photograph; larger blue and grey panes of uneven tint in the game.",
+    "NICE _3, poster: a standing person with glasses and a long pinkish coat, in the middle; the game has a large cropped face at the right edge.",
+    "NICE _2, optician: the disc is an ellipse and stands apart from 'ctiva'; the word should read as one. The egarsat boards are brighter red in the photograph."
+   ],
+   "mended": [
+    "The slab edges are flush over the bays; the beige shelves are gone and the mosaic shows.",
+    "_2: blue shutter with its two discs, ESHKERI & GRAU / SOLICITORS board, orange strips and dark portal 127 at x 20.61-24.59.",
+    "_3: closed poster panel, orange strip, stone pier and shorter mezzanine window; red awnings added.",
+    "_4: double door at x 8.77-10.50, separate glass-block bays, casements, three upright posters, solicitors' sign and egarsat fascia.",
+    "_4: the recess has its own section and body, 53.1 high.",
+    "Mosaic colour, shaded patch of _4: [126,136,137] against [140,147,146] in the photograph, before [112,126,132]."
+   ],
+   "note": "Second review. Nearly all of the first list is mended. The terraces come from one number in the divider bands. The Catastro photograph shows an earlier shop at the corner (VI-SA); the newer panoramas decide there. Check and all street views are newer than the descriptions; hidden_doors.py finds no covered openings. Correction to round 1: the Catastro photograph was on the disk, under the reference without c."
+  }
+ ]
+}

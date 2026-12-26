@@ -1,0 +1,41 @@
+{
+ "ok": false,
+ "round": 3,
+ "by": "independent reviewer",
+ "faults": [
+  "MUST _0: mauve render instead of pale cream salmon.",
+  "NICE: sparse plants, clean white slabs and yellow meter cupboard."
+ ],
+ "history": [
+  {
+   "ok": false,
+   "round": 1,
+   "by": "independent reviewer",
+   "faults": [
+    "MUST _0, heights of the upper rows: on the 4th floor the outer frame of the left window solves in three views at h 13.58-15.21 (out 0.13); the description gives 13.19-14.91. The top of the balcony slab solves at 13.12 (out 0.93), against 12.65. The 1st floor frame has its foot at 4.16 against 4.04, so floors are about 3.14 apart, not 3.05. Move windows, balconies and strings together; the parapet is right (17.49 solved, 17.53 written)",
+    "MUST _0, main render: dull pink in the game, light cream orange in the photograph. Correct 227,195,169 with tint_from_check.py, not on the blown out patches of row 0",
+    "MUST _0, left windows x 0.77-2.28, all four: grey bars cover the whole window. Photograph: a low white guard at the foot, about 0.5 m high on the 4th floor and lower on the others, with flowers on the 1st",
+    "MUST _0, shutter x 2.78-5.85: a pale wedge shows under its foot in the check and in both street views. Take it down to the brown sill at the pavement",
+    "NICE _0, downpipe x 6.42-6.53: too stout and in one piece from roof to pavement. Photograph: a slim pale pipe near x 5.9-6.0 upstairs, a dark cable near x 6.8 and separate pipes below",
+    "NICE _0, frames and balcony slabs: yellow cream in the game, grey white in the photograph, with dark runs down the slabs",
+    "NICE _0, 1st floor plants: a dense dark hedge in the game; photograph: loose pots, one bush at the left and two hanging tufts, with the rail visible between them",
+    "NICE _0, LA OCA: name, oval and place are right; the real letters are drawn by hand, with a larger O",
+    "NICE _0, door: dark, with papers on it and deep in its opening in the photograph; the brass letter slot and handle are not seen there. Number 56 is missing",
+    "NICE roof: the Catastro has a one-storey court of 9.9 m2 (centre -535.8,-234.7), now covered at 17.12; not seen from the street"
+   ]
+  },
+  {
+   "ok": false,
+   "round": 2,
+   "by": "independent reviewer",
+   "faults": [
+    "MUST _0, main render: strong orange in the game (203,163,121 in the check, row 0) against a pale pinkish beige in the photograph (143,119,109, both in shade); the Catastro photograph shows a pale cream salmon too. tint_from_check.py gives 197,183,186 without a reference and 196,176,167 with the white ground floor as one: start near 205,180,165 and look again",
+    "NICE _0, 1st floor balcony: a black flower box stands half above the handrail; the photographs show loose pots and two tufts hanging over the slab. Leave `flowers` out",
+    "NICE _0, frames of the balcony openings are still yellow cream; grey white in the photographs, like those of the left windows",
+    "NICE _0, balcony openings: the Catastro photograph shows salmon wall inside the frame on both sides of a narrower door; the game has glass over the whole width",
+    "Not seen: place and shape of the low court are estimates from the area of the Catastro"
+   ],
+   "note": "One fault keeps it back: the render is a strong orange. Mended: heights of windows, balconies and strings, low guards, foot of the shutter, slim pipes and cables, grey white frames of the left windows, lettering, door, number 56."
+  }
+ ]
+}

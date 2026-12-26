@@ -1,0 +1,51 @@
+{
+ "ok": true,
+ "round": 3,
+ "by": "independent reviewer",
+ "faults": [
+  "Secondary, _0/_1/_2 ground floor [211,188,160]: right beside Avinguda Estanislau Figueres (check row 3, sRGB median: photograph 147,128,112, game 144,121,102), but somewhat orange on _0, where the photograph is neutral grey (row 0: 120,121,119 against 182,155,128, the light differs). A step greyer would suit both sides",
+  "Secondary, now the ground floor is warmer than the storeys above it; in the photographs the two are close",
+  "Secondary, _1: the second line of the shop board is missing; _2: the blue tag is loops",
+  "Not seen: first window axis of _0 and the width of its return remain estimates through leaves"
+ ],
+ "note": "Passes. Mended: the stone strip round the roof and the stone sills under the French windows are gone, thin straight rails in their place; lilac cast gone, boxed first floor no longer white, glass blocks neutral. The faceted corner closes without gaps. hidden_doors.py finds nothing covered. What is left is colour and small detail, not worth another return.",
+ "history": [
+  {
+   "ok": false,
+   "round": 1,
+   "by": "independent reviewer",
+   "faults": [
+    "MUST _0/_1/_2, corners of the jutting storeys, h 5.72-18.98: the three upper volumes do not meet. In plan the front corner of _2 is (-557.92, -259.10) and that of _1 (-556.02, -258.88), 1.9 m apart; _1 (-552.80, -262.78) and _0 (-553.16, -264.38), 1.6 m apart. Check rows 3 and 4 show notches and sky between them. Photographs and Catastro: one continuous faceted volume. Give the three plans shared corners",
+    "MUST _2, upper plan: it starts at x -0.94, over the neighbour c2936305. true_at on v0, v1, v2 puts the left front corner at x 0.96, h 5.79, out 0.83, with a slanting return from there to the wall",
+    "MUST _2, four upper windows: the game has them at wall x 0.47-2.04 (1.41-2.98 along a plan that starts at -0.94); three views give x 1.20-2.69. They move with the corrected plan",
+    "MUST _0, upper plan: it runs to x 8.93 on a wall 8.29 long and ends square over c2936305. Photograph (v2) and Catastro: the front turns back in a slanting return before the neighbour, with a further window on every storey in that return. Return and its windows are missing",
+    "MUST _0, two upper window axes: game at about wall x 1.07-3.20 and 5.30-7.39. Read together, v0, v1 and v2 give a front about 1.8 m out (described 1.24), the right edge of the first window near x 2.1 and the second at about x 3.9-5.2. So the second is some 1.4-2.2 m too far right and about 0.8 m too wide. Leaves hide some edges: solve again with true_at",
+    "MUST _1 and _0, first floor: the pale boxed projection round the corner is missing. On _1 it runs from x 0.70 to 4.71 with its underside at h 3.65, about 0.4-0.65 out; on _0 it goes on to x 4.04, underside h 3.63, about 0.5 out. The shutters belong in its face; the game has them flush in the wall",
+    "MUST _0, first floor right: a small opening with glass blocks and a white tilting sash is missing, right edge x 6.86, top h 5.77, about 1.2 m wide and 0.6 m high",
+    "MUST _2, upper glass-block opening: h 3.98-5.13 (true_at, v0), described 3.68-4.64. Its white vent sash at the upper left is missing. Lower opening: h 1.68-2.87, described 1.73-2.74",
+    "MUST _0 and _2, glass blocks: the game shows clear two-leaf windows with curtains, a room and dark bars. Photograph: opaque grey blocks, no central post, no white frame",
+    "MUST colours: upper render too yellow (check row 3, sRGB median: photograph 133,126,110, game 183,163,121) and ground floor too green (row 4: 147,128,112 against 121,125,100; row 0: 106,107,107 against 161,161,130). Catastro shows an older olive paint; the panoramas show warm grey. The light differs: solve with tint_from_check.py and a reference",
+    "MUST _0 and _2, under the upper windows: pinkish travertine panels. Photograph: plain render, slightly darker tan than the raised pale panels beside the windows",
+    "NICE _1, x 3.43-4, h 3.76-5.4: the green notice comes out as an empty green outline over the shutter. Photograph: filled dark green panel with white lines, to the right of the shutter",
+    "NICE _1, shop board: pale blue-grey with a small second line, the game has cream and only the name",
+    "NICE _0, entrance: one wide leaf with a mid rail and a narrow fixed light, the game has two equal leaves with long bars; downpipe at the left of the door is missing"
+   ]
+  },
+  {
+   "ok": false,
+   "round": 2,
+   "by": "independent reviewer",
+   "faults": [
+    "MUST _0, _1, _2, roof edge, h about 17.9-18.42: a strip of yellow rubble stones, about 0.2 m out, runs round the whole top (check rows 0 to 2). It comes from the `fence` extras: without piers they build a rubble base from 0.4 m below h0 to 0.12 m above it. Photographs and Catastro: plain render with a thin metal rail on top. Draw the rail with `bar` lines, or another part without a base",
+    "MUST _1, foot of all four French windows (h about 5.76-6.28, 8.66-9.18, 11.56-12.08, 14.46-14.98): the same rubble base makes a stone sill 0.5 m high under each window (check row 2; also seen from below in the street view _2__0). Photograph: plain render, rail set inside the opening. Same cause and cure",
+    "MUST _0, _1, _2, ground floor [197,185,173]: reads lilac grey in shade. Same patch of _2, check row 3, sRGB median: photograph 147,128,112, game 129,119,117. Less blue, a warmer grey beige; the upper render is close enough (chamfer 133,126,110 against 155,144,134)",
+    "NICE _1, _0, _2, rails: they end in spear tips. Photograph: straight top rail over plain vertical bars",
+    "NICE _0/_1, boxed first floor [235,231,222]: nearly white and the brightest thing on the corner; in the photographs it is only a little paler than the wall",
+    "NICE _0, _2, glass blocks: rather blue; photograph neutral to warm grey",
+    "NICE _1, shop board: the small second line is missing",
+    "Not seen: first window axis of _0 and the width of its return stay estimates through leaves, as the note of the house says"
+   ],
+   "note": "Mended: the three upper volumes now share their corners in plan and close without gaps; _2 starts on its own wall with windows at x 1.20-2.69; _0 has its slanting return with windows, and its second axis at 3.82-5.19; boxed first floor round the corner, small upper opening, opaque glass blocks with white sashes, entrance, downpipe, green notice and plain panels. hidden_doors.py finds nothing covered. What holds it back is mainly the stone base made by the fences."
+  }
+ ]
+}

@@ -26,18 +26,23 @@ import { loadBalco, makeBalco, ownThings, prepareBalco } from './landmarks/balco
 import { loadFerrers, makeFerrers, prepareFerrers } from './landmarks/ferrers.js';
 import { loadPalmeres, makePalmeres, palmeresThings, preparePalmeres } from './landmarks/palmeres.js';
 import { Blocks } from './blocks.js';
+import { loadRailway, makeRailway, prepareRailway } from './railway.js';
 import { Bike } from './bike.js';
 import { setupAudio } from './audio/index.js';
 import { onLanguage, t as words } from './i18n.js';
 import { failed, loaded, loading } from './progress.js';
 import { note, streetView } from './review.js';
 import { ALL, Sight } from './sight.js';
+import { zoneOf } from './zone.js';
 import { Shade } from './shade.js';
 import { compileAhead } from './shaders.js';
 import { phone, shed } from './lean.js';
 import { loadCars } from './street/cars.js';
 import { Crowd, loadWalks } from './street/crowd.js';
 import { Traffic, loadRoads } from './street/traffic.js';
+import { Trains, loadTimes } from './street/trains.js';
+import { STATION, makeStation, stationWalks } from './landmarks/station.js';
+import { BRIDGE } from './landmarks/seafront.js';
 import { contacts } from './street/contact.js';
 import { Signals, loadSignals } from './street/signals.js';
 import { Walker, loadPeople } from './street/walker.js';
@@ -54,7 +59,7 @@ const PLACES = [
 ];
 
 const $ = (s) => document.querySelector(s);
-const quick = location.hash.includes('skip');
+const quick = location.hash.includes('skip') || new URLSearchParams(location.search).has('at');
 
 const legacyAA = new URLSearchParams(location.search).get('aa') === 'msaa';
 const renderer = new THREE.WebGLRenderer({ canvas: $('#view'), antialias: legacyAA, powerPreference: 'high-performance' });
@@ -101,7 +106,7 @@ const facades = loadFacades();
 const SOIL = ['asphalt', 'plaster', 'earth'];
 const [city, heights, houseHeights, farHeights, mask, orto, farPhoto, street, steps, soil, soilBumps, things, noTrees, yards,
   photos, arena, circusGround, balcoPlan, palmeresPlan, ferrersPlan, primPlan, surveys, [walls, wallsPlan],
-  cathedralData, monumentData, wardrobe, walks, roads, lights] = await Promise.all([
+  cathedralData, monumentData, wardrobe, walks, roads, lights, railwayPlan, times] = await Promise.all([
   facades.then(p => p?.city ?? file('city.json', 'json')), file('ground.bin', 'arrayBuffer'), file('ground_houses.bin', 'arrayBuffer'), file('far.bin', 'arrayBuffer'),
   texture(base + 'ground.webp', limit), texture(base + 'orto.jpg', limit), texture(base + 'far.jpg', limit),
   file('street.json', 'json'), file('step.webp', 'blob').then((b) => createImageBitmap(b, { colorSpaceConversion: 'none' })), stack(SOIL, 'c'), stack(SOIL, 'n'), file('furniture.json', 'json'), file('no_trees.json', 'json'), texture(base + 'yards_ground.webp', limit),
@@ -109,9 +114,14 @@ const [city, heights, houseHeights, farHeights, mask, orto, farPhoto, street, st
   Promise.all(pavingNames.map(n => file(`${n}.json`, 'json'))),
   location.search.includes('nowalls') ? [] : import('./landmarks/walls.js').then(async m => [m, await m.loadWalls()]).catch(e => (console.error('no Roman walls', e), [])),
   // Start the large static downloads before geometry construction occupies the main thread.
-  file('cathedral.bin','arrayBuffer'), file('monuments.bin','arrayBuffer'), loadPeople(), loadWalks(), loadRoads(), loadSignals(),
+  file('cathedral.bin','arrayBuffer'), file('monuments.bin','arrayBuffer'), loadPeople(), loadWalks(), loadRoads(), loadSignals(), loadRailway(), loadTimes(),
 ]).catch((e) => { failed('failed'); throw e; });
 fetchScans();
+// ?at= builds only what is near one spot: src/zone.js
+const zone = zoneOf(city, PLACES), START = zone?.place ?? PLACES[1];
+if (zone) for (const b of city.buildings) { const [xs, zs] = [0, 1].map((k) => b.r[0].filter((_, i) => i % 2 === k)); if (!zone.meets(Math.min(...xs), Math.max(...xs), Math.min(...zs), Math.max(...zs))) b.gone = 1; }
+/** A landmark that fills the box x0, x1, z0, z1; an empty group when it is out of the zone. */
+const only = async (box, make) => { if (!zone || zone.meets(...box)) return make(); const none = new THREE.Group(); Object.assign(none.userData, { update: () => false, warm() {}, seats: [] }); return none; };
 orto.colorSpace = farPhoto.colorSpace = THREE.SRGBColorSpace;
 // Bitmaps keep their first row on top: meshes with v pointing up need it turned over.
 const turned = (t) => { const c = t.clone(); c.repeat.y = -1; c.offset.y = 1; c.needsUpdate = true; return c; };
@@ -128,6 +138,7 @@ city.trees = city.trees.filter(([x, z]) => Math.hypot(x - 284, z + 238) > 17 && 
 const blocks = new Blocks();
 clearCircus(city, ground, circusGround, photos, things);
 prepareBalco(balcoPlan, city, ground, street);
+prepareRailway(railwayPlan, city, ground, balcoPlan.shore, things);
 preparePalmeres(palmeresPlan, city, ground, street, balcoPlan, things);
 // The Roman walls. ?nowalls leaves them out; if they cannot be loaded the game goes on without them.
 if (walls) walls.prepareWalls(wallsPlan, city, ground, things, photos);
@@ -136,15 +147,16 @@ preparePrim(primPlan, ground, city);
 prepareAugust(city);
 surveys.push(balcoPlan, palmeresPlan, ferrersPlan, primPlan);
 levelSteps(ground, surveys, things, city);
-const paving = await makePaving(surveys, ground, [...(porchFloors(photos?.relief?.fronts, city, ground) ?? []), ...palmeresPlan.site.cuts]);
-city.trees = paving.userData.plant(city.trees);
-const allThings = tidySquares(city, things);
+const laid = zone ? surveys.filter((d) => { const rim = d.outline.flatMap((p) => p[0]), [xs, zs] = [0, 1].map((i) => rim.map((p) => p[i])); return zone.meets(Math.min(...xs), Math.max(...xs), Math.min(...zs), Math.max(...zs)); }) : surveys;
+const paving = await makePaving(laid, ground, [...(porchFloors(photos?.relief?.fronts, city, ground) ?? []), ...palmeresPlan.site.cuts]);
+city.trees = paving.userData.plant(city.trees).filter(([x, z]) => !zone || zone.holds(x, z));
+const allThings = tidySquares(city, things).filter(([, x, z]) => !zone || zone.holds(x, z));
 const terrain = makeTerrain(ground, orto, mask, soil, soilBumps, yards);
 digCircus(terrain, ground, circusGround);
 await loading('trees');
 const trees = makeTrees(city, ground, mask);
 trees.name = 'trees';
-const skip = new Set([CATHEDRAL]);
+const skip = new Set([CATHEDRAL, STATION]);
 for (const b of city.buildings) if (own(b.id)) skip.add(b.id);
 await loading('houses');
 ground.plain = true;   // the houses by the great steps were measured from the old ground
@@ -153,11 +165,11 @@ if (relief) relief.fronts.ground = ground;
 const buildings = makeBuildings(city, ground, roofPhoto, blocks, skip, photos, relief);
 const stone = await houseMaterial();
 if (relief) {
-  const porch = porches(city, ground, blocks, stone, relief);
+  const porch = (!zone || zone.meets(242, 292, -262, -208)) && porches(city, ground, blocks, stone, relief);
   if (porch) scene.add(porch);
   await loading('fronts');
   scene.add(await relief.build());
-  relief.fronts.begun = relief.fronts.ahead(PLACES[1].x, PLACES[1].z);
+  relief.fronts.begun = relief.fronts.ahead(START.x, START.z);
 }
 if (photos) {
   await loading('photos');
@@ -174,7 +186,7 @@ scene.add(makeSky(sun), terrain, makeFar(city.far, farHeights, turned(farPhoto),
   buildings, makeWalls(city, ground, blocks, buildings.userData.walls),
   trees);
 
-const amphitheatre = makeAmphitheatre(arena, ground, blocks, terrain, relief?.fronts?.materials ?? await createMaterials());
+const amphitheatre = await only([262, 445, 78, 302], async () => makeAmphitheatre(arena, ground, blocks, terrain, relief?.fronts?.materials ?? await createMaterials()));
 scene.add(amphitheatre);
 
 for (const [x, z, h] of city.trees) {
@@ -183,30 +195,32 @@ for (const [x, z, h] of city.trees) {
   blocks.add([x - r, z + r], [x + r, z - r], top);
 }
 
-const circus = circusHead(ground, blocks, relief?.fronts.materials ?? await createMaterials(),
-  () => new Worker(new URL('./landmarks/circus_worker.js', import.meta.url), { type: 'module' }));
+const circus = await only([62, 372, -144, 99], async () => circusHead(ground, blocks, relief?.fronts.materials ?? await createMaterials(),
+  () => new Worker(new URL('./landmarks/circus_worker.js', import.meta.url), { type: 'module' })));
 scene.add(circus);
-const cathedral = await makeCathedral(city, ground, blocks, relief?.fronts.materials ?? await createMaterials(), base, cathedralData, cathedralBegun);
+const cathedral = await only([242, 392, -397, -208], async () => makeCathedral(city, ground, blocks, relief?.fronts.materials ?? await createMaterials(), base, cathedralData, cathedralBegun));
 scene.add(cathedral);
-const balco = makeBalco(balcoPlan, ground, blocks, terrain, relief?.fronts.materials ?? await createMaterials());
+const balco = await only([-330, 290, 142, 950], async () => makeBalco(balcoPlan, ground, blocks, terrain, relief?.fronts.materials ?? await createMaterials()));
 scene.add(balco);
-const palmeres = makePalmeres(palmeresPlan, ground, blocks, terrain, relief?.fronts.materials ?? await createMaterials());
+const rails = !zone || railwayPlan.tracks.some((t) => t.near(START.x, START.z).d < zone.r), trains = new Trains(railwayPlan, times), railway = await only(rails ? [-1e4, 1e4, -1e4, 1e4] : [1e6, 1e6, 0, 0], () => makeRailway(railwayPlan, ground, blocks));
+scene.add(railway); trains.group.visible = rails;
+const palmeres = await only([202, 262, 118, 262], async () => makePalmeres(palmeresPlan, ground, blocks, terrain, relief?.fronts.materials ?? await createMaterials()));
 scene.add(palmeres);
-const ferrers = makeFerrers(ferrersPlan, ground, blocks, terrain, relief?.fronts.materials ?? await createMaterials());
+const ferrers = await only([22, 178, -187, -58], async () => makeFerrers(ferrersPlan, ground, blocks, terrain, relief?.fronts.materials ?? await createMaterials()));
 scene.add(ferrers);
-const oldWalls = walls?.makeOldWalls(wallsPlan, ground, blocks, terrain, relief?.fronts.materials ?? await createMaterials());
+const oldWalls = walls && await only([-97, 116, -310, -123], async () => walls.makeOldWalls(wallsPlan, ground, blocks, terrain, relief?.fronts.materials ?? await createMaterials()));
 if (oldWalls) scene.add(oldWalls);
 
-const font = makeFont(ground, blocks, relief?.fronts.materials ?? await createMaterials());
+const font = await only([-15, 125, -127, 144], async () => makeFont(ground, blocks, relief?.fronts.materials ?? await createMaterials()));
 scene.add(font);
 scene.add(makeCoques(ground, blocks, relief?.fronts.materials ?? await createMaterials()));
-const august = makeAugust(ground, blocks, relief?.fronts.materials ?? await createMaterials());        // the garden at Pau Casals
+const august = await only([-371, -317, -116, -90], async () => makeAugust(ground, blocks, relief?.fronts.materials ?? await createMaterials()));        // the garden at Pau Casals
 scene.add(august);
-const unio = makeUnio(ground, blocks, relief?.fronts.materials ?? await createMaterials());        // the island before Plaça del General Prim
+const unio = await only([-332, -297, 278, 325], async () => makeUnio(ground, blocks, relief?.fronts.materials ?? await createMaterials()));        // the island before Plaça del General Prim
 scene.add(unio);
-const prim = makePrim(primPlan, ground, blocks, terrain, relief?.fronts.materials ?? await createMaterials());
+const prim = await only([-406, -287, 326, 398], async () => makePrim(primPlan, ground, blocks, terrain, relief?.fronts.materials ?? await createMaterials()));
 scene.add(prim);
-const santJoan = relief && await makeSantJoan(blocks, relief.fronts.materials); if (santJoan) scene.add(santJoan);        // belfry and cornices of Sant Joan, on Plaça del General Prim
+const santJoan = relief && await only([-381, -355, 328, 372], () => makeSantJoan(blocks, relief.fronts.materials)); if (santJoan) scene.add(santJoan);        // belfry and cornices of Sant Joan, on Plaça del General Prim
 
 const furniture = makeFurniture(paving.userData.shift([...ownThings(balcoPlan, allThings), ...palmeresThings()]), ground, blocks);
 scene.add(furniture);
@@ -224,6 +238,9 @@ for (const [x, z] of paving.userData.cubes) for (const e of [0.2, -0.2]) blocks.
 await Promise.all([trees.userData.grown, buildings.userData.stand, paving.userData.ready]);
 compileAhead(renderer, scene, camera, scene);
 
+const station = await only([-286, 36, 456, 718], async () => makeStation(railwayPlan, trains.table, ground, blocks, relief?.fronts.materials ?? await createMaterials(), balco.getObjectByName('shore')));
+const { under } = railwayPlan;   // the way under the tracks: who is in it has `me.low`
+scene.add(station); stationWalks(walks, railwayPlan, ground, BRIDGE);
 performance.mark('ride:actors');
 const bike = new Bike(), cars = await loadCars(ground, blocks), crowd = new Crowd(ground, blocks, wardrobe, walks);
 // ?notraffic leaves the moving cars out.
@@ -231,14 +248,14 @@ const traffic = location.search.includes('notraffic') ? null : new Traffic(groun
 if (traffic) { traffic.meet(crowd); crowd.traffic = traffic; }
 const signals = new Signals(lights, ground, blocks);
 scene.add(signals.group);
-crowd.seats = furniture.userData.seats;
-/** Out of walls and of moving cars. */
-const push = (p, r, y) => { const wall = blocks.push(p, r, y); return traffic?.push(p, r) || wall; };
+crowd.seats = [...furniture.userData.seats, ...station.userData.seats];
+/** Out of walls, moving cars and trains. */
+const push = (p, r, y) => { const wall = blocks.push(p, r, y); if (me.mode !== 'foot' && under.well(p.x, p.z)) { const x = me.x - p.x, z = me.z - p.z, l = Math.hypot(x, z) || 1; p.x = me.x; p.z = me.z; return { x: x / l, z: z / l }; } return trains.push(p, r, y) || traffic?.push(p, r) || wall; };
 const walker = new Walker({ sex: 'man', age: 32, hair: 'short', top: 'tee', low: 'jeans', bag: '', skin: 0xc08a68, hairs: 0x2a1d15, tops: 0x2f4a5c, lows: 0x3a5678, shoes: 0xe4e0d6, bags: 0, second: 0 });
 walker.group.visible = false;
 // All that moves: its shadows are drawn every frame. `mine` is what the player moves.
 const actors = new THREE.Group(), mine = new THREE.Group();
-mine.add(bike.group, walker.group); actors.add(mine, crowd.group); if (traffic) actors.add(traffic.group);
+mine.add(bike.group, walker.group); actors.add(mine, crowd.group); if (traffic) actors.add(traffic.group); actors.add(trains.group);
 scene.add(actors, cars.group);
 const groundContacts = contacts(scene, cars, traffic, crowd);
 
@@ -257,6 +274,7 @@ for (const o of scene.children) if (o !== actors && o !== cars.group) shed(o, o 
 if (relief) relief.mirrors = (x, z) => sight.mirror(x, z);
 paving.userData.changed = (come, gone) => { if (gone) sight.drop(gone); if (come) sight.add(come); };
 const shade = new Shade(renderer, scene, light, sun, actors);
+trains.shadows();
 cars.changed = () => shade.soon();
 if (relief) relief.changed = relief.fronts.changed = (come, gone, distant) => { if (gone) sight.drop(gone); if (come) { sight.add(come); shed(come, false); if (!distant) shade.soon(); } };
 
@@ -271,7 +289,7 @@ const fly = { on: false, y: 0, rise: 0, vx: 0, vy: 0, vz: 0 };
 
 function put(x, z, yaw) {
   if (fly.on) fly.y += ground.top(x, z) - ground.top(me.x, me.z);   // as high over the new place as over the old one
-  Object.assign(me, { x, z, yaw, v: 0, steer: 0, lean: 0, y: ground.top(x, z) });
+  Object.assign(me, { x, z, yaw, v: 0, steer: 0, lean: 0, y: ground.top(x, z), low: false });
   look.yaw = look.pitch = 0;
 }
 
@@ -282,6 +300,7 @@ function go(place) {
 /** Down from the bike, into a car, out of it. */
 let car = null;
 function change() {
+  if (me.low) return;
   if (me.mode === 'foot') {
     const c = cars.nearest(me.x, me.z), b = bike.group.position;
     if (Math.hypot(b.x - me.x, b.z - me.z) < 2 && (!c || Math.hypot(c.x - me.x, c.z - me.z) > 2.4)) { put(b.x, b.z, bike.group.rotation.y); me.mode = 'bike'; } else if (c) {
@@ -300,7 +319,7 @@ function change() {
 }
 
 function callBike() {
-  if (me.mode !== 'foot') return;
+  if (me.mode !== 'foot' || me.low) return;
   const x = me.x + Math.cos(me.yaw) * 0.9, z = me.z - Math.sin(me.yaw) * 0.9;
   bike.group.position.set(x, ground.top(x, z), z); bike.group.rotation.set(0, me.yaw, 0, 'YXZ');
 }
@@ -363,8 +382,8 @@ function walk(dt) {
     me.yaw += turn; look.yaw -= turn;
   }
   const p = { x: me.x - Math.sin(me.yaw) * me.v * dt, z: me.z - Math.cos(me.yaw) * me.v * dt };
-  if (ground.inside(p.x, p.z, 12) && ground.at(p.x, p.z) > -0.25) { push(p, 0.28, ground.at(p.x, p.z)); me.x = p.x; me.z = p.z; }
-  me.y += (ground.top(me.x, me.z) - me.y) * Math.min(1, dt * 18);
+  if (ground.inside(p.x, p.z, 12) && ground.at(p.x, p.z) > -0.25) { if (me.low) me.low = under.hold(p, 0.28); else { push(p, 0.28, ground.at(p.x, p.z)); me.low = under.well(p.x, p.z); } me.x = p.x; me.z = p.z; }
+  me.y += ((me.low ? under.space(me.x, me.z).floor : ground.top(me.x, me.z)) - me.y) * Math.min(1, dt * 18);
 }
 
 function drive(dt) {
@@ -434,7 +453,7 @@ function inHouse(x, z) {
 
 function takeOff() {
   Object.assign(fly, { on: true, y: camera.position.y, rise: 30, vx: 0, vy: 0, vz: 0 });
-  Object.assign(me, { yaw: me.yaw + look.yaw, v: 0, steer: 0, lean: 0 });
+  Object.assign(me, { yaw: me.yaw + look.yaw, v: 0, steer: 0, lean: 0, low: false });
   look.yaw = 0; look.pitch = Math.min(look.pitch, -0.45); intro = 1;
 }
 
@@ -493,6 +512,13 @@ function teleport(x, z) {
   return true;
 }
 
+/** Below the ground: the share of the way back to the camera that is free. */
+function behind() {
+  const { roof } = under.space(me.x, me.z); let f = 0.12;
+  for (let k = 3; k <= 20; k++) { const s = under.space(me.x + (chase.x - me.x) * k / 20, me.z + (chase.z - me.z) * k / 20, 0.15); if (!s || s.floor + 0.8 > roof) break; f = k / 20; }
+  return f;
+}
+
 function film(dt) {
   if (fly.on) {
     camera.position.set(me.x, fly.y, me.z);
@@ -504,9 +530,9 @@ function film(dt) {
   if (third) {
     const p = 0.16 - look.pitch * 0.8, r = { bike: 4.6, foot: 3.4, car: 6.6 }[me.mode];
     chase.set(me.x + Math.sin(yaw) * Math.cos(p) * r, 0, me.z + Math.cos(yaw) * Math.cos(p) * r);
-    const f = Math.max(0.12, blocks.free(me.x, me.z, chase.x, chase.z, me.y + 1.8) - 0.06);
+    const f = me.low ? behind() : Math.max(0.12, blocks.free(me.x, me.z, chase.x, chase.z, me.y + 1.8) - 0.06);
     eye.set(me.x + (chase.x - me.x) * f, me.y + 1.45 + Math.sin(p) * r * f, me.z + (chase.z - me.z) * f);
-    eye.y = Math.max(eye.y, ground.at(eye.x, eye.z) + 0.4);
+    if (me.low) { const s = under.space(eye.x, eye.z), roof = Math.min(s?.roof ?? Infinity, under.space(me.x, me.z).roof); eye.y = Math.min(Math.max(eye.y, (s?.floor ?? me.y) + 0.5), roof - 0.2); } else eye.y = Math.max(eye.y, ground.at(eye.x, eye.z) + 0.4);
     aim.set(me.x - Math.sin(yaw), me.y + 1.5, me.z - Math.cos(yaw));
   } else if (me.mode !== 'bike') {
     if (me.mode === 'car') car.group.localToWorld(eye.set(-0.36, car.kind.H * 0.8, 0.1)); else eye.set(me.x, me.y + 1.64, me.z);
@@ -617,7 +643,7 @@ function resize() {
 }
 addEventListener('resize', resize);
 resize();
-go(PLACES[1]);
+go(START);
 
 const updateAudio = setupAudio();
 const heading = new THREE.Vector3();
@@ -626,13 +652,14 @@ function frame(dt) {
   if (!arriving && (touch.on || down('KeyW','ArrowUp'))) intro = 1;
   if (fly.on) soar(dt); else if (intro >= 1) ({ bike: ride, foot: walk, car: drive })[me.mode](dt);
   pose(dt);
-  const player = { x: me.x, z: me.z, yaw: me.yaw, v: fly.on ? 0 : me.v, ...{ bike: { long: 0.9, wide: 0.35 }, foot: { long: 0.25, wide: 0.3 }, car: { long: (car?.kind.L ?? 4) / 2, wide: (car?.kind.W ?? 2) / 2 } }[me.mode] };
+  const player = { x: me.x, z: me.z, y: me.y, yaw: me.yaw, v: fly.on ? 0 : me.v, ...{ bike: { long: 0.9, wide: 0.35 }, foot: { long: 0.25, wide: 0.3 }, car: { long: (car?.kind.L ?? 4) / 2, wide: (car?.kind.W ?? 2) / 2 } }[me.mode] };
   crowd.update(dt, player, camera);
   if (traffic) {
     const still = cars.all.filter((c) => c.left).map((c) => ({ x: c.x, z: c.z, yaw: c.yaw, v: 0, long: cars.kinds[c.name].L / 2, wide: cars.kinds[c.name].W / 2 }));
     if (me.mode !== 'bike') still.push({ x: bike.group.position.x, z: bike.group.position.z, yaw: bike.group.rotation.y, v: 0, long: 0.9, wide: 0.3 });
     traffic.update(dt, [fly.on ? { ...player, long: -9, wide: -9 } : player, ...still], crowd.all.filter((o) => o.walker.group.visible), camera);
   }
+  trains.update(dt, camera); station.userData.update(trains.time); railway.userData.update(camera);
   cars.update(me.x, me.z);
   film(dt);
   groundContacts(camera, fly.on ? null : car, fly.on && me.mode === 'bike' ? null : bike, fly.on ? null : walker);
@@ -656,7 +683,7 @@ function frame(dt) {
   ferrers.userData.update(camera);
   if (font.userData.update(camera)) shade.soon();
   camera.getWorldDirection(heading);
-  updateAudio(me, fly, heading, down('KeyW', 'ArrowUp') || touch.on, down('KeyS', 'ArrowDown'));
+  updateAudio(me, fly, heading, down('KeyW', 'ArrowUp') || touch.on, down('KeyS', 'ArrowDown'), trains);
   if (relief && !relief.update(me.x, me.z)) relief.reflect(renderer, scene, me.x, me.y, me.z);
   finisher.render(false);
   hud();
@@ -675,6 +702,7 @@ function reflectStreet(material) {
   if (reflection && relief?.cube) reflection.value = relief.cube.texture;
 }
 for (const kind of Object.values(cars.kinds)) reflectStreet(kind.material);
+if (relief?.cube) trains.mirror(relief.cube.texture);
 performance.mark('ride:warm');
 if (!(import.meta.env.VITE_RIDE_CHECK === '1' && new URLSearchParams(location.search).has('cold'))) {
   cathedral.userData.warm(renderer);
@@ -694,7 +722,7 @@ renderer.setAnimationLoop((now) => {
   last = now;
   if (!navigation.open) frame(dt);
 });
-loaded();
+loaded(!zone);
 performance.mark('ride:loaded');
 $('#loading').classList.add('gone');
-if (import.meta.env.DEV || import.meta.env.VITE_RIDE_CHECK === '1') window.game = { signals, sight, shade, relief, paving, finisher, scene, city, places: PLACES, cars, crowd, traffic, change, me, fly, look, keys, go: (i) => go(PLACES[i]), put, blocks, ground, camera, renderer, third: (on) => { third = on; } };
+if (import.meta.env.DEV || import.meta.env.VITE_RIDE_CHECK === '1') window.game = { signals, sight, shade, relief, paving, finisher, scene, city, places: PLACES, cars, crowd, traffic, trains, station, railwayPlan, zone, change, me, fly, look, keys, go: (i) => go(PLACES[i]), put, blocks, ground, camera, renderer, third: (on) => { third = on; } };

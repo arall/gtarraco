@@ -7,6 +7,7 @@
 | ICGC LiDAR Territorial v3, 2021-23 | roofs, heights, courts, landmarks | CC BY 4.0 | numbers in `local/roofs.json`, `public/city/` |
 | ICGC orthophoto 5 cm | colours of roofs, plan of the paving | CC BY 4.0 | numbers in `local/roof_colours.json`, `public/city/` |
 | OpenStreetMap | streets, plan, furniture, shops, lanes | ODbL | `data/map*.osm`, `public/city/`, `public/cars/`, `public/people/` |
+| Rodalies de Catalunya, timetables 2026 | hours, lines and destinations of the trains | facts only, the source named | `public/city/timetable.json` |
 | DGT, register of vehicles 2025 | which cars there are, totals only | CC BY 4.0 | `public/cars/fleet.json` |
 | Idescat, census 2025 | who walks about | reuse with the source named | `public/people/wardrobe.json` |
 | Catastro, INSPIRE buildings | outline, year and use of houses, joined with the other sources and corrected | [its licence](https://www.catastro.hacienda.gob.es/webinspire/documentos/Licencia.pdf) allows transformed data, not the original | `local/city.json` |

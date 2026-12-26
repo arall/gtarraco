@@ -43,7 +43,7 @@ export function createCity(ctx, output, noise) {
   }
 
   // Decode only when in earshot. Leave a quiet interval between recordings.
-  function recording(site, name, amount, gap) {
+  function recording(site, name, amount, gap, ready = () => true) {
     let buffer, loading = false;
     site.call = at => {
       if (!buffer) {
@@ -56,6 +56,7 @@ export function createCity(ctx, output, noise) {
         }
         return .25;
       }
+      if (!ready()) return .25;
       const source = ctx.createBufferSource(), envelope = ctx.createGain();
       source.buffer = buffer;
       const end = at + buffer.duration;
@@ -78,7 +79,8 @@ export function createCity(ctx, output, noise) {
     wash(trees, 510, .7, .047, breeze);
     wash(trees, 2300, .9, .022, t => breeze(t) ** 2);
   }
-  recording(place(-89, 552, 105), 'arrival', .65, 94);
+  let trains;
+  recording(place(-89, 552, 105), 'arrival', .65, 0, () => trains?.stopping);
 
   for (const [x, z] of [[5, -98], [65, -69], [115, -45]]) {
     const cafe = place(x, z, 32);
@@ -111,17 +113,17 @@ export function createCity(ctx, output, noise) {
     return 57;
   };
 
-  // Approximate the station-to-Balcó track and fade at both ends of each pass.
+  // Goes along with the nearest train that moves.
   const train = place(-89, 552.5, 151);
-  recording(train, 'train', .49, 48);
+  recording(train, 'train', .49, 0, () => trains?.near?.v > 4);
 
-  return function update({ x, z, rightX, rightZ }) {
+  return function update({ x, z, rightX, rightZ, trains: heard }) {
     const now = ctx.currentTime, t = now - start;
-    train.x = train.started && now - train.started < 46 ? -185 + 16 * (now - train.started) : 106;
-    train.z = 552.5 - .58 * (train.x + 89);
+    trains = heard;
+    if (trains?.near) { train.x = trains.near.x; train.z = trains.near.z; }
     for (const site of places) {
       const dx = site.x - x, dz = site.z - z, d = Math.hypot(dx, dz);
-      const fade = site === flock ? Math.max(0, Math.min(1, (110 - d) / 50)) : 1;
+      const fade = site === flock ? Math.max(0, Math.min(1, (110 - d) / 50)) : site === train ? Math.min(1, (trains?.near?.v ?? 0) / 8) : 1;
       const gain = fade / (1 + (d / site.radius) ** 3);
       site.level.gain.setTargetAtTime(gain, now, .12);
       site.pan.pan.setTargetAtTime(.83 * (dx * rightX + dz * rightZ) / Math.hypot(d, 12), now, .07);

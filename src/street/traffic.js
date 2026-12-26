@@ -53,7 +53,7 @@ export class Traffic {
       for (let j = 0; j <= n; j++) for (const [u, w] of [[0, 0], [CELL / 2, 0], [-CELL / 2, 0], [0, CELL / 2], [0, -CELL / 2]]) { const k = key(a[0] + (b[0] - a[0]) * j / n + u, a[1] + (b[1] - a[1]) * j / n + w); if (done.has(k)) continue; done.add(k); if (!cells.has(k)) cells.set(k, []); cells.get(k).push([q, a, b, q.line.sums[i]]); }
     });
     for (const e of crowd.edges) {
-      const [p, r] = [crowd.nodes[e.a], crowd.nodes[e.b]], seen = new Set(), n = Math.ceil(e.l / (CELL / 2)); e.cross = null;
+      const [p, r] = [crowd.nodes[e.a], crowd.nodes[e.b]], seen = new Set(), n = Math.ceil(e.l / (CELL / 2)); e.cross = null; if (e.high) { e.zones = []; continue; }
       for (let j = 0; j <= n; j++) for (const s of cells.get(key(p[0] + (r[0] - p[0]) * j / n, p[1] + (r[1] - p[1]) * j / n)) || []) {
         if (seen.has(s)) continue; seen.add(s);
         const [q, a, b, from] = s, rx = r[0] - p[0], rz = r[1] - p[1], sx = b[0] - a[0], sz = b[1] - a[1], den = rx * sz - rz * sx; if (Math.abs(den) < 1e-6) continue;

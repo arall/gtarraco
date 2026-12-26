@@ -1,7 +1,7 @@
 import { t, onLanguage } from './i18n.js';
 import './atlas.css';
 
-const sites = [
+export const sites = [
   [292,-250,'Catedral de Tarragona'], [364,218,'Amfiteatre'], [-534,-168,'Monument als Castellers'],
   [169,311,'Balcó del Mediterrani'], [-460,51,'Mercat Central'], [300,0,'Torre del Pretori'],
   [88,-58,'Plaça de la Font'], [-110,540,'Estació de Tarragona'], [140,-410,'Camp de Mart'],

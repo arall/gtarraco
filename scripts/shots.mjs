@@ -3,7 +3,7 @@
 //   "WALL"                              one wall alone beside its photograph (front_shot.mjs)
 //   "WALL?view=close&cx=3&ch=1.7..."    the same with a view of its own (docs/fronts.md)
 //   "view:NAME,x,h,z,tx,th,tz[,fov]"    the whole game from x, z and h metres over the ground, looking at tx, tz and th (over the ground there; above the sea when over 30)
-// PORT=5240 takes the game of another worktree.
+// PORT=5240 takes the game of another worktree. AT=estacio (or x,z or a house; src/zone.js) builds only what is near, for views that lie together.
 // Name a close view WALL__NAME to wait for the full front and its fade before taking the shot.
 //   "air:NAME,x,z,size"                 from straight above, a square of so many metres
 import { execFile } from 'node:child_process';
@@ -33,7 +33,7 @@ const town = async () => {
     page.on('pageerror', (e) => console.log('error', e.message.slice(0, 300)));
     await page.evaluateOnNewDocument(() => { window.WebSocket = class extends EventTarget { send() {} close() {} }; });
     await page.setViewport({ width: 1280, height: 800 });
-    await page.goto(`http://localhost:${process.env.PORT || 5199}/?plaza#skip`);
+    await page.goto(`http://localhost:${process.env.PORT || 5199}/?plaza${process.env.AT ? `&at=${encodeURIComponent(process.env.AT)}` : ''}#skip`);
     await page.waitForFunction('window.game', { timeout: 300000 });
     for (const v of views) {
       const [kind, rest] = v.split(':'), [name, ...at] = rest.split(','), n = at.map(Number), air = kind === 'air';

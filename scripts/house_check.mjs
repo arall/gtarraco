@@ -1,5 +1,6 @@
 // node scripts/house_check.mjs HOUSE [HOUSE ...] : each house in the game beside its photograph, same place and lens.
 // Writes local/checks/<house>.jpg (photo left, game right; a row a view). Trees and street furniture are left out of the game half.
+// AT=<house> builds only what is near it (src/zone.js): quicker, but houses far behind are missing in the picture. Not for a review.
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, readFileSync, readdirSync, renameSync, rmSync, statSync, utimesSync, writeFileSync } from 'node:fs';
 import puppeteer from 'puppeteer-core';
@@ -61,7 +62,7 @@ await page.evaluateOnNewDocument(() => { window.WebSocket = class extends EventT
 await page.setViewport({ width: 1000, height: 750 });
 // scripts/stable_game.sh keeps a game that starts while somebody edits src/; LIVE=1 takes the one on 5199 all the same.
 const stable = !process.env.PORT && !process.env.LIVE && await fetch('http://localhost:5198/').then((r) => r.ok, () => false);
-await page.goto(`http://localhost:${process.env.PORT || (stable ? 5198 : 5199)}/?plaza#skip`);
+await page.goto(`http://localhost:${process.env.PORT || (stable ? 5198 : 5199)}/?plaza${process.env.AT ? `&at=${encodeURIComponent(process.env.AT)}` : ''}#skip`);
 await page.waitForFunction('window.game', { timeout: 240000 }).catch((e) => { console.log('the game does not start', [...errors], e.message); process.exit(1); });
 started = true;
 for (const house of pending) {

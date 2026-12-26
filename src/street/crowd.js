@@ -11,7 +11,8 @@ export class Crowd {
   constructor(ground, blocks, wardrobe, { nodes, edges }) {
     Object.assign(this, { ground, blocks, wardrobe, nodes, group: new THREE.Group(), all: [], near: [], at: { x: 1e9, z: 0 }, want: 0, seed: 43148, on: true, seats: [], sitting: [], traffic: null, marked: new Set() });
     this.ways = nodes.map(() => []);
-    this.edges = edges.map(([a, b, busy, half]) => { const e = { a, b, busy, half, l: Math.hypot(nodes[a][0] - nodes[b][0], nodes[a][1] - nodes[b][1]) || 0.01 }; this.ways[a].push(e); this.ways[b].push(e); return e; });
+    /** `high`: on a bridge or below the ground, where the nodes say how high; nothing there is asked of the ground. */
+    this.edges = edges.map(([a, b, busy, half]) => { const e = { a, b, busy, half, high: nodes[a].length > 2 && nodes[b].length > 2, l: Math.hypot(nodes[a][0] - nodes[b][0], nodes[a][1] - nodes[b][1]) || 0.01 }; this.ways[a].push(e); this.ways[b].push(e); return e; });
     this.dice = () => { this.seed = (this.seed + 0x6d2b79f5) | 0; let t = Math.imul(this.seed ^ (this.seed >>> 15), 1 | this.seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
   }
 
@@ -44,7 +45,7 @@ export class Crowd {
       if (d > REACH || d < 3 || (!first && d < 55 && ahead > 0.35)) continue;
       const look = someone(this.wardrobe, this.dice), one = old || { walker: new Walker(look) };
       if (old) old.walker.dress(look); else { this.group.add(one.walker.group); this.all.push(one); }
-      Object.assign(one, { e, from, to, x, z, side: (this.dice() * 1.4 - 0.4) * e.half, yaw: Math.atan2(p[0] - q[0], p[1] - q[1]), v: look.pace, pace: look.pace, stuck: 0, plan: null, zone: null, mate: null, rest: this.dice() * REST, held: 0, y: this.ground.top(x, z) });
+      Object.assign(one, { e, from, to, x, z, side: (this.dice() * 1.4 - 0.4) * e.half, yaw: Math.atan2(p[0] - q[0], p[1] - q[1]), v: look.pace, pace: look.pace, stuck: 0, plan: null, zone: null, mate: null, rest: this.dice() * REST, held: 0, y: e.high ? p[2] + (q[2] - p[2]) * t : this.ground.top(x, z) });
       one.walker.phase = this.dice() * 6; one.walker.group.visible = true;
       one.pause = 0; one.stroll = 18 + 48 * look.rhythm;
       return true;
@@ -127,6 +128,7 @@ export class Crowd {
       // out of the way of the player and of cars, and quickly if they come with speed
       let hurry = 0; const pushed = [0, 0];
       for (const c of movers) {
+        if (c.y === undefined ? o.e.high : Math.abs(c.y - o.y) > 1.8) continue;
         const rx = o.x - c.x, rz = o.z - c.z; if (Math.abs(rx) > 24 || Math.abs(rz) > 24) continue;
         const cs = Math.sin(c.yaw), cc = Math.cos(c.yaw), side = rx * cc - rz * cs, ahead = -(rx * cs + rz * cc), reach = c.long + 0.7 + Math.max(0, c.v) * 1.1, wide = c.wide + 0.5, q = side < 0 ? -1 : 1;
         if (ahead > -c.long - 0.4 && ahead < reach && Math.abs(side) < wide + 0.3 && !(o.zone && c.yields?.has(o.zone)) && !(wait && Math.abs(side) > c.wide + 0.3)) { gx = q * cc + gx * 0.3; gz = -q * cs + gz * 0.3; hurry = Math.max(hurry, Math.abs(c.v) > 3 ? 2.6 : 1.1); }
@@ -147,10 +149,10 @@ export class Crowd {
       o.v += (o.pace * slow * hurry - o.v) * Math.min(1, dt * 6);
       const p = { x: o.x - Math.sin(o.yaw) * o.v * dt, z: o.z - Math.cos(o.yaw) * o.v * dt };
       p.x += pushed[0]; p.z += pushed[1];
-      this.blocks.push(p, 0.24, this.ground.at(p.x, p.z));
+      if (!o.e.high) this.blocks.push(p, 0.24, this.ground.at(p.x, p.z));
       const step = Math.hypot(p.x - o.x, p.z - o.z); o.x = p.x; o.z = p.z;
       if ((o.stuck = o.v > 0.2 && step < o.v * dt * 0.35 ? o.stuck + dt : Math.max(0, o.stuck - dt)) > 1.2) { [o.from, o.to] = [o.to, o.from]; o.side = -o.side; o.stuck = 0; if ((o.tries = (o.tries || 0) + 1) > 3) { o.tries = 0; o.x = 1e6; this.part(o); continue; } o.plan = o.zone = null; }
-      o.y += (this.ground.top(o.x, o.z) - o.y) * Math.min(1, dt * 14);
+      const [ya, yb] = [this.nodes[o.from][2], this.nodes[o.to][2]], t = Math.min(1, Math.max(0, along / l)); o.y += ((o.e.high ? ya + (yb - ya) * t : this.ground.top(o.x, o.z)) - o.y) * Math.min(1, dt * 14);
       const far = Math.hypot(o.x - camera.position.x, o.z - camera.position.z), w = o.walker;
       w.group.position.set(o.x, o.y, o.z); w.group.rotation.y = o.yaw; w.detail(far > NEAR, far < SHADOWS); w.move(step > 1e-5 ? o.v : 0, dt); if (o.mate && o.v < 0.3) w.talk(o.says);
     }

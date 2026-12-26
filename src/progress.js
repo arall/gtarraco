@@ -48,10 +48,11 @@ export function failed(key) {
 
 onLanguage(() => { if (failure) text.textContent = words(failure); else if (stage) say(); });
 
-export function loaded() {
+/** `whole`: the whole town, whose times are worth keeping for the next bar. */
+export function loaded(whole = true) {
   clearInterval(timer);
   now[stage] = (performance.now() - began) / 1000;
-  try { localStorage.setItem(KEY, JSON.stringify(now)); } catch { /* private window */ }
+  if (whole) try { localStorage.setItem(KEY, JSON.stringify(now)); } catch { /* private window */ }
   bar.style.transition = 'transform .2s';
   bar.style.transform = 'scaleX(1)';
 }

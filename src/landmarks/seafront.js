@@ -5,9 +5,9 @@ import { coverMaterial, gridMesh, loadKinds, reader } from './cover.js';
 import { bushLeaf, bushShape, raisePalms } from './palms.js';
 
 /**
- * What is seen from the railing of the Balcó: gardens and street under the rock, the slope with its parapet, the railway with its masts, the station,
+ * What is seen from the railing of the Balcó: gardens and street under the rock, the slope with its parapet,
  * the footbridge, the sea road with its red walk, rocks, beach, the marina and, far off, the harbour. Plain forms, for eyes 100 m and more away.
- * Measured by scripts/balco.py: ground, walls, palms, trees (laser); masts, roofs, jetties, sheds (orthophoto). Guessed: train, boats, cranes, ships.
+ * Measured by scripts/balco.py: ground, walls, palms, trees (laser); jetties, sheds (orthophoto). Guessed: boats, cranes, ships. Tracks and station: src/railway.js, station.js.
  */
 const base = import.meta.env.BASE_URL + 'city/', TAU = Math.PI * 2, lin = (t) => new THREE.Color().setRGB(...t.map((v) => v / 255), THREE.SRGBColorSpace).toArray();
 export async function loadSeafront() {
@@ -35,30 +35,15 @@ class Heap {
   mesh(material) { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(this.pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(this.col, 3)); g.computeVertexNormals(); const m = new THREE.Mesh(g, material); m.receiveShadow = true; return m; }
 }
 const C = { steel: lin([152, 156, 156]), rail: lin([104, 88, 78]), stone: lin([176, 154, 128]), coping: lin([206, 190, 166]), brick: lin([128, 84, 70]), pale: lin([222, 218, 208]), white: lin([238, 238, 234]), glass: lin([96, 120, 128]), dark: lin([58, 60, 62]), ochre: lin([226, 184, 118]), grey: lin([162, 164, 162]), blue: lin([84, 108, 168]), red: lin([172, 62, 46]), orange: lin([226, 116, 44]), roof: lin([206, 210, 208]), quay: lin([188, 182, 170]), deck: lin([150, 152, 150]), wood: lin([170, 122, 92]), lattice: lin([172, 172, 164]) };
-const MASTS = [[277.5, 310, 285.5, 326], [241.5, 329, 250.5, 344.5], [212.5, 345.5, 224.5, 366], [190, 358, 202.5, 381.5], [167, 371.8, 175.5, 389], [138.5, 388.5, 146.5, 400], [116.7, 402.5, 128.7, 418], [88.7, 421.7, 99.5, 437.7], [62.7, 439, 72.5, 452.7], [41, 461.7, 58, 485], [20, 487, 34, 506], [-2.5, 507.5, 11.7, 525.5], [-28, 526, -13, 546], [-58, 551, -43, 571], [-90, 576, -74, 597], [-122, 601, -105, 622], [-155, 627, -137, 648], [-190, 655, -172, 676], [-226, 682, -209, 705]];
-const BRIDGE = [[32, 431, 23.6], [49, 418, 23.3], [78, 399, 22.4], [86, 397.6, 22], [91, 401, 21.6], [92, 406, 21.3], [89.5, 413.5, 20.9], [64, 430.5, 18.8], [39.5, 447, 16.4], [34, 453, 16.1], [32.3, 461, 16], [36, 468, 15.9], [56, 492, 15.7]], SPUR = [[33, 463, 16], [22, 460.5, 15.6], [10, 461, 14.6], [-8, 464, 13.4]];
+export const BRIDGE = [[32, 431, 23.6], [49, 418, 23.3], [78, 399, 22.4], [86, 397.6, 22], [91, 401, 21.6], [92, 406, 21.3], [89.5, 413.5, 20.9], [64, 430.5, 18.8], [39.5, 447, 16.4], [34, 453, 16.1], [32.3, 461, 16], [36, 468, 15.9], [56, 492, 15.7]], SPUR = [[33, 463, 16], [22, 460.5, 15.6], [10, 461, 14.6], [-8, 464, 13.4]];
 const JETTIES = [[-202.5, 799, -112.5, 863.5], [-220.5, 826, -133.5, 890.5], [-240, 853, -151.5, 917.5], [-262.5, 886, -182, 944]];
 
-function railway(s, city, blocks) {
-  const h = new Heap(), wire = [], lattice = (a, b, wide, n, t) => { const d = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], flat = Math.hypot(d[0], d[2]) > 0.5, o = flat ? [0, wide, 0] : [wide, 0, 0], P = (f, k) => a.map((v, i) => v + d[i] * f + o[i] * k); for (const k of [0, 1]) h.bar(P(0, k), P(1, k), 0.09, t); for (let i = 0; i < n; i++) h.bar(P(i / n, i % 2), P((i + 1) / n, (i + 1) % 2), 0.05, t); };
-  for (const [x0, z0, x1, z1] of MASTS) { const [a, b] = [s.at(x0, z0), s.at(x1, z1)], top = Math.max(s.at((x0 + x1) / 2, (z0 + z1) / 2), Math.min(a, b)) + 6.9, low = Math.min(a, b, top - 7); lattice([x0, low, z0], [x0, top + 0.6, z0], 0.42, 8, C.lattice); lattice([x1, low, z1], [x1, top + 0.6, z1], 0.42, 8, C.lattice); lattice([x0, top, z0], [x1, top, z1], 0.6, 14, C.lattice); }
-  // contact wire and the cable that carries it over the main tracks
-  const long = city.rails.filter((r) => r.length > 7 && r.some(([x, z]) => x > -230 && z > 300 && z < 700));
-  for (const r of long.slice(0, 6)) for (let i = 0; i + 1 < r.length; i++) { const [a, b] = [r[i], r[i + 1]], l = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.max(1, Math.ceil(l / 9)); for (let j = 0; j < n; j++) { const p = (f) => [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f], [u, v] = [p(j / n), p((j + 1) / n)], y = (q) => s.at(...q); if (u[0] < -230 || u[1] < 300) continue; for (const o of [5.4, 6.5]) wire.push(u[0], y(u) + o, u[1], v[0], y(v) + o, v[1]); } }
-  const lines = new THREE.LineSegments(new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(wire, 3)), new THREE.LineBasicMaterial({ color: 0x3a3c3c, transparent: true, opacity: 0.45 }));
-  // roofs of the platforms
-  const slab = (r, y, t, tone, foot) => { h.block(r, y, y + t, tone); const [a, b, c, d] = r, n = 9; for (let i = 0; i <= n; i++) { const f = i / n, p = [0, 1].map((k) => (a[k] + b[k]) / 2 * (1 - f) + (c[k] + d[k]) / 2 * f); h.bar([p[0], foot, p[1]], [p[0], y, p[1]], 0.28, C.steel); } };
-  slab([[-65.5, 538], [-62.8, 543.5], [-127.8, 595], [-130.5, 589]], 10.2, 0.35, C.white, 6); slab([[-77.5, 527.5], [-73, 531.5], [-126.5, 574.5], [-131, 570]], 10.8, 0.3, C.pale, 6);
-  // a commuter train at the platform
-  const track = city.rails.filter((r) => r.some(([x, z]) => Math.hypot(x + 89, z - 552.5) < 60)).sort((a, b) => b.length - a.length)[0];
-  if (track) {
-    const p = [...track].sort((a, b) => a[0] - b[0]), at = (x) => { for (let i = 0; i + 1 < p.length; i++) if (p[i + 1][0] >= x) { const f = (x - p[i][0]) / (p[i + 1][0] - p[i][0] || 1); return [x, p[i][1] + (p[i + 1][1] - p[i][1]) * f]; } return p.at(-1); };
-    for (let c = 0; c < 4; c++) { const [a, b] = [at(-104 + c * 20.6), at(-85 + c * 20.6)], y = s.at(...a) + 0.6, B = (y0, y1, w, t) => h.bar([a[0], (y0 + y1) / 2, a[1]], [b[0], (y0 + y1) / 2, b[1]], w, t, y1 - y0); B(y, y + 0.5, 2.4, C.dark); B(y + 0.5, y + 1.5, 2.9, C.white); B(y + 1.5, y + 2.35, 2.92, C.glass); B(y + 2.35, y + 3.2, 2.9, C.white); B(y + 1.2, y + 1.42, 2.95, C.orange); B(y + 3.2, y + 3.5, 2, C.grey); for (const e of [a, b]) void e; }
-  }
+function footbridge(s, blocks) {
+  const h = new Heap();
   // the footbridge on slim posts, with its lift
   for (const line of [BRIDGE, SPUR]) for (let i = 0; i + 1 < line.length; i++) { const [a, b] = [line[i], line[i + 1]], A = [a[0], a[2], a[1]], B = [b[0], b[2], b[1]], up = (p, k) => [p[0], p[1] + k, p[2]]; h.bar(A, B, 3, C.deck, 0.45); const d = [b[0] - a[0], b[1] - a[1]], l = Math.hypot(...d), o = [-d[1] / l * 1.4, d[0] / l * 1.4]; for (const e of [-1, 1]) { const S = (p, k) => [p[0] + o[0] * e, p[1] + k, p[2] + o[1] * e]; h.bar(S(A, 1.25), S(B, 1.25), 0.07, C.steel); h.bar(S(A, 0.7), S(B, 0.7), 0.05, C.steel); const n = Math.ceil(l / 2.2); for (let j = 0; j <= n; j++) { const q = A.map((v, k) => v + (B[k] - v) * j / n); h.bar(S(q, 0.2), S(q, 1.25), 0.05, C.steel); } } if (l > 9) for (const f of l > 20 ? [0.3, 0.8] : [0.6]) { const x = a[0] + d[0] * f, z = a[1] + d[1] * f; h.bar([x, s.at(x, z), z], [x, a[2] + (b[2] - a[2]) * f, z], 0.45, C.steel); } void up; }
   { const [x, z] = [57.5, 494], y = s.at(x, z), r = [[x - 2, z - 1], [x + 0.5, z - 3], [x + 2.6, z - 0.2], [x, z + 2]]; h.block(r, y, 19.4, C.glass, C.steel); for (const p of r) h.bar([p[0], y, p[1]], [p[0], 19.6, p[1]], 0.3, C.steel); blocks.add(r[0], r[2], y + 3); }
-  return [h, lines];
+  return h;
 }
 
 function walls(s, blocks) {
@@ -105,8 +90,8 @@ export function makeSeafront(s, city, ground, blocks, terrain, pairs) {
   const group = new THREE.Group(), rnd = random(88), paint = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide });
   group.name = 'seafront';
   // drawn a little low, so that the paint of the roads and the sleepers, laid on the measured heights, stay over it
-  const floor = gridMesh(s, ground, [s.h], () => 0, coverMaterial(terrain, s.kinds, s), 120); floor.position.y = -0.05; group.add(floor);
-  const [rails, wires] = railway(s, city, blocks); group.add(rails.mesh(paint), wires, walls(s, blocks).mesh(paint), harbour().mesh(paint)); boats(group, rnd);
+  const floor = gridMesh(s, ground, [s.h], () => 0, coverMaterial(terrain, s.kinds, s), 120); floor.position.y = -0.05; floor.name = 'shore'; group.add(floor);
+  group.add(footbridge(s, blocks).mesh(paint), walls(s, blocks).mesh(paint), harbour().mesh(paint)); boats(group, rnd);
   // rocks before the beach and round the marina
   const stone = new THREE.IcosahedronGeometry(1, 0), p = stone.attributes.position, k = random(3), moved = new Map(); for (let i = 0; i < p.count; i++) { const key = [p.getX(i), p.getY(i), p.getZ(i)].map((v) => v.toFixed(2)).join(); if (!moved.has(key)) moved.set(key, [0.75 + k() * 0.5, 0.65 + k() * 0.4, 0.75 + k() * 0.5]); const f = moved.get(key); p.setXYZ(i, p.getX(i) * f[0], p.getY(i) * f[1], p.getZ(i) * f[2]); } stone.computeVertexNormals();
   const heaps = new Map(), rock = new THREE.MeshLambertMaterial({ color: 0xffffff }), drop = (x, z, y, r) => { const key = `${Math.floor(x / 90)},${Math.floor(z / 90)}`; if (!heaps.has(key)) heaps.set(key, []); heaps.get(key).push([new THREE.Matrix4().compose(new THREE.Vector3(x, y, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(rnd() * 6, rnd() * 6, rnd() * 6)), new THREE.Vector3(r, r * 0.85, r)), 0.42 + rnd() * 0.24]); };

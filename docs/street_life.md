@@ -13,6 +13,11 @@ The aim: a game in the real town. What moves in it follows figures of Tarragona 
 | `public/cars/roads.json` | the lanes, turns, lights and rights of way; made by `scripts/roads.py`, `scripts/lanes.mjs`, then `scripts/signals_build.py` |
 | `public/city/signals.json`, `src/street/signals.js` | the traffic lights: where they stand, their kind, their clock |
 | `src/street/traffic.js` | cars that drive near the player |
+| `public/city/railway.json` | the ways of the trains and tracks the map of the town lacked; made by `scripts/railway.py` from OpenStreetMap |
+| `public/city/timetable.json` | the trains of a day; made by `scripts/timetable.mjs` |
+| `src/railway.js`, `src/catenary.js` | the level of the railway, bridges, ballast, sleepers, rails; masts and wires |
+| `src/street/timetable.js`, `rolling.js`, `trains.js` | which train is where; the shapes of the vehicles, words and graffiti; what is drawn |
+| `src/landmarks/station.js` | the station: building, hall, platforms, roofs, boards |
 | `src/street/walker.js` | a person put together from pieces and hung on bones; `someone()` makes people as they are met in the town |
 | `src/street/crowd.js` | who is about near the player, where they go, how they step aside |
 | `public/people/wardrobe.json` | who lives here by age and sex, what they wear and how often, colours |
@@ -47,6 +52,14 @@ leaves out those with no room, and works out the turns. Run both again when stre
 At junctions a car holds its turn (`held`) until its rear has left; before that it looks at lights, the rank of the streets, and the right. Cars that wait for each other in a ring let the first of them go. Who has waited 50 s on foot crosses when no car comes, whatever the light.
 A light less than 7 m behind a junction is left out: those before the junction speak for it.
 
+**Trains:** `python3 scripts/railway.py` works out the ways along the tracks; it stops when OpenStreetMap has changed so that a place in `ROUTES` is no longer on a track. Then `node scripts/timetable.mjs`
+writes the trains of a working day, drives the day through and stops if two trains meet. A new timetable is an edit of its lists `WEST` and `EAST` and of the calls of `own`. The clock of the station starts at the hour it is in Tarragona and runs
+four times as fast (`RATE` in `src/street/timetable.js`); after the last train it is morning again, and who comes at night finds 8 o'clock. The boards in the hall, on the platforms and on the trains read the same list.
+A new vehicle: a shape in `src/street/rolling.js`, its measures in `SIZE`, a train of them in `STOCK`, room for it in `MOST` (`trains.js`).
+
+**Over and under the tracks:** `stationWalks` in `src/landmarks/station.js` takes out the stretches of `walks.json` that would lead over the rails and adds the hall, the platforms, the footbridge and the way under the tracks. A node with a third
+number has that height, and between two such nodes people do not ask the ground (`high` in `crowd.js`). The player below the ground has `me.low` and is held by `Under`; one goes down on foot only.
+
 **Check:** `node scripts/play_check.mjs <folder>` gets off the bike, walks, takes a car, drives and gets out.
 
 ## Measured and guessed
@@ -63,8 +76,14 @@ A light less than 7 m behind a junction is left out: those before the junction s
   Where they look was read from four sides each (`signals_sides.py`). By rule: the sides of the heads, and those over the road. One place is guessed (`guess`). Rounds of 90 s are those of three junctions of Carrer Torres Jordi (mobility plan of the town, 2012); how they are shared out is guessed.
 - Guessed: how many seats are taken (`CHAIRS`, `BENCHES`), how often people stop to talk (`TALK`).
 - The last plate of every year is from memory.
+- Trains, read: hours, lines and destinations (Rodalies de Catalunya, timetables of 2026), which track serves whom (Wikipedia, trenscat.com), measures of series 447 and 449, tracks and speeds of 60 and 110 km/h (OpenStreetMap), what the port sends by rail (its yearbook of 2026).
+- Trains, guessed: hours and tracks of all goods trains, which unit serves which train (448 and 470 are not modelled), empty runs, measures of engine and wagons (from memory), graffiti (invented), masts away from the station, heights of the wires.
+- The coal train is of the past: coal went by rail to the power station of Andorra (Teruel) until June 2019. It is kept as a memory of the port.
+- Station, read: plan (OpenStreetMap), roofs (orthophoto of the ICGC), street front (panoramas of the ICGC), platforms 68 cm over the rails (trenscat.com). Guessed: heights of the roofs, most of the inside of the hall, depth and tiles of the way under the tracks.
 
 ## Open
+- Trains: nobody gets on or off, one cannot ride along. The lifts of the station do not go. Intercity trains of long distance are missing: which of them still call here was not clear.
+- The road over the line at (914, 44) has no bridge: it dives into the cutting. Most of the port lies outside the map; its trains only turn round on the dead end by the yacht harbour.
 - Ten of 31 cars have a face of their own; the other 21 share that of their kind of body.
 - No vans, motorcycles, taxis or buses yet, though `fleet.json` has their numbers. Parking is known for 37 sides of streets only.
 - Traffic lights: some 31 posts stand on the road as it is drawn outside the surveyed streets; the posts are measured, the kerbs there are not. No light has a phase of its own for turning.
@@ -105,3 +124,27 @@ From Wikimedia Commons; only shapes were read from them.
 | `volkswagen_golf_7` | [front](https://commons.wikimedia.org/wiki/File:0_Volkswagen_Golf_VII_1.jpg) | Benespit | CC BY-SA 4.0 |
 | `volkswagen_golf_7` | [rear](https://commons.wikimedia.org/wiki/File:0_Volkswagen_Golf_VII_2.jpg) | Benespit | CC BY-SA 4.0 |
 | `volkswagen_golf_7` | [side](https://commons.wikimedia.org/wiki/File:Wuppertal,_Rottscheidter_Str._77,_goldfarbener_Golf_VII,_Seitenansicht.jpg) | Im Fokus | CC BY-SA 4.0 |
+
+## Photographs read for the trains
+From Wikimedia Commons; only shapes and colours were read from them.
+
+| train | author | licence |
+|---|---|---|
+| [Tarragona train station.01](https://commons.wikimedia.org/wiki/File:Tarragona_train_station.01.jpg) | Nenea hartia | CC BY-SA 4.0 |
+| [Tarragona train station.02](https://commons.wikimedia.org/wiki/File:Tarragona_train_station.02.jpg) | Nenea hartia | CC BY-SA 4.0 |
+| [Tarragona train station.03](https://commons.wikimedia.org/wiki/File:Tarragona_train_station.03.jpg) | Nenea hartia | CC BY-SA 4.0 |
+| [Tarragona train station.04](https://commons.wikimedia.org/wiki/File:Tarragona_train_station.04.jpg) | Nenea hartia | CC BY-SA 4.0 |
+| [Tarragona train station.05](https://commons.wikimedia.org/wiki/File:Tarragona_train_station.05.jpg) | Nenea hartia | CC BY-SA 4.0 |
+| [Estación de Tarragona - vías](https://commons.wikimedia.org/wiki/File:Estación_de_Tarragona_-_vías.jpg) | Nicolas Vigier | CC0 |
+| [Tarragona - Estación](https://commons.wikimedia.org/wiki/File:Tarragona_-_Estación.jpg) | Zarateman | CC0 |
+| [Tarragona station overview](https://commons.wikimedia.org/wiki/File:Tarragona_station_overview.jpg) | Smiley.toerist | CC BY-SA 3.0 |
+| [Tarragona, pohled na nádraží a přístav](https://commons.wikimedia.org/wiki/File:Tarragona,_pohled_na_nádraží_a_přístav.jpg) | see its page | CC BY-SA 4.0 |
+| [Estació Reus 02 2020](https://commons.wikimedia.org/wiki/File:Estació_Reus_02_2020.jpg) | 9pm | CC BY-SA 4.0 |
+| [253.045 Samper de Calanda (5210396813)](https://commons.wikimedia.org/wiki/File:253.045_Samper_de_Calanda_%285210396813%29.jpg) | eldelinux from Cataluña, España | CC BY 2.0 |
+| [253.045 Faió (4677255809)](https://commons.wikimedia.org/wiki/File:253.045_Faió_%284677255809%29.jpg) | eldelinux from Cataluña, España | CC BY 2.0 |
+| [253.009 Torredembarra (5220654060)](https://commons.wikimedia.org/wiki/File:253.009_Torredembarra_%285220654060%29.jpg) | eldelinux from Cataluña, España | CC BY 2.0 |
+| [253 026-9, Spain, Tarragona, Tarragona - Torredembarra stretch (Trainpix 200227)](https://commons.wikimedia.org/wiki/File:253_026-9,_Spain,_Tarragona,_Tarragona_-_Torredembarra_stretch_%28Trainpix_200227%29.jpg) | Diesellokophren | CC0 |
+| [253.034 La Pobla de Massaluca-Faió (4590896965)](https://commons.wikimedia.org/wiki/File:253.034_La_Pobla_de_Massaluca-Faió_%284590896965%29.jpg) | eldelinux from Cataluña, España | CC BY 2.0 |
+| [253.025 Flix (4763074621)](https://commons.wikimedia.org/wiki/File:253.025_Flix_%284763074621%29.jpg) | eldelinux from Cataluña, España | CC BY 2.0 |
+| [447 at Mollet](https://commons.wikimedia.org/wiki/File:447_Renfe_-_Mollet-Sta_Rosa_-_2013-12-31_-_JTCurses.jpg) | JT Curses | CC BY-SA 4.0 |
+| [447 at Malgrat de Mar](https://commons.wikimedia.org/wiki/File:Rodalies_tren_malgrat_de_mar_RENFE_Class_447.JPG) | Peter elektro | CC BY-SA 3.0 |

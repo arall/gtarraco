@@ -320,7 +320,7 @@ export function makeKerbs(street, ground, skin) {
 
 const LINES = 200;
 
-/** Dashed centre lines and the railway, laid on the ground, by tiles. */
+/** Dashed centre lines and crossings, laid on the ground, by tiles. */
 export function makeLines(city, ground, street) {
   const group = new THREE.Group();
   const ribbon = (tiles, a, b, half, lift) => {
@@ -352,16 +352,9 @@ export function makeLines(city, ground, street) {
       group.add(mesh);
     }
   };
-  const paint = new Map(), ballast = new Map(), steel = new Map(), ties = new Map();
+  const paint = new Map();
   for (const r of city.roads) {
     if (!r.o && ['primary', 'secondary', 'tertiary', 'residential'].includes(r.k) && r.w >= 6) walk(r.p, 1.6, 2.6, (a, b) => ribbon(paint, a, b, 0.06, 0.03));
-  }
-  for (const r of city.rails) {
-    walk(r, 2, 0, (a, b) => ribbon(ballast, a, b, 1.9, 0.05));
-    walk(r, 0.24, 0.5, (a, b) => ribbon(ties, a, b, 1.25, 0.12));
-    walk(r, 2, 0, (a, b, [dx, dz]) => {
-      for (const s of [-0.83, 0.83]) ribbon(steel, [a[0] - dz * s, a[1] + dx * s], [b[0] - dz * s, b[1] + dx * s], 0.05, 0.2);
-    });
   }
   for (const [x, z, dx, dz, w] of street.crossings) {
     const n = Math.floor((w - 0.5) / 1);
@@ -370,6 +363,6 @@ export function makeLines(city, ground, street) {
       for (const [f, t] of [[-1.7, 0], [0, 1.7]]) ribbon(paint, [cx + dx * f, cz + dz * f], [cx + dx * t, cz + dz * t], 0.25, 0.025);
     }
   }
-  add(paint, 0xcfccc2); add(ballast, 0x7d746a); add(ties, 0x57504a); add(steel, 0xa09a94);
+  add(paint, 0xcfccc2);
   return group;
 }

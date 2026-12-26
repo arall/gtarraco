@@ -73,11 +73,11 @@ export function setupAudio() {
     else if (ctx) start();
   });
 
-  return (me, fly, heading, pedaling, braking) => {
+  return (me, fly, heading, pedaling, braking, trains) => {
     if (!ctx || ctx.state !== 'running' || !volume || ctx.currentTime < next) return;
     next = ctx.currentTime + 1 / 30;
     const { x, z } = me, length = Math.hypot(heading.x, heading.z) || 1;
-    city({ x, z, rightX: -heading.z / length, rightZ: heading.x / length });
+    city({ x, z, rightX: -heading.z / length, rightZ: heading.x / length, trains: trains?.heard(x, z) });
     bike({ x, z, speed: Math.abs(me.v), pedaling, braking, riding: !fly.on && me.mode === 'bike' });
   };
 }

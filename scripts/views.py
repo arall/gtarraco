@@ -116,7 +116,10 @@ class World:
                     q = np.array([ring[(i + 1) % n * 2], ring[(i + 1) % n * 2 + 1]])
                     length = float(np.hypot(*(q - p)))
                     m = (p + q) / 2
-                    if length < 0.6 or not (AREA[0] < m[0] < AREA[2] and AREA[1] < m[1] < AREA[3]):
+                    # The west end of Mallorca lies inside the existing camera margin.
+                    # Keep AREA unchanged so the numbered cameras retain their indices.
+                    mallorca = -720 < m[0] <= AREA[0] and 155 < m[1] < 172 and b['id'].startswith('c')
+                    if length < 0.6 or not (mallorca or (AREA[0] < m[0] < AREA[2] and AREA[1] < m[1] < AREA[3])):
                         continue
                     low = float(min(self.height([p[0], q[0]], [p[1], q[1]])))
                     if b['t'] - low < 2:

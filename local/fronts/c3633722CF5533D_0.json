@@ -1,0 +1,324 @@
+{
+ "wall": "c3633722CF5533D_0",
+ "note": "Oblique return with grey roller, narrow glazed timber entrance and broad iron balconies. Left edge, balcony widths and upper termination uncertain in the two grazing views.",
+ "sections": [
+  {
+   "x0": 0,
+   "x1": 4.77,
+   "top": 11.25,
+   "skin": {
+    "m": "stucco_smooth",
+    "t": [
+     209,
+     195,
+     172
+    ],
+    "wear": 0.18
+   },
+   "windows": [
+    {
+     "x0": 1.04,
+     "x1": 3.43,
+     "h0": 4.1,
+     "h1": 6.77,
+     "depth": 0.31,
+     "surround": {
+      "style": "flat",
+      "skin": {
+       "m": "stucco_smooth",
+       "t": [
+        221,
+        177,
+        119
+       ],
+       "wear": 0.18
+      },
+      "w": 0.13,
+      "out": 0.022
+     },
+     "sill": null,
+     "frame": {
+      "skin": {
+       "m": "wood_varnished",
+       "t": [
+        75,
+        49,
+        41
+       ],
+       "wear": 0.18
+      },
+      "leaves": 2
+     },
+     "blind": {
+      "type": "roller",
+      "down": 0.23,
+      "skin": {
+       "m": "slats_roller",
+       "t": [
+        131,
+        85,
+        62
+       ],
+       "wear": 0.18
+      }
+     }
+    },
+    {
+     "x0": 1.04,
+     "x1": 3.43,
+     "h0": 7.62,
+     "h1": 10.29,
+     "depth": 0.31,
+     "surround": {
+      "style": "flat",
+      "skin": {
+       "m": "stucco_smooth",
+       "t": [
+        221,
+        177,
+        119
+       ],
+       "wear": 0.18
+      },
+      "w": 0.13,
+      "out": 0.022
+     },
+     "sill": null,
+     "frame": {
+      "skin": {
+       "m": "wood_varnished",
+       "t": [
+        75,
+        49,
+        41
+       ],
+       "wear": 0.18
+      },
+      "leaves": 2
+     },
+     "blind": {
+      "type": "roller",
+      "down": 0.23,
+      "skin": {
+       "m": "slats_roller",
+       "t": [
+        131,
+        85,
+        62
+       ],
+       "wear": 0.18
+      }
+     }
+    }
+   ],
+   "balconies": [
+    {
+     "x0": 0.69,
+     "x1": 3.94,
+     "h": 4.1,
+     "out": 0.58,
+     "plants": 0,
+     "slab": {
+      "thick": 0.15,
+      "skin": {
+       "m": "stucco_smooth",
+       "t": [
+        231,
+        213,
+        187
+       ],
+       "wear": 0.18
+      },
+      "style": "moulded"
+     },
+     "rail": {
+      "type": "iron",
+      "style": "plain",
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        45,
+        45,
+        43
+       ],
+       "wear": 0.18
+      },
+      "h": 1
+     }
+    },
+    {
+     "x0": 0.69,
+     "x1": 3.94,
+     "h": 7.62,
+     "out": 0.58,
+     "plants": 0,
+     "slab": {
+      "thick": 0.15,
+      "skin": {
+       "m": "stucco_smooth",
+       "t": [
+        231,
+        213,
+        187
+       ],
+       "wear": 0.18
+      },
+      "style": "moulded"
+     },
+     "rail": {
+      "type": "iron",
+      "style": "plain",
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        45,
+        45,
+        43
+       ],
+       "wear": 0.18
+      },
+      "h": 1
+     }
+    }
+   ],
+   "ground": [
+    {
+     "x0": 0.11,
+     "x1": 2.59,
+     "h0": 0.01,
+     "h1": 3.11,
+     "kind": "roller",
+     "skin": {
+      "m": "shutter_metal",
+      "t": [
+       134,
+       128,
+       118
+      ],
+      "wear": 0.18
+     },
+     "depth": 0.17,
+     "surround": {
+      "style": "flat",
+      "skin": {
+       "m": "ashlar",
+       "t": [
+        195,
+        173,
+        148
+       ],
+       "wear": 0.18
+      },
+      "w": 0.11,
+      "out": 0.022
+     }
+    },
+    {
+     "x0": 3.23,
+     "x1": 4.14,
+     "h0": 0.06,
+     "h1": 2.99,
+     "kind": "door",
+     "skin": {
+      "m": "wood_varnished",
+      "t": [
+       75,
+       49,
+       41
+      ],
+      "wear": 0.18
+     },
+     "style": "dark glass low panel",
+     "fanlight": 0.52,
+     "depth": 0.23,
+     "leaves": 1
+    }
+   ],
+   "trims": [
+    {
+     "x0": 0,
+     "x1": 4.77,
+     "h0": 11.02,
+     "h1": 11.25,
+     "type": "cornice",
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       231,
+       213,
+       187
+      ],
+      "wear": 0.18
+     },
+     "out": 0.21,
+     "style": "moulded"
+    }
+   ],
+   "extras": [
+    {
+     "x0": 4.505,
+     "x1": 4.635000000000001,
+     "h0": 0,
+     "h1": 11.18,
+     "type": "downpipe",
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       143,
+       145,
+       139
+      ],
+      "wear": 0.18
+     },
+     "sleeve": true
+    },
+    {
+     "x0": 2.65,
+     "x1": 3.12,
+     "h0": 0.05,
+     "h1": 0.5,
+     "type": "ac",
+     "style": "meter box",
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       143,
+       145,
+       139
+      ],
+      "wear": 0.18
+     }
+    },
+    {
+     "x0": 0,
+     "x1": 4.77,
+     "h0": 3.77,
+     "h1": 3.9099999999999997,
+     "type": "cables",
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       45,
+       45,
+       43
+      ],
+      "wear": 0.18
+     }
+    }
+   ],
+   "bands": [],
+   "base": {
+    "top": 3.93,
+    "skin": {
+     "m": "ashlar",
+     "t": [
+      195,
+      173,
+      148
+     ],
+     "wear": 0.18
+    }
+   }
+  }
+ ]
+}

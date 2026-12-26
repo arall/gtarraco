@@ -1,0 +1,239 @@
+{
+ "wall": "c3735503CF5533F_1",
+ "note": "Stained return with a recessed door and shuttered window at the far boundary. Right jamb and leaf inferred at the plate edge.",
+ "sections": [
+  {
+   "x0": 0,
+   "x1": 8.59,
+   "top": 9.16,
+   "skin": {
+    "m": "stucco_old",
+    "t": [
+     188,
+     158,
+     132
+    ],
+    "wear": 0.32
+   },
+   "base": {
+    "top": 1.54,
+    "skin": {
+     "m": "stucco_old",
+     "t": [
+      116,
+      112,
+      106
+     ]
+    }
+   },
+   "bands": [
+    {
+     "x0": 0.0,
+     "x1": 0.89,
+     "h0": 0,
+     "h1": 9.16,
+     "skin": {
+      "m": "masonry_old",
+      "t": [
+       199,
+       174,
+       139
+      ],
+      "wear": 0.31
+     }
+    }
+   ],
+   "trims": [
+    {
+     "x0": 0,
+     "x1": 8.59,
+     "h0": 9.09,
+     "h1": 9.16,
+     "type": "string",
+     "out": 0.04,
+     "skin": {
+      "m": "masonry_old",
+      "t": [
+       199,
+       174,
+       139
+      ],
+      "wear": 0.31
+     }
+    }
+   ],
+   "extras": [
+    {
+     "x0": 0.0,
+     "x1": 8.59,
+     "h0": 3.09,
+     "h1": 3.28,
+     "type": "cables"
+    },
+    {
+     "x0": 0.07,
+     "x1": 0.19,
+     "h0": 0,
+     "h1": 4.89,
+     "type": "cables"
+    },
+    {
+     "x0": 0.46,
+     "x1": 0.65,
+     "h0": 3,
+     "h1": 3.15,
+     "type": "ac",
+     "style": "cupboard",
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       151,
+       146,
+       136
+      ]
+     }
+    },
+    {
+     "x0": 3.74,
+     "x1": 4.18,
+     "h0": 0.35,
+     "h1": 0.68,
+     "type": "vent",
+     "skin": {
+      "m": "wood_old",
+      "t": [
+       92,
+       63,
+       46
+      ]
+     }
+    },
+    {
+     "x0": 7.15,
+     "x1": 8.58,
+     "h0": 3.32,
+     "h1": 8.6,
+     "type": "patch",
+     "skin": {
+      "m": "rubble",
+      "t": [
+       166,
+       136,
+       111
+      ]
+     }
+    },
+    {
+     "x0": 0.74,
+     "x1": 6.65,
+     "h0": 7.4,
+     "h1": 9.13,
+     "type": "patch",
+     "skin": {
+      "m": "masonry_old",
+      "t": [
+       199,
+       174,
+       139
+      ],
+      "wear": 0.94
+     }
+    },
+    {
+     "x0": 4.71,
+     "x1": 6.35,
+     "h0": 4.19,
+     "h1": 6.11,
+     "type": "patch",
+     "skin": {
+      "m": "masonry_old",
+      "t": [
+       199,
+       174,
+       139
+      ],
+      "wear": 0.31
+     }
+    },
+    {
+     "x0": 0.79,
+     "x1": 2.14,
+     "h0": 1.55,
+     "h1": 2.1,
+     "type": "patch",
+     "skin": {
+      "m": "stucco_old",
+      "t": [
+       143,
+       126,
+       113
+      ]
+     }
+    }
+   ],
+   "ground": [
+    {
+     "kind": "door",
+     "x0": 7.1,
+     "x1": 8.55,
+     "h0": 0.04,
+     "h1": 2.42,
+     "depth": 0.34,
+     "skin": {
+      "m": "wood_old",
+      "t": [
+       76,
+       57,
+       49
+      ]
+     },
+     "leaves": 2,
+     "style": "old wooden double door plank no knob"
+    }
+   ],
+   "windows": [
+    {
+     "x0": 6.7,
+     "x1": 7.82,
+     "h0": 4.62,
+     "h1": 6.3,
+     "depth": 0.32,
+     "frame": {
+      "skin": {
+       "m": "wood_old",
+       "t": [
+        76,
+        57,
+        49
+       ]
+      },
+      "leaves": 2
+     },
+     "blind": {
+      "type": "roller",
+      "down": 0.99,
+      "skin": {
+       "m": "slats_roller",
+       "t": [
+        157,
+        149,
+        134
+       ]
+      }
+     },
+     "sill": {
+      "out": 0.22,
+      "skin": {
+       "m": "concrete",
+       "t": [
+        124,
+        109,
+        91
+       ]
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -2,6 +2,8 @@
 
 usage: true_at.py <wall>_v<n> x,h,out [x,h,out ...]    x and h as read off the ruler of that plate, `out` in metres
        true_at.py <wall> v0:x,h v1:x,h [v2:x,h ...]     the same corner read in two or more plates: finds x, h and `out`
+`out` counts from the line of the plan. In the descriptions it counts from the face of the wall: where the real wall stands off the plan
+(solve a corner of the bare wall; `depth` in local/plates/houses.json is near it) take that distance away from a solved `out`, and add it to one you give.
 Solve `out` from one sharp corner in three views before reading any height. A large `rest` means that the readings are
 not of the same corner. Only for the single views; the clean plate is put together from several cameras.
 """

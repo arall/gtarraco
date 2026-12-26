@@ -13,15 +13,19 @@ The reviewer did not write the house: an author sees what they meant to build. I
 and give it only the house ids and this skill, not your opinion of the work. If you cannot start one, say so and leave the house without a verdict.
 
 ## Each house
-1. **Photographs first.** Open the plates of every wall and note what makes the house itself, before you see the game or the JSON.
-2. **New pictures.** `npm run fronts`, then `node scripts/house_check.mjs <house>`. Pictures older than the description prove nothing.
-   Look at the walls that are not in the sheet with `node scripts/front_shot.mjs <wall>`.
-3. **In the whole game.** One free view from the pavement and one aslant for every wall on a street, and `python3 scripts/hidden_doors.py <house>`.
+1. **Photographs first.** Open all the plates of every wall (signs blurred in one may be clear in another) and note what makes the house itself, before you see the game or the JSON.
+2. **New pictures.** `npm run fronts`, then `node scripts/house_check.mjs <house>`. If it misses panoramas, `python3 scripts/house_views.py --fetch <house>` downloads them (terms in `docs/data.md`). Pictures older than the description prove nothing.
+   Look at the walls that are not in the sheet with `node scripts/front_shot.mjs <wall>`. Messages about other houses are not yours.
+3. **In the whole game.** `python3 scripts/house_views.py --street <house> > jobs.json`, then `node scripts/shots.mjs jobs.json <your temp folder>`: every street wall from the front, from both sides and up at the roof edge. Then `python3 scripts/hidden_doors.py <house>`.
    Faults between a house, its bodies and the pavement show only here.
-4. **Go through** "A house passes when all of this holds" point by point, for every wall. Count the openings; do not judge by the general look.
-5. **Measure what you doubt.** `scripts/true_at.py` for places and heights, `scripts/tint_from_check.py` for colours. The numbers decide.
+4. **Measure what you doubt.** The numbers decide.
+   - Places and heights: `scripts/true_at.py`. Its `out` counts from the line of the plan, that of the JSON from the face of the wall: its head says how to go from one to the other.
+   - Colours: `scripts/tint_from_check.py`, always with `ref=`, on two or three patches with different references. If the answers differ much, compare instead how bright the part is beside
+     another part of the same wall, in the photograph and in the game. A tint fails a house when somebody in the street would call it another colour or plainly darker or paler; else it is "nice".
+5. **Go through** "A house passes when all of this holds" point by point, for every wall. Count the openings; do not judge by the general look.
 
 The checks need the game on port 5199. If it does not answer, ask the person to run `npm run dev`.
+If the game on 5199 does not start because somebody is editing `src/`, leave their files alone: `house_check.mjs` takes the stable game on 5198 by itself if it runs (`scripts/stable_game.sh`), `shots.mjs` with `PORT=5198`.
 
 ## The verdict
 ```json

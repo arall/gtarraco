@@ -2,6 +2,9 @@
 
 usage: house_views.py HOUSE FOLDER   writes FOLDER/<n>_p.jpg and FOLDER/views.json
        house_views.py --plan HOUSE ...   lists required originals without reading images
+       house_views.py --fetch HOUSE ...  downloads those that are missing into local/full/, about 4 MB each (terms: docs/data.md)
+       house_views.py --street HOUSE ... prints the free views from the pavement as jobs for shots.mjs: four a street wall:
+                                         square on, aslant from both sides, and up at the roof edge
 """
 import json
 import math
@@ -71,9 +74,31 @@ def render(w, pairs, folder):
         json.dump(out, f)
 
 
+def street(w, walls):
+    jobs = []
+    for wall in walls:
+        d = (wall['q'] - wall['p']) / wall['len']
+        n, mid, name = np.array([d[1], -d[0]]), (wall['p'] + wall['q']) / 2, w.name(wall['b'], 0, wall['edge'])
+        aside, high = d * (wall['len'] / 2 + 4), min((wall['top'] - wall['low']) * 0.7, 29)   # shots.mjs takes over 30 as metres above the sea
+        for kind, eye, h in (('front', mid + n * 6, 2), ('left', mid + n * 3 + aside, 2), ('right', mid + n * 3 - aside, 2), ('top', mid + n * 8, high)):
+            jobs.append(f'view:{name}__{kind},{eye[0]:.2f},1.7,{eye[1]:.2f},{mid[0]:.2f},{h:.1f},{mid[1]:.2f},75')
+    return jobs
+
+def fetch(w, names):
+    import icgc
+    os.makedirs('local/full', exist_ok=True)
+    for name in names:
+        p, path = w.info[w.file.index(name)], 'local/full/' + name
+        body = icgc.get(f"{icgc.BASE}files/{icgc.FOLDER}/{p['folder']}/{p['file']}")
+        with open(path + '.part', 'wb') as f:
+            f.write(body)
+        os.replace(path + '.part', path)
+        print('fetched', path)
+
 def main(args):
-    plan = args[0] == '--plan'
-    houses = args[1:] if plan else args[:1]
+    mode = args[0] if args[0] in ('--plan', '--fetch', '--street') else None
+    plan = mode == '--plan'
+    houses = args[1:] if mode else args[:1]
     w = views.World()
     buildings = w.city['buildings']
     wanted = {h: [] for h in houses}
@@ -82,6 +107,9 @@ def main(args):
         if b['id'] in wanted and wall['ring'] == 0 and b['f'][0][wall['edge']] == '2':
             wanted[b['id']].append(wall)
     valid = {b['id'] for b in buildings if not b.get('gone')}
+    if mode == '--street':
+        print(json.dumps([j for walls in wanted.values() for j in street(w, walls)], indent=1))
+        return
     report = {}
     for house, walls in wanted.items():
         pairs = list(select(w, walls))
@@ -90,7 +118,11 @@ def main(args):
         error = ('unknown house' if house not in valid else 'no street walls' if not walls else
                  'no panorama sees it' if not files else 'missing panorama' if missing else None)
         report[house] = dict(files=files, missing=missing, error=error)
-        if not plan:
+        if mode == '--fetch':
+            fetch(w, dict.fromkeys(missing))
+            if error and not missing:
+                print(f'{house}: {error}')
+        elif not plan:
             if error:
                 raise SystemExit(f'{house}: {error} ' + ', '.join('local/full/' + n for n in missing))
             render(w, pairs, args[1])

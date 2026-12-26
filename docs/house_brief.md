@@ -11,8 +11,8 @@ Your houses are the list of your batch in `local/batches.json`. Read `docs/house
 - A plate may show a neighbour's wall in front, or be nearly all grey: then use the other views and the house's other walls.
 - Heights and `out` first: solve one sharp corner a storey in two or three plates (`scripts/true_at.py <wall> v0:x,h v1:x,h v2:x,h`) before you
   write any number. Then look through the approved neighbours in `local/fronts/` for how things are described best.
-- Check with `node scripts/house_check.mjs <house> [more houses]`: the pictures are written to `local/checks/`, which is not shared.
 - The local check is `node scripts/house_check.mjs <house> [more houses]` (give several at once: starting the game is the slow part; it may wait for its turn).
+  The pictures are written to `local/checks/`, which is not shared.
   It also prints gaps in your specs. Look at the picture, correct, and look again. `scripts/front_shot.mjs <wall>` shows one wall alone.
 - Edit only `local/fronts/<your walls>.json` and `local/houses/<your houses>.json`. No changes in `src/`, `scripts/`, the plan or the plates:
   report what is missing there. The dev server runs on port 5199; do not start or stop it. Delete nothing that is not yours, and leave git to whoever gave you the work.

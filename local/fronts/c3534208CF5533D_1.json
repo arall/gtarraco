@@ -1,0 +1,62 @@
+{
+ "wall":"c3534208CF5533D_1",
+ "note":"ALMA empanadas, five rows of white crosses on each shop leaf and two short iron balconies. The worn stone sill reaches h 0.29 at the wall face. The flush door always gets a lever in ground.js; none is clear in the photo. Upper colour and eaves level are approximate.",
+ "sections":[{
+  "x0":0,"x1":6.65,"top":13.36,"skin":{"m":"stucco_old","t":[202,179,153],"wear":0.4},
+  "bands":[
+   {"x0":0,"x1":5.18,"h0":-0.4,"h1":0.64,"out":0.48,"skin":{"m":"stucco_rough","t":[165,144,126]}},
+   {"x0":6.14,"x1":6.65,"h0":-0.4,"h1":0.64,"out":0.48,"skin":{"m":"stucco_rough","t":[165,144,126]}},
+   {"x0":5.18,"x1":6.14,"h0":-0.4,"h1":3.13,"out":0.48,"skin":{"m":"stucco_rough","t":[210,180,150],"wear":0.22}},
+   {"x0":0,"x1":5.18,"h0":0.64,"h1":3.13,"out":0.48,"skin":{"m":"stucco_rough","t":[210,180,150],"wear":0.22}},
+   {"x0":6.14,"x1":6.65,"h0":0.64,"h1":3.13,"out":0.48,"skin":{"m":"stucco_rough","t":[210,180,150],"wear":0.22}},
+   {"x0":0,"x1":6.65,"h0":3.13,"h1":5.58,"out":0.48,"skin":{"m":"stucco_old","t":[178,161,139],"wear":0.45}},
+   {"x0":0,"x1":6.65,"h0":5.58,"h1":13.36,"out":0.48,"skin":{"m":"stucco_old","t":[202,179,153],"wear":0.4}}
+  ],
+  "trims":[{"type":"cornice","style":"eaves_tile","x0":0,"x1":6.65,"h0":13.03,"h1":13.36,"out":0.29,"skin":{"m":"roof_tile","t":[142,104,78]}}],
+  "windows":[
+   {"x0":2.67,"x1":3.73,"h0":3.12,"h1":5.32,"hs":[3.12,5.72],"depth":0.32,"frame":{"leaves":2,"skin":{"m":"wood_varnished","t":[99,62,43]}},"sill":null},
+   {"x0":5.38,"x1":6.13,"h0":3.83,"h1":4.86,"hs":[3.83,6.47,9.02],"depth":0.43,"frame":{"leaves":1,"skin":{"m":"wood_old","t":[100,75,60]}},"glass":"curtain","sill":null},
+   {"x0":2.73,"x1":3.66,"h0":9.22,"h1":10.55,"depth":0.36,"frame":{"leaves":2,"skin":{"m":"wood_old","t":[103,73,55]}},"sill":null},
+   {"x0":2.59,"x1":3.77,"h0":11.84,"h1":12.8,"depth":0.4,"glass":"dark","frame":{"leaves":1,"skin":{"m":"wood_old","t":[87,58,43]}},"sill":null},
+   {"x0":5.36,"x1":6.11,"h0":11.65,"h1":12.55,"depth":0.4,"glass":"dark","frame":{"leaves":1,"skin":{"m":"wood_old","t":[87,58,43]}},"sill":null}
+  ],
+  "balconies":[{"x0":2.36,"x1":3.99,"h":3.12,"hs":[3.12,5.72],"out":0.4,"slab":{"thick":0.16,"style":"moulded","skin":{"m":"concrete","t":[162,143,125]}},"rail":{"type":"iron","style":"plain","h":1,"skin":{"m":"metal_painted","t":[46,42,39]}}}],
+  "ground":[
+    {"kind":"glazing","x0":2.23,"x1":4.12,"h0":0,"h1":2.1,"grid":{"cols":2,"rows":1},"bar":0.075,"depth":0.045,"skin":{"m":"metal_painted","t":[236,234,225]}},
+    {"kind":"door","x0":5.18,"x1":6.14,"h0":0,"h1":2.04,"head":"segment","rise":0.09,"depth":0.46,"style":"plain flush no bell","leaves":1,"skin":{"m":"wood_varnished","t":[136,69,46]}}
+  ],
+  "extras":[
+    {"type":"bar","line":[[5.18,0.115,0.25],[6.14,0.115,0.25]],"w":0.468,"d":0.35,"skin":{"m":"concrete","t":[184,175,161],"wear":0.42}},
+    {"type":"bar","line":[[2.26,0.07,0.56],[2.7,0.47,0.56]],"xs":[2.26,2.7,3.21,3.65],"hs":[0.07,0.47,0.87,1.27,1.67],"w":0.019,"skin":{"m":"metal_painted","t":[244,243,235]}},
+    {"type":"bar","line":[[2.26,0.47,0.56],[2.7,0.07,0.56]],"xs":[2.26,2.7,3.21,3.65],"hs":[0.47,0.87,1.27,1.67,2.07],"w":0.019,"skin":{"m":"metal_painted","t":[244,243,235]}},
+    {"type":"bar","line":[[2.26,0.07,0.56],[2.26,2.07,0.56]],"xs":[2.26,3.14,3.21,4.09],"w":0.045,"skin":{"m":"metal_painted","t":[239,238,230]}},
+    {"type":"bar","line":[[2.7,0.07,0.56],[2.7,2.07,0.56]],"xs":[2.7,3.65],"w":0.021,"skin":{"m":"metal_painted","t":[239,238,230]}},
+    {"type":"bar","line":[[2.26,0.07,0.56],[3.14,0.07,0.56]],"xs":[2.26,3.21],"hs":[0.07,0.47,0.87,1.27,1.67,2.07],"w":0.024,"skin":{"m":"metal_painted","t":[239,238,230]}},
+    {"type":"plaque","x0":5.9,"x1":6.13,"h0":1.28,"h1":1.59,"turn":-90,"from":-0.32,"out":0.035,"skin":{"m":"metal_brushed","t":[164,169,167]}},
+    {"type":"bar","line":[[5.52,0.88,0.067],[5.8,0.88,0.067]],"w":0.075,"d":0.015,"skin":{"m":"metal_brushed","t":[89,85,77]}},
+    {"type":"bar","line":[[5.55,0.89,0.077],[5.77,0.89,0.077]],"w":0.018,"d":0.008,"skin":{"m":"metal_painted","t":[36,32,28]}},
+    {"type":"sign","x0":1.63,"x1":4.63,"h0":2.15,"h1":2.6,"out":0.14,"board":[29,33,43],"text":""},
+    {"type":"bar","line":[[1.68,2.19,0.625],[4.58,2.19,0.625],[4.58,2.56,0.625],[1.68,2.56,0.625],[1.68,2.19,0.625]],"w":0.009,"skin":{"m":"metal_painted","t":[208,209,204]}},
+    {"type":"plaque","x0":1.65,"x1":1.88,"xs":[1.65,1.93,4.39],"h0":1.83,"h1":2.14,"skin":{"m":"panel","t":[37,41,49]}},
+    {"type":"lamp","style":"flood","x0":1.31,"x1":1.5,"xs":[1.31,4.78],"h0":2.46,"h1":2.67,"out":0.52},
+    {"type":"lamp","style":"flood","x0":3.12,"x1":3.31,"h0":2.63,"h1":2.78,"out":0.36},
+   {"type":"sign","text":"- EMPANADAS -","font":"serif","weight":700,"ink":[237,232,218],"x0":2.28,"x1":4.02,"h0":2.26,"h1":2.49,"out":0.15,"board":null},
+   {"type":"sign","text":"ALMA","font":"serif","ink":[237,232,218],"x0":1.72,"x1":2.06,"h0":2.31,"h1":2.46,"out":0.15,"board":null},
+    {"type":"blade_sign","x0":0.95,"x1":1.04,"h0":2.58,"h1":3.28,"out":1.28,"style":"round","text":"ALMA","font":"serif","skin":{"m":"panel","t":[239,236,227]},"ink":[39,36,33]},
+    {"type":"bar","line":[[0.995,2.832,0.55],[0.995,2.832,0.85]],"hs":[2.832,3.028],"w":0.03,"skin":{"m":"metal_brushed","t":[125,128,127]}},
+    {"type":"bar","line":[[2.26,0.31,0.46],[2.26,0.31,0.56]],"xs":[2.26,4.09],"hs":[0.31,1.76],"w":0.065,"skin":{"m":"metal_painted","t":[239,238,230]}},
+   {"type":"ac","x0":2.58,"x1":3.29,"h0":3.14,"h1":3.66,"out":0.32},
+   {"type":"ac","style":"plain","x0":0.14,"x1":0.63,"h0":0.08,"h1":0.61,"out":0.08,"skin":{"m":"metal_painted","t":[144,140,132]}},
+   {"type":"cables","x0":0,"x1":6.65,"h0":5.42,"h1":5.7,"out":0.14},
+   {"type":"cables","x0":0.34,"x1":0.46,"h0":3.17,"h1":5.58,"out":0.1},
+   {"type":"cable","x0":3.98,"x1":6.55,"h0":3.02,"h1":3.16},
+   {"type":"downpipe","x0":6.36,"x1":6.49,"h0":0,"h1":13.13,"skin":{"m":"metal_brushed","t":[180,177,166]},"sleeve":{"m":"metal_painted","t":[166,124,97]}},
+   {"type":"vent","x0":5.61,"x1":5.8,"h0":3.29,"h1":3.48}
+  ]
+  },{"x0":6.65,"x1":7.55,"top":14.57,"skin":{"m":"stucco_smooth","t":[216,184,154],"wear":0.2},"base":{"top":3.85,"skin":{"m":"stucco_smooth","t":[222,212,190],"wear":0.2}},
+   "bands":[{"x0":6.65,"x1":7.55,"h0":-1.5,"h1":1.2,"skin":{"m":"ashlar","t":[200,180,148],"wear":0.4},"out":0.02}],
+   "trims":[{"type":"string","x0":6.65,"x1":7.55,"h0":3.83,"h1":3.95,"out":0.05,"skin":{"m":"stucco_smooth","t":[236,228,212],"wear":0.2}},
+    {"type":"joint","x0":6.65,"x1":7.55,"h0":7.95,"h1":7.965,"hs":[7.95,11.2],"out":0,"skin":{"m":"plain","t":[178,150,126]}},
+    {"type":"cornice","x0":6.65,"x1":7.55,"h0":13.45,"h1":13.77,"style":"moulded","out":0.32,"skin":{"m":"concrete","t":[214,186,152],"wear":0.5}},
+    {"type":"string","x0":6.65,"x1":7.55,"h0":14.49,"h1":14.59,"out":0.05,"skin":{"m":"concrete","t":[190,150,124],"wear":0.5}}]}]
+}

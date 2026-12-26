@@ -5,6 +5,8 @@ or sends it back. The words for fronts are in `docs/fronts.md`; this is the way 
 
 ## What there is
 - `local/zones.json`: the zones being worked on. Inside them `scripts/parcels.py` replaces the old pieces by one piece a house.
+- When a survey fence covers a photographed entrance, `open_fronts` in `local/plan_fixes.json` identifies the fence by its original `ends` and the parcel by ID. Set `edge` and optionally `last_edge` to the inclusive run of facade edges. Check the surviving fence ends and the thresholds from both sides after regenerating the plan.
+- `extend_to` adds surveyed points for a recessed entrance or a gate beyond those edges. `modelled_fences` lists the endpoints of a complete fence replaced by the parcel's own geometry.
 - `local/plates/houses.json`: `{house: {zone, year, use, at, walls: [{wall, len, high, views, depth, clean}]}}`.
   A wall is called `<house>_<edge>`. `high` comes from the roof survey and can be wrong: read the true height off the plate.
 - `local/plates/<wall>_clean.jpg`: put together from several panoramas, trees and cars left out where possible. Read the layout here.

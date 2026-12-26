@@ -10,6 +10,7 @@ game metres, wound like the one it replaces. Keep the number and order of its po
 `replaced_walls` maps a parcel id to the two surveyed endpoints of a freestanding wall. Drop it only when the
 parcel is built and its boundary follows the entire line within 25 cm, including short returns. For c2936318CF5523F
 the graffiti enclosure (edges 3 and 4) replaces the 1.4 m block wall; the terrace seen behind it is set back.
+`open_fronts` removes only the part of a surveyed fence between the projected ends of a street facade.
 Walls that several panoramas see well count as street walls even when they lie behind a yard.
 The zones are polygons in local/zones.json, {name: [[x, z], ...]}; each run starts again from the blocks.
 """
@@ -21,7 +22,7 @@ import numpy as np
 from PIL import Image
 from shapely import STRtree
 from shapely.geometry import LineString, Point, Polygon
-from shapely.ops import unary_union
+from shapely.ops import substring, unary_union
 
 import views
 
@@ -172,7 +173,41 @@ def main():
             flags += str(sorted(votes)[2])
         city['buildings'].append({'id': m['id'], 'n': m['n'], 'b': m['b'], 't': m['t'], 'm': m['m'], 's': 0, 'f': [flags], 'y': m['y'], 'use': m['use'],
                                   'r': [[round(float(c), 2) for p in ring for c in p]]})
+    # Project all openings before splitting: several houses can share a fence.
+    cuts = {}
     for m in made:
+        opening = corrections.get('open_fronts', {}).get(m['id'])
+        if opening:
+            ring, edge = m['ring'], opening['edge']
+            corners = [Point(ring[j % len(ring)]) for j in range(edge, opening.get('last_edge', edge) + 2)]
+            for index, wall in enumerate(city['walls']):
+                ends = [wall['p'][0], wall['p'][-1]]
+                if ends != opening['ends'] and ends[::-1] != opening['ends']:
+                    continue
+                line = LineString(wall['p'])
+                corners.extend(Point(p) for p in opening.get('extend_to', []))
+                if any(line.distance(point) > .3 for point in corners):
+                    raise ValueError(f"Fence moved at {m['id']}")
+                offsets = [line.project(point) for point in corners]
+                cuts.setdefault(index, []).append((min(offsets), max(offsets)))
+                break
+            else:
+                raise ValueError(f"Missing fence at {m['id']}")
+    for index in sorted(cuts, reverse=True):
+        wall = city['walls'][index]
+        line = LineString(wall['p'])
+        start, parts = 0, []
+        for stop, after in sorted(cuts[index]) + [(line.length, line.length)]:
+            if stop - start > .01:
+                points = substring(line, start, stop).coords
+                parts.append(dict(wall, p=[[round(x, 3), round(z, 3)] for x, z in points]))
+            start = max(start, after)
+        city['walls'][index:index + 1] = parts
+    for m in made:
+        fence = corrections.get('modelled_fences', {}).get(m['id'])
+        if fence:
+            city['walls'] = [w for w in city['walls'] if w['c'] or
+                             [w['p'][0], w['p'][-1]] not in (fence, fence[::-1])]
         ends = corrections.get('replaced_walls', {}).get(m['id'])
         if ends:
             boundary = m['shape'].exterior.buffer(0.25)

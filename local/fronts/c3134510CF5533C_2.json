@@ -1,0 +1,311 @@
+{
+  "wall": "c3134510CF5533C_2",
+  "note": "Wide mirror grid divided by a tall tiled pier above a recessed red granite lobby.",
+  "sections": [
+    {
+      "x0": 0,
+      "x1": 21.0,
+      "top": 24.38,
+      "skin": {
+        "m": "tile_ceramic",
+        "t": [
+          218,
+          209,
+          196
+        ]
+      },
+      "bands": [
+        {
+          "x0": 0,
+          "x1": 8.29,
+          "h0": 0,
+          "h1": 3.8,
+          "skin": {
+            "m": "metal_painted",
+            "t": [
+              53,
+              55,
+              58
+            ]
+          },
+          "out": 0
+        },
+        {
+          "x0": 16.1,
+          "x1": 17.33,
+          "h0": 2.54,
+          "h1": 3.74,
+          "skin": {
+            "m": "granite_polished",
+            "t": [
+              167,
+              119,
+              105
+            ]
+          },
+          "out": 0.035
+        }
+      ],
+      "windows": [],
+      "extras": [
+        {
+          "x0": 14.7,
+          "x1": 21,
+          "h0": 5.1,
+          "h1": 5.28,
+          "type": "cables"
+        }
+      ],
+      "ground": [
+        {
+          "x0": 1.13,
+          "x1": 14.74,
+          "h0": 5.27,
+          "h1": 22.22,
+          "kind": "glazing",
+          "skin": {
+            "m": "metal_painted",
+            "t": [
+              46,
+              67,
+              94
+            ]
+          },
+          "grid": {
+            "cols": 11,
+            "rows": 10
+          },
+          "bar": 0.024,
+          "inside": "dark",
+          "depth": 0.055
+        },
+        {
+          "x0": 19.45,
+          "x1": 20.98,
+          "h0": 5.27,
+          "h1": 22.22,
+          "kind": "glazing",
+          "skin": {
+            "m": "metal_painted",
+            "t": [
+              46,
+              67,
+              94
+            ]
+          },
+          "grid": {
+            "cols": 1,
+            "rows": 10
+          },
+          "bar": 0.024,
+          "inside": "dark",
+          "depth": 0.055
+        },
+        {
+          "x0": 1.15,
+          "x1": 8.24,
+          "h0": 0.05,
+          "h1": 3.72,
+          "kind": "glazing",
+          "skin": {
+            "m": "metal_painted",
+            "t": [
+              53,
+              55,
+              58
+            ]
+          },
+          "grid": {
+            "cols": 5,
+            "rows": 1
+          },
+          "bar": 0.095,
+          "inside": "dark",
+          "depth": 0.055,
+          "transom": 2.76,
+          "surround": {
+            "style": "flat",
+            "w": 0.105,
+            "out": 0.05,
+            "skin": {
+              "m": "metal_painted",
+              "t": [
+                53,
+                55,
+                58
+              ]
+            }
+          }
+        },
+        {
+          "x0": 10.65,
+          "x1": 17.33,
+          "h0": 0.24,
+          "h1": 3.75,
+          "kind": "porch",
+          "deep": 1.35,
+          "thick": 0.22,
+          "wall": {
+            "m": "granite_polished",
+            "t": [
+              167,
+              119,
+              105
+            ]
+          },
+          "back": {
+            "skin": {
+              "m": "granite_polished",
+              "t": [
+                167,
+                119,
+                105
+              ]
+            },
+            "ground": [
+              {
+                "x0": 14,
+                "x1": 17.25,
+                "h0": 0.24,
+                "h1": 3.64,
+                "kind": "glazing",
+                "skin": {
+                  "m": "metal_brushed",
+                  "t": [
+                    218,
+                    216,
+                    203
+                  ]
+                },
+                "grid": {
+                  "cols": 6,
+                  "rows": 1
+                },
+                "door": {
+                  "x0": 14.45,
+                  "x1": 16.48,
+                  "h1": 2.48
+                },
+                "transom": 2.53,
+                "inside": "dark",
+                "bar": 0.09
+              }
+            ],
+            "extras": [
+              {
+                "x0": 12.12,
+                "x1": 12.79,
+                "h0": 1.35,
+                "h1": 1.85,
+                "type": "plaque",
+                "skin": {
+                  "m": "metal_brushed",
+                  "t": [
+                    171,
+                    171,
+                    163
+                  ]
+                }
+              },
+              {
+                "x0": 12.1,
+                "x1": 12.85,
+                "h0": 0.88,
+                "h1": 1.19,
+                "type": "plaque",
+                "skin": {
+                  "m": "panel",
+                  "t": [
+                    187,
+                    79,
+                    51
+                  ]
+                }
+              }
+            ]
+          },
+          "piers": {
+            "at": [
+              11.6
+            ],
+            "w": 0.36,
+            "style": "square",
+            "capital": "none",
+            "base": false,
+            "skin": {
+              "m": "metal_brushed",
+              "t": [
+                218,
+                216,
+                203
+              ]
+            }
+          },
+          "right": {
+            "skin": {
+              "m": "metal_painted",
+              "t": [
+                53,
+                55,
+                58
+              ]
+            },
+            "ground": [
+              {
+                "x0": 0.06,
+                "x1": 1.31,
+                "h0": 0.27,
+                "h1": 2.52,
+                "kind": "glazing",
+                "grid": {
+                  "cols": 2,
+                  "rows": 1
+                },
+                "inside": "dark",
+                "skin": {
+                  "m": "metal_brushed",
+                  "t": [
+                    161,
+                    163,
+                    156
+                  ]
+                },
+                "depth": 0.045,
+                "bar": 0.064
+              }
+            ]
+          }
+        }
+      ],
+      "trims": [
+        {
+          "x0": 0,
+          "x1": 21.0,
+          "h0": 3.74,
+          "h1": 3.84,
+          "type": "string",
+          "skin": {
+            "m": "metal_painted",
+            "t": [
+              46,
+              67,
+              94
+            ]
+          },
+          "out": 0.07
+        }
+      ],
+      "base": {
+        "top": 3.8,
+        "skin": {
+          "m": "granite_polished",
+          "t": [
+            167,
+            119,
+            105
+          ]
+        }
+      }
+    }
+  ]
+}

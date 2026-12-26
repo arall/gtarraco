@@ -1,0 +1,149 @@
+{
+  "wall": "c3235401CF5533E_0",
+  "note": "Three circular stair lights over the dark panelled door numbered 26.",
+  "sections": [
+    {
+      "x0": 0,
+      "x1": 1.31,
+      "top": 11.32,
+      "skin": {
+        "m": "stucco_smooth",
+        "t": [
+          230,
+          222,
+          201
+        ]
+      },
+      "trims": [
+        {
+          "x0": 0,
+          "x1": 1.31,
+          "h0": 10.36,
+          "h1": 10.49,
+          "type": "cornice",
+          "skin": {
+            "m": "stucco_smooth",
+            "t": [
+              232,
+              221,
+              189
+            ]
+          },
+          "out": 0.1,
+          "style": "plain"
+        }
+      ],
+      "windows": [
+        {
+          "x0": 0.405,
+          "x1": 1.095,
+          "h0": 2.67,
+          "h1": 3.37,
+          "frame": {
+            "skin": {
+              "m": "wood_varnished",
+              "t": [
+                86,
+                57,
+                51
+              ]
+            },
+            "leaves": 1
+          },
+          "head": "circle",
+          "sill": null
+        },
+        {
+          "x0": 0.405,
+          "x1": 1.095,
+          "h0": 5.98,
+          "h1": 6.68,
+          "frame": {
+            "skin": {
+              "m": "wood_varnished",
+              "t": [
+                86,
+                57,
+                51
+              ]
+            },
+            "leaves": 1
+          },
+          "head": "circle",
+          "sill": null
+        },
+        {
+          "x0": 0.405,
+          "x1": 1.095,
+          "h0": 9.19,
+          "h1": 9.889999999999999,
+          "frame": {
+            "skin": {
+              "m": "wood_varnished",
+              "t": [
+                86,
+                57,
+                51
+              ]
+            },
+            "leaves": 1
+          },
+          "head": "circle",
+          "sill": null
+        }
+      ],
+      "ground": [
+        {
+          "x0": 0.24,
+          "x1": 1.27,
+          "h0": 0,
+          "h1": 2.06,
+          "kind": "door",
+          "skin": {
+            "m": "wood_varnished",
+            "t": [
+              86,
+              57,
+              51
+            ]
+          },
+          "style": "old wooden double door six panels"
+        }
+      ],
+      "extras": [
+        {
+          "x0": 0.63,
+          "x1": 0.88,
+          "h0": 2.23,
+          "h1": 2.47,
+          "type": "house_number",
+          "text": "26"
+        },
+        {
+          "x0": 0,
+          "x1": 1.31,
+          "h0": 3.46,
+          "h1": 3.55,
+          "type": "cables"
+        },
+        {
+          "x0": 0.09,
+          "x1": 0.18,
+          "h0": 0,
+          "h1": 10.42,
+          "type": "downpipe",
+          "skin": {
+            "m": "metal_painted",
+            "t": [
+              102,
+              103,
+              94
+            ]
+          }
+        }
+      ],
+      "bands": [],
+      "balconies": []
+    }
+  ]
+}

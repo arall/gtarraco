@@ -1,0 +1,275 @@
+{
+  "wall": "c3336211CF5533E_0",
+  "note": "Red brick corner with a stepped projecting centre, T-shaped windows, fruit stalls and a recessed cafe. The aerial view shows tile margins around a terrace.",
+  "sections": [
+    {
+      "x0": 0,
+      "x1": 4.04,
+      "top": 20.04,
+      "skin": {
+        "m": "brick_red",
+        "t": [
+          218,
+          158,
+          121
+        ]
+      },
+      "base": {
+        "top": 3.1,
+        "skin": {
+          "m": "ashlar",
+          "t": [
+            188,
+            176,
+            154
+          ]
+        }
+      },
+      "trims": [
+        {
+          "x0": 0,
+          "x1": 4.04,
+          "h0": 18.48,
+          "h1": 18.94,
+          "skin": {
+            "m": "ashlar",
+            "t": [
+              205,
+              193,
+              172
+            ]
+          },
+          "out": 0.4,
+          "type": "cornice",
+          "style": "moulded"
+        },
+        {
+          "x0": 0,
+          "x1": 4.04,
+          "h0": 19.94,
+          "h1": 20.04,
+          "skin": {
+            "m": "metal_painted",
+            "t": [
+              143,
+              141,
+              136
+            ]
+          },
+          "out": 0.08,
+          "type": "string"
+        }
+      ],
+      "windows": [
+        {
+          "x0": 1.14,
+          "x1": 2.61,
+          "h0": 5.24,
+          "h1": 6.53,
+          "frame": {
+            "skin": {
+              "m": "metal_painted",
+              "t": [
+                228,
+                225,
+                216
+              ]
+            },
+            "leaves": 2
+          },
+          "blind": {
+            "type": "roller",
+            "down": 1,
+            "skin": {
+              "m": "slats_roller",
+              "t": [
+                228,
+                225,
+                216
+              ]
+            }
+          }
+        },
+        {
+          "x0": 1.14,
+          "x1": 2.61,
+          "h0": 8.17,
+          "h1": 9.46,
+          "frame": {
+            "skin": {
+              "m": "metal_painted",
+              "t": [
+                228,
+                225,
+                216
+              ]
+            },
+            "leaves": 2
+          },
+          "blind": {
+            "type": "roller",
+            "down": 1,
+            "skin": {
+              "m": "slats_roller",
+              "t": [
+                228,
+                225,
+                216
+              ]
+            }
+          }
+        },
+        {
+          "x0": 1.14,
+          "x1": 2.61,
+          "h0": 11.1,
+          "h1": 12.39,
+          "frame": {
+            "skin": {
+              "m": "metal_painted",
+              "t": [
+                228,
+                225,
+                216
+              ]
+            },
+            "leaves": 2
+          },
+          "blind": {
+            "type": "roller",
+            "down": 1,
+            "skin": {
+              "m": "slats_roller",
+              "t": [
+                228,
+                225,
+                216
+              ]
+            }
+          }
+        },
+        {
+          "x0": 1.14,
+          "x1": 2.61,
+          "h0": 14.03,
+          "h1": 15.32,
+          "frame": {
+            "skin": {
+              "m": "metal_painted",
+              "t": [
+                228,
+                225,
+                216
+              ]
+            },
+            "leaves": 2
+          },
+          "blind": {
+            "type": "roller",
+            "down": 1,
+            "skin": {
+              "m": "slats_roller",
+              "t": [
+                228,
+                225,
+                216
+              ]
+            }
+          }
+        },
+        {
+          "x0": 1.14,
+          "x1": 2.61,
+          "h0": 16.96,
+          "h1": 18.25,
+          "frame": {
+            "skin": {
+              "m": "metal_painted",
+              "t": [
+                228,
+                225,
+                216
+              ]
+            },
+            "leaves": 2
+          },
+          "blind": {
+            "type": "roller",
+            "down": 0.25,
+            "skin": {
+              "m": "slats_roller",
+              "t": [
+                228,
+                225,
+                216
+              ]
+            }
+          }
+        }
+      ],
+      "ground": [
+        {
+          "x0": 0.59,
+          "x1": 3.42,
+          "h0": 0.03,
+          "h1": 2.31,
+          "kind": "roller",
+          "skin": {
+            "m": "shutter_metal",
+            "t": [
+              91,
+              91,
+              92
+            ]
+          }
+        }
+      ],
+      "extras": [
+        {
+          "x0": 0.59,
+          "x1": 3.42,
+          "h0": 2.31,
+          "h1": 3.05,
+          "type": "sign",
+          "text": "ILLYRICUM | byrektore & cafeteria",
+          "board": [
+            174,
+            49,
+            38
+          ],
+          "ink": [
+            45,
+            31,
+            26
+          ],
+          "font": "serif"
+        },
+        {
+          "x0": 0.73,
+          "x1": 3.31,
+          "h0": 0.48,
+          "h1": 2.17,
+          "type": "graffiti",
+          "style": "filled",
+          "ink": [
+            33,
+            33,
+            34
+          ],
+          "fill": [
+            164,
+            164,
+            159
+          ]
+        },
+        {
+          "x0": 0,
+          "x1": 4.04,
+          "h0": 3.08,
+          "h1": 3.18,
+          "type": "cables"
+        }
+      ]
+    }
+  ]
+}

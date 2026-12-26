@@ -20,7 +20,7 @@ MOST = 20e6
 def git(*a):
     return subprocess.run(['git', *a], capture_output=True, check=True).stdout
 staged = '--all' not in sys.argv
-if not os.path.isdir('.git'):   # a copy that is not a repository yet: git tells what it would take, by .gitignore
+if not os.path.exists('.git'):   # in a worktree .git is a file; a copy that is not a repository yet: git tells what it would take, by .gitignore
     git('init', '-q', '-b', 'main')
 if staged:
     names = git('diff', '--cached', '--name-only', '--diff-filter=ACMR', '-z').decode().split('\0')

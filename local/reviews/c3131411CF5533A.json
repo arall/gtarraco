@@ -1,10 +1,20 @@
 {
  "ok": false,
- "round": 2,
+ "round": 3,
+ "by": "independent reviewer",
  "faults": [
-  "_6, whole front: approval withdrawn because the required photograph/game comparison cannot be made. house_views.py --plan returns \"no panorama sees it\", with no files selected; houses.json records 0 views and there are no plates or check picture. The Catastro photograph is a single oblique view: it shows both shuttered premises, the central door and the balconies, but cannot verify upper heights, projections or the roof. To mend first: obtain a permitted street view of this wall, then run house_check.mjs and review again. This is missing evidence, not a measured modelling error.",
-  "_6, mejora: en el portal x=4.4–5.84 m ampliar el vidrio enrejado hacia abajo y reducir los cuarterones. Los arcos ya se apoyan en las jambas. Sin panoramas: Catastro y dos vistas de calle; cotas altas y cubierta estimadas.",
-  "CODE: _6, la moldura del zócalo deja una línea fina que atraviesa el portal y ambas persianas."
+  "No usable frontal panorama. Oblique cadastral photograph only. Missing green lamp and letting sign details."
  ],
- "note": "Final review: _6, whole front: approval withdrawn because the required photograph/game comparison cannot be made. house_views.py --plan returns \"no panorama sees it\", with no files selected; houses.json records 0 views and there are no plates or check picture. The Catastro photograph is a single oblique view: it shows both shuttered premises, the central door and the balconies, but cannot verify upper heights, projections or the roof. To mend first: obtain a permitted street view of this wall, then run house_check.mjs and review again. This is missing evidence, not a measured modelling error."
+ "history": [
+  {
+   "ok": false,
+   "round": 2,
+   "faults": [
+    "_6, whole front: approval withdrawn because the required photograph/game comparison cannot be made. house_views.py --plan returns \"no panorama sees it\", with no files selected; houses.json records 0 views and there are no plates or check picture. The Catastro photograph is a single oblique view: it shows both shuttered premises, the central door and the balconies, but cannot verify upper heights, projections or the roof. To mend first: obtain a permitted street view of this wall, then run house_check.mjs and review again. This is missing evidence, not a measured modelling error.",
+    "_6, mejora: en el portal x=4.4–5.84 m ampliar el vidrio enrejado hacia abajo y reducir los cuarterones. Los arcos ya se apoyan en las jambas. Sin panoramas: Catastro y dos vistas de calle; cotas altas y cubierta estimadas.",
+    "CODE: _6, la moldura del zócalo deja una línea fina que atraviesa el portal y ambas persianas."
+   ],
+   "note": "Final review: _6, whole front: approval withdrawn because the required photograph/game comparison cannot be made. house_views.py --plan returns \"no panorama sees it\", with no files selected; houses.json records 0 views and there are no plates or check picture. The Catastro photograph is a single oblique view: it shows both shuttered premises, the central door and the balconies, but cannot verify upper heights, projections or the roof. To mend first: obtain a permitted street view of this wall, then run house_check.mjs and review again. This is missing evidence, not a measured modelling error."
+  }
+ ]
 }

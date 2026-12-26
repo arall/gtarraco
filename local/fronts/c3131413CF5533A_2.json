@@ -1,6 +1,6 @@
 {
   "wall": "c3131413CF5533A_2",
-  "note": "CEP Frada: five rows of aluminium sliders between three red strips. Pavement cropped, ground height uncertain. Catastro only: positions, depths, colours and roof type estimated from oblique photo, height from survey.",
+  "note": "CEP Frada: five rows of aluminium sliders between three red strips. Pavement cropped, ground height uncertain. Catastro only: positions, depths, colours and roof type estimated from oblique photo, height from survey. Left blue vinyl approximated as opaque; small print omitted.",
   "sections": [
     {
       "x0": 0,
@@ -1098,7 +1098,8 @@
             145
           ],
           "font": "bold",
-          "out": 0.02
+          "out": 0.04,
+          "slant": true
         },
         {
           "x0": 9.91,
@@ -1275,6 +1276,73 @@
                 0.9,
                 0.76,
                 0.785
+              ]
+            }
+          ]
+        },
+        {
+          "type": "painting",
+          "x0": 0.18,
+          "x1": 2.96,
+          "h0": 0.12,
+          "h1": 2.43,
+          "skin": {
+            "m": "panel",
+            "t": [
+              86,
+              121,
+              150
+            ]
+          },
+          "shapes": [
+            {
+              "t": [
+                21,
+                52,
+                115
+              ],
+              "points": [
+                [
+                  0.12,
+                  0.59
+                ],
+                [
+                  0.155,
+                  0.59
+                ],
+                [
+                  0.21,
+                  0.73
+                ],
+                [
+                  0.175,
+                  0.73
+                ]
+              ]
+            },
+            {
+              "t": [
+                21,
+                52,
+                115
+              ],
+              "points": [
+                [
+                  0.17,
+                  0.59
+                ],
+                [
+                  0.20500000000000002,
+                  0.59
+                ],
+                [
+                  0.26,
+                  0.73
+                ],
+                [
+                  0.225,
+                  0.73
+                ]
               ]
             }
           ]

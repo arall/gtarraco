@@ -35,7 +35,7 @@
         {
           "x0": 7.16,
           "x1": 7.96,
-          "h0": 0,
+          "h0": 0.76,
           "h1": 4,
           "type": "column",
           "skin": {
@@ -44,6 +44,25 @@
               29,
               65,
               123
+            ]
+          },
+          "out": 0.03,
+          "style": "round",
+          "capital": "none",
+          "base": false
+        },
+        {
+          "x0": 7.16,
+          "x1": 7.96,
+          "h0": 0,
+          "h1": 0.76,
+          "type": "column",
+          "skin": {
+            "m": "metal_painted",
+            "t": [
+              156,
+              213,
+              211
             ]
           },
           "out": 0.03,
@@ -147,9 +166,20 @@
             "leaves": 1,
             "transom": 1.12
           },
-          "glass": "dark",
+          "glass": "curtain",
           "depth": 0.06,
-          "sill": null
+          "sill": null,
+          "blind": {
+            "type": "curtain",
+            "skin": {
+              "m": "fabric",
+              "t": [
+                89,
+                173,
+                235
+              ]
+            }
+          }
         },
         {
           "x0": 5.12,
@@ -168,9 +198,20 @@
             "leaves": 1,
             "transom": 1.12
           },
-          "glass": "dark",
+          "glass": "curtain",
           "depth": 0.06,
-          "sill": null
+          "sill": null,
+          "blind": {
+            "type": "curtain",
+            "skin": {
+              "m": "fabric",
+              "t": [
+                89,
+                173,
+                235
+              ]
+            }
+          }
         },
         {
           "x0": 2.63,
@@ -189,9 +230,20 @@
             "leaves": 1,
             "transom": 1.12
           },
-          "glass": "dark",
+          "glass": "curtain",
           "depth": 0.06,
-          "sill": null
+          "sill": null,
+          "blind": {
+            "type": "curtain",
+            "skin": {
+              "m": "fabric",
+              "t": [
+                89,
+                173,
+                235
+              ]
+            }
+          }
         },
         {
           "x0": 5.12,
@@ -210,9 +262,20 @@
             "leaves": 1,
             "transom": 1.12
           },
-          "glass": "dark",
+          "glass": "curtain",
           "depth": 0.06,
-          "sill": null
+          "sill": null,
+          "blind": {
+            "type": "curtain",
+            "skin": {
+              "m": "fabric",
+              "t": [
+                89,
+                173,
+                235
+              ]
+            }
+          }
         },
         {
           "x0": 8.2,
@@ -231,9 +294,20 @@
             "leaves": 1,
             "transom": 1.12
           },
-          "glass": "dark",
+          "glass": "curtain",
           "depth": 0.06,
-          "sill": null
+          "sill": null,
+          "blind": {
+            "type": "curtain",
+            "skin": {
+              "m": "fabric",
+              "t": [
+                89,
+                173,
+                235
+              ]
+            }
+          }
         },
         {
           "x0": 10.69,
@@ -252,9 +326,20 @@
             "leaves": 1,
             "transom": 1.12
           },
-          "glass": "dark",
+          "glass": "curtain",
           "depth": 0.06,
-          "sill": null
+          "sill": null,
+          "blind": {
+            "type": "curtain",
+            "skin": {
+              "m": "fabric",
+              "t": [
+                89,
+                173,
+                235
+              ]
+            }
+          }
         },
         {
           "x0": 11.92,
@@ -273,9 +358,20 @@
             "leaves": 1,
             "transom": 1.12
           },
-          "glass": "dark",
+          "glass": "curtain",
           "depth": 0.06,
-          "sill": null
+          "sill": null,
+          "blind": {
+            "type": "curtain",
+            "skin": {
+              "m": "fabric",
+              "t": [
+                89,
+                173,
+                235
+              ]
+            }
+          }
         },
         {
           "x0": 14.41,
@@ -294,17 +390,28 @@
             "leaves": 1,
             "transom": 1.12
           },
-          "glass": "dark",
+          "glass": "curtain",
           "depth": 0.06,
-          "sill": null
+          "sill": null,
+          "blind": {
+            "type": "curtain",
+            "skin": {
+              "m": "fabric",
+              "t": [
+                89,
+                173,
+                235
+              ]
+            }
+          }
         }
       ],
       "balconies": [],
       "ground": [
         {
           "x0": 1.03,
-          "x1": 15.08,
-          "h0": 0.11,
+          "x1": 7.48,
+          "h0": 0.02,
           "h1": 3.98,
           "kind": "porch",
           "skin": {
@@ -318,27 +425,40 @@
           "style": "",
           "deep": 1.96,
           "thick": 0.16,
-          "light": 0.48,
+          "light": 0.73,
           "back": {
             "skin": {
               "m": "panel",
               "t": [
-                29,
-                31,
-                34
+                143,
+                146,
+                148
               ]
             },
             "ground": [
               {
                 "x0": 1.13,
                 "x1": 5.83,
-                "h0": 0.11,
+                "h0": 0.02,
                 "h1": 2.59,
-                "kind": "glazing",
-                "grid": {
-                  "cols": 1,
-                  "rows": 1
-                },
+                "kind": "passage",
+                "style": "plain",
+                "skin": {
+                  "m": "concrete",
+                  "t": [
+                    54,
+                    59,
+                    68
+                  ]
+                }
+              },
+              {
+                "x0": 5.99,
+                "x1": 6.91,
+                "h0": 0.02,
+                "h1": 2.57,
+                "kind": "door",
+                "style": "dark glass no knob",
                 "skin": {
                   "m": "metal_painted",
                   "t": [
@@ -346,14 +466,62 @@
                     30,
                     35
                   ]
-                },
-                "inside": "dark",
-                "depth": 0.08
-              },
+                }
+              }
+            ],
+            "bands": []
+          },
+          "floor": {
+            "m": "concrete",
+            "t": [
+              163,
+              161,
+              155
+            ]
+          },
+          "wall": {
+            "m": "panel",
+            "t": [
+              133,
+              136,
+              140
+            ]
+          },
+          "stepped": false,
+          "right": "open"
+        },
+        {
+          "x0": 7.63,
+          "x1": 15.08,
+          "h0": 0.25,
+          "h1": 3.98,
+          "kind": "porch",
+          "skin": {
+            "m": "metal_brushed",
+            "t": [
+              150,
+              148,
+              143
+            ]
+          },
+          "style": "",
+          "deep": 1.96,
+          "thick": 0.16,
+          "light": 0.73,
+          "back": {
+            "skin": {
+              "m": "panel",
+              "t": [
+                143,
+                146,
+                148
+              ]
+            },
+            "ground": [
               {
-                "x0": 7.06,
+                "x0": 7.68,
                 "x1": 10.64,
-                "h0": 0.34,
+                "h0": 0.25,
                 "h1": 2.5,
                 "kind": "roller",
                 "skin": {
@@ -366,73 +534,74 @@
                 }
               },
               {
-                "x0": 11,
-                "x1": 12.3,
-                "h0": 0.4,
-                "h1": 2.48,
-                "kind": "door",
+                "x0": 10.72,
+                "x1": 11.46,
+                "h0": 0.35,
+                "h1": 2.51,
+                "kind": "window",
+                "style": "frosted",
                 "skin": {
                   "m": "metal_brushed",
                   "t": [
-                    150,
-                    148,
-                    143
+                    91,
+                    101,
+                    109
                   ]
                 },
-                "style": "dark glass"
-              },
-              {
-                "x0": 5.99,
-                "x1": 6.91,
-                "h0": 0.11,
-                "h1": 2.57,
-                "kind": "door",
-                "style": "dark glass",
-                "skin": {
-                  "m": "metal_painted",
-                  "t": [
-                    29,
-                    30,
-                    35
-                  ]
-                }
+                "depth": 0.05
               }
             ],
             "bands": [
               {
-                "x0": 10.65,
-                "x1": 15.08,
-                "h0": 0.32,
-                "h1": 0.7,
+                "x0": 11.54,
+                "x1": 14.97,
+                "h0": 0.25,
+                "h1": 0.44,
+                "out": 0.48,
+                "skin": {
+                  "m": "tile_ceramic",
+                  "t": [
+                    178,
+                    174,
+                    169
+                  ]
+                }
+              },
+              {
+                "x0": 12.02,
+                "x1": 13.29,
+                "h0": 1.04,
+                "h1": 2.12,
+                "out": 0.04,
                 "skin": {
                   "m": "metal_brushed",
                   "t": [
-                    151,
-                    153,
-                    155
+                    175,
+                    179,
+                    181
                   ]
-                },
-                "out": 0.07
+                }
               }
             ]
           },
           "floor": {
-            "m": "concrete",
+            "m": "tile_ceramic",
             "t": [
-              163,
-              161,
-              155
+              175,
+              171,
+              161
             ]
           },
           "wall": {
-            "m": "metal_painted",
+            "m": "panel",
             "t": [
-              29,
-              30,
-              35
+              133,
+              136,
+              140
             ]
           },
-          "stepped": false
+          "stepped": false,
+          "left": "open"
         }
       ],
       "extras": [
@@ -1470,9 +1639,9 @@
         "skin": {
           "m": "panel",
           "t": [
-            69,
-            70,
-            75
+            98,
+            99,
+            104
           ]
         }
       }

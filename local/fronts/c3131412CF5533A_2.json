@@ -1,6 +1,6 @@
 {
   "wall": "c3131412CF5533A_2",
-  "note": "Teixits Forum, salmon frames around paired green blinds and raised central panel. Catastro only: positions, depths, colours and roof type estimated from oblique photo, height from survey. Raised glazing sill and shallow clothing display approximate the cropped threshold over steep terrain.",
+  "note": "Teixits Forum, salmon frames around paired green blinds and raised central panel. Catastro only: positions, depths, colours and roof type estimated from oblique photo, height from survey. Raised glazing sill and shallow clothing display approximate the cropped threshold over steep terrain. Central frame relief and OLGA ROVIRA scale estimated; dark balcony screen approximated by a hedge.",
   "sections": [
     {
       "x0": 0,
@@ -128,6 +128,21 @@
             ]
           },
           "out": 0.015
+        },
+        {
+          "x0": 4.195,
+          "x1": 6.405,
+          "h0": 7.51,
+          "h1": 8.6,
+          "out": 0.04,
+          "skin": {
+            "m": "stucco_smooth",
+            "t": [
+              235,
+              180,
+              144
+            ]
+          }
         }
       ],
       "windows": [
@@ -1685,6 +1700,31 @@
               35
             ]
           }
+        },
+        {
+          "type": "sign",
+          "text": "OLGA ROVIRA",
+          "board": null,
+          "ink": [
+            238,
+            238,
+            231
+          ],
+          "x0": 0.65,
+          "x1": 1.41,
+          "h0": 3.29,
+          "h1": 3.4,
+          "out": 0.105
+        },
+        {
+          "type": "planter",
+          "style": "hedge",
+          "x0": 7.3,
+          "x1": 9.4,
+          "h0": 5.07,
+          "h1": 6.05,
+          "out": 0.21,
+          "from": 0.33
         }
       ]
     }

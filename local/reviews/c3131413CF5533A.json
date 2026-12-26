@@ -1,9 +1,19 @@
 {
  "ok": false,
- "round": 2,
+ "round": 3,
+ "by": "independent reviewer",
  "faults": [
-  "_2, whole front: approval withdrawn because the required photograph/game comparison cannot be made. house_views.py --plan returns \"no panorama sees it\", with no files selected; houses.json records 0 views and there are no plates or check picture. The Catastro photograph is a single oblique view: it shows the CEP Frada signs, the entrance and the three red strips, but crops the pavement, so threshold level and heights cannot be verified. To mend first: obtain a permitted street view of this wall, then run house_check.mjs and review again. This is missing evidence, not a measured modelling error.",
-  "_2, mejora: ajustar el vinilo azul del escaparate x=6.65–8.78 m al ancho del paño derecho, sin cubrir el montante central. Rótulos y portal del 15 reconocibles. Sin panoramas: Catastro corta el pavimento y las dos vistas del juego permiten verificar los umbrales, no su cota real."
+  "No usable frontal panorama. Oblique cadastral photograph only. Course list missing; red bands too dark."
  ],
- "note": "Final review: _2, whole front: approval withdrawn because the required photograph/game comparison cannot be made. house_views.py --plan returns \"no panorama sees it\", with no files selected; houses.json records 0 views and there are no plates or check picture. The Catastro photograph is a single oblique view: it shows the CEP Frada signs, the entrance and the three red strips, but crops the pavement, so threshold level and heights cannot be verified. To mend first: obtain a permitted street view of this wall, then run house_check.mjs and review again. This is missing evidence, not a measured modelling error."
+ "history": [
+  {
+   "ok": false,
+   "round": 2,
+   "faults": [
+    "_2, whole front: approval withdrawn because the required photograph/game comparison cannot be made. house_views.py --plan returns \"no panorama sees it\", with no files selected; houses.json records 0 views and there are no plates or check picture. The Catastro photograph is a single oblique view: it shows the CEP Frada signs, the entrance and the three red strips, but crops the pavement, so threshold level and heights cannot be verified. To mend first: obtain a permitted street view of this wall, then run house_check.mjs and review again. This is missing evidence, not a measured modelling error.",
+    "_2, mejora: ajustar el vinilo azul del escaparate x=6.65–8.78 m al ancho del paño derecho, sin cubrir el montante central. Rótulos y portal del 15 reconocibles. Sin panoramas: Catastro corta el pavimento y las dos vistas del juego permiten verificar los umbrales, no su cota real."
+   ],
+   "note": "Final review: _2, whole front: approval withdrawn because the required photograph/game comparison cannot be made. house_views.py --plan returns \"no panorama sees it\", with no files selected; houses.json records 0 views and there are no plates or check picture. The Catastro photograph is a single oblique view: it shows the CEP Frada signs, the entrance and the three red strips, but crops the pavement, so threshold level and heights cannot be verified. To mend first: obtain a permitted street view of this wall, then run house_check.mjs and review again. This is missing evidence, not a measured modelling error."
+  }
+ ]
 }

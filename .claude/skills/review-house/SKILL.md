@@ -16,7 +16,7 @@ and give it only the house ids and this skill, not your opinion of the work. If 
 1. **Photographs first.** Open all the plates of every wall (signs blurred in one may be clear in another) and note what makes the house itself, before you see the game or the JSON.
 2. **New pictures.** `npm run fronts`, then `node scripts/house_check.mjs <house>`. If it misses panoramas, `python3 scripts/house_views.py --fetch <house>` downloads them (terms in `docs/data.md`). Pictures older than the description prove nothing.
    Look at the walls that are not in the sheet with `node scripts/front_shot.mjs <wall>`. Messages about other houses are not yours.
-3. **In the whole game.** `python3 scripts/house_views.py --street <house> > jobs.json`, then `node scripts/shots.mjs jobs.json <your temp folder>`: every street wall from the front, from both sides and up at the roof edge. Then `python3 scripts/hidden_doors.py <house>`.
+3. **In the whole game.** `python3 scripts/house_views.py --street <house> > jobs.json`, then `node scripts/shots.mjs jobs.json <your temp folder>`: every street wall from the front, from both sides and up at the roof edge. Add a close view of every door and shop: patches on steps and sills show only there. Then `python3 scripts/hidden_doors.py <house>`.
    Faults between a house, its bodies and the pavement show only here.
 4. **Measure what you doubt.** The numbers decide.
    - Places and heights: `scripts/true_at.py`. Its `out` counts from the line of the plan, that of the JSON from the face of the wall: its head says how to go from one to the other.
@@ -25,7 +25,7 @@ and give it only the house ids and this skill, not your opinion of the work. If 
 5. **Go through** "A house passes when all of this holds" point by point, for every wall. Count the openings; do not judge by the general look.
 
 The checks need the game on port 5199. If it does not answer, ask the person to run `npm run dev`.
-If the game on 5199 does not start because somebody is editing `src/`, leave their files alone: `house_check.mjs` takes the stable game on 5198 by itself if it runs (`scripts/stable_game.sh`), `shots.mjs` with `PORT=5198`.
+If the game on 5199 does not start because somebody is editing `src/`, leave their files alone: `house_check.mjs` takes the stable game on 5198 by itself if it runs (`scripts/stable_game.sh`), `shots.mjs` and `front_shot.mjs` with `PORT=5198`.
 
 ## The verdict
 ```json
@@ -35,6 +35,7 @@ If the game on 5199 does not start because somebody is editing `src/`, leave the
 - `PLAN:` and `CODE:` begin faults that are not the author's; they alone do not fail a house.
 - `round` is one more than in the review that exists, 1 if there is none. A house comes back twice at most; after that follow `docs/houses.md`.
 - Approve only what you have seen. If a picture or view is missing there is no `"ok": true`: say what is missing.
+- In the second round the gentler rule at the end of `docs/houses.md` holds. An approved review may keep faults that are only "nice"; begin them with `Nice:`.
 - Do not ask for detail that the vocabulary cannot draw.
 
 Do not mend the house yourself: write only the review, so that the one who judges is never the one who built.

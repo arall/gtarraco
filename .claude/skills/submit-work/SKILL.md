@@ -27,6 +27,7 @@ the terms of the photographs do not let us pass them on, and what has been pushe
 
 ## 4. Commit
 1. A branch of its own, from the newest `main`. Without write access to the repository, use a fork.
+   Files you add as new must not exist there yet: if somebody has shared the same house meanwhile, keep theirs and ask the person before replacing anything.
 2. Stage by name, never `git add -A` or `git add .`. Read `git diff --cached --stat` before you commit.
 3. The message says in one line which street or subject and what was done, without lines that credit AI tools.
 4. On a conflict in `local/city.json` join `local/zones.json` and run `scripts/parcels.py` again; do not merge it by hand.

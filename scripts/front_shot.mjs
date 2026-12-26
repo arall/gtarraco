@@ -1,9 +1,9 @@
-// node scripts/front_shot.mjs WALL [extra query, e.g. "view=close&cx=3&ch=1.7&co=3&tx=4&th=2"] : see docs/fronts.md
+// node scripts/front_shot.mjs WALL [extra query, e.g. "view=close&cx=3&ch=1.7&co=3&tx=4&th=2"] : see docs/fronts.md. PORT=5198 takes the stable game
 import { existsSync, readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import puppeteer from 'puppeteer-core';
 
-const [wall, extra] = process.argv.slice(2), base = `http://localhost:5199/front.html?wall=${wall}`, out = `local/fronts/${wall}`;
+const [wall, extra] = process.argv.slice(2), base = `http://localhost:${process.env.PORT || 5199}/front.html?wall=${wall}`, out = `local/fronts/${wall}`;
 const info = JSON.parse(readFileSync('local/plates/index.json')).find((i) => i.wall === wall);
 const browser = await puppeteer.launch({ executablePath: process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: true, args: { darwin: ['--use-angle=metal'], win32: ['--use-angle=d3d11', '--ignore-gpu-blocklist', '--enable-gpu'] }[process.platform] || [] });
 const page = await browser.newPage();

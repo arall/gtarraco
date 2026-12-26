@@ -14,13 +14,15 @@ Read these completely before the first house; they are the method, and this skil
 
 ## Before you start
 - Find the houses: a batch in `local/batches.json`, or ids given by the person. Walls and views are in `local/plates/houses.json`.
+- See what others have shared since this folder was updated: `git fetch`, then `git log --oneline origin/main -- local/fronts/<house>_* local/reviews/<house>.json` for every house, and the open pull requests.
+  If a house is there and not here, stop: this folder is behind. Tell the person, and update it before going on; what this folder lacks may well be done already.
 - Skip houses with `"ok": true` in `local/reviews/`, unless the person asks for them. With `"ok": false`, mend the listed `faults` first instead of starting again.
 - If a description exists without a review, somebody may be working on it: ask before you change it.
 - No plates on this disk: `python3 scripts/house_plates.py only=<wall>,<wall>` for a zone that exists (terms in `docs/data.md`), or the `new-zone` skill.
 - Plates are not enough for the checks: they also need full panoramas in `local/full/`. `python3 scripts/house_views.py --plan <house> ...` lists what is missing,
   `--fetch` downloads only that. See to it now; ask the person first if they have not agreed to the terms in `docs/data.md`.
 - The checks need the game on port 5199. If it does not answer, ask the person to run `npm run dev`; agents given a batch by someone else do not start it.
-  If the game on 5199 does not start because somebody is editing `src/`, leave their files alone: `house_check.mjs` takes the stable game on 5198 by itself if it runs (`scripts/stable_game.sh`), `shots.mjs` with `PORT=5198`.
+  If the game on 5199 does not start because somebody is editing `src/`, leave their files alone: `house_check.mjs` takes the stable game on 5198 by itself if it runs (`scripts/stable_game.sh`), `shots.mjs` and `front_shot.mjs` with `PORT=5198`.
 
 ## Each house
 Finish one house before the next, all its walls together.

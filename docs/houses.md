@@ -80,6 +80,7 @@ A `bar` may stand for a solid straight piece that is really there, in its true p
 The reviewer looks at these views too: a house is not approved from pictures of its walls alone.
 Use `view:WALL__NAME,...` for a close view within 24 m of the named wall, for example `view:c3229202CF5532G_1__portal,...`.
 The camera waits for the detailed front to load and the transition to finish.
+If a front is missing or times out, `shots.mjs` reports `NOT DONE`, skips its remaining views and continues with other walls. It exits with an error; check the dates of the pictures before reviewing.
 For a named wall viewed from more than 21 m from its centre, `shots.mjs` loads detail from a closer point and keeps the requested camera coordinates for the image.
 It also waits for nearby houses within 55 m of the loading point to have a near model or a loaded tile, so oblique pictures include the neighbours.
 

@@ -35,21 +35,30 @@ const town = async () => {
     await page.setViewport({ width: 1280, height: 800 });
     await page.goto(`http://localhost:${process.env.PORT || 5199}/?plaza${process.env.AT ? `&at=${encodeURIComponent(process.env.AT)}` : ''}#skip`);
     await page.waitForFunction('window.game', { timeout: 300000 });
+    const failed = new Set();
     for (const v of views) {
       const [kind, rest] = v.split(':'), [name, ...at] = rest.split(','), n = at.map(Number), air = kind === 'air';
       await page.setViewport(air ? { width: 1000, height: 1000 } : { width: 1280, height: 800 });
       const wall = !air && /^(c\w{14}_\d+)__/.exec(name)?.[1];
-      await page.evaluate(([x, , z, tx, , tz], air, wall) => {
-        if (air) return game.put(x, z, 0);
+      if (failed.has(wall)) continue;
+      const missing = await page.evaluate(([x, , z, tx, , tz], air, wall) => {
+        if (air) { game.put(x, z, 0); return false; }
         const yaw = Math.atan2(x - tx, z - tz);
         const front = wall && game.relief.fronts.all.find(f => f.key === wall);
-        if (!front) return game.put(x, z, yaw);
+        if (!wall) { game.put(x, z, yaw); return false; }
+        if (!front || front.failed) return true;
         // Stream the full front even when a courtyard forces a distant viewpoint.
         const dx = x - front.x, dz = z - front.z;
         const scale = Math.min(1, 21 / Math.max(1, Math.hypot(dx, dz)));
         game.put(front.x + dx * scale, front.z + dz * scale, yaw);
       }, n, air, wall);
       if (wall) {
+        if (missing) {
+          failed.add(wall);
+          console.error('NOT DONE', name, 'missing front', wall);
+          process.exitCode = 1;
+          continue;
+        }
         await page.waitForFunction(key => {
           const f = game.relief.fronts.all.find(front => front.key === key);
           if (!f || f.failed) throw new Error(`Missing front ${key}`);
@@ -62,7 +71,12 @@ const town = async () => {
             const t = Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz || 1)));
             return Math.hypot(ax + t * dx - x, az + t * dz - z) >= 55;
           });
-        }, { timeout: 90000 }, wall);
+        }, { timeout: 90000 }, wall).catch(error => {
+          failed.add(wall);
+          console.error('NOT DONE', name, error.message);
+          process.exitCode = 1;
+        });
+        if (failed.has(wall)) continue;
         await new Promise(resolve => setTimeout(resolve, 650));
       } else await new Promise((r) => setTimeout(r, air ? 3000 : 8000));
       const data = await page.evaluate((n, air) => {

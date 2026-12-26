@@ -1,0 +1,271 @@
+{
+ "wall": "c3130115CF5533A_2",
+ "note": "Glazed projecting gallery with white concrete lattice; glazing and blinds partly inferred from Catastro under trees.",
+ "sections": [
+  {
+   "x0": 0,
+   "x1": 1.69,
+   "top": 13.42,
+   "skin": {
+    "m": "stucco_rough",
+    "t": [
+     191,
+     173,
+     153
+    ]
+   },
+   "windows": [
+    {
+     "x0": 0.04,
+     "x1": 1.65,
+     "h0": 2.27,
+     "h1": 3.94,
+     "frame": {
+      "leaves": 2,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        226,
+        224,
+        214
+       ]
+      },
+      "transom": 0.4
+     },
+     "depth": 0.07,
+     "blind": {
+      "type": "roller",
+      "skin": {
+       "m": "slats_roller",
+       "t": [
+        216,
+        214,
+        206
+       ]
+      },
+      "down": 1
+     }
+    },
+    {
+     "x0": 0.04,
+     "x1": 1.65,
+     "h0": 5.16,
+     "h1": 6.83,
+     "frame": {
+      "leaves": 2,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        226,
+        224,
+        214
+       ]
+      },
+      "transom": 0.4
+     },
+     "depth": 0.07,
+     "blind": {
+      "type": "roller",
+      "skin": {
+       "m": "slats_roller",
+       "t": [
+        216,
+        214,
+        206
+       ]
+      },
+      "down": 0.24
+     }
+    },
+    {
+     "x0": 0.04,
+     "x1": 1.65,
+     "h0": 8.05,
+     "h1": 9.72,
+     "frame": {
+      "leaves": 2,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        226,
+        224,
+        214
+       ]
+      },
+      "transom": 0.4
+     },
+     "depth": 0.07,
+     "blind": {
+      "type": "roller",
+      "skin": {
+       "m": "slats_roller",
+       "t": [
+        216,
+        214,
+        206
+       ]
+      },
+      "down": 0.64
+     }
+    },
+    {
+     "x0": 0.04,
+     "x1": 1.65,
+     "h0": 10.94,
+     "h1": 12.61,
+     "frame": {
+      "leaves": 2,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        226,
+        224,
+        214
+       ]
+      },
+      "transom": 0.4
+     },
+     "depth": 0.07,
+     "blind": {
+      "type": "roller",
+      "skin": {
+       "m": "slats_roller",
+       "t": [
+        216,
+        214,
+        206
+       ]
+      },
+      "down": 0.27
+     }
+    }
+   ],
+   "ground": [],
+   "extras": [],
+   "bands": [
+    {
+     "x0": 0,
+     "x1": 1.69,
+     "h0": -0.55,
+     "h1": 1.05,
+     "skin": {
+      "m": "rubble",
+      "size": "large",
+      "shape": "rough",
+      "t": [
+       191,
+       156,
+       120
+      ]
+     },
+     "out": 0.035
+    },
+    {
+     "x0": 0,
+     "x1": 1.69,
+     "h0": 2.185,
+     "h1": 2.27,
+     "skin": {
+      "m": "granite",
+      "t": [
+       185,
+       183,
+       170
+      ]
+     },
+     "out": 0.06
+    },
+    {
+     "x0": 0,
+     "x1": 1.69,
+     "h0": 5.075,
+     "h1": 5.16,
+     "skin": {
+      "m": "granite",
+      "t": [
+       185,
+       183,
+       170
+      ]
+     },
+     "out": 0.06
+    },
+    {
+     "x0": 0,
+     "x1": 1.69,
+     "h0": 7.965000000000001,
+     "h1": 8.05,
+     "skin": {
+      "m": "granite",
+      "t": [
+       185,
+       183,
+       170
+      ]
+     },
+     "out": 0.06
+    },
+    {
+     "x0": 0,
+     "x1": 1.69,
+     "h0": 10.854999999999999,
+     "h1": 10.94,
+     "skin": {
+      "m": "granite",
+      "t": [
+       185,
+       183,
+       170
+      ]
+     },
+     "out": 0.06
+    },
+    {
+     "x0": 0,
+     "x1": 1.69,
+     "h0": 1.1,
+     "h1": 1.3,
+     "skin": {
+      "m": "stucco_rough",
+      "t": [
+       191,
+       173,
+       153
+      ]
+     },
+     "out": 0.06
+    }
+   ],
+   "trims": [
+    {
+     "x0": 0,
+     "x1": 1.69,
+     "h0": 13.3,
+     "h1": 13.42,
+     "type": "cornice",
+     "style": "plain",
+     "out": 0.15,
+     "skin": {
+      "m": "roof_tile",
+      "t": [
+       143,
+       91,
+       74
+      ]
+     }
+    }
+   ],
+   "base": {
+    "top": 1.09,
+    "skin": {
+     "m": "brick_thin",
+     "t": [
+      191,
+      139,
+      112
+     ]
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,94 @@
+{
+ "wall": "c3130115CF5533A_1",
+ "note": "Thin warm brick below rough buff render, broken stone foot. Tree-hidden openings on entrance side inferred from Catastro.",
+ "sections": [
+  {
+   "x0": 0,
+   "x1": 2.23,
+   "top": 13.42,
+   "skin": {
+    "m": "stucco_rough",
+    "t": [
+     191,
+     173,
+     153
+    ]
+   },
+   "windows": [],
+   "ground": [],
+   "extras": [
+    {
+     "x0": 0,
+     "x1": 2.23,
+     "h0": 4.38,
+     "h1": 4.53,
+     "type": "cables"
+    }
+   ],
+   "bands": [
+    {
+     "x0": 0,
+     "x1": 2.23,
+     "h0": -0.55,
+     "h1": 1.05,
+     "skin": {
+      "m": "rubble",
+      "size": "large",
+      "shape": "rough",
+      "t": [
+       191,
+       156,
+       120
+      ]
+     },
+     "out": 0.035
+    },
+    {
+     "x0": 0,
+     "x1": 2.23,
+     "h0": 3.83,
+     "h1": 4.49,
+     "skin": {
+      "m": "stucco_rough",
+      "t": [
+       191,
+       173,
+       153
+      ]
+     },
+     "out": 0.012
+    }
+   ],
+   "trims": [
+    {
+     "x0": 0,
+     "x1": 2.23,
+     "h0": 13.3,
+     "h1": 13.42,
+     "type": "cornice",
+     "style": "plain",
+     "out": 0.15,
+     "skin": {
+      "m": "roof_tile",
+      "t": [
+       143,
+       91,
+       74
+      ]
+     }
+    }
+   ],
+   "base": {
+    "top": 6.71,
+    "skin": {
+     "m": "brick_thin",
+     "t": [
+      191,
+      139,
+      112
+     ]
+    }
+   }
+  }
+ ]
+}

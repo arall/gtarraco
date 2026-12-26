@@ -64,6 +64,8 @@ A step of less than 0.8 m between two described walls needs no description: it t
 - Outside the zones, slivers of the old plan that stood over 1 m above the piece beside them take its height (`levelSlivers` in `src/buildings.js`).
 
 ## Checking
+
+If an old block still covers a measured entrance after parcel replacement, `cuts` in `local/plan_fixes.json` maps the old block ID to a list of polygons in game metres. `parcels.py` subtracts these from the remaining block before matching its old edges. Check the surviving walls and the entrance from street level.
 `node scripts/house_check.mjs <house>` writes `local/checks/<house>.jpg`: photograph left, game right, from the same spot
 with the same lens: the three longest walls and one of every other side. Look at short walls with `scripts/front_shot.mjs <wall>`.
 Trees, street furniture and moving actors are hidden during the comparison so the rider cannot obscure the facade.

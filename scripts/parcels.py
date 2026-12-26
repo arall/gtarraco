@@ -104,6 +104,9 @@ def main():
         if b.get('gone') or b.get('yard') or b['id'] in KEEP or s.area <= 0 or s.intersection(covered).area < 0.5:
             continue
         rest = s.difference(covered.buffer(0.02, join_style=2)).buffer(-0.35, join_style=2).buffer(0.35, join_style=2)
+        # A remnant of an old block may still wrap around a measured entrance.
+        for cut in corrections.get('cuts', {}).get(b['id'], []):
+            rest = rest.difference(Polygon(cut))
         rest = max(getattr(rest, 'geoms', [rest]), key=lambda g: g.area) if not rest.is_empty else rest
         if rest.is_empty or rest.area < 6:
             b['gone'] = 1

@@ -5,9 +5,26 @@ export const skip = ['81508990', '177515891', '81508992', '177515892', '81508986
 // Edge numbers in the unmodified city rings, starting at zero.
 const doors = {81508992:[1,4], 177515892:[6], 81508990:[3], 177515891:[9], 81508986:[1]};
 const metal = 0x999b94, dark = 0x333637, red = 0x962439;
+const letters = {
+  U:'101101101101111', R:'110101110101101', V:'101101101101010',
+  A:'010101111101101', C:'111100100100111', D:'110101101101110',
+  1:'010110010010111', 2:'111001111100111',
+};
 
 export function makeSite(city, ground) {
-  const root = new THREE.Group(), pos = [], colors = [], indices = [];
+  const root = new THREE.LOD();
+  const buildings = city.buildings.filter(b => skip.includes(b.id));
+  if (!buildings.length) return root;
+  const near = makeMesh(buildings,ground,false), far = makeMesh(buildings,ground,true);
+  near.geometry.computeBoundingBox();
+  near.geometry.boundingBox.getCenter(root.position);
+  for (const mesh of [near,far]) mesh.position.copy(root.position).negate();
+  far.visible = false;
+  return root.addLevel(near,0).addLevel(far,320);
+}
+
+function makeMesh(buildings, ground, distant) {
+  const pos = [], colors = [], indices = [];
   const cube = new THREE.BoxGeometry(), p = cube.attributes.position;
   function face(points, tint) {
     const start = pos.length / 3, c = new THREE.Color(tint);
@@ -15,9 +32,8 @@ export function makeSite(city, ground) {
     indices.push(start,start+1,start+2);
     if (points.length === 4) indices.push(start,start+2,start+3);
   }
-  for (const b of city.buildings) {
+  for (const b of buildings) {
     const k = skip.indexOf(b.id);
-    if (k < 0) continue;
     const ring = b.r[0], plan = [];
     for (let i=0; i<ring.length; i+=2) plan.push(new THREE.Vector2(ring[i],ring[i+1]));
     const clockwise = THREE.ShapeUtils.isClockWise(plan);
@@ -44,7 +60,7 @@ export function makeSite(city, ground) {
         for (const index of cube.index.array) indices.push(start+index);
       }
       panel(0,base,w,roof-base,0,k<2 ? 0xbcb9ad : k===4 ? 0x98836f : 0x635751);
-      box(w/2,roof,.01,w,.16,.34,metal);
+      if (!distant) box(w/2,roof,.01,w,.16,.34,metal);
       const entry = doors[b.id]?.includes(i), mid = w/2;
       const [x,,z] = at(mid,0,.4), street = ground.at(x,z);
       const floor = bridge ? base : b.m, pitch = (roof-floor)/levels;
@@ -53,6 +69,11 @@ export function makeSite(city, ground) {
       for (let row=0; row<levels; row++) {
         const y = floor+row*pitch, sill = row ? y+.84 : bridge ? y+.35 : Math.min(street,y)-.5;
         const h = y+pitch-.6-sill;
+        if (distant) {
+          // One continuous glazing strip per floor.
+          panel(.23,sill-.08,w-.46,h+.16,.12,0x4b595d);
+          continue;
+        }
         panel(.23,sill-.08,w-.46,h+.16,.025,dark);
         for (let j=0; j<n; j++) {
           const u = .3+j*bay;
@@ -64,7 +85,7 @@ export function makeSite(city, ground) {
         box(mid,sill-.05,.12,w-.28,.13,.34,metal);
         box(mid,y+pitch-.38,.14,w,.35,.35,k<2 ? 0xd2cfc2 : 0x453c37);
       }
-      if (!entry) return;
+      if (distant || !entry) return;
       panel(mid-2.6,street-.35,5.2,3.65,.33,0x212728);
       for (let j=-2;j<2;j++) {
         panel(mid+j*1.25,street,1.2,2.78,.37,0x375056);
@@ -76,10 +97,18 @@ export function makeSite(city, ground) {
       }
       box(mid,street+3.22,1.24,6.8,.27,2.55,dark);
       box(mid,street+3.32,2.55,6.8,.68,.12,red);
-      // URV lettering on the fascia.
-      ['101101101101111','110101110101101','101101101101010'].forEach((glyph,g) => {
-        for (let j=0;j<15;j++) if (glyph[j]==='1') panel(mid+(g-1)*.4+(j%3-1.5)*.094,street+3.46-Math.floor(j/3)*.094,.095,.095,2.62,0xfffaf2);
-      });
+      function label(text,center) {
+        [...text].forEach((char,g) => {
+          const x = center+(g-(text.length-1)/2)*.4;
+          for (let j=0;j<15;j++) if (letters[char]?.[j]==='1')
+            panel(x+(j%3-1.5)*.094,street+3.46-Math.floor(j/3)*.094,.094,.094,2.64,0xfffaf2);
+        });
+      }
+      label('URV',mid);
+      if (b.n) {
+        panel(mid+2.24,street+2.98,1.16,.68,2.625,dark);
+        label(b.n,mid+2.82);
+      }
     });
   }
   cube.dispose();
@@ -90,6 +119,5 @@ export function makeSite(city, ground) {
   geo.computeVertexNormals();
   const mesh = new THREE.Mesh(geo,new THREE.MeshStandardMaterial({vertexColors:true,roughness:.76}));
   mesh.castShadow = mesh.receiveShadow = true;
-  root.add(mesh);
-  return root;
+  return mesh;
 }

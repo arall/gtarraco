@@ -11,7 +11,20 @@ const tips = [
 ];
 
 export function makeSite(city, ground) {
-  const group = new THREE.Group(), positions = [], colors = [];
+  const lod = new THREE.LOD();
+  lod.position.set(136,74,-405);
+  const material = new THREE.MeshStandardMaterial({vertexColors:true,side:THREE.DoubleSide});
+  lod.addLevel(build(ground,material,false),0);
+  lod.addLevel(build(ground,material,true),260);
+  for (const {object,distance} of lod.levels) {
+    object.position.copy(lod.position).negate();
+    object.visible = distance === 0;
+  }
+  return lod;
+}
+
+function build(ground,material,far) {
+  const positions = [], colors = [];
   const steel = 0x899397, cable = 0x535d61, limestone = 0xc1b39d;
   const rgb = new THREE.Color();
   function quad(a,b,c,d,tint) {
@@ -37,7 +50,7 @@ export function makeSite(city, ground) {
     const b = tips[(i+1)%tips.length];
     const foot = [a[0]+(136-a[0])*.1,51,a[2]+(-405-a[2])*.1];
     rod(foot,a,.21,steel);
-    for (const sign of [-1,1]) {
+    if (!far) for (const sign of [-1,1]) {
       const anchor = [a[0]+sign*3,52,a[2]+sign*2];
       rod(anchor,a,.043,cable);
     }
@@ -48,13 +61,14 @@ export function makeSite(city, ground) {
       p[1] -= bend*3.7*r*r + 1.2*r*(1-r);
       return p;
     }
-    for (let j=0;j<16;j++) {
-      const t=j/16, s=(j+1)/16;
-      rod(cloth(t,1),cloth(s,1),.09,cable);
-      for (let k=0;k<16;k++) {
-        const r=k/16, h=(k+1)/16;
+    const bays=far ? 6 : 16, rings=far ? 3 : 16;
+    for (let j=0;j<bays;j++) {
+      const t=j/bays, s=(j+1)/bays;
+      if (!far) rod(cloth(t,1),cloth(s,1),.09,cable);
+      for (let k=0;k<rings;k++) {
+        const r=k/rings, h=(k+1)/rings;
         quad(cloth(t,r),cloth(s,r),cloth(s,h),cloth(t,h),j%2 ? 0xecebe6 : 0xe7e7e3);
-        if (!j) rod(cloth(t,r),cloth(t,h),.065,steel);
+        if (!far && !j) rod(cloth(t,r),cloth(t,h),.065,steel);
       }
     }
   }
@@ -75,7 +89,16 @@ export function makeSite(city, ground) {
   box(149,-438,11,13,61.25,61,steel);
   box(136,-420,9,30,58.9,52,limestone);
   const arc=(r,t)=>[151-r*Math.cos(t),-405+r*Math.sin(t)];
-  for (let row=0; row<20; row++) {
+  if (far) {
+    // A single sloping fan replaces the individual seats and risers.
+    const edge=(r,t,y)=>{const [x,z]=arc(r,t); return [x,y,z];};
+    for (let j=-8;j<8;j++) {
+      const t=j*.1365, s=(j+1)*.1365;
+      const a=edge(34.2,t,64), b=edge(34.2,s,64);
+      quad(edge(14,t,59),edge(14,s,59),b,a,0x995f49);
+      quad(a,b,edge(34.2,s,52),edge(34.2,t,52),limestone);
+    }
+  } else for (let row=0; row<20; row++) {
     const r=14+row*1.01, y=59+row*.225;
     for (let j=0;j<52;j++) {
       const t=(j-26)*.042, s=t+.042;
@@ -97,6 +120,10 @@ export function makeSite(city, ground) {
       return [x+radius*Math.cos(t),y+h*[0,.32,.77,1][level],z+radius*Math.sin(t)];
     }
     const tint=[0x465638,0x53653e,0x617346,0x59693f][seed%4];
+    if (far) {
+      for (let i=0;i<8;i+=2) quad(point(i,1),[x,y+h,z],point(i+2,1),[x,y,z],tint);
+      return;
+    }
     for(let i=0;i<8;i++) {
       for(let k=0;k<3;k++) quad(point(i,k),point(i,k+1),point(i+1,k+1),point(i+1,k),tint);
       if(i%2===0) {
@@ -128,8 +155,7 @@ export function makeSite(city, ground) {
   geometry.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));
   geometry.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));
   geometry.computeVertexNormals();
-  const mesh=new THREE.Mesh(geometry,new THREE.MeshStandardMaterial({vertexColors:true,side:THREE.DoubleSide}));
+  const mesh=new THREE.Mesh(geometry,material);
   mesh.castShadow=mesh.receiveShadow=true;
-  group.add(mesh);
-  return group;
+  return mesh;
 }

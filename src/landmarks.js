@@ -2,6 +2,7 @@ import * as THREE from 'three';
 
 import * as arena from './landmarks/arena.js';
 import * as fishing from './landmarks/fishing.js';
+import * as crane from './landmarks/port_crane.js';
 import * as mercat from './landmarks/mercat.js';
 import * as bus from './landmarks/bus_station.js';
 import * as camp from './landmarks/camp_mart.js';
@@ -14,6 +15,7 @@ import * as rafael from './landmarks/sant_rafael.js';
 import * as urv from './landmarks/urv.js';
 
 const sites = [
+  [crane, -840, 668, 25],
   [fishing, -1156, 898, 110], [mercat, -463, 53, 65],
   [arena, -771, 211, 60], [bus, -848, -216, 80], [camp, 135, -406, 55],
   [imperial, -754, -308, 50], [marina, -781, 804, 220], [miracle, 236, 388, 95],

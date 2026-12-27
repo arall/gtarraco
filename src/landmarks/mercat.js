@@ -40,12 +40,46 @@ export function makeSite(city, ground, blocks) {
   box(brick, 0, 43, 0, 11.4, 2.6, 34.1);
   arch(tile, 0, 44.3, -17, 5.7, 34, 5.75);
 
+  // Plaça Corsini, between performances: shuttered stage below the dial.
+  function carillon(z) {
+    const dark = 0x222a2b, rim = 0x92734c, y = 44.3;
+    box(dark, 0, 42.75, z + 0.66, 3.56, 4.55, 0.28);
+    for (const side of [-1, 1]) {
+      box(iron, side * 0.77, 41.68, z + 0.82, 1.49, 1.92, 0.1);
+      box(rim, side * 1.62, 41.76, z + 0.88, 0.09, 2.1, 0.14);
+    }
+    for (const [h, r, c] of [[40.64, 1.83, rim], [40.49, 1.74, iron], [40.35, 1.52, dark]])
+      add(new THREE.CylinderGeometry(r, r, 0.16, 24).scale(1, 1, 0.54), c, 0, h, z + 0.55);
+    for (const [r, d, c] of [[1.82, 0.84, dark], [1.72, 1.01, rim], [1.62, 1.06, 0xf3e8cf]])
+      add(new THREE.CylinderGeometry(r, r, 0.32, 64).rotateX(Math.PI / 2), c, 0, y, z + d);
+    for (let i = 0; i < 60; i++) {
+      const a = i * Math.PI / 30, major = i % 5 === 0;
+      box(dark, 1.43 * Math.sin(a), y + 1.43 * Math.cos(a), z + 1.24,
+        major ? 0.065 : 0.023, major ? 0.22 : 0.07, 0.045, -a);
+    }
+    box(dark, 0, y + 0.55, z + 1.29, 0.065, 1.5, 0.05);
+    box(dark, 0, y - 0.41, z + 1.35, 0.11, 1.05, 0.06);
+    add(new THREE.SphereGeometry(0.13, 12, 8), rim, 0, y, z + 1.39);
+  }
+
   function portal(x, z, r, main) {
     const spring = main ? 44.3 : 42.35;
     box(brick, x, (spring + 30) / 2, z - 0.35, r * 2, spring - 30, 1.2);
     arch(brick, x, spring, z - 1, r, 1.27);
     arch(stone, x, spring, z + 0.26, r - 0.32, 0.12);
     arch(iron, x, spring, z + 0.37, r - 0.7, 0.06);
+    // Radial joints in the arch surround and pointed iron grille heads.
+    for (let i = 1; i < 24; i++) {
+      const a = i * Math.PI / 24;
+      box(0xb69878, x + (r - 0.51) * Math.cos(a), spring + (r - 0.51) * Math.sin(a),
+        z + 0.39, 0.37, 0.035, 0.04, a);
+    }
+    for (let i = -3; i <= 3; i++) {
+      const pitch = (r - 0.8) / 3.5;
+      for (const side of [-1, 1])
+        box(iron, x + (i + side * 0.25) * pitch, spring + 0.45, z + 0.56,
+          0.065, Math.hypot(pitch / 2, 0.9), 0.085, side * Math.atan2(pitch / 2, 0.9));
+    }
     box(iron, x, (spring + 37) / 2, z + 0.33, 2 * r - 1.4, spring - 37, 0.17);
     for (let h = 37.3; h < spring + r - 0.85; h += 0.36) {
       const half = Math.sqrt((r - 0.72) ** 2 - Math.max(0, h - spring) ** 2);
@@ -72,6 +106,7 @@ export function makeSite(city, ground, blocks) {
     box(brick, 0, 41.65, z, half * 2, 0.44, 0.36);
     box(0x988574, 0, 31.8, z, half * 2, 3.6, 0.19);
     portal(0, z, long ? 6.15 : 5.45, true);
+    if (face === 2) carillon(z);
     for (const side of [-1, 1]) {
       portal(side * (half - 4.25), z, 4, false);
       const count = long ? 7 : 1, start = long ? 6.2 : 5.5, pitch = (half - 8.25 - start) / count;

@@ -23,8 +23,10 @@ def point(u, v):
 
 
 # Both strings run uphill. The west side of the upper bend is behind cars.
+# At c3736608CF553X1 the grid paving continues past both gate jambs.
+# Estimate 0.83 m including the kerb along the wall behind parked cars.
 inside = [(124, 1910), (157, 1861), (250, 1742), (309, 1681),
-          (462, 1559), (555, 1490), (612, 1431), (685, 1341),
+          (465, 1580), (588, 1481), (635, 1432), (685, 1341),
           (745, 1241), (807, 1128), (860, 1020), (856, 993),
           (804, 896), (754, 824), (660, 760), (550, 681),
           (473, 632), (418, 578), (308, 490), (210, 405),

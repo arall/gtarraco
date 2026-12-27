@@ -211,6 +211,8 @@ Generate Smith before Martell and Torroja before Bach. Smith owns the crossing, 
 
 Run Figueres before Claret, both with `--keep-outline` to preserve the surveyed house lines at their shared junction. Run August before Pau Casals. The northern continuation of Casals estimates the kerbs behind parked cars. Regenerating from newer house footprints may shift the outline under the buildings.
 
+Run `scripts/figueres_patch_ground.py` after Cristina for the López Peláez benches and planting beds. Hidden edges, bench offsets and crossing height are estimated. In `scripts/claustre_ground.py` the pavement past the ochre courtyard gate is estimated at 0.83 m including the kerb.
+
 The surveys now include the mouths of Maliol, Vivaldi and the side street at s=226 on Companys, Port up to Reial, Smith towards Nou de Sant Pau, Reial towards Comerç and Cartagena to its T junction. Near Rovira, Salut, Torroja and Via Augusta the surveys stop at the terrain or imagery limits. Kerb locations in shadow and widths at the ends are estimates; see the individual survey scripts.
 
 ## Another street

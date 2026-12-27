@@ -213,8 +213,19 @@ def pane(im, good, b):
     return round(min(share, 1), 2), [int(c) for c in np.median(part[:max(n, 1)].reshape(-1, 3), axis=0)[::-1]]
 
 
+def detection_dir():
+    return f'{OUT}/turn-{bf.views.TURN!r}'
+
+
+def detection_files(wall):
+    stem = f"{detection_dir()}/{wall['b']}_{wall['ring']}_{wall['edge']}"
+    return stem + '.json', stem + '_street.json'
+
+
 if __name__ == '__main__':
     only = 'detect' in sys.argv
+    if 'ready' not in sys.argv:
+        os.makedirs(detection_dir(), exist_ok=True)
     bf.start()
     spot = [float(a) for a in sys.argv[1:4]] or [20.0, -95.0, 95.0]
     prep = net = None
@@ -222,14 +233,16 @@ if __name__ == '__main__':
     def looked_at():
         for wall in bf.world.walls():
             c = (wall['p'] + wall['q']) / 2
-            name = f"{OUT}/{wall['b']}_{wall['ring']}_{wall['edge']}"
             if math.hypot(c[0] - spot[0], c[1] - spot[1]) <= spot[2] and wall['len'] >= 3 and wall['top'] - wall['low'] >= 5 \
-                    and os.path.exists(name + '.json') and os.path.exists(name + '_street.json') and bf.world.look(wall, bf.VIEWS):
+                    and all(map(os.path.exists, detection_files(wall))) and bf.world.look(wall, bf.VIEWS):
                 yield wall
 
     if 'ready' in sys.argv:
+        walls = list(looked_at())
+        if not walls:
+            sys.exit('No matching detections for this area and TURN. Run detect first.')
         pool = ProcessPoolExecutor(6, initializer=bf.start)
-        todo = pool.map(bf.bake_loose, list(looked_at()), chunksize=8)
+        todo = pool.map(bf.bake_loose, walls, chunksize=8)
     else:
         todo = ((wall, None) for wall in bf.world.walls())
     for wall, r in todo:
@@ -239,7 +252,7 @@ if __name__ == '__main__':
         if any(not os.path.exists(f'local/masks/{bf.world.file[i][:-4]}.png') for _, i in bf.world.look(wall, bf.VIEWS)):
             continue
         name = f"{wall['b']}_{wall['ring']}_{wall['edge']}"
-        stores = [f'{OUT}/{name}.json', f'{OUT}/{name}_street.json']
+        stores = detection_files(wall)
         if only and all(map(os.path.exists, stores)):
             continue
         if 'ready' in sys.argv and not all(map(os.path.exists, stores)):

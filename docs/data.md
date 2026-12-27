@@ -46,6 +46,11 @@ Each script begins with what it does. The ICGC offers its viewer for looking fre
 
 Call scripts from the root of the project. The order for a zone: `parcels.py`, `house_plates.py`, then describe, then `bundle_fronts.py` (part of `npm run dev`).
 
+For rule-based fronts, `python3 scripts/relief.py <x> <z> <radius> detect` caches both detections per wall in
+`local/relief/turn-<radians>/`, keyed by `views.TURN`. Older unmarked files are left untouched and ignored.
+After a turn change, run `detect` over the full intended area before `ready`. The latter uses only complete pairs
+for the current turn and replaces the whole relief index and sheets, even for a small area. Use `detect` alone for samples.
+
 ## Before you share
 `python3 scripts/check_open.py --all` looks at every file git would take: pictures outside the few allowed ones, archives, raw data, keys. It runs before each commit and in every pull request.
 A new open picture must be added to `PICTURES` there, with its source and licence in the table above.

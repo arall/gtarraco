@@ -1,0 +1,29 @@
+{
+ "wall":"c3330726CF5532G_0",
+ "note":"Workshop with a recessed four-leaf pale blue steel door, dusty eight-pane fanlight, crumbling brick parapet and black tags on a grey cement repair. The shaded foot of the door is approximate.",
+ "sections":[{
+  "x0":0,"x1":8.78,"top":4.52,"skin":{"m":"stucco_old","t":[195,175,151],"wear":0.25},
+  "bands":[
+   {"x0":5.24,"x1":8.34,"h0":0,"h1":4.3,"skin":{"m":"stucco_rough","t":[173,170,159],"wear":0.25}},
+   {"x0":0,"x1":8.78,"h0":4.31,"h1":4.52,"skin":{"m":"brick_thin","t":[169,133,114],"wear":0.35}},
+   {"x0":8.34,"x1":8.78,"h0":0,"h1":4.31,"skin":{"m":"brick_thin","t":[177,140,118]}}
+  ],
+  "trims":[{"type":"gable","x0":0,"x1":8.78,"h0":4.52,"h1":5.12,"style":"straight","points":[[0,4.99],[0.43,4.95],[0.58,4.8],[1.07,4.77],[1.08,4.61],[2,4.61],[2.72,4.93],[3.18,5.1],[8.78,5.1]],"coping":null,"skin":{"m":"brick_thin","t":[173,138,121],"wear":0.38}}],
+  "ground":[{"kind":"door","x0":2.5,"x1":5.24,"h0":0,"h1":3.77,"leaves":4,"style":"flush metal door with dark glass fanlight","fanlight":1.07,"depth":0.36,"skin":{"m":"metal_painted","t":[167,206,216],"wear":0.23}}],
+  "extras":[
+   {"type":"bar","line":[[2.53,3.23,-0.29],[5.21,3.23,-0.29]],"w":0.05,"d":0.05,"skin":{"m":"metal_painted","t":[148,137,121]}},
+   {"type":"bar","line":[[3.18,0,-0.29],[3.18,3.72,-0.29]],"xs":[3.18,3.87,4.55],"w":0.045,"d":0.05,"skin":{"m":"metal_painted","t":[138,151,149]}},
+   {"type":"bar","line":[[2.54,0.26,-0.31],[3.17,0.26,-0.31]],"xs":[2.54,3.2,3.89,4.57],"w":0.5,"d":0.04,"skin":{"m":"metal_painted","t":[62,62,61],"wear":0.2}},
+   {"type":"bar","line":[[2.54,0.53,-0.29],[5.2,0.53,-0.29]],"hs":[0.53,1.65,2.68],"w":0.065,"d":0.05,"skin":{"m":"metal_painted","t":[147,182,189]}},
+   {"type":"patch","x0":0,"x1":2.32,"h0":0,"h1":3.3,"points":[[0,0],[2.26,0],[2.16,0.68],[1.62,0.91],[1.5,1.58],[0.85,2.19],[0.45,2.3],[0,3.3]],"skin":{"m":"brick_thin","t":[178,130,104],"wear":0.32}},
+   {"type":"patch","x0":1.56,"x1":1.99,"h0":2.55,"h1":2.89,"skin":{"m":"brick_thin","t":[184,150,124]}},
+   {"type":"patch","x0":5.25,"x1":8.35,"h0":3.71,"h1":4.5,"skin":{"m":"brick_thin","t":[180,142,120]}},
+   {"type":"ac","style":"meter box","x0":0.1,"x1":0.56,"h0":1.64,"h1":1.98,"out":0.07},
+   {"type":"alarm","x0":2.2,"x1":2.43,"h0":2.7,"h1":3.05},
+   {"type":"graffiti","style":"tag","x0":5.52,"x1":8.23,"h0":0.38,"h1":1.05,"hs":[0.38,1.08,1.91],"ink":[32,30,31]},
+   {"type":"graffiti","style":"tag","x0":2.68,"x1":3.12,"h0":2.02,"h1":2.29,"xs":[2.68,3.95,4.65],"out":-0.26,"ink":[64,71,72]},
+   {"type":"cables","x0":0,"x1":8.78,"h0":4.03,"h1":4.39,"out":0.1},
+   {"type":"cables","style":"coil","x0":6.85,"x1":7.07,"h0":3.72,"h1":4.97,"out":0.14}
+  ]
+ }]
+}

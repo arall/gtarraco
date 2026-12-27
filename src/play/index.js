@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import './play.css';
 import { language, onLanguage, t } from '../i18n.js';
-import { Actor } from './cast.js';
+import { Actor, Living } from './cast.js';
 import { CLERK, room } from './rooms.js';
 import { State } from './state.js';
 import { Finisher } from '../finish.js';
@@ -85,7 +85,7 @@ async function begin({ renderer, scene, city, ground, blocks, me, keys }) {
   // ---------------------------------------------------------------- insides
   let sheen = null, finish = null, sized = ''; let show = null, near = null, count = 0, busy = false;
   const wait = (s) => new Promise((r) => setTimeout(r, s * 1000)), dim = (v, s = FADE) => { curtain.style.transition = `opacity ${s}s`; curtain.style.opacity = v; return wait(s); };
-  const actor = async (who) => (cast[who] ??= new Actor(who === 'clerk' ? CLERK : await get(`characters/${who}.json`)));
+  const actor = async (who) => { if (!cast[who]) { const sheet = who === 'clerk' ? CLERK : await get(`characters/${who}.json`); cast[who] = sheet.body && new URLSearchParams(location.search).get('people') === 'new' ? await Living.make(sheet) : new Actor(sheet); } return cast[who]; };
   async function enter(name, who) {
     busy = true; keys.clear(); me.v = 0; button.textContent = '';
     try {

@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { Walker } from '../street/walker.js';
+import { human } from '../street/human.js';
 
 const box = (w, h, d, x, y, z, m) => { const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); b.position.set(x, y, z); return b; };
 /** What one person alone wears, hung on a bone. Measures are those of the body at rest: y from the floor, z to the front. */
@@ -54,5 +55,15 @@ export class Actor {
     this.time += dt; this.walker.move(0, dt); this.walker.talk(says);
     const t = this.time, open = says ? Math.max(0, 0.35 + 0.45 * Math.sin(t * 17) * Math.sin(t * 6.1 + 1) + 0.3 * Math.sin(t * 11.3)) : 0;
     this.mouth.visible = open > 0.08; this.mouth.scale.set(0.013 - 0.003 * open, 0.0095 * open + 0.0005, 1);
+  }
+}
+
+/** The same with a real body, for those who have one: `body` of the character. */
+export class Living {
+  constructor(sheet, body) { this.sheet = sheet; this.walker = body; this.group = body.group; this.time = 0; this.group.traverse((o) => { if (o.isMesh) o.layers.enable(0); }); }
+  static async make(sheet) { return new Living(sheet, await human(sheet.body, { rhythm: sheet.look.rhythm, old: sheet.look.age > 60 ? 0.7 : 0 })); }
+  update(dt, says) {
+    const t = this.time += dt, w = this.walker; w.move(0, dt); w.talk(says); const syllable = Math.max(0, Math.sin(t * 15 + 2 * Math.sin(t * 3.7))), vowel = Math.sin(t * 5.3) + Math.sin(t * 8.9 + 1);
+    w.face(says ? { open: 0.6 * syllable, wide: 0.16 * Math.max(0, vowel) * syllable, round: 0.45 * Math.max(0, -vowel) * syllable, press: syllable < 0.05 ? 0.3 : 0, brows: 0.5 * Math.max(0, Math.sin(t * 1.3)) } : { smile: 0.12 }, dt);
   }
 }

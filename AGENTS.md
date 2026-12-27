@@ -35,6 +35,7 @@ default), Spanish and English: add every text to `src/i18n.js`, or `src/jokes.js
 | `src/facades.js` | the oldest system, photographs on walls; also loads the data of `local/` |
 | `src/paving.js` | real paving of the surveyed stretches; `src/ground.js` is the terrain elsewhere |
 | `src/street/`, `public/cars/`, `public/people/` | the player on foot, cars, people, and how often each is seen: `docs/street_life.md` |
+| `src/street/human.js`, `scripts/humans.py`, `public/people/humans/` | people with real bodies, on trial with `?people=new`: `docs/humans.md` |
 | `src/play/`, `public/missions/`, `public/characters/`, `scripts/voices.py` | missions, characters with a name, shops, money, insides: `docs/missions.md` |
 | `src/railway.js`, `src/catenary.js`, `src/landmarks/station.js`, `src/street/trains.js`, `rolling.js`, `timetable.js`, `scripts/railway.py`, `scripts/timetable.mjs` | tracks, bridges, masts and wires, the station, the trains, their shapes, their timetable: `docs/street_life.md` |
 | `src/trees.js`, `src/furniture.js`, `src/pieces.js`, `src/seu.js` | trees, street furniture, its models and which stands where, the porch of Pla de la Seu |

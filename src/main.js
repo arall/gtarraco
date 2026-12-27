@@ -247,6 +247,7 @@ const station = await only([-286, 36, 456, 718], async () => makeStation(railway
 const { under } = railwayPlan;   // the way under the tracks: who is in it has `me.low`
 scene.add(station); stationWalks(walks, railwayPlan, ground, BRIDGE);
 performance.mark('ride:actors');
+if (new URLSearchParams(location.search).get('people') === 'new') await (await import('./street/human.js')).loadPassers();
 const bike = new Bike(), cars = await loadCars(ground, blocks), crowd = new Crowd(ground, blocks, wardrobe, walks);
 // ?notraffic leaves the moving cars out.
 const traffic = location.search.includes('notraffic') ? null : new Traffic(ground, cars, roads);

@@ -14,11 +14,28 @@ lens = {w['wall']: w['len'] for h in plates for w in h['walls']}
 zones = {w['wall']: h.get('zone') for h in plates for w in h['walls']}
 places = {w['wall']: h['at'] for h in plates for w in h['walls']}
 buildings = json.load(open('local/city.json'))['buildings']
+# Plan corrections can move corners after the plates were made.
+for building in buildings:
+    if building.get('gone') or not building['id'].startswith('c'):
+        continue
+    ring = building['r'][0]
+    for i in range(0, len(ring), 2):
+        wall = f"{building['id']}_{i // 2}"
+        if wall in lens:
+            j = (i + 2) % len(ring)
+            lens[wall] = math.dist(ring[i:i + 2], ring[j:j + 2])
+
+
 def old_piece(name):
     """The name the game has for a wall of an old piece; notes its length and place."""
     k, e = (int(v) for v in re.fullmatch(r'c_(\d+)_0_(\d+)', name).groups())
     p, wall = buildings[k]['r'][0], f'{k}_0_{e}'
     if not buildings[k].get('gone') and buildings[k]['id'][0] != 'c':
+        # The game keeps the original edge key even when parcels change the ring.
+        if 'was' in buildings[k]:
+            e = next((i for i, cut in enumerate(buildings[k]['was']) if cut[0] == e), None)
+            if e is None:
+                return wall
         j = (e + 1) % (len(p) // 2)
         lens[wall], zones[wall], places[wall] = math.dist(p[2 * e:2 * e + 2], p[2 * j:2 * j + 2]), None, [(p[2 * e] + p[2 * j]) / 2, (p[2 * e + 1] + p[2 * j + 1]) / 2]
     return wall

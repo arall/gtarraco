@@ -658,6 +658,9 @@ function bay(f, b, e) {
   lid(f, b, L, top + 0.05, s, 1);
 }
 
+// Dense etched glass hides the background. Keep the frame finish independent.
+const railGlass = r => ({ m: 'plain', t: r.frosted || [150, 172, 172] });
+
 /** From afar, a balcony or bay of free plan. */
 function sketchPlan(f, b, e) {
   const t = b.slab?.thick || 0.15, L = e.line, r = b.rail || {}, k = skin(r.skin, 'metal_painted', [38, 38, 40]), top = b.h + (r.h || 1), side_ = (h0, h1, s) => sweep(f, L, [[0, h1], [0, h0]], s, { at: flat });
@@ -667,7 +670,7 @@ function sketchPlan(f, b, e) {
     sweep(f, shift(L, 0.01), [[0, b.closed.h1 - 0.2], [0, b.h + (r.h || 0.9)]], DARK, { at: flat });
     return;
   }
-  if (['solid', 'glass', 'mixed'].includes(r.type)) { side_(b.h, top, r.type === 'glass' ? { m: 'plain', t: [150, 172, 172] } : k); return; }
+  if (['solid', 'glass', 'mixed'].includes(r.type)) { side_(b.h, top, r.type === 'glass' ? railGlass(r) : k); return; }
   side_(top - 0.05, top, k); side_(b.h + 0.06, b.h + 0.1, k);
   if (r.style === 'mesh') { screen(f, L, b.h + 0.1, top - 0.05, meshSkin(r, k)); return; }
   for (const run of runs(L)) { const n = Math.max(1, Math.round(run.long / 0.35)); for (let i = 0; i < n; i++) { const g = spot(f, run, (i + 0.5) * run.long / n); g.quad([-0.011, b.h, 0], [0.011, b.h, 0], [0.011, top, 0], [-0.011, top, 0], k, [0, 0, 1]); } }
@@ -684,7 +687,7 @@ function sketch(f, b, e) {
     return;
   }
   if (b.flowers > 0) { const m = (x0 + x1) / 2, w = (x1 - x0) * 0.42 * Math.min(1, b.flowers + 0.2); f.box(m - w, m + w, top - 0.2, top + 0.14, O, O + 0.16, { m: 'plain', t: GREENS[1] }); }
-  if (['solid', 'glass', 'mixed'].includes(r.type)) { const m = r.type === 'mixed' ? h + (r.h || 1) * 0.55 : top; f.box(x0, x1, h, m, e.o, O - 0.02, r.type === 'glass' ? { m: 'plain', t: [150, 172, 172] } : k, 'b'); if (r.type !== 'mixed') return; }
+  if (['solid', 'glass', 'mixed'].includes(r.type)) { const m = r.type === 'mixed' ? h + (r.h || 1) * 0.55 : top; f.box(x0, x1, h, m, e.o, O - 0.02, r.type === 'glass' ? railGlass(r) : k, 'b'); if (r.type !== 'mixed') return; }
   const at = O - 0.04, n = clamp(Math.round((x1 - x0) / 0.3), 3, 14), w = r.type === 'balustrade' ? 0.1 : 0.022;
   f.box(x0, x1, top - 0.05, top, e.o, at, k, 'tb'); f.quad([x0, h + 0.06, at], [x1, h + 0.06, at], [x1, h + 0.1, at], [x0, h + 0.1, at], k, [0, 0, 1]);
   if (r.style === 'mesh') { screen(f, [[x1, e.o], [x1, at], [x0, at], [x0, e.o]], h + 0.1, top - 0.05, meshSkin(r, k)); return; }
@@ -828,11 +831,13 @@ function rail(f, b, e) {
   const style = r.style || 'plain', belly = style === 'belly' && type === 'iron', reach = Math.max(...e.line.map((p) => Math.abs(p[1] - e.line[0][1]))),   // never moved in by as much as the balcony is deep: its sides would have no length
     L = shift(e.line, -Math.min(belly ? 0.15 : 0.045, reach > 0.001 ? reach * 0.6 : 1)), all = runs(L), long = all.reduce((l, q) => l + q.long, 0);
   const corners = (w, knob) => all.slice(1).forEach(({ line: [p] }) => { bar(f, p[0], h, top + (knob ? 0.03 : 0), p[1], w, s, true); if (knob) ball(f, p[0], top + 0.055, p[1], 0.032, s); });
-  if (type === 'glass') {   // clear screens between posts
+  if (type === 'glass') {
     along(L, top - 0.035, top, 0.05);
+    if (r.frosted) sweep(f, L, [[0, top - 0.05], [0, h + 0.07]], railGlass(r), { at: flat });
     for (const run of all) {
       const n = Math.max(1, Math.round(run.long / 1.1)), l = run.line;
       if (l.length === 2) for (let i = 1; i < n; i++) bar(spot(f, run, i * run.long / n), 0, h, top - 0.03, 0, 0.035, s, true);
+      if (r.frosted) continue;
       for (let i = 0; i + 1 < l.length; i++) f.clear([l[i][0], h + 0.07, l[i][1]], [l[i + 1][0], h + 0.07, l[i + 1][1]], [l[i + 1][0], top - 0.05, l[i + 1][1]], [l[i][0], top - 0.05, l[i][1]], [186, 214, 210]);
     }
     corners(0.04); return;

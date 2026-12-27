@@ -69,6 +69,7 @@ Balcony = `{"x0","x1","h", "out": 0.6, "shape": "straight|rounded|bowed", "plan"
           // head: such a band under the handrail; cast: cast iron, broad and dense (best with turned or plain and a foot of 0.25-0.35), wrought iron when left out
           // turned: slim iron balusters; outcurl: rods curling outward at the top; lozenge: crossed rods; wrought: great rings and scrolls over the whole height; a balustrade takes plain (turned) or square (with solid end piers)
           // mesh: wire mesh one sees through, in frames between posts in pairs; optional `"mesh": Skin` (the wire, else a darker rail) and `"posts": [x, ...]` (the pairs along the front)
+          // type "glass": optional "frosted": [174, 194, 183] gives opaque etched panes at every distance. The skin colours the frame.
           // type "solid": optional curl in metres projects the foot outwards, up to a quarter of the rail height.
           // type "solid", style "square_perforated": folded sheet with square holes (39 mm on a 72 mm grid), narrow top and bottom rails and corner posts. Use a metal skin. Solid from afar.
  "closed": null or {"h1", "frame": Skin},        // glazed-in gallery (tribuna)

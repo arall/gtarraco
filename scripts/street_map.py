@@ -17,7 +17,16 @@ import os
 
 STEP, SIDE, TWIN, CELL = 2.0, 25.0, 16.0, 25.0
 PAVINGS = json.load(open('src/pavings.json')) + ['balco', 'ferrers', 'prim']
-LANDMARKS = {'r20270010', 'c3836911CF5533F', 'c3833903CF5533D'}   # the cathedral, and houses kept as models (`leave` in plan_fixes.json)
+# Buildings with a model of their own instead of a description. Keep in step with `skip` in src/landmarks/*.js.
+LANDMARKS = {
+    'r20270010', 'c3836911CF5533F', 'c3833903CF5533D',   # the cathedral, and houses kept as models (`leave` in plan_fixes.json)
+    'r1273385',                                          # bullring
+    '82443000', '82443001', '77502863',                  # bus station, railway station
+    '85278365', '85489023',                              # port museum, Quinta de Sant Rafael
+    '81508985', '81508986', '81508988', '81508989', '81508990', '81508992', '177515891', '177515892',   # URV campus
+    *(f'85707695_{i}' for i in range(7, 14)),            # school beside the amphitheatre
+}
+PIECES = ('274282056_', '177322289_', '83100031_')       # amphitheatre, Camp de Mart theatre, central market: all their pieces
 
 
 def inside(x, z, ring):
@@ -51,7 +60,7 @@ def main():
         if b.get('gone') or b.get('yard'):
             continue
         r = b['r'][0]
-        k, ok = len(houses), b['id'] in approved or b['id'] in LANDMARKS
+        k, ok = len(houses), b['id'] in approved or b['id'] in LANDMARKS or b['id'].startswith(PIECES)
         houses.append((r, ok))
         for i in range(math.floor(min(r[::2]) / CELL), math.floor(max(r[::2]) / CELL) + 1):
             for j in range(math.floor(min(r[1::2]) / CELL), math.floor(max(r[1::2]) / CELL) + 1):

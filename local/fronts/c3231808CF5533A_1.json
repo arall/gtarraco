@@ -1,0 +1,67 @@
+{
+ "wall": "c3231808CF5533A_1",
+ "note": "The foreground wall obscures the return. Terrace depth and continuation of the balustrade are inferred from the street corner.",
+ "sections": [
+  {
+   "x0": 0,
+   "x1": 13.41,
+   "top": 2.85,
+   "skin": {
+    "m": "stucco_old",
+    "t": [
+     218,
+     213,
+     199
+    ]
+   },
+   "low": -2.2,
+   "trims": [
+    {
+     "x0": 0,
+     "x1": 13.41,
+     "h0": 2.69,
+     "h1": 2.85,
+     "type": "cornice",
+     "out": 0.15,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       224,
+       211,
+       190
+      ]
+     },
+     "style": "moulded"
+    },
+    {
+     "x0": 0,
+     "x1": 13.41,
+     "h0": 2.85,
+     "h1": 3.75,
+     "type": "balustrade",
+     "out": 0.04,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       224,
+       211,
+       190
+      ]
+     }
+    }
+   ],
+   "windows": [],
+   "balconies": [],
+   "ground": [],
+   "extras": [
+    {
+     "x0": 0,
+     "x1": 13.41,
+     "h0": 2.61,
+     "h1": 2.76,
+     "type": "cables"
+    }
+   ]
+  }
+ ]
+}

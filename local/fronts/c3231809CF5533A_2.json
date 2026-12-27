@@ -1,0 +1,19 @@
+{
+ "wall": "c3231809CF5533A_2",
+ "note": "Three narrow lights beside exposed grey pipework in the rear light well. The opposite return hides the right side and the neighbour hides the lower wall; both are assumed plain.",
+ "sections": [{
+  "x0": 0, "x1": 1.61, "top": 15.15,
+  "skin": {"m":"stucco_old","t":[196,194,189],"wear":0.24},
+  "trims": [{"type":"string","x0":0,"x1":1.61,"h0":15.09,"h1":15.15,"out":0.04,"skin":{"m":"concrete","t":[164,158,151]}}],
+  "windows": [
+   {"x0":0.23,"x1":0.62,"h0":7.34,"h1":8.62,"depth":0.12,"glass":"dark","frame":{"leaves":1,"transom":0.37,"skin":{"m":"metal_painted","t":[213,211,204]}},"sill":{"out":0.04,"skin":{"m":"tile_ceramic","t":[144,90,70]}}},
+   {"x0":0.12,"x1":0.62,"h0":10.56,"h1":11.71,"depth":0.12,"glass":"dark","frame":{"leaves":1,"transom":0.56,"skin":{"m":"metal_painted","t":[213,211,204]}},"sill":{"out":0.04,"skin":{"m":"tile_ceramic","t":[144,90,70]}}},
+   {"x0":0.27,"x1":0.62,"h0":13.83,"h1":14.59,"depth":0.12,"glass":"dark","frame":{"leaves":1,"skin":{"m":"metal_painted","t":[213,211,204]}},"sill":{"out":0.04,"skin":{"m":"tile_ceramic","t":[144,90,70]}}}
+  ],
+  "extras": [
+   {"type":"downpipe","x0":0.015,"x1":0.095,"h0":0,"h1":12.19,"skin":{"m":"metal_painted","t":[118,121,122]}},
+   {"type":"bar","style":"round","line":[[0.055,9.12,0.08],[0.18,9.31,0.08],[0.74,9.49,0.08]],"w":0.08,"skin":{"m":"metal_painted","t":[118,121,122]}},
+   {"type":"bar","style":"round","line":[[0.055,11.92,0.08],[0.3,12.04,0.08],[0.63,12.36,0.08]],"w":0.08,"skin":{"m":"metal_painted","t":[118,121,122]}}
+  ]
+ }]
+}

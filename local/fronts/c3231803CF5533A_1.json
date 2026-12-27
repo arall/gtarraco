@@ -1,0 +1,108 @@
+{
+  "wall": "c3231803CF5533A_1",
+  "note": "Short straight link on the corrected street alignment between the shutter and the blocked arch, with continuous cornice and plinth.",
+  "sections": [
+    {
+      "x0": 0,
+      "x1": 0.84,
+      "top": 4.86,
+      "skin": {
+        "m": "stucco_rough",
+        "t": [
+          214,
+          204,
+          187
+        ],
+        "wear": 0.17
+      },
+      "bands": [
+        {
+          "x0": 0.55,
+          "x1": 0.84,
+          "h0": -0.3,
+          "h1": 1.06,
+          "out": 0.023,
+          "skin": {
+            "m": "stucco_smooth",
+            "t": [
+              219,
+              209,
+              193
+            ]
+          }
+        },
+        {
+          "x0": 0,
+          "x1": 0.55,
+          "h0": -0.3,
+          "h1": 4.07,
+          "out": 0.023,
+          "skin": {
+            "m": "stucco_smooth",
+            "t": [
+              219,
+              209,
+              193
+            ]
+          }
+        }
+      ],
+      "trims": [
+        {
+          "x0": 0,
+          "x1": 0.84,
+          "h0": 4.58,
+          "h1": 4.86,
+          "type": "cornice",
+          "style": "moulded",
+          "skin": {
+            "m": "stucco_old",
+            "t": [
+              214,
+              204,
+              187
+            ],
+            "wear": 0.24
+          },
+          "out": 0.13
+        }
+      ],
+      "windows": [],
+      "balconies": [],
+      "ground": [],
+      "extras": [
+        {
+          "x0": 0,
+          "x1": 0.84,
+          "h0": 4.45,
+          "h1": 4.55,
+          "type": "cables"
+        },
+        {
+          "type": "ac",
+          "style": "plain",
+          "x0": 0.21,
+          "x1": 0.44,
+          "h0": 2.96,
+          "h1": 3.23,
+          "skin": {
+            "m": "stucco_rough",
+            "t": [
+              214,
+              204,
+              187
+            ],
+            "wear": 0.17
+          }
+        },
+        {
+          "type": "cables",
+          "x0": 0.48,
+          "x1": 0.57,
+          "h0": 2.93,
+          "h1": 4.45
+        }
+      ]
+    }
+  ]
+}

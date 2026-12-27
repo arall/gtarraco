@@ -1,0 +1,153 @@
+{
+  "wall": "c3231513CF5533A_0",
+  "note": "Rear tiled eaves and narrow high windows over a cream service door. The neighbouring building obscures the left edge and the bottom window.",
+  "sections": [
+    {
+      "x0": 0,
+      "x1": 4.63,
+      "top": 15.6,
+      "skin": {
+        "m": "stucco_old",
+        "t": [
+          219,
+          204,
+          173
+        ],
+        "wear": 0.21
+      },
+      "windows": [
+        {
+          "x0": 2.1,
+          "x1": 3.1,
+          "h0": 4.42,
+          "h1": 4.92,
+          "depth": 0.32,
+          "frame": {
+            "skin": {
+              "m": "wood_varnished",
+              "t": [
+                82,
+                57,
+                42
+              ]
+            },
+            "leaves": 2
+          },
+          "glass": "dark"
+        },
+        {
+          "x0": 2.1,
+          "x1": 3.1,
+          "h0": 7.06,
+          "h1": 8.6,
+          "depth": 0.32,
+          "frame": {
+            "skin": {
+              "m": "wood_varnished",
+              "t": [
+                82,
+                57,
+                42
+              ]
+            },
+            "leaves": 2
+          },
+          "glass": "dark"
+        },
+        {
+          "x0": 2.32,
+          "x1": 3.32,
+          "h0": 10.33,
+          "h1": 11.82,
+          "depth": 0.32,
+          "frame": {
+            "skin": {
+              "m": "wood_varnished",
+              "t": [
+                82,
+                57,
+                42
+              ]
+            },
+            "leaves": 2
+          },
+          "glass": "dark"
+        },
+        {
+          "x0": 2.33,
+          "x1": 3.33,
+          "h0": 13.43,
+          "h1": 14.8,
+          "depth": 0.32,
+          "frame": {
+            "skin": {
+              "m": "metal_painted",
+              "t": [
+                228,
+                225,
+                211
+              ]
+            },
+            "leaves": 2
+          },
+          "glass": "dark"
+        }
+      ],
+      "ground": [
+        {
+          "x0": 2.42,
+          "x1": 3.49,
+          "h0": 0,
+          "h1": 2.29,
+          "kind": "door",
+          "head": "segment",
+          "rise": 0.13,
+          "skin": {
+            "m": "metal_painted",
+            "t": [
+              228,
+              225,
+              211
+            ]
+          },
+          "style": "flush",
+          "depth": 0.25
+        }
+      ],
+      "trims": [
+        {
+          "x0": 0,
+          "x1": 4.63,
+          "h0": 15.38,
+          "h1": 15.6,
+          "type": "cornice",
+          "style": "eaves_tile",
+          "skin": {
+            "m": "roof_tile",
+            "t": [
+              172,
+              113,
+              81
+            ]
+          }
+        }
+      ],
+      "extras": [
+        {
+          "x0": 0,
+          "x1": 4.63,
+          "h0": 3.88,
+          "h1": 4.6,
+          "type": "cable"
+        },
+        {
+          "x0": 4.36,
+          "x1": 4.46,
+          "h0": 3.86,
+          "h1": 13.62,
+          "type": "cable"
+        }
+      ]
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 {
  "wall": "c3032707CF5533A_8",
- "note": "Ochre with brick jambs and red planter boxes above the left entrance.",
+ "note": "Pale cream with brick jambs and red planter boxes above the left entrance.",
  "sections": [
   {
    "x0": 0,
@@ -8,9 +8,9 @@
    "top": 15.21,
    "skin": {
     "t": [
-     235,
-     215,
-     175
+     224,
+     210,
+     189
     ],
     "m": "stucco_rough"
    },
@@ -386,8 +386,20 @@
      "x1": 1.795,
      "h0": 3.1199999999999997,
      "h1": 3.296,
-     "type": "house_number",
-     "text": "31"
+     "type": "sign",
+     "text": "31",
+     "board": [
+      42,
+      43,
+      59
+     ],
+     "ink": [
+      244,
+      242,
+      231
+     ],
+     "font": "serif",
+     "out": 0.022
     },
     {
      "x0": 1.11,
@@ -522,19 +534,12 @@
      "d": 0.235
     },
     {
-     "type": "bar",
-     "line": [
-      [
-       5.23,
-       8.12,
-       0.77
-      ],
-      [
-       5.87,
-       8.12,
-       0.77
-      ]
-     ],
+     "type": "planter",
+     "x0": 5.23,
+     "x1": 5.87,
+     "h0": 8.025,
+     "h1": 8.52,
+     "out": 0.885,
      "skin": {
       "m": "tile_ceramic",
       "t": [
@@ -542,9 +547,7 @@
        72,
        57
       ]
-     },
-     "w": 0.185,
-     "d": 0.235
+     }
     },
     {
      "type": "bar",
@@ -570,6 +573,23 @@
      },
      "w": 0.185,
      "d": 0.235
+    },
+    {
+     "type": "flag",
+     "style": "hung",
+     "x0": 2.22,
+     "x1": 2.94,
+     "h0": 7.56,
+     "h1": 8.15,
+     "out": 0.71,
+     "skin": {
+      "m": "fabric",
+      "t": [
+       232,
+       226,
+       210
+      ]
+     }
     }
    ],
    "trims": [
@@ -598,9 +618,9 @@
      "type": "gable",
      "skin": {
       "t": [
-       235,
-       215,
-       175
+       224,
+       210,
+       189
       ],
       "m": "stucco_rough"
      },
@@ -639,9 +659,9 @@
      "type": "gable",
      "skin": {
       "t": [
-       235,
-       215,
-       175
+       224,
+       210,
+       189
       ],
       "m": "stucco_rough"
      },
@@ -773,12 +793,13 @@
      "h0": 0.63,
      "h1": 0.98,
      "skin": {
-      "m": "ashlar_rough",
+      "m": "ashlar",
       "t": [
-       189,
-       158,
-       125
-      ]
+       205,
+       177,
+       150
+      ],
+      "wear": 0.14
      },
      "out": 0.016
     }
@@ -791,12 +812,12 @@
      "out": 0.67,
      "slab": {
       "skin": {
+       "m": "stucco_smooth",
        "t": [
-        235,
-        215,
-        175
-       ],
-       "m": "stucco_rough"
+        234,
+        231,
+        224
+       ]
       },
       "thick": 0.19,
       "style": "plain"
@@ -823,12 +844,12 @@
      "out": 0.67,
      "slab": {
       "skin": {
+       "m": "stucco_smooth",
        "t": [
-        235,
-        215,
-        175
-       ],
-       "m": "stucco_rough"
+        234,
+        231,
+        224
+       ]
       },
       "thick": 0.19,
       "style": "plain"
@@ -855,12 +876,12 @@
      "out": 0.67,
      "slab": {
       "skin": {
+       "m": "stucco_smooth",
        "t": [
-        235,
-        215,
-        175
-       ],
-       "m": "stucco_rough"
+        234,
+        231,
+        224
+       ]
       },
       "thick": 0.19,
       "style": "plain"
@@ -884,12 +905,13 @@
    "base": {
     "top": 0.63,
     "skin": {
-     "m": "ashlar_rough",
+     "m": "ashlar",
      "t": [
-      189,
-      158,
-      125
-     ]
+      205,
+      177,
+      150
+     ],
+     "wear": 0.14
     }
    }
   }

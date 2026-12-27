@@ -1,6 +1,6 @@
 {
  "wall": "c3032704CF5533A_1",
- "note": "Trasquilón corner, rusticated base and arched end lights; first balcony enclosed, upper floor partly hidden by awning.",
+ "note": "Trasquilón corner, grey-beige rubble base and arched end lights; first balcony enclosed, upper floor partly hidden by awning.",
  "sections": [
   {
    "x0": 0,
@@ -535,7 +535,15 @@
      "h1": 3.34,
      "type": "house_number",
      "text": "7",
-     "out": 0.2
+     "out": 0.2,
+     "skin": {
+      "m": "panel",
+      "t": [
+       36,
+       39,
+       62
+      ]
+     }
     },
     {
      "x0": 1.72,
@@ -607,6 +615,26 @@
      "board": null,
      "out": 0.014,
      "from": 0.114
+    },
+    {
+     "type": "sign",
+     "x0": 9.22,
+     "x1": 10.18,
+     "h0": 0.12,
+     "h1": 2.18,
+     "board": [
+      42,
+      42,
+      51
+     ],
+     "ink": [
+      231,
+      229,
+      224
+     ],
+     "text": "Tras | quil | ón",
+     "font": "script",
+     "out": 0.08
     }
    ],
    "trims": [
@@ -897,11 +925,14 @@
    "base": {
     "top": 2.77,
     "skin": {
-     "m": "ashlar_rough",
+     "m": "rubble",
+     "size": "small",
+     "shape": "rough",
+     "wear": 0.03,
      "t": [
-      201,
-      185,
-      167
+      206,
+      199,
+      184
      ]
     }
    }

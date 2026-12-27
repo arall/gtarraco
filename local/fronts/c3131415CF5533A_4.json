@@ -1,6 +1,6 @@
 {
   "wall": "c3131415CF5533A_4",
-  "note": "Continuous twin-door balconies under broad timber eaves. Slate bands, folding grille and blue door. Upper shutters partly obscured. Catastro only: positions, depths, colours and roof type estimated from oblique photo, height from survey. Red and yellow striped cloth at right approximated flat; folds and free end uncertain.",
+  "note": "Twin balcony doors, glazed timber entrance, second timber door and dark louvres. Opening dimensions estimated from oblique street views; upper shutters and roof uncertain.",
   "sections": [
     {
       "x0": 0,
@@ -17,7 +17,7 @@
       "trims": [
         {
           "x0": 0,
-          "x1": 7.61,
+          "x1": 0.91,
           "h0": 0.98,
           "h1": 1.14,
           "type": "string",
@@ -47,6 +47,22 @@
           },
           "out": 0.88,
           "style": "eaves_wood"
+        },
+        {
+          "x0": 2.17,
+          "x1": 4.25,
+          "h0": 0.98,
+          "h1": 1.14,
+          "type": "string",
+          "skin": {
+            "m": "ashlar",
+            "t": [
+              192,
+              173,
+              149
+            ]
+          },
+          "out": 0.09
         }
       ],
       "bands": [
@@ -366,6 +382,34 @@
             }
           },
           "sill": null
+        },
+        {
+          "x0": 5.62,
+          "x1": 6.94,
+          "h0": 1.86,
+          "h1": 3.64,
+          "frame": {
+            "leaves": 2,
+            "skin": {
+              "m": "wood_varnished",
+              "t": [
+                132,
+                83,
+                62
+              ]
+            }
+          },
+          "blind": {
+            "type": "louvre_closed",
+            "skin": {
+              "m": "wood_painted",
+              "t": [
+                66,
+                52,
+                45
+              ]
+            }
+          }
         }
       ],
       "balconies": [
@@ -496,38 +540,43 @@
       ],
       "ground": [
         {
+          "kind": "glazing",
           "x0": 0.91,
           "x1": 2.17,
           "h0": 0,
           "h1": 3.64,
-          "kind": "door",
           "skin": {
-            "m": "metal_painted",
+            "m": "wood_varnished",
             "t": [
-              29,
-              65,
-              123
+              92,
+              55,
+              42
             ]
           },
-          "style": "flush letter slot",
-          "fanlight": 0.86
+          "grid": {
+            "cols": 1,
+            "rows": 1
+          },
+          "panel": 1.78,
+          "transom": 3.05,
+          "inside": "dark"
         },
         {
-          "x0": 3.88,
-          "x1": 6.94,
+          "kind": "door",
+          "x0": 4.25,
+          "x1": 5.34,
           "h0": 0,
-          "h1": 3.79,
-          "kind": "gate",
+          "h1": 3.64,
+          "style": "flush",
+          "fanlight": 0.54,
           "skin": {
-            "m": "metal_painted",
+            "m": "wood_varnished",
             "t": [
-              54,
-              49,
-              47
+              132,
+              83,
+              62
             ]
-          },
-          "style": "folding scissor grille",
-          "inside": "dark"
+          }
         }
       ],
       "extras": [
@@ -547,40 +596,6 @@
           }
         },
         {
-          "x0": 1.14,
-          "x1": 7.09,
-          "h0": 4.4399999999999995,
-          "h1": 5.33,
-          "type": "net",
-          "out": 0.76,
-          "skin": {
-            "m": "fabric",
-            "t": [
-              152,
-              125,
-              101
-            ]
-          },
-          "style": "thin"
-        },
-        {
-          "x0": 1.14,
-          "x1": 7.09,
-          "h0": 7.819999999999999,
-          "h1": 8.709999999999999,
-          "type": "net",
-          "out": 0.76,
-          "skin": {
-            "m": "fabric",
-            "t": [
-              152,
-              125,
-              101
-            ]
-          },
-          "style": "thin"
-        },
-        {
           "x0": 3.32,
           "x1": 3.51,
           "h0": 3.36,
@@ -589,31 +604,166 @@
           "text": "19"
         },
         {
-          "x0": 1.33,
-          "x1": 2.02,
-          "h0": 11.15,
-          "h1": 12.11,
-          "type": "flag",
-          "out": 0.82,
-          "style": "estelada hung"
+          "type": "bar",
+          "line": [
+            [
+              0.46,
+              4.04,
+              0
+            ],
+            [
+              0.46,
+              4.04,
+              0.64
+            ]
+          ],
+          "w": 0.07,
+          "d": 0.07,
+          "skin": {
+            "m": "metal_painted",
+            "t": [
+              52,
+              93,
+              89
+            ]
+          }
         },
         {
-          "x0": 1.27,
-          "x1": 1.99,
-          "h0": 14.49,
-          "h1": 15.45,
-          "type": "flag",
-          "out": 0.82,
-          "style": "senyera hung"
+          "type": "bar",
+          "line": [
+            [
+              0.46,
+              4.04,
+              0.64
+            ],
+            [
+              0.46,
+              4.65,
+              0.34
+            ],
+            [
+              0.46,
+              4.65,
+              0.94
+            ],
+            [
+              0.46,
+              4.04,
+              0.64
+            ]
+          ],
+          "w": 0.04,
+          "d": 0.04,
+          "skin": {
+            "m": "metal_painted",
+            "t": [
+              52,
+              93,
+              89
+            ]
+          }
         },
         {
-          "x0": 5.49,
-          "x1": 7.18,
-          "h0": 7.79,
+          "type": "turned",
+          "x": 0.46,
+          "out": 0.64,
+          "rows": [
+            [
+              0.21,
+              4.52
+            ],
+            [
+              0.27,
+              4.64
+            ]
+          ],
+          "skin": {
+            "m": "plain",
+            "t": [
+              217,
+              220,
+              209
+            ]
+          }
+        },
+        {
+          "type": "turned",
+          "x": 0.46,
+          "out": 0.64,
+          "rows": [
+            [
+              0.32,
+              4.63
+            ],
+            [
+              0.32,
+              4.69
+            ],
+            [
+              0.24,
+              4.8100000000000005
+            ],
+            [
+              0.13,
+              4.87
+            ],
+            [
+              0.01,
+              4.89
+            ]
+          ],
+          "skin": {
+            "m": "metal_painted",
+            "t": [
+              76,
+              129,
+              122
+            ]
+          }
+        },
+        {
+          "type": "bar",
+          "line": [
+            [
+              0.14,
+              7.12,
+              0
+            ],
+            [
+              0.14,
+              7.12,
+              1.32
+            ],
+            [
+              0.14,
+              7.91,
+              1.32
+            ],
+            [
+              0.14,
+              7.91,
+              0
+            ]
+          ],
+          "w": 0.085,
+          "d": 0.085,
+          "skin": {
+            "m": "metal_painted",
+            "t": [
+              54,
+              44,
+              39
+            ]
+          }
+        },
+        {
+          "type": "flag",
+          "style": "estelada hung",
+          "x0": 5.35,
+          "x1": 6.32,
+          "h0": 7.8,
           "h1": 8.72,
-          "type": "flag",
-          "out": 0.88,
-          "style": "senyera lying hung"
+          "out": 0.82
         }
       ],
       "base": {

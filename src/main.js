@@ -10,6 +10,7 @@ import { makeTrees } from './trees.js';
 import { makePaving } from './paving.js';
 import pavingNames from './pavings.json';
 import { makeMonuments, tidySquares } from './landmarks/monuments.js';
+import { makeLandmarks } from './landmarks.js';
 import { beginCathedral, levelSteps, makeCathedral } from './landmarks/cathedral.js';
 import { makeFont } from './landmarks/font.js';
 import { makeCoques } from './landmarks/coques.js';
@@ -149,7 +150,9 @@ surveys.push(balcoPlan, palmeresPlan, ferrersPlan, primPlan);
 levelSteps(ground, surveys, things, city);
 const laid = zone ? surveys.filter((d) => { const rim = d.outline.flatMap((p) => p[0]), [xs, zs] = [0, 1].map((i) => rim.map((p) => p[i])); return zone.meets(Math.min(...xs), Math.max(...xs), Math.min(...zs), Math.max(...zs)); }) : surveys;
 const paving = await makePaving(laid, ground, [...(porchFloors(photos?.relief?.fronts, city, ground) ?? []), ...palmeresPlan.site.cuts]);
-city.trees = paving.userData.plant(city.trees).filter(([x, z]) => !zone || zone.holds(x, z));
+// Two tree detections fall on the west steps of Sant Pere.
+city.trees = paving.userData.plant(city.trees).filter(([x, z]) =>
+  (!zone || zone.holds(x, z)) && !(x === -1195.5 && (z === 772.5 || z === 777.5)));
 const allThings = tidySquares(city, things).filter(([, x, z]) => !zone || zone.holds(x, z));
 const terrain = makeTerrain(ground, orto, mask, soil, soilBumps, yards);
 digCircus(terrain, ground, circusGround);
@@ -157,6 +160,8 @@ await loading('trees');
 const trees = makeTrees(city, ground, mask);
 trees.name = 'trees';
 const skip = new Set([CATHEDRAL, STATION]);
+const citySites = makeLandmarks(city, ground, blocks, skip, zone);
+scene.add(citySites);
 for (const b of city.buildings) if (own(b.id)) skip.add(b.id);
 await loading('houses');
 ground.plain = true;   // the houses by the great steps were measured from the old ground
@@ -693,7 +698,7 @@ function frame(dt) {
 /** What the ride costs, and to whom: src/debug.js, fetched when first asked for. */
 let debug = null, debugAsked = null;
 function debugging(act) {
-  const landmarks = [scene.getObjectByName('porch'), amphitheatre, circus, cathedral, balco, palmeres, ferrers, oldWalls, font, august, unio, prim, santJoan, monuments], updates = (kind, ...list) => list.map((o) => [o?.userData, 'update', kind]);
+  const landmarks = [citySites, scene.getObjectByName('porch'), amphitheatre, circus, cathedral, balco, palmeres, ferrers, oldWalls, font, august, unio, prim, santJoan, monuments], updates = (kind, ...list) => list.map((o) => [o?.userData, 'update', kind]);
   debugAsked ??= import('./debug.js').then(({ Debug }) => {
     debug = new Debug({ renderer, scene, camera, light, relief, finisher, sight, shade, me,
       roots: [[buildings, 'houses'], [yardWalls, 'houses'], [photos?.group, 'houses'], [relief?.group, 'fronts'], ...landmarks.map((o) => [o, 'landmarks']), [trees, 'trees'], [furniture, 'furniture'], [signals.group, 'furniture'],

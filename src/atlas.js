@@ -2,6 +2,9 @@ import { t, onLanguage } from './i18n.js';
 import './atlas.css';
 
 export const sites = [
+  [-754,-308,'Plaça Imperial Tàrraco'], [-848,-216,'Estació d’Autobusos'], [-771,211,'Tàrraco Arena Plaça'],
+  [-1073,-175,'Quinta de Sant Rafael'], [-375,-684,'Campus Catalunya URV'], [-1194,775,'Sant Pere del Serrallo'],
+  [-781,804,'Port Tarraco'], [-802,685,'Moll de Costa'],
   [292,-250,'Catedral de Tarragona'], [364,218,'Amfiteatre'], [-534,-168,'Monument als Castellers'],
   [169,311,'Balcó del Mediterrani'], [-460,51,'Mercat Central'], [300,0,'Torre del Pretori'],
   [88,-58,'Plaça de la Font'], [-110,540,'Estació de Tarragona'], [140,-410,'Camp de Mart'],

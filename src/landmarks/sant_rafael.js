@@ -1,0 +1,78 @@
+import * as THREE from 'three';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+
+export const skip = ['85489023'];
+
+// Quinta de Sant Rafael. Local +z points towards the projecting entrance.
+export function makeSite(city, ground) {
+  const site = new THREE.Group(), parts = [];
+  site.position.set(-1073.4, 13, -175);
+  site.rotation.y = .516;
+  const plaster = 0xd8bc93, trim = 0xeee0c4, stone = 0xa98e73, iron = 0x343e39;
+  function add(g, tint, x, y, z, angle = 0) {
+    g.rotateY(angle).translate(x, y, z);
+    const colors = new Float32Array(g.attributes.position.count * 3), c = new THREE.Color(tint);
+    for (let i = 0; i < colors.length; i += 3) c.toArray(colors, i);
+    g.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+    parts.push(g);
+  }
+  const box = (x,y,z,w,h,d,c,a) => add(new THREE.BoxGeometry(w,h,d), c,x,y,z,a);
+  for (const [x,z,w,d] of [[.5,-1,13.1,12.6],[.4,5.9,3.1,1.6]]) {
+    box(x,4.45,z,w,10.3,d,plaster);
+    for (const [y,h,p,c] of [[.2,1.1,.08,stone],[.8,.14,.14,trim],[5,.22,.15,trim],[9,.15,.12,stone],[9.3,.28,.32,trim],[9.95,.7,0,plaster],[10.33,.12,.09,trim]])
+      box(x,y,z,w+2*p,h,d+2*p,c);
+  }
+  function opening(x,z,a,y,w,h,door=false) {
+    const slab = (u,v,t,b,l,d,c) => box(x+u*Math.cos(a)+t*Math.sin(a),y+v,z-u*Math.sin(a)+t*Math.cos(a),b,l,d,c,a);
+    slab(0,0,.04,w+.32,h+.32,.16,trim);
+    slab(0,0,.13,w,h,.05,door ? 0x513b2c : 0x394343);
+    slab(0,h/2+.2,.1,w+.55,.14,.32,trim);
+    slab(0,-h/2-.1,.12,w+.48,.15,.38,stone);
+    slab(0,0,.17,.06,h,.06,iron);
+    slab(0,h*.23,.17,w,.08,.06,iron);
+    if (door) for (let i=-5;i<=5;i++) slab(i*.17,0,.23,.035,h,.04,iron);
+  }
+  const pi = Math.PI;
+  for (const y of [2.65,7.05]) {
+    for (const x of [-3.25,3.45,5.65]) opening(x,5.3,0,y,1.18,2.6);
+    for (const x of [-4.3,4.8]) opening(x,-7.3,pi,y,1.4,2.6);
+    for (const z of [-5.6,-2.6,.4,3.4]) {
+      opening(7.05,z,pi/2,y,1.3,2.6);
+      if (z < 3) opening(-6.05,z,-pi/2,y,1.3,2.6);
+    }
+  }
+  opening(.4,6.7,0,2,2.1,3.85,true);
+  opening(.4,6.7,0,6.95,1.95,3.2);
+  box(.4,5,7.1,3.6,.22,1.35,trim);
+  for (let i=-10;i<=10;i++) box(.4+i*.16,5.6,7.71,.035,1,.035,iron);
+  box(.4,6.1,7.71,3.35,.07,.07,iron);
+
+  // Square cloister vault at the back and octagonal lookout at the west corner.
+  for (const [x,z,n,r,h] of [[.45,-7.35,4,2.32,12.45],[-6.5,4.4,8,2.02,13.85]]) {
+    const half = pi/n, radius = r/Math.cos(half);
+    const drum = (y,l,p,c) => add(new THREE.CylinderGeometry(radius+p,radius+p,l,n,1,false,half),c,x,y,z);
+    drum(h/2-.3,h+.6,0,plaster);
+    for (const y of [.8,5,9.3,h-2.95,h-.42,h]) drum(y,.19,y===h?.32:.13,trim);
+    for (let i=0;i<n;i++) {
+      const a = i*2*half;
+      opening(x+r*Math.sin(a),z+r*Math.cos(a),a,h-1.65,1,1.85);
+    }
+    // Individual glazed squares follow each face up the curved profile.
+    const cols = n===4 ? 16 : 8;
+    for (let i=0;i<n;i++) for (let j=0;j<12;j++) for (let k=0;k<cols;k++) {
+      function point(u,v) {
+        const a = 2*i*half, t = v*pi/24, b = r*Math.cos(t), s = b*Math.tan(half)*(2*u/cols-1);
+        return [s*Math.cos(a)+b*Math.sin(a),2.45*Math.sin(t),b*Math.cos(a)-s*Math.sin(a)];
+      }
+      const g = new THREE.PlaneGeometry();
+      g.setAttribute('position',new THREE.Float32BufferAttribute([point(k,j+1),point(k+1,j+1),point(k,j),point(k+1,j)].flat(),3));
+      g.computeVertexNormals();
+      add(g,(j+k)%2 ? (n===4 ? 0x28558a : 0x337d84) : trim,x,h+.09,z);
+    }
+    add(new THREE.SphereGeometry(.19,8,6),stone,x,h+2.65,z);
+  }
+  const mesh = new THREE.Mesh(mergeGeometries(parts),new THREE.MeshLambertMaterial({vertexColors:true}));
+  mesh.castShadow = mesh.receiveShadow = true;
+  site.add(mesh);
+  return site;
+}

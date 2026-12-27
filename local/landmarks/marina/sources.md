@@ -1,0 +1,3 @@
+# Port Tarraco
+
+PNOA, Instituto Geográfico Nacional, Spain (CC BY 4.0, via scne.es), `data/orto_near.jpg` and `data/orto_far.jpg`. Read locally in the `scripts/build_city.py` frame. The north quay runs from about (-950,710) to (-460,825). Two projecting berth alignments reach (-974,798) and (-919,807); the large vessel in the eastern basin spans roughly (-669,858) to (-590,893). Approximate readings from 5 m samples. The western strips include vessels; the split into pontoons and berthed yachts is inferred. Deck levels, fittings, hull colours, superstructures and exact occupancy are estimates. No buildings or eastern leisure harbour geometry replaced.

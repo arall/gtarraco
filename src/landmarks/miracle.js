@@ -1,0 +1,53 @@
+import * as THREE from 'three';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+
+export const skip = [];
+
+// The sea wall is continuous in seafront. Carry the landings over its coping.
+export function makeSite(city, ground) {
+  const group = new THREE.Group(), parts = [];
+  group.name = 'Miracle';
+  function flight(x, z, endX, endZ, level, width) {
+    const length = Math.hypot(endX - x, endZ - z);
+    const yaw = Math.atan2(z - endZ, endX - x);
+    const top = level + 0.74, bottom = ground.at(endX, endZ);
+    const count = Math.round(length / 0.32), run = length / count;
+    const rise = (top - bottom) / count;
+    function beam(a, h, b, k, offset, depth, span, tone) {
+      const g = new THREE.BoxGeometry(Math.hypot(b - a, k - h), depth, span);
+      g.rotateZ(Math.atan2(k - h, b - a)).translate((a + b) / 2, (h + k) / 2, offset);
+      g.rotateY(yaw).translate(x, 0, z);
+      const colors = new THREE.BufferAttribute(new Float32Array(g.attributes.position.count * 3), 3);
+      const c = new THREE.Color(tone);
+      for (let i = 0; i < colors.count; i++) colors.setXYZ(i, c.r, c.g, c.b);
+      g.setAttribute('color', colors);
+      parts.push(g);
+    }
+    const tread = (a, b, y) => {
+      beam(a, y - 0.17, b, y - 0.17, 0, 0.34, width, 0xaba9a1);
+      beam(b - 0.05, y + 0.003, b, y + 0.003, 0, 0.009, width, 0xded9ca);
+    };
+    for (let i = 0; i < count; i++) tread(i * run, (i + 1) * run, top - i * rise);
+    for (let i = 1; i <= 4; i++) tread(-i * 0.32, (1 - i) * 0.32, top - i * 0.15);
+    for (const side of [-1, 1]) {
+      const d = side * (width / 2 - 0.08);
+      beam(0, top - 0.22, length, bottom - 0.22, d, 0.35, 0.13, 0x747979);
+      for (const h of [0.52, 1]) {
+        beam(-1.28, top + h - 0.6, 0, top + h, d, 0.052, 0.052, 0xb3baba);
+        beam(0, top + h, length, bottom + h, d, 0.052, 0.052, 0xb3baba);
+      }
+      const posts = Math.ceil(length / 1.45);
+      for (let i = -1; i <= posts; i++) {
+        const a = i < 0 ? -1.28 : length * i / posts;
+        const y = i < 0 ? top - 0.6 : top - a * rise / run;
+        beam(a, y - 0.16, a, y + 1, d, 0.054, 0.054, 0x858f90);
+      }
+    }
+  }
+  flight(167.4, 427.6, 180, 429.1, 8.02, 1.65);
+  flight(289.4, 347.5, 305.5, 348, 9.3, 1.8);
+  const stairs = new THREE.Mesh(mergeGeometries(parts), new THREE.MeshLambertMaterial({ vertexColors: true }));
+  stairs.receiveShadow = true;
+  group.add(stairs);
+  return group;
+}

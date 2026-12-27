@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { addSeaWall } from './miracle.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { random } from '../buildings.js';
 import { coverMaterial, gridMesh, loadKinds, reader } from './cover.js';
@@ -51,7 +52,7 @@ function walls(s, blocks) {
   // stone parapet of the street, wall and railings by the tracks, wall of the red walk
   run(s.parapet, (a, b) => { h.bar([a[0], a[2] - 0.1, a[1]], [b[0], b[2] - 0.1, b[1]], 0.45, C.stone, 2); h.bar([a[0], a[2] + 0.95, a[1]], [b[0], b[2] + 0.95, b[1]], 0.6, C.coping, 0.14); blocks.add([a[0], a[1]], [b[0], b[1]], Math.max(a[2], b[2]) + 1); });
   run(s.fence, (a, b) => { h.bar([a[0], a[2] + 0.35, a[1]], [b[0], b[2] + 0.35, b[1]], 0.25, C.brick, 1.3); for (const k of [1.35, 1.9]) h.bar([a[0], a[2] + k, a[1]], [b[0], b[2] + k, b[1]], 0.05, C.steel); for (const f of [0, 0.5]) { const p = a.map((v, k) => v + (b[k] - v) * f); h.bar([p[0], p[2] + 1, p[1]], [p[0], p[2] + 2, p[1]], 0.07, C.steel); } blocks.add([a[0], a[1]], [b[0], b[1]], Math.max(a[2], b[2]) + 1.5); });
-  run(s.wall, (a, b, i) => { h.bar([a[0], a[2] + 0.1, a[1]], [b[0], b[2] + 0.1, b[1]], 0.4, C.coping, 1.1); blocks.add([a[0], a[1]], [b[0], b[1]], Math.max(a[2], b[2]) + 0.8); if (i % 2) { const d = [b[0] - a[0], b[1] - a[1]], l = Math.hypot(...d), x = a[0] + d[1] / l * 1.6, z = a[1] - d[0] / l * 1.6; h.bar([x, a[2] + 0.45, z], [x + d[0] / l * 1.8, a[2] + 0.45, z + d[1] / l * 1.8], 0.5, C.wood, 0.12); } });
+  run(s.wall, (a, b, i) => { h.bar([a[0], a[2] + 0.1, a[1]], [b[0], b[2] + 0.1, b[1]], 0.4, C.coping, 1.1); addSeaWall(blocks, a.slice(0, 2), b.slice(0, 2), Math.max(a[2], b[2]) + 0.8); if (i % 2) { const d = [b[0] - a[0], b[1] - a[1]], l = Math.hypot(...d), x = a[0] + d[1] / l * 1.6, z = a[1] - d[0] / l * 1.6; h.bar([x, a[2] + 0.45, z], [x + d[0] / l * 1.8, a[2] + 0.45, z + d[1] / l * 1.8], 0.5, C.wood, 0.12); } });
   // the high wall under the Baixada del Toro
   run(s.baixada, (a, b) => { const top = (p) => Math.max(p[3], p[2] + 1) + 0.9, n = Math.max(1, Math.ceil((top(a) - a[2]) / 5)); for (let j = 0; j < n; j++) { const f = (p, k) => p[2] - 0.6 + (top(p) - p[2] + 0.6) * k, t = C.stone.map((v) => v * (0.92 + 0.12 * ((j * 5 + Math.round(a[0])) % 3) / 2)); h.quad([a[0], f(a, j / n), a[1]], [b[0], f(b, j / n), b[1]], [b[0], f(b, (j + 1) / n), b[1]], [a[0], f(a, (j + 1) / n), a[1]], t); } h.bar([a[0], top(a), a[1]], [b[0], top(b), b[1]], 0.5, C.coping, 0.2); blocks.add([a[0], a[1]], [b[0], b[1]], 999); });
   // breakwater of the marina

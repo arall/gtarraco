@@ -3,8 +3,30 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 export const skip = [];
 
-// The sea wall is continuous in seafront. Carry the landings over its coping.
-export function makeSite(city, ground) {
+// Sources: seafront.json (wall), seafront.bin and ground.bin (approaches).
+// Walking slopes approximate the modelled treads. Keep the coping continuous;
+// only trim its collision line between the two rails of each built flight.
+const crossings = new WeakMap();
+export function addSeaWall(blocks, a, b, height) {
+  for (const { x, z, c, s, half } of crossings.get(blocks) ?? []) {
+    const side = p => (p[1] - z) * c - (p[0] - x) * s;
+    const u = side(a), v = side(b);
+    if (Math.abs(u - v) < 1e-8) continue;
+    const point = t => [a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1])];
+    const [px, pz] = point(u / (u - v));
+    if (Math.hypot(px - x, pz - z) > 1) continue;
+    const mid = u / (u - v), span = half / Math.abs(u - v);
+    if (mid - span >= 1 || mid + span <= 0) continue;
+    if (mid > span) blocks.add(a, point(mid - span), height);
+    if (mid + span < 1) blocks.add(point(mid + span), b, height);
+    return;
+  }
+  blocks.add(a, b, height);
+}
+
+export function makeSite(city, ground, blocks) {
+  const paths = [], before = ground.top.bind(ground);
+  crossings.set(blocks, paths);
   const group = new THREE.Group(), parts = [];
   group.name = 'Miracle';
   function flight(x, z, endX, endZ, level, width) {
@@ -13,6 +35,9 @@ export function makeSite(city, ground) {
     const top = level + 0.74, bottom = ground.at(endX, endZ);
     const count = Math.round(length / 0.32), run = length / count;
     const rise = (top - bottom) / count;
+    const c = (endX - x) / length, s = (endZ - z) / length, half = width / 2 - 0.08;
+    const point = (a, d) => [x + c * a - s * d, z + s * a + c * d];
+    paths.push({ x, z, c, s, half, length, top, bottom });
     function beam(a, h, b, k, offset, depth, span, tone) {
       const g = new THREE.BoxGeometry(Math.hypot(b - a, k - h), depth, span);
       g.rotateZ(Math.atan2(k - h, b - a)).translate((a + b) / 2, (h + k) / 2, offset);
@@ -31,6 +56,7 @@ export function makeSite(city, ground) {
     for (let i = 1; i <= 4; i++) tread(-i * 0.32, (1 - i) * 0.32, top - i * 0.15);
     for (const side of [-1, 1]) {
       const d = side * (width / 2 - 0.08);
+      blocks.add(point(-1.28, d), point(length, d), top + 1);
       beam(0, top - 0.22, length, bottom - 0.22, d, 0.35, 0.13, 0x747979);
       for (const h of [0.52, 1]) {
         beam(-1.28, top + h - 0.6, 0, top + h, d, 0.052, 0.052, 0xb3baba);
@@ -46,6 +72,15 @@ export function makeSite(city, ground) {
   }
   flight(167.4, 427.6, 180, 429.1, 8.02, 1.65);
   flight(289.4, 347.5, 305.5, 348, 9.3, 1.8);
+  ground.top = (px, pz) => {
+    const floor = before(px, pz);
+    for (const { x, z, c, s, half, length, top, bottom } of paths) {
+      const dx = px - x, dz = pz - z, a = dx * c + dz * s;
+      if (a < -1.28 || a > length || Math.abs(dz * c - dx * s) > half) continue;
+      return Math.max(floor, a < 0 ? top + (top - floor) * a / 1.28 : top + (bottom - top) * a / length);
+    }
+    return floor;
+  };
   const stairs = new THREE.Mesh(mergeGeometries(parts), new THREE.MeshLambertMaterial({ vertexColors: true }));
   stairs.receiveShadow = true;
   group.add(stairs);

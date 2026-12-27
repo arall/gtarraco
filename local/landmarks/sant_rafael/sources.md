@@ -6,3 +6,5 @@
 - [Patronat Municipal de Turisme](https://www.tarragonaturisme.cat/ca/punt-de-ruta/la-quinta-de-sant-rafael), facts only: polygonal lookout, two storeys and wrought iron. No imagery used.
 
 Approximate: simplified perimeter, tower profiles, entrance, openings, ironwork, trim, colours and tile patterns. Surrounding vegetation left to the city layer. No photographic or rendered comparison.
+
+Park: OSM contributors (ODbL), map_w ways 85489025 (compacted apron), 85489019, 550895298, 550895299 and 85489027 (local stretches). ICGC orthophoto 5 cm, tiles -1140_-340 and -1140_-180: southeast clearing and west approach. Canopy hides much of the northern return; alignment there follows OSM. Widths, colours and junctions approximate; paths stop at the immediate surroundings. Camera XYZ (-1048,38,-130) towards (-1073,16,-175).

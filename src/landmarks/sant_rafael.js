@@ -74,5 +74,45 @@ export function makeSite(city, ground) {
   const mesh = new THREE.Mesh(mergeGeometries(parts),new THREE.MeshLambertMaterial({vertexColors:true}));
   mesh.castShadow = mesh.receiveShadow = true;
   site.add(mesh);
+  site.add(park(site, ground));
   return site;
+}
+
+// Cross sections in east/south metres from the villa, left edge first.
+function park(site, ground) {
+  const positions = [], indices = [], colors = [];
+  function strip(tint, across, rows) {
+    const color = new THREE.Color(tint);
+    for (let i=1; i<rows.length; i++) {
+      const a = rows[i-1], b = rows[i];
+      const steps = Math.ceil(Math.max(Math.hypot(b[0]-a[0],b[1]-a[1]),
+        Math.hypot(b[2]-a[2],b[3]-a[3])) / 2);
+      for (let j=0; j<=steps; j++) {
+        const [l,t,r,u] = a.map((v,k) => v+(b[k]-v)*j/steps);
+        for (let k=0; k<=across; k++) {
+          const x = l+(r-l)*k/across, z = t+(u-t)*k/across;
+          const n = positions.length/3, p = n-across-1;
+          positions.push(x, ground.at(site.position.x+x,site.position.z+z)-site.position.y+.065, z);
+          color.toArray(colors, n*3);
+          if (j && k) indices.push(p-1,n-1,p, p,n-1,n);
+        }
+      }
+    }
+  }
+  // Compacted forecourt widens southeast of the front door.
+  strip(0xd3bb94, 13, [[-4,13,25,-3],[-3,21,29,-4],[-2,27,35,1],[-1,33,39,8]]);
+  // West fork, then the narrower return behind the house.
+  strip(0xc4ae8a, 2, [[-1,32,-2,34],[-8,29,-10,31],[-33,-3,-37,-3]]);
+  strip(0xc4ae8a, 2, [[-33,-3,-37,-3],[-23,-13,-25,-15],[-15,-22,-17,-24],
+    [-2,-23,-2,-25],[6,-22,6,-24],[25,-20,27,-22]]);
+  strip(0xcbb58f, 2, [[25,-20,27,-22],[25.5,-9,28.5,-9],[27.5,-4,30.5,-4]]);
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));
+  g.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));
+  g.setIndex(indices);
+  g.rotateY(-site.rotation.y);
+  g.computeVertexNormals();
+  const paths = new THREE.Mesh(g,new THREE.MeshLambertMaterial({vertexColors:true}));
+  paths.receiveShadow = true;
+  return paths;
 }

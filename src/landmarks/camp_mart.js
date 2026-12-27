@@ -89,6 +89,41 @@ export function makeSite(city, ground) {
       }
     }
   }
+  // Southern gardens. Crown centres follow the orthophoto, including the
+  // narrow double row at the entrance and the larger trees west of the walk.
+  function foliage(x,y,z,r,h,seed) {
+    function point(i,level) {
+      const t=i*Math.PI/4, radius=r*[.57,1,.74,.19][level]*(1+.11*Math.sin(seed+i%8*13+level));
+      return [x+radius*Math.cos(t),y+h*[0,.32,.77,1][level],z+radius*Math.sin(t)];
+    }
+    const tint=[0x465638,0x53653e,0x617346,0x59693f][seed%4];
+    for(let i=0;i<8;i++) {
+      for(let k=0;k<3;k++) quad(point(i,k),point(i,k+1),point(i+1,k+1),point(i+1,k),tint);
+      if(i%2===0) {
+        quad(point(i,3),[x,y+h,z],point(i+2,3),point(i+1,3),tint);
+        quad(point(i,0),point(i+1,0),point(i+2,0),[x,y,z],tint);
+      }
+    }
+  }
+  const crowns=[
+    [88,-395,4.4],[95,-389,4],[99,-384,3.1],[98,-369,3.7],[91,-334,5],
+    [108,-360,2.6],[112,-359,2.1],[115,-377,1.8],[117,-372,1.3],
+    [127,-365,1.7],[130,-363,1.5],[134,-364,1.4],[152,-369,2.8],
+    [157,-373,3],[166,-379,3.2],[169,-389,3.4],[177,-380,3.5],[179,-397,4.6],
+    [116,-350,1.4],[122,-351,1.9],[130,-353,2],[134,-352,1.4],
+    [104,-330,1.3],[106,-332,1.3],[108,-335,1.2],[110,-338,1.4],
+    [111,-333,1.4],[114,-336,1.7],[114,-340,1.4],[122,-341,1.6],
+  ];
+  crowns.forEach(([x,z,r],i)=>{
+    const y=ground.at(x,z), fork=y+1.8+r*.75;
+    rod([x,y-.3,z],[x,fork+.5,z],r*.066,0x675443);
+    foliage(x,fork,z,r,r*1.45,i);
+  });
+  // Clipped planting around the angled corner beside the entrance.
+  for(let i=0;i<=16;i++) {
+    const x=124+i*.95, z=-337-i*.62;
+    foliage(x,ground.at(x,z)-.25,z,1.42,2.1,i);
+  }
   const geometry = new THREE.BufferGeometry();
   geometry.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));
   geometry.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));

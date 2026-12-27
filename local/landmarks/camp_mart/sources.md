@@ -5,3 +5,5 @@
 - ICGC, 5 cm orthophoto, CC BY 4.0, `local/orto/85_-400_235_-285_5.jpg`: southern hem and off-white fabric. `local/mart.jpg` shows an unrelated street.
 
 Control points approximate the outline and height field. Cable sag, supports, backstage volume, stage and seating layout, colours and levels beneath the opaque roof are estimates.
+
+Southern gardens: the same ICGC crop spans 150 × 115 m from (85, −400). Traced 30 visible crowns, including two staggered rows by the south entrance, and the diagonal hedge from (124, −337) to (139.2, −346.9), about 18 m long. Crown radii (1.2–5 m) approximate visible spreads. Trunk positions under foliage, heights, hedge profile, colours and separation of overlapping crowns are estimates. Suggested view: `?plaza&at=109,-328,127,-376`.

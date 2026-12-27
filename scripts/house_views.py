@@ -74,13 +74,27 @@ def render(w, pairs, folder):
         json.dump(out, f)
 
 
+def street_distance(w, mid, normal):
+    # Skip the rasterised edge of this house. Leave room for balconies on
+    # the opposite side, even when the old camera would land beyond it.
+    distances = np.arange(1, 9.25, views.CELL / 2)
+    x, z = (mid + distances[:, None] * normal).T
+    rows = ((z + 950) / views.CELL).astype(int)
+    cols = ((x + 1250) / views.CELL).astype(int)
+    inside = (rows >= 0) & (rows < w.roof.shape[0]) & (cols >= 0) & (cols < w.roof.shape[1])
+    hits = distances[inside][w.roof[rows[inside], cols[inside]] > -99]
+    return max(1.0, hits[0] - 1.25) if len(hits) else 8
+
+
 def street(w, walls):
     jobs = []
     for wall in walls:
         d = (wall['q'] - wall['p']) / wall['len']
         n, mid, name = np.array([d[1], -d[0]]), (wall['p'] + wall['q']) / 2, w.name(wall['b'], 0, wall['edge'])
         aside, high = d * (wall['len'] / 2 + 4), min((wall['top'] - wall['low']) * 0.7, 29)   # shots.mjs takes over 30 as metres above the sea
-        for kind, eye, h in (('front', mid + n * 6, 2), ('left', mid + n * 3 + aside, 2), ('right', mid + n * 3 - aside, 2), ('top', mid + n * 8, high)):
+        clear = street_distance(w, mid, n)
+        side = mid + n * min(3, clear)
+        for kind, eye, h in (('front', mid + n * min(6, clear), 2), ('left', side + aside, 2), ('right', side - aside, 2), ('top', mid + n * clear, high)):
             jobs.append(f'view:{name}__{kind},{eye[0]:.2f},1.7,{eye[1]:.2f},{mid[0]:.2f},{h:.1f},{mid[1]:.2f},75')
     return jobs
 

@@ -1,6 +1,6 @@
 {
   "wall": "c3131114CF5533A_4",
-  "note": "Salmon corner beside green net. Single oblique view; right ends of galleries and portal estimated.",
+  "note": "Salmon facade above Piticuixa. The right window axis, gallery ends and house entrance are estimates from one oblique panorama.",
   "sections": [
     {
       "x0": 0,
@@ -8,9 +8,9 @@
       "top": 15.18,
       "skin": {
         "t": [
-          222,
-          161,
-          139
+          239,
+          177,
+          129
         ],
         "m": "stucco_smooth",
         "wear": 0.09
@@ -287,14 +287,18 @@
           "x1": 3.85,
           "h0": -0.034,
           "h1": 2.12,
-          "kind": "roller",
+          "kind": "glazing",
+          "grid": {"cols": 1, "rows": 1},
+          "panel": 0.5,
+          "bar": 0.09,
+          "door": {"x0": 1.85, "x1": 3.79, "h1": 2.07},
           "skin": {
             "t": [
-              131,
-              129,
-              120
+              214,
+              204,
+              184
             ],
-            "m": "shutter_metal"
+            "m": "metal_painted"
           },
           "style": "",
           "inside": "dark",
@@ -348,7 +352,7 @@
           "h0": 2.19,
           "h1": 3.12,
           "type": "sign",
-          "text": "Piticuxa",
+          "text": "Piticuixa",
           "board": [
             64,
             54,
@@ -452,7 +456,7 @@
           "rail": {
             "type": "iron",
             "h": 1.02,
-            "style": "lozenge",
+            "style": "plain",
             "skin": {
               "t": [
                 54,
@@ -486,7 +490,7 @@
           "rail": {
             "type": "iron",
             "h": 1.02,
-            "style": "lozenge",
+            "style": "plain",
             "skin": {
               "t": [
                 54,

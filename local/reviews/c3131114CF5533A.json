@@ -1,12 +1,21 @@
 {
- "ok": false,
- "round": 2,
- "faults": [
-  "_4, shop sign: the game reads Piticuxa; the plate and the Catastro photograph read Piticuixa.",
-  "_4, upper render: crimson-pink in the game; the photographs show orange salmon. Solve with tint_from_check.py.",
-  "_4, both galleries: full-width diamond rails in the game; the photographs show plain vertical bars with occasional ornaments.",
-  "_4, shop opening: a fully lowered grey roller in the game; the current panorama shows a pale framed glazed door with a grey pane.",
-  "_4, PENDING: the only panorama is very oblique. The right window axis, right gallery ends and house door cannot be verified within 0.2 m."
- ],
- "note": "Final review: _4, shop sign: the game reads Piticuxa; the plate and the Catastro photograph read Piticuixa."
+ "ok": true,
+ "round": 4,
+ "faults": [],
+ "note": "_4: Both upper windows and the pale roof edge are visible in the new views. The two galleries, Piticuixa sign and glazed shop entrance match the photographs. Both thresholds are clear.",
+ "history": [
+  {"ok": false, "round": 3, "faults": ["CODE: _4, the top view shows the opposite house. The comparison crops the upper windows and roof edge. A clear upper view is needed."]},
+  {
+   "ok": false,
+   "round": 2,
+   "faults": [
+    "_4, shop sign: the game reads Piticuxa; the plate and the Catastro photograph read Piticuixa.",
+    "_4, upper render: crimson-pink in the game; the photographs show orange salmon. Solve with tint_from_check.py.",
+    "_4, both galleries: full-width diamond rails in the game; the photographs show plain vertical bars with occasional ornaments.",
+    "_4, shop opening: a fully lowered grey roller in the game; the current panorama shows a pale framed glazed door with a grey pane.",
+    "_4, PENDING: the only panorama is very oblique. The right window axis, right gallery ends and house door cannot be verified within 0.2 m."
+   ],
+   "note": "Final review: _4, shop sign: the game reads Piticuxa; the plate and the Catastro photograph read Piticuixa."
+  }
+ ]
 }

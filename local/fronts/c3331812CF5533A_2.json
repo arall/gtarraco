@@ -17,12 +17,13 @@
       "base": {
         "top": 4.63,
         "skin": {
-          "m": "ashlar",
+          "m": "masonry_old",
           "t": [
-            211,
+            210,
             193,
-            166
-          ]
+            169
+          ],
+          "wear": 0.46
         }
       },
       "windows": [
@@ -43,50 +44,7 @@
             "leaves": 2
           },
           "depth": 0.22,
-          "head": "flat",
-          "grille": {
-            "style": "bars",
-            "out": 0.26,
-            "skin": {
-              "m": "metal_painted",
-              "t": [
-                46,
-                44,
-                43
-              ]
-            }
-          }
-        },
-        {
-          "x0": 2.54,
-          "x1": 4.29,
-          "h0": 2.25,
-          "h1": 4.19,
-          "frame": {
-            "skin": {
-              "m": "wood_varnished",
-              "t": [
-                101,
-                58,
-                39
-              ]
-            },
-            "leaves": 2
-          },
-          "depth": 0.48,
-          "head": "round",
-          "grille": {
-            "style": "bars",
-            "out": 0.035,
-            "skin": {
-              "m": "metal_painted",
-              "t": [
-                46,
-                44,
-                43
-              ]
-            }
-          }
+          "head": "flat"
         },
         {
           "x0": 0.93,
@@ -335,7 +293,7 @@
                 43
               ]
             },
-            "h": 0.96,
+            "h": 1.94,
             "foot": "scrolls",
             "foot_h": 0.24
           }
@@ -562,14 +520,27 @@
           "x1": 2.24,
           "h0": 2.16,
           "h1": 2.39,
-          "type": "alarm"
+          "type": "sign",
+          "text": "ADT",
+          "board": [
+            34,
+            81,
+            159
+          ],
+          "ink": [
+            255,
+            255,
+            255
+          ],
+          "font": "bold",
+          "out": 0.025
         },
         {
           "x0": 2.1,
           "x1": 2.23,
           "h0": 3.21,
           "h1": 3.42,
-          "type": "plaque",
+          "type": "house_number",
           "skin": {
             "m": "metal_painted",
             "t": [
@@ -577,7 +548,8 @@
               144,
               141
             ]
-          }
+          },
+          "text": "5"
         },
         {
           "x0": 0.35,
@@ -585,6 +557,63 @@
           "h0": 5.77,
           "h1": 5.9,
           "type": "cable"
+        },
+        {
+          "type": "bar",
+          "line": [
+            [
+              0.81,
+              3.32,
+              0.25
+            ],
+            [
+              1.96,
+              3.32,
+              0.25
+            ]
+          ],
+          "w": 0.022,
+          "d": 0.022,
+          "skin": {
+            "m": "metal_painted",
+            "t": [
+              46,
+              44,
+              43
+            ]
+          }
+        },
+        {
+          "type": "bar",
+          "line": [
+            [
+              0.82,
+              4.26,
+              0
+            ],
+            [
+              0.82,
+              4.26,
+              0.25
+            ]
+          ],
+          "w": 0.022,
+          "d": 0.022,
+          "skin": {
+            "m": "metal_painted",
+            "t": [
+              46,
+              44,
+              43
+            ]
+          },
+          "xs": [
+            0.82,
+            1.1,
+            1.38,
+            1.66,
+            1.94
+          ]
         }
       ],
       "ground": [
@@ -595,14 +624,14 @@
           "h1": 2.09,
           "kind": "door",
           "skin": {
-            "m": "wood_varnished",
+            "m": "wood_old",
             "t": [
-              101,
-              58,
-              39
+              128,
+              61,
+              44
             ]
           },
-          "style": "flush letter slot bell",
+          "style": "old wooden door plank studs knocker letter slot no knob",
           "depth": 0.27,
           "leaves": 1
         },
@@ -610,16 +639,18 @@
           "x0": 2.52,
           "x1": 4.31,
           "h0": 0.05,
-          "h1": 2,
+          "h1": 4.19,
+          "head": "round",
           "kind": "porch",
-          "thick": 0.28,
-          "deep": 0.62,
+          "inner": [2.52, 4.31],
+          "thick": 0.15,
+          "deep": 0.08,
           "wall": {
             "m": "stucco_smooth",
             "t": [
-              224,
-              217,
-              203
+              255,
+              254,
+              250
             ]
           },
           "floor": {
@@ -637,7 +668,8 @@
                 "x1": 4.28,
                 "h0": 0.05,
                 "h1": 1.97,
-                "kind": "door",
+                "kind": "gate",
+                "reveal": {"m": "stucco_smooth", "t": [255, 254, 250]},
                 "skin": {
                   "m": "metal_painted",
                   "t": [
@@ -646,9 +678,51 @@
                     43
                   ]
                 },
-                "style": "old iron and glass double door to the ground",
-                "depth": 0.06,
+                "style": "upright bars",
+                "depth": 0.73,
                 "leaves": 2
+              }
+            ],
+            "skin": {
+              "m": "stucco_rough",
+              "t": [
+                211,
+                192,
+                167
+              ]
+            },
+            "windows": [
+              {
+                "x0": 2.94,
+                "x1": 3.93,
+                "h0": 2.25,
+                "h1": 4.11,
+                "frame": {
+                  "skin": {
+                    "m": "wood_varnished",
+                    "t": [
+                      101,
+                      58,
+                      39
+                    ]
+                  },
+                  "leaves": 2
+                },
+                "depth": 0.2,
+                "head": "segment",
+                "grille": {
+                  "style": "bars",
+                  "out": 0.035,
+                  "skin": {
+                    "m": "metal_painted",
+                    "t": [
+                      46,
+                      44,
+                      43
+                    ]
+                  }
+                },
+                "rise": 0.14
               }
             ]
           }

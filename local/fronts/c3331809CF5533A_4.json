@@ -7,11 +7,11 @@
       "x1": 4.07,
       "top": 13.69,
       "skin": {
-        "m": "stucco_old",
+        "m": "stucco_rough",
         "t": [
-          139,
-          112,
-          94
+          150,
+          128,
+          104
         ],
         "wear": 0.24
       },
@@ -282,7 +282,7 @@
               41
             ]
           },
-          "style": "old wooden double door plank studs low panel iron ring",
+          "style": "old wooden double door plank studs low panel no knob",
           "depth": 0.18,
           "head": "segment",
           "rise": 0.21,
@@ -290,14 +290,14 @@
           "surround": {
             "style": "flat",
             "skin": {
-              "m": "ashlar",
+              "m": "travertine",
               "t": [
-                186,
-                164,
-                136
+                205,
+                183,
+                155
               ]
             },
-            "w": 0.23,
+            "w": 0.26,
             "out": 0.02
           }
         },
@@ -315,10 +315,10 @@
               45
             ]
           },
-          "style": "old iron and glass double door to the ground with scrolls",
-          "depth": 0.38,
+          "style": "old iron and glass door to the ground",
+          "depth": 0.22,
           "leaves": 1,
-          "fanlight": 0.43
+          "fanlight": 0
         }
       ],
       "extras": [
@@ -407,6 +407,76 @@
           "h1": 2.97,
           "type": "house_number",
           "text": "11"
+        },
+        {
+          "type": "bar",
+          "line": [
+            [
+              3.08,
+              1.48,
+              -0.15
+            ],
+            [
+              3.255,
+              1.76,
+              -0.15
+            ],
+            [
+              3.43,
+              1.48,
+              -0.15
+            ],
+            [
+              3.255,
+              1.2,
+              -0.15
+            ],
+            [
+              3.08,
+              1.48,
+              -0.15
+            ]
+          ],
+          "w": 0.022,
+          "d": 0.022,
+          "skin": {
+            "m": "metal_painted",
+            "t": [
+              48,
+              46,
+              45
+            ]
+          }
+        },
+        {
+          "type": "bar",
+          "line": [
+            [
+              3.07,
+              2.12,
+              -0.15
+            ],
+            [
+              3.255,
+              2.29,
+              -0.15
+            ],
+            [
+              3.44,
+              2.12,
+              -0.15
+            ]
+          ],
+          "w": 0.022,
+          "d": 0.022,
+          "skin": {
+            "m": "metal_painted",
+            "t": [
+              48,
+              46,
+              45
+            ]
+          }
         }
       ],
       "base": {

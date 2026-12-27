@@ -1,6 +1,6 @@
 {
   "wall": "c3131411CF5533A_6",
-  "note": "Weathered ochre with segmental heads, two shuttered premises, shallow central rails. Catastro only: positions, depths, colours and roof type estimated from oblique photo, height from survey. Ochre render tone and wear estimated in shade.",
+  "note": "Double grilled iron door and shuttered premises from the street photo. Construction mesh hides the balconies and roof edge; upper geometry estimated from Catastro and survey.",
   "sections": [
     {
       "x0": 0,
@@ -963,11 +963,11 @@
           "h1": 4.08,
           "kind": "door",
           "skin": {
-            "m": "wood_varnished",
+            "m": "metal_painted",
             "t": [
-              86,
-              58,
-              47
+              84,
+              73,
+              69
             ]
           },
           "style": "old iron and glass double door to the ground with scrolls",
@@ -1037,10 +1037,10 @@
         {
           "x0": 1.92,
           "x1": 2.5300000000000002,
-          "h0": 2.38,
-          "h1": 2.78,
+          "h0": 2.29,
+          "h1": 2.82,
           "type": "sign",
-          "text": "LLOGUER",
+          "text": "",
           "board": [
             242,
             239,
@@ -1051,7 +1051,8 @@
             32,
             36
           ],
-          "font": "bold"
+          "font": "bold",
+          "out": 0.013
         },
         {
           "x0": 7.0,
@@ -1068,10 +1069,10 @@
         {
           "x0": 7.7,
           "x1": 8.31,
-          "h0": 2.38,
-          "h1": 2.78,
+          "h0": 2.29,
+          "h1": 2.82,
           "type": "sign",
-          "text": "LLOGUER",
+          "text": "",
           "board": [
             242,
             239,
@@ -1082,7 +1083,8 @@
             32,
             36
           ],
-          "font": "bold"
+          "font": "bold",
+          "out": 0.013
         },
         {
           "x0": 3.58,
@@ -1128,6 +1130,139 @@
               114
             ]
           }
+        },
+        {
+          "type": "bar",
+          "line": [
+            [
+              6.41,
+              3.71,
+              0
+            ],
+            [
+              6.41,
+              3.71,
+              1.07
+            ],
+            [
+              6.41,
+              4.31,
+              1.07
+            ]
+          ],
+          "w": 0.063,
+          "skin": {
+            "m": "metal_painted",
+            "t": [
+              80,
+              137,
+              133
+            ]
+          }
+        },
+        {
+          "type": "turned",
+          "x": 6.41,
+          "out": 1.07,
+          "rows": [
+            [
+              0.32,
+              4.27
+            ],
+            [
+              0.31,
+              4.32
+            ],
+            [
+              0.23,
+              4.4
+            ],
+            [
+              0.11,
+              4.46
+            ],
+            [
+              0.02,
+              4.48
+            ]
+          ],
+          "skin": {
+            "m": "metal_painted",
+            "t": [
+              80,
+              137,
+              133
+            ]
+          }
+        },
+        {
+          "type": "turned",
+          "x": 6.41,
+          "out": 1.07,
+          "rows": [
+            [
+              0.05,
+              4.16
+            ],
+            [
+              0.21,
+              4.23
+            ],
+            [
+              0.24,
+              4.27
+            ]
+          ],
+          "skin": {
+            "m": "metal_painted",
+            "t": [
+              201,
+              217,
+              208
+            ]
+          }
+        },
+        {
+          "type": "sign",
+          "text": "LLOGUER",
+          "x0": 1.92,
+          "x1": 2.53,
+          "h0": 2.65,
+          "h1": 2.82,
+          "ink": [
+            235,
+            241,
+            246
+          ],
+          "board": [
+            48,
+            76,
+            118
+          ],
+          "font": "bold",
+          "out": 0.022,
+          "style": "filling"
+        },
+        {
+          "type": "sign",
+          "text": "LLOGUER",
+          "x0": 7.7,
+          "x1": 8.31,
+          "h0": 2.65,
+          "h1": 2.82,
+          "ink": [
+            235,
+            241,
+            246
+          ],
+          "board": [
+            48,
+            76,
+            118
+          ],
+          "font": "bold",
+          "out": 0.022,
+          "style": "filling"
         }
       ],
       "base": {

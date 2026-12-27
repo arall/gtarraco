@@ -22,6 +22,38 @@ def old_piece(name):
         j = (e + 1) % (len(p) // 2)
         lens[wall], zones[wall], places[wall] = math.dist(p[2 * e:2 * e + 2], p[2 * j:2 * j + 2]), None, [(p[2 * e] + p[2 * j]) / 2, (p[2 * e + 1] + p[2 * j + 1]) / 2]
     return wall
+
+
+def luminance(rgb):
+    def linear(v):
+        v /= 255
+        return v / 12.92 if v <= 0.04045 else ((v + 0.055) / 1.055) ** 2.4
+    return sum(w * linear(v) for w, v in zip((0.2126, 0.7152, 0.0722), rgb))
+
+
+def sign_warnings(wall, sections):
+    for i, section in enumerate(sections):
+        extras = section.get('extras')
+        if not isinstance(extras, list):
+            continue
+        for j, e in enumerate(extras):
+            if not isinstance(e, dict) or e.get('type') != 'sign' or 'board' in e:
+                continue
+            skin, text, ink = e.get('skin'), e.get('text'), e.get('ink')
+            if isinstance(skin, dict) and skin.get('t') is not None:
+                continue
+            if not isinstance(text, str) or not text.strip():
+                continue
+            if not isinstance(ink, list) or len(ink) != 3 or not all(type(v) in (int, float) and 0 <= v <= 255 for v in ink):
+                continue
+            # Default board in src/fronts/ground.js, for extras only.
+            dark, light = sorted((luminance(ink), luminance([226, 224, 216])))
+            ratio = (light + 0.05) / (dark + 0.05)
+            if ratio < 1.5:
+                yield (f'{wall}: sections[{i}].extras[{j}] sign {text!r}: low contrast '
+                       f'({ratio:.2f}:1) on default board; check board or ink')
+
+
 out, bad = {}, []
 for path in sorted(glob.glob('local/fronts/c*.json')):
     wall = os.path.basename(path)[:-5]
@@ -45,6 +77,7 @@ for path in sorted(glob.glob('local/fronts/c*.json')):
         end = lens[wall] - s[-1]['x1']
         if gaps or s[0]['x0'] > 0.03 or abs(end) > 0.03:
             bad.append(f"{wall}: start {s[0]['x0']} gaps {gaps} end {end:.2f}")
+        bad.extend(sign_warnings(wall, spec['sections']))
         spec['wall'], spec['zone'] = wall, zones[wall]
         out[wall] = spec
     except (ValueError, KeyError, AssertionError, TypeError) as e:

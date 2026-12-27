@@ -144,6 +144,7 @@ Extra = `{"type": "downpipe|ac|awning|sign|blade_sign|lamp|flag|cable|vent|plaqu
 - awning style "half dome": a quarter ball of cloth on ribs. Any plain awning: `"slope": {"text", "ink", "font", "h0": 0.2, "h1": 0.8}`, words on the slope itself (shares of it from its lower edge).
 - Letters of signs, awnings, banners and paintings: `"weight"`: "light", "heavy" or 100-900; `"spacing"`: 0.1 to 0.4 of their height; `"slant": true`; several lines with ` | `.
 - `"from"` works on signs, posters, plaques and the like without `turn` too: metres before the wall, less than 0 behind it. A sign without a board follows a negative `out` in the same way; one with a board does so inside an opening, as far as its pane.
+- For a `sign` in `extras`, omitting `board` uses `skin.t` or, if absent, `[226,224,216]`. Set `"board": null` for letters alone. `bundle_fronts.py` warns when the contrast ratio of `ink` against the default board is below 1.5:1 and `text` is nonblank.
 - A sign without a board on the board of another sign stands on the face of that board; its `out` still counts from the wall.
 - lamp: an old lantern, unlit; style "standing" (on top of its arm), "six sided", "lit"; "one globe", "two globes", "three globes", "four globes" on a scrolled arm; "long arm with scrolls": the open four-sided lantern of the upper town on its level arm (h0 the tail under the wall plate, h1 the chimney, x1 - x0 the width of the roof, `out` to its far edge);
   "bell" for a small bell on a bent arm; "flood", "spot", "modern".

@@ -316,6 +316,22 @@ export function buildFront(f, spec) {
   for (const u of spec.upper || []) PARTS.upper?.(f, u, spec.wall);
 }
 
+// A facet's endpoints are [x, out] on the parent wall. Openings and trims
+// use metres along the facet, so even the reveals turn with the brickwork.
+function facet(f, raw, name) {
+  const { from: [x0, o0], to: [x1, o1], low, top } = raw;
+  const end = (x, o) => { const [a, , b] = f.world(x, 0, o); return [a, b]; };
+  const face = new Front(f.yard, end(x0, o0), end(x1, o1), f.foot, f.fine, f.seed, f.mid);
+  face.zone = f.zone;
+  buildSection(face, { ...raw, x0: 0, x1: face.len }, name);
+  const s = skin(raw.skin, 'stucco_smooth');
+  for (const [h, sign] of [[low, -1], [top, 1]])
+    f.quad([x0, h, 0], [x1, h, 0], [x1, h, o1], [x0, h, o0], s, [0, sign, 0]);
+  for (const [x, o, sign] of [[x0, o0, -1], [x1, o1, 1]])
+    if (raw.return === (sign < 0 ? 'left' : 'right'))
+      f.quad([x, low, 0], [x, low, o], [x, top, o], [x, top, 0], s, [sign, 0, 0]);
+}
+
 /** One section; the walls of a porch are sections of their own. */
 export function buildSection(f, raw, name) {
   const c = { ...raw, skin: skin(raw.skin, 'stucco_smooth') };
@@ -323,6 +339,7 @@ export function buildSection(f, raw, name) {
   c.x1 = Math.min(c.x1, f.len); c.x0 = Math.max(0, c.x0);
   PARTS.split?.(c);
   walls(f, c);
+  for (const panel of raw.facets || []) facet(f, panel, name);
   for (const part of ['trims', 'windows', 'balconies', 'ground', 'extras']) {
     try { PARTS[part]?.(f, c); } catch (e) { console.error(name, part, e.message); }
   }

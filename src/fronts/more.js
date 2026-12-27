@@ -158,6 +158,7 @@ export function upper(f, u, name) {
   const lid = (h, s, up) => { for (const t of shape) f.tri(...t.map((i) => [ring[i][0], h, ring[i][1]]), s, [0, up, 0]); };
   lid(h0, skin(u.under, 'stucco_smooth'), -1);
   if (roof) lid(roof.h, skin(roof.skin, 'tile_ceramic', [168, 94, 72]), 1);
+  if (roof?.coping) coping(f, plan, roof.h, roof.coping, skin(roof.coping.skin || roof.skin));
   plan.slice(1).forEach((q, i) => {
     const g = between(f, plan[i], q);
     for (const raw of u.sides[i] || []) {
@@ -167,6 +168,29 @@ export function upper(f, u, name) {
       g.quad([c.x0, roof.h, -t], [x1, roof.h, -t], [x1, c.top, -t], [c.x0, c.top, -t], s, [0, 0, -1]); g.quad([c.x0, c.top, -t], [x1, c.top, -t], [x1, c.top, 0], [c.x0, c.top, 0], s, [0, 1, 0]);
     }
   });
+}
+
+// Offset the open street edge. Adjacent faces share a mitre, even at a reentrant corner.
+function coping(f, plan, h, { out, thick }, s) {
+  const normals = plan.slice(1).map(([x, z], i) => {
+    const dx = x - plan[i][0], dz = z - plan[i][1], len = hypot(dx, dz) || 1;
+    return [-dz / len, dx / len];
+  });
+  const edge = plan.map(([x, z], i) => {
+    const a = normals[i - 1] || normals[i], b = normals[i] || a;
+    const k = out / max(0.125, 1 + a[0] * b[0] + a[1] * b[1]);
+    return [x + k * (a[0] + b[0]), z + k * (a[1] + b[1])];
+  });
+  const top = ([x, z]) => [x, h, z], bottom = ([x, z]) => [x, h - thick, z];
+  const face = (a, b) => f.quad(bottom(a), bottom(b), top(b), top(a), s, [a[1] - b[1], 0, b[0] - a[0]]);
+  face(plan[0], edge[0]);
+  for (let i = 1; i < plan.length; i++) {
+    const a = plan[i - 1], b = plan[i], p = edge[i - 1], q = edge[i];
+    face(p, q);
+    f.quad(top(a), top(b), top(q), top(p), s, [0, 1, 0]);
+    f.quad(bottom(a), bottom(b), bottom(q), bottom(p), s, [0, -1, 0]);
+  }
+  face(edge.at(-1), plan.at(-1));
 }
 
 // ------------------------------------------------ slanting members

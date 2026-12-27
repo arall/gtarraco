@@ -796,7 +796,16 @@ function rail(f, b, e) {
   if (type === 'solid' || type === 'mixed') {
     const tall = type === 'mixed' ? H * 0.55 : H, L = shift(e.line, -0.012), t = 0.1;
     sweep(f, L, [[-t, h], [-t, h + tall - 0.05]].map(([d, z]) => [d, z]), s, { at: flat });
-    sweep(f, L, [[0, h + tall - 0.05], [0, h]], s, { at: flat });
+    const face = [[0, h + tall - 0.05]];
+    if (type === 'solid' && r.curl > 0) {
+      const out = Math.min(r.curl, H * 0.25), n = f.mid ? 3 : 6;
+      for (let i = 1; i <= n; i++) {
+        const q = i / n;
+        face.push([out * q ** 3, mix(top - 0.05, h, q)]);
+      }
+    }
+    face.push([0, h]);
+    sweep(f, L, face, s, { at: flat });
     sweep(f, L, [[-t - 0.02, h + tall - 0.05], [-t - 0.02, h + tall], [0.018, h + tall], [0.025, h + tall - 0.01], [0.025, h + tall - 0.05], [-t - 0.02, h + tall - 0.05]], shade(s, 1.04), { at: flat });
     if (type === 'mixed') { const m = { m: 'metal_painted', t: [44, 44, 46] }, P = shift(L, -t / 2); for (const k of [0.55, 1]) along(P, h + mix(tall, H, k) - 0.03, h + mix(tall, H, k), 0.03, m); for (const run of runs(P)) { const n = Math.max(1, Math.round(run.long / 0.9)); for (let i = 0; i <= n; i++) bar(spot(f, run, clamp(run.long * i / n, 0.02, run.long - 0.02)), 0, h + tall, top - 0.02, 0, 0.028, m, true); } }
     return;

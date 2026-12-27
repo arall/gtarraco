@@ -37,7 +37,7 @@ of xs and its h0 (or h) each value of hs. Give x0,x1,h0,h1 for the first one.
 
 Trim = `{"type", "x0","x1","h0","h1","out","skin","style"}` with type:
 cornice (style: plain | moulded | dentils | brackets | eaves_wood | eaves_tile | brick_corbels), string (thin course),
-plinth, pilaster (style: plain | fluted | capital), quoins, panel (sunk or raised frame; style: raised | sunk),
+plinth, pilaster (style: plain | fluted | capital; `flare` adds metres of projection along a cubic curve towards the head of a plain fin), quoins, panel (sunk or raised frame; style: raised | sunk),
 (eaves_tile: a `skin` of tile or brick colours the tiles, any other the mortar and the cove between them)
 relief (carved ornament; style: garland | shield | figure | rosette | scroll | frieze), bracket, parapet, balustrade, pediment, slab_edge, joint.
 
@@ -69,6 +69,7 @@ Balcony = `{"x0","x1","h", "out": 0.6, "shape": "straight|rounded|bowed", "plan"
           // head: such a band under the handrail; cast: cast iron, broad and dense (best with turned or plain and a foot of 0.25-0.35), wrought iron when left out
           // turned: slim iron balusters; outcurl: rods curling outward at the top; lozenge: crossed rods; wrought: great rings and scrolls over the whole height; a balustrade takes plain (turned) or square (with solid end piers)
           // mesh: wire mesh one sees through, in frames between posts in pairs; optional `"mesh": Skin` (the wire, else a darker rail) and `"posts": [x, ...]` (the pairs along the front)
+          // type "solid": optional curl in metres projects the foot outwards, up to a quarter of the rail height.
           // type "solid", style "square_perforated": folded sheet with square holes (39 mm on a 72 mm grid), narrow top and bottom rails and corner posts. Use a metal skin. Solid from afar.
  "closed": null or {"h1", "frame": Skin},        // glazed-in gallery (tribuna)
  "stays": {"xs": [3, 5], "h1": 7.6},             // optional: iron posts from the rail up to h1, strutted to the wall
@@ -80,10 +81,13 @@ back along the other street, e.g. at the right end of a 10 m wall `[[9,0],[9.4,0
 Masonry bay: `"closed": {"h1", "wall": Skin, "windows": [Window]}`, without rail. Its windows take also `"face"`: "front" | "left" | "right", or a number counting the sides from the left;
 their x runs from the left end of that side, their h from the walking level `h` of the bay; xs and hs work. One bay may be several storeys high.
 
+For an oblique face on a projecting section, add `facets` to the section. Each facet is a section with `from` and `to` in `[x, out]` metres on the parent wall, `low` and `top` above the same foot, and optional `return` (`left` or `right`) to close an exposed end. Its windows and trims use x measured along the slope from `from`. The top and underside close back to the parent wall.
+
 Upper storeys standing out = `"upper": [Upper]` beside `sections`, for a house whose floors above the ground floor have another outline than the plan:
 `{"h0": 4.0, "plan": [[x, out], ...], "back": [[x, out], ...], "under": Skin, "roof": {"h", "skin"}, "sides": [[Section, ...], ...]}`. `plan` runs from left to right as seen from the street, in x and out of this wall;
 it may turn corners, step back and run in for loggias. Each of its sides is a wall of its own with the sections `sides[i]`: x from the left end of that side (0 to its length if left out), o from its face, h as everywhere, all lists of a section.
 `back`: the points that close the outline from its right end behind the wall to its left end; underside (`h0`) and roof (`roof.h`; what stands higher gets an inner side) fill it.
+Optional `roof.coping: {out, thick, skin?}` follows the street outline with mitred corners. Projection and thickness are in metres; the skin defaults to the roof finish.
 Where two walls of a house meet, let both outlines end in the same point; a corner loggia is written on one of them. Two undersides that only touch let light through: give one a point of `back` under the other and lay it 4 mm higher. The `sections` of the wall keep the height of the house in `top`: the roof and the far version take it from there. Keep the outline in front of the wall (`out` over 0).
 
 Ground = `{"kind": "door|shop|roller|garage|gate|passage|window|porch|glazing", "x0","x1","h0","h1","head", "depth",

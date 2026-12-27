@@ -441,6 +441,15 @@ function pilaster(f, c, t, s) {
   const b = clear(c, t);
   if (!b) return;
   const { x0, x1, h0, h1 } = b, w = x1 - x0, H = h1 - h0, o = wallAt(c, b), out = t.out, style = t.style || 'plain', rich = /capital|ionic|corinth/.test(style), cut = /flute/.test(style) || (rich && w > 0.3);
+  if (t.flare > 0) {
+    const steps = !f.fine ? 3 : f.mid ? 5 : 10;
+    const curve = range(steps + 1, i => {
+      const u = 1 - i / steps;
+      return [o + out + t.flare * u ** 3, h0 + H * u];
+    });
+    f.profile([[o, h1], ...curve, [o, h0]], x0, x1, s);
+    return;
+  }
   if (!f.fine || style === 'plain' || w < 0.12) { f.box(x0, x1, h0, h1, o, o + out, s); return; }
   const base = H > 1.4 ? min(w * 0.5, H * 0.09) : 0, head = rich ? min(w * 1.05, H * 0.22) : base ? min(w * 0.36, H * 0.07) : 0, a = h0 + base, e = h1 - head, m = w * 0.07;
   if (base) course(f, mould(PROFILES.base, out + m, h0, base, 2), [{ x0: x0 - m, x1: x1 + m, w: o }], s, true, true);
@@ -702,7 +711,7 @@ function plainly(f, c, t, s) {
   if (t.type === 'cornice') f.profile([[w, t.h1], [w + t.out, t.h1], [w + t.out, t.h1 - H * 0.4], [w + t.out * 0.2, t.h0], [w, t.h0]], t.x0, t.x1, s);
   else if (t.type === 'parapet' || t.type === 'balustrade') f.box(t.x0, t.x1, t.h0, t.h1, backed(c, t) ? w : w - 0.2, w + t.out, s);
   else if (t.type === 'pediment') f.plate(/curve|round|segment|arch/.test(t.style || '') ? range(7, (i) => [(t.x0 + t.x1) / 2 + cos(PI * i / 6) * (t.x1 - t.x0) / 2, t.h0 + sin(PI * i / 6) * H]) : [[t.x0, t.h0], [t.x1, t.h0], [(t.x0 + t.x1) / 2, t.h1]], w + t.out * 0.6, s, t.out * 0.6);
-  else if (t.type === 'pilaster' && t.x1 - t.x0 > 0.3) pilaster(f, c, t, s);
+  else if (t.type === 'pilaster' && (t.flare > 0 || t.x1 - t.x0 > 0.3)) pilaster(f, c, t, s);
   else if (['string', 'slab_edge', 'plinth'].includes(t.type) && H > 0.22) for (const [a, b] of spans(c, t.x0, t.x1, t.h0, t.h1)) f.box(a, b, t.h0, t.h1, w, w + t.out, s);
 }
 

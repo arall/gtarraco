@@ -222,7 +222,7 @@ if (oldWalls) scene.add(oldWalls);
 const font = await only([-15, 125, -127, 144], async () => makeFont(ground, blocks, relief?.fronts.materials ?? await createMaterials()));
 scene.add(font);
 scene.add(makeCoques(ground, blocks, relief?.fronts.materials ?? await createMaterials()));
-const august = await only([-371, -317, -116, -90], async () => makeAugust(ground, blocks, relief?.fronts.materials ?? await createMaterials()));        // the garden at Pau Casals
+const august = await only([-386, -317, -116, -80], async () => makeAugust(ground, blocks, relief?.fronts.materials ?? await createMaterials()));        // the garden at Pau Casals
 scene.add(august);
 const unio = await only([-332, -297, 278, 325], async () => makeUnio(ground, blocks, relief?.fronts.materials ?? await createMaterials()));        // the island before Plaça del General Prim
 scene.add(unio);

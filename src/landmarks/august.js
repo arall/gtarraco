@@ -43,7 +43,14 @@ function leaf(yard, a, b, h0, top) {
 }
 
 /** The map has a plain wall along this fence. */
-export function prepareAugust(city) { const [x, z] = A(337.2, -4.9); city.walls = city.walls.filter((w) => w.c || !w.p.some((p) => Math.hypot(p[0] - x, p[1] - z) < 1.5)); }
+export function prepareAugust(city) {
+  const [x, z] = A(337.2, -4.9);
+  city.walls = city.walls.filter(w => {
+    if (w.c) return true;
+    const bank = w.p.some(([a,b]) => a === -384.94 && b === -90.01);
+    return !bank && !w.p.some(p => Math.hypot(p[0] - x, p[1] - z) < 1.5);
+  });
+}
 
 export function makeAugust(ground, blocks, materials) {
   const top = (p) => ground.top(...p), yard = new Yard();
@@ -68,6 +75,22 @@ export function makeAugust(ground, blocks, materials) {
   }
   pier(g, g.len - 0.22, g.len + 0.22, side(g.len), 2.8, 0.24);
   blocks.add(C(...CORNER), C(...LAST), side(5) + 2);
+
+  // Continue around the bank garden to the ironwork on facade 1. The
+  // corners follow the mapped boundary; intermediate pier spacing is estimated.
+  const garden = [C(...LAST), [-383.97,-99.17], [-384.94,-90.01], [-379.76,-86.75]];
+  for (let i = 1; i < garden.length; i++) {
+    const a = garden[i-1], b = garden[i], run = new Front(yard, a, b, 0);
+    const count = Math.round(run.len / STEP), span = run.len / count;
+    const level = x => top([a[0] + (b[0]-a[0])*x/run.len, a[1] + (b[1]-a[1])*x/run.len]);
+    for (let j = 0; j < count; j++) {
+      const start = j * span, end = start + span;
+      bay(run, start + .22, end - .22, level((start + end) / 2));
+      if (j + 1 < count || i + 1 < garden.length) pier(run, end - .22, end + .22, level(end), 2.8, .24);
+    }
+    blocks.add(a, b, Math.max(top(a), top(b)) + 2.54);
+  }
+  blocks.add(garden.at(-1), [-370.29,-80.45], top(garden.at(-1)) + 2.54);
 
   // The brick wall that holds the terrace over the way down
   for (let i = 0; i + 1 < RIM.length; i++) {

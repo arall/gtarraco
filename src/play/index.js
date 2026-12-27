@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import './play.css';
 import { language, onLanguage, t } from '../i18n.js';
-import { Actor, Living } from './cast.js';
+import { Living } from './cast.js';
 import { CLERK, room } from './rooms.js';
 import { State } from './state.js';
 import { Finisher } from '../finish.js';
@@ -85,7 +85,7 @@ async function begin({ renderer, scene, city, ground, blocks, me, keys }) {
   // ---------------------------------------------------------------- insides
   let sheen = null, finish = null, sized = ''; let show = null, near = null, count = 0, busy = false;
   const wait = (s) => new Promise((r) => setTimeout(r, s * 1000)), dim = (v, s = FADE) => { curtain.style.transition = `opacity ${s}s`; curtain.style.opacity = v; return wait(s); };
-  const actor = async (who) => { if (!cast[who]) { const sheet = who === 'clerk' ? CLERK : await get(`characters/${who}.json`); cast[who] = sheet.body && new URLSearchParams(location.search).get('people') === 'new' ? await Living.make(sheet) : new Actor(sheet); } return cast[who]; };
+  const actor = async (who) => (cast[who] ??= await Living.make(who === 'clerk' ? CLERK : await get(`characters/${who}.json`)));
   async function enter(name, who) {
     busy = true; keys.clear(); me.v = 0; button.textContent = '';
     try {
@@ -101,7 +101,7 @@ async function begin({ renderer, scene, city, ground, blocks, me, keys }) {
   /** A scene of a mission. Its clock is that of the voices; without them (no file, sound refused) lines last as long as they take to read. */
   async function cinema(m, name) {
     const s = m.scenes[name], sheet = await get(`missions/${m.id}/${name}.ai.json`).catch(() => null), timed = new Map(sheet?.lines.map((l) => [l.id, l])); let at = 0.4;
-    const lines = s.lines.map((l) => { const q = timed.get(l.id), a = q?.at ?? at + (l.fade ? 1.6 : 0.45), e = q?.end ?? a + Math.max(1.6, l.text.ca.length * 0.075); at = e; return { ...l, at: a, end: e }; });
+    const lines = s.lines.map((l) => { const q = timed.get(l.id), a = q?.at ?? at + (l.fade ? 1.6 : 0.45), e = q?.end ?? a + Math.max(1.6, l.text.ca.length * 0.075); at = e; return { ...l, at: a, end: e, mouth: q?.mouth }; });
     await enter(s.room, [...new Set(['player', ...s.lines.map((l) => l.who)])]);
     const voice = sheet && new Audio(`${base}missions/${m.id}/${sheet.file}`), heard = () => { try { return Number(localStorage.getItem('gtarraco.volume') ?? 50) / 100; } catch { return 0.5; } };
     skip.textContent = t('skip');
@@ -116,7 +116,7 @@ async function begin({ renderer, scene, city, ground, blocks, me, keys }) {
         const i = lines.findLastIndex((l) => clock >= l.at - (l.fade ? 0.7 : 0.15)), l = lines[i], says = l && clock >= l.at && clock <= l.end;
         if (i !== line) { line = i; show.shot = l.shot; show.begun = show.time; for (let k = 0; k <= i; k++) { const o = show.room.things[lines[k].act]; if (o) o.visible = true; } if (show.room.things.serve?.visible) show.room.things.bread.visible = false; }
         const dark = lines.reduce((v, q) => (q.fade ? Math.max(v, 1 - Math.abs(clock - q.at + 0.8) / 0.55) : v), 0); curtain.style.transition = 'none'; curtain.style.opacity = Math.max(0, Math.min(1, dark * 1.8, 1), show.time < FADE ? 1 - show.time / FADE : 0);
-        show.says = says ? l.who : null; const text = l && clock <= l.end + 0.35 ? say(l.text) : '';
+        show.says = says ? l.who : null; show.letter = says && l.mouth ? l.mouth.findLast(([m]) => m <= clock + 0.04)?.[1] ?? '' : null; const text = l && clock <= l.end + 0.35 ? say(l.text) : '';
         const key = text && l.who + text; if (show.key !== key) { show.key = key; words.replaceChildren(); if (text) { const e = document.createElement('em'), n = cast[l.who].sheet.name; e.textContent = `${typeof n === 'string' ? n : say(n)}: `; words.append(e, text); } }
         if (clock > lines.at(-1).end + 0.6) done();
       };
@@ -178,7 +178,7 @@ async function begin({ renderer, scene, city, ground, blocks, me, keys }) {
       show.time += dt; show.tick?.(dt); if (!show) return;
       const [p, q, fov] = show.room.shots[show.shot], k = Math.min(1, (show.time - show.begun) / 9);
       from.set(...p).lerp(to.set(...q), 0.09 * k); camera.position.copy(from); camera.aspect = innerWidth / innerHeight; camera.fov = camera.aspect < 1 ? Math.min(75, fov * 1.35) : fov; camera.updateProjectionMatrix(); camera.lookAt(to.set(...q));
-      for (const [who, a] of Object.entries(show.actors)) a.update(dt, show.says === who);
+      for (const [who, a] of Object.entries(show.actors)) a.update(dt, show.says === who, show.letter);
       if (count++ % 12 === 0) purse();
       const size = `${innerWidth},${innerHeight}`; if (size !== sized) { sized = size; finish.resize(innerWidth, innerHeight); }
       renderer.shadowMap.needsUpdate = true; finish.render();

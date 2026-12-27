@@ -5,7 +5,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
  * People with real bodies and faces, baked by scripts/humans.py. They move as those of walker.js do: same calls, same bones, so either can stand in for the other.
  * `human(name)` gives one; bodies, pictures and materials are shared by all who look alike.
  */
-const loader = new GLTFLoader(), known = new Map(), soft = (a, b, v) => { const t = Math.min(1, Math.max(0, (v - a) / (b - a))); return t * t * (3 - 2 * t); };
+const Q = new THREE.Quaternion(), E1 = new THREE.Quaternion(), D = new THREE.Vector3(), loader = new GLTFLoader(), known = new Map(), soft = (a, b, v) => { const t = Math.min(1, Math.max(0, (v - a) / (b - a))); return t * t * (3 - 2 * t); };
 const load = (name) => { if (!known.has(name)) known.set(name, loader.loadAsync(`${import.meta.env.BASE_URL}people/humans/${name}.glb`).then(prepare)); return known.get(name); };
 
 /** Light goes a little into skin: red comes round the edge of the shade. */
@@ -36,10 +36,16 @@ export class Human {
     this.look = look; this.group = new THREE.Group(); this.root = new THREE.Group(); this.root.rotation.y = Math.PI; this.group.add(this.root); this.phase = this.pace = this.time = 0;
     const list = kind.bones.map(({ name, at }) => { const b = new THREE.Bone(); b.name = name; b.position.copy(at); return b; }); this.bones = Object.fromEntries(list.map((b) => [b.name, b]));
     kind.bones.forEach(({ parent }, i) => (parent ? this.bones[parent] : this.root).add(list[i])); this.skeleton = new THREE.Skeleton(list, kind.inverse); this.rest = kind.bones[0].at.clone();
-    const at = (n) => { let y = 0, b = kind.bones.find((x) => x.name === n); while (b) { y += b.at.y; b = kind.bones.find((x) => x.name === b.parent); } return y; };
-    this.leg = [at('lThigh') - at('lShin'), at('lShin') - at('lFoot'), at('lFoot')]; this.drop = this.rest.y - at('lThigh');
+    this.measure(kind);
     this.meshes = kind.meshes.map((m) => { const o = new THREE.SkinnedMesh(m.geometry, m.material); o.name = m.name; o.bind(this.skeleton, new THREE.Matrix4()); o.frustumCulled = false; o.castShadow = !['brows', 'lashes', 'teeth', 'eyes'].includes(m.name); o.receiveShadow = true; if (m.morphTargetDictionary) { o.morphTargetDictionary = m.morphTargetDictionary; o.morphTargetInfluences = m.morphTargetInfluences.slice(); } this.root.add(o); return o; });
     this.faces = this.meshes.filter((m) => m.morphTargetDictionary); this.want = {}; this.now = {};
+  }
+
+  /** Lengths of the legs, for the way it walks. */
+  measure(kind) {
+    const at = (n) => { let y = 0, b = kind.bones.find((x) => x.name === n); while (b) { y += b.at.y; b = kind.bones.find((x) => x.name === b.parent); } return y; };
+    this.leg = [at('lThigh') - at('lShin'), at('lShin') - at('lFoot'), at('lFoot')]; this.drop = this.rest.y - at('lThigh');
+    this.rest = kind.bones[0].at.clone();
   }
 
   /** Movements of the face, 0 to 1: open, wide, round, press, smile, blink, brows. */
@@ -70,6 +76,34 @@ export class Human {
     b.neck.rotation.set(-0.03 * go - 0.08 * run + 0.05 * old, -0.05 * swing + 0.15 * (1 - go) * glance, 0); b.head.rotation.set(-0.06 * old - 0.08 * run + 0.02 * rest, -0.04 * swing + 0.28 * (1 - 0.7 * go) * glance, 0.02 * rest);
   }
 
+  /** Seen by the eye that sits in it: only arms and legs are drawn. The shadow stays whole. */
+  headless(on) {
+    if (!this.own) { this.own = { value: false }; for (const m of this.meshes) { const old = m.material, n = m.material = old.clone(), was = old.onBeforeCompile; n.onBeforeCompile = (s, r) => { was.call(n, s, r); s.uniforms.own = this.own; s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying float vTrunk;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvTrunk = dot(skinWeight, step(skinIndex, vec4(6.5)) + step(vec4(13.5), skinIndex) * step(skinIndex, vec4(15.5)));'); s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform bool own; varying float vTrunk;').replace('#include <clipping_planes_fragment>', '#include <clipping_planes_fragment>\nif (own && vTrunk > .35) discard;'); }; n.customProgramCacheKey = () => `own${old.customProgramCacheKey()}`; } }
+    this.own.value = on;
+  }
+
+  /** Turns bone `n` so that the next one lies in direction `d` of the body. */
+  aim(n, next, d) { const b = this.bones[n], up = b.parent.getWorldQuaternion(Q).premultiply(this.back); D.copy(this.bones[next].position).normalize().applyQuaternion(up); b.quaternion.setFromUnitVectors(D, d).multiply(up).premultiply(up.clone().invert()); b.updateMatrixWorld(true); }
+
+  /** Brings the end of a limb of two bones to `goal`; the joint between goes to the side of `bend`. All in the space of the body. */
+  reach(a, b, c, goal, bend) {
+    const from = this.root.worldToLocal(this.bones[a].getWorldPosition(new THREE.Vector3())), d = goal.clone().sub(from), l1 = this.bones[b].position.length(), l2 = this.bones[c].position.length(), l = Math.min(d.length(), l1 + l2 - 0.001), k = (l1 * l1 - l2 * l2 + l * l) / (2 * l); d.normalize();
+    const mid = d.clone().multiplyScalar(k).addScaledVector(bend.addScaledVector(d, -bend.dot(d)).normalize(), Math.sqrt(Math.max(0, l1 * l1 - k * k))); this.aim(a, b, mid.clone().normalize()); this.aim(b, c, d.multiplyScalar(l).sub(mid).normalize());
+  }
+
+  /** On the bike: hands on the grips, feet on the pedals. The body looks along z, the bike along -z. */
+  ride(bike, { pedal, steer, v }, dt) {
+    const { bones: b, group: g } = this, V = (x, y, z) => new THREE.Vector3(x, y, z); this.time += dt; bike.lean.matrixWorld.decompose(g.position, g.quaternion, g.scale);
+    const lowSide = 0.02 * Math.sin(pedal); b.pelvis.position.set(0, 1.095 + this.drop, -0.27); b.pelvis.rotation.set(0.3, 0, lowSide); b.waist.rotation.set(0.12, 0, -lowSide); b.chest.rotation.set(0.12, -0.12 * steer, 0); b.neck.rotation.set(-0.14, 0.1 * steer, 0); b.head.rotation.set(-0.3, 0.35 * steer, 0); for (const e of 'lr') b[`${e}Clav`].rotation.set(0, 0, 0);
+    g.updateMatrixWorld(true); this.back = this.root.getWorldQuaternion(new THREE.Quaternion()).invert(); const inBody = (p) => this.root.worldToLocal(p);
+    for (const [e, s] of [['l', -1], ['r', 1]]) {   // the left of the body is where x < 0 on the bike
+      const a = -pedal + (s > 0 ? 0 : Math.PI), foot = bike.lean.localToWorld(V(0.125 * s, 0.3 + Math.cos(a) * 0.17 + 0.012 + this.leg[2], 0.19 + Math.sin(a) * 0.17));
+      this.reach(`${e}Thigh`, `${e}Shin`, `${e}Foot`, inBody(foot), V(-0.12 * s, 0.3, 1)); b[`${e}Foot`].quaternion.copy(b[`${e}Foot`].parent.getWorldQuaternion(Q).premultiply(this.back).invert()).multiply(E1.setFromEuler(new THREE.Euler(0.12 + 0.16 * Math.sin(a), 0, 0))); b[`${e}Toe`].rotation.x = 0;
+      const grip = inBody(bike.bar.localToWorld(V(0.272 * s, 0.418, 0.03))), wrist = inBody(bike.bar.localToWorld(V(0.302 * s, 0.452, 0.118))); this.reach(`${e}Arm`, `${e}Fore`, `${e}Hand`, wrist, V(-0.75 * s, -0.8, -0.25));
+      this.aim(`${e}Hand`, `${e}Grip`, grip.sub(wrist).normalize()); b[`${e}Hand`].quaternion.multiply(E1.setFromAxisAngle(D.copy(b[`${e}Grip`].position).normalize(), s * -1.05)); b[`${e}Grip`].rotation.set(0, 0, s * 1.25);
+    }
+  }
+
   /** Sits on something `high` metres over the feet. */
   sit(high, way, dt) {
     const { bones: b } = this, t = this.time += dt, turn = Math.sin(t * 0.23 + way * 20); b.pelvis.position.set(this.rest.x, high / this.root.scale.y + 0.13, this.rest.z); b.pelvis.rotation.set(-0.08, 0, 0); b.waist.rotation.set(0.06, 0, 0); b.chest.rotation.set(0.01 * Math.sin(t * 1.5) + 0.04, 0.06 * turn, 0); b.neck.rotation.set(0.03, 0.15 * turn ** 3, 0); b.head.rotation.set(0.05, 0.3 * turn ** 3, 0);
@@ -83,17 +117,5 @@ export class Human {
     b.head.rotation.x += 0.05 * Math.sin(t * (says ? 2.6 : 1.1)); b.head.rotation.y += 0.07 * Math.sin(t * 0.9); b.neck.rotation.z += 0.03 * k * Math.sin(t * 1.4);
   }
 }
-/** Somebody of the crowd, with the calls of Walker: `dress` makes somebody else of him, `detail` picks the version that is drawn. */
-const kinds = {};
-export async function loadPassers() { await Promise.all([['man', 'passer_m'], ['woman', 'passer']].map(async ([sex, name]) => { kinds[sex] = await load(name); })); }
-export class Passer {
-  constructor(look) { this.group = new THREE.Group(); this.all = {}; this.dress(look); }
-  dress(look) {
-    const h = this.is = this.all[look.sex] ??= new Human(kinds[look.sex]); this.look = h.look = { ...look, old: Math.min(1, Math.max(0, ((look.age || 30) - 60) / 25)) }; this.group.clear(); this.group.add(h.root); h.time = (look.rhythm || 0) * 24; h.root.scale.setScalar((look.scale || 1) * (look.sex === 'man' ? 1.75 / 1.74 : 1.75 / 1.65) * (look.sex === 'man' ? 1 : 1)); this.meshes = h.meshes;
-  }
-  set phase(v) { this.is.phase = v; } set time(v) { this.is.time = v; } get time() { return this.is.time; } get skeleton() { return this.is.skeleton; }
-  detail(far, shadow, d = far ? 30 : 10) { const m = this.meshes[0], k = kinds[this.look.sex].levels; m.geometry = k[Math.min(k.length - 1, d < 5 ? 0 : d < 14 ? 1 : 2)]; if (shadow) m.layers.enable(1); else m.layers.disable(1); }
-  move(v, dt) { this.is.move(v, dt); } talk(says) { this.is.talk(says); } sit(high, way, dt) { this.is.sit(high, way, dt); }
-}
-
-export const human = async (name, look) => new Human(await load(name), look);
+/** `close`: seen from near, with teeth and lashes. */
+export const human = async (name, look, close = true) => { const h = new Human(await load(name), look); if (!close) for (const m of h.meshes) if (['teeth', 'lashes'].includes(m.name)) m.visible = false; return h; };

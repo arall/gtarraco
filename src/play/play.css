@@ -3,6 +3,7 @@
 #stamina { height: 5px; margin-top: 6px; border-radius: 3px; background: #ffffff33; overflow: hidden; } #stamina i { display: block; height: 100%; background: #f0c04a; transform-origin: left; }
 #goal { left: 16px; top: 104px; max-width: 330px; pointer-events: none; } #goal:empty, #use:empty, #told:empty { display: none; } #goal strong { display: block; color: #f7d25c; }
 #use { left: 50%; bottom: 96px; transform: translateX(-50%); border: 0; color: #fff; font: 600 16px system-ui; cursor: pointer; }
+#swap { right: 20px; bottom: 210px; border: 0; font-size: 26px; }
 #told { left: 50%; top: 24%; transform: translateX(-50%); font-size: 22px; font-weight: 700; text-align: center; white-space: pre-line; pointer-events: none; }
 #stage { position: fixed; inset: 0; z-index: 5; display: none; } #stage.on { display: block; }
 #stage .bar { position: absolute; left: 0; right: 0; height: 9vh; background: #000; } #stage .bar.low { bottom: 0; }
@@ -12,5 +13,5 @@
 #shelf button { border: 0; border-radius: 12px; padding: 12px 18px; min-width: 150px; background: #10161ce0; color: #fff; font: 600 16px system-ui; cursor: pointer; } #shelf button:hover, #shelf button:focus-visible { background: #29576b; } #shelf small { display: block; opacity: .8; }
 #curtain { position: fixed; inset: 0; z-index: 6; background: #000; opacity: 0; pointer-events: none; }
 @media (max-width: 700px) { #goal { top: 150px; font-size: 13px; right: 16px; max-width: none; } #use { bottom: 190px; } }
-.indoors :is(#places, #menu, #help, #map, #location, #nearby, #speed, #credit, #goal, #use, #note) { visibility: hidden; }
+.indoors :is(#swap, #places, #menu, #help, #map, #location, #nearby, #speed, #credit, #goal, #use, #note) { visibility: hidden; }
 .indoors #wallet { bottom: auto; top: 11vh; }

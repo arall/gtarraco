@@ -2,29 +2,9 @@
  "note": "A tribute to Eduard Boada (1942-2024). Face and clothes read from published photographs (docs/missions.md). The voice is invented: no recording of him was used.",
  "name": "Senyor Boada",
  "look": {
-  "sex": "man",
   "age": 75,
-  "hair": "bald",
-  "top": "shirt",
-  "low": "trousers",
-  "bag": "",
-  "pattern": "plain",
-  "skin": "#dba98a",
-  "hairs": "#d6d2ca",
-  "tops": "#a9c4dc",
-  "lows": "#1b1c22",
-  "shoes": "#1d1d1f",
-  "bags": "#000000",
-  "second": "#000000",
-  "scale": 0.97,
-  "wide": 1.16,
-  "build": 0.55,
   "rhythm": 0.3
  },
- "extras": [
-  "glasses",
-  "cropped"
- ],
  "voice": {
   "provider": "elevenlabs",
   "model": "eleven_v4",
@@ -36,17 +16,6 @@
    "prompt": "A lively old Catalan tavern keeper, about 72, native Catalan speaker from the Tarragona countryside. Talks fast and off the cuff in everyday Catalan, linking one thought to the next, with a mischievous dry humour and a smile in the voice. Slightly raspy, warm, unpolished; an ordinary man chatting across his bar, not an actor or announcer. Quick bursts, short hesitations, then a deadpan punchline.",
    "date": "2026-12-27"
   }
- },
- "head": [
-  1.1,
-  0.98,
-  1.05
- ],
- "face": {
-  "cheeks": 1,
-  "jaw": 0.8,
-  "nose": 0.9,
-  "neck": 1
  },
  "body": "boada"
 }

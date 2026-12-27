@@ -1,44 +1,4 @@
-{
- "file": "wrong.mp3",
- "provider": "elevenlabs",
- "model": "eleven_v4",
- "how": "text to dialogue, the whole conversation at once",
- "settings": {
-  "stability": 0.5
- },
- "seed": 4301,
- "language": "ca",
- "date": "2026-12-27",
- "script": "scripts/voices.py",
- "edited": "loudness evened, silence at fades, with ffmpeg",
- "voices": {
-  "boada": {
-   "provider": "elevenlabs",
-   "model": "eleven_v4",
-   "id": "OtDw5rv5KdvdfEmVmNIT",
-   "name": "GTArraco · Boada A (veu inventada)",
-   "made": {
-    "how": "voice design from a text, no recording of anybody",
-    "model": "eleven_ttv_v3",
-    "prompt": "A lively old Catalan tavern keeper, about 72, native Catalan speaker from the Tarragona countryside. Talks fast and off the cuff in everyday Catalan, linking one thought to the next, with a mischievous dry humour and a smile in the voice. Slightly raspy, warm, unpolished; an ordinary man chatting across his bar, not an actor or announcer. Quick bursts, short hesitations, then a deadpan punchline.",
-    "date": "2026-12-27"
-   }
-  }
- },
- "lines": [
-  {
-   "id": "no_es",
-   "who": "boada",
-   "text": "Ui, no, no. Aquesta no és la mida.",
-   "at": 0.3,
-   "end": 3.26
-  },
-  {
-   "id": "torna",
-   "who": "boada",
-   "text": "Mira bé la de la paret, i torna-hi. Sense pressa, eh?",
-   "at": 3.26,
-   "end": 6.86
-  }
- ]
-}
+{"file":"wrong.mp3","provider":"elevenlabs","model":"eleven_v4","how":"text to dialogue, the whole conversation at once","settings":{"stability":0.5},"seed":4301,"language":"ca","date":"2026-12-27","script":"scripts/voices.py","edited":"loudness evened, silence at fades, with ffmpeg","voices":{"boada":{"provider":"elevenlabs","model":"eleven_v4","id":"OtDw5rv5KdvdfEmVmNIT","name":"GTArraco · Boada A (veu inventada)","made":{"how":"voice design from a text, no recording of anybody","model":"eleven_ttv_v3","prompt":"A lively old Catalan tavern keeper, about 72, native Catalan speaker from the Tarragona countryside. Talks fast and off the cuff in everyday Catalan, linking one thought to the next, with a mischievous dry humour and a smile in the voice. Slightly raspy, warm, unpolished; an ordinary man chatting across his bar, not an actor or announcer. Quick bursts, short hesitations, then a deadpan punchline.","date":"2026-12-27"}}},
+"lines":[
+{"id":"no_es","who":"boada","text":"Ui, no, no. Aquesta no és la mida.","at":0.3,"end":3.26,"mouth":[[0.34,"u"],[0.48,"i"],[0.62,""],[0.82,"n"],[0.88,"o"],[1.04,"n"],[1.1,"o"],[1.24,""],[1.7,"a"],[1.78,"q"],[1.8,"u"],[1.86,"e"],[1.88,"s"],[1.98,"t"],[2.02,"a"],[2.22,"n"],[2.26,"o"],[2.38,"e"],[2.46,"s"],[2.52,"l"],[2.56,"a"],[2.64,"m"],[2.7,"i"],[2.78,"d"],[2.82,"a"],[2.92,""]]},
+{"id":"torna","who":"boada","text":"Mira bé la de la paret, i torna-hi. Sense pressa, eh?","at":3.26,"end":6.86,"mouth":[[3.42,"m"],[3.46,"i"],[3.5,"r"],[3.52,"a"],[3.62,"b"],[3.66,"e"],[3.76,"l"],[3.78,"a"],[3.86,"d"],[3.88,"e"],[3.96,"l"],[3.98,"a"],[4.08,"p"],[4.1,"a"],[4.16,"r"],[4.22,"e"],[4.28,"t"],[4.4,""],[4.7,"i"],[4.8,"t"],[4.84,"o"],[4.9,"r"],[4.96,"n"],[5.0,"a"],[5.16,"i"],[5.2,""],[5.66,"s"],[5.7,"e"],[5.72,"n"],[5.82,"s"],[5.84,"e"],[5.98,"p"],[6.02,"r"],[6.08,"e"],[6.1,"s"],[6.28,"a"],[6.4,"e"],[6.48,""]]}],"lips":"forced alignment of ElevenLabs, scripts/lips.py"}

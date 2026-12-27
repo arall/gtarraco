@@ -16,13 +16,9 @@ import sys
 import urllib.error
 import urllib.request
 
+from voices_key import key
+
 FADE, LANGUAGE, MODEL = 1.6, 'ca', 'eleven_v4'   # FADE: seconds of silence before a line that comes after a fade
-
-
-def key():
-    path = os.path.expanduser('~/.config/elevenlabs/key')
-    k = os.environ.get('ELEVENLABS_API_KEY') or (os.path.exists(path) and open(path).read().strip())
-    return k or sys.exit('no key: set ELEVENLABS_API_KEY or write it to ~/.config/elevenlabs/key')
 
 
 def converse(lines, voices, seed):

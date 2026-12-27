@@ -63,8 +63,13 @@ def pose(v, w, joints, R, at):
     return out
 
 
-def picture(src, name, size, tint=None, quality=82):
+def picture(src, name, size, tint=None, quality=82, fill=False):
     im = Image.open(src)
+    if fill and im.mode == 'RGBA':   # holes in the picture are not holes in the cloth
+        a = np.asarray(im).copy()
+        hole = a[..., 3] < 128
+        a[hole, :3] = np.asarray(im.convert('RGB').filter(ImageFilter.MedianFilter(3)).resize((64, 64)).resize(im.size))[hole] // 2 + a[~hole, :3].mean(0).astype('uint8') // 2
+        im = Image.fromarray(a[..., :3])
     im = im.convert('RGBA' if im.mode in ('RGBA', 'LA', 'P') and np.asarray(im.convert('RGBA'))[..., 3].min() < 250 else 'RGB')
     im = im.resize((size, size), Image.LANCZOS)
     if tint:
@@ -213,10 +218,18 @@ def bake(name, spec):
             high = {i: pts[part == i][:, 1].max() > joints[NAMES.index('neck')][1] - 1.6 for i in set(part)}
             several = len(set(high.values())) > 1   # shirt and trousers that are not sewn together: each its own colour, whatever hangs over the belt
             p = {**p, 'colour': paint(p['top'][0], regions(1024, q.vt, q.faces, lambda f: high[part[f[0][0]]] if several else pts[[c[0] for c in f]][:, 1].mean() > belt), 0.9, 1, 0, p['top'][1:] or None, glob.glob(q.folder + '/*_ao.png')[0] if p.get('plain') else None)}
-        m = {**p, 'name': p['name'], 'map': picture(glob.glob(f"{q.folder}/{p.get('map', '*diffuse.png')}")[0] if '/' not in p.get('map', '') else f"{hb.PACKS}/{p['map']}", f"{name}_{p['name']}", p.get('size', 1024), p.get('colour'))}
+        m = {**p, 'name': p['name'], 'map': picture(glob.glob(f"{q.folder}/{p.get('map', '*diffuse.png')}")[0] if '/' not in p.get('map', '') else f"{hb.PACKS}/{p['map']}", f"{name}_{p['name']}", p.get('size', 1024), p.get('colour'), fill=p['name'] == 'cloth')}
         n = p.get('bumps') and glob.glob(f"{q.folder}/{p['bumps']}")
         m['normal'] = picture(n[0], f"{name}_{p['name']}_n", p.get('size', 1024), None, 88) if n else None
-        mesh(p['name'], q.fit(v), q.vt, q.faces, q.weigh(w0), material(m), [q.fit(x) for x in moved.values()] if p.get('face') else None)
+        shapes = [q.fit(x) for x in moved.values()] if p.get('face') else None
+        rest, own = q.fit(v), q.faces
+        if p['name'] == 'teeth':   # the upper row alone, a little back and up: of the lower one hardly anything is seen when people talk
+            part = q.parts()
+            up = {n for n in set(part) if rest[part == n][:, 1].mean() > rest[:, 1].mean()}
+            own = [f for f in q.faces if part[f[0][0]] in up]
+            rest = rest + [0, 0.05, -0.08]
+            shapes = [rest] * len(moved)
+        mesh(p['name'], rest, q.vt, own, q.weigh(w0), material(m), shapes)
     if spec.get('atlas'):
         one(glb, meshes, mats, imgs, name)
     J = metres(at)

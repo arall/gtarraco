@@ -11,8 +11,8 @@
   },
   "face": {
    "head/head-round": 0.6,
-   "head/head-fat-incr": 0.55,
-   "cheek/cheek-volume-incr": 0.45,
+   "head/head-fat-incr": 0.8,
+   "cheek/cheek-volume-incr": 0.6,
    "neck/neck-double-incr": 0.8,
    "neck/neck-scale-horiz-incr": 0.5,
    "neck/neck-scale-vert-decr": 0.4,
@@ -23,14 +23,19 @@
    "mouth/mouth-upperlip-height-decr": 0.6,
    "mouth/mouth-lowerlip-height-decr": 0.3,
    "mouth/mouth-angles-down": 0.15,
-   "eyes/eye-bag-incr": 0.35,
+   "eyes/eye-bag-incr": 0.6,
    "ears/ear-scale-incr": 0.4,
    "forehead/forehead-scale-vert-decr": 0.45,
    "head/head-scale-vert-decr": 0.55,
    "eyes/eye-height2-incr": 0.35,
    "head/head-scale-horiz-incr": 0.25,
    "neck/neck-trans-backward": 0.2,
-   "eyebrows/eyebrows-angle-up": 0.7
+   "eyebrows/eyebrows-angle-up": 0.35,
+   "cheek/cheek-trans-down": 0.5,
+   "mouth/mouth-scale-horiz-incr": 0.25,
+   "nose/nose-scale-depth-incr": 0.25,
+   "mouth/mouth-laugh-lines-in": 0.5,
+   "chin/chin-height-incr": 0.2
   },
   "skin": {
    "from": "makehuman_system_assets/skins/old_caucasian_male/*.png",
@@ -43,8 +48,8 @@
     0.85
    ],
    "tint": [
-    0.86,
-    0.9,
+    0.8,
+    0.88,
     0.95
    ]
   },
@@ -70,9 +75,9 @@
     "rough": 0.9,
     "double": true,
     "colour": [
-     150,
-     140,
-     128
+     190,
+     184,
+     174
     ]
    },
    {
@@ -91,7 +96,17 @@
     "map": "*.png",
     "size": 256,
     "face": true,
-    "rough": 0.3
+    "rough": 0.3,
+    "tint": [
+     0.62,
+     0.55,
+     0.45
+    ],
+    "colour": [
+     226,
+     214,
+     190
+    ]
    },
    {
     "from": "makehuman_system_assets/clothes/male_casualsuit01",
@@ -181,7 +196,17 @@
     "map": "*.png",
     "size": 256,
     "face": true,
-    "rough": 0.3
+    "rough": 0.3,
+    "tint": [
+     0.62,
+     0.55,
+     0.45
+    ],
+    "colour": [
+     226,
+     214,
+     190
+    ]
    },
    {
     "from": "makehuman_system_assets/hair/short04",
@@ -276,7 +301,17 @@
     "map": "*.png",
     "size": 256,
     "face": true,
-    "rough": 0.3
+    "rough": 0.3,
+    "tint": [
+     0.62,
+     0.55,
+     0.45
+    ],
+    "colour": [
+     226,
+     214,
+     190
+    ]
    },
    {
     "from": "makehuman_system_assets/hair/ponytail01",
@@ -306,103 +341,6 @@
    },
    {
     "from": "makehuman_system_assets/clothes/shoes06",
-    "name": "shoes",
-    "size": 512,
-    "rough": 0.7
-   }
-  ],
-  "atlas": true
- },
- "passer_m": {
-  "tall": 1.74,
-  "body": {
-   "sex": "male",
-   "age": 0.7,
-   "muscle": 0.58,
-   "weight": 0.6,
-   "height": 0.55
-  },
-  "face": {
-   "head/head-square": 0.4,
-   "nose/nose-hump-incr": 0.3
-  },
-  "skin": {
-   "from": "makehuman_system_assets/skins/young_caucasian_male/*.png",
-   "size": 1024
-  },
-  "pieces": [
-   {
-    "from": "makehuman_system_assets/eyes/high-poly",
-    "name": "eyes",
-    "map": "makehuman_system_assets/eyes/materials/brown_eye.png",
-    "size": 512,
-    "rough": 0.08,
-    "hides": false,
-    "alpha": true,
-    "cut": 0.5
-   },
-   {
-    "from": "makehuman_system_assets/eyebrows/eyebrow002",
-    "name": "brows",
-    "map": "*.png",
-    "size": 256,
-    "alpha": true,
-    "cut": 0.25,
-    "face": true,
-    "rough": 0.9,
-    "double": true
-   },
-   {
-    "from": "makehuman_system_assets/eyelashes/eyelashes01",
-    "name": "lashes",
-    "map": "*.png",
-    "size": 256,
-    "alpha": true,
-    "cut": 0.55,
-    "face": true,
-    "double": true
-   },
-   {
-    "from": "makehuman_system_assets/teeth/teeth_base",
-    "name": "teeth",
-    "map": "*.png",
-    "size": 256,
-    "face": true,
-    "rough": 0.3
-   },
-   {
-    "from": "makehuman_system_assets/hair/short04",
-    "name": "hair",
-    "size": 1024,
-    "alpha": true,
-    "cut": 0.35,
-    "double": true,
-    "rough": 0.6,
-    "hides": false,
-    "colour": [
-     58,
-     42,
-     32
-    ]
-   },
-   {
-    "from": "makehuman_system_assets/clothes/male_casualsuit06",
-    "name": "cloth",
-    "bumps": "*normal.png",
-    "size": 1024,
-    "rough": 0.9,
-    "double": true,
-    "top": [
-     [
-      214,
-      210,
-      198
-     ]
-    ],
-    "plain": true
-   },
-   {
-    "from": "makehuman_system_assets/clothes/shoes05",
     "name": "shoes",
     "size": 512,
     "rough": 0.7

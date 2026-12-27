@@ -46,7 +46,9 @@ import { STATION, makeStation, stationWalks } from './landmarks/station.js';
 import { BRIDGE } from './landmarks/seafront.js';
 import { contacts } from './street/contact.js';
 import { Signals, loadSignals } from './street/signals.js';
-import { Walker, loadPeople } from './street/walker.js';
+import { loadPeople } from './street/walker.js';
+import { human } from './street/human.js';
+import { folkStats, loadFolk, throng } from './street/folk.js';
 import { setupPlay } from './play/index.js';
 
 const PLACES = [
@@ -116,7 +118,7 @@ const [city, heights, houseHeights, farHeights, mask, orto, farPhoto, street, st
   Promise.all(pavingNames.map(n => file(`${n}.json`, 'json'))),
   location.search.includes('nowalls') ? [] : import('./landmarks/walls.js').then(async m => [m, await m.loadWalls()]).catch(e => (console.error('no Roman walls', e), [])),
   // Start the large static downloads before geometry construction occupies the main thread.
-  file('cathedral.bin','arrayBuffer'), file('monuments.bin','arrayBuffer'), loadPeople(), loadWalks(), loadRoads(), loadSignals(), loadRailway(), loadTimes(),
+  file('cathedral.bin','arrayBuffer'), file('monuments.bin','arrayBuffer'), loadPeople(false), loadWalks(), loadRoads(), loadSignals(), loadRailway(), loadTimes(),
 ]).catch((e) => { failed('failed'); throw e; });
 fetchScans();
 // ?at= builds only what is near one spot: src/zone.js
@@ -247,7 +249,7 @@ const station = await only([-286, 36, 456, 718], async () => makeStation(railway
 const { under } = railwayPlan;   // the way under the tracks: who is in it has `me.low`
 scene.add(station); stationWalks(walks, railwayPlan, ground, BRIDGE);
 performance.mark('ride:actors');
-if (new URLSearchParams(location.search).get('people') === 'new') await (await import('./street/human.js')).loadPassers();
+await loadFolk(renderer, { copies: +new URLSearchParams(location.search).get('wardrobe') || 1, ...(phone && { cloth: 256, skin: 0.5 }) });
 const bike = new Bike(), cars = await loadCars(ground, blocks), crowd = new Crowd(ground, blocks, wardrobe, walks);
 // ?notraffic leaves the moving cars out.
 const traffic = location.search.includes('notraffic') ? null : new Traffic(ground, cars, roads);
@@ -257,11 +259,11 @@ scene.add(signals.group);
 crowd.seats = [...furniture.userData.seats, ...station.userData.seats];
 /** Out of walls, moving cars and trains. */
 const push = (p, r, y) => { const wall = blocks.push(p, r, y); if (me.mode !== 'foot' && under.well(p.x, p.z)) { const x = me.x - p.x, z = me.z - p.z, l = Math.hypot(x, z) || 1; p.x = me.x; p.z = me.z; return { x: x / l, z: z / l }; } return trains.push(p, r, y) || traffic?.push(p, r) || wall; };
-const walker = new Walker({ sex: 'man', age: 32, hair: 'short', top: 'tee', low: 'jeans', bag: '', skin: 0xc08a68, hairs: 0x2a1d15, tops: 0x2f4a5c, lows: 0x3a5678, shoes: 0xe4e0d6, bags: 0, second: 0 });
-walker.group.visible = false;
+const walker = await human('player', { rhythm: 0.5 }, false);
 // All that moves: its shadows are drawn every frame. `mine` is what the player moves.
+bike.group.visible = false;
 const actors = new THREE.Group(), mine = new THREE.Group();
-mine.add(bike.group, walker.group); actors.add(mine, crowd.group); if (traffic) actors.add(traffic.group); actors.add(trains.group);
+mine.add(bike.group, walker.group); actors.add(mine, crowd.group, throng()); if (traffic) actors.add(traffic.group); actors.add(trains.group);
 scene.add(actors, cars.group);
 const groundContacts = contacts(scene, cars, traffic, crowd);
 
@@ -285,11 +287,13 @@ cars.changed = () => shade.soon();
 if (relief) relief.changed = relief.fronts.changed = (come, gone, distant) => { if (gone) sight.drop(gone); if (come) { sight.add(come); shed(come, false); if (!distant) shade.soon(); } };
 
 // ---------------------------------------------------------------- riding
-const me = { mode: 'bike', stamp: 0, x: 0, z: 0, y: 0, yaw: 0, v: 0, steer: 0, pitch: 0, lean: 0, rolled: 0, pedal: 0 };
+// One begins on foot; the bike comes when it is called. ?bike begins in the saddle, as some scripts want.
+const saddled = new URLSearchParams(location.search).has('bike');
+const me = { mode: saddled ? 'bike' : 'foot', stamp: 0, x: 0, z: 0, y: 0, yaw: 0, v: 0, steer: 0, pitch: 0, lean: 0, rolled: 0, pedal: 0 };
 const keys = new Set();
 const look = { yaw: 0, pitch: 0, held: false };
 const touch = { on: false, x: 0 };
-let third = false, intro = quick || matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : 0;
+let third = !saddled, intro = quick || matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : 0;
 
 const fly = { on: false, y: 0, rise: 0, vx: 0, vy: 0, vz: 0 };
 
@@ -309,10 +313,9 @@ function change() {
   if (me.low) return;
   if (me.mode === 'foot') {
     const c = cars.nearest(me.x, me.z), b = bike.group.position;
-    if (Math.hypot(b.x - me.x, b.z - me.z) < 2 && (!c || Math.hypot(c.x - me.x, c.z - me.z) > 2.4)) { put(b.x, b.z, bike.group.rotation.y); me.mode = 'bike'; } else if (c) {
+    if (bike.group.visible && Math.hypot(b.x - me.x, b.z - me.z) < 2 && (!c || Math.hypot(c.x - me.x, c.z - me.z) > 2.4)) { put(b.x, b.z, bike.group.rotation.y); me.mode = 'bike'; } else if (c) {
       car = cars.take(c); reflectStreet(car.material); mine.add(car.group); put(c.x, c.z, c.yaw); me.mode = 'car';
     } else return;
-    walker.group.visible = false;
   } else {
     if (Math.abs(me.v) > 2.5) return;
     const wide = me.mode === 'car' ? car.kind.W / 2 + 0.45 : 0.6, yaw = me.yaw, s = Math.sin(yaw), c = Math.cos(yaw);
@@ -320,15 +323,18 @@ function change() {
     const side = [-1, 1].find((q) => blocks.free(me.x, me.z, me.x + q * c * (wide + 0.3), me.z - q * s * (wide + 0.3), me.y + 0.5) === 1) ?? -1;
     if (me.mode === 'car') { cars.leave(Object.assign(car, { x: me.x, z: me.z, yaw })); car = null; }
     put(me.x + side * c * wide, me.z - side * s * wide, yaw);
-    me.mode = 'foot'; walker.group.visible = true;
+    me.mode = 'foot';
   }
 }
 
 function callBike() {
   if (me.mode !== 'foot' || me.low) return;
   const x = me.x + Math.cos(me.yaw) * 0.9, z = me.z - Math.sin(me.yaw) * 0.9;
-  bike.group.position.set(x, ground.top(x, z), z); bike.group.rotation.set(0, me.yaw, 0, 'YXZ');
+  bike.group.visible = true; bike.group.position.set(x, ground.top(x, z), z); bike.group.rotation.set(0, me.yaw, 0, 'YXZ');
 }
+
+/** For fingers: one button calls the bike and gets on it, or gets off whatever one is in. */
+function swap() { if (fly.on || intro < 1) return; if (me.mode === 'foot') callBike(); third = true; change(); }
 
 function rescue() {
   let best = null;
@@ -435,15 +441,15 @@ function pose(dt) {
   mine.visible = !fly.on; me.stamp++;
   if (me.mode === 'bike') {
     bike.group.position.set(me.x, me.y, me.z); bike.group.rotation.set(me.pitch, me.yaw, 0, 'YXZ'); bike.group.updateMatrixWorld(true);
-    bike.pose(me.rolled, me.pedal, me.steer, me.lean);
+    bike.pose(me.rolled, me.pedal, me.steer, me.lean); walker.ride(bike, me, dt);
   } else if (me.mode === 'foot') {
-    walker.group.position.set(me.x, me.y, me.z); walker.group.rotation.y = me.yaw; walker.move(me.v, dt);
-    walker.group.visible = third || intro < 1;
+    walker.group.position.set(me.x, me.y, me.z); walker.group.rotation.set(0, me.yaw, 0, 'YXZ'); walker.move(me.v, dt);
   } else {
     car.group.position.set(me.x, car.y, me.z); car.group.rotation.set(car.pitch, me.yaw, car.roll, 'YXZ');
     for (const { hub, w, q, front } of car.wheels) { if (front) hub.rotation.y = me.steer; w.rotation.set((q < 0 ? 1 : -1) * me.rolled / car.kind.radius, q < 0 ? Math.PI : 0, 0, 'YXZ'); }
   }
-  bike.firstPerson(me.mode === 'bike' && !third && intro >= 1 && !fly.on); bike.rider(me.mode === 'bike');
+  // From the saddle one sees one's arms and legs, on foot nothing of oneself.
+  const own = !third && intro >= 1; walker.group.visible = me.mode !== 'car' && !(own && me.mode === 'foot'); walker.headless(own); if (me.mode === 'bike') bike.group.visible = true;
   // Crowd updates its own skeletons after pose(). Traffic uses world-space instances.
   mine.updateMatrixWorld(true);
 }
@@ -546,7 +552,7 @@ function film(dt) {
     aim.set(eye.x - Math.sin(yaw) * Math.cos(p), eye.y + Math.sin(p), eye.z - Math.cos(yaw) * Math.cos(p));
   } else {
     bike.lean.updateMatrixWorld(true);
-    bike.lean.localToWorld(eye.set(0, 1.68, 0.5));
+    bike.lean.localToWorld(eye.set(0, 1.68, 0.42));
     const p = me.pitch * 0.75 - 0.27 + look.pitch;
     aim.set(eye.x - Math.sin(yaw) * Math.cos(p), eye.y + Math.sin(p), eye.z - Math.cos(yaw) * Math.cos(p));
   }
@@ -584,6 +590,7 @@ function hud() {
   navigation.update(name);
 }
 
+if (matchMedia('(pointer: coarse)').matches) { const b = document.createElement('button'); b.id = 'swap'; b.className = 'pill'; b.textContent = '🚲'; b.onclick = swap; document.body.append(b); }
 PLACES.forEach((p, i) => {
   const b = document.createElement('button');
   const label = () => { b.textContent = `${i + 1} ${p.key ? words(p.key) : p.name}`; };
@@ -665,7 +672,7 @@ function frame(dt) {
   crowd.update(dt, player, camera);
   if (traffic) {
     const still = cars.all.filter((c) => c.left).map((c) => ({ x: c.x, z: c.z, yaw: c.yaw, v: 0, long: cars.kinds[c.name].L / 2, wide: cars.kinds[c.name].W / 2 }));
-    if (me.mode !== 'bike') still.push({ x: bike.group.position.x, z: bike.group.position.z, yaw: bike.group.rotation.y, v: 0, long: 0.9, wide: 0.3 });
+    if (me.mode !== 'bike' && bike.group.visible) still.push({ x: bike.group.position.x, z: bike.group.position.z, yaw: bike.group.rotation.y, v: 0, long: 0.9, wide: 0.3 });
     traffic.update(dt, [fly.on ? { ...player, long: -9, wide: -9 } : player, ...still], crowd.all.filter((o) => o.walker.group.visible), camera);
   }
   trains.update(dt, camera); station.userData.update(trains.time); railway.userData.update(camera);
@@ -752,4 +759,4 @@ loaded(!zone);
 performance.mark('ride:loaded');
 $('#loading').classList.add('gone');
 if (new URLSearchParams(location.search).has('debug')) debugging('toggle');
-if (import.meta.env.DEV || import.meta.env.VITE_RIDE_CHECK === '1') window.game = { play, signals, sight, shade, relief, paving, finisher, scene, city, places: PLACES, cars, crowd, traffic, trains, station, railwayPlan, zone, change, me, fly, look, keys, go: (i) => go(PLACES[i]), put, blocks, ground, camera, renderer, third: (on) => { third = on; } };
+if (import.meta.env.DEV || import.meta.env.VITE_RIDE_CHECK === '1') window.game = { folk: folkStats, play, signals, sight, shade, relief, paving, finisher, scene, city, places: PLACES, cars, crowd, traffic, trains, station, railwayPlan, zone, change, me, fly, look, keys, go: (i) => go(PLACES[i]), put, blocks, ground, camera, renderer, third: (on) => { third = on; } };

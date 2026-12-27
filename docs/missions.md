@@ -7,7 +7,7 @@ New content is data, not code. `python3 scripts/check_missions.py` says what is 
 | `public/missions/index.json` | the missions, in the order in which they are offered |
 | `public/missions/<name>/mission.json` | title, steps and scenes, with the text of every line in Catalan, Spanish and English |
 | `public/missions/<name>/<scene>.mp3`, `<scene>.ai.json` | the voices of a scene in Catalan; how they were made and when each line begins |
-| `public/characters/<name>.json` | somebody with a name: looks (`look` as in `src/street/walker.js`), `extras`, voice |
+| `public/characters/<name>.json` | somebody with a name: `body` (`public/people/humans/`), age, voice |
 | `public/items.json` | things: name, price, `effects` on the bars of the player |
 | `public/city/places.json` | shops and services by kind; made by `scripts/places.py` from OpenStreetMap. Do not edit it |
 | `public/city/places_own.json` | places and corrections by hand; `door` is where one stands to go in |
@@ -17,7 +17,7 @@ New content is data, not code. `python3 scripts/check_missions.py` says what is 
 1. Copy `public/missions/pa_boada/`, change `mission.json`, add its name to `index.json`.
 2. Steps: `go` (a place, maybe a `scene`), `buy` (`kinds` of places, `items`), `bring` (an `item` to a place; `wrong` says what happens with another one). `give`: `cash`, `eat`.
 3. Lines: `who` speaks, `shot` is a view of the room (`shots` in `rooms.js`), `act` shows a thing of the room, `fade` goes through black first. Characters say *tu* to the player.
-4. It can be played at once with subtitles only. Voices: `python3 scripts/voices.py <name>`; only lines that changed are spoken again. `"take": 2` gives another reading.
+4. It can be played at once with subtitles only. Voices: `python3 scripts/voices.py <name>`, then `python3 scripts/lips.py <name>` for the lips; only lines that changed are spoken again. `"take": 2` gives another reading.
 5. `?play=new` begins from nothing. `node scripts/mission_check.mjs <folder>` plays the mission of Casa Boada through.
 
 ## What is made with AI
@@ -37,7 +37,7 @@ A tribute to Eduard Boada i Pascual (1942-2024), who ran the bar at Carrer Rovir
 - Guessed: all measures of the room, where the table stands, the pictures on the walls. That he sent customers for bread was told to us; no source has it. He said *vostè* to everybody.
 
 ## Open
-- Heads all have the same face: Boada is known by hair, glasses and clothes only. Lips open and close, they do not follow the words.
+- Boada is a likeness by eye (`docs/humans.md`).
 - The front of the house lacks its lattice door, the tiles "Casa Boada" and the window "Entrepans".
 - Insides are seen, not walked in. Cash machines do nothing yet. Shops are as OpenStreetMap has them; some have closed.
 - Bars for health and focus do not exist yet; food already names them.

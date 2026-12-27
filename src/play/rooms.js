@@ -60,4 +60,4 @@ function supermarket() {
 
 const MAKE = { boada, supermarket }, made = {};
 export const room = (name) => (made[name] ??= bake(MAKE[name]()));
-export const CLERK = { look: { sex: 'woman', age: 41, hair: 'tail', top: 'tee', low: 'trousers', bag: '', pattern: 'plain', skin: '#d3a07d', hairs: '#2e2018', tops: '#3c8a48', lows: '#1c1d20', shoes: '#1d1d1f', bags: '#000', second: '#000', rhythm: 0.6 } };
+export const CLERK = { body: 'passer', look: { sex: 'woman', age: 41, hair: 'tail', top: 'tee', low: 'trousers', bag: '', pattern: 'plain', skin: '#d3a07d', hairs: '#2e2018', tops: '#3c8a48', lows: '#1c1d20', shoes: '#1d1d1f', bags: '#000', second: '#000', rhythm: 0.6 } };

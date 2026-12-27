@@ -37,6 +37,8 @@ for m in names:
             texts(f"{w} {l['id']}", l['text'])
             if not os.path.exists(f"public/characters/{l['who']}.json"):
                 bad.append(f"{w}: no character {l['who']}")
+            elif not os.path.exists('public/people/humans/%s.glb' % load('public/characters/%s.json' % l['who']).get('body')):
+                bad.append(f"{w}: {l['who']} has no body")
         if os.path.exists(sheet) and [(l['id'], l['who'], l['text'], l.get('say')) for l in load(sheet)['lines']] != [(l['id'], l['who'], l['text']['ca'], l.get('say')) for l in s['lines']]:
             bad.append(f'{w}: the lines have changed since they were spoken; run scripts/voices.py {m} {name}')
 for f in glob.glob('public/missions/*/*.mp3'):

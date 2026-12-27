@@ -33,7 +33,7 @@ const town = async () => {
     page.on('pageerror', (e) => console.log('error', e.message.slice(0, 300)));
     await page.evaluateOnNewDocument(() => { window.WebSocket = class extends EventTarget { send() {} close() {} }; });
     await page.setViewport({ width: 1280, height: 800 });
-    await page.goto(`http://localhost:${process.env.PORT || 5199}/?plaza${process.env.AT ? `&at=${encodeURIComponent(process.env.AT)}` : ''}#skip`);
+    await page.goto(`http://localhost:${process.env.PORT || 5199}/?bike&plaza${process.env.AT ? `&at=${encodeURIComponent(process.env.AT)}` : ''}#skip`);
     await page.waitForFunction('window.game', { timeout: 300000 });
     const failed = new Set();
     for (const v of views) {

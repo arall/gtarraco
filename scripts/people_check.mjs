@@ -11,7 +11,7 @@ try {
   page.on('pageerror', e => { console.error(e.message); process.exitCode = 1; });
   page.on('console', m => { if (m.text().includes('Shader Error')) { console.error(m.text()); process.exitCode = 1; } });
   await page.setViewport({ width: 1280, height: 720 });
-  await page.goto(`http://localhost:${process.env.PORT || 5199}/?plaza#skip`);
+  await page.goto(`http://localhost:${process.env.PORT || 5199}/?bike&plaza#skip`);
   await page.waitForFunction('window.game', { timeout: 180000 });
   await page.keyboard.press('KeyE');
   await page.evaluate(() => { game.go(1); game.third(true); });

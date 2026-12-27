@@ -38,9 +38,9 @@ function weigh(p, zone, piece) {
 }
 
 let pieces = null;
-export async function loadPeople() {
-  const base = `${import.meta.env.BASE_URL}people/`, [bin, wardrobe] = await Promise.all([fetch(`${base}pieces.bin`).then((r) => r.arrayBuffer()), fetch(`${base}wardrobe.json`).then((r) => r.json())]);
-  pieces = unpack(bin);
+export async function loadPeople(bodies = true) {
+  const base = `${import.meta.env.BASE_URL}people/`, [bin, wardrobe] = await Promise.all([bodies && fetch(`${base}pieces.bin`).then((r) => r.arrayBuffer()), fetch(`${base}wardrobe.json`).then((r) => r.json())]);
+  if (bin) pieces = unpack(bin);
   return wardrobe;
 }
 const ready = new Map();

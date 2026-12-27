@@ -1,9 +1,7 @@
 import * as THREE from 'three';
 import { chance } from './cars.js';
-import { Walker as Old, someone } from './walker.js';
-import { Passer } from './human.js';
-
-const Walker = new URLSearchParams(location.search).get('people') === 'new' ? Passer : Old;
+import { someone } from './walker.js';
+import { Person as Walker } from './folk.js';
 
 const MOST = 40, REACH = 85, NEAR = 16, SHADOWS = 32, PER = 75;   // people at once, metres they are kept, drawn finely, throw shadows; busy metres for one of them
 const SITTING = 14, CHAIRS = 0.22, BENCHES = 0.2;   // people who sit, at most; share of the seats that are taken (guessed)
@@ -160,6 +158,7 @@ export class Crowd {
       w.group.position.set(o.x, o.y, o.z); w.group.rotation.y = o.yaw; w.detail(far > NEAR, far < SHADOWS, far); w.move(step > 1e-5 ? o.v : 0, dt); if (o.mate && o.v < 0.3) w.talk(o.says);
     }
     this.group.updateMatrixWorld(true);
+    Walker.write();
   }
 }
 

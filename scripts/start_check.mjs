@@ -10,7 +10,7 @@ try {
   await page.setViewport({width:1440,height:900});
   await page.evaluateOnNewDocument(() => { performance.setResourceTimingBufferSize(3000); window.WebSocket = class extends EventTarget { send() {} close() {} }; });
   for (let run = 0; run < (process.argv.includes('--repeat') ? 2 : 1); run++) {
-  await page.goto(process.env.URL || 'http://localhost:5199/?plaza', {waitUntil:'domcontentloaded'});
+  await page.goto(process.env.URL || 'http://localhost:5199/?bike&plaza', {waitUntil:'domcontentloaded'});
   await page.waitForSelector('#loading.gone',{timeout:150000});
   if (process.env.PROFILE) {
     const {profile} = await cdp.send('Profiler.stop');

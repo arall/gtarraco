@@ -1,0 +1,41 @@
+{
+ "wall":"c3331805CF5533A_1",
+ "note":"Cisne cafe under five iron balconies. Green blinds project over the shared middle rail. Cornice projection and upper glazing estimated.",
+ "sections":[{
+  "x0":0,"x1":6.19,"top":14.43,"skin":{"m":"stucco_old","t":[188,185,173],"wear":0.18},
+  "base":{"top":3.64,"skin":{"m":"ashlar","t":[199,175,150]}},
+  "trims":[
+   {"type":"string","x0":0,"x1":6.19,"h0":13.73,"h1":13.83,"out":0.09,"skin":{"m":"stucco_smooth","t":[207,197,177]}},
+   {"type":"cornice","style":"moulded","x0":0,"x1":6.19,"h0":14,"h1":14.43,"out":0.33,"skin":{"m":"stucco_smooth","t":[208,193,167]}}
+  ],
+  "windows":[
+   {"x0":1.18,"x1":2.25,"xs":[1.18,3.88],"h0":3.91,"h1":6.17,"depth":0.24,"sill":null,"frame":{"leaves":2,"transom":0.37,"skin":{"m":"wood_painted","t":[63,56,53]}},"surround":{"style":"flat","w":0.28,"out":0.018,"skin":{"m":"travertine","t":[212,185,151]}}},
+   {"x0":1.16,"x1":2.32,"xs":[1.16,3.81],"h0":6.96,"h1":9.71,"depth":0.23,"sill":null,"frame":{"leaves":2,"transom":0.4,"skin":{"m":"wood_painted","t":[62,55,49]}},"surround":{"style":"flat","w":0.26,"out":0.018,"skin":{"m":"travertine","t":[215,190,157]}}},
+   {"x0":1.25,"x1":2.28,"h0":10.55,"h1":13.1,"sill":null,"frame":{"leaves":2,"skin":{"m":"wood_painted","t":[81,67,57]}},"surround":{"style":"flat","w":0.23,"out":0.018,"skin":{"m":"travertine","t":[218,195,163]}},"blind":{"type":"roller","down":0.96,"skin":{"m":"slats_roller","t":[218,212,198]}}},
+   {"x0":3.85,"x1":4.9,"h0":10.55,"h1":13.1,"sill":null,"frame":{"leaves":2,"skin":{"m":"wood_painted","t":[81,67,57]}},"surround":{"style":"flat","w":0.23,"out":0.018,"skin":{"m":"travertine","t":[218,195,163]}},"blind":{"type":"roller","down":0.56,"skin":{"m":"slats_roller","t":[224,219,203]}}}
+  ],
+  "balconies":[
+   {"x0":0.87,"x1":2.64,"xs":[0.87,3.5],"h":3.91,"out":0.39,"slab":{"style":"moulded","thick":0.27,"skin":{"m":"travertine","t":[190,164,138]}},"rail":{"type":"iron","style":"plain","foot":"scrolls","foot_h":0.27,"head":"rings","head_h":0.09,"h":0.95,"skin":{"m":"metal_painted","t":[41,41,44]}}},
+   {"x0":0.7,"x1":5.47,"h":6.96,"out":0.62,"plants":0.32,"slab":{"style":"stone","thick":0.3,"skin":{"m":"travertine","t":[181,151,122],"wear":0.42}},"rail":{"type":"iron","style":"plain","foot":"scrolls","foot_h":0.24,"head":"rings","head_h":0.09,"h":0.96,"skin":{"m":"metal_painted","t":[39,39,44]}}},
+   {"x0":0.72,"x1":2.82,"xs":[0.72,3.32],"h":10.55,"out":0.51,"slab":{"style":"moulded","thick":0.3,"skin":{"m":"travertine","t":[185,161,136],"wear":0.4}},"rail":{"type":"iron","style":"plain","foot":"scrolls","foot_h":0.23,"head":"rings","head_h":0.09,"h":0.98,"skin":{"m":"metal_painted","t":[45,43,44]}}}
+  ],
+  "ground":[
+   {"kind":"door","x0":1.02,"x1":2.01,"h0":0.02,"h1":2.53,"depth":0.24,"leaves":1,"style":"dark glass","fanlight":0.43,"skin":{"m":"metal_painted","t":[56,47,43]}},
+   {"kind":"roller","x0":3.39,"x1":5.37,"h0":0.08,"h1":2.48,"depth":0.19,"style":"chain grille sheet to 1.2 m","inside":"dark","skin":{"m":"shutter_metal","t":[104,104,102]},"sign":{"x0":2.75,"x1":5.89,"h0":2.48,"h1":3.06,"out":0.12,"board":[86,102,117],"text":""}}
+  ],
+  "extras":[
+   {"type":"awning","x0":1.16,"x1":2.32,"h0":7.53,"h1":9.65,"out":0.76,"skin":{"m":"slats_wood","t":[75,109,96]}},
+   {"type":"awning","x0":3.81,"x1":4.97,"h0":7.68,"h1":9.65,"out":0.76,"skin":{"m":"slats_wood","t":[75,109,96]}},
+   {"type":"bar","line":[[1.08,1.05,-0.207],[1.95,1.05,-0.207]],"w":0.13,"d":0.05,"style":"square","skin":{"m":"metal_painted","t":[56,47,43]}},
+   {"type":"sign","x0":2.8,"x1":4.76,"h0":2.57,"h1":2.9,"out":0.125,"board":null,"text":"Cafeteria i Degustació","ink":[217,171,108],"font":"condensed","style":"filling"},
+   {"type":"sign","x0":4.83,"x1":5.8,"h0":2.56,"h1":2.97,"out":0.125,"board":null,"text":"CISNE","ink":[241,234,214],"font":"condensed","style":"filling"},
+   {"type":"vent","x0":1.65,"x1":1.86,"h0":3.14,"h1":3.35,"skin":{"m":"metal_painted","t":[89,77,65]}},
+   {"type":"plaque","x0":2.06,"x1":2.19,"h0":1.32,"h1":1.68,"skin":{"m":"metal_brushed","t":[135,129,121]}},
+   {"type":"graffiti","style":"tag","x0":3.75,"x1":4.95,"h0":0.39,"h1":1.16,"ink":[176,172,164]},
+   {"type":"downpipe","x0":5.97,"x1":6.06,"h0":0,"h1":14.38,"skin":{"m":"metal_painted","t":[185,178,159]}},
+   {"type":"cables","x0":0,"x1":6.19,"h0":3.59,"h1":3.69},
+   {"type":"cables","x0":0.33,"x1":0.42,"h0":3.06,"h1":10.46},
+   {"type":"ac","style":"plain","x0":0.41,"x1":0.71,"h0":3.66,"h1":4.16,"out":0.15,"skin":{"m":"metal_painted","t":[185,181,168]}}
+  ]
+ }]
+}

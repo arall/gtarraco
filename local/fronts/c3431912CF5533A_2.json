@@ -1,0 +1,36 @@
+{
+ "wall":"c3431912CF5533A_2",
+ "note":"Cream front with blind central panels, a shared first balcony and two pairs above. Only one very oblique panorama: projections estimated from the right slab ends, left balconies mirrored, leaf details and colours approximate. Shop lettering illegible.",
+ "sections":[{
+  "x0":0,"x1":8.63,"top":17.4,
+  "skin":{"m":"stucco_smooth","t":[225,210,182],"wear":0.19},
+  "base":{"top":5.04,"skin":{"m":"ashlar","t":[172,154,132],"wear":0.25}},
+  "trims":[
+   {"type":"string","x0":0,"x1":8.63,"h0":8.95,"h1":9.12,"hs":[8.95,12.68,16.1,16.86],"out":0.09,"skin":{"m":"stucco_smooth","t":[208,192,165]}},
+   {"type":"panel","style":"sunk","x0":4.12,"x1":5.18,"h0":5.4,"h1":8.23,"hs":[5.4,9.25,12.93],"out":0.05,"skin":{"m":"stucco_smooth","t":[214,196,165]}},
+   {"type":"cornice","style":"brackets","x0":0,"x1":8.63,"h0":16.99,"h1":17.4,"out":0.38,"skin":{"m":"stucco_old","t":[193,177,158]} }
+  ],
+  "windows":[
+   {"x0":1.42,"x1":2.68,"xs":[1.42,6.45],"h0":5.13,"h1":8.28,"depth":0.2,"sill":null,"frame":{"skin":{"m":"wood_painted","t":[139,150,142]},"leaves":2,"transom":0.48},"surround":{"style":"flat","w":0.22,"out":0.04,"skin":{"m":"stucco_smooth","t":[204,186,157]}}},
+   {"x0":1.49,"x1":2.61,"xs":[1.49,6.47],"h0":9.18,"h1":12.08,"sill":null,"frame":{"skin":{"m":"wood_varnished","t":[105,71,54]},"leaves":2},"blind":{"type":"roller","down":0.94,"skin":{"m":"slats_wood","t":[128,94,75]}},"surround":{"style":"flat","w":0.15,"out":0.03,"skin":{"m":"stucco_smooth","t":[218,201,175]}}},
+   {"x0":1.54,"x1":2.56,"xs":[1.54,6.52],"h0":12.92,"h1":15.56,"sill":null,"frame":{"skin":{"m":"wood_painted","t":[141,159,150]},"leaves":2,"transom":0.43},"surround":{"style":"flat","w":0.13,"out":0.03,"skin":{"m":"stucco_smooth","t":[230,215,192]}}}
+  ],
+  "balconies":[
+   {"x0":0.73,"x1":8.13,"h":5.13,"out":0.56,"slab":{"style":"moulded","thick":0.24,"skin":{"m":"ashlar","t":[172,159,144]}},"brackets":{"style":"iron","n":5},"rail":{"type":"iron","style":"plain","foot":"rings","foot_h":0.22,"h":1.01,"skin":{"m":"metal_painted","t":[49,55,55]}}},
+   {"x0":0.98,"x1":3.12,"xs":[0.98,5.96],"h":9.18,"hs":[9.18,12.92],"out":0.44,"slab":{"style":"moulded","thick":0.22,"skin":{"m":"ashlar","t":[198,181,159]}},"brackets":{"style":"block","n":2,"skin":{"m":"ashlar","t":[188,169,146]}},"rail":{"type":"iron","style":"plain","foot":"rings","foot_h":0.18,"h":0.96,"skin":{"m":"metal_painted","t":[56,56,53]}}}
+  ],
+  "ground":[
+   {"kind":"door","x0":0.97,"x1":3.04,"h0":0.17,"h1":4.1,"head":"segment","rise":0.32,"style":"old wooden double door six panels","leaves":2,"fanlight":1.58,"depth":0.24,"skin":{"m":"wood_varnished","t":[67,47,43]}},
+   {"kind":"door","x0":3.82,"x1":5.27,"h0":0.04,"h1":4.03,"head":"segment","rise":0.23,"style":"dark glass","fanlight":1.22,"depth":0.23,"skin":{"m":"metal_painted","t":[195,188,171]}},
+   {"kind":"shop","x0":5.98,"x1":8.04,"h0":-0.08,"h1":4.1,"head":"segment","rise":0.31,"style":"no poster","inside":"cafe","skin":{"m":"metal_painted","t":[51,54,53]}}
+  ],
+  "extras":[
+   {"type":"painting","x0":4.96,"x1":8.07,"h0":2.92,"h1":3.6,"out":0.1,"skin":{"m":"panel","t":[25,25,30]},"shapes":[{"t":[165,59,58],"circle":[0.5,0.63,0.17]},{"t":[197,184,166],"box":[0.13,0.87,0.2,0.24]}]},
+   {"type":"plaque","x0":3.26,"x1":3.68,"h0":1.47,"h1":1.87,"skin":{"m":"metal_brushed","t":[179,177,166]}},
+   {"type":"downpipe","x0":0.43,"x1":0.55,"h0":0,"h1":17.16,"sleeve":true,"skin":{"m":"metal_painted","t":[150,137,118]}},
+   {"type":"vent","x0":1.98,"x1":2.29,"xs":[1.98,4.49,6.92],"h0":16.43,"h1":16.76,"skin":{"m":"metal_painted","t":[117,100,84]}},
+   {"type":"bar","line":[[0,17.78,0],[8.63,17.78,0]],"w":0.045,"d":0.045,"skin":{"m":"metal_painted","t":[60,62,64]}},
+   {"type":"bar","line":[[0.1,17.38,0],[0.1,17.78,0]],"xs":[0.1,1.5,2.9,4.3,5.7,7.1,8.53],"w":0.034,"d":0.034,"skin":{"m":"metal_painted","t":[60,62,64]}}
+  ]
+ }]
+}

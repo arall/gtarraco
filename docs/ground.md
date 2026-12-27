@@ -129,6 +129,7 @@ asphalt in the Pallol. It joins `part_alta.json` without a seam and stops at the
 Run it after `street_levels.py`, `part_alta_ground.py`, `font_ground.py` and `nau_ground.py`; none of them has an end towards it. Ferrers lies 4 to 6 m over the street below, one house away: the 4 m terrain
 cannot hold both. As at the Balcó, its cells there have heights of their own, every 25 cm (`site.cells`), with the leap inside the houses; `src/landmarks/ferrers.js` puts them in and builds steps, walls and rails. The houses keep
 `ground_houses.bin`; `views.World(real=True)` reads the finer heights too. Guessed: the lowest steps of the fan, how Ferrers comes down to the terrace, the kind of the tree in the west, places of tables.
+The fine grid continues along the lower lane from x 170 to 205. Its estimated grade falls from 49.69 m to 49.46 m at x 183, then rises to 49.84 m. The transition to the upper level lies behind the north façades.
 
 ## Rambla Vella
 `scripts/rambla_vella_ground.py` writes `public/city/rambla_vella.json`, on four axes (`VELLA`, `VELLA_MID`, `VELLA_LOW`, `VELLA_END`); it joins `font.json` in Sant Fructuós and Portalet. Dark pressed tiles, a pale band

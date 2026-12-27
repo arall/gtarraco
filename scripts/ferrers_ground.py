@@ -96,7 +96,7 @@ def heights():
     coarse = np.fromfile('public/city/ground.bin', '<i2').reshape(g['nz'], g['nx']) / 100
     for i, j, h in json.load(open('public/city/circus.json'))['nodes']:
         coarse[j, i] = h
-    nx, nz = int(56 / STEP) + 1, int(36 / STEP) + 1
+    nx, nz = int(84 / STEP) + 1, int(60 / STEP) + 1
     x, z = np.meshgrid(122 + np.arange(nx) * STEP, -94 + np.arange(nz) * STEP)
     # the very triangles of the game
     u, v = (x - g['x0']) / 4, (z - g['z0']) / 4
@@ -116,9 +116,24 @@ def heights():
     # at the rim back to the terrain
     rim = np.minimum(np.minimum(x - 122, 178 - x), np.minimum(z + 94, -58 - z)) / 2
     k = np.clip(rim, 0, 1)
-    return was + (y - was) * k, w.grid
+    base = np.round(was + (y - was) * k, 2)
+    base[(x > 178) | (z > -58)] = was[(x > 178) | (z > -58)]
+    # Estimated grade along the lower lane; keep the rise behind the north walls.
+    t = (z + 59.21 - .711 * (x - 175.15)) * .815
+    def smooth(f):
+        f = np.clip(f, 0, 1)
+        return f * f * (3 - 2 * f)
+    weight = smooth((x - 170) / 3) * smooth((205 - x) / 6) * smooth((t + 1.55) / .85) * smooth((5.5 - t) / 3.5) * smooth((-34 - z) / 2)
+    grade = np.interp(x, [170, 175, 183, 190, 198, 205], [49.69, 49.60, 49.46, 49.51, 49.74, 49.84])
+    cells = set(CELLS)
+    stride = round(4 / STEP)
+    for j in range(0, nz - 1, stride):
+        for i in range(0, nx - 1, stride):
+            if weight[j:j + stride + 1, i:i + stride + 1].any():
+                cells.add((int(x[j, i]), int(z[j, i])))
+    return base + weight * (grade - base), w.grid, sorted(cells, key=lambda p: (p[1], p[0]))
 
-high, grid = heights()
+high, grid, CELLS = heights()
 high = np.rint(high * 100).astype('<i2')
 
 # ---------------------------------------------------------------- the open space between the houses

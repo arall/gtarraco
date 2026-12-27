@@ -38,9 +38,9 @@
      "skin": {
       "m": "brick_thin",
       "t": [
-       167,
-       99,
-       75
+       204,
+       147,
+       109
       ]
      },
      "out": 0.01
@@ -65,7 +65,18 @@
      },
      "head": "flat",
      "sill": null,
-     "glass": "dark"
+     "glass": "dark",
+     "blind": {
+      "type": "louvre_folded",
+      "skin": {
+       "m": "wood_painted",
+       "t": [
+        211,
+        213,
+        161
+       ]
+      }
+     }
     },
     {
      "x0": 0.835,

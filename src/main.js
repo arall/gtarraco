@@ -140,6 +140,9 @@ prepare(arena, city, ground);
 // The survey took scaffolding, awnings and balcony plants for trees: scripts/false_trees.py lists them.
 const gone = new Set(noTrees.map(String));
 city.trees = city.trees.filter(([x, z]) => Math.hypot(x - 284, z + 238) > 17 && !gone.has(`${x},${z}`));
+// Run 0154: the palm stands in the planted corner, clear of both service doors.
+const cornerPalm = city.trees.find(([x,z]) => x === -672.5 && z === -298.5);
+if (cornerPalm) cornerPalm.splice(0, 4, -674.2, -297.5, 6.7, 1);
 const blocks = new Blocks();
 clearCircus(city, ground, circusGround, photos, things);
 prepareBalco(balcoPlan, city, ground, street);
@@ -689,6 +692,7 @@ function frame(dt) {
   buildings.userData.update(camera);
   photos?.update(me.x, me.z, renderer);
   trees.userData.update(camera);
+  yardWalls.userData.update?.(camera);
   furniture.userData.update(camera);
   signals.update(traffic ? traffic.time : signals.time + dt, camera);
   monuments.userData.update(camera);

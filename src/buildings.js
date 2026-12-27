@@ -676,7 +676,11 @@ export function makeWalls(city, ground, blocks, material) {
   const tiles = new Tiles(), group = new THREE.Group();
   if (city.buildings.some(b => b.id === 'c2930435CF5533A' && !b.gone)) group.add(lotFence(ground, blocks));
   if (city.buildings.some(b => b.id === 'c2935504CF5523F' && !b.gone)) group.add(yardWall(ground, blocks));
-  if (city.buildings.some(b => b.id === 'c2936315CF5523F' && !b.gone)) group.add(churchFence(ground, blocks));
+  if (city.buildings.some(b => (b.id === 'c2936315CF5523F' || b.id === 'c2936316CF5523F') && !b.gone)) {
+    const fence = churchFence(ground, blocks);
+    group.add(fence);
+    group.userData.update = fence.userData.update;
+  }
   for (const w of city.walls) {
     if (w.stoneProfile) { stoneEnclosure(w, ground, blocks, tiles); continue; }
     const half = w.c ? 1.4 : 0.15, tint = w.c ? linear('#bfa27a') : linear('#c9bba2');

@@ -1,11 +1,32 @@
 {
+ "ok": true,
+ "round": 5,
+ "note": "The mid750 and mid925 views confirm all three second-floor openings and iron railings on _0. The narrow central balcony and wider outer balconies match the photograph. The other two views show how this row aligns with the first floor and attic.",
+ "faults": [],
+ "previous": {
  "ok": false,
- "round": 2,
+ "round": 4,
+ "note": "Tightbase0 shows the left double door and its threshold. Tightupper0 shows the three attic openings and cornice.",
+ "faults": ["PENDING: _0, the three second-floor balconies between the first row and attic remain cropped out. Roof0 is obstructed. A view from the tightbase0 position aimed at the middle of the upper balcony row is needed to verify all three openings and rails."],
+ "previous": {
+ "ok": false,
+ "round": 3,
  "faults": [
-  "_0, x=4.58-4.74, h=3.12-3.29: house number is wrong. The comparison photograph reads 2; the description and the game say 9.",
-  "_0, whole front: render is clearly too pink in the comparison (described sRGB 224,194,177); the photograph is orange-peach. Solve it with tint_from_check.py.",
-  "_0, house door x=4.16-5.14: the photograph has a brown door with straight vertical bars over mesh and a small scrolled fanlight; the game has a black door with scrolls all over the glass.",
-  "_0, PENDING: no valid street view. _0__0 and _0__1 were taken from inside or behind the building opposite and do not show this front. The meeting of doors and pavement could not be checked there."
+  "PENDING: _0__door0 is blank, and _0__front and _0__top face the opposite wall. Repeat closer to the facade to see the entire left double door and threshold and the upper balconies through the roof edge. The centre entrance at x=4.16–5.14 m now has number 2, straight bars and a scrolled fanlight."
  ],
- "note": "Final review: _0, x=4.58-4.74, h=3.12-3.29: house number is wrong. The comparison photograph reads 2; the description and the game say 9."
+ "history": [
+  {
+   "ok": false,
+   "round": 2,
+   "faults": [
+    "_0, x=4.58-4.74, h=3.12-3.29: house number is wrong. The comparison photograph reads 2; the description and the game say 9.",
+    "_0, whole front: render is clearly too pink in the comparison (described sRGB 224,194,177); the photograph is orange-peach. Solve it with tint_from_check.py.",
+    "_0, house door x=4.16-5.14: the photograph has a brown door with straight vertical bars over mesh and a small scrolled fanlight; the game has a black door with scrolls all over the glass.",
+    "_0, PENDING: no valid street view. _0__0 and _0__1 were taken from inside or behind the building opposite and do not show this front. The meeting of doors and pavement could not be checked there."
+   ],
+   "note": "Final review: _0, x=4.58-4.74, h=3.12-3.29: house number is wrong. The comparison photograph reads 2; the description and the game say 9."
+  }
+ ]
+ }
+ }
 }

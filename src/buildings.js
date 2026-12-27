@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { churchFence } from './churchFence.js';
 import { underPorch } from './seu.js';
 import { Roofs } from './roofs.js';
 import { restOn } from './relief.js';
@@ -629,6 +630,7 @@ function stoneEnclosure(w, ground, blocks, tiles) {
 /** Garden walls and the Roman walls, by tiles. */
 export function makeWalls(city, ground, blocks, material) {
   const tiles = new Tiles(), group = new THREE.Group();
+  if (city.buildings.some(b => b.id === 'c2936315CF5523F' && !b.gone)) group.add(churchFence(ground, blocks));
   for (const w of city.walls) {
     if (w.stoneProfile) { stoneEnclosure(w, ground, blocks, tiles); continue; }
     const half = w.c ? 1.4 : 0.15, tint = w.c ? linear('#bfa27a') : linear('#c9bba2');

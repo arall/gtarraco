@@ -8,6 +8,7 @@ import { makeFurniture } from './furniture.js';
 import { Finisher } from './finish.js';
 import { makeTrees } from './trees.js';
 import { makePaving } from './paving.js';
+import { marketCut, marketRamp } from './landmarks/market_ramp.js';
 import pavingNames from './pavings.json';
 import { makeMonuments, tidySquares } from './landmarks/monuments.js';
 import { makeLandmarks } from './landmarks.js';
@@ -149,7 +150,8 @@ prepareAugust(city);
 surveys.push(balcoPlan, palmeresPlan, ferrersPlan, primPlan);
 levelSteps(ground, surveys, things, city);
 const laid = zone ? surveys.filter((d) => { const rim = d.outline.flatMap((p) => p[0]), [xs, zs] = [0, 1].map((i) => rim.map((p) => p[i])); return zone.meets(Math.min(...xs), Math.max(...xs), Math.min(...zs), Math.max(...zs)); }) : surveys;
-const paving = await makePaving(laid, ground, [...(porchFloors(photos?.relief?.fronts, city, ground) ?? []), ...palmeresPlan.site.cuts]);
+const nearRamp = !zone || zone.meets(-500, -476, 133, 154);
+const paving = await makePaving(laid, ground, [...(porchFloors(photos?.relief?.fronts, city, ground) ?? []), ...palmeresPlan.site.cuts, ...(nearRamp ? [marketCut] : [])]);
 // Two tree detections fall on the west steps of Sant Pere.
 city.trees = paving.userData.plant(city.trees).filter(([x, z]) =>
   (!zone || zone.holds(x, z)) && !(x === -1195.5 && (z === 772.5 || z === 777.5)));
@@ -239,6 +241,8 @@ const [oldKerbs, oldLines] = [makeKerbs(street, ground, terrain.userData.materia
 paving.userData.clear(terrain, true);
 for (const old of [oldKerbs, oldLines, ...trees.userData.pits]) paving.userData.clear(old);
 scene.add(paving, oldKerbs, oldLines);
+const ramp = nearRamp && marketRamp(ground, blocks);
+if (ramp) scene.add(ramp);
 for (const p of paving.userData.walls) p.slice(1).forEach((q, i) => blocks.add(p[i], q, ground.at(...q) + 0.5));
 for (const [x, z] of paving.userData.cubes) for (const e of [0.2, -0.2]) blocks.add([x - 0.2, z - e], [x + 0.2, z + e], ground.at(x, z) + 0.6);
 await Promise.all([trees.userData.grown, buildings.userData.stand, paving.userData.ready]);
@@ -700,7 +704,7 @@ function frame(dt) {
 /** What the ride costs, and to whom: src/debug.js, fetched when first asked for. */
 let debug = null, debugAsked = null;
 function debugging(act) {
-  const landmarks = [citySites, scene.getObjectByName('porch'), amphitheatre, circus, cathedral, balco, palmeres, ferrers, oldWalls, font, august, unio, prim, santJoan, monuments], updates = (kind, ...list) => list.map((o) => [o?.userData, 'update', kind]);
+  const landmarks = [citySites, scene.getObjectByName('porch'), amphitheatre, circus, cathedral, balco, palmeres, ferrers, oldWalls, font, august, unio, prim, santJoan, ramp, monuments], updates = (kind, ...list) => list.map((o) => [o?.userData, 'update', kind]);
   debugAsked ??= import('./debug.js').then(({ Debug }) => {
     debug = new Debug({ renderer, scene, camera, light, relief, finisher, sight, shade, me,
       roots: [[buildings, 'houses'], [yardWalls, 'houses'], [photos?.group, 'houses'], [relief?.group, 'fronts'], ...landmarks.map((o) => [o, 'landmarks']), [trees, 'trees'], [furniture, 'furniture'], [signals.group, 'furniture'],

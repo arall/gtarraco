@@ -2,7 +2,7 @@
 
 **Play: https://arall.github.io/gtarraco/**
 
-*Gran Tarragona Auto*: an open world game in the real Tarragona, in the browser. Go through the town by bike, on foot or in any car you find, among its traffic,
+**GTArraco** is an open world game in the real Tarragona, in the browser. Go through the town by bike, on foot or in any car you find, among its traffic,
 its people and its trains. In Catalan, Spanish and English.
 
 - **The real town.** Street by street, houses are described one by one: each front is a file (windows, balconies, materials, signs) that the code builds, not a photograph pasted on a box.

@@ -37,6 +37,20 @@ def adjust(g, panos):
                 level = round(np.interp(xx, x, y) - 1.5*t)
                 j, i = (zz+950)//4, (xx+1250)//4
                 out[j, i] = min(g[j, i], level)
+    # Keep the garage apron below its 8.67 m sill, including the tile lift.
+    # Along Rebolledo the basement grilles start at 8.51 m. Ease the fall
+    # towards the side entrance (8.30 m) before the last turn to the west.
+    # These intermediate levels are estimated; leave the glazed entry alone.
+    for zz, row in [
+        (426, {-374: 890, -370: 943}),
+        (430, {-378: 819, -374: 827, -370: 845}),
+        (434, {-378: 805, -374: 829, -370: 850}),
+        (438, {-378: 787, -374: 808, -370: 824}),
+        (450, {-346: 862, -342: 865}),
+        (454, {-346: 859, -342: 861}),
+    ]:
+        for xx, level in row.items():
+            out[(zz+950)//4, (xx+1250)//4] = level
     return out
 
 
@@ -46,11 +60,12 @@ def main(folder):
     out = adjust(g, panos)
     assert np.array_equal(adjust(out, panos), out)
     j, i = np.where(out != g)
-    assert np.all((218 <= i) & (i <= 228) & (348 <= j) & (j <= 352))
-    assert np.all((0 <= g-out) & (g-out <= 450))
+    assert np.all((218 <= i) & (i <= 228) & (344 <= j) & (j <= 352))
+    assert np.all((-3 <= g-out) & (g-out <= 500))
     print(len(i), 'nodes changed; largest cut (cm)', (g-out).max())
     # Absolute sills: original wall midpoint on triangles plus h0, cm.
-    for name, a, b, sill in [('entrance', (-368.928,447.221), (-365.776,448.011), 800),
+    for name, a, b, sill in [('side', (-375.29,433.40), (-375.83,434.61), 830),
+                             ('entrance', (-368.928,447.221), (-365.776,448.011), 800),
                              ('garage', (-346.443,452.861), (-342.612,453.825), 866.8)]:
         for grid in (g, out):
             h = [at(grid, *p) for p in np.linspace(a, b, 101)]

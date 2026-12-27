@@ -1,0 +1,50 @@
+{
+ "note": "A tribute to Eduard Boada (1942-2024). Face and clothes read from published photographs (docs/missions.md). The voice is invented: no recording of him was used.",
+ "name": "Senyor Boada",
+ "look": {
+  "sex": "man",
+  "age": 75,
+  "hair": "bald",
+  "top": "long",
+  "low": "trousers",
+  "bag": "",
+  "pattern": "plain",
+  "skin": "#e0b394",
+  "hairs": "#dcdad5",
+  "tops": "#5a1c26",
+  "lows": "#23293a",
+  "shoes": "#1d1d1f",
+  "bags": "#000000",
+  "second": "#000000",
+  "scale": 0.97,
+  "wide": 1.13,
+  "build": 0.3,
+  "rhythm": 0.3,
+  "jersey": true
+ },
+ "extras": [
+  "glasses",
+  "cropped"
+ ],
+ "voice": {
+  "provider": "elevenlabs",
+  "model": "eleven_v4",
+  "id": "cXUdmMTAQoNGxKffvseF",
+  "name": "GTArraco · Boada (homenatge, veu inventada)",
+  "settings": {
+   "stability": 0.5,
+   "similarity_boost": 0.75
+  },
+  "made": {
+   "how": "voice design from a text, no recording of anybody",
+   "model": "eleven_ttv_v3",
+   "prompt": "An elderly Catalan man of about 75 from Tarragona, native Catalan speaker. Deep, slightly hoarse, warm voice. Speaks slowly with pauses and dry irony, like someone telling a story from behind the bar of his small tavern. Close, clean studio recording.",
+   "date": "2026-12-27"
+  }
+ },
+ "head": [
+  1.14,
+  1.0,
+  1.06
+ ]
+}

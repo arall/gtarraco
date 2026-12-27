@@ -14,7 +14,7 @@ PICTURES = [r'public/tex/.+\.jpg', r'public/city/(amphitheatre|balco|palmeres|se
             r'data/mdsn_[ev]025\.bin']   # the last: heights of the national LiDAR, kept as TIFF
 LOCAL = [r'local/(city|city_blocks|zones|batches|plan_fixes|colours|roofs|roof_colours)\.json', r'local/fronts/c\w+_\d+\.json', r'local/(houses|reviews)/c\w+\.json', r'local/plates/houses\.json', r'local/relief/relief\.json', r'local/facades/index\.json', r'local/landmarks/\w+/\w+\.md']
 MAGIC = [b'\xff\xd8\xff', b'\x89PNG', b'GIF8', b'II*\0', b'MM\0*', b'BM', b'%PDF', b'PK\x03\x04', b'\x1f\x8b', b'LASF', b'\x93NUMPY']
-SECRET = re.compile(rb'BEGIN [A-Z ]*PRIVATE KEY|gh[pousr]_[A-Za-z0-9]{30}|192\.168\.\d+\.\d+|data:image/(jpe?g|png|webp);base64')
+SECRET = re.compile(rb'BEGIN [A-Z ]*PRIVATE KEY|gh[pousr]_[A-Za-z0-9]{30}|sk_[0-9a-f]{40}|192\.168\.\d+\.\d+|data:image/(jpe?g|png|webp);base64')
 MOST = 20e6
 
 def git(*a):

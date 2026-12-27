@@ -47,6 +47,7 @@ import { BRIDGE } from './landmarks/seafront.js';
 import { contacts } from './street/contact.js';
 import { Signals, loadSignals } from './street/signals.js';
 import { Walker, loadPeople } from './street/walker.js';
+import { setupPlay } from './play/index.js';
 
 const PLACES = [
   { name: 'Balcó', x: 146, z: 288, to: [185, 330] },
@@ -344,7 +345,7 @@ function ride(dt) {
   const want = (down('KeyA', 'ArrowLeft') ? 1 : 0) - (down('KeyD', 'ArrowRight') ? 1 : 0) - (touch.on ? touch.x : 0);
   const fx = -Math.sin(me.yaw), fz = -Math.cos(me.yaw);
   const slope = (ground.at(me.x + fx * 0.8, me.z + fz * 0.8) - ground.at(me.x - fx * 0.8, me.z - fz * 0.8)) / 1.6;
-  const power = down('ShiftLeft', 'ShiftRight') ? 1000 : 520;
+  const power = play.sprint(down('ShiftLeft', 'ShiftRight'), dt) ? 1000 : 520;
   let a = -9.81 * Math.max(-0.35, Math.min(0.35, slope)) * 0.8 - 0.0042 * me.v * Math.abs(me.v) - 0.12 * Math.sign(me.v) * Math.min(1, Math.abs(me.v) * 4);
   if (pedalling) a += Math.min(3.4, power / 88 / Math.max(me.v, 0.5));
   if (braking) a += me.v > 0.15 ? -6 : -1.2;
@@ -378,7 +379,7 @@ function ride(dt) {
 
 function walk(dt) {
   const on = (down('KeyW', 'ArrowUp') || touch.on ? 1 : 0) - (down('KeyS', 'ArrowDown') ? 1 : 0), side = (down('KeyD', 'ArrowRight') ? 1 : 0) - (down('KeyA', 'ArrowLeft') ? 1 : 0) + (touch.on ? touch.x : 0);
-  const goes = on || side, want = goes ? (down('ShiftLeft', 'ShiftRight') ? 5.2 : 1.55) : 0;
+  const goes = on || side, want = play.sprint(goes && down('ShiftLeft', 'ShiftRight'), dt) ? 5.2 : goes ? 1.55 : 0;
   me.v += (want - me.v) * Math.min(1, dt * 8);
   if (!goes && me.v < 0.05) me.v = 0;
   if (goes) {   // towards where one looks; the eye stays, the body turns
@@ -564,7 +565,8 @@ function film(dt) {
 
 // ---------------------------------------------------------------- screen
 import { atlas } from './atlas.js';
-const navigation = atlas(city, ground, me, keys, teleport);
+const play = await setupPlay({ renderer, scene, city, ground, blocks, me, keys });
+const navigation = atlas(city, ground, me, keys, teleport, play);
 let tick = 0;
 function hud() {
   if (tick++ % 6) return;
@@ -598,7 +600,7 @@ addEventListener('keydown', (e) => {
   if (e.code === 'KeyM') { $('#map').click(); return; }
   keys.add(e.code);
   if (e.code === 'KeyC') third = !third;
-  if (e.code === 'KeyE' && !fly.on && intro >= 1) { if (me.mode === 'bike') third = true; change(); }
+  if (e.code === 'KeyE' && !fly.on && intro >= 1 && !play.use()) { if (me.mode === 'bike') third = true; change(); }
   if (e.code === 'KeyB' && !fly.on) callBike();
   if (e.code === 'KeyR') rescue();
   if (e.code === 'KeyP') debugging('toggle');
@@ -691,6 +693,7 @@ function frame(dt) {
   camera.getWorldDirection(heading);
   updateAudio(me, fly, heading, down('KeyW', 'ArrowUp') || touch.on, down('KeyS', 'ArrowDown'), trains);
   if (relief && !relief.update(me.x, me.z)) relief.reflect(renderer, scene, me.x, me.y, me.z);
+  play.update(dt, fly.on);
   finisher.render(false);
   hud();
 }
@@ -741,10 +744,11 @@ renderer.setAnimationLoop((now) => {
   const dt = Math.min(0.05, (now - last) / 1000);
   last = now;
   if (navigation.open) return;
+  if (play.inside) { play.draw(dt); return; }
   debug?.begin(now); frame(dt); debug?.end();
 });
 loaded(!zone);
 performance.mark('ride:loaded');
 $('#loading').classList.add('gone');
 if (new URLSearchParams(location.search).has('debug')) debugging('toggle');
-if (import.meta.env.DEV || import.meta.env.VITE_RIDE_CHECK === '1') window.game = { signals, sight, shade, relief, paving, finisher, scene, city, places: PLACES, cars, crowd, traffic, trains, station, railwayPlan, zone, change, me, fly, look, keys, go: (i) => go(PLACES[i]), put, blocks, ground, camera, renderer, third: (on) => { third = on; } };
+if (import.meta.env.DEV || import.meta.env.VITE_RIDE_CHECK === '1') window.game = { play, signals, sight, shade, relief, paving, finisher, scene, city, places: PLACES, cars, crowd, traffic, trains, station, railwayPlan, zone, change, me, fly, look, keys, go: (i) => go(PLACES[i]), put, blocks, ground, camera, renderer, third: (on) => { third = on; } };

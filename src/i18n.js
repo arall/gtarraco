@@ -4,6 +4,7 @@ const KEY = 'tarragona.language', NAMES = { ca: 'Català', es: 'Español', en: '
 
 const TEXTS = {
   ca: {
+    bank: 'Banc', missionDone: 'Missió completada', restored: 'energia al màxim', skip: 'Retorn: saltar · Espai: frase següent', leaveShop: 'Retorn: sortir', noMoney: 'No tens prou diners', paidCash: 'pagat en efectiu', paidCard: 'pagat amb targeta', goIn: 'E · Entra a {name}', getOff: 'E · Baixa per entrar a {name}', tribute: 'Homenatge a Eduard Boada (1942-2024). Diàlegs de ficció. Veu generada amb IA (ElevenLabs); no és la seva.',
     atlasHelp: 'Toca per anar-hi · Arrossega per moure · Roda o pessiga per fer zoom · Esc per sortir', centerMap: 'Centra', closeMap: 'Tanca',
     atlasBlocked: 'No hi pots anar. Tria un carrer proper.',
     language: 'Idioma', loading: 'Carregant…',
@@ -23,6 +24,7 @@ const TEXTS = {
     kind_ground: 'Terreny', kind_houses: 'Cases', kind_fronts: 'Façanes', kind_landmarks: 'Monuments', kind_trees: 'Arbres', kind_furniture: 'Mobiliari', kind_people: 'Vianants', kind_cars: 'Cotxes', kind_rail: 'Tren i estació', kind_player: 'Jugador',
   },
   es: {
+    bank: 'Banco', missionDone: 'Misión completada', restored: 'energía al máximo', skip: 'Intro: saltar · Espacio: frase siguiente', leaveShop: 'Intro: salir', noMoney: 'No tienes suficiente dinero', paidCash: 'pagado en efectivo', paidCard: 'pagado con tarjeta', goIn: 'E · Entrar en {name}', getOff: 'E · Baja para entrar en {name}', tribute: 'Homenaje a Eduard Boada (1942-2024). Diálogos de ficción. Voz generada con IA (ElevenLabs); no es la suya.',
     atlasHelp: 'Pulsa para viajar · Arrastra para mover · Rueda o pellizca para ampliar · Esc para salir', centerMap: 'Centrar', closeMap: 'Cerrar',
     atlasBlocked: 'No puedes llegar ahí. Elige una calle cercana.',
     language: 'Idioma', loading: 'Cargando…',
@@ -42,6 +44,7 @@ const TEXTS = {
     kind_ground: 'Terreno', kind_houses: 'Casas', kind_fronts: 'Fachadas', kind_landmarks: 'Monumentos', kind_trees: 'Árboles', kind_furniture: 'Mobiliario', kind_people: 'Peatones', kind_cars: 'Coches', kind_rail: 'Tren y estación', kind_player: 'Jugador',
   },
   en: {
+    bank: 'Bank', missionDone: 'Mission complete', restored: 'energy full', skip: 'Enter: skip · Space: next line', leaveShop: 'Enter: leave', noMoney: 'Not enough money', paidCash: 'paid in cash', paidCard: 'paid by card', goIn: 'E · Enter {name}', getOff: 'E · Get off to enter {name}', tribute: 'A tribute to Eduard Boada (1942-2024). Fictional dialogue. AI-generated voice (ElevenLabs), not his own.',
     atlasHelp: 'Tap to travel · Drag to move · Scroll or pinch to zoom · Esc to exit', centerMap: 'Recenter', closeMap: 'Close',
     atlasBlocked: 'Cannot travel here. Choose a nearby street.',
     language: 'Language', loading: 'Loading…',

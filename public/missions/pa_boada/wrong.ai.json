@@ -1,0 +1,44 @@
+{
+ "file": "wrong.mp3",
+ "provider": "elevenlabs",
+ "language": "ca",
+ "date": "2026-12-27",
+ "script": "scripts/voices.py",
+ "edited": "silence cut, loudness evened, lines joined with ffmpeg",
+ "voices": {
+  "boada": {
+   "provider": "elevenlabs",
+   "model": "eleven_v4",
+   "id": "cXUdmMTAQoNGxKffvseF",
+   "name": "GTArraco · Boada (homenatge, veu inventada)",
+   "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+   },
+   "made": {
+    "how": "voice design from a text, no recording of anybody",
+    "model": "eleven_ttv_v3",
+    "prompt": "An elderly Catalan man of about 75 from Tarragona, native Catalan speaker. Deep, slightly hoarse, warm voice. Speaks slowly with pauses and dry irony, like someone telling a story from behind the bar of his small tavern. Close, clean studio recording.",
+    "date": "2026-12-27"
+   }
+  }
+ },
+ "lines": [
+  {
+   "id": "no_es",
+   "who": "boada",
+   "text": "Aquesta no és la mida.",
+   "seed": 4301,
+   "at": 0.3,
+   "end": 2.06
+  },
+  {
+   "id": "torna",
+   "who": "boada",
+   "text": "Mira bé la de la paret, i torna-hi. Sense pressa.",
+   "seed": 4301,
+   "at": 2.51,
+   "end": 6.0
+  }
+ ]
+}

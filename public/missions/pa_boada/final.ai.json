@@ -1,0 +1,100 @@
+{
+ "file": "final.mp3",
+ "provider": "elevenlabs",
+ "language": "ca",
+ "date": "2026-12-27",
+ "script": "scripts/voices.py",
+ "edited": "silence cut, loudness evened, lines joined with ffmpeg",
+ "voices": {
+  "boada": {
+   "provider": "elevenlabs",
+   "model": "eleven_v4",
+   "id": "cXUdmMTAQoNGxKffvseF",
+   "name": "GTArraco · Boada (homenatge, veu inventada)",
+   "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+   },
+   "made": {
+    "how": "voice design from a text, no recording of anybody",
+    "model": "eleven_ttv_v3",
+    "prompt": "An elderly Catalan man of about 75 from Tarragona, native Catalan speaker. Deep, slightly hoarse, warm voice. Speaks slowly with pauses and dry irony, like someone telling a story from behind the bar of his small tavern. Close, clean studio recording.",
+    "date": "2026-12-27"
+   }
+  },
+  "player": {
+   "provider": "elevenlabs",
+   "model": "eleven_v4",
+   "id": "X1UQzAuKZADgmqDaIc00",
+   "name": "GTArraco · Jugador",
+   "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+   },
+   "made": {
+    "how": "voice design from a text, no recording of anybody",
+    "model": "eleven_ttv_v3",
+    "prompt": "A Catalan man of about 30 from Tarragona, native Catalan speaker. Friendly, natural, everyday voice, a bit hungry and in a hurry. Medium pitch, conversational pace. Close, clean studio recording.",
+    "date": "2026-12-27"
+   }
+  }
+ },
+ "lines": [
+  {
+   "id": "aquesta_si",
+   "who": "boada",
+   "text": "Aquesta sí que és la mida.",
+   "seed": 4301,
+   "at": 0.3,
+   "end": 2.09
+  },
+  {
+   "id": "cinquanta",
+   "who": "boada",
+   "text": "Té, cinquanta euros.",
+   "seed": 4301,
+   "at": 2.54,
+   "end": 4.19
+  },
+  {
+   "id": "per_pa",
+   "who": "player",
+   "text": "Cinquanta? Per anar a buscar pa?",
+   "seed": 4301,
+   "at": 4.64,
+   "end": 6.59
+  },
+  {
+   "id": "massa",
+   "who": "boada",
+   "text": "Si ho trobes massa, pel mateix preu te'n dono menys.",
+   "seed": 4301,
+   "at": 7.04,
+   "end": 10.15
+  },
+  {
+   "id": "seu",
+   "who": "boada",
+   "text": "I ara seu, que això vol el seu temps.",
+   "seed": 4301,
+   "at": 10.6,
+   "end": 13.16
+  },
+  {
+   "id": "per_a_mi",
+   "who": "player",
+   "text": "Això és per a mi sol?",
+   "seed": 4301,
+   "at": 14.76,
+   "end": 16.25
+  },
+  {
+   "id": "poc_a_poc",
+   "who": "boada",
+   "text": "Menja a poc a poc. I acaba-te'l.",
+   "seed": 4301,
+   "at": 16.7,
+   "end": 19.46
+  }
+ ]
+}

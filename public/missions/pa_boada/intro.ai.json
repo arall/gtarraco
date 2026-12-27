@@ -1,0 +1,124 @@
+{
+ "file": "intro.mp3",
+ "provider": "elevenlabs",
+ "language": "ca",
+ "date": "2026-12-27",
+ "script": "scripts/voices.py",
+ "edited": "silence cut, loudness evened, lines joined with ffmpeg",
+ "voices": {
+  "boada": {
+   "provider": "elevenlabs",
+   "model": "eleven_v4",
+   "id": "cXUdmMTAQoNGxKffvseF",
+   "name": "GTArraco · Boada (homenatge, veu inventada)",
+   "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+   },
+   "made": {
+    "how": "voice design from a text, no recording of anybody",
+    "model": "eleven_ttv_v3",
+    "prompt": "An elderly Catalan man of about 75 from Tarragona, native Catalan speaker. Deep, slightly hoarse, warm voice. Speaks slowly with pauses and dry irony, like someone telling a story from behind the bar of his small tavern. Close, clean studio recording.",
+    "date": "2026-12-27"
+   }
+  },
+  "player": {
+   "provider": "elevenlabs",
+   "model": "eleven_v4",
+   "id": "X1UQzAuKZADgmqDaIc00",
+   "name": "GTArraco · Jugador",
+   "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+   },
+   "made": {
+    "how": "voice design from a text, no recording of anybody",
+    "model": "eleven_ttv_v3",
+    "prompt": "A Catalan man of about 30 from Tarragona, native Catalan speaker. Friendly, natural, everyday voice, a bit hungry and in a hurry. Medium pitch, conversational pace. Close, clean studio recording.",
+    "date": "2026-12-27"
+   }
+  }
+ },
+ "lines": [
+  {
+   "id": "gana",
+   "who": "boada",
+   "text": "Bon dia. Què, tens gana?",
+   "seed": 4301,
+   "at": 0.3,
+   "end": 2.56
+  },
+  {
+   "id": "molta",
+   "who": "player",
+   "text": "Molta. Un de llom amb formatge.",
+   "seed": 4301,
+   "at": 3.01,
+   "end": 4.98
+  },
+  {
+   "id": "bloc",
+   "who": "boada",
+   "text": "Apunta-ho al bloc. Però tenim un problema: m'he quedat sense pa.",
+   "seed": 4301,
+   "at": 5.43,
+   "end": 9.93
+  },
+  {
+   "id": "que_fem",
+   "who": "player",
+   "text": "I ara què fem?",
+   "seed": 4301,
+   "at": 10.38,
+   "end": 11.44
+  },
+  {
+   "id": "com_ho_faries",
+   "who": "boada",
+   "text": "I tu, com ho faries?",
+   "seed": 4301,
+   "at": 11.89,
+   "end": 13.44
+  },
+  {
+   "id": "aniria",
+   "who": "player",
+   "text": "Aniria a buscar-ne…",
+   "seed": 4301,
+   "at": 13.89,
+   "end": 15.16
+  },
+  {
+   "id": "llest",
+   "who": "boada",
+   "text": "Veus? Tu sí que ets llest. Té, deu euros.",
+   "seed": 4301,
+   "at": 15.61,
+   "end": 19.27
+  },
+  {
+   "id": "la_mida",
+   "who": "boada",
+   "text": "I fixa-t'hi bé: aquesta és la mida.",
+   "seed": 4301,
+   "at": 19.72,
+   "end": 22.71
+  },
+  {
+   "id": "corrents",
+   "who": "player",
+   "text": "Hi vaig corrents!",
+   "seed": 4301,
+   "at": 23.16,
+   "end": 24.31
+  },
+  {
+   "id": "no_corris",
+   "who": "boada",
+   "text": "No corris. Anar sempre de pressa és una malaltia.",
+   "seed": 4301,
+   "at": 24.76,
+   "end": 28.38
+  }
+ ]
+}

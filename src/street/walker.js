@@ -120,7 +120,7 @@ function clothes(look) {
   m.onBeforeCompile = (s) => {
     for (const k of ['skin', 'hairs', 'tops', 'lows', 'shoes', 'bags', 'second']) s.uniforms[k] = { value: new THREE.Color(look[k]) };
     s.uniforms.how = { value: new THREE.Vector4(PATTERNS[look.pattern] || 0, look.sandals ? 1 : 0, look.dress ? 1 : 0, look.hair === 'bald' ? 1 : look.hair === 'cap' ? 2 : 0) };
-    s.uniforms.buttoned = { value: ['shirt','long'].includes(look.top) };
+    s.uniforms.buttoned = { value: ['shirt','long'].includes(look.top) && !look.jersey };
     s.uniforms.rider = { value: !!look.rider };
     s.uniforms.maturity = { value: soft(33, 75, look.age ?? 30) };
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute float zone, hair; varying float vZone, vHair; varying vec3 vRest;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvZone = zone; vHair = hair; vRest = position;');

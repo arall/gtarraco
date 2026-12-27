@@ -296,6 +296,12 @@ function makeBodies(list, b, k, { porches, t, clay, jobs, ground, blocks, relief
     const len = Math.hypot(e[0] - a[0], e[1] - a[1]), foot = footOf(i), told = relief.has(b, k, 0, i);
     if (len < 0.05) return;
     if (told) relief.add(b, k, 0, i, a, e, foot, b.t);
+    if (told && b.id === 'c3530715CF5532H' && i === 9) {
+      // The gate crosses the lane beyond the parcel. Include the hinge pier back to the wall.
+      const dx = (a[0] - e[0]) / len, dz = (a[1] - e[1]) / len;
+      const gate = (x, out) => [e[0] + dx * x - dz * out, e[1] + dz * x + dx * out];
+      blocks.add(gate(0.4, 0), gate(0.18, 2.81), foot + 1.55);
+    }
     for (const p of pieces(a, e, rings.slice(1), relief.stepsOf(k, b, i).map((x) => 1 - x / len).filter((s) => s > 0 && s < 1))) {
       const n = outward(p), x = p.mid[0] - n[0] * 0.1, z = p.mid[1] - n[1] * 0.1, c = highest(x, z) || bodies.find((q) => inside(q.ring, x, z));
       if (!c) { console.error(b.id, `no body behind wall ${i} at x ${((1 - p.s) * len).toFixed(1)}`); continue; }

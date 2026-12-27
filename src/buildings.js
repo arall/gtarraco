@@ -241,6 +241,44 @@ function pieces(a, e, rings, more = []) {
   return out.map(([s0, s1]) => ({ a: at(s0), e: at(s1), s: (s0 + s1) / 2, len: (s1 - s0) * len, mid: at((s0 + s1) / 2) }));
 }
 
+// Arc d'en Todà: the two mapped street ends meet below the upper storey.
+// The western spring and rise are estimated from the lane panorama.
+function todaArch(t, walls, ground, blocks, roof) {
+  const [start, b] = walls[14], [c, d] = walls[12];
+  const a = [96.78, -255.90]; // Corner of c3636848, partway along edge 14.
+  const mix = (p, q, u) => p.map((v, i) => v + u * (q[i] - v));
+  const exit = mix(c, d, 3.35 / Math.hypot(d[0]-c[0], d[1]-c[1]));
+  const stone = linear('#b49c81'), shade = linear('#947d68');
+  quad(t,start,a,Math.min(ground.at(...start),ground.at(...a))-1,roof,[0,4,0,4],LAYER.plain,stone);
+  blocks.add(start,a,roof);
+  const ends = [[a, b], [exit, c]];
+  const spring = ends.map(([p, q]) => Math.max(ground.at(...p), ground.at(...q)) + 2.75);
+  const arch = u => 1.9 * u * (1-u);
+  const point = (j, u) => {
+    const [x,z] = mix(...ends[j], u);
+    return [x, spring[j] + arch(u), z];
+  };
+  for (let i=0; i<16; i++) {
+    const u=i/16, v=(i+1)/16;
+    for (const j of [0,1]) {
+      const [s,e] = j ? [v,u] : [u,v];
+      quad(t, mix(...ends[j],s), mix(...ends[j],e), [spring[j]+arch(s),spring[j]+arch(e)], roof,
+        [s, e, arch(s)/3, (roof-spring[j])/3, arch(e)/3], LAYER.stone, stone);
+    }
+    const ring = [point(0,u), point(0,v), point(1,v), point(1,u)];
+    for (const k of [0,1,2,0,2,3]) {
+      t.pos.push(...ring[k]); t.nor.push(0,-1,0); t.uv.push(k===0 || k===3 ? u : v,k<2 ? 0 : 3);
+      t.layer.push(LAYER.stone); t.tint.push(...shade);
+    }
+  }
+  for (const [p,q,heights] of [[a,exit,spring],[c,b,[spring[1],spring[0]]]]) {
+    quad(t,p,q,Math.min(ground.at(...p),ground.at(...q))-1,heights,[0,3,0,1.4],LAYER.stone,shade);
+    blocks.add(p,q,roof);
+  }
+  quad(t,exit,d,Math.min(ground.at(...exit),ground.at(...d))-1,roof,[0,4,0,4],LAYER.plain,stone);
+  blocks.add(exit,d,roof);
+}
+
 /** A house of several bodies (`bodies` in local/houses/<house>.json, see docs/houses.md), each with its height and roof. */
 function makeBodies(list, b, k, { porches, t, clay, jobs, ground, blocks, relief, tint, tone, colours }) {
   const plan = Array.from({ length: b.r[0].length / 2 }, (_, i) => [b.r[0][2 * i], b.r[0][2 * i + 1]]), walls = sides(plan), rings = [plan];
@@ -294,6 +332,10 @@ function makeBodies(list, b, k, { porches, t, clay, jobs, ground, blocks, relief
   }
 
   walls.forEach(([a, e], i) => {
+    if (b.id === 'c3636801CF5533F' && (i === 14 || i === 12)) {
+      if (i === 14) todaArch(t, walls, ground, blocks, bodies[0].end);
+      return;
+    }
     const len = Math.hypot(e[0] - a[0], e[1] - a[1]), foot = footOf(i), told = relief.has(b, k, 0, i);
     if (len < 0.05) return;
     if (told) relief.add(b, k, 0, i, a, e, foot, b.t);

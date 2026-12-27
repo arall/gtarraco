@@ -3,6 +3,9 @@ import { SHADOW } from '../sight.js';
 
 const FALLEN = 40, STEAMS = 14;   // things that lie about at most; m/s of knocks at the nose before it smokes
 
+/** What it sounds like when a car strikes it. */
+const sort = ({ kind }) => (/^(bollard|pilona|pilonaring|flex|arrow|stoppole)$/.test(kind) ? 'post' : /^(bin|litter|bincorsini|meter)$/.test(kind) ? 'bin' : 'strike');
+
 /** Puffs that rise, grow and fade: from tyres that slide and from a broken nose. */
 class Smoke {
   constructor(most = 90) {
@@ -50,10 +53,16 @@ export class Knocks {
   }
 
   felled(thing) {
-    this.heard(/^(bollard|pilona|pilonaring|flex|arrow|stoppole)$/.test(thing.kind) ? 'post' : /^(bin|litter|bincorsini|meter)$/.test(thing.kind) ? 'bin' : 'lamp', 0.8, thing.x, thing.z);
+    this.heard(sort(thing), 0.8, thing.x, thing.z); if (thing.kind === 'signal') this.heard('crack', 0.5, thing.x, thing.z);
     const o = thing.fell(); o.traverse((m) => { m.castShadow = m.receiveShadow = true; m.layers.enable(SHADOW); });
     this.cars.loose.add(o); this.fallen.set(thing, o); this.moved(thing, [thing.x, thing.y, thing.z], [0, Math.sin(thing.turn / 2), 0, Math.cos(thing.turn / 2)]); this.changed();
     if (this.fallen.size > FALLEN) { const [old, mesh] = this.fallen.entries().next().value; mesh.removeFromParent(); this.fallen.delete(old); }
+  }
+
+  landed(thing, [x, , z], speed) {
+    const kind = sort(thing), loud = Math.min(1, speed / 9);
+    this.heard(kind === 'strike' ? 'land' : kind, (kind === 'strike' ? 0.85 : 0.4) * loud, x, z);
+    if (kind === 'strike' && thing.kind !== 'tap' && speed > 3 && !thing.broken) { thing.broken = true; if (thing.kind === 'signal') this.heard('crack', 0.7 * loud, x, z, 0.02); this.heard('glass', (thing.kind === 'signal' ? 0.18 : 0.45) * loud, x, z, 0.03); }
   }
 
   moved(what, [x, y, z], q, rests) {

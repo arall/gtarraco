@@ -12,14 +12,14 @@ const HANG = 0.25, SAG = 0.1, PRESS = 0.09, DAMPING = 0.38;      // the springs:
 const MOST = 0.6;                                                // radians the front wheels turn
 const GRIP = 0.88, SLIDE = 0.35;                                 // of the tyres of Jolt, and what locked rear wheels keep of it for the side
 
-const GIVES = 1.5, DENTS = 2.5;                                  // m/s of a knock: takes a moving car out of its lane, leaves a dent
+const GIVES = 1.5, DENTS = 2.5, LANDS = 1.2;                     // m/s of a knock: takes a moving car out of its lane, leaves a dent, is heard on the ground
 
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
 export class Driving {
   /** `town`: { ground, blocks, stand(car), stays(x, z), passing() }; `passing` gives [{ who, x, y, z, yaw, v, long, wide, high, car }], halves of length and width.
    * Lines of `blocks` with `car` are parked cars, those with `thing` { x, y, z, turn, r, high, weight: [kg, m/s that fell it, m/s it costs] } may fall.
-   * It is told: knocked(who) gives the car that was in the traffic, felled(thing), moved(what, place, turn, rests), dented(car, point, way, speed). */
+   * It is told: knocked(who) gives the car that was in the traffic, felled(thing), landed(thing, point, speed) when it strikes the ground, moved(what, place, turn, rests), dented(car, point, way, speed). */
   constructor(Jolt, town) {
     const pairs = new Jolt.ObjectLayerPairFilterTable(6), broad = new Jolt.BroadPhaseLayerInterfaceTable(6, 2), settings = new Jolt.JoltSettings();
     for (const l of [CAR, WHEEL]) pairs.EnableCollision(l, GROUND);
@@ -30,7 +30,7 @@ export class Driving {
     settings.mObjectLayerPairFilter = pairs; settings.mBroadPhaseLayerInterface = broad;
     settings.mObjectVsBroadPhaseLayerFilter = new Jolt.ObjectVsBroadPhaseLayerFilterTable(broad, 2, pairs, 6);
     const world = new Jolt.JoltInterface(settings); Jolt.destroy(settings);
-    Object.assign(this, { Jolt, town, world, system: world.GetPhysicsSystem(), tiles: new Map(), walls: new Map(), movers: new Map(), loose: new Map(), known: new Map(), shapes: new Map(), count: 1, hits: [], touched: new Set(), left: {}, rpm: 0, load: 0, skid: 0, braked: 0, owed: 0, ahead: 0, slip: 0, speed: 0 });
+    Object.assign(this, { Jolt, town, world, system: world.GetPhysicsSystem(), tiles: new Map(), walls: new Map(), movers: new Map(), loose: new Map(), known: new Map(), shapes: new Map(), count: 1, hits: [], falls: new Map(), ticks: 0, touched: new Set(), left: {}, rpm: 0, load: 0, skid: 0, braked: 0, owed: 0, ahead: 0, slip: 0, speed: 0 });
     this.bodies = this.system.GetBodyInterface();
     this.v = new Jolt.Vec3(); this.p = new Jolt.RVec3(); this.q = new Jolt.Quat();
     this.listen();
@@ -58,15 +58,17 @@ export class Driving {
   listen() {
     const { Jolt } = this, ear = this.ear = new Jolt.ContactListenerJS();
     const touch = (first) => (one, two, manifold, settings) => {
-      const a = Jolt.wrapPointer(one, Jolt.Body), b = Jolt.wrapPointer(two, Jolt.Body), layers = [a.GetObjectLayer(), b.GetObjectLayer()]; if (layers.includes(GROUND)) return;
-      const A = this.known.get(a.GetUserData()), B = this.known.get(b.GetUserData()), held = [A, B].map((e) => e?.held && !e.gave); if (!first && !held[0] && !held[1]) return;
+      const a = Jolt.wrapPointer(one, Jolt.Body), b = Jolt.wrapPointer(two, Jolt.Body), layers = [a.GetObjectLayer(), b.GetObjectLayer()]; const A = this.known.get(a.GetUserData()), B = this.known.get(b.GetUserData()), ground = layers.includes(GROUND), falls = ground && first && [A, B].find((e) => e?.thing && !e.held);
+      if (ground && !falls) return;
+      const held = [A, B].map((e) => e?.held && !e.gave); if (!first && !held[0] && !held[1]) return;
       const m = Jolt.wrapPointer(manifold, Jolt.ContactManifold), at = m.GetWorldSpaceContactPointOn1(0), p = [at.GetX(), at.GetY(), at.GetZ()], w = m.mWorldSpaceNormal, n = [w.GetX(), w.GetY(), w.GetZ()];
       const speed = (o) => {
         if (o.IsStatic()) return 0;
         const c = o.GetCenterOfMassPosition(), r = [p[0] - c.GetX(), p[1] - c.GetY(), p[2] - c.GetZ()], v = o.GetLinearVelocity(), l = [v.GetX(), v.GetY(), v.GetZ()], s = o.GetAngularVelocity(), t = [s.GetX(), s.GetY(), s.GetZ()];
         return (l[0] + t[1] * r[2] - t[2] * r[1]) * n[0] + (l[1] + t[2] * r[0] - t[0] * r[2]) * n[1] + (l[2] + t[0] * r[1] - t[1] * r[0]) * n[2];
       };
-      const into = speed(a) - speed(b), set = Jolt.wrapPointer(settings, Jolt.ContactSettings);
+      const into = speed(a) - speed(b); if (ground) { if (into > (this.falls.get(falls)?.speed ?? LANDS)) this.falls.set(falls, { p, speed: into }); return; }
+      const set = Jolt.wrapPointer(settings, Jolt.ContactSettings);
       [A, B].forEach((e, i) => {
         if (!held[i]) return;
         if (into > e.needs) { e.gave = true; return; }
@@ -97,6 +99,9 @@ export class Driving {
         if (this.body && this.speed > 1) { const v = this.body.GetLinearVelocity(), f = Math.max(0.4, 1 - cost / this.speed); bodies.SetLinearVelocity(this.body.GetID(), this.vec(v.GetX() * f, v.GetY(), v.GetZ() * f)); }
       } else { this.movers.delete(e.who); e.car = this.town.knocked(e.who); this.loose.set(e.car, e); }
     }
+    this.ticks++;
+    for (const [e, { p, speed }] of this.falls) if (this.ticks - (e.rang ?? -99) > 24 || speed > e.loud * 1.6) { e.rang = this.ticks; e.loud = speed; this.town.landed?.(e.thing, p, speed); }   // it rings once, not at every joint of the road
+    this.falls.clear();
     for (const { e, p, way, speed } of this.hits.splice(0)) if (e.car && !e.held) this.town.dented?.(e.car, p, way, speed);
   }
 

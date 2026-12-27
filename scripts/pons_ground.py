@@ -5,6 +5,9 @@ Estimated: kerb height as in Unio, joints in the glare on Armanya and edges
 behind parked scooters. Remove both corresponding Unio ends when loading.
 The 5 cm ortho shows a transverse line near s=64 and a crossing beyond.
 Stop short of the line; extrapolate the kerbs and tiles in glare past s=58.
+Armanya: the 5 cm ortho and house plan show the crossing at s=60-70
+and a 5.8 m corridor up to the opening on the left near s=129. In shade
+assume the same three bands, including through the crossing.
 """
 import json
 
@@ -21,14 +24,15 @@ with open('public/city/unio.json') as f:
 walls = houses()
 
 
-def stretch(axis, end):
-    reach = axis.rect(17.95, -5, end, 5)
+def stretch(axis, end, right_limit=5):
+    reach = axis.rect(17.95, -5, end, right_limit)
     open_space = max(polygons(reach.difference(walls)), key=lambda p: p.area)
     return open_space.buffer(.7, join_style='mitre').intersection(reach).difference(done)
 
 
 STOP = 63.2  # keep the 3.2 m fade beyond c3330305 (s=53.8 to 59.7)
-icart, armanya = stretch(I, STOP), stretch(A, 55)
+ARM_STOP = 128
+icart, armanya = stretch(I, STOP), stretch(A, ARM_STOP, 7)
 outline = icart.union(armanya)
 plan = Plan(outline)
 plan.lay('flower', icart, TOP, I)
@@ -45,9 +49,11 @@ plan.kerb('lime', I, [(18, 2.45)] + right[1:], TOP, .25)
 
 # Level street: the centre strip follows the drift of the house fronts.
 plan.lay('flower', armanya, TOP, A)
-plan.lay('brick', A.poly([(17.9, -1.9), (55, -.95), (55, 2.45), (17.9, 1.5)]), TOP, A)
-plan.lay('slab', A.poly([(17.9, 1.5), (55, 2.45), (55, 6), (17.9, 6)]), TOP, A)
+edge = [(17.9, 1.5), (55, 2.45), (70, 2.85), (96, 3.5), (ARM_STOP, 4.3)]
+plan.lay('brick', A.poly([(s, t - 3.4) for s, t in edge] + edge[::-1]), TOP, A)
+plan.lay('slab', A.poly(edge + [(ARM_STOP, 8), (17.9, 8)]), TOP, A)
 
 # Cover the old terrain mask's 3.2 m fade on the Unio side as well.
-ends = [I.end(STOP, 0, -1, 0, 6), A.end(55, 0, -1, 0, 6)]
+ends = [I.end(STOP, 0, -1, 0, 6), A.end(ARM_STOP, 3, -1, 0, 5),
+        A.end(65, -5, 0, 1, 6), A.end(64, 7, 0, -1, 8)]
 plan.write('public/city/pons.json', I, ends, beside=[done.intersection(outline.buffer(5))], sunk=.12)

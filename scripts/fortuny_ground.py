@@ -2,6 +2,8 @@
 Run after rambla_ground, governador_ground and reding_ground. ICGC track
 1729 projected at 2.12 m: interpolate kerbs under parked cars. The ramps
 to the level crossings and the width of the side walks in shade are estimates.
+Beyond s 138 the house fronts stay 8.9 m apart to s 182. Estimate the
+kerbs parallel to those fronts, keeping the 5.13 m road; omit unseen paint.
 """
 import json
 
@@ -20,13 +22,15 @@ def previous(name):
 
 neighbours = [previous(n) for n in ('rambla', 'governador', 'reding')]
 done = unary_union(neighbours)
-reach = F.poly([(-.2, -2), (119, -4), (138, -4), (138, 8), (120, 8), (-.2, 10)])
+reach = F.poly([(-.2, -2), (119, -4), (138, -4), (182, -5), (182, 7), (120, 8), (-.2, 10)])
 free = max(polygons(reach.difference(houses())), key=lambda g: g.area)
 outline = unary_union([p for p in polygons(free.buffer(.7, join_style='mitre').intersection(reach).difference(done))
-                       if p.intersects(F.rect(0, 2, 138, 4))])
+                       if p.intersects(F.rect(0, 2, 182, 4))])
 plan = Plan(outline)
 left = [(-1, 1.9), (3, 1.68), (7, 1.02), (22, .78), (58, .08), (75, -.27), (100, -.8), (121, -1.18), (139, -1.52)]
 right = [(-1, 6.42), (22, 6.03), (58, 5.4), (75, 5.02), (100, 4.42), (121, 3.94), (139, 3.61)]
+left.append((183, -2.15))
+right.append((183, 2.98))
 cross = F.poly([(124.5, -5), (133.7, -5), (132, 0), (131.8, 7), (126.2, 7), (126, 0)])
 road = F.poly(left + right[::-1]).union(cross).intersection(outline)
 side = outline.difference(road)
@@ -53,7 +57,7 @@ for centre, half in [(66.45, 8.3), (129, 5)]:
             if shape.intersects(strip):
                 plan.pieces.append((kind, shape.intersection(strip), (i + 1) * .01, origin, angle))
 
-ends = [F.end(138, 1.5, -1, 0, 7), F.end(129, -4, 0, 1, 6)]
+ends = [F.end(182, .5, -1, 0, 7), F.end(129, -4, 0, 1, 6)]
 assert outline.is_valid and outline.intersection(done).area < .001
 for g in neighbours:
     seam = outline.boundary.intersection(g.boundary.buffer(.002)).length

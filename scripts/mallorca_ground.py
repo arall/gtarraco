@@ -2,13 +2,16 @@
 x=-1140,-980,-820,-660, z=-20,140. Stations increase towards the east.
 """
 import json
+from math import dist
 
 from shapely.geometry import Polygon
 from shapely.ops import unary_union
 
 from ground_plan import Marks, Plan, Street, houses, polygons
 
-M = Street((-1013, 86.7), (-618.9, 194.3))
+WEST, EAST = (-1013, 86.7), (-618.9, 194.3)
+M = Street(WEST, EAST)
+END = dist(WEST, EAST)
 TOP = .12
 
 
@@ -22,13 +25,13 @@ def build():
                 (198, -9, -5.3, 5, 8), (220, -12, -6.3, 5.2, 10),
                 (257, -12, -5.8, 6.3, 10), (280, -10, -5.4, 6.3, 10),
                 (327, -10, -5.7, 6.1, 9), (395, -10, -5.9, 5.7, 9),
-                (408, -10, -6.2, 6.1, 10)]
+                (408, -10, -6.2, 6.1, 10), (END, -10, -6.2, 6.1, 10)]
 
     def strip(i, j):
         return M.poly([(p[0], p[i]) for p in sections] + [(p[0], p[j]) for p in reversed(sections)])
 
     reach, carriageway = strip(1, 4), strip(2, 3)
-    ends = [M.end(0, 0, 1, 0, 10), M.end(408, 0, -1, 0, 11)]
+    ends = [M.end(0, 0, 1, 0, 10), M.end(END, 0, -1, 0, 11)]
     for s, t, half in [(210, -17, 5), (210, 16, 5), (270, -16, 4)]:
         reach = reach.union(M.rect(s - half - 2, 0, s + half + 2, t))
         carriageway = carriageway.union(M.rect(s - half, 0, s + half, t))

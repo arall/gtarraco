@@ -154,7 +154,9 @@ pressed tile of its pavements. What was guessed is told at the head of the scrip
 street it crosses. `flower` is its pressed tile of 40 cm, a `band` of pale stone lies across every 4.6 m; Armanyà, Governador González and Reding have grey blocks without kerbs. What was guessed is told at the head
 of the script. `src/landmarks/unio.js` builds what stands on the island: dragon trees, shrubs, signposts, the box of the traffic lights; also the walled empty plot at (-302, 296): wall, ground and beams are measured, the wall at its back is a guess.
 
-`scripts/pons_ground.py` runs after `unio_ground.py`. Pons d'Icart reaches s=63.2, before the transverse marking near s=64 in the 5 cm ortho. The fade starts at s=60, past the front of c3330305CF5533A (53.8–59.7). Kerbs and flower tiles are extrapolated through glare; the dashed paint is only traced to s=56. Armanyà ends at s=55.
+`scripts/pons_ground.py` runs after `unio_ground.py`. Pons d'Icart reaches s=63.2, before the transverse marking near s=64 in the 5 cm ortho. The fade starts at s=60, past the front of c3330305CF5533A (53.8–59.7). Kerbs and flower tiles are extrapolated through glare; the dashed paint is only traced to s=56. Armanyà reaches s=128; the three bands are assumed to continue through the shaded crossing at s=60–70.
+
+`scripts/fortuny_ground.py` extends past Reding to s=182. The kerbs follow the house fronts at an estimated road width of 5.13 m beyond s=138. `scripts/mallorca_ground.py` now ends at the east endpoint of the axis (s=408.53).
 
 ## Plaça del General Prim
 `scripts/prim_ground.py` writes `public/city/prim.json`, `prim.bin`, `prim_base.bin` and `prim_plot.bin`: the square with its island, terrace and forecourt, and the mouths of Gasòmetre, Rebolledo, Apodaca and Caputxins. Run it after

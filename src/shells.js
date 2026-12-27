@@ -5,15 +5,16 @@ import { Terraces } from './terraces.js';
 import { measured } from './packed.js';
 
 /** Layers of the picture of facades in buildings.js. */
-export const LAYER = { balcony: 0, balconyB: 1, shutter: 2, shutterB: 3, modern: 4, modernB: 5, shop: 6, shopB: 7, shopC: 8, door: 9, plain: 10, stone: 11, stoneWindow: 12 };
+export const LAYER = { balcony: 0, balconyB: 1, shutter: 2, shutterB: 3, modern: 4, modernB: 5, shop: 6, shopB: 7, shopC: 8, door: 9, plain: 10, stone: 11, stoneWindow: 12, enclosure: 13 };
 
 export function quad(t, a, b, y0, y1, uv, layer, tint) {
   const dx = b[0] - a[0], dz = b[1] - a[1], l = Math.hypot(dx, dz) || 1;
-  const [u0, u1, v0, v1] = uv;
+  const [u0, u1, v0, v1, vb = v0, tbUV = v1] = uv;
   const [ya, yb] = Array.isArray(y0) ? y0 : [y0, y0];
-  t.pos.push(a[0], ya, a[1], b[0], y1, b[1], b[0], yb, b[1], a[0], ya, a[1], a[0], y1, a[1], b[0], y1, b[1]);
+  const [ta, tb] = Array.isArray(y1) ? y1 : [y1, y1];
+  t.pos.push(a[0], ya, a[1], b[0], tb, b[1], b[0], yb, b[1], a[0], ya, a[1], a[0], ta, a[1], b[0], tb, b[1]);
   for (let i = 0; i < 6; i++) { t.nor.push(dz / l, 0, -dx / l); t.layer.push(layer); t.tint.push(...tint); }
-  t.uv.push(u0, v0, u1, v1, u1, v0, u0, v0, u0, v1, u1, v1);
+  t.uv.push(u0, v0, u1, tbUV, u1, vb, u0, v0, u0, v1, u1, tbUV);
 }
 
 /** A bare wall between two slanting lines, `lo` and `hi`: heights at a and at b. Where they cross it ends. */

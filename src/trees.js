@@ -454,6 +454,33 @@ export function makeTrees(city, ground, mask) {
     else levels.push({ centre, near: raise(shapes[kind].near), far: raise(shapes[kind].far) });
   }
 
+  // c3431908CF5533A: clumps spilling over the coping beneath the surveyed trees.
+  // Distances from the corner and crown sizes estimated from the cadastral photo.
+  for (const wall of city.walls) {
+    if (!wall.stoneProfile) continue;
+    const [cx, cz] = wall.p[1], centre = new THREE.Vector3(cx, ground.at(cx, cz) + wall.stoneProfile[1], cz);
+    const crowns = [], rnd = random(3431908);
+    for (const [end, distances] of [[0, [1, 2.1, 7, 8.5, 10, 13, 15]], [2, [1, 2.4, 3.6, 8, 9.5, 11, 12, 17, 18.7, 20, 22, 24]]]) {
+      const [x, z] = wall.p[end], length = Math.hypot(x - cx, z - cz);
+      const dx = (x - cx) / length, dz = (z - cz) / length;
+      const rise = ground.at(x, z) + wall.stoneProfile[end] - centre.y;
+      for (const d of distances) {
+        const inset = (end - 1) * (0.55 + rnd() * 0.55), h = 2.1 + rnd() * 1.6;
+        const p = new THREE.Vector3(cx + dx * d + dz * inset, centre.y + rise * d / length - h * 0.54, cz + dz * d - dx * inset);
+        crowns.push(matrix.compose(p, q.setFromAxisAngle(UP, rnd() * 6.283), new THREE.Vector3(4, h, 4)).clone());
+      }
+    }
+    const shrubs = ([[geometry]]) => {
+      const mesh = new THREE.InstancedMesh(geometry, leaves, crowns.length);
+      crowns.forEach((m, i) => { mesh.setMatrixAt(i, m); mesh.setColorAt(i, color.setRGB(0.48, 0.68, 0.42)); });
+      mesh.castShadow = mesh.receiveShadow = true;
+      mesh.computeBoundingSphere();
+      group.add(mesh);
+      return [mesh];
+    };
+    levels.push({ centre, near: shrubs(shapes[0].near), far: shrubs(shapes[0].far) });
+  }
+
   const levelsOwn = [], growing = ownTrees(own, ground, time);
   for (const [x, z] of own) if (paved[(Math.floor(z - ground.z0) * 2500 + Math.floor(x - ground.x0)) * 4 + 1] > 127) pits.push([x, ground.top(x, z), z]);
   /** Wait for it before the trees are looked after by others. */

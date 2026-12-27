@@ -17,6 +17,30 @@ export function random(seed) {
   return () => { s = (s + 0x6d2b79f5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 }
 
+// Tileable broken stone and a separate noise field for the remaining lime wash.
+function enclosureTexture(data) {
+  const rnd = random(734), nx = 12, ny = 19;
+  const cells = Array.from({ length: nx * ny }, () => [rnd(), rnd(), rnd()]);
+  const grain = Float32Array.from({ length: SIZE * SIZE }, () => rnd() - 0.5);
+  const at = (x, y) => grain[(y % SIZE) * SIZE + x % SIZE];
+  for (let y = 0; y < SIZE; y++) for (let x = 0; x < SIZE; x++) {
+    const px = x * nx / SIZE + .12 * at(x, y) + .09 * Math.sin(y * 24 * Math.PI / SIZE);
+    const py = y * ny / SIZE + .14 * at(y, x) + .08 * Math.sin(x * 36 * Math.PI / SIZE);
+    let first = 10, second = 10, tone = 0;
+    for (let j = Math.floor(py) - 1; j <= Math.floor(py) + 1; j++) for (let i = Math.floor(px) - 1; i <= Math.floor(px) + 1; i++) {
+      const [a, b, t] = cells[((j + ny) % ny) * nx + (i + nx) % nx];
+      const d = (px - i - a) ** 2 + (py - j - b) ** 2;
+      if (d < first) { second = first; first = d; tone = t; }
+      else if (d < second) second = d;
+    }
+    const edge = Math.sqrt(second) - Math.sqrt(first);
+    const light = (edge < .09 ? .68 : .78 + .33 * tone - .12 * first) + .19 * at(x, y);
+    const o = (LAYER.enclosure * SIZE * SIZE + y * SIZE + x) * 4;
+    data[o] = 172 * light; data[o + 1] = 149 * light; data[o + 2] = 128 * light;
+    data[o + 3] = 255 * (.5 + at(y, x));
+  }
+}
+
 /** One bay by one storey per layer. Alpha says how much of the building's own colour shows. */
 function facadeTexture() {
   const count = Object.keys(LAYER).length;
@@ -67,6 +91,7 @@ function facadeTexture() {
     stone: () => {}, stoneWindow: () => {},
   };
   for (const [name, layer] of Object.entries(LAYER)) {
+    if (name === 'enclosure') { enclosureTexture(data); continue; }
     tint = [];
     c.fillStyle = '#fefefe'; c.fillRect(0, 0, SIZE, SIZE);
     draw[name]();
@@ -120,7 +145,22 @@ export function facadeMaterial(side = THREE.DoubleSide) {
       float dice = fract(sin(dot(floor(vCell), vec2(12.98, 78.23)) + dot(vTint, vec3(91., 47., 13.))) * 43758.5);
       if (base == ${LAYER.shop}.) pick = base + floor(dice * 3.99);
       vec4 f = textureGrad(facade, vec3(vCell, pick), dFdx(vCell), dFdy(vCell));
-      diffuseColor.rgb = f.rgb * mix(vec3(1.), vTint, f.a);`)
+      diffuseColor.rgb = f.rgb * mix(vec3(1.), vTint, f.a);
+      if (base == ${LAYER.enclosure}.) {
+        vec2 p = vCell * 4.; // metres along the wall and above the pavement
+        float cloud = texture(facade, vec3(p / 384., base)).a - .5;
+        float stain = texture(facade, vec3(p / vec2(47., 114.), base)).a - .5;
+        float chips = texture(facade, vec3(p / 12., base)).a - .5;
+        float wear = cloud + .55 * stain + .32 * chips + .19 * (f.a - .5);
+        float height = vTint.x;
+        float loss = texture(facade, vec3(p.x / 535., .37, base)).a;
+        float rim = p.y - height * (.07 + .39 * smoothstep(.18, .85, loss)) + wear * 1.68;
+        vec3 lime = vec3(.445, .391, .343) * (1. + .34 * wear + .22 * (f.a - .5) - .26 * smoothstep(.29, .52, -wear));
+        vec3 rock = mix(f.rgb, lime, smoothstep(-.38, .27, stain + chips * .55) * .49);
+        diffuseColor.rgb = mix(rock, lime, smoothstep(-.06, .06, rim))
+          * (.73 + .27 * smoothstep(.05, .65, p.y))
+          * (.39 + .61 * smoothstep(.045, .14, height - p.y));
+      }`)
       // as much light in the shade as the described fronts have (src/fronts/materials.js), or bare walls beside them look grey
       .replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance += diffuseColor.rgb * .22;');
   };
@@ -260,7 +300,9 @@ function makeBodies(list, b, k, { porches, t, clay, jobs, ground, blocks, relief
       const n = outward(p), x = p.mid[0] - n[0] * 0.1, z = p.mid[1] - n[1] * 0.1, c = highest(x, z) || bodies.find((q) => inside(q.ring, x, z));
       if (!c) { console.error(b.id, `no body behind wall ${i} at x ${((1 - p.s) * len).toFixed(1)}`); continue; }
       const low = Math.min(ground.at(...p.a), ground.at(...p.e)), part = told && relief.partAt(k, b, i, (1 - p.s) * len);
-      for (const q of porches.stops(p.a, p.e, `${b.id}_${i}`)) blocks.add(q.a, q.e, c.y);
+      // The solid street front rises above the low body behind it.
+      const stopTop = b.id === 'c3731212CF5533B' && i === 0 ? Math.max(c.y, foot + 1.6) : c.y;
+      for (const q of porches.stops(p.a, p.e, `${b.id}_${i}`)) blocks.add(q.a, q.e, stopTop);
       if (!part) { blank(p.a, p.e, low - 1.5, c.open ? c.y : c.end, c); if (!c.open && !c.tiled) rim(t, p.a, p.e, c.y, c.end, c.tint); }
       else if (!c.open && c.y > foot + part.top) blank(p.a, p.e, foot + part.top, c.tiled ? c.end : c.y + 0.15, c);
       if (!c.open) continue;
@@ -397,7 +439,9 @@ export function makeBuildings(city, ground, orto, blocks, skip, photos, relief) 
           blocks.add(at(0), at(s0), b.t); blocks.add(at(s1), at(1), b.t);
           continue;
         }
-        for (const q of porches.stops(a, e, `${b.id}_${i}`)) blocks.add(q.a, q.e, high);
+        // This solid front reaches eye level where the measured roof meets the street.
+        const stopTop = ri === 0 && b.id === '815932738_1' && i === 6 ? Math.max(high, Math.max(ga, ge) + 1.6) : high;
+        for (const q of porches.stops(a, e, `${b.id}_${i}`)) blocks.add(q.a, q.e, stopTop);
         if (relief?.has(b, k, ri, edge) && !(house && high < low + 1.8 && !relief.fronts.has(`${b.id}_${i}`))) {
           relief.add(b, k, ri, edge, a, e, ground.at((a[0] + e[0]) / 2, (a[1] + e[1]) / 2), (house && high) || known || (b.levelled && b.t), cut);
           continue;
@@ -529,10 +573,58 @@ function makeBalcony() {
   ];
 }
 
+// Share the mitred edges of the stone and coping across the street corner.
+function stoneEnclosure(w, ground, blocks, tiles) {
+  const cap = linear('#b7ad9f');
+  const levels = w.p.map((p, i) => ground.at(...p) + w.stoneProfile[i]);
+  const normals = w.p.slice(1).map(([x, z], i) => {
+    const dx = x - w.p[i][0], dz = z - w.p[i][1], len = Math.hypot(dx, dz);
+    return [dz / len, -dx / len];
+  });
+  const joints = w.p.map(([x, z], i) => {
+    const a = normals[i - 1] ?? normals[i], b = normals[i] ?? a;
+    const k = 1 + a[0] * b[0] + a[1] * b[1];
+    return d => [x + d * (a[0] + b[0]) / k, z + d * (a[1] + b[1]) / k];
+  });
+  const foot = Math.min(...w.p.map(p => ground.at(...p))) - 1;
+  let along = 0;
+  for (let i = 0; i < normals.length; i++) {
+    const a = w.p[i], b = w.p[i + 1], y = levels[i], end = levels[i + 1];
+    const next = along + Math.hypot(b[0] - a[0], b[1] - a[1]);
+    const t = tiles.at((a[0] + b[0]) / 2, (a[1] + b[1]) / 2);
+    for (const coping of [false, true]) {
+      const d = coping ? 0.20 : 0.15, layer = coping ? LAYER.plain : LAYER.enclosure;
+      const ring = [joints[i](d), joints[i + 1](d), joints[i + 1](-d), joints[i](-d)];
+      const top = [y, end, end, y].map(h => coping ? h : h - 0.16);
+      for (let j = 0; j < 4; j++) {
+        if ((j === 1 && i < normals.length - 1) || (j === 3 && i > 0)) continue;
+        const k = (j + 1) % 4, p = ring[j], q = ring[k];
+        const lo = coping ? [top[j] - 0.16, top[k] - 0.16] : foot;
+        const len = Math.hypot(q[0] - p[0], q[1] - p[1]);
+        const u = j === 0 || j === 3 ? along : next;
+        const ga = ground.at(...p), gb = ground.at(...q);
+        const uv = coping ? [0, len / 3, 0, .16 / 3] :
+          [u, j === 0 ? next : j === 2 ? along : u + len, foot - ga, top[j] - ga, foot - gb, top[k] - gb].map(v => v / 4);
+        // For the enclosure shader the tint carries the wall height at each end.
+        quad(t, p, q, lo, [top[j], top[k]], uv, layer, coping ? cap : [top[j] - ga, 0, 0]);
+        if (!coping) for (const offset of [15, 12, 3]) t.tint[t.tint.length - offset] = top[k] - gb;
+        if (!coping) blocks.add(p, q, Math.max(y, end));
+      }
+      if (coping) for (const j of [0, 2, 1, 0, 3, 2]) {
+        const [x, z] = ring[j];
+        t.pos.push(x, top[j], z); t.nor.push(0, 1, 0); t.uv.push(x / 3, z / 3);
+        t.layer.push(layer); t.tint.push(...cap);
+      }
+    }
+    along = next;
+  }
+}
+
 /** Garden walls and the Roman walls, by tiles. */
 export function makeWalls(city, ground, blocks, material) {
   const tiles = new Tiles(), group = new THREE.Group();
   for (const w of city.walls) {
+    if (w.stoneProfile) { stoneEnclosure(w, ground, blocks, tiles); continue; }
     const half = w.c ? 1.4 : 0.15, tint = w.c ? linear('#bfa27a') : linear('#c9bba2');
     for (let i = 0; i + 1 < w.p.length; i++) {
       const a = w.p[i], b = w.p[i + 1], l = Math.hypot(b[0] - a[0], b[1] - a[1]);

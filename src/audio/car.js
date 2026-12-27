@@ -62,17 +62,17 @@ export function createCar(ctx, output, noise, dice, base, beats = blows(ctx, dic
     const s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = sounds.start; g.gain.value = 0.42; s.connect(g).connect(all); s.start(ctx.currentTime + KEY); key = { s, g };
   }
 
-  /** `state` null: nobody drives. Else { rpm, load 0 to 1, speed m/s, skid 0 to 1 }. */
+  /** `state` null: nobody drives. Else { rpm, load 0 to 1, speed m/s, skid 0 to 1, dead }. */
   function update(state) {
     const now = ctx.currentTime;
     all.gain.cancelScheduledValues(now);
     if (!state) { since = null; if (key) { key.s.stop(now + 0.3); key = null; } set(all.gain, 0, 0.12); set(engine.playbackRate, 0.15, 0.15); return; }
     load();
-    if (since === null) { since = now; ignite(); }
+    if (since === null) { since = now; if (!state.dead) ignite(); }
     set(all.gain, 1, 0.04); all.gain.setTargetAtTime(0, now + 0.4, 0.15);   // it falls silent when the game stands still, as under the map
     const { rpm, load: push, speed, skid: slides } = state, high = Math.min(1, Math.max(0, (rpm - 800) / 5200));
     // who drives off at once does not wait for the key
-    const wakes = Math.min(1, Math.max(0, (now - since - KEY - WAKES[0]) / WAKES[1], (speed - 1) / 2)); if (key && speed > 1.5) set(key.g.gain, 0, 0.15);
+    const wakes = state.dead ? 0 : Math.min(1, Math.max(0, (now - since - KEY - WAKES[0]) / WAKES[1], (speed - 1) / 2)); if (key && speed > 1.5) set(key.g.gain, 0, 0.15);
     set(engine.playbackRate, rpm / REF, last < 0 ? 0.001 : 0.045); last = rpm;
     set(drive.gain, 0.4 + 0.45 * push + 0.15 * high, 0.08); set(open.frequency, 190 + 260 * high + 330 * push * (0.4 + high), 0.09); set(motor.gain, wakes * (0.31 - 0.03 * push - 0.03 * high), 0.07);
     set(breath.frequency, 330 + 500 * high); set(draw.gain, wakes * (0.008 + 0.028 * push * (0.3 + high))); set(beat.gain, wakes * (0.015 + 0.02 * push));

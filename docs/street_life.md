@@ -68,7 +68,7 @@ the ground in tiles of 32 m, the walls of `Blocks`, parked and moving cars, stre
 
 **Knocks:** a line of `Blocks` with `car` is a parked car, one with `thing` something that may fall. What falls, at what speed and what it costs the car: `FALLS` in `src/furniture.js`, `weight` in `signals.js`; its `fell()` takes it
 out of its row and gives a mesh to throw about. A car of the traffic that is hit harder than `GIVES` leaves its lane for good. A hit car gets a skin of its own (`Cars.raise`), which `Cars.dent` presses in; without a dent, or far away, it goes back
-into the row (`fold`), whole again. Houses, trees, benches, tables and containers give way to nothing. Fallen things lie until the page is loaded again, the last 40 of them.
+into the row (`fold`), whole again. What a knock does to the driving says `harm` in `driving.js`: at the nose it costs power, near a wheel it bends it, which pulls to that side, holds less and wobbles. All shares are guessed. Houses, trees, benches, tables and containers give way to nothing. Fallen things lie until the page is loaded again, the last 40 of them.
 
 **Sound of the car:** `src/audio/car.js`. The engine is worked out from the rounds of Jolt (four cylinders, through a filter for the exhaust), so it follows the gears without a jump; road and wind are noise. Skids, knocks, the doors and the turn of the key are
 CC0 recordings, cut by `scripts/sounds.py`, 200 kB, fetched with the physics. A lamp that falls is heard in parts: the blow, then iron and glass when it strikes the road (`landed` in `knocks.js`). `LOUD` is the volume of all of it; when tyres squeal is said by `squeal` in `driving.js`. Sound effects of ElevenLabs are not used: its terms do not allow them to be given away as separate files, which a public repository does.
@@ -104,7 +104,7 @@ CC0 recordings, cut by `scripts/sounds.py`, 200 kB, fetched with the physics. A 
 - Ten of 31 cars have a face of their own; the other 21 share that of their kind of body.
 - No vans, motorcycles, taxis or buses yet, though `fleet.json` has their numbers. Parking is known for 37 sides of streets only.
 - Traffic lights: some 31 posts stand on the road as it is drawn outside the surveyed streets; the posts are measured, the kerbs there are not. No light has a phase of its own for turning.
-- Driving: no glass flies, no wheel or bumper comes off, and damage does not change how a car drives. A driver knocked out of the traffic does not get out. The arms of large traffic lights stop nobody. Weight, power, grip and springs are guessed, the same for every model.
+- Driving: no glass flies, no wheel or bumper comes off, a car cannot be mended (one left some 170 m behind is whole again). A driver knocked out of the traffic does not get out. The arms of large traffic lights stop nobody. Weight, power, grip and springs are guessed, the same for every model.
 - Cars do not change lanes or overtake, and moving ones cannot be taken. Now and then two brush each other in a turn. A car pushes people aside, it does not hurt them.
 - Faces are simple, and there are no children, dogs or trolleys.
 

@@ -116,7 +116,7 @@ export class Cars {
     c.group.removeFromParent(); c.material.dispose();
     for (const n of ['dark', 'rest', 'out3']) c.skin.deleteAttribute(n);   // those are of all cars of this kind
     c.skin.setIndex(null); c.skin.dispose(); this.raised.delete(c); this.eye.x = 1e9;
-    for (const n of ['kind', 'group', 'wheels', 'material', 'skin', 'sprung', 'hurt', 'steam']) delete c[n];
+    for (const n of ['kind', 'group', 'wheels', 'material', 'skin', 'sprung', 'hurt', 'steam', 'harm']) delete c[n];
   }
 
   /** Takes a parked car to drive it. */

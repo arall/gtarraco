@@ -87,7 +87,7 @@ export function setupAudio() {
     side = { x, z, rightX: -heading.z / length, rightZ: heading.x / length };
     if (others) update.others = traffic({ ...side, up: fly.on ? fly.y - me.y : 0, inside: !fly.on && me.mode === 'car' }, others, (c) => fly.on || blocks.free(x, z, c.x, c.z, me.y + 1.7) === 1);
     if (driving) car.load();
-    const drives = !fly.on && me.mode === 'car' && driving?.body; car.update(drives ? { rpm: driving.rpm, load: driving.load, speed: driving.speed, skid: driving.skid } : null);
+    const drives = !fly.on && me.mode === 'car' && driving?.body; car.update(drives ? { rpm: driving.rpm, load: driving.load, speed: driving.speed, skid: driving.skid, dead: driving.dead } : null);
   };
   /** A blow at a place: `kind` of KNOCKS in car.js, `strength` 0 to 1, `wait` in seconds. */
   update.knock = (kind, strength, x, z, wait = 0) => {

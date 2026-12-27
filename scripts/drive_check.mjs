@@ -2,7 +2,7 @@
 // usage: node scripts/drive_check.mjs
 import start from 'jolt-physics/wasm-compat';
 import { Blocks } from '../src/blocks.js';
-import { Driving } from '../src/street/driving.js';
+import { Driving, harm } from '../src/street/driving.js';
 
 const Jolt = await start(), kind = { L: 4.2, W: 1.78, H: 1.45, base: 2.6, axles: [0.85, 3.45], track: 0.778, radius: 0.31 }, deg = 180 / Math.PI;
 let bad = 0; const check = (name, ok, more) => { if (!ok) bad++; console.log(ok ? 'ok  ' : 'BAD ', name, more); };
@@ -71,5 +71,16 @@ for (const v of [50, 90]) {
 { const { me, d, run } = place(); let most = 0; const loud = (s, k) => { most = 0; run(s, k, () => { most = Math.max(most, d.skid); }); return most; };
   const calm = [loud(5, { gas: true }), loud(2, { gas: true, want: 1 }), loud(1, {}), loud(0.15, { back: true })], hard = loud(1, { back: true }); loud(4, { gas: true }); const hand = loud(0.8, { want: 1, hand: true });
   check('tyres squeal only when they should', Math.max(...calm) < 0.05 && hard > 0.3 && hand > 0.6, `start, bend, rolling, a touch of the brake ${calm.map((v) => v.toFixed(2))}; hard brake ${hard.toFixed(2)}, hand brake ${hand.toFixed(2)}`); }
+
+{ const after = (hits, v = 0) => { const p = place(); for (const h of hits) harm(p.car, kind, ...h); const t = p.run(60, { gas: true }, () => p.me.v < (v || 80) / 3.6); return { ...p, t }; };
+  const whole = after([]), nose = after([[0, -2.1, 14], [0, -2.1, 14]]), corner = after([[-0.8, -1.6, 14]], 50), other = after([[0.8, -1.6, 14]], 50), pulled = other.me.yaw; other.run(2, { gas: true, want: 1 }); const touch = after([[0.8, -1.6, 3.5]]);
+  check('a broken nose costs power', nose.t > whole.t * 1.3 && nose.t < 45, `0 to 80 in ${whole.t.toFixed(1)} s, then in ${nose.t.toFixed(1)} s`);
+  check('and nothing else', Math.abs(nose.me.yaw) < 0.01, `${(nose.me.yaw * deg).toFixed(1)} degrees`);
+  check('a bent wheel pulls to its side', corner.me.yaw > 0.1 && pulled < -0.1, `${(corner.me.yaw * deg).toFixed(0)} and ${(pulled * deg).toFixed(0)} degrees on the way to 50`);
+  check('but one can steer against it', other.me.yaw > pulled + 0.3, `${((other.me.yaw - pulled) * deg).toFixed(0)} degrees back`);
+  check('a light knock harms nothing', !touch.car.harm, ''); }
+
+{ const hit = (x) => { const p = place({ walls: [[[x - 0.4, -40], [x + 0.4, -40], 5]] }); p.run(8, { gas: true }, () => p.me.z > -37.6); p.run(0.5); return p.car.harm; }, left = hit(-0.9), flat = hit(0);
+  check('a wall bends the wheel it strikes', left?.bent[0] > 0.2 && left.bent[1] === 0 && flat?.engine > 0.1 && Math.abs(flat.bent[0] - flat.bent[1]) < 0.05, JSON.stringify([left, flat])); }
 
 process.exit(bad ? 1 : 0);

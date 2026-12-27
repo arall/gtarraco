@@ -445,7 +445,7 @@ const condition = (c) => Math.max(0, 1 - (c.hurt ?? 0) / 120);
 function drive(dt) {
   if (!driving) { askDriving(); return; }
   const goes = condition(car) > 0;   // a dead engine still lets one brake
-  driving.update(me, car, { gas: goes && (down('KeyW', 'ArrowUp') || touch.on), back: down('KeyS', 'ArrowDown') && (goes || me.v > 0.5), hand: down('Space'), want: (down('KeyA', 'ArrowLeft') ? 1 : 0) - (down('KeyD', 'ArrowRight') ? 1 : 0) - (touch.on ? touch.x : 0) }, dt);
+  driving.update(me, car, { dead: !goes, gas: goes && (down('KeyW', 'ArrowUp') || touch.on), back: down('KeyS', 'ArrowDown') && (goes || me.v > 0.5), hand: down('Space'), want: (down('KeyA', 'ArrowLeft') ? 1 : 0) - (down('KeyD', 'ArrowRight') ? 1 : 0) - (touch.on ? touch.x : 0) }, dt);
 }
 
 /** Puts what the player moves in its place. */
@@ -461,7 +461,7 @@ function pose(dt) {
     car.wheels.forEach(({ hub, w, q, front }, i) => {
       const s = car.sprung?.[i]; if (front) hub.rotation.y = me.steer;
       hub.position.y = car.kind.radius + Math.min(0.06, s?.up ?? 0);   // no further up than the arch has room
-      w.rotation.set((q < 0 ? 1 : -1) * (s?.turned ?? me.rolled / car.kind.radius), q < 0 ? Math.PI : 0, 0, 'YXZ');
+      w.rotation.set((q < 0 ? 1 : -1) * (s?.turned ?? me.rolled / car.kind.radius), q < 0 ? Math.PI : 0, 0.13 * (car.harm?.bent[i] ?? 0), 'YXZ');   // one that is bent wobbles
     });
   }
   // From the saddle one sees one's arms and legs, on foot nothing of oneself.

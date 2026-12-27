@@ -14,7 +14,19 @@ const GRIP = 0.88, SLIDE = 0.35;                                 // of the tyres
 
 const GIVES = 1.5, DENTS = 2.5, LANDS = 1.2;                     // m/s of a knock: takes a moving car out of its lane, leaves a dent, is heard on the ground
 
+const BEARS = 4, PULLS = 0.05;                                   // m/s of a knock that harms nothing but the skin; radians that a front wheel quite bent steers by itself
+
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+/** What a knock does to how a car drives. `x` to the right of its middle, `z` behind it. `engine`: 0 to 1 of its power lost; `bent`: how far each wheel is, 0 to 1, front left first. */
+export function harm(car, k, x, z, speed) {
+  const much = speed - BEARS; if (much <= 0) return;
+  const h = car.harm ??= { engine: 0, bent: [0, 0, 0, 0] };
+  if (z < -k.L / 4) h.engine = Math.min(0.7, h.engine + much / 45);
+  k.axles.forEach((a, back) => [-1, 1].forEach((q, i) => {
+    const near = 1 - Math.hypot(x - q * k.track, z - (a - k.L / 2)) / 1.05; if (near > 0) h.bent[back * 2 + i] = Math.min(1, h.bent[back * 2 + i] + near * much / 9);
+  }));
+}
 
 export class Driving {
   /** `town`: { ground, blocks, stand(car), stays(x, z), passing() }; `passing` gives [{ who, x, y, z, yaw, v, long, wide, high, car }], halves of length and width.
@@ -61,7 +73,9 @@ export class Driving {
       const a = Jolt.wrapPointer(one, Jolt.Body), b = Jolt.wrapPointer(two, Jolt.Body), layers = [a.GetObjectLayer(), b.GetObjectLayer()]; const A = this.known.get(a.GetUserData()), B = this.known.get(b.GetUserData()), ground = layers.includes(GROUND), falls = ground && first && [A, B].find((e) => e?.thing && !e.held);
       if (ground && !falls) return;
       const held = [A, B].map((e) => e?.held && !e.gave); if (!first && !held[0] && !held[1]) return;
-      const m = Jolt.wrapPointer(manifold, Jolt.ContactManifold), at = m.GetWorldSpaceContactPointOn1(0), p = [at.GetX(), at.GetY(), at.GetZ()], w = m.mWorldSpaceNormal, n = [w.GetX(), w.GetY(), w.GetZ()];
+      const m = Jolt.wrapPointer(manifold, Jolt.ContactManifold), many = m.mRelativeContactPointsOn1.size(), p = [0, 0, 0];
+      for (let i = 0; i < many; i++) { const at = m.GetWorldSpaceContactPointOn1(i); p[0] += at.GetX() / many; p[1] += at.GetY() / many; p[2] += at.GetZ() / many; }   // the middle of what touches
+      const w = m.mWorldSpaceNormal, n = [w.GetX(), w.GetY(), w.GetZ()];
       const speed = (o) => {
         if (o.IsStatic()) return 0;
         const c = o.GetCenterOfMassPosition(), r = [p[0] - c.GetX(), p[1] - c.GetY(), p[2] - c.GetZ()], v = o.GetLinearVelocity(), l = [v.GetX(), v.GetY(), v.GetZ()], s = o.GetAngularVelocity(), t = [s.GetX(), s.GetY(), s.GetZ()];
@@ -102,7 +116,11 @@ export class Driving {
     this.ticks++;
     for (const [e, { p, speed }] of this.falls) if (this.ticks - (e.rang ?? -99) > 24 || speed > e.loud * 1.6) { e.rang = this.ticks; e.loud = speed; this.town.landed?.(e.thing, p, speed); }   // it rings once, not at every joint of the road
     this.falls.clear();
-    for (const { e, p, way, speed } of this.hits.splice(0)) if (e.car && !e.held) this.town.dented?.(e.car, p, way, speed);
+    for (const { e, p, way, speed } of this.hits.splice(0)) if (e.car && !e.held) {
+      const [x, , z, a, b, c, w] = this.where(e.body), yaw = Math.atan2(2 * (a * c + w * b), 1 - 2 * (a * a + b * b)), dx = p[0] - x, dz = p[2] - z;
+      harm(e.car, this.town.kind(e.car), dx * Math.cos(yaw) - dz * Math.sin(yaw), dx * Math.sin(yaw) + dz * Math.cos(yaw), speed);
+      this.town.dented?.(e.car, p, way, speed);
+    }
   }
 
   /** Tells the town where loose things have got to. */
@@ -240,8 +258,8 @@ export class Driving {
     // Jolt keeps the grip ahead and the grip aside of a tyre apart; in truth they share one, and a locked wheel has little left for the side.
     this.grip = new Jolt.WheeledVehicleControllerCallbacksJS(); const wheels = [0, 1, 2, 3].map((i) => this.vehicle.GetWheel(i));
     this.grip.OnTireMaxImpulseCallback = (i, out, press, ahead, aside) => {
-      const o = Jolt.wrapPointer(out, Jolt.TireMaxImpulseCallbackResult), most = GRIP * aside * press, used = Math.min(0.9 * most, Math.abs(wheels[i].GetLongitudinalLambda()));
-      o.mLongitudinalImpulse = GRIP * ahead * press; o.mLateralImpulse = this.hand && i > 1 ? SLIDE * most : Math.sqrt(most * most - used * used);
+      const o = Jolt.wrapPointer(out, Jolt.TireMaxImpulseCallbackResult), sound = 1 - 0.4 * (car.harm?.bent[i] ?? 0), most = GRIP * sound * aside * press, used = Math.min(0.9 * most, Math.abs(wheels[i].GetLongitudinalLambda()));
+      o.mLongitudinalImpulse = GRIP * sound * ahead * press; o.mLateralImpulse = this.hand && i > 1 ? SLIDE * most : Math.sqrt(most * most - used * used);
     };
     this.grip.SetWheeledVehicleController(this.controller);
   }
@@ -267,29 +285,32 @@ export class Driving {
   /** Place and turn of the body, seven numbers. */
   where(body = this.body) { const p = body.GetPosition(), [x, y, z] = [p.GetX(), p.GetY(), p.GetZ()], r = body.GetRotation(), q = [r.GetX(), r.GetY(), r.GetZ(), r.GetW()], f = body === this.body && this.now && q.reduce((s, v, i) => s + v * this.now[i + 3], 0) < 0 ? -1 : 1; return [x, y, z, ...q.map((v) => v * f)]; }
 
-  step(me, k, { gas, back, hand, want }, dt) {
+  step(me, k, { gas, back, hand, want, harm: h }, dt) {
     // The hands: no more lock than the tyres can use, and into the slide when the tail comes round
     const v = this.ahead, most = Math.min(MOST, Math.atan(k.base * 9 / Math.max(1, v * v)) + 0.04), over = hand || v < 3 ? 0 : Math.sign(this.slip) * Math.max(0, Math.abs(this.slip) - 0.1);
     const rate = (over ? 3.6 : 1.8) * dt; me.steer += clamp(clamp(want * most + over * 0.8, -MOST, MOST) - me.steer, -rate, rate);
     // The feet: who lets go of everything stands still in the end, also on a slope
     const stops = (gas && v < -0.5) || (back && v > 0.5), rests = !gas && !back && this.speed < 0.5;
-    this.hand = hand; this.controller.SetDriverInput(stops ? 0 : gas ? 1 : back ? -0.7 : 0, -me.steer / MOST, stops || rests ? 1 : 0, hand ? 1 : 0);
-    let m = this.body.GetLinearVelocity(); const drag = this.speed < 0.5 ? 0 : 0.42 * this.speed + 170 / this.speed;   // of the air, of rolling
+    // A broken engine pulls less, and misses now and then; bent wheels steer to their side and hold it back
+    const lost = h?.engine ?? 0, misses = lost > 0.3 && Math.sin(this.ticks * 0.05) + Math.sin(this.ticks * 0.131) > 2.4 - 1.6 * lost, power = misses ? 0 : 1 - lost, pull = h ? PULLS * (h.bent[0] - h.bent[1]) : 0, bends = h ? h.bent.reduce((s, b) => s + b, 0) : 0;
+    this.hand = hand; this.controller.SetDriverInput(stops ? 0 : gas ? power : back ? -0.7 * power : 0, clamp(-(me.steer + pull) / MOST, -1, 1), stops || rests ? 1 : 0, hand ? 1 : 0);
+    let m = this.body.GetLinearVelocity(); const drag = this.speed < 0.5 ? 0 : 0.42 * this.speed + (170 + 260 * bends) / this.speed;   // of the air, of rolling
     this.bodies.AddForce(this.body.GetID(), this.vec(-m.GetX() * drag, -m.GetY() * drag, -m.GetZ() * drag), this.Jolt.EActivation_Activate);
     this.world.Step(dt, 1); this.settle();
-    this.rpm = this.engine.GetCurrentRPM(); this.load = !stops && (gas || back) && !this.gears.IsSwitchingGear() ? 1 : 0; this.skid = this.squeal(stops, hand, dt);
+    this.rpm = this.engine.GetCurrentRPM(); this.load = !stops && (gas || back) && !this.gears.IsSwitchingGear() && !misses ? 1 : 0; this.skid = this.squeal(stops, hand, dt);
     m = this.body.GetLinearVelocity(); const vx = m.GetX(), vz = m.GetZ(), r = this.body.GetRotation(), [a, b, c, w] = [r.GetX(), r.GetY(), r.GetZ(), r.GetW()], fx = -2 * (a * c + w * b), fz = 2 * (a * a + b * b) - 1, l = Math.hypot(fx, fz) || 1;
     this.ahead = (vx * fx + vz * fz) / l; this.speed = Math.hypot(vx, vz); this.slip = this.ahead > 3 ? Math.atan2((vx * fz - vz * fx) / l, this.ahead) : 0;
   }
 
-  /** `keys`: { gas, back, hand, want }, `want` 1 for left, -1 for right. Moves `me` and `car`. */
-  update(me, car, { gas, back, hand, want }, dt) {
+  /** `keys`: { gas, back, hand, want }, `want` 1 for left, -1 for right; `dead`: the engine is silent. Moves `me` and `car`. */
+  update(me, car, { gas, back, hand, want, dead = false }, dt) {
+    this.dead = dead;
     if (dt <= 0) return;
     // Somebody else has put the car elsewhere: a jump over the map, a flight, another car.
     if (this.left.car !== car || ['x', 'z', 'yaw'].some((n) => me[n] !== this.left[n])) { this.remove(); if (this.loose.has(car)) { this.forget(this.loose.get(car)); this.loose.delete(car); } this.now = null; this.town.stand(Object.assign(car, { x: me.x, z: me.z, yaw: me.yaw })); this.build(car); me.v = this.owed = 0; this.before = this.now = this.where(); }
     this.owed += dt; const n = Math.floor(this.owed / TICK + 1e-6); this.owed = Math.max(0, this.owed - n * TICK);
     if (n) this.around(me.x, me.z, n * TICK);
-    for (let i = 0; i < n; i++) { this.before = this.now; this.step(me, car.kind, { gas, back, hand, want }, TICK); this.now = this.where(); }
+    for (let i = 0; i < n; i++) { this.before = this.now; this.step(me, car.kind, { gas, back, hand, want, harm: car.harm }, TICK); this.now = this.where(); }
 
     this.tell();
     // drawn between the last two steps

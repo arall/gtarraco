@@ -42,6 +42,7 @@ try {
   await page.evaluate(() => { const q = game.traffic.lanes.filter((q) => q.line.l > 60).sort((a, b) => b.rank - a.rank)[0], a = q.line.at(30, {}), b = q.line.at(31, {}); game.put(a.x, a.z, Math.atan2(a.x - b.x, a.z - b.z)); }); await wait(2);
   for (const [n, yaw] of [['m_nose', 2.6], ['m_side', 3.7]]) { await page.evaluate((yaw) => { game.look.yaw = yaw; }, yaw); await wait(0.6); await shot(n); }
   await hold(['Space', 'KeyS'], 0.1); for (let i = 0; i < 20 && Math.abs((await state()).v) > 2; i++) await hold(['Space'], 0.4);
+  const harm = await page.evaluate(() => game.car.harm); check('knocks harm the car', harm && harm.engine + harm.bent.reduce((s, b) => s + b, 0) > 0.1, JSON.stringify(harm));
   check('knocks are heard', await page.evaluate(() => window.played) > 5, `${await page.evaluate(() => window.played)} sounds`);
   await page.keyboard.press('KeyE'); await wait(1); b = await state(); check('out again', b.mode === 'foot'); await shot('5_out');
 } finally { await browser.close(); }

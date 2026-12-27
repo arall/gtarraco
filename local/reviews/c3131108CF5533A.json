@@ -1,13 +1,23 @@
 {
- "ok": false,
- "round": 2,
+ "ok": true,
+ "round": 3,
  "faults": [
-  "_2, upper render: orange-brown in the game; the photographs show clear ochre-yellow. Solve with tint_from_check.py.",
-  "_2, Monsieur Charaf sign: plain red letters on cream in the game; the photographs show a dark-edged board with orange-red lettering, a central figure and a second line.",
-  "_2, restaurant front: one wide fixed pane with a single large dish in the game. The photographs show a left pane with six small dishes and a glazed entrance on the right.",
-  "_2, side panels of the restaurant: repeated plates on beige in the game; the photographs show orange and white strips with food pictures.",
-  "_2, downpipes: grey in the game; the photographs show them painted yellow like the wall.",
-  "_2, PENDING detail: the upper comparison shows the simplified far front, not the finished detailed one. Only the lower comparison and the street views can be used for detail."
+  "Nice: _2, restaurant jambs: the repeated circular dishes should have more orange and white horizontal strips."
  ],
- "note": "Final review: _2, upper render: orange-brown in the game; the photographs show clear ochre-yellow. Solve with tint_from_check.py."
+ "note": "Both shops, central stair light, ochre render and painted pipes are visible. The restaurant now has a separate glazed entrance.",
+ "history": [
+  {
+   "ok": false,
+   "round": 2,
+   "faults": [
+    "_2, upper render: orange-brown in the game; the photographs show clear ochre-yellow. Solve with tint_from_check.py.",
+    "_2, Monsieur Charaf sign: plain red letters on cream in the game; the photographs show a dark-edged board with orange-red lettering, a central figure and a second line.",
+    "_2, restaurant front: one wide fixed pane with a single large dish in the game. The photographs show a left pane with six small dishes and a glazed entrance on the right.",
+    "_2, side panels of the restaurant: repeated plates on beige in the game; the photographs show orange and white strips with food pictures.",
+    "_2, downpipes: grey in the game; the photographs show them painted yellow like the wall.",
+    "_2, PENDING detail: the upper comparison shows the simplified far front, not the finished detailed one. Only the lower comparison and the street views can be used for detail."
+   ],
+   "note": "Final review: _2, upper render: orange-brown in the game; the photographs show clear ochre-yellow. Solve with tint_from_check.py."
+  }
+ ]
 }

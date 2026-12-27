@@ -1,46 +1,54 @@
 {
- "wall": "c3730601CF5533B_11",
- "note": "Bingo (Las Palmeras), low stone house with tiled roofs on the slope under the Balcó. Low stone wall to the street.",
- "sections": [
-  {
-   "x0": 0,
-   "x1": 3.18,
-   "top": 4.95,
-   "skin": {
-    "m": "rubble",
-    "t": [
-     206,
-     194,
-     176
-    ],
-    "size": "medium",
-    "shape": "flat",
-    "wear": 0.3
-   },
-   "trims": [
+  "wall": "c3730601CF5533B_11",
+  "note": "Bingo (Las Palmeras), low stone house with tiled roofs on the slope under the Balcó. Low stone wall to the street.",
+  "sections": [
     {
-     "type": "cornice",
-     "x0": 0,
-     "x1": 3.18,
-     "h0": 4.83,
-     "h1": 4.95,
-     "out": 0.08,
-     "skin": {
-      "m": "concrete",
-      "t": [
-       178,
-       168,
-       150
+      "x0": 0,
+      "x1": 3.18,
+      "top": 4.95,
+      "skin": {
+        "m": "masonry_old",
+        "t": [
+          218,
+          204,
+          180
+        ],
+        "wear": 0.22
+      },
+      "trims": [
+        {
+          "type": "cornice",
+          "x0": 0,
+          "x1": 3.18,
+          "h0": 4.83,
+          "h1": 4.95,
+          "out": 0.08,
+          "skin": {
+            "m": "concrete",
+            "t": [
+              178,
+              168,
+              150
+            ]
+          },
+          "style": "plain"
+        }
+      ],
+      "bands": [],
+      "windows": [],
+      "balconies": [],
+      "ground": [],
+      "extras": [
+        {
+          "type": "ivy",
+          "x0": 0,
+          "x1": 3.18,
+          "h0": -0.3,
+          "h1": 2.6,
+          "density": 0.78,
+          "drop": 0.45
+        }
       ]
-     },
-     "style": "plain"
     }
-   ],
-   "bands": [],
-   "windows": [],
-   "balconies": [],
-   "ground": [],
-   "extras": []
-  }
- ]
+  ]
 }

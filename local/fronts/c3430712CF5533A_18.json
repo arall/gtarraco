@@ -1,0 +1,212 @@
+{
+  "wall": "c3430712CF5533A_18",
+  "note": "Pale scrollwork gate and tagged roller framed together in smooth stone under a raised terrace.",
+  "sections": [
+    {
+      "x0": 0,
+      "x1": 1,
+      "top": 5.72,
+      "skin": {
+        "m": "rubble",
+        "t": [
+          199,
+          174,
+          152
+        ],
+        "size": "large",
+        "shape": "rough"
+      }
+    },
+    {
+      "x0": 1,
+      "x1": 8.85,
+      "top": 4.94,
+      "skin": {
+        "m": "rubble",
+        "t": [
+          199,
+          174,
+          152
+        ],
+        "size": "large",
+        "shape": "rough"
+      },
+      "bands": [
+        {
+          "x0": 1,
+          "x1": 8.85,
+          "h0": 3.88,
+          "h1": 4.94,
+          "skin": {
+            "m": "stucco_old",
+            "t": [
+              228,
+              222,
+              209
+            ],
+            "wear": 0.25
+          },
+          "out": 0.06
+        },
+        {
+          "x0": 3.08,
+          "x1": 8.85,
+          "h0": -0.25,
+          "h1": 3,
+          "skin": {
+            "m": "travertine",
+            "t": [
+              202,
+              192,
+              187
+            ]
+          },
+          "out": 0.04
+        }
+      ],
+      "ground": [
+        {
+          "x0": 3.95,
+          "x1": 5.31,
+          "h0": 0.16,
+          "h1": 2.63,
+          "kind": "door",
+          "style": "old iron and glass door with scrolls",
+          "leaves": 1,
+          "skin": {
+            "m": "metal_painted",
+            "t": [
+              182,
+              156,
+              126
+            ]
+          },
+          "depth": 0.32
+        },
+        {
+          "x0": 5.82,
+          "x1": 8.78,
+          "h0": 0,
+          "h1": 2.63,
+          "kind": "roller",
+          "skin": {
+            "m": "shutter_metal",
+            "t": [
+              142,
+              144,
+              142
+            ]
+          },
+          "depth": 0.31
+        }
+      ],
+      "trims": [
+        {
+          "x0": 1,
+          "x1": 7,
+          "h0": 4.94,
+          "h1": 5,
+          "type": "string",
+          "out": 0.1,
+          "skin": {
+            "m": "travertine",
+            "t": [
+              202,
+              192,
+              187
+            ]
+          }
+        },
+        {
+          "x0": 7,
+          "x1": 8.85,
+          "h0": 4.94,
+          "h1": 5.87,
+          "type": "gable",
+          "style": "straight",
+          "points": [
+            [
+              7,
+              4.94
+            ],
+            [
+              7,
+              5.87
+            ],
+            [
+              8.85,
+              5.87
+            ]
+          ],
+          "skin": {
+            "m": "stucco_old",
+            "t": [
+              228,
+              222,
+              209
+            ],
+            "wear": 0.25
+          }
+        }
+      ],
+      "extras": [
+        {
+          "x0": 1,
+          "x1": 7,
+          "h0": 4.99,
+          "h1": 5.66,
+          "type": "fence",
+          "style": "railing",
+          "base": 0,
+          "out": 0.035,
+          "skin": {
+            "m": "metal_painted",
+            "t": [
+              182,
+              156,
+              126
+            ]
+          }
+        },
+        {
+          "x0": 5.38,
+          "x1": 5.67,
+          "h0": 2.74,
+          "h1": 2.87,
+          "type": "plaque",
+          "skin": {
+            "m": "metal_brushed",
+            "t": [
+              156,
+              155,
+              151
+            ]
+          }
+        },
+        {
+          "x0": 5.86,
+          "x1": 8.24,
+          "h0": 0.67,
+          "h1": 2.13,
+          "type": "graffiti",
+          "style": "filled",
+          "ink": [
+            61,
+            32,
+            67
+          ],
+          "fill": [
+            37,
+            140,
+            154
+          ],
+          "fill2": [
+            51,
+            152,
+            160
+          ]
+        }
+      ]
+    }
+  ]
+}

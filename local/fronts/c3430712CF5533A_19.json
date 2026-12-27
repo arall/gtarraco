@@ -1,0 +1,85 @@
+{
+  "wall": "c3430712CF5533A_19",
+  "note": "Tagged retaining wall and stone corner beneath temporary scaffolding; upper rock face partly hidden.",
+  "sections": [
+    {
+      "x0": 0,
+      "x1": 5.29,
+      "top": 2.4,
+      "skin": {
+        "m": "stucco_old",
+        "t": [
+          228,
+          222,
+          209
+        ],
+        "wear": 0.25
+      },
+      "extras": [
+        {
+          "x0": 0.12,
+          "x1": 5.12,
+          "h0": -0.3,
+          "h1": 1.06,
+          "type": "graffiti",
+          "style": "filled",
+          "ink": [
+            155,
+            38,
+            25
+          ],
+          "fill": [
+            38,
+            37,
+            45
+          ]
+        },
+        {
+          "x0": 0.3,
+          "x1": 4.1,
+          "h0": 1.12,
+          "h1": 1.86,
+          "type": "graffiti",
+          "style": "tag",
+          "ink": [
+            34,
+            33,
+            37
+          ]
+        },
+        {
+          "x0": 0.05,
+          "x1": 5.21,
+          "h0": 0,
+          "h1": 6.1,
+          "type": "scaffold",
+          "lift": 1.85,
+          "out": 1.12,
+          "skin": {
+            "m": "metal_brushed",
+            "t": [
+              156,
+              155,
+              151
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "x0": 5.29,
+      "x1": 6.47,
+      "top": 5.72,
+      "skin": {
+        "m": "rubble",
+        "t": [
+          199,
+          174,
+          152
+        ],
+        "size": "large",
+        "shape": "rough"
+      }
+    }
+  ]
+}

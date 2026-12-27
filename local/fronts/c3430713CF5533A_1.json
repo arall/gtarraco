@@ -1,0 +1,64 @@
+{
+  "wall": "c3430713CF5533A_1",
+  "note": "Short mosaic return above the parking deck. Lower wall obscured.",
+  "sections": [
+    {
+      "x0": 0,
+      "x1": 1.79,
+      "top": 17.54,
+      "skin": {
+        "m": "tile_mosaic",
+        "t": [153, 145, 139]
+      },
+      "bands": [
+        {
+          "x0": 0,
+          "x1": 1.79,
+          "h0": 16.76,
+          "h1": 17.54,
+          "skin": {
+            "m": "stucco_smooth",
+            "t": [193, 144, 119]
+          },
+          "out": 0.03
+        },
+        {
+          "x0": 0,
+          "x1": 1.79,
+          "h0": 4.29,
+          "h1": 4.76,
+          "skin": {
+            "m": "travertine",
+            "t": [225, 215, 197]
+          },
+          "out": 0.03
+        }
+      ],
+      "windows": [],
+      "ground": [
+        {
+          "x0": 0.2,
+          "x1": 1.67,
+          "h0": 0.05,
+          "h1": 4.34,
+          "kind": "window",
+          "skin": {
+            "m": "metal_painted",
+            "t": [76, 79, 79]
+          },
+          "style": "dark glass",
+          "depth": 0.25
+        }
+      ],
+      "balconies": [],
+      "extras": [],
+      "base": {
+        "top": 4.8,
+        "skin": {
+          "m": "stucco_smooth",
+          "t": [220, 212, 193]
+        }
+      }
+    }
+  ]
+}

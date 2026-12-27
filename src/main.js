@@ -406,7 +406,7 @@ function ride(dt) {
 }
 
 function walk(dt) {
-  if (!drivingAsked && cars.nearest(me.x, me.z, 20)) askDriving();
+  if (!drivingAsked && cars?.nearest(me.x, me.z, 20)) askDriving();
   const on = (down('KeyW', 'ArrowUp') || touch.on ? 1 : 0) - (down('KeyS', 'ArrowDown') ? 1 : 0), side = (down('KeyD', 'ArrowRight') ? 1 : 0) - (down('KeyA', 'ArrowLeft') ? 1 : 0) + (touch.on ? touch.x : 0);
   const goes = on || side, want = play.sprint(goes && down('ShiftLeft', 'ShiftRight'), dt) ? 5.2 : goes ? 1.55 : 0;
   me.v += (want - me.v) * Math.min(1, dt * 8);

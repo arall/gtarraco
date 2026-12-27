@@ -167,6 +167,9 @@ the church lies up to 3 m over Rebolledo: as at Ferrers its cells have heights o
 `prim_plot.bin` does the same south of Carrer dels Caputxins, where the plot of the Roman theatre lies 4 to 11 m under the street: the leap is inside the wall between them.
 What was guessed is told at the heads of both. Not built: the remains of the theatre.
 
+## Gasòmetre
+Run `scripts/gasometre_ground.py` after Prim, Soler, Prim Sud and Unió. At the west end of `c3130107CF5533A` (−371.64, 307.10), `SHOP_CORNER` carries the flower tiles up to the two adjoining walls. The former footprint `253328393_47` left a wedge of exposed terrain here. The overlap under the walls is estimated.
+
 ## True levels of streets
 The camera less 2.12 m lies 0.22 m under the ground of the LiDAR at 355 places of the old town (10 to 90 %: 0.19 to 0.27), so a street stands at camera less 1.90 m.
 `street_levels.py` sets every corner of the cells that a street touches. Compare with the laser before and after; doors that end up sunk or hanging go into `local/reviews/`.

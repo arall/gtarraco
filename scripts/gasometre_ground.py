@@ -17,6 +17,11 @@ from ground_plan import Marks, Plan, Street, houses, polygons
 G = Street((-319.6, 325.1), (-481.8, 249.4))
 TOP = .12
 
+# The old footprint 253328393_47 left a notch between the two shopfronts.
+# Carry the tiles just behind the corner of c3130107CF5533A (-371.64, 307.10).
+SHOP_CORNER = Polygon([(-374.3, 304.5), (-374.65, 306.3), (-371.64, 307.66),
+                       (-370.8, 306.85), (-370.65, 305.6)])
+
 
 def build():
     neighbours = []
@@ -26,7 +31,8 @@ def build():
     done = unary_union(neighbours)
     bounds = unary_union([G.rect(31, -6.8, 171, 7.5), G.rect(72, 4, 82, 12),
                           G.rect(190, -8.7, 279, 4.7)])
-    free = bounds.difference(done.buffer(.001)).difference(houses().buffer(-.7, join_style='mitre'))
+    built = houses().buffer(-.7, join_style='mitre').difference(SHOP_CORNER)
+    free = bounds.difference(done.buffer(.001)).difference(built)
     outline = unary_union([p for p in polygons(free) if p.area > 4])
     plan = Plan(outline)
 

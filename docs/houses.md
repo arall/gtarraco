@@ -68,6 +68,7 @@ A step of less than 0.8 m between two described walls needs no description: it t
 If an old block still covers a measured entrance after parcel replacement, `cuts` in `local/plan_fixes.json` maps the old block ID to a list of polygons in game metres. `parcels.py` subtracts these from the remaining block before matching its old edges. Check the surviving walls and the entrance from street level.
 
 Parcels of 12 m² or less are skipped unless explicitly included. Small parcels in `extra` follow the custom houses. For later repairs, add cadastral IDs to the end of `append` in `local/plan_fixes.json` to preserve existing indices. Check the photographs before restoring a narrow strip: it can carry the doorway between two neighbours.
+`append` also accepts IDs from `own` for measured additions absent from the cadastre. Keep the existing order and put new IDs last.
 `node scripts/house_check.mjs <house>` writes `local/checks/<house>.jpg`: photograph left, game right, from the same spot
 with the same lens: the three longest walls and one of every other side. Look at short walls with `scripts/front_shot.mjs <wall>`.
 Trees, street furniture and moving actors are hidden during the comparison so the rider cannot obscure the facade.

@@ -95,7 +95,11 @@ def main():
     # Houses the Catastro does not draw, measured by us: "own" in plan_fixes.json, {name: {ring, year, use, note}}. Names are given
     # like the others, 14 characters, the last two of them X and a number.
     for ref, b in corrections.get('own', {}).items():
-        late.append((ref.lstrip('c'), b, Polygon(b['ring']).buffer(0)))
+        entry = (ref.lstrip('c'), b, Polygon(b['ring']).buffer(0))
+        if ref in append:
+            infill[ref] = entry
+        else:
+            late.append(entry)
     houses += late + small + [infill[key] for key in append]
     covered = unary_union([s for *_, s in houses])
 

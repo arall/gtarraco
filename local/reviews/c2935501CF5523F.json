@@ -1,11 +1,8 @@
 {
- "ok": false,
- "round": 3,
- "by": "independent reviewer",
- "faults": [
-  "MUST _2: wide terraces above first still project 0.88 m too far at x 23.92–26.15. Divider overlaps next slab profile sample.",
-  "NICE _4: repeated posters and broken glass block joints."
- ],
+ "ok": true,
+ "round": 5,
+ "faults": [],
+ "note": "Checked five recovered photographs, the comparison and 74 street views. Trees obscure parts of _2. The upper views and section dimensions confirm that the wide terraces at x 20.56–29.36 m now meet the bays: 1.02 m projection beside 1.00 m bays. No covered openings.",
  "history": [
   {
    "ok": false,
@@ -53,6 +50,20 @@
     "Mosaic colour, shaded patch of _4: [126,136,137] against [140,147,146] in the photograph, before [112,126,132]."
    ],
    "note": "Second review. Nearly all of the first list is mended. The terraces come from one number in the divider bands. The Catastro photograph shows an earlier shop at the corner (VI-SA); the newer panoramas decide there. Check and all street views are newer than the descriptions; hidden_doors.py finds no covered openings. Correction to round 1: the Catastro photograph was on the disk, under the reference without c."
+  },
+  {
+   "ok": false,
+   "round": 3,
+   "by": "independent reviewer",
+   "faults": [
+    "MUST _2: wide terraces above first still project 0.88 m too far at x 23.92–26.15. Divider overlaps next slab profile sample.",
+    "NICE _4: repeated posters and broken glass block joints."
+   ]
+  },
+  {
+   "ok": false, "round": 4,
+   "faults": ["Missing photographic plates for _2, _3 and _4. The comparison alone cannot establish whether the wide terrace edges at x 23.92–26.15 m on _2 align with the bays."],
+   "note": "The comparison and 56 street views are current. Trees obscure the wide terraces in the photograph."
   }
  ]
 }

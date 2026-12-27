@@ -1,10 +1,8 @@
 {
- "ok": false,
- "round": 3,
- "by": "independent reviewer",
- "faults": [
-  "MUST _0: orange too saturated for dull salmon in shade. NICE: simplified shutter paintings and slab profile, visible box behind scissors."
- ],
+ "ok": true,
+ "round": 5,
+ "faults": ["Nice: _0, right shutter at x 6.74–8.66 m: fill more of the black gaps around the three rolls with small pink and white pieces, as in the photograph."],
+ "note": "Checked three recovered photographs, the comparison and nine street views. All twelve balconies, salmon render, stepped parapet, recessed entrance and distinct Sushikai shutters read clearly. No covered openings.",
  "history": [
   {
    "ok": false,
@@ -32,6 +30,18 @@
     "MUST _0: shaded plaster still pink instead of orange salmon. Measure with tint_from_check.py.",
     "NICE: denser sushi mural, larger rolls, missing bowl and sign scissors, stepped slab edge."
    ]
+  },
+  {
+   "ok": false,
+   "round": 3,
+   "by": "independent reviewer",
+   "faults": [
+    "MUST _0: orange too saturated for dull salmon in shade. NICE: simplified shutter paintings and slab profile, visible box behind scissors."
+   ]
+  },
+  {
+   "ok": false, "round": 4,
+   "faults": ["Evidence missing: _0 plate and single views unavailable. The comparison shows the salmon finish and all twelve balconies; the shop entrance is clear."]
   }
  ]
 }

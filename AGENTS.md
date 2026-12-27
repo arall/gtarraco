@@ -54,7 +54,8 @@ A house is `c<first 14 characters of its Catastro reference>`; a wall is `<house
 
 ## Skills
 The steps of each kind of work, in order, are in `.claude/skills/<name>/SKILL.md`. Claude Code and OpenCode find them by themselves; with any other tool read the file and follow it.
-`new-zone` (choose a street, plates, batches), `describe-house`, `review-house` (by someone else than the author), `survey-ground`, `submit-work` (checks and pull request).
+`new-zone` (choose a street, plates, batches), `describe-house`, `review-house` (by someone else than the author), `survey-ground`,
+[`refine-landmark`](.claude/skills/refine-landmark/SKILL.md) ([landmark brief](docs/landmark_brief.md)), `submit-work` (checks and pull request).
 They only give the order; the method stays in `docs/`. When it changes, change the doc, and the skill only if the order changes.
 
 ## Describing houses

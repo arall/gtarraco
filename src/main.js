@@ -153,7 +153,9 @@ const paving = await makePaving(laid, ground, [...(porchFloors(photos?.relief?.f
 // Two tree detections fall on the west steps of Sant Pere.
 city.trees = paving.userData.plant(city.trees).filter(([x, z]) =>
   (!zone || zone.holds(x, z)) && !(x === -1195.5 && (z === 772.5 || z === 777.5)));
-const allThings = tidySquares(city, things).filter(([, x, z]) => !zone || zone.holds(x, z));
+// Imperial's garden has its own straight posts. Keep the road lighting outside it.
+const allThings = tidySquares(city, things).filter(([kind, x, z]) =>
+  (!zone || zone.holds(x, z)) && !(kind === 'lamp' && Math.hypot(x + 753.5, z + 308.5) < 30));
 const terrain = makeTerrain(ground, orto, mask, soil, soilBumps, yards);
 digCircus(terrain, ground, circusGround);
 await loading('trees');

@@ -9,20 +9,28 @@ Where no panorama reaches, photographs of Wikimedia Commons (API: commons.wikime
 published measures (museum, city, Wikipedia). Keep a list in `local/landmarks/<name>/sources.md`: file page, author, licence.
 Photographs are read, never pasted on the model, and stay in `local/landmarks/`. Do not use Google or Bing imagery.
 
-**Way.** Measure first: outline, heights, levels, the ground about it (steps, walls, slopes). Then build geometry with procedural
+**Before modelling.** Assign one editor per building. Use OSM and LiDAR for footprint and height. The first Arena model based on them
+had three doors where there was one and three rows of windows where there were two. Inspect real photographs from several angles,
+including frontal and oblique views. In `sources.md`, list each face's door and window counts, rows, spacing, materials, signs and
+roofline against the relevant views. Mark hidden details as uncertain. If a defining feature is unclear, seek another view before proceeding.
+
+**Geometry.** Measure first: outline, heights, levels, the ground about it (steps, walls, slopes). Then build geometry with procedural
 materials (`createMaterials` in `src/fronts/materials.js`, `houseMaterial`), one module a landmark in `src/landmarks/<name>.js`, data in
 `public/city/` if there is much. Old pieces of the plan that stand in its place: `gone` in `local/plan_fixes.json`, then
-`scripts/parcels.py`; other agents use both tonight, so read the file again right before you change it, touch only your keys, and check
-that nothing else changed in `local/city.json`. Collision must fit. Deterministic, no `Math.random`.
+`scripts/parcels.py`; reread the file right before you change it, touch only your keys, and check
+that nothing else changed in `local/city.json`. Deterministic, no `Math.random`.
 
 **Figures.** `src/landmarks/figure.js` makes statues from joints: `person(joints, { dress: 'nude' | 'clothed' | 'robe', ... })`, own volumes and hanging cloth,
 `carve(parts, facet)` for one smooth skin over them, `bronze()` for the metal. Its head says how. Another material needs only position and normal.
 Look at one alone: `node local/landmarks/statue_shot.mjs` (see its head).
 
-**Check.** Compare with photographs from the same spot and lens; look at the new picture after every correction, near and from
-afar. Then hand it to a fresh pair of eyes: go through it once more as a strict reviewer and mend what would annoy a local.
-Budget: about 150,000 triangles near by, a light version from afar (`src/sight.js` hides what houses cover); frame rate as before.
+**Check.** Keep side-by-side comparisons private in `local/landmarks/<name>/`. Match each photo's camera position, height,
+direction and field of view. Check every listed feature, correct mismatches and inspect fresh views after each change.
+Ride the perimeter to verify that collision blocks walls and leaves paths clear. Check the silhouette across LOD transitions:
+about 150,000 triangles nearby, a light version from afar (`src/sight.js` hides what houses cover); frame rate as before.
 `npm run build` must pass. Others work at the same time: small additions only in shared files (`src/main.js`, `src/landmarks.js`),
 read again right before saving. One browser at a time on this Mac. No commit, no server start or stop, delete nothing that is not yours.
 
-Report in at most 10 lines: what is there, what is measured and what is guessed, triangles, what is still wrong.
+**Approval.** A reviewer who did not build the model must check the original photos, feature list and comparisons independently.
+Return fixes for another review. Do not publish until the reviewer explicitly approves the current version.
+Report in at most 10 lines: verdict, what is measured and what is guessed, triangles per LOD, what is still wrong.

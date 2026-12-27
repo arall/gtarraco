@@ -362,7 +362,7 @@ function coat(d, map, code, reflection = { value: null }) {
     s.uniforms.cityReflection = reflection;
     s.uniforms.arch = { value: new THREE.Vector4(...f.axles, d.wheel, f.arch) };
     Object.assign(s.uniforms, { sheet: { value: map }, size: { value: new THREE.Vector3(f.L, f.W, SPAN) }, screen: { value: new THREE.Vector2(d.profile.cowl[0] * f.L, d.profile.top[0] * f.L) }, plates: { value: new THREE.Vector3(d.plate[0] * f.H, d.plate[1] * f.H, f.H * 0.52) }, own: { value: code || new THREE.Vector2() } });
-    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute float dark; varying float vDark; varying vec3 vOn, vOut; flat varying vec2 vCode; uniform vec2 own;\n#ifdef USE_INSTANCING\nattribute vec2 code;\n#endif').replace('#include <begin_vertex>', '#include <begin_vertex>\nvDark = dark; vOn = position; vOut = normal; vCode = own;\n#ifdef USE_INSTANCING\nvCode = code;\n#endif');
+    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute float dark; varying float vDark; varying vec3 vOn, vOut; flat varying vec2 vCode; uniform vec2 own;\n#ifdef DENTED\nattribute vec3 rest, out3; attribute float hurt; varying float vHurt;\n#endif\n#ifdef USE_INSTANCING\nattribute vec2 code;\n#endif').replace('#include <begin_vertex>', '#include <begin_vertex>\nvDark = dark; vOn = position; vOut = normal; vCode = own;\n#ifdef USE_INSTANCING\nvCode = code;\n#endif\n#ifdef DENTED\nvOn = rest; vOut = out3; vHurt = hurt;\n#endif');
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vRay;').replace('#include <project_vertex>', `#include <project_vertex>
       mat4 carView = modelViewMatrix;
       #ifdef USE_INSTANCING
@@ -375,6 +375,12 @@ function coat(d, map, code, reflection = { value: null }) {
       uniform vec4 arch;
       uniform sampler2D sheet; uniform vec3 size; uniform vec2 screen; uniform vec3 plates; flat varying vec2 vCode; varying float vDark; varying vec3 vOn, vOut;
       vec4 look; float glass, dull;
+      #ifdef DENTED
+      varying float vHurt;
+      float grain(vec3 p) { vec3 i = floor(p), f = fract(p); f = f*f*(3.-2.*f);
+        #define G(a,b,c) fract(sin(dot(i+vec3(a,b,c),vec3(127.1,311.7,74.7)))*43758.5453)
+        return mix(mix(mix(G(0,0,0),G(1,0,0),f.x),mix(G(0,1,0),G(1,1,0),f.x),f.y),mix(mix(G(0,0,1),G(1,0,1),f.x),mix(G(0,1,1),G(1,1,1),f.x),f.y),f.z); }
+      #endif
       // Two rows seen through tinted panes. Project onto the seat backs from the eye,
       // keeping parallax without sorting transparent instances or drawing another mesh.
       float cushion(vec2 p, vec2 halfSize) {
@@ -426,6 +432,13 @@ function coat(d, map, code, reflection = { value: null }) {
         if (vDark > 2.5) look = vec4(.51,.005,.008,.35); else if (vDark > 1.5) look = vec4(.22,.31,.38,.35); else if (vDark > .75) look = vec4(.009, .01, .012, 0.); else if (vDark > .25) look = vec4(0., 0., 0., 1.);
         float paint = smoothstep(.62, .92, look.a); glass = smoothstep(.12, .33, look.a) * (1. - paint); dull = 1. - paint - glass;
         diffuseColor.rgb = mix(look.rgb, (1. - look.rgb) * diffuseColor.rgb, paint);
+        #ifdef DENTED
+        { // paint scraped to the metal, panes crazed white, lamps out
+          float worn = smoothstep(.3, .75, vHurt * (.45 + .9 * grain(vOn * vec3(9., 26., 9.)))) , star = step(.5, fract(grain(vOn * 34.) * 5.));
+          vec3 bare = paint > .5 ? mix(vec3(.05), vec3(.19, .19, .2), star) : dot(look.rgb, vec3(1.)) > .3 ? vec3(.03) : mix(vec3(.12, .15, .16), vec3(.42, .47, .48), star);
+          diffuseColor.rgb = mix(diffuseColor.rgb, bare, worn * mix(.9, .7, paint)); float lost = glass * worn * .85; glass -= lost; dull += lost;
+        }
+        #endif
         float distanceToAxle = min(abs(s-arch.x),abs(s-arch.y));
         float well = length(vec2(distanceToAxle,max(0.,vOn.y-arch.z)))-arch.w;
         diffuseColor.rgb *= mix(.5,1.,smoothstep(.15,.55,vOn.y)) * mix(.35,1.,smoothstep(-.01,.024,well));

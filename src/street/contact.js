@@ -38,13 +38,14 @@ export function contacts(scene, cars, traffic, crowd) {
       mark(k.track,axle-k.L/2,.27,.39,.61);
     }
   }
-  return (camera,car,bike,walker) => {
+  return (camera,car,bike,walker,raised = []) => {
     mesh.count = 0;
     const near = () => scale.setFromMatrixPosition(matrix).distanceToSquared(camera.position) < 42*42;
     for (const [body,k] of types) if (body.visible) for (let i=0;i<body.count;i++) {
       body.getMatrixAt(i,matrix);
       if (near()) vehicle(k);
     }
+    for (const c of raised) if (c !== car) { matrix.copy(c.group.matrixWorld); if (near()) vehicle(c.kind); }
     if (car?.group.visible) { matrix.copy(car.group.matrixWorld); vehicle(car.kind); }
     if (bike?.group.visible) {
       matrix.copy(bike.group.matrixWorld);

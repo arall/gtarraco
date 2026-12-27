@@ -8,11 +8,11 @@ const Jolt = await start(), kind = { L: 4.2, W: 1.78, H: 1.45, base: 2.6, axles:
 let bad = 0; const check = (name, ok, more) => { if (!ok) bad++; console.log(ok ? 'ok  ' : 'BAD ', name, more); };
 
 let last = null;
-function place({ top = () => 0, walls = [], passing = () => [], fps = 60, stays = () => true } = {}) {
-  const blocks = new Blocks(); for (const w of walls) blocks.add(...w);
+function place({ top = () => 0, walls = [], passing = () => [], more = {}, fps = 60, stays = () => true } = {}) {
+  const blocks = new Blocks(); for (const [a, b, h, own] of walls) Object.assign(blocks.add(a, b, h), own);
   const stand = (c) => { const s = Math.sin(c.yaw), k = Math.cos(c.yaw), at = (x, z) => top(c.x + x * k + z * s, c.z - x * s + z * k), [a, b, d, e] = [at(-0.75, -1.27), at(0.75, -1.27), at(-0.75, 1.27), at(0.75, 1.27)]; c.y = (a + b + d + e) / 4; c.pitch = Math.atan((a + b - d - e) / 4 / 1.27); c.roll = Math.atan((b + e - a - d) / 4 / 0.75); };
   last?.end();
-  const me = { x: 0, z: 0, yaw: 0, v: 0, steer: 0, rolled: 0 }, car = { kind }, d = last = new Driving(Jolt, { ground: { top, at: top }, blocks, stand, stays, passing });
+  const me = { x: 0, z: 0, yaw: 0, v: 0, steer: 0, rolled: 0 }, car = { kind }, d = last = new Driving(Jolt, { ground: { top, at: top }, blocks, stand, stays, passing, kind: () => kind, ...more });
   /** Until `each` gives false; the seconds it took. */
   const run = (seconds, keys = {}, each) => { for (let i = 0; i < Math.round(seconds * fps); i++) { d.update(me, car, { want: 0, ...keys }, 1 / fps); if (each?.(i / fps) === false) return i / fps; } return seconds; };
   return { me, car, d, run };
@@ -47,6 +47,16 @@ for (const v of [50, 90]) {
   check('stops at a wall', me.z > -38.2 && d.speed < v * 0.3 + 1, `${(v * 3.6).toFixed(0)} km/h before, ${(d.speed * 3.6).toFixed(0)} after, nose at ${(me.z - 2.1).toFixed(2)}`); }
 
 { const post = [[[0.6, -30.1], [0.8, -29.9], 1.2], [[0.6, -29.9], [0.8, -30.1], 1.2]], { me, run } = place({ walls: post }); run(6, { gas: true }); check('a post at one side turns it', Math.abs(me.yaw) > 0.05, `${(me.yaw * deg).toFixed(0)} degrees`); }
+
+{ const at = (weight) => { const thing = { x: 0, y: 0, z: -30, turn: 0, r: 0.12, high: 4, weight }; return [[[-0.1, -30.1], [0.1, -29.9], 1.2, { thing }], [[-0.1, -29.9], [0.1, -30.1], 1.2, { thing }]]; };
+  const knock = (weight, until) => { const down = []; let last = null, v = 0; const p = place({ walls: at(weight), more: { felled: (t) => down.push(t), moved: (t, x, q, rests) => { last = { q, x, rests }; }, dented: (c, x, w, s) => { down.dent = s; } } }); for (let i = 0; i < 900; i++) { p.run(1 / 60, { gas: p.me.v < until }); v = Math.max(v, p.me.v); } return { ...p, down, last, v }; };
+  const lamp = knock([110, 7, 2.2], 60); check('a lamp falls', lamp.down.length === 1 && lamp.me.z < -31 && Math.abs(lamp.last.q[0]) + Math.abs(lamp.last.q[2]) > 0.4 && lamp.down.dent > 3, `${lamp.down.length}, dent of ${lamp.down.dent?.toFixed(1)} m/s, car at ${lamp.me.z.toFixed(0)}`);
+  const slow = knock([110, 7, 2.2], 3); check('but not at a walk', slow.down.length === 0 && slow.me.z > -28.5 && slow.me.z < -27, `car at ${slow.me.z.toFixed(1)}`); }
+
+{ const c = { name: 'a', x: 0, y: 0, z: -20, yaw: 0, pitch: 0, roll: 0 }, walls = [[[-0.9, -22.1], [-0.9, -17.9], 1.4, { car: c }]]; let to = null, dents = 0; const { me, run, d } = place({ walls, more: { moved: (w, p, q, rests) => { to = p; to.rests = rests; }, dented: () => { dents++; } } });
+  run(3.5, { gas: true }); run(6, { back: true }, () => me.v > 0.3); d.remove(); for (let i = 0; i < 300; i++) d.rest(1 / 60); check('a parked car is pushed away and comes to rest', to && to[2] < -20.5 && Math.abs(to[1]) < 0.1 && to.rests && dents > 1, `to ${to?.map((v) => v.toFixed(2))}, ${dents} dents`); }
+
+{ let gone = 0; const w = {}, car = { name: 'a', ...kind }, own = { name: 'a' }; let z = -40; const { me, run } = place({ passing: () => (gone ? [] : [{ who: w, x: 0, y: 0, z: z += 5 / 60, yaw: Math.PI, v: 5, long: 2.1, car }]), more: { knocked: () => { gone++; return own; } } }); run(6, { gas: true }); check('a car of the traffic is knocked out of its lane', gone === 1, `${gone}, ${me.z.toFixed(1)}`); }
 
 { const other = { who: {}, x: 0, y: 0, z: -12, yaw: 0, long: 2, wide: 0.9, high: 1.4 }, { me, run } = place({ passing: () => [other] }); run(4, { gas: true }); check('stops at a car', me.z > -8.2, `at ${me.z.toFixed(1)}`); }
 

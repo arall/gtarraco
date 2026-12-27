@@ -280,7 +280,7 @@ const walker = mapOnly ? null : await human('player', { rhythm: 0.5 }, false);
 bike.group.visible = false;
 const actors = new THREE.Group(), mine = new THREE.Group();
 if (!mapOnly) {
-  mine.add(bike.group, walker.group); actors.add(mine, crowd.group, throng(), trains.group);
+  mine.add(bike.group, walker.group); actors.add(mine, cars.loose, crowd.group, throng(), trains.group);
   if (traffic) actors.add(traffic.group);
   scene.add(cars.group);
 }
@@ -420,12 +420,11 @@ function walk(dt) {
 }
 
 /** Springs, tyres and knocks: src/street/driving.js. It comes when the player first walks near a car; the car stands still until it is there. */
-let driving = null, drivingAsked = null;
+let driving = null, drivingAsked = null, knocks = null;
 function askDriving() {
-  const passing = () => [...(traffic?.all.filter((c) => c.lane).map((c) => ({ who: c, x: c.x, y: c.y, z: c.z, yaw: c.yaw, long: cars.kinds[c.name].L / 2, wide: cars.kinds[c.name].W / 2, high: 1.3 })) ?? []),
-    ...(trains?.cars.map((c, i) => ({ who: `train ${i}`, x: c.x, y: c.y, z: c.z, yaw: c.yaw, long: c.half, wide: 1.5, high: 3.6 })) ?? [])];
-  drivingAsked ??= import('./street/jolt.js').then(({ loadDriving }) => loadDriving({ ground, blocks, passing, stand: (c) => cars.stand(c), stays: (x, z) => ground.inside(x, z, 12) && ground.at(x, z) > -0.25 && !under.well(x, z) }))
-    .then((d) => { driving = d; }).catch((e) => { console.error('no driving', e); drivingAsked = null; });
+  drivingAsked ??= Promise.all([import('./street/jolt.js'), import('./street/knocks.js')]).then(async ([{ loadDriving }, { Knocks }]) => {
+    knocks = new Knocks({ ground, blocks, cars, traffic, trains, under, changed: () => shade.soon() }); scene.add(knocks.smoke.points); driving = await loadDriving(knocks);
+  }).catch((e) => { console.error('no driving', e); drivingAsked = null; });
 }
 function drive(dt) {
   if (!driving) { askDriving(); return; }
@@ -669,7 +668,9 @@ finisher.before = (fresh) => { sight.update(camera); shade.update(me, heading, f
 function frame(dt) {
   if (!arriving && (touch.on || down('KeyW','ArrowUp'))) intro = 1;
   if (fly.on) soar(dt); else if (intro >= 1) ({ bike: ride, foot: walk, car: drive })[me.mode](dt);
+  if (driving && me.mode !== 'car') driving.rest(dt);
   pose(dt);
+  knocks?.update(dt, me.mode === 'car' && !fly.on ? car : null, driving, camera);
   const player = { x: me.x, z: me.z, y: me.y, yaw: me.yaw, v: fly.on ? 0 : me.v, ...{ bike: { long: 0.9, wide: 0.35 }, foot: { long: 0.25, wide: 0.3 }, car: { long: (car?.kind.L ?? 4) / 2, wide: (car?.kind.W ?? 2) / 2 } }[me.mode] };
   crowd?.update(dt, player, camera);
   if (traffic) {
@@ -680,7 +681,7 @@ function frame(dt) {
   trains?.update(dt, camera); station.userData.update(trains?.time ?? previewTime); railway.userData.update(camera);
   cars?.update(me.x, me.z);
   film(dt);
-  groundContacts?.(camera, fly.on ? null : car, fly.on && me.mode === 'bike' ? null : bike, fly.on ? null : walker);
+  groundContacts?.(camera, fly.on ? null : car, fly.on && me.mode === 'bike' ? null : bike, fly.on ? null : walker, cars.raised);
   buildings.userData.update(camera);
   photos?.update(me.x, me.z, renderer);
   trees.userData.update(camera);
@@ -762,4 +763,4 @@ loaded(!zone);
 performance.mark('ride:loaded');
 $('#loading').classList.add('gone');
 if (new URLSearchParams(location.search).has('debug')) debugging('toggle');
-if (import.meta.env.DEV || import.meta.env.VITE_RIDE_CHECK === '1') window.game = { get driving() { return driving; }, get car() { return car; }, folk: folkStats, play, signals, sight, shade, relief, paving, finisher, scene, city, places: PLACES, cars, crowd, traffic, trains, station, railwayPlan, zone, change, me, fly, look, keys, go: (i) => go(PLACES[i]), put, blocks, ground, camera, renderer, third: (on) => { third = on; } };
+if (import.meta.env.DEV || import.meta.env.VITE_RIDE_CHECK === '1') window.game = { get driving() { return driving; }, get car() { return car; }, get knocks() { return knocks; }, folk: folkStats, play, signals, sight, shade, relief, paving, finisher, scene, city, places: PLACES, cars, crowd, traffic, trains, station, railwayPlan, zone, change, me, fly, look, keys, go: (i) => go(PLACES[i]), put, blocks, ground, camera, renderer, third: (on) => { third = on; } };

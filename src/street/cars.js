@@ -27,7 +27,7 @@ function colour({ years, paints }, year, a, b) {
 /** Every car of the town: the parked ones, drawn together near the player, and the one that is driven. How often a kind is seen comes from fleet.json. */
 export class Cars {
   constructor(ground, blocks, { catalogue, fleet, colours, parking }) {
-    Object.assign(this, { ground, blocks, group: new THREE.Group(), kinds: {}, changed: () => {} });
+    Object.assign(this, { ground, blocks, group: new THREE.Group(), loose: new THREE.Group(), raised: new Set(), kinds: {}, changed: () => {} });
     const often = Object.entries(fleet.cars).map(([n, c]) => [n, c.weight]);
     this.round = wheelMaterial(); this.wheels = {};
     /** Any car as they are met here. */
@@ -59,7 +59,7 @@ export class Cars {
   /** The outline that stops others; `free` takes it away. */
   stop(c) {
     const { L, W } = this.kinds[c.name], s = Math.sin(c.yaw), k = Math.cos(c.yaw), P = (x, z) => [c.x + x * k + z * s, c.z - x * s + z * k], p = [P(-W / 2, -L / 2), P(W / 2, -L / 2), P(W / 2, L / 2), P(-W / 2, L / 2)];
-    c.edges = p.map((a, i) => this.blocks.add(a, p[(i + 1) % 4], c.y + 1.4));
+    c.edges = p.map((a, i) => this.blocks.add(a, p[(i + 1) % 4], c.y + 1.4)); for (const e of c.edges) e.car = c;
   }
   free(c) { for (const e of c.edges) e.top = -Infinity; c.edges = []; }
 
@@ -74,7 +74,8 @@ export class Cars {
   update(x, z) {
     if (Math.hypot(x - this.eye.x, z - this.eye.z) < AGAIN) return;
     this.eye = { x, z };
-    const near = this.all.map((c) => [Math.hypot(c.x - x, c.z - z), c]).filter(([d]) => d < REACH).sort((a, b) => a[0] - b[0]).slice(0, MOST), m = new THREE.Matrix4(), one = new THREE.Matrix4();
+    for (const c of this.raised) if (Math.hypot(c.x - x, c.z - z) > REACH && this.all.includes(c)) this.fold(c);
+    const near = this.all.filter((c) => !c.group).map((c) => [Math.hypot(c.x - x, c.z - z), c]).filter(([d]) => d < REACH).sort((a, b) => a[0] - b[0]).slice(0, MOST), m = new THREE.Matrix4(), one = new THREE.Matrix4();
     for (const k of Object.values(this.kinds)) k.mesh.count = 0;
     for (const w of Object.values(this.wheels)) w.count = 0;
     for (const [distance, c] of near) {
@@ -90,27 +91,59 @@ export class Cars {
     this.changed();
   }
 
-  /** Takes a parked car out of the row: a group of its own with wheels that turn. */
-  take(c) {
-    this.all.splice(this.all.indexOf(c), 1); this.free(c); this.eye.x = 1e9;
-    const k = this.kinds[c.name], group = new THREE.Group(), material = k.alone(c.code);
-    material.color.copy(c.colour);
-    group.add(new THREE.Mesh(k.body, material));
+  /** Gives a car a group of its own, with wheels that turn and a skin that can be dented. */
+  raise(c) {
+    if (c.group) return c;
+    const k = this.kinds[c.name], group = new THREE.Group(), material = k.alone(c.code), skin = new THREE.BufferGeometry(), { position, normal, dark } = k.body.attributes;
+    material.color.copy(c.colour); material.defines.DENTED = '';
+    // `rest`, `out3`: the skin as it was, by which the picture finds its place; `hurt`: how badly each point was hit
+    for (const [n, a] of Object.entries({ position: position.clone(), normal: normal.clone(), dark, rest: position, out3: normal, hurt: new THREE.Float32BufferAttribute(position.count, 1) })) skin.setAttribute(n, a);
+    skin.setIndex(k.body.index); group.add(new THREE.Mesh(skin, material));
     const wheels = k.axles.flatMap((a, i) => [-1, 1].map((q) => {
       const hub = i ? new THREE.Group() : steeringHub(k, q), w = new THREE.Mesh(this.wheels[k.rim].geometry, this.round);
       hub.position.set(q * k.track, k.radius, a - k.L / 2); w.scale.setScalar(k.radius); if (q < 0) w.rotation.y = Math.PI;
       hub.add(w); group.add(hub); return { hub, w, q, front: !i };
     }));
     group.traverse((m) => { m.castShadow = m.receiveShadow = true; m.layers.enable(SHADOW); });
-    return { ...c, kind: k, group, wheels, material };
+    Object.assign(c, { kind: k, group, wheels, material, skin }); this.raised.add(c); this.loose.add(group); this.pose(c); this.eye.x = 1e9;
+    return c;
   }
 
-  /** Leaves the driven car where it is. */
-  leave({ kind: _, group, wheels, material, sprung, ...c }) {
-    group.removeFromParent(); material.dispose();
+  pose(c) { c.group.position.set(c.x, c.y, c.z); c.group.rotation.set(c.pitch, c.yaw, c.roll, 'YXZ'); c.group.updateMatrixWorld(true); }
+
+  /** Back into the row, as good as new. */
+  fold(c) {
+    c.group.removeFromParent(); c.material.dispose();
+    for (const n of ['dark', 'rest', 'out3']) c.skin.deleteAttribute(n);   // those are of all cars of this kind
+    c.skin.setIndex(null); c.skin.dispose(); this.raised.delete(c); this.eye.x = 1e9;
+    for (const n of ['kind', 'group', 'wheels', 'material', 'skin', 'sprung', 'hurt', 'steam']) delete c[n];
+  }
+
+  /** Takes a parked car to drive it. */
+  take(c) { this.all.splice(this.all.indexOf(c), 1); this.free(c); return this.raise(c); }
+
+  /** Leaves the driven car where it is. One without a dent is drawn with the others again. */
+  leave(c) {
     c.left = true;   // it may stand in the road
-    this.stand(c); this.stop(c); this.all.push(c); this.eye.x = 1e9;
+    if (c.hurt) { this.loose.add(c.group); this.pose(c); } else { this.fold(c); this.stand(c); }
+    this.stop(c); this.all.push(c); this.eye.x = 1e9;
     return c;
+  }
+
+  /** Presses the skin in where it was hit: `p` and `way` in the world, `speed` in m/s. */
+  dent(c, p, way, speed) {
+    this.raise(c); const at = c.group.worldToLocal(new THREE.Vector3(...p)), dir = new THREE.Vector3(...way).applyQuaternion(c.group.quaternion.clone().invert());
+    const { position: now, rest, normal, hurt } = c.skin.attributes, reach = Math.min(1.05, 0.38 + speed * 0.045), deep = Math.min(0.34, 0.022 * (speed - 1.5)), v = new THREE.Vector3(), o = new THREE.Vector3(), struck = [];
+    for (let i = 0; i < now.count; i++) {
+      v.fromBufferAttribute(now, i); const d = Math.hypot(v.x - at.x, (v.y - at.y) * 0.75, v.z - at.z); if (d >= reach) continue;
+      o.fromBufferAttribute(rest, i); const f = (1 - (d / reach) ** 2) ** 2, folds = 0.55 + 0.45 * Math.sin(o.x * 23 + o.y * 31) * Math.sin(o.z * 27 + o.y * 17 + o.x * 9);
+      v.addScaledVector(dir, deep * f * folds).sub(o).clampLength(0, 0.42).add(o); now.setXYZ(i, v.x, v.y, v.z);
+      hurt.setX(i, Math.min(1, hurt.getX(i) + f * Math.min(1, speed / 11))); struck.push(i);
+    }
+    const kept = normal.array.slice(); c.skin.computeVertexNormals(); const fresh = normal.array.slice(); normal.array.set(kept);
+    for (const i of struck) for (let j = i * 3; j < i * 3 + 3; j++) normal.array[j] = fresh[j];
+    now.needsUpdate = normal.needsUpdate = hurt.needsUpdate = true; c.skin.computeBoundingSphere();
+    c.hurt = (c.hurt ?? 0) + speed; if (at.z < -c.kind.L / 4) c.steam = (c.steam ?? 0) + speed;
   }
 }
 

@@ -88,6 +88,10 @@ const PIECES = {
 const WALLED = { bench: [1.8, 0.6, 0.8], benchtube: [1.8, 0.6, 0.8], benchwhite: [1.95, 0.6, 0.8], benchcorsini: [1.75, 0.6, 0.8], benchmosaic: [2.1, 0.55, 0.9], fountain4: [1.5, 1.5, 2], fountainarch: [0.6, 0.9, 1.2], fountainwall: [1.4, 1, 2], fountainpillar: [0.85, 0.85, 2], fountainblue: [0.4, 0.4, 1.4], meter: [0.32, 0.32, 1.7], seat: [2.06, 0.6, 0.6], slab: [1.62, 0.5, 0.6], block: [1.95, 0.5, 0.6], longblock: [2.5, 0.72, 0.6], cube: [0.5, 0.5, 0.6], chest: [0.65, 0.5, 1.2], fountain: [1.6, 0.8, 2] };
 const SOLID = { hoop: 0.1, hoop2: 0.1, globes: 0.1, imperi: 0.2, column: 0.12, bincorsini: 0.22, pilona: 0.08, pilonaring: 0.08, stoppole: 0.08, flex: 0.05, lamp1: 0.22, lamp2: 0.22, litter: 0.22, lights: 0.1, arrow: 0.05,  globe: 0.2, lantern: 0.12, mast: 0.14, bollard: 0.1, signal: 0.1, bin: 0.2, tap: 0.18, post: 0.24, table: 0.55, redtable: 0.55, darktable: 0.55, canetable: 0.55, steeltable: 0.55 };
 
+/** What a car can knock over: [kg, m/s of the knock that fells it, m/s that it costs the car]. All guessed. Tables and benches stay: people sit there. */
+const LAMP = [110, 7, 2.2], POST = [22, 4.5, 0.7], FALLS = { hoop: LAMP, hoop2: LAMP, globes: LAMP, globe: LAMP, imperi: LAMP, column: LAMP, lamp1: LAMP, lamp2: LAMP, lantern: [70, 6, 1.6], mast: [140, 8, 2.6],
+  bollard: POST, pilona: POST, pilonaring: POST, flex: [3, 0.8, 0], arrow: [18, 3.5, 0.4], stoppole: [25, 4, 0.6], litter: [18, 2, 0.3], bin: [18, 2, 0.3], bincorsini: [30, 2.5, 0.4], tap: [90, 5, 1.4], meter: [60, 4.5, 1] };
+
 /** The map and the surveys have a point for every container; a model is a whole row, so points close together make one, in their middle. */
 function oneRow(list) {
   const rows = [], rest = [];
@@ -114,12 +118,12 @@ export function makeFurniture(list, ground, blocks) {
   const put = (kind, x, z, turn, surveyed) => {
     const key = `${kind},${Math.floor(x / TILE)},${Math.floor(z / TILE)},${surveyed ? 1 : 0}`;
     if (!tiles.has(key)) tiles.set(key, []);
-    tiles.get(key).push([x, z, turn]);
-    const r = SOLID[kind];
-    if (r) { const top = ground.at(x, z) + 1.2; blocks.add([x - r, z - r], [x + r, z + r], top); blocks.add([x - r, z + r], [x + r, z - r], top); }
+    const r = SOLID[kind], thing = FALLS[kind] && { kind, x, z, turn, r: r ?? WALLED[kind][0] / 2, weight: FALLS[kind], lines: [] }, line = (...q) => { const s = blocks.add(...q); if (thing) { s.thing = thing; thing.lines.push(s); } };
+    tiles.get(key).push([x, z, turn, thing]);
+    if (r) { const top = ground.at(x, z) + 1.2; line([x - r, z - r], [x + r, z + r], top); line([x - r, z + r], [x + r, z - r], top); }
     if (WALLED[kind]) {
       const [w, d, h] = WALLED[kind], c = Math.cos(turn), s = Math.sin(turn), q = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([u, v]) => [x + u * w / 2 * c + v * d / 2 * s, z - u * w / 2 * s + v * d / 2 * c]);
-      q.forEach((p, i) => blocks.add(p, q[(i + 1) % 4], ground.at(x, z) + h));
+      q.forEach((p, i) => line(p, q[(i + 1) % 4], ground.at(x, z) + h));
     }
     if (HALF[kind]) {
       const [w, d] = HALF[kind], c = Math.cos(turn), s = Math.sin(turn), at = (u, v) => [x + u * c + v * s, z - u * s + v * c], q = [at(-w, -d), at(w, -d), at(w, d), at(-w, d)];
@@ -172,6 +176,16 @@ export function makeFurniture(list, ground, blocks) {
       if (pair) { const far = new THREE.InstancedMesh(panes.geometry, clear, spots.length); far.instanceMatrix = twin.instanceMatrix; far.renderOrder = 3; far.computeBoundingSphere(); group.add(far); all.push(far); pair.fine.push(panes); pair.thin.push(far); }
     }
     const bulbs = LANTERNS[key.split(',')[0]];
+    // Felled: gone from the row; what falls is a mesh of its own.
+    spots.forEach(([x, z, , thing], i) => {
+      if (!thing) return;
+      if (!shapes[kind].boundingBox) shapes[kind].computeBoundingBox();
+      Object.assign(thing, { y: foot(x, z) - 0.01, high: shapes[kind].boundingBox.max.y, fell() {
+        for (const l of thing.lines) l.top = -Infinity;
+        m.makeScale(0, 0, 0).setPosition(x, thing.y, z); if (pair) { m.toArray(pair.places, i * 16); pair.near = null; last.x = NaN; } else { inst.setMatrixAt(i, m); inst.instanceMatrix.needsUpdate = true; }
+        const o = new THREE.Group(); o.add(new THREE.Mesh(shapes[kind], material)); if (bulbs) o.add(new THREE.Mesh(glasses[bulbs.length], glass)); return o;
+      } });
+    });
     if (bulbs) {
       glasses[bulbs.length] ??= mergeGeometries(bulbs.map(([x, y]) => lantern(x, y)));
       const panes = new THREE.InstancedMesh(glasses[bulbs.length], glass, spots.length);

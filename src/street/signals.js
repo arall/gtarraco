@@ -38,9 +38,11 @@ export class Signals {
     const material = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }), glow = new THREE.MeshBasicMaterial(), shapes = { disc: new THREE.CircleGeometry(1, 16), man: man(), bar: new THREE.PlaneGeometry(1, 1) }, tiles = new Map();
     for (const post of posts) {
       const [x, z] = post.p, key = `${Math.floor(x / TILE)},${Math.floor(z / TILE)}`;
-      if (!tiles.has(key)) tiles.set(key, { solid: [], disc: [], man: [], bar: [] });
-      this.post(post, tiles.get(key), ground.top(x, z) - 0.01);
-      const top = ground.at(x, z) + 1.2; blocks.add([x - 0.1, z - 0.1], [x + 0.1, z + 0.1], top); blocks.add([x - 0.1, z + 0.1], [x + 0.1, z - 0.1], top);
+      if (!tiles.has(key)) tiles.set(key, { solid: [], disc: [], man: [], bar: [], things: [] });
+      const t = tiles.get(key), from = Object.fromEntries(['solid', 'disc', 'man', 'bar'].map((n) => [n, t[n].length])), y = ground.top(x, z) - 0.01;
+      this.post(post, t, y);
+      const thing = { kind: 'signal', x, y, z, turn: 0, r: 0.1, high: post.low + 0.8, weight: [80, 6, 1.8], from, to: Object.fromEntries(Object.keys(from).map((n) => [n, t[n].length])) }; t.things.push(thing);
+      const top = ground.at(x, z) + 1.2; thing.lines = [blocks.add([x - 0.1, z - 0.1], [x + 0.1, z + 0.1], top), blocks.add([x - 0.1, z + 0.1], [x + 0.1, z - 0.1], top)]; for (const l of thing.lines) l.thing = thing;
     }
     for (const t of tiles.values()) {
       const solid = new THREE.Mesh(mergeGeometries(t.solid), material), meshes = [solid], lamps = [];
@@ -50,6 +52,15 @@ export class Signals {
         const m = new THREE.InstancedMesh(shapes[kind], glow, t[kind].length); t[kind].forEach((l, i) => { m.setMatrixAt(i, l.at); m.setColorAt(i, new THREE.Color(...DARK)); });
         m.computeBoundingSphere(); meshes.push(m); lamps.push([m, t[kind]]);
       }
+      const starts = [0]; for (const g of t.solid) starts.push(starts.at(-1) + g.attributes.position.count);
+      for (const thing of t.things) thing.fell = () => {   // cut out of the mesh of its tile; its lamps go out
+        const g = new THREE.BufferGeometry(), [a, b] = [starts[thing.from.solid], starts[thing.to.solid]], all = solid.geometry.attributes, gone = new THREE.Matrix4().makeScale(0, 0, 0);
+        for (const n of ['position', 'normal', 'color']) g.setAttribute(n, new THREE.BufferAttribute(all[n].array.slice(a * 3, b * 3), 3));
+        g.translate(-thing.x, -thing.y, -thing.z); all.position.array.fill(0, a * 3, b * 3); all.position.needsUpdate = true;
+        for (const [m, list] of lamps) { const kind = ['disc', 'man', 'bar'].find((k) => t[k] === list); for (let i = thing.from[kind]; i < thing.to[kind]; i++) m.setMatrixAt(i, gone); m.instanceMatrix.needsUpdate = true; }
+        for (const l of thing.lines) l.top = -Infinity;
+        const o = new THREE.Group(); o.add(new THREE.Mesh(g, material)); return o;
+      };
       this.group.add(...meshes); this.tiles.push({ meshes, lamps, ball: solid.geometry.boundingSphere });
     }
     this.show();

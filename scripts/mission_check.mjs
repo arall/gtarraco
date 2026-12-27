@@ -17,7 +17,7 @@ try {
   await shot('0_street'); await stand('casa_boada'); await shot('1_door'); check('can go in', (await text('#use')).includes('Casa Boada'), await text('#use'));
   await press('KeyE'); await page.waitForFunction('game.play.inside'); const seen = new Set(), n = {};
   for (let t = 0; t < 200 && (await state()).inside; t++) { const w = await text('#words'); if (w && !seen.has(w)) { seen.add(w); await wait(0.7); await shot(`2_intro_${String(seen.size).padStart(2, '0')}`); } await wait(0.15); }
-  await over(); let s = await state(); check('first scene', seen.size === 10 && s.step === 1 && s.cash === 30, `${seen.size} lines, ${s.cash} €`);
+  await over(); let s = await state(); check('first scene', seen.size === 11 && s.step === 1 && s.cash === 30, `${seen.size} lines, ${s.cash} €`);
   await page.evaluate(() => { const p = game.play.places.get('condis_7775'); game.put(p.x - 9, p.z - 6, 0); }); await wait(1); 
   const buy = async (item, name) => { await page.evaluate(() => { const p = game.play.places.get('bonarea_7621'); game.put(p.x, p.z, 0); }); await wait(4); await page.evaluate(() => { const p = game.play.places.get('bonarea_7621'); if (p.door) game.put(...p.door, 0); }); await wait(1.5); await shot(`${name}_shop_street`); check('at the shop', (await text('#use')).includes('Bon'), await text('#use')); await press('KeyE'); await page.waitForSelector('#shelf button'); await wait(1.2); await shot(`${name}_shop`); await page.click(`#shelf [data-item=${item}]`); await over(); };
   await buy('panet', '3'); s = await state(); check('bread bought', s.step === 2 && s.bag.panet === 1, JSON.stringify(s));

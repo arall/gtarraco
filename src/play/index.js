@@ -4,6 +4,8 @@ import { language, onLanguage, t } from '../i18n.js';
 import { Actor } from './cast.js';
 import { CLERK, room } from './rooms.js';
 import { State } from './state.js';
+import { Finisher } from '../finish.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 /**
  * Missions. What happens in them is data: public/missions/<name>/mission.json, with characters, items and places by name (docs/missions.md).
@@ -81,14 +83,14 @@ async function begin({ renderer, scene, city, ground, blocks, me, keys }) {
   scene.add(beam);
 
   // ---------------------------------------------------------------- insides
-  let show = null, near = null, count = 0, busy = false;
+  let sheen = null, finish = null, sized = ''; let show = null, near = null, count = 0, busy = false;
   const wait = (s) => new Promise((r) => setTimeout(r, s * 1000)), dim = (v, s = FADE) => { curtain.style.transition = `opacity ${s}s`; curtain.style.opacity = v; return wait(s); };
   const actor = async (who) => (cast[who] ??= new Actor(who === 'clerk' ? CLERK : await get(`characters/${who}.json`)));
   async function enter(name, who) {
     busy = true; keys.clear(); me.v = 0; button.textContent = '';
     try {
       const actors = await Promise.all(who.map(async (w) => [w, await actor(w)])); await dim(1);
-      const r = room(name); for (const [k, o] of Object.entries(r.things)) o.visible = r.start[k];
+      const r = room(name); if (!sheen) { const p = new THREE.PMREMGenerator(renderer); sheen = p.fromScene(new RoomEnvironment(), 0.04).texture; p.dispose(); } r.scene.environment = sheen; r.scene.environmentIntensity = r.light ?? 0.25; finish ??= new Finisher(renderer, r.scene, camera); finish.scene = r.scene; for (const [k, o] of Object.entries(r.things)) o.visible = r.start[k];
       for (const o of [...r.scene.children]) if (o.userData.actor) o.removeFromParent();
       for (const [w, a] of actors) { const [x, z, yaw] = r.spots[w]; a.group.position.set(x, 0, z); a.group.rotation.y = yaw; a.group.userData.actor = true; r.scene.add(a.group); }
       show = { room: r, actors: Object.fromEntries(actors), shot: 'wide', time: 0, begun: 0, says: null }; play.inside = true; stage.classList.add('on'); document.body.classList.add('indoors'); wallet.style.zIndex = 7;
@@ -178,7 +180,8 @@ async function begin({ renderer, scene, city, ground, blocks, me, keys }) {
       from.set(...p).lerp(to.set(...q), 0.09 * k); camera.position.copy(from); camera.aspect = innerWidth / innerHeight; camera.fov = camera.aspect < 1 ? Math.min(75, fov * 1.35) : fov; camera.updateProjectionMatrix(); camera.lookAt(to.set(...q));
       for (const [who, a] of Object.entries(show.actors)) a.update(dt, show.says === who);
       if (count++ % 12 === 0) purse();
-      renderer.shadowMap.needsUpdate = true; renderer.setRenderTarget(null); renderer.render(show.room.scene, camera);
+      const size = `${innerWidth},${innerHeight}`; if (size !== sized) { sized = size; finish.resize(innerWidth, innerHeight); }
+      renderer.shadowMap.needsUpdate = true; finish.render();
     },
     /** On the map: shops when one looks closely, and where to go. `at(x, z)` gives the place on the sheet; its middle is 0, 0. */
     paint(c, at, full, scale, w, h) {

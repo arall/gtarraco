@@ -1,35 +1,305 @@
 {
-"title": {"ca": "La mida", "es": "La medida", "en": "The right size"},
-"note": "Fiction. Eduard Boada (1942-2024) did run out of bread and shut when it was gone; that he sent customers to fetch it is a memory told to us, found in no source. His sayings: docs/missions.md.",
-"steps": [
- {"do": "go", "at": "casa_boada", "goal": {"ca": "Ves a Casa Boada", "es": "Ve a Casa Boada", "en": "Go to Casa Boada"}, "scene": "intro", "give": {"cash": 10}},
- {"do": "buy", "kinds": ["supermarket"], "items": ["barra", "panet", "baguet"], "goal": {"ca": "Compra pa en un supermercat. Recorda la mida!", "es": "Compra pan en un supermercado. ¡Recuerda la medida!", "en": "Buy bread at a supermarket. Remember the size!"},
-  "empty": ["condis_7775", "lespiga_dor_7774"], "emptyNote": {"ca": "Aquí ja no queda pa. Prova en un altre supermercat.", "es": "Aquí ya no queda pan. Prueba en otro supermercado.", "en": "No bread left here. Try another supermarket."}},
- {"do": "bring", "at": "casa_boada", "item": "barra", "goal": {"ca": "Porta el pa al Boada", "es": "Lleva el pan al Boada", "en": "Take the bread to Boada"}, "scene": "final", "give": {"cash": 50, "eat": "entrepa_boada"},
-  "wrong": {"items": ["panet", "baguet"], "scene": "wrong", "give": {"cash": 2}, "back": 1}}
-],
-"scenes": {
- "intro": {"room": "boada", "lines": [
-  {"id": "gana", "who": "boada", "shot": "wide", "text": {"ca": "Bon dia. Què, tens gana?", "es": "Buenos días. ¿Qué, tienes hambre?", "en": "Good morning. Hungry, are we?"}},
-  {"id": "molta", "who": "player", "shot": "player", "text": {"ca": "Molta. Un de llom amb formatge.", "es": "Mucha. Uno de lomo con queso.", "en": "Very. Pork loin and cheese, please."}},
-  {"id": "bloc", "who": "boada", "shot": "boada", "text": {"ca": "Apunta-ho al bloc. Però tenim un problema: m'he quedat sense pa.", "es": "Apúntalo en el bloc. Pero tenemos un problema: me he quedado sin pan.", "en": "Write it on the pad. But we have a problem: I'm out of bread."}},
-  {"id": "que_fem", "who": "player", "shot": "player", "text": {"ca": "I ara què fem?", "es": "¿Y ahora qué hacemos?", "en": "So what now?"}},
-  {"id": "com_ho_faries", "who": "boada", "shot": "boada", "text": {"ca": "I tu, com ho faries?", "es": "¿Y tú, cómo lo harías?", "en": "How would you do it?"}},
-  {"id": "aniria", "who": "player", "shot": "over", "text": {"ca": "Aniria a buscar-ne…", "es": "Iría a buscarlo…", "en": "I'd go and get some…"}},
-  {"id": "llest", "who": "boada", "shot": "boada", "text": {"ca": "Veus? Tu sí que ets llest. Té, deu euros.", "es": "¿Ves? Tú sí que eres listo. Ten, diez euros.", "en": "See? You're a clever one. Here, ten euros."}},
-  {"id": "la_mida", "who": "boada", "shot": "mida", "text": {"ca": "I fixa-t'hi bé: aquesta és la mida.", "es": "Y fíjate bien: esta es la medida.", "en": "And look closely: this is the size."}},
-  {"id": "corrents", "who": "player", "shot": "player", "text": {"ca": "Hi vaig corrents!", "es": "¡Voy corriendo!", "en": "I'll run!"}},
-  {"id": "no_corris", "who": "boada", "shot": "boada", "text": {"ca": "No corris. Anar sempre de pressa és una malaltia.", "es": "No corras. Ir siempre con prisas es una enfermedad.", "en": "Don't run. Always rushing is an illness."}}]},
- "wrong": {"room": "boada", "lines": [
-  {"id": "no_es", "who": "boada", "shot": "boada", "text": {"ca": "Aquesta no és la mida.", "es": "Esta no es la medida.", "en": "That's not the right size."}},
-  {"id": "torna", "who": "boada", "shot": "mida", "text": {"ca": "Mira bé la de la paret, i torna-hi. Sense pressa.", "es": "Mira bien la de la pared, y vuelve a ir. Sin prisas.", "en": "Take a good look at the one on the wall, and go back. No rush."}}]},
- "final": {"room": "boada", "lines": [
-  {"id": "aquesta_si", "who": "boada", "shot": "over", "act": "bread", "text": {"ca": "Aquesta sí que és la mida.", "es": "Esta sí que es la medida.", "en": "Now that's the right size."}},
-  {"id": "cinquanta", "who": "boada", "shot": "boada", "text": {"ca": "Té, cinquanta euros.", "es": "Ten, cincuenta euros.", "en": "Here, fifty euros."}},
-  {"id": "per_pa", "who": "player", "shot": "player", "text": {"ca": "Cinquanta? Per anar a buscar pa?", "es": "¿Cincuenta? ¿Por ir a por pan?", "en": "Fifty? For fetching bread?"}},
-  {"id": "massa", "who": "boada", "shot": "boada", "text": {"ca": "Si ho trobes massa, pel mateix preu te'n dono menys.", "es": "Si te parece demasiado, por el mismo precio te doy menos.", "en": "If that's too much, I'll give you less for the same price."}},
-  {"id": "seu", "who": "boada", "shot": "wide", "text": {"ca": "I ara seu, que això vol el seu temps.", "es": "Y ahora siéntate, que esto lleva su tiempo.", "en": "Now sit down. This takes time."}},
-  {"id": "per_a_mi", "who": "player", "shot": "sandwich", "act": "serve", "fade": true, "text": {"ca": "Això és per a mi sol?", "es": "¿Esto es para mí solo?", "en": "Is this all for me?"}},
-  {"id": "poc_a_poc", "who": "boada", "shot": "boada", "text": {"ca": "Menja a poc a poc. I acaba-te'l.", "es": "Come despacio. Y acábatelo.", "en": "Eat slowly. And finish it."}}]}
-}
+ "title": {
+  "ca": "La mida",
+  "es": "La medida",
+  "en": "The right size"
+ },
+ "note": "Fiction. Eduard Boada (1942-2024) did run out of bread and shut when it was gone; that he sent customers to fetch it is a memory told to us, found in no source. His sayings: docs/missions.md.",
+ "steps": [
+  {
+   "do": "go",
+   "at": "casa_boada",
+   "goal": {
+    "ca": "Ves a Casa Boada",
+    "es": "Ve a Casa Boada",
+    "en": "Go to Casa Boada"
+   },
+   "scene": "intro",
+   "give": {
+    "cash": 10
+   }
+  },
+  {
+   "do": "buy",
+   "kinds": [
+    "supermarket"
+   ],
+   "items": [
+    "barra",
+    "panet",
+    "baguet"
+   ],
+   "goal": {
+    "ca": "Compra pa en un supermercat. Recorda la mida!",
+    "es": "Compra pan en un supermercado. ¡Recuerda la medida!",
+    "en": "Buy bread at a supermarket. Remember the size!"
+   },
+   "empty": [
+    "condis_7775",
+    "lespiga_dor_7774"
+   ],
+   "emptyNote": {
+    "ca": "Aquí ja no queda pa. Prova en un altre supermercat.",
+    "es": "Aquí ya no queda pan. Prueba en otro supermercado.",
+    "en": "No bread left here. Try another supermarket."
+   }
+  },
+  {
+   "do": "bring",
+   "at": "casa_boada",
+   "item": "barra",
+   "goal": {
+    "ca": "Porta el pa al Boada",
+    "es": "Lleva el pan al Boada",
+    "en": "Take the bread to Boada"
+   },
+   "scene": "final",
+   "give": {
+    "cash": 50,
+    "eat": "entrepa_boada"
+   },
+   "wrong": {
+    "items": [
+     "panet",
+     "baguet"
+    ],
+    "scene": "wrong",
+    "give": {
+     "cash": 2
+    },
+    "back": 1
+   }
+  }
+ ],
+ "scenes": {
+  "intro": {
+   "room": "boada",
+   "lines": [
+    {
+     "id": "passa",
+     "who": "boada",
+     "shot": "wide",
+     "text": {
+      "ca": "Passa, passa. Què, tens gana?",
+      "es": "Pasa, pasa. ¿Qué, tienes hambre?",
+      "en": "Come in, come in. Hungry, are we?"
+     },
+     "say": "[cheerfully] Passa, passa! Què, tens gana?"
+    },
+    {
+     "id": "moltissima",
+     "who": "player",
+     "shot": "player",
+     "text": {
+      "ca": "Moltíssima. Un de llom amb formatge i… amb algo més.",
+      "es": "Muchísima. Uno de lomo con queso y… con algo más.",
+      "en": "Starving. Pork loin and cheese, and… something else."
+     },
+     "say": "Moltíssima! Un de llom amb formatge i... amb algo més."
+    },
+    {
+     "id": "algo",
+     "who": "boada",
+     "shot": "boada",
+     "text": {
+      "ca": "Amb algo! Esclar, aquest algo és lo millor. Però, bueno… avui ja no pot ser.",
+      "es": "¡Con algo! Claro, ese algo es lo mejor. Pero, bueno… hoy ya no puede ser.",
+      "en": "Something else! Of course, that something is the best part. But, well… not today."
+     },
+     "say": "[chuckles] Amb algo! Esclar, aquest algo és lo millor. Però, bueno... avui ja no pot ser."
+    },
+    {
+     "id": "com_que_no",
+     "who": "player",
+     "shot": "player",
+     "text": {
+      "ca": "Com que no?",
+      "es": "¿Cómo que no?",
+      "en": "What do you mean, no?"
+     }
+    },
+    {
+     "id": "objectiu",
+     "who": "boada",
+     "shot": "esgotats",
+     "text": {
+      "ca": "He acabat el pa. És a dir, avui ja he fet l'objectiu.",
+      "es": "Se me ha acabado el pan. Es decir, hoy ya he cumplido el objetivo.",
+      "en": "I'm out of bread. That is to say, I've met today's target."
+     }
+    },
+    {
+     "id": "les_onze",
+     "who": "player",
+     "shot": "over",
+     "text": {
+      "ca": "Però si són les onze del matí!",
+      "es": "¡Pero si son las once de la mañana!",
+      "en": "But it's eleven in the morning!"
+     },
+     "say": "[surprised] Però si són les onze del matí!"
+    },
+    {
+     "id": "anat_be",
+     "who": "boada",
+     "shot": "boada",
+     "text": {
+      "ca": "Doncs mira, m'ha anat bé.",
+      "es": "Pues mira, me ha ido bien.",
+      "en": "Well, there you go, a good day."
+     },
+     "say": "[dryly] Doncs mira, m'ha anat bé."
+    },
+    {
+     "id": "i_si",
+     "who": "player",
+     "shot": "player",
+     "text": {
+      "ca": "I si l'hi porto jo, el pa?",
+      "es": "¿Y si se lo traigo yo, el pan?",
+      "en": "What if I bring you the bread?"
+     }
+    },
+    {
+     "id": "altra_cosa",
+     "who": "boada",
+     "shot": "boada",
+     "text": {
+      "ca": "Ah, llavors ja és una altra cosa. Té, deu euros. Però no em portis qualsevol cosa, eh?",
+      "es": "Ah, entonces ya es otra cosa. Ten, diez euros. Pero no me traigas cualquier cosa, ¿eh?",
+      "en": "Ah, that's a different story. Here, ten euros. But don't bring me just anything, eh?"
+     }
+    },
+    {
+     "id": "la_mida",
+     "who": "boada",
+     "shot": "mida",
+     "text": {
+      "ca": "Allí tens la mida.",
+      "es": "Ahí tienes la medida.",
+      "en": "There's the size for you."
+     }
+    },
+    {
+     "id": "tortuga",
+     "who": "boada",
+     "shot": "tortuga",
+     "text": {
+      "ca": "De córrer, aquí res, eh! Que el meu símbol és la tortuga.",
+      "es": "¡De correr, aquí nada, eh! Que mi símbolo es la tortuga.",
+      "en": "And no running in here, eh! My symbol is the tortoise."
+     },
+     "say": "[amused] De córrer, aquí res, eh! Que el meu símbol és la tortuga."
+    }
+   ]
+  },
+  "wrong": {
+   "room": "boada",
+   "lines": [
+    {
+     "id": "no_es",
+     "who": "boada",
+     "shot": "boada",
+     "text": {
+      "ca": "Ui, no, no. Aquesta no és la mida.",
+      "es": "Uy, no, no. Esta no es la medida.",
+      "en": "Oh, no, no. That's not the right size."
+     }
+    },
+    {
+     "id": "torna",
+     "who": "boada",
+     "shot": "mida",
+     "text": {
+      "ca": "Mira bé la de la paret, i torna-hi. Sense pressa, eh?",
+      "es": "Mira bien la de la pared, y vuelve a ir. Sin prisa, ¿eh?",
+      "en": "Take a good look at the one on the wall, and go back. No rush, eh?"
+     }
+    }
+   ]
+  },
+  "final": {
+   "room": "boada",
+   "lines": [
+    {
+     "id": "aquesta_si",
+     "who": "boada",
+     "shot": "over",
+     "text": {
+      "ca": "A veure… Esclar! Aquesta sí que és la mida. Té, cinquanta euros.",
+      "es": "A ver… ¡Claro! Esta sí que es la medida. Ten, cincuenta euros.",
+      "en": "Let's see… Of course! Now that's the right size. Here, fifty euros."
+     },
+     "say": "A veure... [pleased] Esclar! Aquesta sí que és la mida. Té, cinquanta euros.",
+     "act": "bread"
+    },
+    {
+     "id": "cinquanta",
+     "who": "player",
+     "shot": "player",
+     "text": {
+      "ca": "Cinquanta? Per una barra de pa?",
+      "es": "¿Cincuenta? ¿Por una barra de pan?",
+      "en": "Fifty? For a loaf of bread?"
+     },
+     "say": "[surprised] Cinquanta? Per una barra de pa?"
+    },
+    {
+     "id": "massa",
+     "who": "boada",
+     "shot": "boada",
+     "text": {
+      "ca": "Bueno, si ho trobes massa, pel mateix preu te'n dono menys.",
+      "es": "Bueno, si te parece demasiado, por el mismo precio te doy menos.",
+      "en": "Well, if that's too much, I'll give you less for the same price."
+     },
+     "say": "[dryly] Bueno, si ho trobes massa, pel mateix preu te'n dono menys."
+    },
+    {
+     "id": "ja_be",
+     "who": "player",
+     "shot": "player",
+     "text": {
+      "ca": "No, no, ja m'està bé!",
+      "es": "¡No, no, ya me va bien!",
+      "en": "No, no, that's fine by me!"
+     },
+     "say": "[laughs] No, no, ja m'està bé!"
+    },
+    {
+     "id": "seu",
+     "who": "boada",
+     "shot": "wide",
+     "text": {
+      "ca": "Doncs seu, que això vol temps.",
+      "es": "Pues siéntate, que esto lleva tiempo.",
+      "en": "Then sit down, this takes time."
+     }
+    },
+    {
+     "id": "ostres",
+     "who": "player",
+     "shot": "sandwich",
+     "text": {
+      "ca": "Ostres… tot això és per a mi?",
+      "es": "Ostras… ¿todo esto es para mí?",
+      "en": "Wow… is all this for me?"
+     },
+     "say": "[amazed] Ostres... tot això és per a mi?",
+     "act": "serve",
+     "fade": true
+    },
+    {
+     "id": "crosto",
+     "who": "boada",
+     "shot": "boada",
+     "text": {
+      "ca": "Tot. I no me'n deixis ni un crostó, que em pensaré que no t'ha agradat.",
+      "es": "Todo. Y no me dejes ni un cuscurro, que pensaré que no te ha gustado.",
+      "en": "All of it. And don't leave me a single crust, or I'll think you didn't like it."
+     }
+    }
+   ]
+  }
+ }
 }

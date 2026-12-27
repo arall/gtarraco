@@ -1,24 +1,26 @@
 {
  "file": "wrong.mp3",
  "provider": "elevenlabs",
+ "model": "eleven_v4",
+ "how": "text to dialogue, the whole conversation at once",
+ "settings": {
+  "stability": 0.5
+ },
+ "seed": 4301,
  "language": "ca",
  "date": "2026-12-27",
  "script": "scripts/voices.py",
- "edited": "silence cut, loudness evened, lines joined with ffmpeg",
+ "edited": "loudness evened, silence at fades, with ffmpeg",
  "voices": {
   "boada": {
    "provider": "elevenlabs",
    "model": "eleven_v4",
-   "id": "cXUdmMTAQoNGxKffvseF",
-   "name": "GTArraco · Boada (homenatge, veu inventada)",
-   "settings": {
-    "stability": 0.5,
-    "similarity_boost": 0.75
-   },
+   "id": "OtDw5rv5KdvdfEmVmNIT",
+   "name": "GTArraco · Boada A (veu inventada)",
    "made": {
     "how": "voice design from a text, no recording of anybody",
     "model": "eleven_ttv_v3",
-    "prompt": "An elderly Catalan man of about 75 from Tarragona, native Catalan speaker. Deep, slightly hoarse, warm voice. Speaks slowly with pauses and dry irony, like someone telling a story from behind the bar of his small tavern. Close, clean studio recording.",
+    "prompt": "A lively old Catalan tavern keeper, about 72, native Catalan speaker from the Tarragona countryside. Talks fast and off the cuff in everyday Catalan, linking one thought to the next, with a mischievous dry humour and a smile in the voice. Slightly raspy, warm, unpolished; an ordinary man chatting across his bar, not an actor or announcer. Quick bursts, short hesitations, then a deadpan punchline.",
     "date": "2026-12-27"
    }
   }
@@ -27,18 +29,16 @@
   {
    "id": "no_es",
    "who": "boada",
-   "text": "Aquesta no és la mida.",
-   "seed": 4301,
+   "text": "Ui, no, no. Aquesta no és la mida.",
    "at": 0.3,
-   "end": 2.06
+   "end": 3.26
   },
   {
    "id": "torna",
    "who": "boada",
-   "text": "Mira bé la de la paret, i torna-hi. Sense pressa.",
-   "seed": 4301,
-   "at": 2.51,
-   "end": 6.0
+   "text": "Mira bé la de la paret, i torna-hi. Sense pressa, eh?",
+   "at": 3.26,
+   "end": 6.86
   }
  ]
 }

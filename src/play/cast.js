@@ -7,29 +7,41 @@ const EXTRAS = {
   glasses(at) {
     const black = new THREE.MeshStandardMaterial({ color: 0x0c0c0e, roughness: 0.35 }), g = at('head');
     for (const q of [-1, 1]) {
-      for (const y of [1.639, 1.672]) g.add(box(0.052, y > 1.65 ? 0.007 : 0.004, 0.005, q * 0.034, y, 0.112, black));
+      for (const y of [1.637, 1.674]) g.add(box(0.052, y > 1.65 ? 0.007 : 0.004, 0.005, q * 0.034, y, 0.112, black));
       for (const x of [0.009, 0.059]) g.add(box(0.005, 0.035, 0.005, q * x, 1.6555, 0.112, black));
       const arm = box(0.004, 0.008, 0.105, q * 0.073, 1.668, 0.06, black); arm.rotation.y = -q * 0.2; g.add(arm);
     }
     g.add(box(0.018, 0.005, 0.005, 0, 1.664, 0.113, black));
   },
-  /** Very short hair that has drawn back from the forehead: a skin over the bald head. */
+  /** Hair cut to some millimetres that has drawn back from the forehead: a soft skin over the bald head. */
   cropped(at, { mesh, look }) {
-    const { position: P, normal: N } = mesh.geometry.attributes, I = mesh.geometry.index, out = [];
-    const grows = (i) => { const x = Math.abs(P.getX(i)), y = P.getY(i), z = P.getZ(i); return y > 1.725 ? z < 0.035 + x * 0.35 : y > 1.69 ? z < 0.03 : y > 1.57 && z < -0.025; };
-    for (let t = 0; t < I.count; t += 3) { const tri = [0, 1, 2].map((k) => I.getX(t + k)); if (tri.every((i) => P.getY(i) > 1.55 && grows(i))) for (const i of tri) out.push(P.getX(i) + N.getX(i) * 0.004, P.getY(i) + N.getY(i) * 0.004, P.getZ(i) + N.getZ(i) * 0.004); }
-    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(out, 3)); g.computeVertexNormals();
-    at('head').add(new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color: look.hairs, roughness: 1, side: THREE.DoubleSide })));
+    const { position: P, normal: N, zone: Z } = mesh.geometry.attributes, I = mesh.geometry.index, out = [], ink = [], c = new THREE.Color(look.hairs), soft = (a, b, v) => { const t = Math.min(1, Math.max(0, (v - a) / (b - a))); return t * t * (3 - 2 * t); };
+    const grown = (x, y, z) => soft(1.6, 1.64, y + Math.max(0, -z) * 0.7) * soft(0.052, 0.012, z - Math.abs(x) * 0.25) * (1 - soft(0.0, 0.03, z) * soft(1.69, 1.66, y)) * (Math.abs(x) > 0.078 && y < 1.672 && z > -0.035 ? 0 : 1);
+    for (let t = 0; t < I.count; t++) { const i = I.getX(t), x = P.getX(i), y = P.getY(i), z = P.getZ(i); out.push(x + N.getX(i) * 0.0016, y + N.getY(i) * 0.0016, z + N.getZ(i) * 0.0016); ink.push(c.r, c.g, c.b, Z.getX(i) === 1 && y > 1.58 ? 0.9 * grown(x, y, z) : 0); }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(out, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(ink, 4)); g.computeVertexNormals();
+    at('head').add(new THREE.Mesh(g, new THREE.MeshStandardMaterial({ vertexColors: true, transparent: true, depthWrite: false, roughness: 1 })));
   },
+  watch(at) { const g = at('lFore'), band = new THREE.Mesh(new THREE.TorusGeometry(0.031, 0.006, 8, 24), new THREE.MeshStandardMaterial({ color: 0x9a9a96, metalness: 0.8, roughness: 0.3 })); band.position.set(0.12, -0.262, 0.1); band.rotation.set(1.95, 0.42, 0); g.add(band); },
 };
 const REST = { head: 1.5, chest: 1.08 };
+/** Fuller cheeks, jaw, nose and neck than the head all share: `face` of the character, 0 to 1 each. */
+function fill(mesh, { cheeks = 0, jaw = 0, nose = 0, neck = 0 }) {
+  const { position: P, zone: Z } = mesh.geometry.attributes, bump = (v, m, w) => Math.exp(-(((v - m) / w) ** 2));
+  for (let i = 0; i < P.count; i++) {
+    if (Z.getX(i) > 1) continue; let x = P.getX(i), y = P.getY(i), z = P.getZ(i); if (y < 1.46) continue; const front = Math.min(1, Math.max(0, (z + 0.04) / 0.08)), side = Math.min(1, Math.abs(x) / 0.03);
+    x *= 1 + 0.17 * cheeks * bump(y, 1.612, 0.03) * side + 0.3 * jaw * bump(y, 1.572, 0.026) * side; z += 0.006 * cheeks * bump(y, 1.615, 0.025) * front * bump(Math.abs(x), 0.045, 0.02);
+    x *= 1 + 0.42 * nose * bump(y, 1.628, 0.013) * bump(x, 0, 0.018) * (z > 0.09 ? 1 : 0); if (y < 1.575) { z += 0.024 * neck * bump(y, 1.545, 0.022) * front; x *= 1 + 0.3 * neck * bump(y, 1.53, 0.035); } P.setXYZ(i, x, y, z);
+  }
+  P.needsUpdate = true; mesh.geometry.computeVertexNormals();
+}
 
 /** Somebody with a name: public/characters/<id>.json. Its mouth moves when it talks. */
 export class Actor {
   constructor(sheet) {
     this.sheet = sheet; this.walker = new Walker(sheet.look); this.group = this.walker.group; this.time = 0;
+    if (sheet.face) fill(this.walker.meshes[0], sheet.face);
     if (sheet.head) this.walker.bones.head.scale.set(...sheet.head);
-    const at = (bone) => { const g = new THREE.Group(); g.position.y = -REST[bone]; this.walker.bones[bone].add(g); return g; };
+    const at = (bone) => { const g = new THREE.Group(); if (REST[bone]) g.position.y = -REST[bone]; this.walker.bones[bone].add(g); return g; };
     for (const e of sheet.extras || []) EXTRAS[e](at, { mesh: this.walker.meshes[0], look: sheet.look });
     // The lips are painted on the head: the opening lies just before them.
     const P = this.walker.meshes[0].geometry.attributes.position; let z = 0;

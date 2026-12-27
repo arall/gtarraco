@@ -1,24 +1,26 @@
 {
  "file": "final.mp3",
  "provider": "elevenlabs",
+ "model": "eleven_v4",
+ "how": "text to dialogue, the whole conversation at once",
+ "settings": {
+  "stability": 0.5
+ },
+ "seed": 4301,
  "language": "ca",
  "date": "2026-12-27",
  "script": "scripts/voices.py",
- "edited": "silence cut, loudness evened, lines joined with ffmpeg",
+ "edited": "loudness evened, silence at fades, with ffmpeg",
  "voices": {
   "boada": {
    "provider": "elevenlabs",
    "model": "eleven_v4",
-   "id": "cXUdmMTAQoNGxKffvseF",
-   "name": "GTArraco · Boada (homenatge, veu inventada)",
-   "settings": {
-    "stability": 0.5,
-    "similarity_boost": 0.75
-   },
+   "id": "OtDw5rv5KdvdfEmVmNIT",
+   "name": "GTArraco · Boada A (veu inventada)",
    "made": {
     "how": "voice design from a text, no recording of anybody",
     "model": "eleven_ttv_v3",
-    "prompt": "An elderly Catalan man of about 75 from Tarragona, native Catalan speaker. Deep, slightly hoarse, warm voice. Speaks slowly with pauses and dry irony, like someone telling a story from behind the bar of his small tavern. Close, clean studio recording.",
+    "prompt": "A lively old Catalan tavern keeper, about 72, native Catalan speaker from the Tarragona countryside. Talks fast and off the cuff in everyday Catalan, linking one thought to the next, with a mischievous dry humour and a smile in the voice. Slightly raspy, warm, unpolished; an ordinary man chatting across his bar, not an actor or announcer. Quick bursts, short hesitations, then a deadpan punchline.",
     "date": "2026-12-27"
    }
   },
@@ -43,58 +45,56 @@
   {
    "id": "aquesta_si",
    "who": "boada",
-   "text": "Aquesta sí que és la mida.",
-   "seed": 4301,
+   "text": "A veure… Esclar! Aquesta sí que és la mida. Té, cinquanta euros.",
+   "say": "A veure... [pleased] Esclar! Aquesta sí que és la mida. Té, cinquanta euros.",
    "at": 0.3,
-   "end": 2.09
+   "end": 6.38
   },
   {
    "id": "cinquanta",
-   "who": "boada",
-   "text": "Té, cinquanta euros.",
-   "seed": 4301,
-   "at": 2.54,
-   "end": 4.19
-  },
-  {
-   "id": "per_pa",
    "who": "player",
-   "text": "Cinquanta? Per anar a buscar pa?",
-   "seed": 4301,
-   "at": 4.64,
-   "end": 6.59
+   "text": "Cinquanta? Per una barra de pa?",
+   "say": "[surprised] Cinquanta? Per una barra de pa?",
+   "at": 6.38,
+   "end": 9.02
   },
   {
    "id": "massa",
    "who": "boada",
-   "text": "Si ho trobes massa, pel mateix preu te'n dono menys.",
-   "seed": 4301,
-   "at": 7.04,
-   "end": 10.15
+   "text": "Bueno, si ho trobes massa, pel mateix preu te'n dono menys.",
+   "say": "[dryly] Bueno, si ho trobes massa, pel mateix preu te'n dono menys.",
+   "at": 9.02,
+   "end": 12.7
+  },
+  {
+   "id": "ja_be",
+   "who": "player",
+   "text": "No, no, ja m'està bé!",
+   "say": "[laughs] No, no, ja m'està bé!",
+   "at": 12.7,
+   "end": 15.02
   },
   {
    "id": "seu",
    "who": "boada",
-   "text": "I ara seu, que això vol el seu temps.",
-   "seed": 4301,
-   "at": 10.6,
-   "end": 13.16
+   "text": "Doncs seu, que això vol temps.",
+   "at": 15.02,
+   "end": 16.86
   },
   {
-   "id": "per_a_mi",
+   "id": "ostres",
    "who": "player",
-   "text": "Això és per a mi sol?",
-   "seed": 4301,
-   "at": 14.76,
-   "end": 16.25
+   "text": "Ostres… tot això és per a mi?",
+   "say": "[amazed] Ostres... tot això és per a mi?",
+   "at": 18.38,
+   "end": 21.26
   },
   {
-   "id": "poc_a_poc",
+   "id": "crosto",
    "who": "boada",
-   "text": "Menja a poc a poc. I acaba-te'l.",
-   "seed": 4301,
-   "at": 16.7,
-   "end": 19.46
+   "text": "Tot. I no me'n deixis ni un crostó, que em pensaré que no t'ha agradat.",
+   "at": 21.26,
+   "end": 25.34
   }
  ]
 }

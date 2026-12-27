@@ -11,7 +11,7 @@ New content is data, not code. `python3 scripts/check_missions.py` says what is 
 | `public/items.json` | things: name, price, `effects` on the bars of the player |
 | `public/city/places.json` | shops and services by kind; made by `scripts/places.py` from OpenStreetMap. Do not edit it |
 | `public/city/places_own.json` | places and corrections by hand; `door` is where one stands to go in |
-| `src/play/` | `index.js` steps, scenes, shops, screen; `rooms.js` insides; `cast.js` actors; `state.js` what is kept in the browser |
+| `src/play/` | `index.js` steps, scenes, shops, screen; `rooms.js` and `boada.js` insides, built with `kit.js`; `cast.js` actors; `state.js` what is kept in the browser |
 
 ## A new mission
 1. Copy `public/missions/pa_boada/`, change `mission.json`, add its name to `index.json`.
@@ -31,6 +31,9 @@ A tribute to Eduard Boada i Pascual (1942-2024), who ran the bar at Carrer Rovir
   ([Tarragona Experience](https://www.tarragonaexperience.com/2013/10/28/eduard-boada-propietari-del-bar-boada-menjar-de-pressa-es-una-malaltia/),
   [Reus Digital](https://reusdigital.cat/noticies/el-camp/un-vespre-amb-eduard-boada-pascual), [El món mariatxi](https://mariatxades.wordpress.com/2010/03/31/can-boada/), [Viquipèdia](https://ca.wikipedia.org/wiki/Casa_Boada)).
 - Photographs read, never pasted: [Diari de Tarragona](https://www.diaridetarragona.com/tarragona/195200/muere-eduard-boada-el-rey-del-bocata-de-tarragona-ng22355109.html), [Los placeres de Pepa](https://losplaceresdepepa.blogspot.com/2014/04/casa-boada-els-millors-entrepans-del-mon.html), [Commons](https://commons.wikimedia.org/wiki/Category:Casa_Boada).
+- The way he talks (quick, "és a dir", "doncs", "esclar", "bueno"), the bread that ends with the day's target, the tortoise, "ni un crostó": [interview by TINET, 2010](https://www.youtube.com/watch?v=W3XxADsOOO0).
+- The room, more: ["La mida del temps", TAC12, 2019](https://www.youtube.com/watch?v=cqJhnQtn_po); photographs on Flickr by [Malegrya](https://www.flickr.com/photos/malegrya/4706053527/), [Savior1980](https://www.flickr.com/photos/savior1980/4671894649/), [Lady Madonna](https://www.flickr.com/photos/lady-madonna/3517804015/), [aidaclicks](https://www.flickr.com/photos/aidaclicks/5121577460/), [Maronasc](https://www.flickr.com/photos/27684473@N07/3193534495/).
+  Both films were transcribed to study rhythm and words; no sound of them was used to make a voice.
 - Guessed: all measures of the room, where the table stands, the pictures on the walls. That he sent customers for bread was told to us; no source has it. He said *vostè* to everybody.
 
 ## Open

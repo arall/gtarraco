@@ -123,6 +123,13 @@ ENDS = [
 # West of the wall over Rebolledo the forecourt of the church lies up to 3 m higher: scripts/prim_ground.py gives those cells heights of their own.
 # First x, z, and the levels every 4 m to the east.
 NODES = [
+    # Side lane at c3736606: estimated between the five cameras of run 0554.
+    # Keep the rise to the garden beyond the paved strip.
+    (234, -322, [72.30, 72.35]),
+    (230, -318, [71.65, 71.83, 72.08]),
+    (230, -314, [71.42, 71.56]),
+    (226, -310, [71.13, 71.22]),
+    (226, -306, [71.02]),
     # Ease the old slabs into the cobbles beside the low door on Pla de la Seu.
     # Estimated from the neighbouring thresholds; leave the stair flight alone.
     (242, -234, [63.75]),

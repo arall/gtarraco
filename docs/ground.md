@@ -4,6 +4,7 @@ Surveyed: the Rambla Nova (pilot), the upper town round the block of Carrer Majo
 `s` runs along the axis of a street, `t` to its right hand, metres.
 
 ## Files
+Run `scripts/claustre_lane_ground.py` after `scripts/claustre_ground.py` for the lane beside c3736606. The 3.65 m width and paving pattern are estimated from run 0554. `scripts/street_levels.py` keeps the bank outside the lane.
 `scripts/garage_apron_ground.py` replaces the rounded kerb at the double garage on c2930451CF5523B with asphalt. The flared edges are estimated from the gate and the adjoining road.
 `scripts/hello_nails_ground.py` adds the narrow tiled strip outside Hello Nails. The estimated width is 1.05 m; the recessed entrances retain their grade.
 

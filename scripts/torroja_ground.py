@@ -94,7 +94,12 @@ edges = [np.vstack((edge, tip + across * width))
          for edge, width in zip(edges, (-5.4, -3.2, 3.2, 4.9))]
 east = (Polygon(np.vstack((edges[0], edges[-1][::-1]))), edges,
         LineString([*paint.coords, tip]), [*tip, *-along, 7.5])
-outline = unary_union([strip(back, toe), west[0], east[0]])
+# Bach meets the granite kerb. Continue its two kerb lines across the
+# pavement, leaving the corners and the centre stripe on Torroja.
+mouth = Polygon([(596.537, -309.955), (586.395, -303.721),
+                 (589.457, -298.780), (599.871, -304.931)])
+opening = mouth.difference(Polygon(np.vstack((edges[1], edges[-1][::-1]))))
+outline = unary_union([strip(back, toe), west[0], east[0]]).difference(opening)
 assert outline.is_valid and outline.geom_type == 'Polygon'
 plan = Plan(outline)
 axis = Street(track[5], track[8])
@@ -134,10 +139,14 @@ for area, edges, line, end in (west, east):
         for a, b, raised in runs:
             edge = LineString(rim[a:b+1])
             shape = Polygon(np.vstack((rim[a:b+1], limit[a:b+1][::-1])))
+            if shape.intersects(opening):
+                shape = shape.difference(mouth)
+                edge = edge.difference(mouth)
             plan.lay('panot' if raised else 'gutter', shape, .12 if raised else 0,
                      Street(rim[a], rim[b]))
             if raised:
-                plan.game_kerb('granite', edge, shape, .12, .17)
+                for part in getattr(edge, 'geoms', [edge]):
+                    plan.game_kerb('granite', part, shape, .12, .17)
 
 # Crossings read off the orthophoto. Align each with the local road tangent.
 for line, spot, count in [(west[2], (278, -557), 6), (east[2], (565, -347), 7)]:
@@ -147,4 +156,5 @@ for line, spot, count in [(west[2], (278, -557), 6), (east[2], (565, -347), 7)]:
         t = i - (count - 1) / 2
         plan.lay('white', crossing.rect(-1.6, t-.23, 1.6, t+.23), 0, crossing)
 plan.write('public/city/torroja.json', axis, ends,
+           beside=[mouth],
            note='ICGC 1942, 0093, 0798 and ortho. Interpolated widths beneath cars and trees; final 7.6 m widths carried forward; estimated 12 cm kerb. Tree pits and speed bumps omitted.')

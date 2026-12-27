@@ -154,7 +154,7 @@ pressed tile of its pavements. What was guessed is told at the head of the scrip
 street it crosses. `flower` is its pressed tile of 40 cm, a `band` of pale stone lies across every 4.6 m; Armanyà, Governador González and Reding have grey blocks without kerbs. What was guessed is told at the head
 of the script. `src/landmarks/unio.js` builds what stands on the island: dragon trees, shrubs, signposts, the box of the traffic lights; also the walled empty plot at (-302, 296): wall, ground and beams are measured, the wall at its back is a guess.
 
-`scripts/pons_ground.py` runs after `unio_ground.py`. Pons d'Icart reaches s=63.2, before the transverse marking near s=64 in the 5 cm ortho. The fade starts at s=60, past the front of c3330305CF5533A (53.8–59.7). Kerbs and flower tiles are extrapolated through glare; the dashed paint is only traced to s=56. Armanyà reaches s=128; the three bands are assumed to continue through the shaded crossing at s=60–70.
+`scripts/pons_ground.py` runs after `unio_ground.py`. Pons d'Icart reaches s=277. The 5 cm ortho shows a transverse marking near s=64 and a crossing at s=69–77. Kerbs and flower tiles are extrapolated through glare; the dashed paint is only traced to s=56. Armanyà reaches s=128; the three bands are assumed to continue through the shaded crossing at s=60–70.
 
 `scripts/fortuny_ground.py` extends past Reding to s=182. The kerbs follow the house fronts at an estimated road width of 5.13 m beyond s=138. `scripts/mallorca_ground.py` now ends at the east endpoint of the axis (s=408.53).
 
@@ -197,6 +197,8 @@ A new small kind that is not worth a triangle from 40 m on belongs in `SMALL` of
 One picture of 20 cm a pixel tells the old ground where to stay away, whatever the number of stretches; `userData.clear(object, true)` is for the terrain itself.
 
 ## Street extensions and shared ends
+
+Generate Smith before Martell and Torroja before Bach. Smith owns the crossing, including the paint. The change of level at Bach is estimated at 12 cm. On Ventallols, Sant Pau, the western approach to Pla de Palau and the eastern end of Plaça dels Carros, the surfaces continue those of the adjoining stretches where the views are in shade.
 
 Run Figueres before Claret, both with `--keep-outline` to preserve the surveyed house lines at their shared junction. Run August before Pau Casals. The northern continuation of Casals estimates the kerbs behind parked cars. Regenerating from newer house footprints may shift the outline under the buildings.
 

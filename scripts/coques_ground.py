@@ -4,6 +4,7 @@ Metres on the axes A (up the street), N (above Sant Pau) and S (Sant Pau) below.
 from its edge without a seam.
 Measured in the panoramas (0.1 to 0.2 m): kerbs, posts, lamps, beds, paint. Levels: ground of the ICGC LiDAR (street_levels.py).
 Guessed: the ground round the holm oaks (sewer works hid it), kerb behind the cars at s 67 to 82, floor under the old hospital.
+S 17–32: local panoramas 4586, 4588 and 4590 and the 5 cm orthophoto. Kerb behind parked cars estimated from the narrowing frontage.
 The ramp of the Casa dels Concilis stands in src/landmarks/coques.js. Not built: chains between the posts, traffic signs, the green lines, the panel at s 64. The orange trees by the cathedral are planted in cathedral.js.
 """
 import json
@@ -28,11 +29,12 @@ hospital = unary_union([A.rect(39.2, 4, 60.8, 8.3), A.poly([(52.6, 8), (55.3, 8)
 fence = [(55.3, -6.6), (59.9, -6.6), (85.4, -6.2), (104.2, -6), (115.8, -5.6)]
 reach = unary_union([A.poly([(5, -9), (55.3, -9), *fence, (115.8, 0), (108, 9), (90, 9), (5, 9)]), A.rect(5, 0, 19.5, 14.5), N.rect(-6, -5, 19, 5), N.rect(-3, 0, 14.5, 11), S.rect(-2, -7, 17, 7.5)])
 walk = unary_union([A.rect(8, -1, 106, 1), N.rect(-1, -1, 18, 1), S.rect(-1, -1, 16, 1)])
+reach = reach.union(S.rect(16, -6, 32, 6))
 free = unary_union([p for p in polygons(reach.difference(houses()).difference(done)) if p.intersects(walk)])
 outline = unary_union([free.buffer(.7, join_style='mitre').intersection(reach), hospital]).difference(done).buffer(0)
 outline = unary_union([p for p in polygons(outline) if p.intersects(walk)])
 plan = Plan(outline)
-ends = [N.end(19, 0, -1, 0, 9), S.end(17, 0, -1, 0, 8)]
+ends = [N.end(19, 0, -1, 0, 9), S.end(32, 0, -1, 0, 6)]
 
 # ---------------------------------------------------------------- pavements
 WEST = [*on(A, (4, -3.28), (7.2, -3.39), (9.2, -2.45), (14, -2.35), (30, -2.3), (50, -2.2), (90, -2.2), (103, -2.2)), *on(N, (0, -2.75), (8, -2.8), (13.6, -2.85)), *soft(on(N, (13.6, -2.85), (15.2, -3), (17, -4.4), (20, -5.2)))]
@@ -42,6 +44,8 @@ FAR = [*on(S, (18, -2.05), (9, -2.4), (5.6, -2.7)), *soft(on(S, (5.6, -2.7), (4,
 west = Polygon([*WEST, *on(N, (20, -12)), *on(A, (60, -14), (4, -14))]).buffer(0)
 east = Polygon([*EAST, *on(S, (18, 14)), *on(A, (70, 24), (8.3, 24))]).buffer(0)
 far = Polygon([*FAR, *on(N, (20, 24))]).buffer(0)
+east = east.union(S.poly([(18, 3.1), (33, 2.65), (33, 8), (18, 8)]))
+far = far.union(S.poly([(18, -2.05), (33, -1.85), (33, -8), (18, -8)]))
 south = A.rect(5, 12.7, 20, 16)        # the walk along the houses goes on from the Pla de la Seu
 side = unary_union([west, east, far, south, hospital]).intersection(outline)
 road = outline.difference(side)

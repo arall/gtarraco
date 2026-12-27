@@ -15,6 +15,7 @@ from shapely.geometry import LineString, Point, Polygon
 from shapely.ops import unary_union
 
 from ground_plan import Marks, Plan, Street, houses, polygons
+from martell_ground import B as martell
 from prim_sud_levels import at
 
 A = Street((-1042, 410), (-600, 528))
@@ -47,7 +48,8 @@ for main, s, drift, length, half, width in branches:
     streets.append(st)
     reach.append(st.rect(0, -width, length, width))
     lanes.append(st.rect(-4*np.sign(length), -half, length+np.sign(length), half))
-    ends.append(st.end(length, 0, -np.sign(length), 0, width))
+    if main is not A or s != 76:
+        ends.append(st.end(length, 0, -np.sign(length), 0, width))
 reach = unary_union(reach)
 built = houses()
 free = max(polygons(reach.difference(built)), key=lambda p: p.area)
@@ -149,5 +151,7 @@ plan.iron('drain', A, [(154.52, -3.3, .29, .72), (391.81, -2.22, .82, .29)], 0)
 plan.iron('lid', A, [(179.45, 1.14, .3)], 0)
 plan.iron('cover', A, [(38, 5.69, .48), (163, -2.54, .56), (383.56, -3.59, .42)], TOP)
 verify()
-plan.write('public/city/smith.json', A, ends, sunk=.12, fine=.55, grain=1, dips=dips,
+# Smith owns the crossing. Use the continuing street width before Martell is built.
+beside = martell.rect(390, -10, 445, 10).difference(built.buffer(-.7, join_style='mitre'))
+plan.write('public/city/smith.json', A, ends, beside=[beside], sunk=.12, fine=.55, grain=1, dips=dips,
            note='Estimated kerb return and pavement width in shade at Nou de Sant Pau.')

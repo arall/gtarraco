@@ -3,6 +3,8 @@
 Kerbs and paint from the ground projections of 7355544–86 (car at 2.12 m).
 The long wall by the cathedral hides the inside of the last bend behind
 parked cars. Keep the existing fade of Coques at the common edge.
+West approach follows local camera positions 7355960–73 and house fronts.
+Widths, kerbs and paving there are estimates continued from the mouth.
 """
 import json
 
@@ -11,6 +13,7 @@ from shapely.ops import unary_union
 
 from ground_plan import Plan, Street, houses, polygons, smooth
 
+A = Street((171.6, -321.5), (210, -344.9))
 P = Street((241, -357), (280, -381))
 Q = Street((292, -401.5), (280, -381))
 W = Street((292, -401.5), (317, -398))
@@ -32,9 +35,17 @@ reach = Polygon([(225, -361), (235, -363), (277, -388), (286, -406),
                  N.at(19, -5), (391, -350), (355, -371), (315, -393),
                  (294, -396), (282, -378), (258, -354), (245, -343),
                  (225, -349)])
-free = max(polygons(reach.difference(houses())), key=lambda g: g.area)
+buildings = houses()
+free = max(polygons(reach.difference(buildings)), key=lambda g: g.area)
 outline = free.buffer(.7, join_style='mitre').intersection(reach).difference(done)
 outline = max(polygons(outline), key=lambda g: g.area).simplify(.015)
+
+# Follow the existing north edge of Claustre back from the junction.
+west = Polygon([A.at(0, -5), (207, -349), (220, -358.5), (225, -361),
+                (225, -349), (223.25, -349), (222.354, -349.548),
+                (221.161, -347.596), (212, -340), A.at(0, 5)])
+west = west.intersection(west.difference(buildings).buffer(.7, join_style='mitre'))
+outline = outline.union(west)
 
 # Follow both edges from the mouth at the west to the kerb ends of Coques.
 outer = [(223, -359), (235.9, -359.4), *on(P, (8, -6.4), (24, -4.7), (36, -2.95)),
@@ -47,6 +58,8 @@ inner = [(223, -350), (233, -351), (240, -346), *on(P, (12, 9.5), (26, 6),
          (30, 5.2), (36, 3.65), (44, 2.15)), *on(Q, (18, -1.8), (9, -2.1), (3, -2.6)),
          W.at(2, 3.55), W.at(24, 3.25), *on(S, (2, 3), (43, 2.05), (55, 2.9), (72, 4.65)),
          (392.6, -352.3), (393.235, -350.871), N.at(17, -4.9)]
+outer[:1] = [A.at(-1, -2.75), (208.5, -347.2), (221, -356.7), (225, -359.0625)]
+inner[:1] = [A.at(-1, 2.45), (211.4, -342.8), (220, -349), (225, -350.2)]
 asphalt = Polygon(outer + inner[::-1])
 assert asphalt.is_valid and outline.is_valid
 road = outline.intersection(asphalt)
@@ -54,6 +67,7 @@ side = outline.difference(asphalt)
 plan = Plan(outline)
 plan.lay('road', road, LOW, S)
 plan.lay('rosy', side, TOP, S)
+plan.lay('paver', side.intersection(west), TOP, A)
 for street, length in [(W, 25), (Q, 24), (P, 46)]:
     plan.lay('paver', side.intersection(street.rect(-16, -12, length, 12)), TOP, street)
 plan.lay('rosy', side.intersection(W.rect(0, -6, 26, 0)), TOP, W)
@@ -77,6 +91,6 @@ yellow(Q, [(12, 2.72), (19, 2.22), (22, 2.07)])
 yellow(W, [(16, -1.91), (23, -1.99)])
 yellow(S, [(0, -2.25), (3, -2.55), (20, -2.92), (47, -3.42), (73, -2.8)])
 
-ends = [(225, -355, 1, 0, 7), (397.3111, -348.093, .5637, -.8259, 9)]
+ends = [(171.6, -321.5, .854, -.5204, 5.1), (397.3111, -348.093, .5637, -.8259, 9)]
 plan.write('public/city/palau.json', S, ends, sunk=TOP, fine=.75,
-           note='Kerbs interpolated under parked cars; stone types and 11 cm rise estimated. Green parking paint omitted.')
+           note='Kerbs interpolated under parked cars; stone types and 11 cm rise estimated. Green parking paint omitted. West widths and paving estimated along cameras 7355960–73.')

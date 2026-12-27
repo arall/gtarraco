@@ -24,18 +24,24 @@ with open('public/city/reial.json') as file:
 reial = unary_union([Polygon(p[0], p[1:]) for p in previous['outline']])
 built = houses()
 reach = unary_union([R.rect(-42, 18.9, 46, 80.4), R.rect(-61, 28.7, -39, 37.2),
-                     R.rect(-61, 61.5, -39, 80.4)]).difference(reial)
+                     R.rect(-61, 61.5, -39, 80.4),
+                     # Follow the local building line to its east corner;
+                     # assume the panot continues to the same rail-side limit.
+                     R.rect(45, 71, 58, 80.4)]).difference(reial)
 free = max(polygons(reach.difference(built)), key=lambda p: p.area)
 outline = set_precision(free.buffer(.7, join_style='mitre').intersection(reach), .001)
-ends = [R.end(2, 80.4, 0, -1, 44)]  # Mar and Lleó continue west.
+ends = [R.end(8, 80.4, 0, -1, 50), R.end(58, 76, -1, 0, 5)]
 assert outline.is_valid and outline.intersection(reial).area < .01
 grid = np.fromfile('public/city/ground.bin', '<i2').reshape(476, 626)
 plan = Plan(outline)
 
 
 def verify():
+    walk = LineString([R.at(s, 78) for s in range(44, 58)])
+    assert side.contains(walk) and built.disjoint(walk)
+    assert max(abs(np.diff([at(grid, *p) for p in walk.coords]))) < 20
     before = [p for k in previous['kerbs'] for p in (k['p'][0], k['p'][-1])
-              if (p-R.a) @ R.n > 18]
+              if (p-R.a) @ R.n > 18 and abs((p-R.a) @ (R.at(1, 0)-R.a)) < 46]
     after = [Point(p) for k in plan.kerbs for p in (k['p'][0], k['p'][-1])]
     errors = [min(q.distance(Point(p)) for q in after) for p in before]
     print('Reial joints, mm', [round(d*1000) for d in errors])

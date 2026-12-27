@@ -1,4 +1,4 @@
-"""Johann Sebastian Bach. Run python3 scripts/bach_ground.py after Mozart.
+"""Johann Sebastian Bach. Run after Mozart and Torroja, before Beethoven.
 ICGC 10 cm orthophotos x=560..1040, z=-540..-280. Panoramas 7367246,
 7367260, 7367266, 7342744, 7367549, 7367562, 7367571 and 7342848.
 """
@@ -61,7 +61,7 @@ for file in sorted(city.glob('*.json')):
         src.seek(0)
         rings = json.load(src)['outline']
     others[file.stem] = unary_union([Polygon(p[0], p[1:]).buffer(0) for p in rings])
-old = others['mozart']
+old = others['mozart'].union(others['torroja'])
 cross = frame(92).rect(-6, -10, 6, 10)
 fork = frame(260).poly([(-8, -4), (-3, -12), (5, -12), (10, -3), (0, 0)])
 reach = unary_union([strip(3, 4), cross.buffer(1.4), fork.buffer(1.4)])
@@ -71,13 +71,19 @@ assert outline.is_valid and outline.union(old).buffer(.01).covers(axis)
 for name, other in others.items():
     assert outline.intersection(other).area < .0001, name
 print('Checked', len(others), 'surveys;', round(outline.area, 1), 'm2')
-road = unary_union([strip(1, 2), cross, fork]).difference(built).intersection(outline)
+mouth = Polygon([(596.537, -309.955), (586.395, -303.721),
+                 (589.457, -298.780), (599.871, -304.931)])
+road = unary_union([strip(1, 2), cross, fork, mouth]).difference(built).intersection(outline)
 walk = outline.difference(road)
 plan = Plan(outline)
 plan.lay('plate', walk, TOP, frame(145))
 plan.lay('panot', walk.intersection(frame(320).rect(-60, -11, 65, 11)), TOP, frame(320))
 plan.lay('road', road, 0, frame(0))
 plan.edges(walk, road, 'lime', TOP, .23)
+# The two short returns border Torroja's panot, outside Bach's walk.
+for segment in outline.boundary.intersection(others['torroja'].boundary).geoms:
+    if 2 < segment.length < 2.3 and mouth.buffer(.003).covers(segment):
+        plan.game_kerb('lime', segment, others['torroja'], TOP, .23)
 
 dips = []
 for s in (83, 102, 241.5, 273.8, 465.5):
@@ -106,7 +112,13 @@ for x in range(1, 16, 2):
 m.text('white', 'STOP', 15, .12, .48, 1.35, .63, 90)
 m.arrow(7.7, 1.05, 0)
 m.lay(plan, frame(445), road, ['white'])
-ends = [frame(L).end(0, 0, -1, 0, 6), frame(92).end(0, -10, 0, 1, 7.5),
-        frame(92).end(0, 10, 0, -1, 7.5), frame(260).end(1, -12, 0, 1, 6)]
-plan.write(city / 'bach.json', frame(0), ends, beside=[old.intersection(outline.buffer(3))],
-           sunk=0, dips=dips, note='Kerb heights, tile units and parking stripes under cars estimated.')
+ends = [frame(260).end(1, -12, 0, 1, 6)]
+# Lower the last few metres to Torroja's road and pavement levels.
+f = frame(L)
+for offset in np.arange(3.8, 7.1, .6):
+    dips.append([*f.at(-offset, 0), *-f.d, 6, 7, 0])
+vales = [[*f.at(-4.2, -9), *f.at(-4.2, 9), 10, 10, .12, .05]]
+beside = old.union(others.get('beethoven', Polygon())).intersection(outline.buffer(3))
+plan.write(city / 'bach.json', frame(0), ends, beside=[beside],
+           sunk=0, dips=dips, vales=vales, fine=.5,
+           note='Kerb heights, tile units, grade into Torroja and parking stripes under cars estimated.')

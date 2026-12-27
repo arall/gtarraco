@@ -1,10 +1,11 @@
-"""Pere Martell from Imperial to the railway approach. Run after roma_ground.py.
+"""Pere Martell from Imperial to the railway approach. Run after Roma and Smith.
 ICGC 5 cm ortho, x=-820/-980/-1140, z=-340 through 460. Ground projections
 of 1437630799.89_sp_0745 and 1437645566.13_sp_1903 for dotted crossings.
 Stations on the second axis continue the first at 284.4 m.
 """
 import json
 
+from shapely import set_precision
 from shapely.geometry import Point, Polygon
 from shapely.ops import unary_union
 
@@ -47,10 +48,20 @@ def build():
         axis, s = (A, station) if station < A.len else (B, station - A.len)
         bounds.append(axis.rect(s - half - 2, 0, s + half + 2, sign * 20))
         roads.append(axis.rect(s - half, 0, s + half, sign * 21))
-        if station != 384:  # Both approaches continue into Mallorca.
+        if station not in (384, 701):  # Mallorca and Smith continue the approaches.
             ends.append(axis.end(s, sign * 20, 0, -sign, half + 2))
     surface = unary_union(bounds).difference(houses().buffer(-.7, join_style='mitre')).difference(done)
     outline = max(polygons(surface), key=lambda p: p.area)
+    assert outline.is_valid and outline.intersection(done).area < .001
+    # Keep both approaches and the small pavement remnant beside the corner.
+    with open('public/city/smith.json') as f:
+        smith = unary_union([Polygon(p[0], p[1:]) for p in json.load(f)['outline']])
+    outline = set_precision(outline, .001).difference(set_precision(smith, .001))
+    done = done.union(smith)
+    # Estimated taper to the 12.2 m carriageway measured at Smith's crossings.
+    roads.append(B.poly([(670-A.len, -3), (684-A.len, -5.88), (722-A.len, -5.57),
+                         (736-A.len, -3), (736-A.len, 4), (722-A.len, 6.63),
+                         (684-A.len, 6.32), (670-A.len, 4)]))
     lawn = unary_union(islands)
     carriageway = unary_union(roads).difference(lawn)
     road = outline.intersection(carriageway)
@@ -70,7 +81,7 @@ def build():
                     (661, 685), (719, 732), (778, 815), (832, 858)],
          [(366, -4, 5), (404, -3.3, 4.5), (476, -3.4, 4.6), (526, -3.4, 4.6),
           (564, -4, 5), (588, -4, 5), (632, -3.6, 4.7), (657, -3.6, 4.5),
-          (689, -3, 4.4), (716, -3, 4.5), (830, -3, 4)],
+          (830, -3, 4)],  # Smith supplies the crossings at 689 and 716.
          [(299, -4, 6), (740, -4, 5.5), (770, -6, 5.6)])]:
         m = Marks()
         for start, stop in lines:
@@ -88,12 +99,12 @@ def build():
             m.zigzag('yellow', 10, 42, 1.05, 2.4, 4.7)
         m.lay(plan, axis, road, ['white', 'yellow'])
 
-    assert outline.is_valid and outline.intersection(done).area < .001
+    assert outline.is_valid and smith.intersection(outline).area < .001
     seam = outline.boundary.intersection(adjacent[0].boundary.buffer(.002)).length
     print('Roma join', round(seam, 2), 'area', round(outline.area, 2))
     assert seam > 6 and outline.distance(Point(B.at(574, 0))) < .01
     plan.write('public/city/martell.json', A, ends, beside=[done.intersection(outline.buffer(5))],
-               sunk=TOP, dips=dips, note='Estimated kerbs under cars, island radii beneath trees, tile type, crossing widths and heights. Ends before the railway underpass.')
+               sunk=TOP, dips=dips, note='Estimated kerbs under cars, taper at Smith, island radii beneath trees, tile type, crossing widths and heights. Ends before the railway underpass.')
 
 
 if __name__ == '__main__':

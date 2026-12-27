@@ -6,6 +6,7 @@ with id "c<reference>". Edges that run straight on are joined, so a street front
 Outlines that are wrong in the Catastro are corrected in local/plan_fixes.json, {"houses": {id: [[x, z], ...]}}: the ring in
 game metres, wound like the one it replaces. Keep the number and order of its points, since walls are named by their edge.
 `leave` there lists houses that keep their old piece or a model of their own (the cathedral), `extra` houses to take from the Catastro although they lie outside the zones, `gone` old pieces to take away, `yards` old pieces that are only walled yards {id: {top: height of the wall, ring}}, `street` walls that count as street walls though the rule below misses them.
+`extend_fronts` replaces the start of a clipped street edge by a path along its party wall. The original edge key stays in `was`.
 `tops` {house: metres over the sea} are eaves measured by the LiDAR of the ICGC (scripts/roofs_lidar.py) where the roof survey was wrong.
 `replaced_walls` maps a parcel id to the two surveyed endpoints of a freestanding wall. Drop it only when the
 parcel is built and its boundary follows the entire line within 25 cm, including short returns. For c2936318CF5523F
@@ -154,6 +155,20 @@ def main():
             flags += b['f'][0][found] if found >= 0 else '0'
         b['r'], b['f'], b['was'] = [[round(float(c), 2) for p in ring for c in p]] + b['r'][1:], [flags] + b['f'][1:], was
         shapes[k] = rest
+    # Extend a clipped street front across discarded slivers. Keep its original
+    # facade key through `was`; only the party wall gains corners.
+    for b in old:
+        fix = corrections.get('extend_fronts', {}).get(b['id'])
+        if not fix or b.get('gone'):
+            continue
+        i, via = fix['edge'], fix['via']
+        r = b['r'][0]
+        if r[2*i:2*i+2] != fix['start'] or b['f'][0][i-1:i+1] != '02' or 'was' not in b:
+            raise ValueError(f"Changed street corner: {b['id']}")
+        r[2*i:2*i+2] = [v for p in via for v in p]
+        b['f'][0] = b['f'][0][:i] + '0' * (len(via) - 1) + b['f'][0][i:]
+        b['was'][i-1:i] = [[-1, 0, 0, 0] for _ in via]
+        b['was'][i+len(via)-1][1] = -round(LineString([via[-1], fix['start']]).length, 2)
     made = []
     for ref, info, shape in houses:
         ring = straight(list(shape.exterior.coords)[:-1])

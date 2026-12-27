@@ -1,6 +1,14 @@
 {
  "note": "corrections of the drawn plan where blocks were cut badly (scripts/plan_fixes.py applies the rings, bundle_fronts.py drops the fronts)",
- "rings": {
+  "extend_fronts": {
+    "815932699_0": {
+      "edge": 2,
+      "start": [0.84, 220.83],
+      "via": [[-5.44, 230.07], [-6.204, 229.615], [-0.45, 219.95]],
+      "note": "Rambla Nova beside Medol: the beige window bands and grey shop base continue to the party wall. The last bay reaches about 26 m above the pavement. Join the three discarded slivers to the main front; the hidden rear joint follows block 815932699_6."
+    }
+  },
+  "rings": {
   "2168": {
    "r": [
     [
@@ -60,7 +68,9 @@
  "cuts": {
   "274282042_0": [[[409.1,-110.5],[412,-110.5],[412,-102.8],[409.1,-103.84]]]
  },
- "gone": [
+  "gone": [
+    "r1288450_48",
+    "r1288450_1",
   "87138046",
   "253328390_0",
   "253328390_25",

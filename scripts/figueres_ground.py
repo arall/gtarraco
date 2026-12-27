@@ -5,6 +5,7 @@ of 7344463, 7344452, 7400156, 7344149, 7344137, 7396711, 7344424 and
 7344131 for the kerbs in shade and the parking strip east of Pau Casals.
 """
 import json
+import sys
 
 from shapely.geometry import LineString, Point, Polygon
 from shapely.ops import substring, unary_union
@@ -13,6 +14,17 @@ from ground_plan import Marks, Plan, Street, houses, polygons, rings
 
 
 F = Street((-700, -300), (-140, -123))
+CLARET = Street((-536.4, -248.6), (-710.3, -571.3))
+
+
+def surveyed_outline(name, fresh):
+    """Use --keep-outline on both scripts to retain previously surveyed house lines."""
+    if '--keep-outline' not in sys.argv:
+        return fresh
+    with open(f'public/city/{name}.json') as f:
+        return unary_union([Polygon(p[0], p[1:]) for p in json.load(f)['outline']])
+
+
 TOP = .12
 SECTIONS = [(5, -5, 2.1), (16, -4.1, 2.1), (50, -3.55, 2.15),
             (141, -3.4, 2.38), (193, -3.3, 2.43), (235, -3.25, 2.6),
@@ -110,7 +122,7 @@ def build():
         axis = Street(F.at(*a), F.at(*b))
         bounds.append(axis.rect(0, -half - 2, axis.len, half + 2))
         roads.append(axis.rect(-1, -half, axis.len + 2, half))
-        if b != (220, -18):
+        if b not in ((157, -14.5), (220, -18)):
             ends.append(axis.end(axis.len, 0, -1, 0, half + 2))
     for s, span in [(214.7, 17), (443.8, 12)]:
         bounds.append(F.rect(s - span - 2, -11, s + span + 2, 11))
@@ -119,6 +131,10 @@ def build():
     free = unary_union(bounds).difference(unary_union(neighbours).buffer(.001))
     free = free.difference(houses().buffer(-.7, join_style='mitre'))
     outline = unary_union([p for p in polygons(free) if p.area > 4])
+    if '--keep-outline' in sys.argv:
+        with open('public/city/figueres.json') as f:
+            previous = json.load(f)
+        outline = surveyed_outline('figueres', outline)
     carriageway = unary_union(roads)
     # The west kerb turns around the short chamfer at Reina Maria Cristina.
     # Keep both the junction flare and the through lane off the shop fronts.
@@ -132,6 +148,12 @@ def build():
     plan.lay('road', outline, 0, F)
     plan.lay('panot', walks, TOP, F)
     plan.edges(walks, road, 'lime', TOP, .21)
+
+    # The oblique crossing surveyed from Claret falls inside this junction.
+    crossing = Marks()
+    for i in range(13):
+        crossing.line('white', 15-i*.96, -8.7+i, 18-i*.96, -6.7+i, .48)
+    crossing.lay(plan, CLARET, road, ['white'])
 
     paint = Marks()
     for a, b, t in [(24, 152, -.6), (176, 195, -.4), (239, 329, -.3), (367, 430, -.05)]:
@@ -152,11 +174,30 @@ def build():
     paint.line('blue', 528, 2.3, 563, 2.3, .1, 1, .6)
     paint.lay(plan, F, road, ['white', 'yellow', 'blue'])
     plan.iron('drain', F, [(270, -2.88, .75, .32), (270, 2.31, .75, .32)], 0)
-    plan.write('public/city/figueres.json', F, ends, sunk=TOP,
+    # Lower the last metres of asphalt to Claret's 13 cm at the shared edge.
+    mouth = Street(F.at(171.5, 0), F.at(157, -14.5))
+    vale = [*mouth.at(mouth.len, -8.5), *mouth.at(mouth.len, 8.5), 4, 4, .01, .05]
+    plan.write('public/city/figueres.json', F, ends, sunk=TOP, vales=[vale],
                note='Estimated kerbs through deep shade, walk pattern and heights, corner radii and lane paint under cars. Existing paving retained at Imperial, Rovira and Rambla Vella.')
     with open('public/city/figueres.json') as f:
         data = json.load(f)
-    join_cristina(data)
+    if '--keep-outline' in sys.argv:
+        # The existing contour already has Cristina's cut and matched kerbs.
+        # Retain those and replace only the paint and asphalt at Claret.
+        mask = CLARET.shape(unary_union(crossing.paint['white']))
+        output = []
+        for a in previous['areas']:
+            shape = Polygon(a['p'][0], a['p'][1:]).buffer(0)
+            if a['k'] != 'road' or (shape & mask).area < .001:
+                output.append(a)
+                continue
+            output.extend(dict(a, p=rings(p)) for p in polygons(shape - mask))
+            output.extend(dict(a, k='white', p=rings(p)) for p in polygons(shape & mask))
+        previous['areas'] = output
+        previous.update(ends=ends, vales=[vale], clear=data['clear'])
+        data = previous
+    else:
+        join_cristina(data)
     with open('public/city/figueres.json', 'w') as f:
         json.dump(data, f, separators=(',', ':'))
 

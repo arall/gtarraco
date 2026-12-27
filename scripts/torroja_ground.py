@@ -5,6 +5,8 @@ The orthophoto at (390,-535) confirms the straight alongside the car park.
 Extensions: ICGC ortho at 15 cm, origins (140,-590) and (530,-490),
 checked against drives 0093, 1942 and 0798. Distances
 to the white line and both verges are interpolated between clear views.
+At the southern approach the 5 cm ortho (460,-340) shows paint bending
+towards (603.3,-271). Carry the last widths to that cut, before the fork.
 The stone wall itself and the ground behind it are outside the survey.
 """
 import numpy as np
@@ -82,6 +84,16 @@ east = extension(-1, [(605.6, -471), (607, -459), (606, -448), (602, -437),
                   (63, -4.3, -3.2, 3.2, 3.6), (101, -4.4, -3.2, 3.2, 3.7),
                   (120, -5.2, -3.2, 3.3, 4.9), (158, -5.1, -3.2, 5.1, 6.8),
                   (205, -5.3, -3.2, 5, 6.8), (229, -5.4, -3.2, 3.2, 4.9)])
+# Append separately so smoothing does not move the approach by Bach.
+_, edges, paint, cut = east
+tip = np.array([603.3, -271.])
+along = tip - cut[:2]
+along /= np.linalg.norm(along)
+across = np.array([-along[1], along[0]])
+edges = [np.vstack((edge, tip + across * width))
+         for edge, width in zip(edges, (-5.4, -3.2, 3.2, 4.9))]
+east = (Polygon(np.vstack((edges[0], edges[-1][::-1]))), edges,
+        LineString([*paint.coords, tip]), [*tip, *-along, 7.5])
 outline = unary_union([strip(back, toe), west[0], east[0]])
 assert outline.is_valid and outline.geom_type == 'Polygon'
 plan = Plan(outline)
@@ -135,4 +147,4 @@ for line, spot, count in [(west[2], (278, -557), 6), (east[2], (565, -347), 7)]:
         t = i - (count - 1) / 2
         plan.lay('white', crossing.rect(-1.6, t-.23, 1.6, t+.23), 0, crossing)
 plan.write('public/city/torroja.json', axis, ends,
-           note='ICGC 1942, 0093, 0798 and ortho. Interpolated widths beneath cars and trees; estimated 12 cm kerb. Tree pits and speed bumps omitted.')
+           note='ICGC 1942, 0093, 0798 and ortho. Interpolated widths beneath cars and trees; final 7.6 m widths carried forward; estimated 12 cm kerb. Tree pits and speed bumps omitted.')

@@ -2,6 +2,8 @@
 z=-680..-480. Panoramas 7393521, 7347438, 7367463, 7367659, 7342875,
 7367690, 7367707 and 7342898. Run python3 scripts/salut_ground.py.
 Each section gives x,z and the distances to the left and right edges.
+North dirt bend from the 5 cm ortho (140,-820 to 340,-620).
+Stop where the edges disappear in shadow; width there estimated.
 """
 import json
 
@@ -43,9 +45,10 @@ def survey(rows):
     return axes, unary_union(strips)
 
 
+turn, dirt = survey([(304.9, -668, 1.7, 1.8), (305.3, -664, 1.8, 1.9), west[0], west[1]])
 W, approach = survey(west)
 E, lane = survey(east)
-outline = approach.union(lane).difference(houses()).simplify(.01)
+outline = approach.union(dirt).union(lane).difference(houses()).simplify(.01)
 assert outline.is_valid and outline.geom_type == 'Polygon'
 for name in ('torroja', 'rovira', 'catalunya', 'augusta', 'nastic'):
     data = json.load(open(f'public/city/{name}.json'))
@@ -53,7 +56,7 @@ for name in ('torroja', 'rovira', 'catalunya', 'augusta', 'nastic'):
 
 plan = Plan(outline)
 plan.lay('road', outline, 0, W[0])
-plan.lay('earth', W[0].rect(0, -3, 31, 3), 0, W[0])
+plan.lay('earth', dirt.difference(W[0].rect(31, -4, 40, 4)), 0, W[0])
 rough = LineString([p[:2] for p in east[3:15]]).buffer(6, cap_style='flat')
 plan.lay('patch', rough, 0, E[3])
 for axis in W[6:]:
@@ -68,6 +71,6 @@ marks.lay(plan, E[-1], outline, ['yellow'])
 marks = Marks()
 marks.line('yellow', 2, -3, 26, -3, .11)
 marks.lay(plan, E[0], outline, ['yellow'])
-ends = [W[0].end(0, 0, 1, 0, 3), W[-1].end(W[-1].len, 0, -1, 0, 3)]
+ends = [turn[0].end(0, 0, 1, 0, 2), W[-1].end(W[-1].len, 0, -1, 0, 3)]
 plan.write('public/city/salut.json', W[0], ends, sunk=0,
-           note='Widths below trees and parked cars, extent of worn asphalt and paint under shadows estimated.')
+           note='North dirt bend in shadow, widths below trees and parked cars, extent of worn asphalt and paint under shadows estimated.')

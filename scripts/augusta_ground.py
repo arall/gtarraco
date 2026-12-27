@@ -30,7 +30,9 @@ sections = [(360, -10, -5.2, 5.2, 8.7), (400, -10, -5.3, 5.3, 9.4),
             (680, -12.8, -8.7, 2.4, 6), (716, -19.2, -15.1, -3.2, .5),
             (757, -23.6, -19.7, -8, -4.4), (780, -26.6, -22.9, -11.1, -7.5),
             (820, -34, -30.1, -18.2, -14.4), (870, -42.6, -38.8, -27, -23),
-            (920, -51.5, -47.7, -35.8, -32)]
+            (920, -51.5, -47.7, -35.8, -32),
+            # Last full section before x=1140; south pavement in shadow.
+            (927, -52.6, -48.1, -37, -33.2)]
 
 
 def edge(column):
@@ -110,10 +112,10 @@ avoid = unary_union([Polygon(r).buffer(0) for r in DUG] + [Polygon(p[0], p[1:]).
                      for name in ('rambla_vella', 'balco', 'casanova', 'torroja')
                      for p in json.load(open(f'public/city/{name}.json'))['outline']])
 assert outline.is_valid and outline.disjoint(avoid)
-ends = [A.end(112, 1, 1, 0, 11), A.end(920, -41.7, -1, 0, 11), A.end(281.8, -12, 0, 1, 8)]
+ends = [A.end(112, 1, 1, 0, 11), A.end(927, -42.9, -1, 0, 11), A.end(281.8, -12, 0, 1, 8)]
 ends.extend(A.end(s, t, 0, 1 if t < -10 else -1, half + 2) for s, t, half in mouths)
 dips = [[*A.at(s, t), *(A.n * sign), 2.6, 1.5, .02] for s, north, south in
         [(164.5, -4.88, 6.14), (270.7, -5, 5.6), (464, -6.1, 4.8),
          (635, -7.74, 3.84), (777, -22.5, -10.7)] for t, sign in [(north, -1), (south, 1)]]
 plan.write('public/city/augusta.json', A, ends, sunk=TOP, dips=dips,
-           note='ICGC 5 cm ortho. Kerbs beneath cars and tree cover, heights, tile types and worn paint in shadow estimated.')
+           note='ICGC 5 cm ortho. Kerbs beneath cars and tree cover, heights, tile types, worn paint and final south walk in shadow estimated.')

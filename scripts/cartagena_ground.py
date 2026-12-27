@@ -4,6 +4,9 @@ Axes below are also the rulers for ground_views.mosaic (slope=True).
 ICGC panoramas through s136 and s103 respectively; beyond them the ortho
 at 7.5 cm, especially the crossings at the alley and Reial. Estimated:
 kerb heights, corners and paint behind vehicles, tiles south of Santiyan.
+At s148-163 the house plan gives staggered openings (s149 and s156)
+and a closing wall at s163. The 5 cm ortho shows shadow across the T;
+the turn, kerbs and continuation of the tiles there are estimates.
 Run after prim_sud_ground.py. Omit its Apodaca south and Cartagena west ends
 when drawing the connected surveys.
 """
@@ -38,18 +41,24 @@ S = branch(A, 105.45, 0)      # Santiyan
 P = branch(A, 123.6, .05)     # alley to Nou de Sant Pau
 mouths = [(M, -14, 5.4), (M, 14, 5), (N, -14, 5.2), (N, 13, 5),
           (B, -16, 6.1), (B, 13, 6.1), (J, 13, 3.6), (S, -15, 5.2), (P, 10, 3.6)]
-ends = [C.end(148, 0, -1, 0, 6)]  # Apodaca continues into Reial.
-reach = [C.rect(-.12, -6, 148, 5), C.rect(50, 0, 105, 6.3), A.rect(-.12, -6.3, 165, 7.3)]
+ends = [C.end(155.5, 10, 0, -1, 8.5), C.end(159, -10, 0, 1, 5)]
+reach = [C.rect(-.12, -6, 165, 5), C.rect(50, 0, 105, 6.3), A.rect(-.12, -6.3, 165, 7.3),
+         C.rect(147, 0, 165, 10), C.rect(154, -10, 165, 0)]
 for street, length, half in mouths:
     reach.append(street.rect(0, -half, length, half))
     ends.append(street.end(length, 0, -np.sign(length), 0, half))
 reach = unary_union(reach).difference(sud)
 free = unary_union([p for p in polygons(reach.difference(built))
                     if any(p.contains(Point(*axis.at(20, 0))) for axis in (C, A))])
-outline = set_precision(free.buffer(.7, join_style='mitre').intersection(reach), .001)
+# Keep the surveyed south pavement edge at Misericordia where rounding
+# the updated house offsets would trim two thin strips of open ground.
+edge = Polygon([(-462.089, 440.774), (-453.033, 444.923), (-452.043, 442.709),
+                (-448.942, 435.972), (-435.851, 439.556), (-436, 436),
+                (-451, 432), (-454, 440), (-461, 439)])
+outline = set_precision(free.buffer(.7, join_style='mitre').union(edge).intersection(reach), .001)
 assert outline.is_valid and outline.intersection(sud).area < .01
 grid = np.fromfile('public/city/ground.bin', '<i2').reshape(476, 626)
-for axis, length in [(C, 148), (A, 165)]:
+for axis, length in [(C, 162), (A, 165)]:
     spine = axis.shape(LineString([(.1, 0), (length-.1, 0)]))
     assert outline.contains(spine)
     levels = [at(grid, *axis.at(s, 0)) / 100 for s in range(length)]
@@ -86,17 +95,19 @@ def check_joints():
 # offset towards the south side of Cartagena at both junctions.
 west = carriageway(C, [(-2, -2.55, 2.22), (0, -2.552, 2.221), (23, -2.8, 2.22),
                        (50, -2.6, 2.2), (64, -2.65, 2.24), (100, -2.38, 2.4),
-                       (110, -2.4, 2.43), (148, -2.32, 2.5)])
+                       (110, -2.4, 2.43), (148, -2.32, 2.5), (159, -2.32, 2.5)])
+turn = C.poly([(157.1, -11), (161, -11), (161, 0), (159, 11),
+               (154.8, 11), (157.1, 0)])
 south = carriageway(A, [(-2, -3.82, 3.98), (0, -3.819, 3.982), (39, -3.64, 4.1),
                         (51, -3.53, 4.15), (103, -3.36, 4.25), (165, -3.22, 4.38)])
-lanes = unary_union([west, south, M.rect(-16, -2, 16, 1.65), N.rect(-16, -1.85, 16, 1.95),
+lanes = unary_union([west, turn, south, M.rect(-16, -2, 16, 1.65), N.rect(-16, -1.85, 16, 1.95),
                      B.rect(-18, -3.65, 14, 3.45), S.rect(-17, -2.6, 0, 2.4)])
 lanes = lanes.buffer(.83, quad_segs=5).buffer(-.83, quad_segs=5)
 road = outline.intersection(set_precision(lanes, .001))
 side = outline.difference(road)
 plan.lay('road', outline, 0, A)
 plan.lay('panot', side, TOP, C)
-plan.lay('slab', side.intersection(C.rect(94, 2, 149, 7)), TOP, C)
+plan.lay('slab', side.intersection(C.rect(94, 2, 157, 10)), TOP, C)
 plan.lay('panot', side.intersection(A.rect(-1, -17, 166, 15)), TOP, A)
 plan.lay('slab', side.intersection(A.rect(49, 4, 165, 7)), TOP, A)
 for st, length in [(J, 13), (P, 10)]:

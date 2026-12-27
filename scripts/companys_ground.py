@@ -3,6 +3,9 @@
 Rambla Lluís Companys, ICGC 5 cm ortho in two strips along C. The ends
 at Imperial and Francesc Macià differ on the two carriageways. Mirror
 the existing fades and use their published kerb endpoints.
+At s 226 the paired house fronts lie 8 and 12 m off the approach axis.
+Stop at t -52 before the fronts open out. Carry the mouth width through
+the shadow; the bright edge on the right is about 5.3 m off axis.
 """
 import json
 
@@ -38,14 +41,18 @@ def build():
                      (161, 11.8), (318, 11.6), (332.3, 8.68), (335, 8.68),
                      (335, 18.65), (207, 18.1), (130, 17.7), (52, 17.4),
                      (18, 17.2), (-3, 15.64), (-6, 15.64)])]
-    # The five side streets end just past the visible crossings.
+    # Short side streets ending just past the visible crossings.
     for a, b, half in [((45, -16), (56, -30), 3.2), ((61, -16), (56, -30), 3),
                        ((58, 16), (52, 30), 3.3), ((160, -16), (160, -31), 4.1),
-                       ((204, 16), (204, 30), 4.2), ((226, -16), (226, -31), 5.2)]:
+                       ((204, 16), (204, 30), 4.2)]:
         axis = Street(C.at(*a), C.at(*b))
         bounds.append(axis.rect(0, -half - 2, axis.len, half + 2))
         roads.append(axis.rect(0, -half, axis.len + 3, half))
         ends.append(axis.end(axis.len, 0, -1, 0, half + 2))
+    approach = Street(C.at(226, 0), C.at(226, -52))
+    bounds.append(approach.rect(20, -8.8, 52, 12.9))
+    roads.append(approach.rect(16, -5.2, 55, 5.2))
+    ends.append(approach.end(52, 2.05, -1, 0, 10.85))
     free = unary_union(bounds).difference(done.buffer(.001)).difference(houses().buffer(-.7, join_style='mitre'))
     outline = unary_union([p for p in polygons(free) if p.area > 4])
     carriageway = unary_union(roads)
@@ -80,7 +87,7 @@ def build():
             paint.dots(s + offset, 11.6, s + offset, 17.3)
     paint.lay(plan, C, road, ['white'])
     plan.write('public/city/companys.json', C, ends, sunk=TOP, dips=dips,
-               note='Ortho only. Estimated paving units, kerb heights, bed limits beneath trees and road edges in shadow. Parking ramps represented at grade.')
+               note='Ortho and house outlines. Estimated paving units, kerb heights, bed limits beneath trees and road edges in shadow, including the 10.4 m approach at s 226. Parking ramps represented at grade.')
 
 
 if __name__ == '__main__':

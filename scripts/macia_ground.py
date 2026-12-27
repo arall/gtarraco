@@ -3,6 +3,8 @@
 ICGC 5 cm ortho, axis west from the east roundabout. Panoramas 7373490
 (island), 7378177/76 and 7373539/41 (two carriageways), 7378165 (grass
 and raised stone edging). End the survey at the western terrain boundary.
+Maliol: camera positions 7345012-15 and 7393370-71 follow s 102.8 to
+102.5 before the turn. Carry the estimated mouth widths to t 60.
 """
 import json
 
@@ -25,12 +27,12 @@ def build():
     promenade = M.rect(8, -10.1, 180, 11.6).buffer(-1.6).buffer(1.6)
     # The north walk flares out along the mouth of Macià Maliol i Bosch.
     roads = [centre.buffer(22.7, quad_segs=40), M.rect(-19, -19.2, 180, 20.25),
-             M.poly([(96, 19), (98.4, 22), (98.5, 37), (105, 37),
+             M.poly([(96, 19), (98.4, 22), (98.5, 63), (105, 63),
                      (105, 22), (107, 19)]), M.rect(120, -37, 130, -18)]
     bounds = [centre.buffer(26.5), M.rect(-14, -30.8, 180, 28.5),
-              M.rect(96, 24, 108, 34), M.rect(118, -34, 132, -24)]
+              M.rect(96, 24, 108, 60), M.rect(118, -34, 132, -24)]
     # The grid clips the west half of this mouth before its last section.
-    ends = [M.end(101.75, 34, 0, -1, 6.5), M.end(120.8, -34, 0, 1, 3.2)]
+    ends = [M.end(101.75, 60, 0, -1, 6.5), M.end(120.8, -34, 0, 1, 3.2)]
     # Short approaches: Companys, Vidal i Barraquer and República Argentina.
     for a, b, half in [((-30, -12), (-49, -14), 5), ((-30, 12), (-49, 13.5), 5),
                        ((-14, -18), (-9, -42), 6), ((-24, 16), (-23, 35), 4),
@@ -72,7 +74,7 @@ def build():
     paint.lay(plan, M, road, ['white', 'blue'])
     ends.append([west, M.a[1] + (west - M.a[0]) * M.d[1] / M.d[0], 1, 0, 42])
     plan.write('public/city/macia.json', M, ends, sunk=TOP, dips=dips,
-               note='Estimated slab pattern, kerb heights, gaps in grass under trees and paint behind vehicles. Short roundabout approaches simplified. Clipped at terrain grid x0.')
+               note='Estimated slab pattern, kerb heights, gaps in grass under trees and paint behind vehicles. Maliol widths extrapolated from the mouth to the bend. Short roundabout approaches simplified. Clipped at terrain grid x0.')
 
 
 if __name__ == '__main__':

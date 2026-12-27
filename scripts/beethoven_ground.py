@@ -3,6 +3,8 @@
 Run python scripts/beethoven_ground.py after mozart_ground.py and bach_ground.py. ICGC
 ortho-local (10 cm), resampled along A and B, and car panoramas along
 both streets. The entrance at Chopin leads into a private court.
+Vivaldi east mouth traced to s 39 in the local ortho; continue the
+9 m carriageway beneath parked cars and tree shade (estimated).
 """
 import json
 from pathlib import Path
@@ -50,7 +52,7 @@ last = strip(B, [(0, -4.45, 4.26), (35, -4.58, 4.02), (75, -4.84, 3.79),
                  (96, -5.05, 3.65), (107, -5.34, 3.7)])
 granados = Street((947.3, -407.9), (928.8, -398.5))
 vivaldi = Street((965, -370.8), (986.4, -381.6))
-branches = [(granados, 16, 3.6, 5.5), (vivaldi, 17, 4.5, 6.8)]
+branches = [(granados, 16, 3.6, 5.5), (vivaldi, 39, 4.5, 6.8)]
 reach = [mouth.rect(15, -9.5, 19, 9.5), A.rect(-16, -7, 263, 7.52),
          A.rect(261, -6.6, 277, 8.6), B.rect(-4, -6.06, 106, 6.35)]
 lanes = [first, main, turn, last]
@@ -72,10 +74,12 @@ rounded = lanes.buffer(1.23).buffer(-1.23)
 lanes = rounded.difference(mouth.rect(12, -9, 18, 9)).union(lanes)
 road = outline.intersection(set_precision(lanes, .001))
 side = outline.difference(road)
+assert road.buffer(.005).contains(LineString([vivaldi.at(0, 0), vivaldi.at(38.9, 0)]))
 plan = Plan(outline)
 plan.lay('road', outline, 0, A)
 plan.lay('panot', side, TOP, A)
 plan.lay('panot', side.intersection(B.rect(-7, -10, 106, 10)), TOP, B)
+plan.lay('panot', side.intersection(vivaldi.rect(8, -7, 40, 7)), TOP, vivaldi)
 plan.edges(side, road, 'lime', TOP, .23)
 dips = []
 
@@ -123,4 +127,4 @@ assert road.union(old).buffer(.005).contains(axis)
 print('checked', len(surveys), 'surveys;', round(outline.area, 1), 'm2;', round(axis.difference(old).length, 1), 'm')
 plan.write('public/city/beethoven.json', A, ends, beside=[old.intersection(outline.buffer(2))],
            sunk=0, grain=1, fine=.55, dips=dips,
-           note='ICGC orthophoto and car panoramas. Estimated kerb heights, tile units and parking paint under vehicles.')
+           note='ICGC orthophoto and car panoramas. Estimated kerb heights, tile units, parking paint and shaded Vivaldi kerbs.')

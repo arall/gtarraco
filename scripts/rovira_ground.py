@@ -3,6 +3,8 @@
 ICGC orto-local-rgb-vigents at 10 cm, 290 m squares centred on s=120
 of each axis. Panoramas 7350407 (lower road under bridge), 7393015,
 7396640 and 7396671. Keep the existing terrain of the lower road.
+North of A -18: local 5 cm ortho (-180,-980 to 20,-780). Kerbs inferred
+through parked cars; stop at -46 to keep both corners inside the terrain.
 """
 import json
 
@@ -38,9 +40,16 @@ space = unary_union([p for p in polygons(free) if p.intersects(walk)])
 outline = space.buffer(.65, join_style='mitre').intersection(reach).difference(done.buffer(.001))
 outline = outline.buffer(-.02).buffer(.02).simplify(.004)
 outline = outline.difference(done.buffer(.001, join_style='mitre'))
+# Join after simplification to keep the surveyed edges at the old end.
+outline = outline.union(A.rect(-46, -10, -17.95, 8).buffer(-.02).buffer(.02))
+# Keep the surveyed return at the recessed entrance near the Rambla.
+outline = outline.union(Polygon([(-405.834, -155.4), (-407.431, -156.073),
+                                 (-407.443, -156.065), (-408.194, -154.98),
+                                 (-408.194, -154.965), (-408.184, -154.954),
+                                 (-406.64, -154.306), (-405, -154)]))
 
 # Kerb offsets include the parking lanes. Flare the mouths at crossings.
-left = chain((A, [(-20,-4), (7,-4), (9,-6), (50,-6), (55,-5.7), (96,-5.5),
+left = chain((A, [(-48,-3.5), (-18,-4), (7,-4), (9,-6), (50,-6), (55,-5.7), (96,-5.5),
                   (100,-3.9), (135,-3.9), (143,-8), (153,-10), (164,-6.8), (193,-6.8)]),
              (B, [(3,-6.8), (21,-7), (25,-4), (36,-4), (40,-6.2), (103,-5.6),
                   (177,-4.1), (191,-4), (199,-8), (215,-8)]),
@@ -48,7 +57,7 @@ left = chain((A, [(-20,-4), (7,-4), (9,-6), (50,-6), (55,-5.7), (96,-5.5),
                   (120,-3.2), (176,-3.2), (189,-9.5), (208,-10)]),
              (D, [(4,-10), (19,-3), (96,-5), (105,-11.5), (131,-11.5),
                   (143,-6), (212,-7.2), (219,-9)]))
-right = chain((A, [(-20,4), (7,3.8), (57,2.4), (136,3), (146,11), (152,12),
+right = chain((A, [(-48,4.5), (-18,4), (7,3.8), (57,2.4), (136,3), (146,11), (152,12),
                    (159,11), (168,5.3), (193,4.7)]),
               (B, [(4,4.7), (20,5), (24,10.5), (43,10.5), (48,3.6), (78,4),
                    (83,6.6), (160,7.3), (191,8.5), (202,11), (215,11)]),
@@ -107,7 +116,7 @@ for axis, zebras in [(A, [(6.8, -4, 3.8)]), (B, []),
         m.arrow(96, -1.7, 0)
     m.lay(plan, axis, road, ['white'])
 
-ends = [A.end(-18,-1,1,0,9.1), B.end(33.5,10,0,-1,10.6),
+ends = [A.end(-46,-1,1,0,9.1), B.end(33.5,10,0,-1,10.6),
         C.end(105.5,-9,0,1,6), C.end(100.5,10,0,-1,8),
         C.end(199,-9,0,1,12), C.end(197,10,0,-1,14),
         D.end(118,-11,0,1,14), D.end(120,7.5,0,-1,14)]

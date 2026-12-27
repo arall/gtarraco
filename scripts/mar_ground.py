@@ -38,7 +38,21 @@ for s, drift, half, north, width in links:
     streets.append(st)
     reach.append(st.rect(north-32.6, -width, 34, width))
     lanes.append(st.rect(north-33.6, -half, 33.5, half))
-    ends.append(st.end(north-32.6, 0, 1, 0, width))
+    if s == -544.5:  # Jaume still fades; the four middle links meet Reial directly.
+        ends.append(st.end(north-32.6, 0, 1, 0, width))
+
+# Port: interpolate the missing 4.50 m between the two surveyed kerb pairs.
+port = Street(R.at(-87.65, 0), R.at(-87.82, 1))
+def bridge(a, b, c, d):
+    return Polygon([port.at(16, a), port.at(16, b),
+                    streets[-1].at(-12.59, d), streets[-1].at(-12.59, c)])
+
+reach.append(bridge(-5.3, 5.3, -5.3, 5.3))
+lanes.append(bridge(-2.8, 2.45, -2.55, 2.55))
+# Match the existing fade until the Reial side retires its Port end.
+with open('public/city/reial.json') as f:
+    if any(Point(e[:2]).distance(Point(port.at(16, 0))) < .01 for e in json.load(f)['ends']):
+        ends.append(port.end(16, 0, 1, 0, 5.3))
 neighbours = unary_union([survey(n) for n in ('carros', 'martell', 'reial', 'moll')])
 # Allow for millimetre rounding in the JSON at both existing seams.
 reach = unary_union(reach).difference(neighbours.buffer(.0015, join_style='mitre'))
@@ -54,6 +68,7 @@ mar = [(-618, 63.4, 67.7), (-605.7, 63.36, 67.75), (-568, 62.4, 67.45),
        (-230, 63.54, 69.39), (-150, 63.7, 69.68), (-61, 63.85, 69.85), (-60, 63.85, 69.85)]
 lanes.extend([strip(lleo), strip(mar)])
 road = outline.intersection(set_precision(unary_union(lanes).buffer(.64).buffer(-.64), .001))
+assert road.contains(LineString([port.at(16.01, 0), streets[-1].at(0, 0)]))
 side = outline.difference(road)
 plan.lay('road', outline, 0, R)
 plan.lay('panot', side, TOP, R)

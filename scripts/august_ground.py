@@ -38,7 +38,8 @@ outline = unary_union([p for p in polygons(outline) if p.intersects(walk) and p.
 garden = unary_union([terrace, way.difference(terrace)])
 outline = unary_union([outline, garden.buffer(.01)])
 plan = Plan(outline)
-ends = [X.end(8, 0, 1, 0, 9), X.end(47, 0, -1, 0, 9), C.end(8, 0, 1, 0, 14)]
+# casals_ground.py continues both mouths of C and clears the two seams.
+ends = [X.end(8, 0, 1, 0, 9), X.end(47, 0, -1, 0, 9)]
 
 # ---------------------------------------------------------------- pavements: the kerb line, then round behind the houses
 L2 = [(84, -.67), (88.6, -.67), (110, -.52), (135, -.46), (151.8, -.32), (156, -.32)]

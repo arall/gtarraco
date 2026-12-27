@@ -196,6 +196,12 @@ Meshes are split into tiles of 32 m, in three steps (`SEEN`, `REACH`, `RIM` in `
 A new small kind that is not worth a triangle from 40 m on belongs in `SMALL` of `ground_plan.py`. Keep the two lists `OVER` (there and in `paving.js`) the same.
 One picture of 20 cm a pixel tells the old ground where to stay away, whatever the number of stretches; `userData.clear(object, true)` is for the terrain itself.
 
+## Street extensions and shared ends
+
+Run Figueres before Claret, both with `--keep-outline` to preserve the surveyed house lines at their shared junction. Run August before Pau Casals. The northern continuation of Casals estimates the kerbs behind parked cars. Regenerating from newer house footprints may shift the outline under the buildings.
+
+The surveys now include the mouths of Maliol, Vivaldi and the side street at s=226 on Companys, Port up to Reial, Smith towards Nou de Sant Pau, Reial towards Comerç and Cartagena to its T junction. Near Rovira, Salut, Torroja and Via Augusta the surveys stop at the terrain or imagery limits. Kerb locations in shadow and widths at the ends are estimates; see the individual survey scripts.
+
 ## Another street
 1. `Axis(a, b)` in `ground_views.py`, then `mosaic`: where two roadways lie at different heights read each with its `row` of cameras; with a `lift` for pavements, with `slope=True` on a hill (it takes the fall from the camera of the car).
    The panoramas are turned by `TURN` (`views.py`); the Rambla was read before that was known, up to 10 cm off at 5 m.

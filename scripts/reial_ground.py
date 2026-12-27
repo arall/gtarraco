@@ -186,7 +186,15 @@ def extend():
     roads.append(R.poly([(109, 1.47), (109, -5.4), (106, -10), (106, -27),
                          (110, -27), (110, -20), (112, -15), (118, -19),
                          (133.4, -56), (140, -56), (124, -17), (119, -7), (114, -1)]))
-    new_ends.extend([R.end(108.5, -26, 0, 1, 4.6), R.end(138.5, -55, 0, 1, 7)])
+    # Comerc: 5 cm ortho -340_460, last facade ends at C 22.
+    # Estimate kerbs in railway shadow; keep the oblique cut at R t=-55.
+    C = Street((-230, 621), (-170, 541))
+    bounds.append(Polygon([R.at(132, -55), C.at(4, -7.6), C.at(22, -7.6),
+                           C.at(22, 4), C.at(8, 4), R.at(145, -55)]))
+    roads.append(Polygon([R.at(133.4, -56), C.at(8, -4.6), C.at(23, -4.4),
+                          C.at(23, 1.8), C.at(8, 1.4), R.at(140, -56), R.at(136, -54)]))
+    new_ends.extend([R.end(108.5, -26, 0, 1, 4.6), C.end(22, -1.8, -1, 0, 5.8)])
+    assert max(abs(np.diff([at(grid, *C.at(i, -1.5)) for i in range(23)]))) < 20
     limits = unary_union(bounds)
     walls = built.intersection(limits.buffer(3)).buffer(-.7)
     free = limits.difference(walls).difference(done.buffer(.001))
@@ -231,7 +239,7 @@ def extend():
     mask = unary_union([outline, added, cartagena.intersection(outline.buffer(2)),
                         *(g.intersection(added.buffer(5)) for g in neighbours.values())])
     data['clear'] = [rings(p) for p in polygons(cleared(mask.buffer(.02), data['ends']))]
-    data['note'] = 'ICGC ortho. Estimated paving, kerb heights and obscured paint; east bend ends along the railway fence.'
+    data['note'] = 'ICGC ortho. Estimated paving, kerb heights, obscured paint and kerb positions in railway shadow on Comerc.'
     written = footprint(extension)
     assert written.disjoint(done)
     for g in [outline, *neighbours.values()]:

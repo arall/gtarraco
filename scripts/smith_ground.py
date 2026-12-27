@@ -4,6 +4,8 @@ ICGC 7.5 cm ortho in axes A and B, checked against car mosaics at the
 port, Jaume I, Infants, Castanos and east of Castellarnau. Estimated:
 kerb heights, road edges in deep shade, tiles and paint behind vehicles.
 Only the frontage of Placa dels Infants is included.
+The east end turns north: zebra at B t=-9.5 in the ruled ortho,
+return kerb and pavement width against the end wall estimated in shade.
 """
 import json
 
@@ -18,7 +20,7 @@ from prim_sud_levels import at
 A = Street((-1042, 410), (-600, 528))
 B = Street((-600, 528), (-405.5, 605.3))
 TOP = .14
-start, finish = -18, 209
+start, finish = -18, 215.6
 
 # Each entry gives the axis, station, drift, signed length, road half
 # width and survey half width. Positive lengths go towards the sea.
@@ -32,8 +34,9 @@ branches = [
     (B, 37, -.04, -14, 1.8, 3.5),                            # Nou de Santa Tecla
     (B, 94.2, -.065, -14, 2.4, 5), (B, 94.2, -.065, 12, 2.4, 5),  # Misericordia
     (B, 164.5, -.11, -16, 4.8, 8), (B, 164.5, -.11, 12, 4.8, 8),  # Rebolledo
+    (B, 209.4, 0, -17, 3.45, 5.8),  # Nou de Sant Pau
 ]
-ends = [A.end(start, 0, 1, 0, 10), B.end(finish, -1, -1, 0, 10)]
+ends = [A.end(start, 0, 1, 0, 10)]
 reach = [A.rect(start, -9.7, 84, 9), A.rect(80, -8, 160, 8), A.rect(155, -6.4, 307, 7),
          A.rect(303, -7, 387, 6.4), A.rect(382, -14.8, A.len+2, 6),
          B.rect(-2, -15, 14, 6), B.rect(12, -9, 97, 3.5),
@@ -72,7 +75,8 @@ def crossing(st, s, length, left, right, count):
 
 def verify():
     grid = np.fromfile('public/city/ground.bin', '<i2').reshape(476, 626)
-    for st, sections, lo, hi in [(A, west, start+.2, A.len), (B, east, 0, finish-.2)]:
+    for st, sections, lo, hi in [(A, west, start+.2, A.len), (B, east, 0, 209.4),
+                                 (streets[-1], [(-17, -3.45, 3.45)], -16.8, 0)]:
         run = np.arange(lo, hi, .5)
         t = np.interp(run, [s for s, a, b in sections], [(a+b)/2 for s, a, b in sections])
         axis = [st.at(s, u) for s, u in zip(run, t)]
@@ -89,13 +93,13 @@ west = [(-20, -5.15, 5), (0, -6.1, 4.65), (45, -6.45, 3.75), (65, -5.4, 3.55),
         (389, -2.55, 2.85), (392, -7.95, 2.7), (458.5, -8.7, 2.25)]
 east = [(-1, -8.7, 2.25), (9, -9.25, 1.65), (11, -5.7, 1.42),
         (30, -5.95, .15), (43, -6.45, -.2), (86, -5.2, .26), (101, -4.65, 1.05),
-        (150, -2.65, 2.8), (160, -2.2, 3.05), (173, -6.1, 2.95), (211, -5.6, 4.43)]
+        (150, -2.65, 2.8), (160, -2.2, 3.05), (173, -6.1, 2.95), (212.85, -5.6, 4.43)]
 lanes.extend([carriageway(A, west), carriageway(B, east)])
 road = outline.intersection(set_precision(unary_union(lanes).buffer(.63).buffer(-.63), .001))
 side = outline.difference(road)
 plan.lay('road', outline, 0, A)
 plan.lay('panot', side, TOP, A)
-plan.lay('panot', side.intersection(B.rect(0, -19, 210, 17)), TOP, B)
+plan.lay('panot', side.intersection(B.rect(0, -19, finish+1, 17)), TOP, B)
 plan.lay('slab', side.intersection(A.rect(234, 4, 301, 7)), TOP, A)
 plan.lay('redtile', side.intersection(A.rect(243, -6.4, 274, -4)), TOP, A)
 plan.lay('gravel', side.intersection(A.rect(392, -13.6, 462, -9)), TOP, A)
@@ -116,7 +120,7 @@ for i, s, length, n in [(0, -13.7, 5, 12), (1, 12.6, 5, 12), (2, -13.9, 5.2, 8),
                         (6, -3.6, 2.8, 6), (7, 6.1, 4, 7), (8, -5.6, 3, 5),
                         (9, 4.9, 3, 5), (10, -7.2, 3.3, 5), (11, 3.1, 2.7, 5),
                         (12, -8, 3.6, 4), (13, -7.2, 3.2, 5), (14, 3, 3, 5),
-                        (15, -10.6, 4, 10)]:
+                        (15, -10.6, 4, 10), (17, -9.5, 5.3, 7)]:
     half = branches[i][4]
     crossing(streets[i], s, length, -half, half, n)
 
@@ -145,4 +149,5 @@ plan.iron('drain', A, [(154.52, -3.3, .29, .72), (391.81, -2.22, .82, .29)], 0)
 plan.iron('lid', A, [(179.45, 1.14, .3)], 0)
 plan.iron('cover', A, [(38, 5.69, .48), (163, -2.54, .56), (383.56, -3.59, .42)], TOP)
 verify()
-plan.write('public/city/smith.json', A, ends, sunk=.12, fine=.55, grain=1, dips=dips)
+plan.write('public/city/smith.json', A, ends, sunk=.12, fine=.55, grain=1, dips=dips,
+           note='Estimated kerb return and pavement width in shade at Nou de Sant Pau.')

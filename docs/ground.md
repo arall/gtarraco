@@ -4,6 +4,7 @@ Surveyed: the Rambla Nova (pilot), the upper town round the block of Carrer Majo
 `s` runs along the axis of a street, `t` to its right hand, metres.
 
 ## Files
+`scripts/garage_apron_ground.py` replaces the rounded kerb at the double garage on c2930451CF5523B with asphalt. The flared edges are estimated from the gate and the adjoining road.
 `scripts/hello_nails_ground.py` adds the narrow tiled strip outside Hello Nails. The estimated width is 1.05 m; the recessed entrances retain their grade.
 
 Register new standalone surveys in `src/pavings.json`. The game, parking fitter and street map use this list. Balcó, Ferrers and Prim have their own loaders.

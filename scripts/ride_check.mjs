@@ -21,7 +21,7 @@ try {
   await page.evaluateOnNewDocument(() => { window.WebSocket = class extends EventTarget { send() {} close() {} }; });
   const begin = Date.now();
   page.on('console', m => { if (m.type() === 'error' && /shader/i.test(m.text())) errors.add(m.text()); });
-  await page.goto(`http://localhost:${port}/?plaza&aa=${process.env.AA || 'taa'}&lod=${process.env.LOD || 'cpu'}#skip`);
+  await page.goto(`http://localhost:${port}/?bike&plaza&aa=${process.env.AA || 'taa'}&lod=${process.env.LOD || 'cpu'}#skip`);
   await page.waitForFunction('window.game', { timeout: 240000 });
   console.log(`starts in ${((Date.now() - begin) / 1000).toFixed(1)} s; load of the machine ${load()}`);
   console.log('GPU:', await page.evaluate(() => {

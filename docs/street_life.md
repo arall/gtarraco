@@ -81,6 +81,8 @@ number has that height, and between two such nodes people do not ask the ground 
 - The coal train is of the past: coal went by rail to the power station of Andorra (Teruel) until June 2019. It is kept as a memory of the port.
 - Station, read: plan (OpenStreetMap), roofs (orthophoto of the ICGC), street front (panoramas of the ICGC), platforms 68 cm over the rails (trenscat.com). Guessed: heights of the roofs, most of the inside of the hall, depth and tiles of the way under the tracks.
 
+**The people of the street now have real bodies:** `docs/humans.md`. `wardrobe.json` and `someone()` still say who is met and in what; the pieces of `scripts/people.mjs` are only used by `people.html`.
+
 ## Open
 - Trains: nobody gets on or off, one cannot ride along. The lifts of the station do not go. Intercity trains of long distance are missing: which of them still call here was not clear.
 - The road over the line at (914, 44) has no bridge: it dives into the cutting. Most of the port lies outside the map; its trains only turn round on the dead end by the yacht harbour.

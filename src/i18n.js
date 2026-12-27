@@ -4,10 +4,11 @@ const KEY = 'tarragona.language', NAMES = { ca: 'Català', es: 'Español', en: '
 
 const TEXTS = {
   ca: {
+    bank: 'Banc', missionDone: 'Missió completada', restored: 'energia al màxim', skip: 'Retorn: saltar · Espai: frase següent', leaveShop: 'Retorn: sortir', noMoney: 'No tens prou diners', paidCash: 'pagat en efectiu', paidCard: 'pagat amb targeta', goIn: 'E · Entra a {name}', getOff: 'E · Baixa per entrar a {name}', tribute: 'Homenatge a Eduard Boada (1942-2024). Diàlegs de ficció. Veu generada amb IA (ElevenLabs); no és la seva.',
     atlasHelp: 'Toca per anar-hi · Arrossega per moure · Roda o pessiga per fer zoom · Esc per sortir', centerMap: 'Centra', closeMap: 'Tanca',
     atlasBlocked: 'No hi pots anar. Tria un carrer proper.',
     language: 'Idioma', loading: 'Carregant…',
-    help: 'W/↑ pedalar · S/↓ frenar · A D girar\nMaj esprintar · C càmera · R tornar al carrer\nArrossega per mirar · M mapa · V so\nF volar o aterrar (Espai pujar, Ctrl baixar)\nE baixar o pujar a la bici o a un cotxe · B cridar la bici\nG veure a Street View · N anotar un error\nP rendiment · X vista de malla',
+    help: 'W A S D / fletxes: moure\'s · Maj córrer · C càmera · R tornar al carrer\nArrossega per mirar · M mapa · V so\nF volar o aterrar (Espai pujar, Ctrl baixar)\nB cridar la bici · E pujar o baixar de la bici o d\'un cotxe\nG veure a Street View · N anotar un error\nP rendiment · X vista de malla',
     sound: 'Volum: {value} %. Clica per canviar-lo. V: silenciar o activar el so.',
     cathedral: 'Catedral', amphitheatre: 'Amfiteatre', beach: 'Platja', high: 'm d\'alçada',
     terrain: 'PNOA, MDT i LiDAR', vehicles: 'Parc de vehicles', population: 'Població',
@@ -23,10 +24,11 @@ const TEXTS = {
     kind_ground: 'Terreny', kind_houses: 'Cases', kind_fronts: 'Façanes', kind_landmarks: 'Monuments', kind_trees: 'Arbres', kind_furniture: 'Mobiliari', kind_people: 'Vianants', kind_cars: 'Cotxes', kind_rail: 'Tren i estació', kind_player: 'Jugador',
   },
   es: {
+    bank: 'Banco', missionDone: 'Misión completada', restored: 'energía al máximo', skip: 'Intro: saltar · Espacio: frase siguiente', leaveShop: 'Intro: salir', noMoney: 'No tienes suficiente dinero', paidCash: 'pagado en efectivo', paidCard: 'pagado con tarjeta', goIn: 'E · Entrar en {name}', getOff: 'E · Baja para entrar en {name}', tribute: 'Homenaje a Eduard Boada (1942-2024). Diálogos de ficción. Voz generada con IA (ElevenLabs); no es la suya.',
     atlasHelp: 'Pulsa para viajar · Arrastra para mover · Rueda o pellizca para ampliar · Esc para salir', centerMap: 'Centrar', closeMap: 'Cerrar',
     atlasBlocked: 'No puedes llegar ahí. Elige una calle cercana.',
     language: 'Idioma', loading: 'Cargando…',
-    help: 'W/↑ pedalear · S/↓ frenar · A D girar\nMayús esprintar · C cámara · R volver a la calle\nArrastra para mirar · M mapa · V sonido\nF volar o aterrizar (Espacio subir, Ctrl bajar)\nE bajar o subir a la bici o a un coche · B llamar a la bici\nG ver en Street View · N anotar un error\nP rendimiento · X vista de malla',
+    help: 'W A S D / flechas: moverse · Mayús correr · C cámara · R volver a la calle\nArrastra para mirar · M mapa · V sonido\nF volar o aterrizar (Espacio subir, Ctrl bajar)\nB llamar a la bici · E subir o bajar de la bici o de un coche\nG ver en Street View · N anotar un error\nP rendimiento · X vista de malla',
     sound: 'Volumen: {value} %. Pulsa para cambiarlo. V: silenciar o activar el sonido.',
     cathedral: 'Catedral', amphitheatre: 'Anfiteatro', beach: 'Playa', high: 'm de altura',
     terrain: 'PNOA, MDT y LiDAR', vehicles: 'Parque de vehículos', population: 'Población',
@@ -42,10 +44,11 @@ const TEXTS = {
     kind_ground: 'Terreno', kind_houses: 'Casas', kind_fronts: 'Fachadas', kind_landmarks: 'Monumentos', kind_trees: 'Árboles', kind_furniture: 'Mobiliario', kind_people: 'Peatones', kind_cars: 'Coches', kind_rail: 'Tren y estación', kind_player: 'Jugador',
   },
   en: {
+    bank: 'Bank', missionDone: 'Mission complete', restored: 'energy full', skip: 'Enter: skip · Space: next line', leaveShop: 'Enter: leave', noMoney: 'Not enough money', paidCash: 'paid in cash', paidCard: 'paid by card', goIn: 'E · Enter {name}', getOff: 'E · Get off to enter {name}', tribute: 'A tribute to Eduard Boada (1942-2024). Fictional dialogue. AI-generated voice (ElevenLabs), not his own.',
     atlasHelp: 'Tap to travel · Drag to move · Scroll or pinch to zoom · Esc to exit', centerMap: 'Recenter', closeMap: 'Close',
     atlasBlocked: 'Cannot travel here. Choose a nearby street.',
     language: 'Language', loading: 'Loading…',
-    help: 'W/↑ pedal · S/↓ brake · A D steer\nShift sprint · C camera · R back to the street\nDrag to look around · M map · V sound\nF fly or land (Space up, Ctrl down)\nE get on or off the bike, or in or out of a car · B call the bike\nG open in Street View · N report a mistake\nP performance · X mesh view',
+    help: 'W A S D / arrows: move · Shift run · C camera · R back to the street\nDrag to look around · M map · V sound\nF fly or land (Space up, Ctrl down)\nB call the bike · E get on or off the bike, or in or out of a car\nG open in Street View · N report a mistake\nP performance · X mesh view',
     sound: 'Volume: {value}%. Click to change. V: mute or unmute.',
     cathedral: 'Cathedral', amphitheatre: 'Amphitheatre', beach: 'Beach', high: 'm high',
     terrain: 'PNOA, MDT and LiDAR', vehicles: 'Vehicle fleet', population: 'Population',

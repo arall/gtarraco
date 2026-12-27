@@ -1,0 +1,133 @@
+import * as THREE from 'three';
+import { SHADOW } from '../sight.js';
+import { Human } from './human.js';
+
+/**
+ * The crowd, all of it in one draw. A person is a head, hair, top, low, shoes and so on out of public/people/folk/ (scripts/folk.py); all pieces lie in one buffer, all
+ * pictures in two stacks, and what makes somebody himself (bones, dyes, girth) in two small textures. So a new shirt costs its few kilobytes once, and nothing a frame:
+ * the frame pays for how many people are near, not for how many ways there are to dress them.
+ * `Person` has the calls of `Walker`: dress, detail, move, sit, talk.
+ */
+const base = `${import.meta.env.BASE_URL}people/folk/`, BONES = 23, INKS = 8, MOST = 96, SLOTS = ['head', 'hair', 'hat', 'top', 'low', 'shoes', 'bag', 'eyes'];
+/** Up to how many metres each of the four versions is drawn. */
+const NEAR = [4.5, 13, 32];
+let stock = null;
+
+export async function loadFolk(renderer, { cloth = 512, skin = 1, copies = 1 } = {}) {
+  const bin = await fetch(`${base}pieces.bin`).then((r) => r.arrayBuffer()), [n, start] = new Uint32Array(bin, 0, 2), doc = JSON.parse(new TextDecoder().decode(new Uint8Array(bin, 8, n))); doc.pieces = Array.from({ length: copies }, (_, c) => structuredClone(doc.pieces).map((p) => ({ ...p, copy: c }))).flat();
+  let points = 0, corners = 0; for (const p of doc.pieces) for (const l of p.levels) if (l) { l.v = points; l.i = corners; points += l.points; corners += l.count; }
+  const make = (T, k) => new T(points * k), all = [make(Int16Array, 4), make(Int8Array, 4), make(Int16Array, 4), make(Uint16Array, 2), make(Uint8Array, 4), make(Uint8Array, 4), make(Uint8Array, 4)], index = new Uint32Array(corners);
+  for (const p of doc.pieces) for (const l of p.levels) if (l) { all.forEach((a, k) => { const w = a.length / points; a.set(new a.constructor(bin, start + l.at[k], l.points * w), l.v * w); }); const own = new Uint16Array(bin, start + l.at[7], l.count); for (let i = 0; i < l.count; i++) index[l.i + i] = own[i] + l.v; if (p.copy) for (let i = 0; i < l.points; i++) all[6][4 * (l.v + i)] += p.copy * doc.cloths; }
+  const g = new THREE.BufferGeometry(); [['position', 4, true], ['normal', 4, true], ['heavy', 4, true], ['uv', 2, true], ['joints', 4, false], ['shares', 4, true], ['kind', 4, false]].forEach(([name, k, unit], i) => g.setAttribute(name, new THREE.BufferAttribute(all[i], k, unit))); g.setIndex(new THREE.BufferAttribute(index, 1));
+  g.boundingSphere = new THREE.Sphere(new THREE.Vector3(), Infinity);
+  const picture = async (name, w, h) => { const im = await createImageBitmap(await (await fetch(`${base}${name}.webp`)).blob(), { colorSpaceConversion: 'none', premultiplyAlpha: 'none', resizeWidth: w, resizeHeight: h }), c = new OffscreenCanvas(w, h).getContext('2d', { willReadFrequently: true }); c.drawImage(im, 0, 0); im.close(); return c.getImageData(0, 0, w, h).data; };
+  // Cloths are light and dark alone, and where there are holes: two numbers a point. `copies` is for measuring what a larger wardrobe costs.
+  const heap = async (letter, count, w, h, two) => { const k = two ? 2 : 4, one = w * h * k, data = new Uint8Array(one * count * (two ? copies : 1)); await Promise.all(Array.from({ length: count }, async (_, i) => { let q = await picture(letter + i, w, h); if (two) { const r = new Uint8Array(one); for (let j = 0; j < w * h; j++) { r[2 * j] = q[4 * j]; r[2 * j + 1] = q[4 * j + 3]; } q = r; } for (let c = 0; c < (two ? copies : 1); c++) data.set(q, (i + c * count) * one); })); const t = new THREE.DataArrayTexture(data, w, h, count * (two ? copies : 1)); if (two) t.format = THREE.RGFormat; else t.colorSpace = THREE.SRGBColorSpace; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; t.needsUpdate = true; t.onUpdate = () => { t.image.data = null; t.onUpdate = null; }; return t; };
+  const [cloths, skins] = await Promise.all([heap('c', doc.cloths, cloth, cloth, true), heap('s', doc.tones.length, 1024 * skin, 512 * skin)]);
+  const table = (w, h) => { const t = new THREE.DataTexture(new Float32Array(w * h * 4), w, h, THREE.RGBAFormat, THREE.FloatType); t.needsUpdate = true; return t; };
+  stock = { doc, geometry: g, cloths, skins, bones: table(BONES * 3, MOST), inks: table(INKS, MOST), by: {}, free: Array.from({ length: MOST }, (_, i) => MOST - 1 - i), people: new Set(), kinds: {} };
+  for (const p of doc.pieces) ((stock.by[p.sex] ??= {})[p.slot] ??= []).push(p);
+  for (const [sex, { bones, joints }] of Object.entries(doc.skeletons)) stock.kinds[sex] = { meshes: [], bones: bones.map(([name, parent, at]) => ({ name, parent, at: new THREE.Vector3(...at) })), inverse: joints.map((j) => new THREE.Matrix4().makeTranslation(-j[0], -j[1], -j[2])) };
+  renderer?.initTexture(cloths); renderer?.initTexture(skins);
+  return stock;
+}
+
+const COMMON = `
+  uniform highp sampler2D bones, inks; attribute vec4 heavy, joints, shares, kind;
+  mat4 bone(float i, int who) { int x = int(i) * 3; vec4 a = texelFetch(bones, ivec2(x, who), 0), b = texelFetch(bones, ivec2(x + 1, who), 0), c = texelFetch(bones, ivec2(x + 2, who), 0); return transpose(mat4(a, b, c, vec4(0., 0., 0., 1.))); }`;
+const POSE = `int who = int(getIndirectIndex(gl_DrawID)) / ${SLOTS.length}; mat4 body = bone(joints.x, who) * shares.x + bone(joints.y, who) * shares.y + bone(joints.z, who) * shares.z + bone(joints.w, who) * shares.w;`;
+const PLACE = `vec4 build = texelFetch(inks, ivec2(${INKS - 1}, who), 0); vec3 transformed = (body * vec4(position * 2. + heavy.xyz * .5 * build.x, 1.)).xyz;`;
+
+/** The only material there is for people met in the street. */
+function dyed({ cloths, skins, bones, inks }) {
+  const m = new THREE.MeshStandardMaterial({ roughness: 0.85, side: THREE.DoubleSide }), own = { cloths: { value: cloths }, skins: { value: skins }, bones: { value: bones }, inks: { value: inks } };
+  m.onBeforeCompile = (s) => {
+    Object.assign(s.uniforms, own);
+    s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>\n${COMMON} varying vec2 vAt; flat varying ivec4 vKind; flat varying int vWho; varying vec3 vRest;`).replace('#include <batching_vertex>', `${POSE}`).replace('#include <beginnormal_vertex>', 'vec3 objectNormal = mat3(body) * normal;').replace('#include <begin_vertex>', `${PLACE} vAt = uv; vKind = ivec4(kind); vWho = who; vRest = position * 2.;`)
+      .replace('#include <defaultnormal_vertex>', 'vec3 transformedNormal = normalMatrix * objectNormal;').replace('#include <project_vertex>', 'vec4 mvPosition = modelViewMatrix * vec4(transformed, 1.); gl_Position = projectionMatrix * mvPosition;')
+      .replace('#include <worldpos_vertex>', '#if defined(USE_ENVMAP) || defined(DISTANCE) || defined(USE_SHADOWMAP) || defined(USE_TRANSMISSION) || NUM_SPOT_LIGHT_COORDS > 0\nvec4 worldPosition = modelMatrix * vec4(transformed, 1.);\n#endif');
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
+      precision highp sampler2DArray; uniform sampler2DArray cloths, skins; uniform highp sampler2D inks; varying vec2 vAt; flat varying ivec4 vKind; flat varying int vWho; varying vec3 vRest;
+      vec4 ink(int i) { return texelFetch(inks, ivec2(i, vWho), 0); }`)
+      .replace('#include <color_fragment>', `
+        vec4 how = ink(6); int zone = vKind.y; vec3 dye = vec3(1.); float fine = 1. - smoothstep(.004, .02, fwidth(vRest.y));
+        if (zone == 0) { diffuseColor = vec4(texture(skins, vec3(vAt, how.x)).rgb * ink(0).rgb, 1.); }
+        else {
+          vec4 c = texture(cloths, vec3(vAt, float(vKind.x))); c = vec4(vec3(pow(c.r, 2.2)), c.g);
+          bool hangs = zone == 1 || zone == 7; if (c.a < (hangs ? mix(.18, .42, fine) : .25)) discard;
+          if (zone == 6) diffuseColor.rgb = mix(vec3(.02, .009, .004), vec3(.62, .57, .52), smoothstep(.05, .5, c.r));
+          else {
+            float fold = c.r / .2159; int own = zone == 7 ? 1 : zone == 8 ? 5 : zone; dye = zone == 8 ? vec3(.012) : ink(own).rgb;
+            if (vKind.z > 100) fold = how.y > 1.5 ? 1. : 1. + (fold - 1.) * .25;
+            if (zone == 2) {
+              vec4 second = vec4(ink(5).a, how.z, how.w, 1.);
+              if (how.y > .5 && how.y < 1.5) dye = mix(dye, second.rgb, fine * smoothstep(.42, .5, abs(fract(vRest.y * 17.) - .5) * 2.) + .4 * (1. - fine));
+              if (how.y > 1.5) dye = mix(dye, second.rgb, vKind.z > 100 ? smoothstep(.15, .5, c.r) : fine * step(length(fract(vRest.xy * vec2(16., 16.) + vec2(0., .5 * mod(floor(vRest.x * 16.), 2.))) - .5), .22));
+            }
+            diffuseColor.rgb = dye * mix(1., clamp(fold, .25, 1.7), zone == 5 ? .5 : .85);
+          }
+        }`)
+      .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = zone == 0 ? .58 : zone == 6 ? .12 : zone == 8 ? .25 : zone == 1 ? .62 : zone == 4 ? .6 : .92;');
+  };
+  m.customProgramCacheKey = () => 'folk'; return m;
+}
+
+/** Only depth, for the shadows. */
+function shade({ bones, inks }) {
+  const m = new THREE.MeshDepthMaterial({ side: THREE.DoubleSide }); m.allowOverride = false;
+  m.onBeforeCompile = (s) => { Object.assign(s.uniforms, { bones: { value: bones }, inks: { value: inks } }); s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>\n${COMMON}`).replace('#include <batching_vertex>', POSE).replace('#include <begin_vertex>', PLACE).replace('#include <project_vertex>', 'vec4 mvPosition = modelViewMatrix * vec4(transformed, 1.); gl_Position = projectionMatrix * mvPosition;'); };
+  m.customProgramCacheKey = () => 'folk-shade'; return m;
+}
+
+/** All people as one mesh: three.js draws a list of ranges of the buffer in one call. One is for the eye, one, `sun`, for the shadows. */
+class Throng extends THREE.Mesh {
+  constructor(s, sun) {
+    super(s.geometry, sun ? shade(s) : dyed(s)); const n = MOST * SLOTS.length, w = Math.ceil(Math.sqrt(n)); this.isBatchedMesh = true; this.sun = sun; this.frustumCulled = false; this.receiveShadow = !sun; this.name = sun ? 'folk shade' : 'folk'; if (sun) this.layers.set(SHADOW);
+    this._multiDrawStarts = new Int32Array(n); this._multiDrawCounts = new Int32Array(n); this._multiDrawCount = 0; this._colorsTexture = null; this._indirectTexture = new THREE.DataTexture(new Uint32Array(w * w), w, w, THREE.RedIntegerFormat, THREE.UnsignedIntType); this._matricesTexture = new THREE.DataTexture(new Float32Array(16), 2, 2, THREE.RGBAFormat, THREE.FloatType); this._matricesTexture.needsUpdate = true;
+    this.lens = new THREE.Frustum(); this.ball = new THREE.Sphere(new THREE.Vector3(), 1.25); this.view = new THREE.Matrix4(); this.stats = { people: 0, pieces: 0, triangles: 0 };
+  }
+  /** Who is drawn, and how finely. The sun gets the coarser versions. */
+  onBeforeRender(renderer, scene, camera) {
+    const { sun } = this, ids = this._indirectTexture.image.data; this.lens.setFromProjectionMatrix(this.view.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse)); let n = 0, people = 0, triangles = 0;
+    for (const p of stock.people) {
+      if (!p.group.visible || (sun && !p.casts)) continue; this.ball.center.copy(p.group.position).y += 0.9; if (!this.lens.intersectsSphere(this.ball)) continue; people++; const level = sun ? Math.max(2, p.level) : p.level;
+      for (const [slot, piece] of p.wears) { const l = piece.levels[level]; if (!l || (sun && slot === 7)) continue; this._multiDrawStarts[n] = l.i * 4; this._multiDrawCounts[n] = l.count; ids[n++] = p.seat * SLOTS.length + slot; triangles += l.count / 3; }
+    }
+    this._multiDrawCount = n; this._indirectTexture.needsUpdate = true; this.stats = { people, pieces: n, triangles };
+  }
+}
+/** The two meshes of the crowd, in a group. */
+export function throng() { if (!stock.throng) { const g = stock.throng = new THREE.Group(), [eye, sun] = [new Throng(stock), new Throng(stock, true)]; g.name = 'folk'; g.add(eye, sun); g.userData = { eye, sun }; eye.layers.enable = function (c) { if (c !== SHADOW) THREE.Layers.prototype.enable.call(this, c); }; } return stock.throng; }
+
+const C = new THREE.Color(), lin = (v) => C.set(v).toArray(), P = new THREE.Matrix4(), HAIR = { fringe: ['fringe', 'short'], tail: ['tail'], long: ['long'], short: ['short'] }, near = (list, dice) => list[Math.min(list.length - 1, Math.floor(dice * list.length))];
+
+export class Person extends Human {
+  constructor(look) { super(stock.kinds[look.sex], look); this.folkSkeleton = this.skeleton; this.level = 1; this.casts = true; this.wears = []; this.seat = stock.free.pop() ?? -1; if (this.seat >= 0) stock.people.add(this); this.dress(look); }
+
+  dress(look) {
+    if (this.seat < 0) return; const kind = stock.kinds[look.sex]; this.look = { ...look, old: Math.min(1, Math.max(0, ((look.age || 30) - 60) / 25)) }; this.time = (look.rhythm || 0) * 24; this.hip = undefined; this.pace = 0;
+    kind.bones.forEach(({ name, at }) => this.bones[name].position.copy(at)); this.skeleton.boneInverses = kind.inverse; this.measure(kind);
+    // Chance from the look itself: the same look is always the same person.
+    let seed = Math.round((look.rhythm || 0.37) * 1e6 + (look.pace || 1) * 1e5) | 0; const dice = () => { seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    const rack = stock.by[look.sex], pick = (slot, ...as) => { for (const a of as) { const l = rack[slot].filter((p) => p.as === a); if (l.length) return near(l, dice()); } return near(rack[slot], dice()); }, wears = this.wears = [], put = (slot, piece) => piece && wears.push([SLOTS.indexOf(slot), piece]);
+    const skin = lin(look.skin ?? 0xd3a07d), bright = skin[0] * 0.3 + skin[1] * 0.6 + skin[2] * 0.1, race = bright < 0.16 ? 'dark' : dice() < 0.03 ? 'asian' : null, heads = rack.head.filter((h) => (race ? h.as === race : !['dark', 'asian'].includes(h.as))).map((h) => [Math.abs(18 + (h.age - 0.45) * 130 - (look.age || 30)) + dice() * 14, h]).sort((a, b) => a[0] - b[0]), head = race ? heads[0][1] : heads[Math.floor(dice() * 2)][1]; put('head', head);
+    const cap = look.hair === 'cap' || look.hat; this.hatted = cap; if (cap) put('hat', look.hair === 'cap' ? pick('hat', 'cap') : pick('hat', 'hat', 'flat')); if (!['bald', 'cap'].includes(look.hair) && !(cap && look.sex === 'man')) put('hair', pick('hair', ...(look.sex === 'woman' ? HAIR[look.hair] || ['long'] : dice() < 0.06 ? ['curly'] : ['short'])));
+    const dress = look.dress && rack.top.some((p) => p.whole); if (dress) put('top', pick('top', look.low === 'maxi' ? 'dress_maxi' : 'dress_skirt')); else { put('top', pick('top', look.age > 45 && look.top === 'shirt' && dice() < 0.12 ? 'jacket' : look.top, 'tee')); put('low', pick('low', look.low, 'trousers')); }
+    put('shoes', pick('shoes', look.sandals ? 'sandals' : look.low === 'trousers' && dice() < 0.5 ? 'leather' : 'shoes', 'shoes')); if (look.bag) put('bag', pick('bag', look.bag)); if (look.shades || (look.age > 45 && dice() < 0.45)) put('eyes', pick('eyes', look.shades ? 'shades' : 'glasses'));
+    const tone = stock.doc.tones[head.skin], T = lin(`rgb(${tone})`), k = race === 'asian' ? 0 : 0.75, D = stock.inks.image.data, at = this.seat * INKS * 4, set = (i, rgb, a = 1) => D.set([...rgb, a], at + i * 4), second = lin(look.second ?? 0xffffff);
+    set(0, skin.map((v, i) => 1 + (Math.min(1.5, Math.max(0.55, v * 1.12 / T[i])) - 1) * k)); set(1, lin(look.hairs ?? 0x2e2018)); set(2, lin(look.tops ?? 0xeeeeee)); set(3, lin(look.dress ? look.tops : look.lows ?? 0x23293a)); set(4, lin(look.shoes ?? 0x1d1d1f)); set(5, lin(look.bags || look.shoes || 0x6b4329), second[0]);
+    set(6, [head.skin, look.pattern === 'stripes' ? 1 : look.pattern === 'print' ? 2 : 0, second[1]], second[2]); set(7, [Math.max(-0.12, Math.min(1, ((look.wide || 1) - 0.98) * 2.6 + (look.build || 0) * 0.5)), 0, 0], 0); stock.inks.needsUpdate = true;
+    this.root.scale.setScalar(look.scale || 1); this.meshes = [];
+  }
+
+  /** Which version is drawn, and whether it throws a shadow. */
+  detail(far, shadow, d = far ? 40 : 10) { const l = NEAR.findIndex((m) => d < m * (this.level > NEAR.indexOf(m) ? 0.92 : 1)); this.level = l < 0 ? 3 : l; this.casts = shadow; }
+
+  /** After all have moved: bones into the texture. The group and its bones must know where they are. */
+  static write() {
+    const D = stock.bones.image.data; let any = false;
+    for (const p of stock.people) { if (!p.group.visible) continue; any = true; const o = p.seat * BONES * 12; p.skeleton.bones.forEach((b, i) => { const m = P.multiplyMatrices(b.matrixWorld, p.skeleton.boneInverses[i]).elements, q = o + i * 12; D[q] = m[0]; D[q + 1] = m[4]; D[q + 2] = m[8]; D[q + 3] = m[12]; D[q + 4] = m[1]; D[q + 5] = m[5]; D[q + 6] = m[9]; D[q + 7] = m[13]; D[q + 8] = m[2]; D[q + 9] = m[6]; D[q + 10] = m[10]; D[q + 11] = m[14]; }); }
+    if (any) stock.bones.needsUpdate = true;
+  }
+}
+export const folkStats = () => ({ eye: stock.throng?.userData.eye.stats, sun: stock.throng?.userData.sun.stats, known: stock.doc.pieces.length });

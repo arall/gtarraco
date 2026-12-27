@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { chance } from './cars.js';
-import { Walker, someone } from './walker.js';
+import { someone } from './walker.js';
+import { Person as Walker } from './folk.js';
 
 const MOST = 40, REACH = 85, NEAR = 16, SHADOWS = 32, PER = 75;   // people at once, metres they are kept, drawn finely, throw shadows; busy metres for one of them
 const SITTING = 14, CHAIRS = 0.22, BENCHES = 0.2;   // people who sit, at most; share of the seats that are taken (guessed)
@@ -109,7 +110,7 @@ export class Crowd {
     const movers = [player, ...(this.traffic?.movers() || [])];
     for (const z of this.marked) z.on = z.wait = 0;
     this.marked.clear();
-    for (const { seat, walker, way, x, z } of this.sitting) if (seat) { const d = Math.hypot(x - camera.position.x, z - camera.position.z); walker.detail(d > NEAR, d < SHADOWS); walker.sit(seat.high, way, dt); }
+    for (const { seat, walker, way, x, z } of this.sitting) if (seat) { const d = Math.hypot(x - camera.position.x, z - camera.position.z); walker.detail(d > NEAR, d < SHADOWS, d); walker.sit(seat.high, way, dt); }
     for (const o of this.all) {
       if (!o.walker.group.visible) continue;
       const [ax, az] = this.nodes[o.from], [bx, bz] = this.nodes[o.to], l = o.e.l, dx = (bx - ax) / l, dz = (bz - az) / l, along = (o.x - ax) * dx + (o.z - az) * dz;
@@ -154,9 +155,10 @@ export class Crowd {
       if ((o.stuck = o.v > 0.2 && step < o.v * dt * 0.35 ? o.stuck + dt : Math.max(0, o.stuck - dt)) > 1.2) { [o.from, o.to] = [o.to, o.from]; o.side = -o.side; o.stuck = 0; if ((o.tries = (o.tries || 0) + 1) > 3) { o.tries = 0; o.x = 1e6; this.part(o); continue; } o.plan = o.zone = null; }
       const [ya, yb] = [this.nodes[o.from][2], this.nodes[o.to][2]], t = Math.min(1, Math.max(0, along / l)); o.y += ((o.e.high ? ya + (yb - ya) * t : this.ground.top(o.x, o.z)) - o.y) * Math.min(1, dt * 14);
       const far = Math.hypot(o.x - camera.position.x, o.z - camera.position.z), w = o.walker;
-      w.group.position.set(o.x, o.y, o.z); w.group.rotation.y = o.yaw; w.detail(far > NEAR, far < SHADOWS); w.move(step > 1e-5 ? o.v : 0, dt); if (o.mate && o.v < 0.3) w.talk(o.says);
+      w.group.position.set(o.x, o.y, o.z); w.group.rotation.y = o.yaw; w.detail(far > NEAR, far < SHADOWS, far); w.move(step > 1e-5 ? o.v : 0, dt); if (o.mate && o.v < 0.3) w.talk(o.says);
     }
     this.group.updateMatrixWorld(true);
+    Walker.write();
   }
 }
 

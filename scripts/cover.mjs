@@ -13,7 +13,7 @@ try {
   await page.setViewport({ width: 1980, height: 900 });
   // Without frames the flight does not begin.
   await page.evaluateOnNewDocument(() => { window.requestAnimationFrame = () => 0; });
-  await page.goto(process.env.URL || 'http://localhost:5199/?notraffic');
+  await page.goto(process.env.URL || 'http://localhost:5199/?bike&notraffic');
   await page.waitForSelector('#loading.gone', { timeout: 240000 });
   await new Promise((done) => setTimeout(done, 12000));
   const url = await page.evaluate(() => { game.finisher.render(true); return game.renderer.domElement.toDataURL('image/png'); });

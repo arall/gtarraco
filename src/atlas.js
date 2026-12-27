@@ -66,7 +66,7 @@ function plan(city, ground) {
   return sheet;
 }
 
-export function atlas(city, ground, me, keys, teleport) {
+export function atlas(city, ground, me, keys, teleport, play) {
   const $ = s => document.querySelector(s), mini = $('#map'), dialog = $('#atlas'), canvas = $('#atlas canvas');
   const sheet = plan(city,ground), {x0,z0} = city.grid;
   let x, z, zoom;
@@ -108,6 +108,7 @@ export function atlas(city, ground, me, keys, teleport) {
         seen.add(s.n); label(s.n,(a-x)*scale,(b-z)*scale,'#506066',11);
       }
     }
+    play.paint(c, (a,b) => [((a-cx)*cos-(b-cz)*sin)*scale, ((b-cz)*cos+(a-cx)*sin)*scale], full, scale, w, h);
     c.translate(px,py); if (full) c.rotate(-me.yaw);
     c.fillStyle = '#1261d6'; c.beginPath(); c.moveTo(0,-12); c.lineTo(9,10); c.lineTo(0,6); c.lineTo(-9,10); c.closePath(); c.stroke(); c.fill();
   }

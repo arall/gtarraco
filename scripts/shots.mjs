@@ -34,7 +34,7 @@ const town = async () => {
     page.on('pageerror', (e) => console.log('error', e.message.slice(0, 300)));
     await page.evaluateOnNewDocument(() => { window.WebSocket = class extends EventTarget { send() {} close() {} }; });
     await page.setViewport({ width: 1280, height: 800 });
-    const params = new URLSearchParams('plaza');
+    const params = new URLSearchParams('bike&plaza');
     if (process.env.AT) params.set('at', process.env.AT);
     if (process.env.RADIUS) params.set('r', process.env.RADIUS);
     if (process.env.MAP_ONLY === '1') params.set('maponly', '1');

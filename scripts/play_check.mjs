@@ -10,7 +10,7 @@ try {
   page.on('console', (m) => { if (m.type() === 'error') console.log(m.text().slice(0, 600)); });
   const hold = async (keys, s) => { for (const k of keys) await page.keyboard.down(k); await wait(s); for (const k of keys) await page.keyboard.up(k); };
   await page.setViewport({ width: 1280, height: 720 });
-  await page.goto(`http://localhost:${process.env.PORT || 5199}/?plaza#skip`);
+  await page.goto(`http://localhost:${process.env.PORT || 5199}/?bike&plaza#skip`);
   await page.waitForFunction('window.game', { timeout: 300000 }); await wait(4);
   let r = await me(); await hold(['KeyW'], 2.5); let q = await me(); check('rides', Math.hypot(r.x - q.x, r.z - q.z) > 2, `${Math.hypot(r.x - q.x, r.z - q.z).toFixed(1)} m`); await shot('0_bike');
   await page.keyboard.press('KeyF'); await wait(3); check('flies', await page.evaluate(() => game.fly.on && game.fly.y - game.me.y > 5)); await page.keyboard.press('KeyF'); await wait(1); check('lands', await page.evaluate(() => !game.fly.on));

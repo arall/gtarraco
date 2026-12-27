@@ -1,4 +1,4 @@
-import { cyclist, painted } from './cyclist.js';
+import { painted } from './cyclist.js';
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
@@ -142,7 +142,6 @@ export class Bike {
       platform.position.set(.14*s,.17*s,0); this.crank.add(platform); return platform;
     });
     this.lean.add(this.crank);
-    cyclist(this);
   }
 
   wheel(black, steel) {
@@ -162,18 +161,6 @@ export class Bike {
     return g;
   }
 
-  stretch(m, a, b) {
-    const d = b.clone().sub(a), l = d.length();
-    m.position.copy(a); m.scale.set(1, l, 1); m.quaternion.setFromUnitVectors(UP, d.divideScalar(l));
-  }
-
-  joint(a, b, l1, l2, bend) {
-    const d = b.clone().sub(a), l = Math.min(d.length(), l1 + l2 - 0.001), k = (l1 * l1 - l2 * l2 + l * l) / (2 * l);
-    d.normalize();
-    const side = bend.clone().addScaledVector(d, -bend.dot(d)).normalize();
-    return a.clone().addScaledVector(d, k).addScaledVector(side, Math.sqrt(Math.max(0, l1 * l1 - k * k)));
-  }
-
   pose(rolled, pedal, steer, lean) {
     this.rear.rotation.x = this.front.rotation.x = -rolled / WHEEL;
     this.crank.rotation.x = -pedal;
@@ -181,31 +168,5 @@ export class Bike {
     this.bar.rotation.y = steer;
     this.lean.rotation.z = lean;
     this.lean.updateMatrixWorld(true);
-    const back = this.lean.matrixWorld.clone().invert();
-    for (const { s, thigh, shin, foot, arm, fore } of this.limbs) {
-      const a = -pedal + (s > 0 ? 0 : Math.PI);
-      const ankle = V(0.13 * s, 0.3 + Math.cos(a) * 0.17 + 0.102, 0.16 + Math.sin(a) * 0.17), hip = V(0.09 * s, 1.092, 0.28);
-      const knee = this.joint(hip, ankle, 0.455, 0.455, V(0.05 * s, 0.3, -1));
-      this.stretch(thigh, hip, knee); this.stretch(shin, knee, ankle);
-      foot.position.copy(ankle);
-      const grip = this.bar.localToWorld(V(0.251 * s, 0.434, 0.105)).applyMatrix4(back), shoulder = V(0.177 * s, 1.493, 0.12);
-      const elbow = this.joint(shoulder, grip, 0.31, 0.295, V(.47*s, -0.9, 0.3));
-      this.stretch(arm, shoulder, elbow); this.stretch(fore, elbow, grip);
-
-    }
-  }
-
-  /** Is anybody on it? */
-  rider(on) {
-    this.mounted = on;
-    this.body.visible = on && !this.first;
-    for (const { s, ...l } of this.limbs) for (const m of Object.values(l)) m.visible = on && (m !== l.arm || !this.first);
-  }
-
-  /** From the saddle you see your arms and legs, not your own head. */
-  firstPerson(on) {
-    this.first = on;
-    this.body.visible = !on && this.mounted !== false;
-    for (const l of this.limbs) l.arm.visible = this.body.visible;
   }
 }

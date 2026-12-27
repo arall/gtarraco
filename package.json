@@ -8,7 +8,8 @@
     "fronts": "python3 scripts/bundle_fronts.py && python3 scripts/street_map.py",
     "predev": "npm run fronts",
     "dev": "vite --port 5199 --strictPort",
-    "build": "npm run fronts && vite build --mode open",
+    "missions": "python3 scripts/check_missions.py",
+    "build": "npm run missions && npm run fronts && vite build --mode open",
     "build:tiles": "npm run fronts && VITE_PACKED=1 vite build --mode open && node scripts/bake_fronts.mjs",
     "prepare": "git config core.hooksPath .githooks || exit 0",
     "preview": "vite preview"

@@ -29,6 +29,29 @@ export function makeSite(city, ground, blocks) {
   crossings.set(blocks, paths);
   const group = new THREE.Group(), parts = [];
   group.name = 'Miracle';
+  function paint(g, tone) {
+    const colors = new THREE.BufferAttribute(new Float32Array(g.attributes.position.count * 3), 3);
+    const c = new THREE.Color(tone);
+    for (let i = 0; i < colors.count; i++) colors.setXYZ(i, c.r, c.g, c.b);
+    g.setAttribute('color', colors);
+    parts.push(g);
+  }
+  // Two seats on the widening east of the second stair (ICGC 5 cm).
+  for (const [x, z, yaw, tone] of [[312.2, 332.2, 0.46, 0xe4e1d9], [336.7, 323.8, 0.37, 0x998977]]) {
+    const y = ground.at(x, z), c = Math.cos(yaw), s = Math.sin(yaw);
+    const point = u => [x + u * c, z - u * s];
+    function box(u, h, d, w, height, depth, color) {
+      paint(new THREE.BoxGeometry(w, height, depth).translate(u, h, d).rotateY(yaw).translate(x, y, z), color);
+    }
+    for (const u of [-0.65, 0.65]) {
+      const base = ground.at(...point(u)) - y - 0.08;
+      box(u, (base + 0.42) / 2, 0, 0.12, 0.42 - base, 0.44, 0x53575a);
+      box(u, 0.61, -0.24, 0.06, 0.47, 0.06, 0x53575a);
+    }
+    box(0, 0.44, 0.03, 1.85, 0.08, 0.5, tone);
+    box(0, 0.73, -0.18, 1.85, 0.29, 0.07, tone);
+    blocks.add(point(-0.92), point(0.92), y + 0.88);
+  }
   function flight(x, z, endX, endZ, level, width) {
     const length = Math.hypot(endX - x, endZ - z);
     const yaw = Math.atan2(z - endZ, endX - x);
@@ -42,11 +65,7 @@ export function makeSite(city, ground, blocks) {
       const g = new THREE.BoxGeometry(Math.hypot(b - a, k - h), depth, span);
       g.rotateZ(Math.atan2(k - h, b - a)).translate((a + b) / 2, (h + k) / 2, offset);
       g.rotateY(yaw).translate(x, 0, z);
-      const colors = new THREE.BufferAttribute(new Float32Array(g.attributes.position.count * 3), 3);
-      const c = new THREE.Color(tone);
-      for (let i = 0; i < colors.count; i++) colors.setXYZ(i, c.r, c.g, c.b);
-      g.setAttribute('color', colors);
-      parts.push(g);
+      paint(g, tone);
     }
     const tread = (a, b, y) => {
       beam(a, y - 0.17, b, y - 0.17, 0, 0.34, width, 0xaba9a1);

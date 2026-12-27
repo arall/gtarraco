@@ -71,6 +71,33 @@ export function makeSite(city, ground) {
     }
     add(new THREE.SphereGeometry(.19,8,6),stone,x,h+2.65,z);
   }
+  // Avinguda de Roma: stations along the boundary, positive depth into the park.
+  const yaw = .192, c = Math.cos(yaw), s = Math.sin(yaw);
+  function edge(u,v) {
+    const x = -9.6+c*u+s*v, z = -44.7-s*u+c*v;
+    const y = ground.at(site.position.x+x,site.position.z+z)-site.position.y;
+    const p = new THREE.Vector3(x,y,z).applyAxisAngle(new THREE.Vector3(0,1,0),-site.rotation.y);
+    return (h,w,l,d,tint) => box(p.x,y+h,p.z,w,l,d,tint,yaw-site.rotation.y);
+  }
+  for (const side of [-1,1]) {
+    const pier = edge(side*2,0);
+    pier(1,.55,2.3,.55,stone);
+    pier(2.2,.68,.14,.68,trim);
+    for (let i=0;i<16;i++) {
+      const panel = edge(side*(2.25+i+.5),0);
+      panel(.63,1,1.56,.34,stone);
+      panel(1.46,1,.1,.42,trim);
+    }
+    // Open leaves parallel to the passage.
+    for (let i=0;i<=10;i++) edge(side*1.78,.08+i*.16)(.96,.045,1.75,.045,iron);
+    for (const h of [.22,1.69]) edge(side*1.78,.88)(h,.07,.08,1.7,iron);
+  }
+  // Nine two-sided cycle stands on the street side.
+  for (let i=-4;i<=4;i++) {
+    const u = 13.55+i*.9;
+    for (const v of [-6.2,-5.4]) edge(u,v)(.36,.055,.88,.055,iron);
+    edge(u,-5.8)(.8,.055,.055,.85,iron);
+  }
   const mesh = new THREE.Mesh(mergeGeometries(parts),new THREE.MeshLambertMaterial({vertexColors:true}));
   mesh.castShadow = mesh.receiveShadow = true;
   site.add(mesh);

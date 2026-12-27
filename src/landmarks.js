@@ -13,8 +13,13 @@ import * as moll from './landmarks/moll_costa.js';
 import * as pere from './landmarks/sant_pere.js';
 import * as rafael from './landmarks/sant_rafael.js';
 import * as urv from './landmarks/urv.js';
+import * as courtyard from './landmarks/urv_plaza.js';
+import * as portMuseum from './landmarks/port_museum.js';
+import * as serralloWalk from './landmarks/serrallo_walk.js';
 
 const sites = [
+  [portMuseum, -802, 685, 45], [serralloWalk, -1174, 808, 25],
+  [courtyard, -350, -700, 45],
   [crane, -840, 668, 25],
   [fishing, -1156, 898, 110], [mercat, -463, 53, 65],
   [arena, -771, 211, 60], [bus, -848, -216, 80], [camp, 135, -406, 55],

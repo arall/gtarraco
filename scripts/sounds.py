@@ -24,8 +24,12 @@ CUTS = {
     'lamp_2': ('yummy9987', 494928, 0, 1.4, 0.8, False),
     'post': ('alegemaate', 667282, 0, 0.33, 0.8, False),
     'bin': ('Nestra', 498434, 0.05, 1.8, 0.8, False),
-    'door': ('jackthemurray', 433585, 1.85, 2.35, 0.8, False),
+    'open': ('rnl', 335102, 0.37, 1.12, 0.8, False),
+    'shut_1': ('Woodylein', 213563, 0.22, 0.75, 0.8, False),
+    'shut_2': ('jpkweli', 154751, 1.36, 1.9, 0.8, False),
+    'start': ('RutgerMuller', 50898, 0.28, 2.6, 0.8, False),
 }
+FADES = {'start': 1.1}   # seconds; the engine of the game takes over meanwhile
 PAD = 0.1   # seconds of the loop once more at either end: an mp3 adds silence there (src/audio/car.js loops inside)
 
 
@@ -49,7 +53,7 @@ for name, (who, n, a, b, peak, loop) in CUTS.items():
         m = int(0.3 * RATE); t = np.sqrt(np.linspace(0, 1, m)); y = x[:-m].copy(); y[:m] = x[:m] * t + x[-m:] * t[::-1]
         p = int(PAD * RATE); x = np.concatenate([y[-p:], y, y[:p]])
     else:
-        k = int(0.003 * RATE); x[:k] *= np.linspace(0, 1, k); k = min(len(x) // 3, int(0.25 * RATE)); x[-k:] *= np.linspace(1, 0, k) ** 2
+        k = int(0.003 * RATE); x[:k] *= np.linspace(0, 1, k); k = min(len(x) // 2, int(FADES.get(name, 0.25) * RATE)); x[-k:] *= np.linspace(1, 0, k) ** 2
     x *= peak / np.abs(x).max()
     wav = f'{KEPT}/{name}.wav'; wavfile.write(wav, RATE, (x * 32767).astype(np.int16))
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', wav, '-map_metadata', '-1', '-b:a', '96k', f'{OUT}/{name}.mp3'], check=True)

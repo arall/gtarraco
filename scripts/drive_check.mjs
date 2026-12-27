@@ -67,4 +67,8 @@ for (const v of [50, 90]) {
 
 { const { me, run, d } = place(); run(1); const t = performance.now(); run(10, { gas: true, want: 0.3 }); console.log(`a frame: ${((performance.now() - t) / 600).toFixed(2)} ms`); const x = me.x; for (let i = 0; i < 40; i++) { me.x += 0.5; d.update(me, { kind }, { want: 0 }, 1 / 60); } check('takes forty cars one after the other', me.x > x + 15, ''); }
 
+{ const { me, d, run } = place(); let most = 0; const loud = (s, k) => { most = 0; run(s, k, () => { most = Math.max(most, d.skid); }); return most; };
+  const calm = [loud(5, { gas: true }), loud(2, { gas: true, want: 1 }), loud(1, {}), loud(0.15, { back: true })], hard = loud(1, { back: true }); loud(4, { gas: true }); const hand = loud(0.8, { want: 1, hand: true });
+  check('tyres squeal only when they should', Math.max(...calm) < 0.05 && hard > 0.3 && hand > 0.6, `start, bend, rolling, a touch of the brake ${calm.map((v) => v.toFixed(2))}; hard brake ${hard.toFixed(2)}, hand brake ${hand.toFixed(2)}`); }
+
 process.exit(bad ? 1 : 0);

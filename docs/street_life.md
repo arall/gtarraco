@@ -70,8 +70,8 @@ the ground in tiles of 32 m, the walls of `Blocks`, parked and moving cars, stre
 out of its row and gives a mesh to throw about. A car of the traffic that is hit harder than `GIVES` leaves its lane for good. A hit car gets a skin of its own (`Cars.raise`), which `Cars.dent` presses in; without a dent, or far away, it goes back
 into the row (`fold`), whole again. Houses, trees, benches, tables and containers give way to nothing. Fallen things lie until the page is loaded again, the last 40 of them.
 
-**Sound of the car:** `src/audio/car.js`. The engine is worked out from the rounds of Jolt (four cylinders, through a filter for the exhaust), so it follows the gears without a jump; road and wind are noise. Skids, knocks and the door are
-CC0 recordings, cut by `scripts/sounds.py`, 180 kB, fetched when somebody first gets in. Sound effects of ElevenLabs are not used: its terms do not allow them to be given away as separate files, which a public repository does.
+**Sound of the car:** `src/audio/car.js`. The engine is worked out from the rounds of Jolt (four cylinders, through a filter for the exhaust), so it follows the gears without a jump; road and wind are noise. Skids, knocks, the doors and the turn of the key are
+CC0 recordings, cut by `scripts/sounds.py`, 200 kB, fetched with the physics. `LOUD` is the volume of all of it; when tyres squeal is said by `squeal` in `driving.js`. Sound effects of ElevenLabs are not used: its terms do not allow them to be given away as separate files, which a public repository does.
 `node scripts/car_sound.mjs <file.wav>` drives a round without the game and writes what is heard. Other cars make no sound yet.
 
 **Check:** `node scripts/play_check.mjs <folder>` gets off the bike, walks, takes a car, drives and gets out.

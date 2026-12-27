@@ -9,8 +9,8 @@ import { Driving } from '../src/street/driving.js';
 const kind = { L: 4.2, W: 1.78, H: 1.45, base: 2.6, axles: [0.85, 3.45], track: 0.778, radius: 0.31 }, flat = () => 0, RATE = 44100;
 const me = { x: 0, z: 0, yaw: 0, v: 0, steer: 0, rolled: 0 }, car = { kind }, d = new Driving(await start(), { ground: { top: flat, at: flat }, blocks: new Blocks(), stand: (c) => { c.y = c.pitch = c.roll = 0; }, stays: () => true, passing: () => [], kind: () => kind });
 const steps = [], says = [], part = (name, seconds, keys = {}) => { says.push([name, steps.length / 30, steps.length / 30 + seconds]); for (let i = 0; i < seconds * 30; i++) { d.update(me, car, { want: 0, ...keys }, 1 / 30); steps.push({ rpm: d.rpm, load: d.load, speed: d.speed, skid: d.skid }); } };
-part('starts, idles', 3); part('full throttle', 9, { gas: true }); part('rolls on', 2); part('hand brake, slides', 1.2, { want: 1, hand: true }); part('throttle', 2, { gas: true }); part('brakes', 3, { back: true }); part('stands', 1.5); const knocks = steps.length / 30;
-['soft', 'soft', 'hard', 'hard', 'lamp', 'lamp', 'post', 'bin', 'door'].forEach((n) => part(n, 1.8));
+part('doors, key, idles', 5); part('full throttle', 9, { gas: true }); part('bend', 2, { gas: true, want: 1 }); part('rolls on', 2); part('hand brake, slides', 1.2, { want: 1, hand: true }); part('throttle', 2, { gas: true }); part('brakes', 3, { back: true }); part('stands', 1.5); const knocks = steps.length / 30;
+['soft', 'soft', 'hard', 'hard', 'lamp', 'lamp', 'post', 'bin'].forEach((n) => part(n, 1.8));
 
 const browser = await puppeteer.launch({ executablePath: process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: true });
 try {
@@ -18,7 +18,7 @@ try {
   const raw = await page.evaluate(async (steps, says, knocks, RATE) => {
     const { createCar } = await import('/src/audio/car.js'), ctx = new OfflineAudioContext(1, Math.ceil(steps.length / 30 * RATE), RATE), noise = ctx.createBuffer(1, RATE * 3, RATE), n = noise.getChannelData(0); let s = 7231;
     const dice = () => { s = (s * 16807) % 2147483647; return s / 2147483647; }; for (let i = 0; i < n.length; i++) n[i] = dice() * 2 - 1;
-    const car = createCar(ctx, ctx.destination, noise, dice, '/'); await car.load(); car.update(steps[0]);
+    const car = createCar(ctx, ctx.destination, noise, dice, '/'); await car.load(); car.update(steps[0]); car.knock('open', 0.3); car.knock('shut', 0.45, 0, 0.62);
     for (let i = 1; i < steps.length; i++) ctx.suspend(i / 30).then(() => { car.update(i / 30 < knocks ? steps[i] : null); const k = says.find(([, a]) => Math.abs(a - i / 30) < 0.01 && a >= knocks - 0.01); if (k) car.knock(k[0], k[0] === 'soft' ? 0.4 : 0.9); ctx.resume(); });
     const out = (await ctx.startRendering()).getChannelData(0), small = new Int16Array(out.length); for (let i = 0; i < out.length; i++) small[i] = Math.max(-1, Math.min(1, out[i])) * 32767;
     let text = ''; const bytes = new Uint8Array(small.buffer); for (let i = 0; i < bytes.length; i += 32768) text += String.fromCharCode(...bytes.subarray(i, i + 32768)); return btoa(text);

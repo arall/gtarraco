@@ -82,13 +82,14 @@ export function setupAudio() {
     city({ x, z, rightX: -heading.z / length, rightZ: heading.x / length, trains: trains?.heard(x, z) });
     bike({ x, z, speed: Math.abs(me.v), pedaling, braking, riding: !fly.on && me.mode === 'bike' });
     side = { x, z, rightX: -heading.z / length, rightZ: heading.x / length };
+    if (driving) car.load();
     const drives = !fly.on && me.mode === 'car' && driving?.body; car.update(drives ? { rpm: driving.rpm, load: driving.load, speed: driving.speed, skid: driving.skid } : null);
   };
-  /** A blow at a place: `kind` of KNOCKS in car.js, `strength` 0 to 1. */
-  update.knock = (kind, strength, x, z) => {
+  /** A blow at a place: `kind` of KNOCKS in car.js, `strength` 0 to 1, `wait` in seconds. */
+  update.knock = (kind, strength, x, z, wait = 0) => {
     if (!ctx || ctx.state !== 'running' || !volume || !side) return;
     const dx = x - side.x, dz = z - side.z, d = Math.hypot(dx, dz);
-    car.knock(kind, strength / (1 + (d / 18) ** 2), 0.8 * (dx * side.rightX + dz * side.rightZ) / Math.hypot(d, 5));
+    car.knock(kind, strength / (1 + (d / 18) ** 2), 0.8 * (dx * side.rightX + dz * side.rightZ) / Math.hypot(d, 5), wait);
   };
   return update;
 }

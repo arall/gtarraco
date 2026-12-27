@@ -329,19 +329,20 @@ function go(place) {
 
 /** Down from the bike, into a car, out of it. */
 let car = null;
+const doors = (x, z) => { updateAudio.knock('open', 0.3, x, z); updateAudio.knock('shut', 0.45, x, z, 0.62); };
 function change() {
   if (mapOnly || me.low) return;
   if (me.mode === 'foot') {
     const c = cars.nearest(me.x, me.z), b = bike.group.position;
     if (bike.group.visible && Math.hypot(b.x - me.x, b.z - me.z) < 2 && (!c || Math.hypot(c.x - me.x, c.z - me.z) > 2.4)) { put(b.x, b.z, bike.group.rotation.y); me.mode = 'bike'; } else if (c) {
-      car = cars.take(c); reflectStreet(car.material); mine.add(car.group); put(c.x, c.z, c.yaw); me.mode = 'car'; updateAudio.knock('door', 0.5, c.x, c.z);
+      car = cars.take(c); reflectStreet(car.material); mine.add(car.group); put(c.x, c.z, c.yaw); me.mode = 'car'; doors(c.x, c.z);
     } else return;
   } else {
     if (Math.abs(me.v) > 2.5) return;
     const wide = me.mode === 'car' ? car.kind.W / 2 + 0.45 : 0.6, yaw = me.yaw, s = Math.sin(yaw), c = Math.cos(yaw);
     // on the left as one does, or on the right where a wall is
     const side = [-1, 1].find((q) => blocks.free(me.x, me.z, me.x + q * c * (wide + 0.3), me.z - q * s * (wide + 0.3), me.y + 0.5) === 1) ?? -1;
-    if (me.mode === 'car') { driving?.remove(); cars.leave(Object.assign(car, { x: me.x, z: me.z, yaw })); car = null; updateAudio.knock('door', 0.5, me.x, me.z); }
+    if (me.mode === 'car') { driving?.remove(); cars.leave(Object.assign(car, { x: me.x, z: me.z, yaw })); car = null; doors(me.x, me.z); }
     put(me.x + side * c * wide, me.z - side * s * wide, yaw);
     me.mode = 'foot';
   }

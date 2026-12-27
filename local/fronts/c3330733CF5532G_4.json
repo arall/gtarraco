@@ -1,0 +1,27 @@
+{
+  "wall":"c3330733CF5532G_4",
+  "note":"Low white parking wall, flaking render, rental board and stencilled shutter with a narrow tagged pedestrian leaf. The last line of the stencil is unclear.",
+  "sections":[{
+    "x0":0,"x1":11.59,"top":5.06,"skin":{"m":"stucco_old","t":[225,224,217],"wear":0.17},
+    "bands":[{"x0":6.81,"x1":10.81,"h0":3.05,"h1":4,"out":0.05,"skin":{"m":"stucco_smooth","t":[228,228,222]}}],
+    "ground":[
+      {"kind":"roller","x0":6.82,"x1":9.99,"h0":0.03,"h1":3.05,"depth":0.32,"style":"chain grille sheet to 2.35 m","skin":{"m":"metal_painted","t":[150,162,166]}},
+      {"kind":"door","x0":10.05,"x1":10.8,"h0":0.06,"h1":3.05,"depth":0.32,"leaves":1,"fanlight":0.63,"style":"flush plain bars","skin":{"m":"metal_painted","t":[150,162,166]}}
+    ],
+    "extras":[
+      {"type":"patch","x0":1.57,"x1":2.6,"h0":2.56,"h1":3.08,"skin":{"m":"concrete","t":[157,141,126]}},
+      {"type":"patch","x0":3.18,"x1":6.45,"h0":0.08,"h1":1.43,"skin":{"m":"stucco_rough","t":[154,136,118]}},
+      {"type":"cables","x0":0.16,"x1":11.59,"h0":4.24,"h1":4.42},
+      {"type":"cables","style":"coil","x0":0.16,"x1":0.28,"h0":3.22,"h1":4.35},
+      {"type":"downpipe","x0":11.26,"x1":11.37,"h0":0,"h1":5.25,"skin":{"m":"metal_painted","t":[115,126,132]}},
+      {"type":"plaque","style":"no parking","x0":6.24,"x1":6.53,"h0":3.06,"h1":3.5},
+      {"type":"sign","text":"","board":[242,240,232],"x0":5.75,"x1":6.78,"h0":1.51,"h1":3.03,"out":0.035},
+      {"type":"sign","text":"PÁRKING","board":null,"ink":[38,37,37],"font":"bold","x0":5.95,"x1":6.58,"h0":2.81,"h1":2.97},
+      {"type":"sign","text":"ALQUILER","board":null,"ink":[195,62,34],"font":"condensed","x0":6.16,"x1":6.75,"h0":2.55,"h1":2.78},
+      {"type":"sign","text":"P","board":[37,53,120],"ink":[250,250,250],"font":"bold","x0":6.06,"x1":6.45,"h0":2.1,"h1":2.49,"out":0.049},
+      {"type":"sign","text":"977 238 451 | 669 176 611","board":null,"ink":[37,34,34],"font":"bold","x0":5.84,"x1":6.72,"h0":1.56,"h1":1.91},
+      {"type":"sign","text":"SE ALQUILA | HASTA | UNA SUPERFICIE DE | 1500 m² DIVISIBLES","font":"serif","weight":800,"spacing":0.16,"ink":[40,40,40],"board":null,"out":-0.29,"x0":6.94,"x1":9.89,"h0":1.16,"h1":2.05},
+      {"type":"graffiti","style":"tag","x0":10.11,"x1":10.75,"h0":0.28,"h1":2.06,"from":-0.23,"ink":[42,39,38]}
+    ]
+  }]
+}

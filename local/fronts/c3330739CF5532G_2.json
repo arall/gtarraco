@@ -1,0 +1,31 @@
+{
+ "wall":"c3330739CF5532G_2",
+ "note":"Two oak double doors with dark scrolled fanlights in weathered stone arches. Small blue and white notices on the middle pier are indistinct.",
+ "sections":[{
+  "x0":0,"x1":6.13,"top":5.92,"skin":{"m":"stucco_old","t":[195,188,176],"wear":0.24},
+  "base":{"top":2.78,"skin":{"m":"ashlar","t":[181,158,137],"wear":0.32}},
+  "ground":[
+   {"kind":"door","x0":0.71,"x1":2.64,"h0":0.01,"h1":3.74,"head":"round","depth":0.25,"leaves":2,"style":"old wooden double door six panels no knob fanlight with scrolls","fanlight":0.99,"skin":{"m":"wood_varnished","t":[142,87,58]}},
+   {"kind":"door","x0":3.71,"x1":5.64,"h0":0.08,"h1":3.74,"head":"round","depth":0.32,"leaves":2,"style":"old wooden double door six panels letter slot no knob fanlight with scrolls","fanlight":0.99,"skin":{"m":"wood_varnished","t":[142,87,58]}}
+  ],
+  "trims":[
+   {"type":"voussoirs","x0":0.71,"x1":2.64,"xs":[0.71,3.71],"h0":0.01,"h1":3.74,"head":"round","n":11,"w":0.27,"key":0,"out":0.015,"skin":{"m":"ashlar_rough","t":[194,165,134],"wear":0.42}},
+   {"type":"string","x0":0,"x1":0.72,"h0":2.58,"h1":2.78,"out":0.045,"skin":{"m":"ashlar","t":[203,178,149]}},
+   {"type":"string","x0":2.63,"x1":3.72,"h0":2.58,"h1":2.78,"out":0.045,"skin":{"m":"ashlar","t":[203,178,149]}},
+   {"type":"string","x0":5.63,"x1":6.13,"h0":2.58,"h1":2.78,"out":0.045,"skin":{"m":"ashlar","t":[203,178,149]}},
+   {"type":"cornice","style":"plain","x0":0,"x1":6.13,"h0":4.3,"h1":4.46,"out":0.14,"skin":{"m":"stucco_smooth","t":[229,228,221]}},
+   {"type":"string","x0":0,"x1":6.13,"h0":5.87,"h1":5.92,"out":0.055,"skin":{"m":"tile_ceramic","t":[149,99,75]}}
+  ],
+  "extras":[
+   {"type":"plaque","x0":3.07,"x1":3.28,"h0":3.11,"h1":3.33,"board":[156,107,76]},
+   {"type":"plaque","x0":3.04,"x1":3.31,"h0":2.35,"h1":2.52,"board":[218,222,217]},
+   {"type":"plaque","x0":3.04,"x1":3.31,"h0":2.17,"h1":2.35,"board":[52,92,145]},
+   {"type":"plaque","x0":3.02,"x1":3.33,"h0":1.93,"h1":2.11,"board":[222,215,197]},
+   {"type":"plaque","x0":2.97,"x1":3.39,"h0":1.63,"h1":1.89,"board":[207,218,222]},
+   {"type":"ac","style":"plain","x0":0.03,"x1":0.3,"xs":[0.03,0.39],"h0":3.88,"h1":4.23,"out":0.13,"skin":{"m":"metal_painted","t":[185,184,172]}},
+   {"type":"cables","x0":0,"x1":0.84,"h0":4.34,"h1":4.47,"out":0.17},
+   {"type":"cable","x0":0.57,"x1":0.63,"h0":2.8,"h1":4.35},
+   {"type":"graffiti","style":"tag","x0":5.79,"x1":6.13,"h0":0.64,"h1":0.94,"ink":[54,54,56]}
+  ]
+ }]
+}

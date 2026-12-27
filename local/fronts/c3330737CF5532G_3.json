@@ -1,0 +1,539 @@
+{
+ "wall": "c3330737CF5532G_3",
+ "note": "Chamfer with two striped blinds and barred shop entrance. Roof line inferred above plate.",
+ "sections": [
+  {
+   "x0": 0,
+   "x1": 6.04,
+   "top": 15.06,
+   "skin": {
+    "m": "brick_thin",
+    "t": [
+     181,
+     125,
+     99
+    ]
+   },
+   "base": {
+    "top": 5.04,
+    "skin": {
+     "m": "travertine",
+     "t": [
+      216,
+      199,
+      177
+     ]
+    }
+   },
+   "bands": [
+    {
+     "x0": 0,
+     "x1": 6.04,
+     "h0": 7.9,
+     "h1": 8.17,
+     "skin": {
+      "m": "brick_thin",
+      "t": [
+       181,
+       125,
+       99
+      ],
+      "turn": 1
+     }
+    },
+    {
+     "x0": 0,
+     "x1": 6.04,
+     "h0": 10.94,
+     "h1": 11.21,
+     "skin": {
+      "m": "brick_thin",
+      "t": [
+       181,
+       125,
+       99
+      ],
+      "turn": 1
+     }
+    },
+    {
+     "x0": 0,
+     "x1": 6.04,
+     "h0": 13.979999999999999,
+     "h1": 14.25,
+     "skin": {
+      "m": "brick_thin",
+      "t": [
+       181,
+       125,
+       99
+      ],
+      "turn": 1
+     }
+    }
+   ],
+   "trims": [
+    {
+     "x0": 0,
+     "x1": 6.04,
+     "h0": 14.75,
+     "h1": 15.06,
+     "type": "cornice",
+     "style": "plain",
+     "out": 0.12,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       208,
+       145,
+       112
+      ]
+     }
+    }
+   ],
+   "windows": [
+    {
+     "x0": 1,
+     "x1": 2.34,
+     "h0": 6.27,
+     "h1": 7.35,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        233,
+        227,
+        214
+       ]
+      },
+      "leaves": 2
+     },
+     "depth": 0.24,
+     "sill": {
+      "out": 0.08,
+      "skin": {
+       "m": "travertine",
+       "t": [
+        216,
+        199,
+        177
+       ]
+      }
+     },
+     "blind": {
+      "type": "roller",
+      "down": 0,
+      "skin": {
+       "m": "slats_roller",
+       "t": [
+        202,
+        193,
+        174
+       ]
+      }
+     }
+    },
+    {
+     "x0": 3.9,
+     "x1": 5.24,
+     "h0": 6.27,
+     "h1": 7.35,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        233,
+        227,
+        214
+       ]
+      },
+      "leaves": 2
+     },
+     "depth": 0.24,
+     "sill": {
+      "out": 0.08,
+      "skin": {
+       "m": "travertine",
+       "t": [
+        216,
+        199,
+        177
+       ]
+      }
+     },
+     "blind": {
+      "type": "roller",
+      "down": 0,
+      "skin": {
+       "m": "slats_roller",
+       "t": [
+        202,
+        193,
+        174
+       ]
+      }
+     }
+    },
+    {
+     "x0": 1,
+     "x1": 2.34,
+     "h0": 9.31,
+     "h1": 10.39,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        233,
+        227,
+        214
+       ]
+      },
+      "leaves": 2
+     },
+     "depth": 0.24,
+     "sill": {
+      "out": 0.08,
+      "skin": {
+       "m": "travertine",
+       "t": [
+        216,
+        199,
+        177
+       ]
+      }
+     },
+     "blind": {
+      "type": "roller",
+      "down": 1,
+      "skin": {
+       "m": "slats_roller",
+       "t": [
+        202,
+        193,
+        174
+       ]
+      }
+     }
+    },
+    {
+     "x0": 3.9,
+     "x1": 5.24,
+     "h0": 9.31,
+     "h1": 10.39,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        233,
+        227,
+        214
+       ]
+      },
+      "leaves": 2
+     },
+     "depth": 0.24,
+     "sill": {
+      "out": 0.08,
+      "skin": {
+       "m": "travertine",
+       "t": [
+        216,
+        199,
+        177
+       ]
+      }
+     },
+     "blind": {
+      "type": "roller",
+      "down": 1,
+      "skin": {
+       "m": "slats_roller",
+       "t": [
+        202,
+        193,
+        174
+       ]
+      }
+     }
+    },
+    {
+     "x0": 1,
+     "x1": 2.34,
+     "h0": 12.35,
+     "h1": 13.43,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        233,
+        227,
+        214
+       ]
+      },
+      "leaves": 2
+     },
+     "depth": 0.24,
+     "sill": {
+      "out": 0.08,
+      "skin": {
+       "m": "travertine",
+       "t": [
+        216,
+        199,
+        177
+       ]
+      }
+     },
+     "blind": {
+      "type": "roller",
+      "down": 0.32,
+      "skin": {
+       "m": "slats_roller",
+       "t": [
+        202,
+        193,
+        174
+       ]
+      }
+     }
+    },
+    {
+     "x0": 3.9,
+     "x1": 5.24,
+     "h0": 12.35,
+     "h1": 13.43,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        233,
+        227,
+        214
+       ]
+      },
+      "leaves": 2
+     },
+     "depth": 0.24,
+     "sill": {
+      "out": 0.08,
+      "skin": {
+       "m": "travertine",
+       "t": [
+        216,
+        199,
+        177
+       ]
+      }
+     },
+     "blind": {
+      "type": "roller",
+      "down": 0.23,
+      "skin": {
+       "m": "slats_roller",
+       "t": [
+        202,
+        193,
+        174
+       ]
+      }
+     }
+    }
+   ],
+   "balconies": [],
+   "ground": [
+    {
+     "x0": 0.49,
+     "x1": 2.62,
+     "h0": 0.43,
+     "h1": 3.47,
+     "kind": "gate",
+     "style": "full upright bars",
+     "leaves": 2,
+     "reveal": {"m": "travertine", "t": [216, 199, 177]},
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       57,
+       44,
+       41
+      ]
+     },
+     "depth": 0.15
+    },
+    {
+     "x0": 3.2,
+     "x1": 4.92,
+     "h0": 0.6,
+     "h1": 3.48,
+     "kind": "glazing",
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       161,
+       63,
+       48
+      ]
+     },
+     "grid": {
+      "cols": 1,
+      "rows": 1
+     },
+     "depth": 0.22,
+     "inside": "dark"
+    }
+   ],
+   "extras": [
+    {
+     "x0": 0,
+     "x1": 6.04,
+     "h0": 4.95,
+     "h1": 5.19,
+     "type": "cables"
+    },
+    {
+     "x0": 3.45,
+     "x1": 4.6,
+     "h0": 4.23,
+     "h1": 4.57,
+     "type": "sign",
+     "text": "DISPONIBLE",
+     "board": [
+      231,
+      212,
+      104
+     ],
+     "ink": [
+      38,
+      39,
+      45
+     ],
+     "font": "bold"
+    },
+    {
+     "x0": 3.45,
+     "x1": 4.6,
+     "h0": 3.86,
+     "h1": 4.23,
+     "type": "sign",
+     "text": "Servihabitat",
+     "board": [
+      38,
+      39,
+      45
+     ],
+     "ink": [
+      243,
+      238,
+      219
+     ]
+    },
+    {
+     "x0": 0.73,
+     "x1": 2.38,
+     "h0": 4.46,
+     "h1": 4.94,
+     "type": "vent"
+    },
+    {
+     "x0": 5.08,
+     "x1": 5.66,
+     "h0": 1.28,
+     "h1": 1.87,
+     "type": "ac",
+     "style": "meter box",
+     "out": 0.06
+    },
+    {
+     "x0": 1.3,
+     "x1": 2.1,
+     "h0": 0.7,
+     "h1": 2.46,
+     "type": "graffiti",
+     "ink": [
+      243,
+      238,
+      219
+     ],
+     "style": "tag"
+    },
+    {
+     "x0": 3.28,
+     "x1": 4.85,
+     "h0": 1.24,
+     "h1": 2.15,
+     "type": "graffiti",
+     "ink": [
+      126,
+      164,
+      172
+     ],
+     "style": "tag"
+    },
+    {
+     "x0": 3.3,
+     "x1": 4.83,
+     "h0": 2.2,
+     "h1": 2.69,
+     "type": "graffiti",
+     "ink": [
+      212,
+      102,
+      45
+     ],
+     "style": "tag"
+    },
+    {
+     "x0": 1,
+     "x1": 2.34,
+     "h0": 5.99,
+     "h1": 7.38,
+     "type": "awning",
+     "style": "striped",
+     "skin": {
+      "m": "fabric",
+      "t": [
+       137,
+       50,
+       64
+      ]
+     },
+     "out": 0.35
+    },
+    {
+     "x0": 3.89,
+     "x1": 5.25,
+     "h0": 6.02,
+     "h1": 7.38,
+     "type": "awning",
+     "style": "striped",
+     "skin": {
+      "m": "fabric",
+      "t": [
+       137,
+       50,
+       64
+      ]
+     },
+     "out": 0.35
+    },
+    {
+     "x0": 1,
+     "x1": 2.34,
+     "h0": 12.98,
+     "h1": 13.45,
+     "type": "awning",
+     "style": "striped",
+     "skin": {
+      "m": "fabric",
+      "t": [
+       137,
+       50,
+       64
+      ]
+     },
+     "out": 0.47
+    }
+   ]
+  }
+ ]
+}

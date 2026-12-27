@@ -1,0 +1,38 @@
+{
+ "wall":"c3330749CF5533A_3",
+ "note":"Recessed cream garage door between a circular light and twin slots, with two more pairs above the cables. Pale ribbed cladding projects over scored render. The measured wall stands 0.31 m forward of the plan; projections are relative to that face.",
+ "sections":[{
+  "x0":0,"x1":11.87,"top":10.05,"skin":{"m":"stucco_rough","t":[206,201,192],"wear":0.22},
+  "bands":[{"x0":0,"x1":11.87,"h0":7.22,"h1":9.95,"out":0.24,"skin":{"m":"metal_painted","t":[226,229,227]}},{"x0":0,"x1":11.87,"h0":9.95,"h1":10.05,"out":0.32,"skin":{"m":"metal_painted","t":[226,229,227]}}],
+  "trims":[
+   {"type":"cornice","style":"moulded","x0":0,"x1":11.87,"h0":6.98,"h1":7.22,"out":0.26,"skin":{"m":"metal_painted","t":[185,182,171]}},
+   {"type":"string","x0":0,"x1":11.87,"h0":3.38,"h1":3.4,"hs":[3.38,4.28,6.32],"out":0.008,"skin":{"m":"concrete","t":[155,144,129]}},
+   {"type":"string","x0":0,"x1":3.78,"h0":1.35,"h1":1.37,"out":0.008,"skin":{"m":"concrete","t":[155,144,129]}},
+   {"type":"string","x0":0,"x1":1.6,"h0":2.35,"h1":2.37,"out":0.008,"skin":{"m":"concrete","t":[155,144,129]}},
+   {"type":"string","x0":2.31,"x1":3.78,"h0":2.35,"h1":2.37,"out":0.008,"skin":{"m":"concrete","t":[155,144,129]}},
+   {"type":"string","x0":7.97,"x1":9.07,"h0":1.35,"h1":1.37,"hs":[1.35,2.35],"out":0.008,"skin":{"m":"concrete","t":[155,144,129]}},
+   {"type":"string","x0":10.25,"x1":11.87,"h0":1.35,"h1":1.37,"hs":[1.35,2.35],"out":0.008,"skin":{"m":"concrete","t":[155,144,129]}},
+   {"type":"string","x0":0,"x1":2.73,"h0":5.31,"h1":5.33,"out":0.008,"skin":{"m":"concrete","t":[155,144,129]}},
+   {"type":"string","x0":3.94,"x1":8.2,"h0":5.31,"h1":5.33,"out":0.008,"skin":{"m":"concrete","t":[155,144,129]}},
+   {"type":"string","x0":9.41,"x1":11.87,"h0":5.31,"h1":5.33,"out":0.008,"skin":{"m":"concrete","t":[155,144,129]}}
+  ],
+  "windows":[
+   {"x0":1.46,"x1":2.48,"h0":2.32,"h1":3.34,"head":"circle","depth":0.55,"frame":{"leaves":1,"skin":{"m":"metal_painted","t":[85,82,75]}},"glass":"dark","surround":{"style":"flat","w":0.055,"out":0.06,"skin":{"m":"concrete","t":[236,231,220]}},"sill":null},
+   {"x0":9.07,"x1":9.46,"xs":[9.07,9.85],"h0":1.35,"h1":3.38,"depth":0.48,"glass":"dark","frame":{"leaves":1,"skin":{"m":"metal_brushed","t":[158,154,147]}},"sill":{"out":0.08,"skin":{"m":"concrete","t":[228,223,211]}}},
+   {"x0":2.73,"x1":3.13,"xs":[2.73,3.54,8.2,9.01],"h0":4.29,"h1":6.32,"depth":0.47,"glass":"dark","frame":{"leaves":1,"skin":{"m":"metal_brushed","t":[145,143,139]}},"sill":null}
+  ],
+  "ground":[{"kind":"garage","x0":3.78,"x1":7.97,"h0":0,"h1":3.38,"depth":0.54,"style":"horizontal metal slats","skin":{"m":"shutter_metal","t":[210,199,185]}}],
+  "extras":[
+   {"type":"bar","line":[[0.23,7.22,0.254],[0.23,9.95,0.254]],"xs":[0.23,0.52,0.81,1.1,1.39,1.68,1.97,2.26,2.55,2.84,3.13,3.42,3.71,4,4.29,4.58,4.87,5.16,5.45,5.74,6.03,6.32,6.61,6.9,7.19,7.48,7.77,8.06,8.35,8.64,8.93,9.22,9.51,9.8,10.09,10.38,10.67,10.96,11.25,11.54,11.83],"w":0.035,"d":0.042,"skin":{"m":"metal_painted","t":[212,220,220]}},
+   {"type":"plaque","style":"no parking","x0":3.4,"x1":3.7,"h0":2.85,"h1":3.34,"out":0.035},
+   {"type":"house_number","text":"21","x0":11.45,"x1":11.67,"h0":3.1,"h1":3.33,"skin":{"m":"metal_rust","t":[125,92,78]},"ink":[48,39,32]},
+   {"type":"ac","style":"plain","x0":0.69,"x1":1.03,"h0":4.27,"h1":4.73,"out":0.23,"skin":{"m":"metal_painted","t":[172,182,184]}},
+   {"type":"vent","x0":0.56,"x1":0.89,"h0":0.77,"h1":1.04,"out":0.02},
+   {"type":"cables","x0":0,"x1":1.56,"h0":3.78,"h1":3.93,"out":0.09},
+   {"type":"cables","x0":1.54,"x1":1.69,"h0":3.82,"h1":4.25,"out":0.09},
+   {"type":"cables","x0":1.65,"x1":11.87,"h0":4.08,"h1":4.26,"out":0.09},
+   {"type":"cable","x0":1.65,"x1":3.78,"h0":3.8,"h1":4.14,"out":0.12},
+   {"type":"graffiti","style":"tag","x0":4.52,"x1":6.58,"h0":1.42,"h1":2.29,"ink":[139,151,155]}
+  ]
+ }]
+}

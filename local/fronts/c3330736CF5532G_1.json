@@ -1,0 +1,61 @@
+{
+  "wall": "c3330736CF5532G_1",
+  "note": "Low rubble wing behind a separate yard gate. Only the brick arch crown is visible; the grille and opening below are inferred. The sloping edge is approximated.",
+  "sections": [
+    {
+      "x0": 0,
+      "x1": 12.46,
+      "top": 6.92,
+      "skin": {
+        "m": "rubble",
+        "t": [
+          204,
+          174,
+          151
+        ],
+        "size": "small",
+        "shape": "flat"
+      },
+      "ground": [
+        {
+          "x0": 6.31,
+          "x1": 8.61,
+          "h0": 0,
+          "h1": 3.52,
+          "kind": "gate",
+          "head": "round",
+          "style": "plain bars",
+          "skin": {
+            "m": "metal_painted",
+            "t": [
+              49,
+              49,
+              51
+            ]
+          },
+          "depth": 0.25
+        }
+      ],
+      "trims": [
+        {
+          "x0": 6.31,
+          "x1": 8.61,
+          "h0": 0,
+          "h1": 3.52,
+          "type": "voussoirs",
+          "head": "round",
+          "n": 25,
+          "w": 0.15,
+          "skin": {
+            "m": "brick_red",
+            "t": [
+              173,
+              117,
+              87
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+"""Cuts the sounds of cars out of recordings of Freesound that are in the public domain (CC0), into public/audio/car/.
+
+python3 scripts/sounds.py      needs ffmpeg, numpy and scipy. The recordings are kept in local/sounds/.
+A new sound: a line in CUTS, and one in public/audio/CREDITS.txt. Take only CC0 or CC BY: this repository is public, and the terms of ElevenLabs
+do not allow its sound effects to be given away as files of their own (Exhibit 4 of its ElevenCreative Terms, December 2026).
+"""
+import os
+import re
+import subprocess
+import urllib.request
+
+import numpy as np
+from scipy.io import wavfile
+
+RATE, KEPT, OUT = 44100, 'local/sounds', 'public/audio/car'
+# name: (who, number, from, to in seconds, loudest point, is it a loop)
+CUTS = {
+    'skid': ('audible-edge', 71740, 3.3, 5.6, 0.8, True),
+    'soft_1': ('mickyman5000', 340539, 0.05, 0.44, 0.8, False),
+    'soft_2': ('LPA134', 329516, 0, 0.9, 0.8, False),
+    'hard_1': ('magnuswaker', 592388, 0, 2.2, 0.9, False),
+    'hard_2': ('squareal', 237375, 0.35, 3.4, 0.9, False),
+    'lamp_1': ('colorsCrimsonTears', 531378, 0, 1.8, 0.8, False),
+    'lamp_2': ('yummy9987', 494928, 0, 1.4, 0.8, False),
+    'post': ('alegemaate', 667282, 0, 0.33, 0.8, False),
+    'bin': ('Nestra', 498434, 0.05, 1.8, 0.8, False),
+    'door': ('jackthemurray', 433585, 1.85, 2.35, 0.8, False),
+}
+PAD = 0.1   # seconds of the loop once more at either end: an mp3 adds silence there (src/audio/car.js loops inside)
+
+
+def recording(who, n):
+    name = f'{KEPT}/{n}.mp3'
+    if not os.path.exists(name):
+        os.makedirs(KEPT, exist_ok=True)
+        ask = lambda url: urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'}), timeout=60).read()
+        page = ask(f'https://freesound.org/people/{who}/sounds/{n}/').decode()
+        if 'creativecommons.org/publicdomain/zero' not in page:
+            raise SystemExit(f'{n} is not CC0')
+        open(name, 'wb').write(ask(re.search(rf'https://cdn\.freesound\.org/previews/\d+/{n}_\d+-hq\.mp3', page)[0]))
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', name, '-ac', '1', '-ar', str(RATE), '-f', 'f32le', '-'], capture_output=True, check=True).stdout
+    return np.frombuffer(raw, np.float32).copy()
+
+
+os.makedirs(OUT, exist_ok=True)
+for name, (who, n, a, b, peak, loop) in CUTS.items():
+    x = recording(who, n)[int(a * RATE):int(b * RATE)]
+    if loop:   # its end runs over into its beginning
+        m = int(0.3 * RATE); t = np.sqrt(np.linspace(0, 1, m)); y = x[:-m].copy(); y[:m] = x[:m] * t + x[-m:] * t[::-1]
+        p = int(PAD * RATE); x = np.concatenate([y[-p:], y, y[:p]])
+    else:
+        k = int(0.003 * RATE); x[:k] *= np.linspace(0, 1, k); k = min(len(x) // 3, int(0.25 * RATE)); x[-k:] *= np.linspace(1, 0, k) ** 2
+    x *= peak / np.abs(x).max()
+    wav = f'{KEPT}/{name}.wav'; wavfile.write(wav, RATE, (x * 32767).astype(np.int16))
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', wav, '-map_metadata', '-1', '-b:a', '96k', f'{OUT}/{name}.mp3'], check=True)
+    print(f'{name}: {len(x) / RATE:.2f} s, {os.path.getsize(f"{OUT}/{name}.mp3") // 1000} kB')

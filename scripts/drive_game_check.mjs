@@ -10,6 +10,7 @@ try {
   page.on('console', (m) => { if (m.type() === 'error') console.log(m.text().slice(0, 400)); });
   const state = () => page.evaluate(() => ({ mode: game.me.mode, x: game.me.x, z: game.me.z, yaw: game.me.yaw, v: game.me.v, high: game.me.y - game.ground.top(game.me.x, game.me.z), slip: game.driving?.slip, walls: game.driving?.walls.size, tiles: game.driving?.tiles.size, movers: game.driving?.movers.size, up: game.car?.sprung?.map((w) => +(w.up * 100).toFixed(1)) }));
   const hold = async (keys, s) => { for (const k of keys) await page.keyboard.down(k); await wait(s); for (const k of keys) await page.keyboard.up(k); };
+  await page.evaluateOnNewDocument(() => { const own = AudioBufferSourceNode.prototype.start; window.played = 0; AudioBufferSourceNode.prototype.start = function (...q) { if (!this.loop) window.played++; return own.apply(this, q); }; });
   await page.setViewport({ width: 1280, height: 720 });
   await page.goto(`http://localhost:${process.env.PORT || 5199}/?plaza#skip`);
   await page.waitForFunction('window.game', { timeout: 300000 }); await wait(3);
@@ -38,6 +39,7 @@ try {
   await page.evaluate(() => { const q = game.traffic.lanes.filter((q) => q.line.l > 60).sort((a, b) => b.rank - a.rank)[0], a = q.line.at(30, {}), b = q.line.at(31, {}); game.put(a.x, a.z, Math.atan2(a.x - b.x, a.z - b.z)); }); await wait(2);
   for (const [n, yaw] of [['m_nose', 2.6], ['m_side', 3.7]]) { await page.evaluate((yaw) => { game.look.yaw = yaw; }, yaw); await wait(0.6); await shot(n); }
   await hold(['Space', 'KeyS'], 0.1); for (let i = 0; i < 20 && Math.abs((await state()).v) > 2; i++) await hold(['Space'], 0.4);
+  check('knocks are heard', await page.evaluate(() => window.played) > 5, `${await page.evaluate(() => window.played)} sounds`);
   await page.keyboard.press('KeyE'); await wait(1); b = await state(); check('out again', b.mode === 'foot'); await shot('5_out');
 } finally { await browser.close(); }
 process.exit(bad ? 1 : 0);

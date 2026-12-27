@@ -334,14 +334,14 @@ function change() {
   if (me.mode === 'foot') {
     const c = cars.nearest(me.x, me.z), b = bike.group.position;
     if (bike.group.visible && Math.hypot(b.x - me.x, b.z - me.z) < 2 && (!c || Math.hypot(c.x - me.x, c.z - me.z) > 2.4)) { put(b.x, b.z, bike.group.rotation.y); me.mode = 'bike'; } else if (c) {
-      car = cars.take(c); reflectStreet(car.material); mine.add(car.group); put(c.x, c.z, c.yaw); me.mode = 'car';
+      car = cars.take(c); reflectStreet(car.material); mine.add(car.group); put(c.x, c.z, c.yaw); me.mode = 'car'; updateAudio.knock('door', 0.5, c.x, c.z);
     } else return;
   } else {
     if (Math.abs(me.v) > 2.5) return;
     const wide = me.mode === 'car' ? car.kind.W / 2 + 0.45 : 0.6, yaw = me.yaw, s = Math.sin(yaw), c = Math.cos(yaw);
     // on the left as one does, or on the right where a wall is
     const side = [-1, 1].find((q) => blocks.free(me.x, me.z, me.x + q * c * (wide + 0.3), me.z - q * s * (wide + 0.3), me.y + 0.5) === 1) ?? -1;
-    if (me.mode === 'car') { driving?.remove(); cars.leave(Object.assign(car, { x: me.x, z: me.z, yaw })); car = null; }
+    if (me.mode === 'car') { driving?.remove(); cars.leave(Object.assign(car, { x: me.x, z: me.z, yaw })); car = null; updateAudio.knock('door', 0.5, me.x, me.z); }
     put(me.x + side * c * wide, me.z - side * s * wide, yaw);
     me.mode = 'foot';
   }
@@ -423,7 +423,7 @@ function walk(dt) {
 let driving = null, drivingAsked = null, knocks = null;
 function askDriving() {
   drivingAsked ??= Promise.all([import('./street/jolt.js'), import('./street/knocks.js')]).then(async ([{ loadDriving }, { Knocks }]) => {
-    knocks = new Knocks({ ground, blocks, cars, traffic, trains, under, changed: () => shade.soon() }); scene.add(knocks.smoke.points); driving = await loadDriving(knocks);
+    knocks = new Knocks({ ground, blocks, cars, traffic, trains, under, changed: () => shade.soon(), heard: (...q) => updateAudio.knock(...q) }); scene.add(knocks.smoke.points); driving = await loadDriving(knocks);
   }).catch((e) => { console.error('no driving', e); drivingAsked = null; });
 }
 function drive(dt) {
@@ -703,7 +703,7 @@ function frame(dt) {
   ferrers.userData.update(camera);
   if (font.userData.update(camera)) shade.soon();
   camera.getWorldDirection(heading);
-  if (!mapOnly) updateAudio(me, fly, heading, down('KeyW', 'ArrowUp') || touch.on, down('KeyS', 'ArrowDown'), trains);
+  if (!mapOnly) updateAudio(me, fly, heading, down('KeyW', 'ArrowUp') || touch.on, down('KeyS', 'ArrowDown'), trains, driving);
   if (relief && !relief.update(me.x, me.z)) relief.reflect(renderer, scene, me.x, me.y, me.z);
   play.update(dt, fly.on);
   finisher.render(false);

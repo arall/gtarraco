@@ -31,7 +31,7 @@ class Smoke {
 
 /** The town as src/street/driving.js sees it, and what becomes of it when a car knocks against it. */
 export class Knocks {
-  constructor(own) { Object.assign(this, own, { fallen: new Map(), smoke: new Smoke(), wait: 0 }); }
+  constructor(own) { Object.assign(this, own, { fallen: new Map(), smoke: new Smoke(), wait: 0, quiet: 0 }); }
 
   stand(c) { return this.cars.stand(c); }
   stays(x, z) { return this.ground.inside(x, z, 12) && this.ground.at(x, z) > -0.25 && !this.under.well(x, z); }
@@ -50,6 +50,7 @@ export class Knocks {
   }
 
   felled(thing) {
+    this.heard(/^(bollard|pilona|pilonaring|flex|arrow|stoppole)$/.test(thing.kind) ? 'post' : /^(bin|litter|bincorsini|meter)$/.test(thing.kind) ? 'bin' : 'lamp', 0.8, thing.x, thing.z);
     const o = thing.fell(); o.traverse((m) => { m.castShadow = m.receiveShadow = true; m.layers.enable(SHADOW); });
     this.cars.loose.add(o); this.fallen.set(thing, o); this.moved(thing, [thing.x, thing.y, thing.z], [0, Math.sin(thing.turn / 2), 0, Math.cos(thing.turn / 2)]); this.changed();
     if (this.fallen.size > FALLEN) { const [old, mesh] = this.fallen.entries().next().value; mesh.removeFromParent(); this.fallen.delete(old); }
@@ -65,10 +66,14 @@ export class Knocks {
     if (rests) this.cars.stop(c);
   }
 
-  dented(c, p, way, speed) { this.cars.dent(c, p, way, speed); }
+  dented(c, p, way, speed) {
+    this.cars.dent(c, p, way, speed);
+    // Two cars that meet are one blow, and a car that scrapes along is not a hundred
+    if (this.quiet <= 0 || speed > this.last * 1.5) { this.heard(speed > 7 ? 'hard' : 'soft', Math.min(1, 0.15 + speed / 14), p[0], p[2]); this.quiet = 0.18; this.last = speed; }
+  }
 
   update(dt, car, driving, camera) {
-    this.wait -= dt;
+    this.wait -= dt; this.quiet -= dt;
     if (this.wait <= 0) {
       this.wait = 0.06; const at = new THREE.Vector3();
       if (car && driving && (Math.abs(driving.slip) > 0.2 || driving.hand) && driving.speed > 4) for (const i of [2, 3]) if (car.sprung?.[i].down) { car.group.localToWorld(at.copy(car.wheels[i].hub.position)); this.smoke.puff(at.x, at.y - 0.2, at.z, { thick: 0.12, size: 0.35, tone: 0.7 }); }

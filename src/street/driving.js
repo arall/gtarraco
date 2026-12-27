@@ -30,7 +30,7 @@ export class Driving {
     settings.mObjectLayerPairFilter = pairs; settings.mBroadPhaseLayerInterface = broad;
     settings.mObjectVsBroadPhaseLayerFilter = new Jolt.ObjectVsBroadPhaseLayerFilterTable(broad, 2, pairs, 6);
     const world = new Jolt.JoltInterface(settings); Jolt.destroy(settings);
-    Object.assign(this, { Jolt, town, world, system: world.GetPhysicsSystem(), tiles: new Map(), walls: new Map(), movers: new Map(), loose: new Map(), known: new Map(), shapes: new Map(), count: 1, hits: [], touched: new Set(), left: {}, owed: 0, ahead: 0, slip: 0, speed: 0 });
+    Object.assign(this, { Jolt, town, world, system: world.GetPhysicsSystem(), tiles: new Map(), walls: new Map(), movers: new Map(), loose: new Map(), known: new Map(), shapes: new Map(), count: 1, hits: [], touched: new Set(), left: {}, rpm: 0, load: 0, skid: 0, owed: 0, ahead: 0, slip: 0, speed: 0 });
     this.bodies = this.system.GetBodyInterface();
     this.v = new Jolt.Vec3(); this.p = new Jolt.RVec3(); this.q = new Jolt.Quat();
     this.listen();
@@ -231,6 +231,7 @@ export class Driving {
     this.vehicle.SetVehicleCollisionTester(new Jolt.VehicleCollisionTesterCastCylinder(WHEEL, 0.05));
     this.system.AddConstraint(this.vehicle); this.system.AddStepListener(this.listener = new Jolt.VehicleConstraintStepListener(this.vehicle));
     this.controller = Jolt.castObject(this.vehicle.GetController(), Jolt.WheeledVehicleController);
+    this.engine = this.controller.GetEngine(); this.gears = this.controller.GetTransmission(); this.rolling = [0, 1, 2, 3].map((i) => Jolt.castObject(this.vehicle.GetWheel(i), Jolt.WheelWV));
     // Jolt keeps the grip ahead and the grip aside of a tyre apart; in truth they share one, and a locked wheel has little left for the side.
     this.grip = new Jolt.WheeledVehicleControllerCallbacksJS(); const wheels = [0, 1, 2, 3].map((i) => this.vehicle.GetWheel(i));
     this.grip.OnTireMaxImpulseCallback = (i, out, press, ahead, aside) => {
@@ -251,6 +252,12 @@ export class Driving {
   /** The whole world of Jolt, when no car will be driven any more. */
   end() { this.remove(); this.Jolt.destroy(this.world); this.Jolt.destroy(this.ear); }
 
+  /** How loud the tyres slide, 0 to 1: metres a second that the worst of them goes aside or is locked. */
+  slides() {
+    let most = 0; for (const w of this.rolling) if (w.HasContact()) most = Math.max(most, this.speed * Math.max(Math.sin(Math.min(1.5, Math.abs(w.mLateralSlip))) - 0.09, (Math.min(1, Math.abs(w.mLongitudinalSlip)) - 0.25) * (this.load ? 0.35 : 1)));   // wheels that spin at the start only chirp
+    return Math.min(1, Math.max(0, most / 5));
+  }
+
   /** Place and turn of the body, seven numbers. */
   where(body = this.body) { const p = body.GetPosition(), [x, y, z] = [p.GetX(), p.GetY(), p.GetZ()], r = body.GetRotation(), q = [r.GetX(), r.GetY(), r.GetZ(), r.GetW()], f = body === this.body && this.now && q.reduce((s, v, i) => s + v * this.now[i + 3], 0) < 0 ? -1 : 1; return [x, y, z, ...q.map((v) => v * f)]; }
 
@@ -264,6 +271,7 @@ export class Driving {
     let m = this.body.GetLinearVelocity(); const drag = this.speed < 0.5 ? 0 : 0.42 * this.speed + 170 / this.speed;   // of the air, of rolling
     this.bodies.AddForce(this.body.GetID(), this.vec(-m.GetX() * drag, -m.GetY() * drag, -m.GetZ() * drag), this.Jolt.EActivation_Activate);
     this.world.Step(dt, 1); this.settle();
+    this.rpm = this.engine.GetCurrentRPM(); this.load = !stops && (gas || back) && !this.gears.IsSwitchingGear() ? 1 : 0; this.skid = this.slides();
     m = this.body.GetLinearVelocity(); const vx = m.GetX(), vz = m.GetZ(), r = this.body.GetRotation(), [a, b, c, w] = [r.GetX(), r.GetY(), r.GetZ(), r.GetW()], fx = -2 * (a * c + w * b), fz = 2 * (a * a + b * b) - 1, l = Math.hypot(fx, fz) || 1;
     this.ahead = (vx * fx + vz * fz) / l; this.speed = Math.hypot(vx, vz); this.slip = this.ahead > 3 ? Math.atan2((vx * fz - vz * fx) / l, this.ahead) : 0;
   }

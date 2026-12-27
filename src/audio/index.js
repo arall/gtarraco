@@ -1,17 +1,18 @@
 import { onLanguage, t } from '../i18n.js';
 import { random } from '../buildings.js';
 import { createBike } from './bike.js';
+import { createCar } from './car.js';
 import { createCity } from './city.js';
 
 export function setupAudio() {
-  if (!window.AudioContext) return () => {};
+  if (!window.AudioContext) return Object.assign(() => {}, { knock() {} });
   const levels = [0, 25, 50, 75, 100];
   let volume = 50;
   try {
     const saved = localStorage.getItem('gtarraco.volume');
     if (saved !== null && levels.includes(Number(saved))) volume = Number(saved);
   } catch { /* Storage is optional. */ }
-  let previous = volume || 50, ctx, master, city, bike, next = 0;
+  let previous = volume || 50, ctx, master, city, bike, car, side = null, next = 0;
   const button = document.createElement('button');
   document.querySelector('#menu').prepend(button);
   const credits = document.createElement('a');
@@ -42,6 +43,7 @@ export function setupAudio() {
         for (let i = 0; i < data.length; i++) data[i] = dice() * 2 - 1;
         city = createCity(ctx, master, noise);
         bike = createBike(ctx, master, noise);
+        car = createCar(ctx, master, noise, random(4127), import.meta.env.BASE_URL);
         master.gain.setTargetAtTime(volume / 100, ctx.currentTime, 0.12);
       } catch (error) {
         console.warn('Audio unavailable', error);
@@ -73,11 +75,20 @@ export function setupAudio() {
     else if (ctx) start();
   });
 
-  return (me, fly, heading, pedaling, braking, trains) => {
+  const update = (me, fly, heading, pedaling, braking, trains, driving) => {
     if (!ctx || ctx.state !== 'running' || !volume || ctx.currentTime < next) return;
     next = ctx.currentTime + 1 / 30;
     const { x, z } = me, length = Math.hypot(heading.x, heading.z) || 1;
     city({ x, z, rightX: -heading.z / length, rightZ: heading.x / length, trains: trains?.heard(x, z) });
     bike({ x, z, speed: Math.abs(me.v), pedaling, braking, riding: !fly.on && me.mode === 'bike' });
+    side = { x, z, rightX: -heading.z / length, rightZ: heading.x / length };
+    const drives = !fly.on && me.mode === 'car' && driving?.body; car.update(drives ? { rpm: driving.rpm, load: driving.load, speed: driving.speed, skid: driving.skid } : null);
   };
+  /** A blow at a place: `kind` of KNOCKS in car.js, `strength` 0 to 1. */
+  update.knock = (kind, strength, x, z) => {
+    if (!ctx || ctx.state !== 'running' || !volume || !side) return;
+    const dx = x - side.x, dz = z - side.z, d = Math.hypot(dx, dz);
+    car.knock(kind, strength / (1 + (d / 18) ** 2), 0.8 * (dx * side.rightX + dz * side.rightZ) / Math.hypot(d, 5));
+  };
+  return update;
 }

@@ -12,7 +12,7 @@ default), Spanish and English: add every text to `src/i18n.js`, or `src/jokes.js
 2. **Photographs are read, never pasted.** Fronts are geometry and procedural materials. A few old buildings of note still wear a photo; do not add more.
 3. **What the photographs show counts.** Do not make up what can be seen; say in the `note` what was guessed.
 4. **Do not rerun `scripts/split_blocks.py`.** Everything outside the zones is named by its place in the list it writes.
-5. **Out of scope for now:** sound, better light, hands and bike. Walking, cars and people are being built: `docs/street_life.md`.
+5. **Out of scope for now:** better light, hands and bike. Walking, cars and people are being built: `docs/street_life.md`.
 6. **No Google or Bing imagery as a source.** Their terms forbid making content from it. People may compare by eye (key `G`) and leave notes
    (key `N`, `local/notes/`); what a note says is then read and measured in our own photographs.
 7. Building must be deterministic: `f.dice(...)` or `random(seed)`, never `Math.random`.
@@ -89,6 +89,7 @@ node scripts/front_shot.mjs <wall>            # one wall alone
 python3 scripts/hidden_doors.py [house ...]   # do bodies of a house cover its own doors and windows?
 node scripts/missing_letters.mjs              # goes past every described wall in the whole game: does every sign have its letters?
 node scripts/drive_check.mjs                  # how the driven car behaves, without the game: seconds
+node scripts/car_sound.mjs OUT.wav            # how a drive sounds, as a file to listen to
 node scripts/ride_check.mjs                   # rides the main streets: fps, worst frames with their place, draws and triangles; quiet machine for the fps
 scripts/stable_game.sh                        # after a commit: a second game on 5198 that house_check takes, safe from half edited files in src/
 python3 scripts/street_map.py                 # how much is done: the numbers behind mapa.html

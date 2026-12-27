@@ -1,6 +1,6 @@
 {
   "wall": "c3033317CF5533C_2",
-  "note": "Sanitas corner: red brick, white central projecting pair, pale glass balconies. Shops partly hidden by trees and canopy.",
+  "note": "Sanitas corner: red brick, white central projecting pair, pale glass balconies. Shops partly hidden by trees and canopy. Frosted glass approximated with opaque pale panels.",
   "sections": [
     {
       "x0": 0,
@@ -441,13 +441,13 @@
             }
           },
           "rail": {
-            "type": "glass",
+            "type": "solid",
             "skin": {
-              "m": "metal_painted",
+              "m": "panel",
               "t": [
-                187,
-                205,
-                209
+                188,
+                210,
+                211
               ]
             },
             "h": 1.01,
@@ -479,13 +479,51 @@
             }
           },
           "rail": {
-            "type": "glass",
+            "type": "solid",
             "skin": {
-              "m": "metal_painted",
+              "m": "panel",
               "t": [
-                187,
-                205,
-                209
+                188,
+                210,
+                211
+              ]
+            },
+            "h": 1.01,
+            "style": "plain"
+          }
+        },
+        {
+          "x0": 4.62,
+          "x1": 9.55,
+          "h": 4.989,
+          "out": 1.09,
+          "hs": [
+            4.989,
+            7.939,
+            10.889,
+            13.839,
+            16.789
+          ],
+          "slab": {
+            "thick": 0.125,
+            "style": "plain",
+            "skin": {
+              "m": "stucco_smooth",
+              "t": [
+                235,
+                233,
+                225
+              ]
+            }
+          },
+          "rail": {
+            "type": "solid",
+            "skin": {
+              "m": "panel",
+              "t": [
+                188,
+                210,
+                211
               ]
             },
             "h": 1.01,

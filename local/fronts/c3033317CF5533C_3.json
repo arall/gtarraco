@@ -1,6 +1,6 @@
 {
   "wall": "c3033317CF5533C_3",
-  "note": "Sanitas corner: red brick, white central projecting pair, pale glass balconies. Shops partly hidden by trees and canopy.",
+  "note": "Sanitas corner: red brick, white central projecting pair, pale glass balconies. Shops partly hidden by trees and canopy. Frosted glass approximated with opaque pale panels.",
   "sections": [
     {
       "x0": 0,
@@ -29,6 +29,21 @@
             ]
           },
           "out": 1.35
+        },
+        {
+          "x0": 0,
+          "x1": 14.36,
+          "h0": 19.83,
+          "h1": 20.53,
+          "out": 1.36,
+          "skin": {
+            "m": "brick_red",
+            "t": [
+              185,
+              113,
+              88
+            ]
+          }
         }
       ],
       "trims": [
@@ -49,11 +64,11 @@
           "out": 0.23
         },
         {
-          "x0": 0,
-          "x1": 14.36,
+          "x0": 2.42,
+          "x1": 9.33,
           "h0": 19.5,
           "h1": 19.83,
-          "type": "cornice",
+          "type": "slab_edge",
           "skin": {
             "m": "stucco_smooth",
             "t": [
@@ -62,23 +77,39 @@
               225
             ]
           },
-          "out": 1.43
+          "out": 0.1
         },
         {
+          "type": "slab_edge",
           "x0": 0,
-          "x1": 14.36,
-          "h0": 19.83,
-          "h1": 20.53,
-          "type": "parapet",
+          "x1": 2.42,
+          "h0": 19.5,
+          "h1": 19.82,
+          "out": 1.42,
           "skin": {
-            "m": "brick_red",
+            "m": "stucco_smooth",
             "t": [
-              185,
-              113,
-              88
+              235,
+              233,
+              225
             ]
-          },
-          "out": 1.36
+          }
+        },
+        {
+          "type": "slab_edge",
+          "x0": 9.33,
+          "x1": 14.36,
+          "h0": 19.5,
+          "h1": 19.82,
+          "out": 1.42,
+          "skin": {
+            "m": "stucco_smooth",
+            "t": [
+              235,
+              233,
+              225
+            ]
+          }
         }
       ],
       "windows": [
@@ -281,13 +312,13 @@
             }
           },
           "rail": {
-            "type": "glass",
+            "type": "solid",
             "skin": {
-              "m": "metal_painted",
+              "m": "panel",
               "t": [
-                187,
-                205,
-                209
+                188,
+                210,
+                211
               ]
             },
             "h": 1.01,
@@ -319,13 +350,13 @@
             }
           },
           "rail": {
-            "type": "glass",
+            "type": "solid",
             "skin": {
-              "m": "metal_painted",
+              "m": "panel",
               "t": [
-                187,
-                205,
-                209
+                188,
+                210,
+                211
               ]
             },
             "h": 1.01,
@@ -357,13 +388,13 @@
             }
           },
           "rail": {
-            "type": "glass",
+            "type": "solid",
             "skin": {
-              "m": "metal_painted",
+              "m": "panel",
               "t": [
-                187,
-                205,
-                209
+                188,
+                210,
+                211
               ]
             },
             "h": 1.01,
@@ -418,41 +449,19 @@
             }
           },
           "rail": {
-            "type": "glass",
+            "type": "solid",
             "skin": {
-              "m": "metal_painted",
+              "m": "panel",
               "t": [
-                187,
-                205,
-                209
+                188,
+                210,
+                211
               ]
             },
             "h": 1.01,
             "style": "plain"
           },
-          "plants": 0,
-          "plan": [
-            [
-              9.34,
-              0
-            ],
-            [
-              9.34,
-              1.09
-            ],
-            [
-              14.8176,
-              1.09
-            ],
-            [
-              18.7393,
-              -2.8626
-            ],
-            [
-              17.9655,
-              -3.6303
-            ]
-          ]
+          "plants": 0
         }
       ],
       "ground": [

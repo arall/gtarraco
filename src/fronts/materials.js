@@ -246,12 +246,16 @@ const PAINT = /* glsl */`
     vec3 joint = mix(vTint, vec3(1.04, 1., .92) * grey, block.w) * block.z;
     vec3 body = max((vTint - share * joint) / (1. - share), vTint * .55);
     if (brick) {
+      // Keep the bed joints readable when a course spans two or three pixels.
+      // Compensate for the footprint filter around the mean, then fade before aliasing.
+      float courses = smoothstep(.17, .38, f.y) * (1. - smoothstep(.43, .65, f.y));
+      gap = clamp(gap + (gy - j.y) * courses * 1.45 * (1. - gx), 0., 1.);
       // The mean of the bricks a pixel covers, across and up; before courses run together into streaks it gives way to an even grain.
       vec2 low = u - f * .5, part = clamp((floor(low) + 1. - low) / f, 0., 1.); float r0 = floor(low.y), r1 = r0 + 1.;
       float x0 = low.x - shift(cell.y), a0 = x0 + shift(r0), a1 = x0 + shift(r1);
       vec2 over = clamp((floor(vec2(a0, a1)) + 1. - vec2(a0, a1)) / f.x, 0., 1.);
       vec3 mixed = mix(mix(burnt(vec2(floor(a1) + 1., r1)), burnt(vec2(floor(a1), r1)), over.y), mix(burnt(vec2(floor(a0) + 1., r0)), burnt(vec2(floor(a0), r0)), over.x), part.y);
-      float lod = max(log2(pixel / .012), 0.), k = .03 * exp2(floor(lod)), seen1 = 1. - smoothstep(.28, .75, f.y);
+      float lod = max(log2(pixel / .012), 0.), k = .03 * exp2(floor(lod)), seen1 = 1. - smoothstep(.38, .80, f.y);
       float dust = mix(noise2(p / k), noise2(p / k * .5 + 9.), fract(lod)) - .5, batch = noise2(p * .8 + whose) - .5;   // as wide as it is high
       body *= mix(vec3(1.), mixed, block.x * seen1) * (1. + dust * .3 * (1. - seen1) + batch * .08);
       if (seen1 < 1.) {   // from single bricks to patches of 2 by 3, and on to 4 by 6

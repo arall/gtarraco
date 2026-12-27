@@ -1,0 +1,253 @@
+{
+ "wall": "c2932402CF5523D_1",
+ "note": "Finques Boronat on the chamfer. Tall brick screen above the barred mezzanine; exact return of the balconies is obscured.",
+ "sections": [
+  {
+   "x0": 0,
+   "x1": 5.66,
+   "top": 27.57,
+   "skin": {
+    "m": "stucco_rough",
+    "t": [
+     192,
+     151,
+     126
+    ]
+   },
+   "base": {
+    "top": 3.87,
+    "skin": {
+     "m": "stucco_smooth",
+     "t": [
+      160,
+      162,
+      167
+     ]
+    }
+   },
+   "bands": [
+    {
+     "x0": 0,
+     "x1": 5.66,
+     "h0": 0,
+     "h1": 0.77,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       110,
+       111,
+       117
+      ]
+     }
+    },
+    {
+     "x0": 0,
+     "x1": 5.66,
+     "h0": 3.87,
+     "h1": 6.05,
+     "skin": {
+      "m": "stucco_rough",
+      "t": [
+       142,
+       112,
+       94
+      ]
+     }
+    },
+    {
+     "x0": 0,
+     "x1": 3.69,
+     "h0": 6.05,
+     "h1": 27.57,
+     "skin": {
+      "m": "brick_red",
+      "t": [
+       182,
+       111,
+       86
+      ]
+     },
+     "out": 0.93
+    }
+   ],
+   "ground": [
+    {
+     "x0": 1.52,
+     "x1": 2.83,
+     "h0": 0,
+     "h1": 2.82,
+     "kind": "roller",
+     "skin": {
+      "m": "shutter_metal",
+      "t": [
+       73,
+       65,
+       61
+      ]
+     }
+    },
+    {
+     "x0": 2.88,
+     "x1": 4.25,
+     "h0": 0,
+     "h1": 2.82,
+     "kind": "shop",
+     "inside": "office",
+     "style": "poster",
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       42,
+       39,
+       41
+      ]
+     }
+    }
+   ],
+   "windows": [
+    {
+     "x0": 0.46,
+     "x1": 2.64,
+     "h0": 4.46,
+     "h1": 5.65,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        232,
+        230,
+        219
+       ]
+      },
+      "leaves": 2
+     },
+     "xs": [
+      0.46,
+      3.46
+     ],
+     "grille": {
+      "style": "bars",
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        42,
+        39,
+        41
+       ]
+      },
+      "out": 0.08
+     }
+    },
+    {
+     "x0": 3.88,
+     "x1": 5.07,
+     "h0": 6.91,
+     "h1": 8.32,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        232,
+        230,
+        219
+       ]
+      },
+      "leaves": 2
+     },
+     "hs": [
+      6.91,
+      9.8,
+      12.69,
+      15.58,
+      18.47,
+      21.36,
+      24.25
+     ],
+     "blind": {
+      "type": "roller",
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        232,
+        230,
+        219
+       ]
+      },
+      "down": 0.76
+     }
+    }
+   ],
+   "trims": [
+    {
+     "x0": 0,
+     "x1": 3.69,
+     "h0": 6.05,
+     "h1": 6.28,
+     "type": "string",
+     "hs": [
+      6.05,
+      8.94,
+      11.83,
+      14.72,
+      17.61,
+      20.5,
+      23.39
+     ],
+     "skin": {
+      "m": "stucco_rough",
+      "t": [
+       192,
+       151,
+       126
+      ]
+     },
+     "out": 0.98
+    }
+   ],
+   "extras": [
+    {
+     "x0": 1.45,
+     "x1": 4.98,
+     "h0": 2.8,
+     "h1": 3.5,
+     "type": "sign",
+     "text": "FINQUES BORONAT",
+     "board": [
+      54,
+      54,
+      61
+     ],
+     "ink": [
+      255,
+      193,
+      78
+     ]
+    },
+    {
+     "x0": 0,
+     "x1": 5.66,
+     "h0": 5.91,
+     "h1": 6.01,
+     "type": "cables"
+    },
+    {
+     "x0": 0,
+     "x1": 5.66,
+     "h0": 27.57,
+     "h1": 28.51,
+     "type": "fence",
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       93,
+       44,
+       40
+      ]
+     },
+     "out": 0.04,
+     "style": "railing"
+    }
+   ]
+  }
+ ]
+}

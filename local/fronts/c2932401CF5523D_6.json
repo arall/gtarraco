@@ -1,0 +1,315 @@
+{
+ "wall": "c2932401CF5523D_6",
+ "note": "Number 32: black and gold bakery, pale tiled first floor and three full balconies with changing rail patterns. Upper door heads partly hidden.",
+ "sections": [
+  {
+   "x0": 0,
+   "x1": 7.3,
+   "top": 13.14,
+   "skin": {
+    "m": "stucco_smooth",
+    "t": [
+     226,
+     220,
+     208
+    ]
+   },
+   "base": {
+    "top": 3.7,
+    "skin": {
+     "m": "travertine",
+     "t": [
+      196,
+      179,
+      163
+     ]
+    }
+   },
+   "bands": [
+    {
+     "x0": 0,
+     "x1": 7.3,
+     "h0": 3.7,
+     "h1": 6.82,
+     "skin": {
+      "m": "tile_ceramic",
+      "t": [
+       207,
+       198,
+       185
+      ]
+     }
+    }
+   ],
+   "ground": [
+    {
+     "x0": 0.45,
+     "x1": 1.4,
+     "h0": 0,
+     "h1": 2.54,
+     "kind": "door",
+     "style": "dark glass horizontal bars",
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       155,
+       156,
+       149
+      ]
+     },
+     "leaves": 1,
+     "fanlight": 0.47
+    },
+    {
+     "x0": 1.45,
+     "x1": 6.1,
+     "h0": 0,
+     "h1": 2.54,
+     "kind": "glazing",
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       42,
+       39,
+       41
+      ]
+     },
+     "grid": {
+      "cols": 1,
+      "rows": 1
+     },
+     "depth": 0.12,
+     "door": {
+      "x0": 3.55,
+      "x1": 4.85,
+      "h1": 2.26
+     },
+     "inside": "bakery",
+     "bar": 0.1
+    }
+   ],
+   "windows": [
+    {
+     "x0": 1.2,
+     "x1": 2.08,
+     "h0": 4,
+     "h1": 6.26,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        232,
+        230,
+        219
+       ]
+      },
+      "leaves": 2
+     },
+     "xs": [
+      1.2,
+      4.4
+     ],
+     "blind": {
+      "type": "roller",
+      "down": 0.93,
+      "skin": {
+       "m": "slats_roller",
+       "t": [
+        179,
+        153,
+        128
+       ]
+      }
+     }
+    },
+    {
+     "x0": 1.1,
+     "x1": 2.22,
+     "h0": 6.96,
+     "h1": 9.41,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        92,
+        53,
+        47
+       ]
+      },
+      "leaves": 2
+     },
+     "xs": [
+      1.1,
+      4.3
+     ],
+     "hs": [
+      6.96,
+      10.01
+     ],
+     "blind": {
+      "type": "roller",
+      "down": 0.18,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        232,
+        230,
+        219
+       ]
+      }
+     }
+    }
+   ],
+   "balconies": [
+    {
+     "x0": 0.27,
+     "x1": 5.98,
+     "h": 4,
+     "out": 1.02,
+     "slab": {
+      "thick": 0.24,
+      "skin": {
+       "m": "travertine",
+       "t": [
+        196,
+        179,
+        163
+       ]
+      },
+      "style": "plain"
+     },
+     "rail": {
+      "type": "iron",
+      "style": "horizontal",
+      "h": 1,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        92,
+        53,
+        47
+       ]
+      }
+     }
+    },
+    {
+     "x0": 0.27,
+     "x1": 5.98,
+     "h": 6.96,
+     "out": 1.09,
+     "slab": {
+      "thick": 0.24,
+      "skin": {
+       "m": "stucco_smooth",
+       "t": [
+        226,
+        220,
+        208
+       ]
+      },
+      "style": "plain"
+     },
+     "rail": {
+      "type": "iron",
+      "style": "plain",
+      "h": 1,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        42,
+        39,
+        41
+       ]
+      }
+     },
+     "hs": [
+      6.96,
+      10.01
+     ]
+    }
+   ],
+   "trims": [
+    {
+     "x0": 0.27,
+     "x1": 5.98,
+     "h0": 12.92,
+     "h1": 13.14,
+     "type": "cornice",
+     "out": 1.08,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       226,
+       220,
+       208
+      ]
+     },
+     "style": "plain"
+    }
+   ],
+   "extras": [
+    {
+     "x0": 1.55,
+     "x1": 6.11,
+     "h0": 2.66,
+     "h1": 3.28,
+     "type": "sign",
+     "text": "",
+     "board": [
+      25,
+      23,
+      29
+     ],
+     "ink": [
+      221,
+      175,
+      104
+     ],
+     "out": 0.1
+    },
+    {"type":"sign","x0":1.78,"x1":3.31,"h0":2.79,"h1":3.15,"text":"Forn de pa","font":"script","ink":[221,175,104],"board":null,"out":0.11},
+    {"type":"sign","x0":3.36,"x1":4.31,"h0":2.82,"h1":3.12,"text":"GRANIER","font":"serif","ink":[232,188,109],"board":null,"out":0.11},
+    {"type":"sign","x0":4.39,"x1":5.91,"h0":2.79,"h1":3.15,"text":"Cafeteria","font":"script","ink":[221,175,104],"board":null,"out":0.11},
+    {"type":"bar","line":[[1.46,0.34,-0.068],[3.54,0.34,-0.068]],"w":0.66,"d":0.09,"skin":{"m":"metal_painted","t":[42,39,41]}},
+    {"type":"bar","line":[[4.86,0.34,-0.068],[6.09,0.34,-0.068]],"w":0.66,"d":0.09,"skin":{"m":"metal_painted","t":[42,39,41]}},
+    {
+     "x0": 0.78,
+     "x1": 1.08,
+     "h0": 2.19,
+     "h1": 2.43,
+     "type": "house_number",
+     "text": "32"
+    },
+    {
+     "x0": 2.95,
+     "x1": 3.7,
+     "h0": 9.33,
+     "h1": 9.87,
+     "type": "ac"
+    },
+    {
+     "x0": 6.35,
+     "x1": 6.86,
+     "h0": 0.15,
+     "h1": 0.71,
+     "type": "ac",
+     "style": "meter box"
+    },
+    {
+     "x0": 6.34,
+     "x1": 6.82,
+     "h0": 2.17,
+     "h1": 2.48,
+     "type": "plaque"
+    },
+    {
+     "x0": 0,
+     "x1": 6.3,
+     "h0": 3.44,
+     "h1": 3.55,
+     "type": "cable"
+    }
+   ]
+  }
+ ]
+}

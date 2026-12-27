@@ -704,7 +704,7 @@ function frame(dt) {
   ferrers.userData.update(camera);
   if (font.userData.update(camera)) shade.soon();
   camera.getWorldDirection(heading);
-  if (!mapOnly) updateAudio(me, fly, heading, down('KeyW', 'ArrowUp') || touch.on, down('KeyS', 'ArrowDown'), trains, driving);
+  if (!mapOnly) updateAudio(me, fly, heading, down('KeyW', 'ArrowUp') || touch.on, down('KeyS', 'ArrowDown'), trains, driving, traffic?.all, blocks);
   if (relief && !relief.update(me.x, me.z)) relief.reflect(renderer, scene, me.x, me.y, me.z);
   play.update(dt, fly.on);
   finisher.render(false);
@@ -764,4 +764,4 @@ loaded(!zone);
 performance.mark('ride:loaded');
 $('#loading').classList.add('gone');
 if (new URLSearchParams(location.search).has('debug')) debugging('toggle');
-if (import.meta.env.DEV || import.meta.env.VITE_RIDE_CHECK === '1') window.game = { get driving() { return driving; }, get car() { return car; }, get knocks() { return knocks; }, folk: folkStats, play, signals, sight, shade, relief, paving, finisher, scene, city, places: PLACES, cars, crowd, traffic, trains, station, railwayPlan, zone, change, me, fly, look, keys, go: (i) => go(PLACES[i]), put, blocks, ground, camera, renderer, third: (on) => { third = on; } };
+if (import.meta.env.DEV || import.meta.env.VITE_RIDE_CHECK === '1') window.game = { get driving() { return driving; }, get car() { return car; }, get knocks() { return knocks; }, updateAudio, folk: folkStats, play, signals, sight, shade, relief, paving, finisher, scene, city, places: PLACES, cars, crowd, traffic, trains, station, railwayPlan, zone, change, me, fly, look, keys, go: (i) => go(PLACES[i]), put, blocks, ground, camera, renderer, third: (on) => { third = on; } };

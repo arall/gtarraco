@@ -72,7 +72,8 @@ into the row (`fold`), whole again. Houses, trees, benches, tables and container
 
 **Sound of the car:** `src/audio/car.js`. The engine is worked out from the rounds of Jolt (four cylinders, through a filter for the exhaust), so it follows the gears without a jump; road and wind are noise. Skids, knocks, the doors and the turn of the key are
 CC0 recordings, cut by `scripts/sounds.py`, 200 kB, fetched with the physics. A lamp that falls is heard in parts: the blow, then iron and glass when it strikes the road (`landed` in `knocks.js`). `LOUD` is the volume of all of it; when tyres squeal is said by `squeal` in `driving.js`. Sound effects of ElevenLabs are not used: its terms do not allow them to be given away as separate files, which a public repository does.
-`node scripts/car_sound.mjs <file.wav>` drives a round without the game and writes what is heard. Other cars make no sound yet.
+`node scripts/car_sound.mjs <file.wav>` drives a round without the game and writes what is heard.
+**Sound of the traffic:** `src/audio/traffic.js` gives an engine and tyres to the four nearest cars that move, each a little different, dulled when a house stands between. Their rounds follow from their speed: gears are guessed.
 
 **Check:** `node scripts/play_check.mjs <folder>` gets off the bike, walks, takes a car, drives and gets out.
 

@@ -5,7 +5,7 @@ const LOUD = 0.4;                                // of all of it, beside the tow
 const KEY = 1.05, WAKES = [0.9, 1.3];            // seconds from the door to the key; from the key until the engine is heard under its recording, and until it is all there
 
 /** The blows of four cylinders, two in every round of the crank, none quite like the other. */
-function blows(ctx, dice) {
+export function blows(ctx, dice) {
   const long = Math.round(ctx.sampleRate * 60 / REF * TURNS), buffer = ctx.createBuffer(1, long, ctx.sampleRate), d = buffer.getChannelData(0), each = long / TURNS / 2, own = [1, 0.86, 0.95, 0.8];
   for (let n = 0; n < TURNS * 2; n++) {
     const at = (n + (dice() - 0.5) * 0.035) * each, high = own[n % 4] * (0.92 + dice() * 0.16);
@@ -22,7 +22,7 @@ function blows(ctx, dice) {
  * The car that is driven. The engine is worked out from its rounds: a recording would jump between speeds. Skids and knocks are recordings
  * (scripts/sounds.py), fetched when somebody first gets in. `knock` plays one of KNOCKS.
  */
-export function createCar(ctx, output, noise, dice, base) {
+export function createCar(ctx, output, noise, dice, base, beats = blows(ctx, dice)) {
   const mix = ctx.createWaveShaper(), loud = ctx.createGain(), all = ctx.createGain(), sounds = {}, turn = {}; let asked = null, since = null, last = -1, key = null;
   mix.curve = Float32Array.from({ length: 2049 }, (_, i) => 0.5 * Math.tanh((i - 1024) / 512)); all.gain.value = 0; loud.gain.value = LOUD; all.connect(mix).connect(loud).connect(output);
   const node = (type, hz, q, gain) => { const f = ctx.createBiquadFilter(); f.type = type; f.frequency.value = hz; f.Q.value = q; if (gain !== undefined) f.gain.value = gain; return f; };
@@ -30,7 +30,7 @@ export function createCar(ctx, output, noise, dice, base) {
   const set = (param, v, soft = 0.05) => param.setTargetAtTime(v, ctx.currentTime, soft);
 
   // Blows go through an exhaust, whose tones stay where they are while the rounds rise
-  const engine = loop(blows(ctx, dice)), drive = ctx.createGain(), bent = ctx.createWaveShaper(), open = node('lowpass', 300, 0.4), dull = node('lowpass', 900, 0.5), motor = ctx.createGain();
+  const engine = loop(beats), drive = ctx.createGain(), bent = ctx.createWaveShaper(), open = node('lowpass', 300, 0.4), dull = node('lowpass', 900, 0.5), motor = ctx.createGain();
   bent.curve = Float32Array.from({ length: 1025 }, (_, i) => Math.tanh((i - 512) / 340)); drive.gain.value = 0.5; motor.gain.value = 0;
   engine.connect(drive).connect(bent).connect(node('highpass', 38, 0.6)).connect(node('peaking', 95, 1.1, 7)).connect(node('peaking', 190, 1.4, 3)).connect(open).connect(dull).connect(motor).connect(all);
   // the air it draws, stronger at every blow

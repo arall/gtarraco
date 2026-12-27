@@ -36,13 +36,25 @@ export function levelSteps(ground, surveys, things, city) {
     const y = at(x, z);
     if (ground.plain || x < 225 || x > 290 || z < -250 || z > -195) return y;
     const [d, t] = along(x, z), w = ease((t - 66) / 12) * ease((122 - t) / 7) * ease((d + 12) / 3) * ease((14 - d) / 5.5);
-    return w ? y + w * (levelAt(d, t) - y) : y;
+    // Match the uncut terrain at the western edge of the cobbles.
+    const join = ease((t - 72.8) / 1.1) * ease((d + 6) / 2);
+    const blend = 1 - (1 - join) * ease((t - 71) / 1.8) * ease((77 - t) / 1.5) * ease((d + 8) / 2) * ease(-d / .7);
+    const level = w ? y + w * blend * (levelAt(d, t) - y) : y;
+    // Estimated landing at the low door and barred light of c3736810, outside the stair flight.
+    const landing = ease((t - 72.8) / 1.1) * ease((80 - t) / 2) * ease((d + 4) / 2) * ease(-d / .9);
+    // The second doorway lies just short of the stair flight. Keep the approach
+    // under its 62.94 m sill and taper back to the measured steps at t=87.3.
+    const east = ease((t - 81) / 2.6) * ease((LEFT - t) / 1.6) * ease((d + 4.5) / 2.5) * ease(-d / .9);
+    return level + landing * (62.82 - level) + east * (62.85 - level);
   };
   for (const node of ground.h.keys()) {   // nor does it rise inside the cloister
     const x = ground.x0 + node % ground.nx * ground.step, z = ground.z0 + Math.floor(node / ground.nx) * ground.step, [u, v] = plan(x, z);
     if (u > 56 && u < 116 && v > -72 && v < -20) ground.h[node] = Math.min(ground.h[node], LEVEL + 1.6);
   }
-  surveys.find((q) => q.outline.some((p) => p[0].some(([x, z]) => Math.hypot(x - spot(0, 98)[0], z - spot(0, 98)[1]) < 25))).clear.push([[spot(-3, LEFT - 1), spot(-3, RIGHT + 1), spot(START + DEEP + 0.25, RIGHT + 1), spot(START + DEEP + 0.25, LEFT - 1)]]);
+  const square = surveys.find((q) => q.outline.some((p) => p[0].some(([x, z]) => Math.hypot(x - spot(0, 98)[0], z - spot(0, 98)[1]) < 25)));
+  square.clear.push([[spot(-3, LEFT - 1), spot(-3, RIGHT + 1), spot(START + DEEP + 0.25, RIGHT + 1), spot(START + DEEP + 0.25, LEFT - 1)]]);
+  // The original terrain otherwise overhangs the surveyed paving at the doorway.
+  square.clear.push([[spot(-.7, 72.8), spot(-.7, 77), spot(-6, 77), spot(-6, 72.8)]]);
   // Trees as the orthophoto and the panoramas show them; the aerial survey took walls and roofs for some.
   const own = (u, v) => (u > 3 && u < 114 && v > -69 && v < -21) || (u > 35 && u < 134 && v > 10.5 && v < 32.5);
   city.trees = city.trees.filter(([x, z]) => !own(...plan(x, z)));
@@ -75,8 +87,21 @@ function steps(k, ground) {
     }
   }
   // the houses at both sides were built from the old ground: rough masonry closes what shows under them
-  const foot = (a, b, side) => { const g = new Front(k.yard, a, b, 0, k.fine), n = 8, low = (i) => { const x = a[0] + (b[0] - a[0]) * i / n, z = a[1] + (b[1] - a[1]) * i / n; ground.plain = true; const y = ground.at(x, z); ground.plain = false; return Math.max(y + 0.25, ground.at(x, z) + 0.4); }; for (let i = 0; i < n; i++) g.quad([g.len * i / n, FOOT - 1, side], [g.len * (i + 1) / n, FOOT - 1, side], [g.len * (i + 1) / n, low(i + 1), side], [g.len * i / n, low(i), side], SKIN.grey, [0, 0, 1]); };
-  foot([258.27, -229.15], [253.78, -222.43], 0.05); foot([253.78, -222.43], [241.94, -230.65], -0.05); foot([270.8, -209.46], [275.71, -215.49], 0.05);
+  const foot = (a, b, side, limit = Infinity) => {
+    const g = new Front(k.yard, a, b, 0, k.fine), n = 8;
+    const low = (i) => {
+      const x = a[0] + (b[0] - a[0]) * i / n, z = a[1] + (b[1] - a[1]) * i / n;
+      ground.plain = true;
+      const y = ground.at(x, z);
+      ground.plain = false;
+      return Math.min(limit, Math.max(y + 0.25, ground.at(x, z) + 0.4));
+    };
+    for (let i = 0; i < n; i++) g.quad([g.len * i / n, FOOT - 1, side], [g.len * (i + 1) / n, FOOT - 1, side], [g.len * (i + 1) / n, low(i + 1), side], [g.len * i / n, low(i), side], SKIN.grey, [0, 0, 1]);
+  };
+  foot([258.27, -229.15], [253.78, -222.43], 0.05);
+  // Keep the infill below the lowest sill on this frontage (62.84 m).
+  foot([253.78, -222.43], [241.94, -230.65], -0.05, 62.83);
+  foot([270.8, -209.46], [275.71, -215.49], 0.05);
   for (const t of FOUNTAINS) fountain(k, f, t - LEFT, { pale, paleSmooth, bronze, dark });
   // hand rails of iron
   for (const x of [FOUNTAINS[0] - LEFT + 1.35, FOUNTAINS[1] - LEFT - 1.35]) {

@@ -46,6 +46,16 @@ def straight(ring, off=0.12):
     return p
 
 
+def garden_enclosure(walls):
+    """c3431908CF5533A: street corner from panoramas 890, 887, 893 and 895."""
+    a, b = [-97.65, 238.91], [-53.58, 227.76]
+    for wall in walls:
+        if wall['c'] or [wall['p'][0], wall['p'][-1]] not in ([a, b], [b, a]):
+            continue
+        # Heights above pavement, including coping. The east end is estimated.
+        wall.update(p=[a, [-71.89, 254.26], b], h=4.65, stoneProfile=[5.30, 4.65, 3.75])
+
+
 def save(city):
     json.dump(city, open(CITY + '.part', 'w'), separators=(',', ':'), ensure_ascii=False)
     os.replace(CITY + '.part', CITY)
@@ -60,23 +70,33 @@ def main():
     tall = np.asarray(Image.open('data/mdsn_e025.bin').convert('F').resize((2500, 1900), Image.BILINEAR))
     old = list(city['buildings'])
     shapes = [Polygon(np.array(b['r'][0]).reshape(-1, 2)).buffer(0) for b in old]
-    extra = json.load(open('local/plan_fixes.json')).get('extra', [])
-    leave = json.load(open('local/plan_fixes.json')).get('leave', [])
-    houses, late = [], []  # houses outside the zones come last, so that the others keep their place
+    corrections = json.load(open('local/plan_fixes.json'))
+    extra = corrections.get('extra', [])
+    leave = corrections.get('leave', [])
+    append = corrections.get('append', [])
+    houses, late, small, infill = [], [], [], {}
     for key, b in json.load(open('data/catastro.json'))['Building'].items():
         if len(b['ring']) < 4:
             continue
         ring = b['ring'][:-1] if b['ring'][0] == b['ring'][-1] else b['ring']
         shape = Polygon(ring).buffer(0)
-        if 'c' + key.split('.')[-1][:14] in leave:
+        ref = key.split('.')[-1][:14]
+        if 'c' + ref in leave or not isinstance(shape, Polygon) or shape.is_empty:
             continue
-        if isinstance(shape, Polygon) and shape.area > 12 and (zone.contains(shape.representative_point()) or 'c' + key.split('.')[-1][:14] in extra):
-            (late if not zone.contains(shape.representative_point()) else houses).append((key.split('.')[-1][:14], b, shape))
+        if 'c' + ref in append:
+            infill['c' + ref] = (ref, b, shape)
+        elif shape.area <= 12:
+            if 'c' + ref in extra:
+                small.append((ref, b, shape))
+        elif zone.contains(shape.representative_point()):
+            houses.append((ref, b, shape))
+        elif 'c' + ref in extra:
+            late.append((ref, b, shape))
     # Houses the Catastro does not draw, measured by us: "own" in plan_fixes.json, {name: {ring, year, use, note}}. Names are given
     # like the others, 14 characters, the last two of them X and a number.
-    for ref, b in json.load(open('local/plan_fixes.json')).get('own', {}).items():
+    for ref, b in corrections.get('own', {}).items():
         late.append((ref.lstrip('c'), b, Polygon(b['ring']).buffer(0)))
-    houses += late
+    houses += late + small + [infill[key] for key in append]
     covered = unary_union([s for *_, s in houses])
 
     gone = 0
@@ -85,7 +105,6 @@ def main():
             b['gone'] = 1
             gone += 1
 
-    corrections = json.load(open('local/plan_fixes.json'))
     fixes = corrections.get('houses', {})
     for k, b in enumerate(old):
         if b['id'] in corrections.get('gone', []):
@@ -216,6 +235,7 @@ def main():
             boundary = m['shape'].exterior.buffer(0.25)
             city['walls'] = [w for w in city['walls'] if not (
                 [w['p'][0], w['p'][-1]] in (ends, ends[::-1]) and boundary.covers(LineString(w['p'])))]
+    garden_enclosure(city['walls'])
     city['parcels_from'] = len(old)
     save(city)
     world, more = views.World(), 0

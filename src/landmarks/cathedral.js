@@ -36,12 +36,11 @@ export function levelSteps(ground, surveys, things, city) {
     const y = at(x, z);
     if (ground.plain || x < 225 || x > 290 || z < -250 || z > -195) return y;
     const [d, t] = along(x, z), w = ease((t - 66) / 12) * ease((122 - t) / 7) * ease((d + 12) / 3) * ease((14 - d) / 5.5);
-    // Match the uncut terrain at the western edge of the cobbles.
-    const join = ease((t - 72.8) / 1.1) * ease((d + 6) / 2);
-    const blend = 1 - (1 - join) * ease((t - 71) / 1.8) * ease((77 - t) / 1.5) * ease((d + 8) / 2) * ease(-d / .7);
+    // Match the neighbouring slabs along the full western seam.
+    const blend = 1 - ease((t - 70) / 2) * ease((78 - t) / 5) * ease((d + 8) / 3);
     const level = w ? y + w * blend * (levelAt(d, t) - y) : y;
     // Estimated landing at the low door and barred light of c3736810, outside the stair flight.
-    const landing = ease((t - 72.8) / 1.1) * ease((80 - t) / 2) * ease((d + 4) / 2) * ease(-d / .9);
+    const landing = ease((t - 72.8) / 1.1) * ease((80 - t) / 2) * ease((d + 5) / 3) * ease(-d / .9);
     // The second doorway lies just short of the stair flight. Keep the approach
     // under its 62.94 m sill and taper back to the measured steps at t=87.3.
     const east = ease((t - 81) / 2.6) * ease((LEFT - t) / 1.6) * ease((d + 4.5) / 2.5) * ease(-d / .9);

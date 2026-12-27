@@ -1,11 +1,21 @@
 {
+ "ok": true,
+ "round": 6,
+ "faults": [],
+ "history": [
+  {
  "ok": false,
- "round": 3,
+ "round": 5,
+ "faults": [
+  "_1, No. 4: street0 and tightbase0 now show the gate and meter panel, but crop the threshold. The comparison still shows a foreground wall across the approach. Verify the gate foot, pavement and first stair in a low oblique view from the lane; the photograph shows an open approach to the gate."
+ ]},
+  {
+ "ok": false,
+ "round": 4,
  "by": "independent reviewer",
  "faults": [
-  "MUST lilac render instead of cream. NICE heavy pipe, tilted lamp and compressed stairs. Cabinet improved, face unclear."
- ],
- "history": [
+  "_1, entrance to No. 4: the foreground wall hides the gate and meter panel in the comparison. The front and roof cameras are inside surrounding geometry. A clear street view of the gate, threshold and stair is needed to verify access. No separate plates were available for _1 or _6."
+ ]},
   {
    "ok": false,
    "round": 1,
@@ -22,6 +32,14 @@
    "faults": [
     "MUST _1: replace projecting AC cabinet with nearly flush panel and two meters at out 0.83. Match warm pale cream across _1, projecting band and _6 using tint_from_check; currently lemon yellow.",
     "NICE: smaller lamp left of window above junction box, thinner pipe without sleeve. Stair compressed, right window position and _6 uncertain."
+   ]
+  },
+  {
+   "ok": false,
+   "round": 3,
+   "by": "independent reviewer",
+   "faults": [
+    "MUST lilac render instead of cream. NICE heavy pipe, tilted lamp and compressed stairs. Cabinet improved, face unclear."
    ]
   }
  ]

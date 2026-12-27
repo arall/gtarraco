@@ -220,7 +220,7 @@ export class Traffic {
       if (!c.lane || Math.abs(c.x - p.x) > 5 || Math.abs(c.z - p.z) > 5) continue;
       const { L, W } = this.kinds[c.name].k, s = Math.sin(c.yaw), k = Math.cos(c.yaw), dx = p.x - c.x, dz = p.z - c.z, u = dx * k - dz * s, v = dx * s + dz * k, a = W / 2 + r - Math.abs(u), b = L / 2 + r - Math.abs(v);
       if (a <= 0 || b <= 0) continue;
-      const [x, z] = a < b ? [Math.sign(u) || 1, 0] : [0, Math.sign(v) || 1], d = Math.min(a, b); hit = { x: x * k + z * s, z: z * k - x * s };
+      const [x, z] = a < b ? [Math.sign(u) || 1, 0] : [0, Math.sign(v) || 1], d = Math.min(a, b); hit = { x: x * k + z * s, z: z * k - x * s }; hit.into = -(s * hit.x + k * hit.z) * c.v;   // m/s with which it comes at one
       p.x += hit.x * d; p.z += hit.z * d;
     }
     return hit;

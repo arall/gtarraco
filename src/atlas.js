@@ -1,5 +1,6 @@
 import { t, onLanguage } from './i18n.js';
 import './atlas.css';
+import { options } from './play/options.js';
 
 export const sites = [
   [-754,-308,'Plaça Imperial Tàrraco'], [-848,-216,'Estació d’Autobusos'], [-771,211,'Tàrraco Arena Plaça'],
@@ -69,7 +70,40 @@ function plan(city, ground) {
 export function atlas(city, ground, me, keys, teleport, play) {
   const $ = s => document.querySelector(s), mini = $('#map'), dialog = $('#atlas'), canvas = $('#atlas canvas');
   const sheet = plan(city,ground), {x0,z0} = city.grid;
-  let x, z, zoom;
+  let x, z, zoom, chosen = null;
+  const layers = document.createElement('div'), card = document.createElement('section'); layers.id = 'layers'; card.hidden = true; dialog.append(layers, card);
+  const button = (text, act) => { const b = document.createElement('button'); b.textContent = text; b.onclick = act; return b; };
+  function sheets() {
+    layers.replaceChildren(...play.layers.map(l => {
+      const b = button(t(`layer_${l}`), () => { play.toggle(l); choose(null); sheets(); });
+      b.setAttribute('aria-pressed', !options.hidden.includes(l)); return b;
+    }));
+  }
+  /** The spot or place that was tapped, and what can be done with it. */
+  function choose(spot) {
+    chosen = spot; card.hidden = !spot; draw(true); if (!spot) return;
+    const name = document.createElement('strong'); name.textContent = spot.name;
+    card.replaceChildren(name,
+      ...(spot.mission && !spot.on ? [button(t('follow'), () => { play.follow(spot.mission); choose(null); })] : []),
+      spot.marked ? button(t('unmark'), () => { play.mark(null); choose(null); }) : button(t('mark'), () => { play.mark(spot); choose(null); }),
+      button(t('travel'), () => travel(spot)));
+  }
+  function travel(spot) {
+    if (teleport(spot.x,spot.z)) {
+      dialog.close(); mini.blur();
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
+        $('#view').animate([{opacity:0},{opacity:1}],300);
+    } else $('#atlas aside').textContent = t('atlasBlocked');
+  }
+  /** The name of the street at a spot, else of its quarter. */
+  function called(a,b) {
+    let best = 25, name = '';
+    for (const s of city.streets) if (s.n) for (let i=1;i<s.p.length;i++) {
+      const [u,v] = s.p[i-1], dx = s.p[i][0]-u, dz = s.p[i][1]-v, k = Math.max(0,Math.min(1,((a-u)*dx+(b-v)*dz)/(dx*dx+dz*dz || 1))), d = Math.hypot(a-u-k*dx,b-v-k*dz);
+      if (d<best) { best = d; name = s.n; }
+    }
+    return name || district(a,b);
+  }
   function draw(full) {
     const target = full ? canvas : mini, c = target.getContext('2d');
     const w = target.clientWidth, h = target.clientHeight, ratio = Math.min(2,devicePixelRatio);
@@ -109,6 +143,7 @@ export function atlas(city, ground, me, keys, teleport, play) {
       }
     }
     play.paint(c, (a,b) => [((a-cx)*cos-(b-cz)*sin)*scale, ((b-cz)*cos+(a-cx)*sin)*scale], full, scale, w, h);
+    if (full && chosen) { c.beginPath(); c.arc((chosen.x-cx)*scale,(chosen.z-cz)*scale,17,0,7); c.strokeStyle = '#1261d6'; c.lineWidth = 3; c.stroke(); c.strokeStyle = 'white'; }
     c.translate(px,py); if (full) c.rotate(-me.yaw);
     c.fillStyle = '#1261d6'; c.beginPath(); c.moveTo(0,-12); c.lineTo(9,10); c.lineTo(0,6); c.lineTo(-9,10); c.closePath(); c.stroke(); c.fill();
   }
@@ -122,7 +157,7 @@ export function atlas(city, ground, me, keys, teleport, play) {
     $('#nearby').textContent = dist(site)<=30 ? `${site[2]} · ${Math.round(dist(site))} m` : '';
   }
   function center() { x=me.x; z=me.z; draw(true); }
-  mini.onclick = () => { keys.clear(); dialog.showModal(); zoom=.85; center(); };
+  mini.onclick = () => { keys.clear(); dialog.showModal(); zoom=.85; sheets(); center(); };
   mini.onkeydown = e => { if (['Enter',' '].includes(e.key)) { e.preventDefault(); mini.click(); } };
   const title = () => mini.setAttribute('aria-label',mini.title=t('map'));
   title(); onLanguage(title);
@@ -153,12 +188,8 @@ export function atlas(city, ground, me, keys, teleport, play) {
   canvas.onpointerup = e => {
     if (!tap || tap.pointerId!==e.pointerId || Math.hypot(e.clientX-tap.clientX,e.clientY-tap.clientY)>6) return;
     tap = null;
-    const ok = teleport(x+(e.clientX-innerWidth/2)/zoom,z+(e.clientY-innerHeight/2)/zoom);
-    if (ok) {
-      dialog.close(); mini.blur();
-      if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
-        $('#view').animate([{opacity:0},{opacity:1}],300);
-    } else $('#atlas aside').textContent = t('atlasBlocked');
+    const a = x+(e.clientX-innerWidth/2)/zoom, b = z+(e.clientY-innerHeight/2)/zoom;
+    choose(play.pick(a,b,zoom) ?? {x:a, z:b, name:called(a,b)});
   };
   canvas.onpointermove = e => {
     if (!fingers.has(e.pointerId)) return;
@@ -168,7 +199,7 @@ export function atlas(city, ground, me, keys, teleport, play) {
     const [u,v,r] = gesture(); move(r/d,u,v,u-a,v-b);
   };
   canvas.onlostpointercapture = e => fingers.delete(e.pointerId);
-  dialog.onclose = () => { fingers.clear(); tap=null; $('#atlas aside').textContent=t('atlasHelp'); };
+  dialog.onclose = () => { fingers.clear(); tap=chosen=null; card.hidden=true; $('#atlas aside').textContent=t('atlasHelp'); };
   addEventListener('resize',()=>{ if (dialog.open) draw(true); });
   return { update, get open() { return dialog.open; } };
 }

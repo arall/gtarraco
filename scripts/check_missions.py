@@ -21,8 +21,12 @@ def texts(what, t):
 
 for i, it in items.items():
     texts(f'item {i}', it['name'])
+    bad += [f'item {i}: nobody is a {k}' for k in it.get('at', []) if k not in {p['kind'] for p in places.values()}]
+    if it.get('at') and not it.get('price'):
+        bad.append(f'item {i}: sold without a price')
 for m in names:
     d = load(f'public/missions/{m}/mission.json')
+    bad += [f'{m}: comes after {n}, which is no mission' for n in d.get('after', []) if n not in names]
     texts(f'{m} title', d['title'])
     for n, s in enumerate(d['steps']):
         w = f'{m} step {n}'

@@ -83,7 +83,7 @@ export class Trains {
     for (const c of this.cars) {
       if (Math.abs(y - c.y) > 2.5) continue;   // under a bridge
       const s = Math.sin(c.yaw), k = Math.cos(c.yaw), dx = p.x - c.x, dz = p.z - c.z, u = dx * k - dz * s; if (Math.abs(dx * s + dz * k) > c.half + r || Math.abs(u) >= W + r) continue;
-      const e = u < 0 ? -1 : 1, d = W + r - Math.abs(u); hit = { x: k * e, z: -s * e }; p.x += hit.x * d; p.z += hit.z * d;
+      const e = u < 0 ? -1 : 1, d = W + r - Math.abs(u); hit = { x: k * e, z: -s * e, into: c.v }; p.x += hit.x * d; p.z += hit.z * d;
     }
     return hit;
   }

@@ -1,6 +1,17 @@
 #wallet { right: 20px; bottom: 92px; text-align: right; font-variant-numeric: tabular-nums; pointer-events: none; }
 #wallet b { font-size: 20px; color: #a9e2a0; } #wallet span { display: block; font-size: 13px; opacity: .85; }
-#stamina { height: 5px; margin-top: 6px; border-radius: 3px; background: #ffffff33; overflow: hidden; } #stamina i { display: block; height: 100%; background: #f0c04a; transform-origin: left; }
+.gauge { height: 6px; margin-top: 6px; border-radius: 3px; background: #ffffff33; overflow: hidden; } .gauge i { display: block; height: 100%; background: #f0c04a; transform-origin: left; } #health i { background: #e2574c; } #health.short { outline: 2px solid #e2574c; }
+#wallet { min-width: 128px; } #wallet time { display: block; font-size: 14px; }
+#goal small { margin-left: 8px; opacity: .8; white-space: nowrap; } #goal em { font-style: normal; } #goal em::before { content: '\A'; white-space: pre; }
+#dash { right: 150px; bottom: 24px; text-align: right; pointer-events: none; } #dash[hidden] { display: none; } #dash b { display: inline-block; min-width: 1.2em; margin-left: 8px; color: #f7d25c; font-size: 20px; } #dash .gauge.bad i { background: #e2574c; }
+#pain { position: fixed; inset: 0; z-index: 4; opacity: 0; pointer-events: none; background: radial-gradient(#0000 35%, #c01818); }
+.nohelp #help { display: none; }
+#pause { width: min(720px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); box-sizing: border-box; padding: 18px 20px; border: 0; border-radius: 16px; background: #10161cf5; color: #fff; overflow: auto; touch-action: pan-y; } #pause::backdrop { background: #0008; }
+#pause header, #pause .row { display: flex; align-items: center; gap: 8px; } #pause h2 { flex: 1; margin: 0; font-size: 24px; }
+#pause nav, #pause footer { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0; } #pause nav[hidden] { display: none; } #pause footer { margin-bottom: 0; }
+#pause .row { flex-wrap: wrap; padding: 10px 0; border-top: 1px solid #ffffff22; } #pause .row > :first-child { flex: 1; min-width: 150px; } #pause .row.on strong { color: #f7d25c; } #pause .row small { display: block; opacity: .75; }
+#pause button, #pause select { border: 0; border-radius: 9px; padding: 9px 13px; background: #2b3a45; color: #fff; font: 600 14px system-ui; cursor: pointer; } #pause button:hover:not(:disabled) { background: #29576b; } #pause button:disabled { opacity: .4; cursor: default; }
+#pause button[aria-pressed=true] { background: #fff; color: #10161c; } #pause .close { font-size: 20px; padding: 4px 13px; } #pause .keys { white-space: pre-line; } #pause input[type=checkbox] { width: 20px; height: 20px; }
 #goal { left: 16px; top: 104px; max-width: 330px; pointer-events: none; } #goal:empty, #use:empty, #told:empty { display: none; } #goal strong { display: block; color: #f7d25c; }
 #use { left: 50%; bottom: 96px; transform: translateX(-50%); border: 0; color: #fff; font: 600 16px system-ui; cursor: pointer; }
 #swap { right: 20px; bottom: 210px; border: 0; font-size: 26px; }
@@ -12,6 +23,6 @@
 #shelf { position: absolute; left: 0; right: 0; bottom: 18vh; display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; } #shelf:empty { display: none; }
 #shelf button { border: 0; border-radius: 12px; padding: 12px 18px; min-width: 150px; background: #10161ce0; color: #fff; font: 600 16px system-ui; cursor: pointer; } #shelf button:hover, #shelf button:focus-visible { background: #29576b; } #shelf small { display: block; opacity: .8; }
 #curtain { position: fixed; inset: 0; z-index: 6; background: #000; opacity: 0; pointer-events: none; }
-@media (max-width: 700px) { #goal { top: 150px; font-size: 13px; right: 16px; max-width: none; } #use { bottom: 190px; } }
-.indoors :is(#swap, #places, #menu, #help, #map, #location, #nearby, #speed, #credit, #goal, #use, #note) { visibility: hidden; }
+@media (max-width: 700px) { #goal { top: 178px; font-size: 13px; right: 16px; max-width: none; } #use { bottom: 190px; } #dash { right: 20px; bottom: 270px; } #swap { bottom: 340px; } }
+.indoors :is(#swap, #places, #menu, #help, #map, #location, #nearby, #speed, #dash, #credit, #goal, #use, #note) { visibility: hidden; }
 .indoors #wallet { bottom: auto; top: 11vh; }

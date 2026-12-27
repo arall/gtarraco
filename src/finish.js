@@ -86,6 +86,7 @@ const Finish = {
 export class Finisher {
   constructor(renderer, scene, camera, temporal = false) {
     const target = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: temporal ? 0 : 4, depthTexture: new THREE.DepthTexture(4, 4, THREE.FloatType) });
+    this.quality = 1;   // chosen by the player
     this.scene = scene; this.camera = camera; this.renderer = renderer; this.target = target;
     this.middle = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, depthBuffer: false });
     this.pass = new ShaderPass(Finish);
@@ -106,7 +107,7 @@ export class Finisher {
   resize(w, h) {
     const k = this.renderer.getPixelRatio();
     this.w = w; this.h = h;
-    const ratio = this.history ? Math.min(k, 1.25) * this.budget.scale : k;
+    const ratio = (this.history ? Math.min(k, 1.25) * this.budget.scale : k) * this.quality;
     const x = Math.max(1,Math.floor(w * ratio)), y = Math.max(1,Math.floor(h * ratio));
     this.target.setSize(x,y);
     this.middle.setSize(x,y);

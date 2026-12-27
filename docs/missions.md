@@ -8,17 +8,27 @@ New content is data, not code. `python3 scripts/check_missions.py` says what is 
 | `public/missions/<name>/mission.json` | title, steps and scenes, with the text of every line in Catalan, Spanish and English |
 | `public/missions/<name>/<scene>.mp3`, `<scene>.ai.json` | the voices of a scene in Catalan; how they were made and when each line begins |
 | `public/characters/<name>.json` | somebody with a name: `body` (`public/people/humans/`), age, voice |
-| `public/items.json` | things: name, price, `effects` on the bars of the player |
+| `public/items.json` | things: name, price, `at` the kinds of places that sell them, `here` when they are had at the counter, `effects` on the bars of the player |
 | `public/city/places.json` | shops and services by kind; made by `scripts/places.py` from OpenStreetMap. Do not edit it |
 | `public/city/places_own.json` | places and corrections by hand; `door` is where one stands to go in |
-| `src/play/` | `index.js` steps, scenes, shops, screen; `rooms.js` and `boada.js` insides, built with `kit.js`; `cast.js` actors; `state.js` what is kept in the browser |
+| `src/play/` | `index.js` steps, scenes, shops, screen; `rooms.js` and `boada.js` insides, built with `kit.js`; `cast.js` actors; `state.js` what is kept in the browser; `menu.js` the menu and the counters; `options.js` what the player chose |
 
 ## A new mission
 1. Copy `public/missions/pa_boada/`, change `mission.json`, add its name to `index.json`.
 2. Steps: `go` (a place, maybe a `scene`), `buy` (`kinds` of places, `items`), `bring` (an `item` to a place; `wrong` says what happens with another one). `give`: `cash`, `eat`.
 3. Lines: `who` speaks, `shot` is a view of the room (`shots` in `rooms.js`), `act` shows a thing of the room, `fade` goes through black first. Characters say *tu* to the player.
+   `"after": ["<name>"]` beside `title` keeps a mission shut until those are done. Several may be open at once: the player picks one in the menu or on the map.
 4. It can be played at once with subtitles only. Voices: `python3 scripts/voices.py <name>`, then `python3 scripts/lips.py <name>` for the lips; only lines that changed are spoken again. `"take": 2` gives another reading.
 5. `?play=new` begins from nothing. `node scripts/mission_check.mjs <folder>` plays the mission of Casa Boada through.
+
+## The player
+- **Health** (`State.hurt`, `heal`): knocks in a car or on the bike, cars and trains that run into one. It comes back by itself up to half, the rest with food, a first-aid kit or at a hospital. At nothing one wakes at the nearest hospital the next morning, 60 € poorer, or less if there is less.
+- **Clock**: the one of the station and the trains (`src/street/timetable.js`), four times as fast as ours. It has no night: after 23:40 comes 5:20 of the next day. The light does not follow it yet.
+- **Money**: shops take cash first, then the card. Every bank of the map has a cash machine.
+- **Places**: a kind of place opens when something in `items.json` is sold there. Only supermarkets have a room; the others are a window.
+- **Cars** (`condition` in `main.js`): each knock adds its speed; at 120 m/s in all the engine stops. A car that is left with dents keeps them until it is far away.
+- **Saved games**: the game that goes on is written every 10 s and when a window shuts; three slots by hand. Kept: money, bag, bars, day and hour, missions, mark, place. Not kept: cars, traffic, the bike.
+- Prices, harm and what food does are guessed. `node scripts/play_basics_check.mjs <folder>` goes through all of it.
 
 ## What is made with AI
 Beside every sound lies `<scene>.ai.json` with provider, model, id, settings and prompt of each voice, seed and date. The voices were designed from a text; the id works for others only when
@@ -39,5 +49,5 @@ A tribute to Eduard Boada i Pascual (1942-2024), who ran the bar at Carrer Rovir
 ## Open
 - Boada is a likeness by eye (`docs/humans.md`).
 - The front of the house lacks its lattice door, the tiles "Casa Boada" and the window "Entrepans".
-- Insides are seen, not walked in. Cash machines do nothing yet. Shops are as OpenStreetMap has them; some have closed.
-- Bars for health and focus do not exist yet; food already names them.
+- Insides are seen, not walked in. Shops are as OpenStreetMap has them; some have closed.
+- A bar for focus does not exist yet; food already names it. The armourer and the police do nothing yet.

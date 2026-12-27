@@ -95,5 +95,7 @@ export function setupAudio() {
     const dx = x - side.x, dz = z - side.z, d = Math.hypot(dx, dz);
     car.knock(kind, strength / (1 + (d / 18) ** 2), 0.8 * (dx * side.rightX + dz * side.rightZ) / Math.hypot(d, 5), wait);
   };
+  /** Per cent; sets it when given a number. */
+  update.volume = (value) => { if (value !== undefined) change(value); return volume; };
   return update;
 }

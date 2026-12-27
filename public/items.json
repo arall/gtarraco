@@ -1,6 +1,13 @@
 {
-"panet": {"name": {"ca": "Panet", "es": "Panecillo", "en": "Bread roll"}, "price": 0.6},
-"barra": {"name": {"ca": "Barra de pa", "es": "Barra de pan", "en": "Loaf of bread"}, "price": 1.1},
-"baguet": {"name": {"ca": "Baguet", "es": "Baguette", "en": "Baguette"}, "price": 0.95},
+"panet": {"name": {"ca": "Panet", "es": "Panecillo", "en": "Bread roll"}, "price": 0.6, "at": ["supermarket", "corner_shop", "bakery"], "effects": {"health": 0.05, "stamina": 0.1}},
+"barra": {"name": {"ca": "Barra de pa", "es": "Barra de pan", "en": "Loaf of bread"}, "price": 1.1, "at": ["supermarket", "corner_shop", "bakery"], "effects": {"health": 0.1, "stamina": 0.15}},
+"baguet": {"name": {"ca": "Baguet", "es": "Baguette", "en": "Baguette"}, "price": 0.95, "at": ["supermarket", "corner_shop", "bakery"], "effects": {"health": 0.1, "stamina": 0.15}},
+"aigua": {"name": {"ca": "Ampolla d'aigua", "es": "Botella de agua", "en": "Bottle of water"}, "price": 0.7, "at": ["supermarket", "corner_shop", "food", "bar"], "effects": {"stamina": 0.35}},
+"poma": {"name": {"ca": "Poma", "es": "Manzana", "en": "Apple"}, "price": 0.5, "at": ["supermarket", "corner_shop"], "effects": {"health": 0.08, "stamina": 0.1}},
+"croissant": {"name": {"ca": "Croissant", "es": "Cruasán", "en": "Croissant"}, "price": 1.4, "at": ["bakery"], "effects": {"health": 0.1, "stamina": 0.2}},
+"cafe": {"name": {"ca": "Cafè", "es": "Café", "en": "Coffee"}, "price": 1.5, "at": ["bar"], "here": true, "effects": {"stamina": 0.5}},
+"entrepa": {"name": {"ca": "Entrepà", "es": "Bocadillo", "en": "Sandwich"}, "price": 4.5, "at": ["bar"], "effects": {"health": 0.3, "stamina": 0.3}},
+"menu": {"name": {"ca": "Menú del dia", "es": "Menú del día", "en": "Set lunch"}, "price": 14, "at": ["food"], "here": true, "effects": {"health": "full", "stamina": "full"}},
+"farmaciola": {"name": {"ca": "Farmaciola", "es": "Botiquín", "en": "First-aid kit"}, "price": 9.5, "at": ["pharmacy"], "effects": {"health": 0.6}},
 "entrepa_boada": {"name": {"ca": "Entrepà del Boada", "es": "Bocadillo del Boada", "en": "Boada's sandwich"}, "effects": {"health": "full", "stamina": "full", "focus": "full"}}
 }

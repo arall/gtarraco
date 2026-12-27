@@ -76,7 +76,7 @@ export class Knocks {
   }
 
   dented(c, p, way, speed) {
-    this.cars.dent(c, p, way, speed);
+    this.cars.dent(c, p, way, speed); this.struck?.(c, speed);
     // Two cars that meet are one blow, and a car that scrapes along is not a hundred
     if (this.quiet <= 0 || speed > this.last * 1.5) { this.heard(speed > 7 ? 'hard' : 'soft', Math.min(1, 0.15 + speed / 14), p[0], p[2]); this.quiet = 0.18; this.last = speed; }
   }

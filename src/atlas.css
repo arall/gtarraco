@@ -11,7 +11,12 @@
 #atlas button { min-width:44px; cursor:pointer; }
 #atlas button:hover { background:#29576b; }
 #atlas aside { position:absolute; bottom:20px; left:16px; max-width:calc(100% - 56px); pointer-events:none; }
+#atlas #layers { position:absolute; top:16px; left:16px; right:330px; display:flex; flex-wrap:wrap; gap:6px; }
+#atlas #layers button { padding:9px 12px; opacity:.55; } #atlas #layers button[aria-pressed=true] { opacity:1; }
+#atlas section { position:absolute; left:50%; bottom:76px; transform:translateX(-50%); display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:8px; width:max-content; max-width:calc(100% - 32px); box-sizing:border-box; padding:12px 16px; border-radius:14px; background:#10212bf5; color:white; }
+#atlas section[hidden] { display:none; } #atlas section button { background:#29576b; }
 @media(max-width:700px) {
+  #atlas #layers { top:70px; right:16px; }
   #location { left:140px; bottom:28px; max-width:calc(100% - 252px); padding:6px; font-size:13px; }
   #nearby { bottom:146px; }
 }

@@ -53,6 +53,8 @@ import { loadPeople } from './street/walker.js';
 import { human } from './street/human.js';
 import { folkStats, loadFolk, throng } from './street/folk.js';
 import { setupPlay } from './play/index.js';
+import { onOption, options } from './play/options.js';
+import { lastPlace } from './play/state.js';
 
 const PLACES = [
   { name: 'Balcó', x: 146, z: 288, to: [185, 330] },
@@ -126,7 +128,7 @@ const [city, heights, houseHeights, farHeights, mask, orto, farPhoto, street, st
 ]).catch((e) => { failed('failed'); throw e; });
 fetchScans();
 // ?at= builds only what is near one spot: src/zone.js
-const zone = zoneOf(city, PLACES), START = zone?.place ?? PLACES[1];
+const zone = zoneOf(city, PLACES), START = zone?.place ?? lastPlace() ?? PLACES[1];
 if (zone) for (const b of city.buildings) { const [xs, zs] = [0, 1].map((k) => b.r[0].filter((_, i) => i % 2 === k)); if (!zone.meets(Math.min(...xs), Math.max(...xs), Math.min(...zs), Math.max(...zs))) b.gone = 1; }
 /** A landmark that fills the box x0, x1, z0, z1; an empty group when it is out of the zone. */
 const only = async (box, make) => { if (!zone || zone.meets(...box)) return make(); const none = new THREE.Group(); Object.assign(none.userData, { update: () => false, warm() {}, seats: [] }); return none; };
@@ -348,6 +350,16 @@ function change() {
   }
 }
 
+/** Puts the player somewhere on foot, out of whatever he is in; without a place, where a new game begins. */
+function settle(x, z, yaw) {
+  if (me.mode === 'car') { driving?.remove(); cars.leave(Object.assign(car, { x: me.x, z: me.z, yaw: me.yaw })); car = null; }
+  fly.on = false; me.mode = 'foot'; third = true; bike.group.visible = false; if (x === undefined) go(zone?.place ?? PLACES[1]); else put(x, z, yaw);
+}
+/** Metres to the nearest thing one could get on. */
+function reach() { const b = bike.group.position, c = cars?.nearest(me.x, me.z); return Math.min(bike.group.visible ? Math.hypot(b.x - me.x, b.z - me.z) : Infinity, c ? Math.max(0, Math.hypot(c.x - me.x, c.z - me.z) - 0.8) : Infinity); }
+/** What a car or train that runs into one costs. */
+const run = (hit) => { if (hit?.into > 2) play.hurt((hit.into - 2) * 0.06); };
+
 function callBike() {
   if (me.mode !== 'foot' || me.low) return;
   const x = me.x + Math.cos(me.yaw) * 0.9, z = me.z - Math.sin(me.yaw) * 0.9;
@@ -390,10 +402,11 @@ function ride(dt) {
   for (let i = 0; i < steps; i++) {
     const p = { x: me.x - Math.sin(me.yaw) * me.v * dt / steps, z: me.z - Math.cos(me.yaw) * me.v * dt / steps };
     if (!ground.inside(p.x, p.z, 12) || ground.at(p.x, p.z) < -0.25) { me.v = 0; break; }
-    const hit = push(p, 0.5, ground.at(p.x, p.z));
+    const hit = push(p, 0.5, ground.at(p.x, p.z)), before = me.v; run(hit);
     if (hit) {
       const into = -(Math.sin(me.yaw) * hit.x + Math.cos(me.yaw) * hit.z);
       if (into * me.v < 0) me.v *= Math.max(0, 1 + into * Math.sign(me.v) * 0.35);
+      play.hurt((Math.abs(before) * Math.abs(into) - 6) * 0.03);
     }
     me.x = p.x; me.z = p.z;
   }
@@ -416,7 +429,7 @@ function walk(dt) {
     me.yaw += turn; look.yaw -= turn;
   }
   const p = { x: me.x - Math.sin(me.yaw) * me.v * dt, z: me.z - Math.cos(me.yaw) * me.v * dt };
-  if (ground.inside(p.x, p.z, 12) && ground.at(p.x, p.z) > -0.25) { if (me.low) me.low = under.hold(p, 0.28); else { push(p, 0.28, ground.at(p.x, p.z)); me.low = under.well(p.x, p.z); } me.x = p.x; me.z = p.z; }
+  if (ground.inside(p.x, p.z, 12) && ground.at(p.x, p.z) > -0.25) { if (me.low) me.low = under.hold(p, 0.28); else { run(push(p, 0.28, ground.at(p.x, p.z))); me.low = under.well(p.x, p.z); } me.x = p.x; me.z = p.z; }
   me.y += ((me.low ? under.space(me.x, me.z).floor : ground.top(me.x, me.z)) - me.y) * Math.min(1, dt * 18);
 }
 
@@ -424,12 +437,15 @@ function walk(dt) {
 let driving = null, drivingAsked = null, knocks = null;
 function askDriving() {
   drivingAsked ??= Promise.all([import('./street/jolt.js'), import('./street/knocks.js')]).then(async ([{ loadDriving }, { Knocks }]) => {
-    knocks = new Knocks({ ground, blocks, cars, traffic, trains, under, changed: () => shade.soon(), heard: (...q) => updateAudio.knock(...q) }); scene.add(knocks.smoke.points); driving = await loadDriving(knocks);
+    knocks = new Knocks({ ground, blocks, cars, traffic, trains, under, changed: () => shade.soon(), heard: (...q) => updateAudio.knock(...q), struck: (c, speed) => { if (c === car) play.hurt((speed - 6) * 0.03); } }); scene.add(knocks.smoke.points); driving = await loadDriving(knocks);
   }).catch((e) => { console.error('no driving', e); drivingAsked = null; });
 }
+/** What is left of a car, 1 to 0: `hurt` adds up the m/s of its knocks. */
+const condition = (c) => Math.max(0, 1 - (c.hurt ?? 0) / 120);
 function drive(dt) {
   if (!driving) { askDriving(); return; }
-  driving.update(me, car, { gas: down('KeyW', 'ArrowUp') || touch.on, back: down('KeyS', 'ArrowDown'), hand: down('Space'), want: (down('KeyA', 'ArrowLeft') ? 1 : 0) - (down('KeyD', 'ArrowRight') ? 1 : 0) - (touch.on ? touch.x : 0) }, dt);
+  const goes = condition(car) > 0;   // a dead engine still lets one brake
+  driving.update(me, car, { gas: goes && (down('KeyW', 'ArrowUp') || touch.on), back: down('KeyS', 'ArrowDown') && (goes || me.v > 0.5), hand: down('Space'), want: (down('KeyA', 'ArrowLeft') ? 1 : 0) - (down('KeyD', 'ArrowRight') ? 1 : 0) - (touch.on ? touch.x : 0) }, dt);
 }
 
 /** Puts what the player moves in its place. */
@@ -574,13 +590,23 @@ function film(dt) {
 
 // ---------------------------------------------------------------- screen
 import { atlas } from './atlas.js';
-const play = await setupPlay({ renderer, scene, city, ground, blocks, me, keys });
+const clock = { get minute() { return timetable.minute(trains?.time ?? previewTime); }, set minute(m) { if (trains) trains.time = Math.max(0, Math.min(timetable.day, timetable.second(m))); } };
+const play = await setupPlay({ renderer, scene, city, ground, blocks, me, keys, clock, settle, reach, zone, street: () => $('#street').textContent, map: () => $('#map').click() });
+const dash = document.createElement('div'); dash.id = 'dash'; dash.className = 'pill'; dash.hidden = true; dash.innerHTML = '<span></span><b></b><div class="gauge"><i></i></div>'; document.body.append(dash);
+/** Name, gear and condition of the driven car. */
+function dashboard() {
+  dash.hidden = me.mode !== 'car' || fly.on; if (dash.hidden) return;
+  const left = condition(car), gear = driving?.body ? driving.gears.GetCurrentGear() : 0, [name, shift, gauge] = dash.children;
+  name.textContent = left ? car.kind.title : words('carDead'); shift.textContent = gear < 0 ? 'R' : gear || 'N';
+  gauge.title = words('carState'); gauge.classList.toggle('bad', left < 0.35); gauge.firstChild.style.transform = `scaleX(${left})`;
+}
 const navigation = atlas(city, ground, me, keys, teleport, play);
 let tick = 0;
 function hud() {
   if (tick++ % 6) return;
   $('#speed span').textContent = Math.round(fly.on ? fly.y - me.y : Math.abs(me.v) * 3.6);
   $('#speed small').textContent = fly.on ? words('high') : 'km/h';
+  dashboard();
   let best = 14, name = '';
   for (const s of city.streets) for (let i = 0; i + 1 < s.p.length; i++) {
     const [ax, az] = s.p[i], dx = s.p[i + 1][0] - ax, dz = s.p[i + 1][1] - az;
@@ -609,6 +635,8 @@ addEventListener('keydown', (e) => {
   if (e.repeat) return;
   if (e.code === 'KeyM') { $('#map').click(); return; }
   keys.add(e.code);
+  const page = { Escape: undefined, KeyI: 'bag', KeyJ: 'missions' };
+  if (e.code in page) { play.menu(page[e.code]); return; }
   if (e.code === 'KeyC') third = !third;
   if (e.code === 'KeyE' && !fly.on && intro >= 1 && !play.use()) { if (me.mode === 'bike') third = true; change(); }
   if (e.code === 'KeyB' && !fly.on) callBike();
@@ -640,30 +668,35 @@ view.addEventListener('pointerdown', (e) => {
 view.addEventListener('pointermove', (e) => {
   if (e.pointerType === 'touch') { touch.x = (e.clientX / innerWidth - 0.5) * 2; return; }
   if (!look.held) return;
+  const right = e.movementX * options.look, below = e.movementY * options.look * (options.invert ? -1 : 1);
   if (fly.on) {
-    me.yaw -= e.movementX * 0.004;
-    look.pitch = Math.max(-1.55, Math.min(1.2, look.pitch - e.movementY * 0.004));
+    me.yaw -= right * 0.004;
+    look.pitch = Math.max(-1.55, Math.min(1.2, look.pitch - below * 0.004));
     return;
   }
-  look.yaw -= e.movementX * 0.004;
+  look.yaw -= right * 0.004;
   if (me.mode !== 'foot') look.yaw = Math.max(-2.6, Math.min(2.6, look.yaw));
-  look.pitch = Math.max(-0.9, Math.min(0.9, look.pitch - e.movementY * 0.003));
+  look.pitch = Math.max(-0.9, Math.min(0.9, look.pitch - below * 0.003));
 });
 for (const n of ['pointerup', 'pointercancel']) view.addEventListener(n, () => { touch.on = look.held = false; });
 
 const finisher = new Finisher(renderer, scene, camera, !legacyAA);
 function resize() {
   renderer.setSize(innerWidth, innerHeight, false);
+  finisher.quality = options.picture;
   finisher.resize(innerWidth, innerHeight);
   camera.aspect = innerWidth / innerHeight;
-  camera.fov = camera.aspect < 1 ? 82 : 68;
+  camera.fov = options.fov + (camera.aspect < 1 ? 14 : 0);
   camera.updateProjectionMatrix();
 }
 addEventListener('resize', resize);
 resize();
 go(START);
+onOption(() => { document.body.classList.toggle('nohelp', !options.help); if (play.paused) { resize(); finisher.render(); } });
 
 const updateAudio = setupAudio();
+play.volume = updateAudio.volume;
+{ const b = document.createElement('button'), label = () => b.setAttribute('aria-label', b.title = words('menu')); b.id = 'pages'; b.textContent = '☰'; b.onclick = () => { b.blur(); play.menu(); }; label(); onLanguage(label); $('#menu').append(b); }
 const heading = new THREE.Vector3();
 finisher.before = (fresh) => { sight.update(camera); shade.update(me, heading, fresh); };
 function frame(dt) {
@@ -756,7 +789,7 @@ let last = performance.now();
 renderer.setAnimationLoop((now) => {
   const dt = Math.min(0.05, (now - last) / 1000);
   last = now;
-  if (navigation.open) return;
+  if (navigation.open || play.paused) return;
   if (play.inside) { play.draw(dt); return; }
   debug?.begin(now); frame(dt); debug?.end();
 });
@@ -764,4 +797,4 @@ loaded(!zone);
 performance.mark('ride:loaded');
 $('#loading').classList.add('gone');
 if (new URLSearchParams(location.search).has('debug')) debugging('toggle');
-if (import.meta.env.DEV || import.meta.env.VITE_RIDE_CHECK === '1') window.game = { get driving() { return driving; }, get car() { return car; }, get knocks() { return knocks; }, updateAudio, folk: folkStats, play, signals, sight, shade, relief, paving, finisher, scene, city, places: PLACES, cars, crowd, traffic, trains, station, railwayPlan, zone, change, me, fly, look, keys, go: (i) => go(PLACES[i]), put, blocks, ground, camera, renderer, third: (on) => { third = on; } };
+if (import.meta.env.DEV || import.meta.env.VITE_RIDE_CHECK === '1') window.game = { get driving() { return driving; }, get car() { return car; }, get knocks() { return knocks; }, updateAudio, folk: folkStats, play, signals, sight, shade, relief, paving, finisher, scene, city, settle, places: PLACES, cars, crowd, traffic, trains, station, railwayPlan, zone, change, me, fly, look, keys, go: (i) => go(PLACES[i]), put, blocks, ground, camera, renderer, third: (on) => { third = on; } };

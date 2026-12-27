@@ -1,24 +1,39 @@
 // What the player has and has done, kept in this browser. Characters and missions are data (public/); only what changes is here.
-const KEY = 'gtarraco.play', FRESH = { cash: 20, bank: 150, bag: {}, stamina: 1, step: {}, done: [] };
+// The game that goes on is written down by itself; the slots only when the player asks.
+const KEY = 'gtarraco.play', SLOT = 'gtarraco.slot.', REST = 10, HALF = 0.5;
+const FRESH = { cash: 20, bank: 150, bag: {}, health: 1, stamina: 1, day: 1, minute: null, step: {}, done: [], active: null, mark: null, at: null };
+export const SLOTS = [1, 2, 3];
+
+const read = (key) => { try { return JSON.parse(localStorage.getItem(key)); } catch { return null; } };   // private window
+const write = (key, what) => { try { localStorage.setItem(key, JSON.stringify(what)); return true; } catch { return false; } };
+const anew = () => new URLSearchParams(location.search).get('play') === 'new';
+const cents = (v) => Math.round(v * 100) / 100;
+
+/** Where the player was last, as a place to start from; null in a new game. */
+export function lastPlace() {
+  const at = anew() ? null : read(KEY)?.at;
+  return at && ['x', 'z', 'yaw'].every((k) => Number.isFinite(at[k])) ? { x: at.x, z: at.z, to: [at.x - Math.sin(at.yaw) * 10, at.z - Math.cos(at.yaw) * 10] } : null;
+}
 
 export class State {
-  constructor() {
-    let kept = null;
-    if (new URLSearchParams(location.search).get('play') !== 'new') try { kept = JSON.parse(localStorage.getItem(KEY)); } catch { /* private window */ }
-    Object.assign(this, structuredClone(FRESH), kept); this.tired = false;
-  }
+  constructor() { this.set(anew() ? null : read(KEY)); }
 
-  save() {
-    const { cash, bank, bag, stamina, step, done } = this;
-    try { localStorage.setItem(KEY, JSON.stringify({ cash, bank, bag, stamina, step, done })); } catch { /* private window */ }
-  }
+  set(kept) { for (const k of Object.keys(FRESH)) this[k] = structuredClone(kept?.[k] ?? FRESH[k]); this.tired = false; this.unhurt = REST; }
+  get kept() { return Object.fromEntries(Object.keys(FRESH).map((k) => [k, this[k]])); }
+  save() { return write(KEY, this.kept); }
+
+  slot(n) { return read(SLOT + n); }
+  keep(n, street) { return write(SLOT + n, { ...this.kept, street, saved: Date.now() }); }
 
   /** Cash first, else the card. Whole cents, so that sums stay exact. */
   pay(price) {
     const from = this.cash >= price ? 'cash' : this.bank >= price ? 'bank' : null;
-    if (from) this[from] = Math.round((this[from] - price) * 100) / 100;
+    if (from) this[from] = cents(this[from] - price);
     return from;
   }
+
+  /** From one's pocket to the bank, or back when `sum` is negative; no more than there is. */
+  deposit(sum) { const v = sum > 0 ? Math.min(sum, this.cash) : Math.max(sum, -this.bank); this.cash = cents(this.cash - v); this.bank = cents(this.bank + v); }
 
   take(item, n = 1) { this.bag[item] = (this.bag[item] || 0) + n; if (this.bag[item] <= 0) delete this.bag[item]; }
 
@@ -32,4 +47,13 @@ export class State {
     this.stamina = Math.min(1, Math.max(0, this.stamina + (goes ? -dt / 25 : dt / 40)));
     return goes;
   }
+
+  /** A blow is felt by many frames: what follows within half a second only counts for what it is worse. Gives what it cost. */
+  hurt(harm) {
+    const more = Math.max(0, harm - (this.unhurt < 0.5 ? this.blow : 0)); if (!more) return 0;
+    this.blow = harm; this.unhurt = 0; this.health = Math.max(0, this.health - more); return more;
+  }
+
+  /** Small wounds close by themselves, but only up to half. */
+  heal(dt) { this.unhurt += dt; if (this.unhurt > REST && this.health < HALF) this.health = Math.min(HALF, this.health + dt / 60); }
 }

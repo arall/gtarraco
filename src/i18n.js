@@ -1,14 +1,21 @@
 // The words of the screen in Catalan, Spanish and English, and which language is chosen. Names of streets, squares and cars stay as they are.
 // Elements with data-t="key" are filled in here; whoever writes text by hand uses t(key) and hears of a change through onLanguage.
-const KEY = 'tarragona.language', NAMES = { ca: 'Català', es: 'Español', en: 'English' };
+const KEY = 'tarragona.language';
+export const NAMES = { ca: 'Català', es: 'Español', en: 'English' };
 
 const TEXTS = {
   ca: {
+    menu: 'Menú', tab_missions: 'Missions', tab_bag: 'Inventari', tab_saves: 'Partides', tab_options: 'Opcions', tab_controls: 'Controls', goOn: 'Continua', leave: 'Surt', health: 'Salut', stamina: 'Energia', cash: 'Efectiu', day: 'Dia',
+    story: 'Història: {done} de {all} missions', locked: 'Abans cal acabar: {names}', followed: 'La segueixes', follow: 'Segueix-la', again: 'Repeteix-la', empty: 'No portes res.', eat: 'Pren-t\'ho', neededNow: 'cal per a la missió', autosave: 'La partida es desa sola en aquest navegador. Aquí en pots guardar còpies.', slot: 'Partida', free: 'Buida', save: 'Desa',
+    load: 'Carrega', newGame: 'Partida nova', sure: 'Segur?', savedGame: 'Partida desada', notSaved: 'No s\'ha pogut desar la partida', volume: 'Volum', picture: 'Qualitat de la imatge', low: 'Baixa', middle: 'Mitjana', best: 'Alta', fov: 'Camp de visió', lookSpeed: 'Velocitat de la mirada',
+    invert: 'Inverteix l\'eix vertical', showHelp: 'Mostra l\'ajuda', balance: 'Al compte: {bank} · A sobre: {cash}', putIn: 'Ingressa', takeOut: 'Treu', everything: 'Tot', buy: 'Compra', treat: 'Cura\'t', healthy: 'Estàs bé de salut.', treated: 'Ja estàs curat', useBank: 'E · Caixer de {name}', useHospital: 'E · Urgències de {name}',
+    fainted: 'T\'has desmaiat', bill: 'Factura de l\'hospital: {sum}', carState: 'Estat', carDead: 'El motor no va. Surt del cotxe amb la E.', layer_missions: 'Missions', layer_shops: 'Botigues', layer_banks: 'Caixers', layer_food: 'Menjar i beure', layer_care: 'Salut', layer_police: 'Policia', mark: 'Marca el destí', unmark: 'Treu la marca',
+    travel: 'Ves-hi ara', arrived: 'Has arribat',
     bank: 'Banc', missionDone: 'Missió completada', restored: 'energia al màxim', skip: 'Retorn: saltar · Espai: frase següent', leaveShop: 'Retorn: sortir', noMoney: 'No tens prou diners', paidCash: 'pagat en efectiu', paidCard: 'pagat amb targeta', goIn: 'E · Entra a {name}', getOff: 'E · Baixa per entrar a {name}', tribute: 'Homenatge a Eduard Boada (1942-2024). Diàlegs de ficció. Veu generada amb IA (ElevenLabs); no és la seva.',
-    atlasHelp: 'Toca per anar-hi · Arrossega per moure · Roda o pessiga per fer zoom · Esc per sortir', centerMap: 'Centra', closeMap: 'Tanca',
+    atlasHelp: 'Toca per triar un lloc · Arrossega per moure · Roda o pessiga per fer zoom · Esc per sortir', centerMap: 'Centra', closeMap: 'Tanca',
     atlasBlocked: 'No hi pots anar. Tria un carrer proper.',
     language: 'Idioma', loading: 'Carregant…',
-    help: 'W A S D / fletxes: moure\'s · Maj córrer · C càmera · R tornar al carrer\nArrossega per mirar · M mapa · V so\nF volar o aterrar (Espai pujar, Ctrl baixar)\nB cridar la bici · E pujar o baixar de la bici o d\'un cotxe (Espai fre de mà)\nG veure a Street View · N anotar un error\nP rendiment · X vista de malla',
+    help: 'W A S D / fletxes: moure\'s · Maj córrer · C càmera · R tornar al carrer\nArrossega per mirar · M mapa · V so\nF volar o aterrar (Espai pujar, Ctrl baixar)\nB cridar la bici · E pujar o baixar de la bici o d\'un cotxe (Espai fre de mà)\nG veure a Street View · N anotar un error\nP rendiment · X vista de malla\nEsc menú · I inventari · J missions',
     sound: 'Volum: {value} %. Clica per canviar-lo. V: silenciar o activar el so.',
     cathedral: 'Catedral', amphitheatre: 'Amfiteatre', beach: 'Platja', high: 'm d\'alçada',
     terrain: 'PNOA, MDT i LiDAR', vehicles: 'Parc de vehicles', population: 'Població',
@@ -24,11 +31,17 @@ const TEXTS = {
     kind_ground: 'Terreny', kind_houses: 'Cases', kind_fronts: 'Façanes', kind_landmarks: 'Monuments', kind_trees: 'Arbres', kind_furniture: 'Mobiliari', kind_people: 'Vianants', kind_cars: 'Cotxes', kind_rail: 'Tren i estació', kind_player: 'Jugador',
   },
   es: {
+    menu: 'Menú', tab_missions: 'Misiones', tab_bag: 'Inventario', tab_saves: 'Partidas', tab_options: 'Opciones', tab_controls: 'Controles', goOn: 'Continuar', leave: 'Salir', health: 'Salud', stamina: 'Energía', cash: 'Efectivo', day: 'Día',
+    story: 'Historia: {done} de {all} misiones', locked: 'Antes hay que acabar: {names}', followed: 'La sigues', follow: 'Seguir', again: 'Repetir', empty: 'No llevas nada.', eat: 'Tomar', neededNow: 'hace falta para la misión', autosave: 'La partida se guarda sola en este navegador. Aquí puedes guardar copias.', slot: 'Partida', free: 'Vacía', save: 'Guardar',
+    load: 'Cargar', newGame: 'Partida nueva', sure: '¿Seguro?', savedGame: 'Partida guardada', notSaved: 'No se ha podido guardar la partida', volume: 'Volumen', picture: 'Calidad de la imagen', low: 'Baja', middle: 'Media', best: 'Alta', fov: 'Campo de visión', lookSpeed: 'Velocidad de la mirada',
+    invert: 'Invertir el eje vertical', showHelp: 'Mostrar la ayuda', balance: 'En la cuenta: {bank} · Encima: {cash}', putIn: 'Ingresar', takeOut: 'Sacar', everything: 'Todo', buy: 'Comprar', treat: 'Curarse', healthy: 'Estás bien de salud.', treated: 'Ya estás curado', useBank: 'E · Cajero de {name}', useHospital: 'E · Urgencias de {name}',
+    fainted: 'Te has desmayado', bill: 'Factura del hospital: {sum}', carState: 'Estado', carDead: 'El motor no va. Sal del coche con la E.', layer_missions: 'Misiones', layer_shops: 'Tiendas', layer_banks: 'Cajeros', layer_food: 'Comer y beber', layer_care: 'Salud', layer_police: 'Policía', mark: 'Marcar destino', unmark: 'Quitar la marca',
+    travel: 'Ir ahora', arrived: 'Has llegado',
     bank: 'Banco', missionDone: 'Misión completada', restored: 'energía al máximo', skip: 'Intro: saltar · Espacio: frase siguiente', leaveShop: 'Intro: salir', noMoney: 'No tienes suficiente dinero', paidCash: 'pagado en efectivo', paidCard: 'pagado con tarjeta', goIn: 'E · Entrar en {name}', getOff: 'E · Baja para entrar en {name}', tribute: 'Homenaje a Eduard Boada (1942-2024). Diálogos de ficción. Voz generada con IA (ElevenLabs); no es la suya.',
-    atlasHelp: 'Pulsa para viajar · Arrastra para mover · Rueda o pellizca para ampliar · Esc para salir', centerMap: 'Centrar', closeMap: 'Cerrar',
+    atlasHelp: 'Pulsa para elegir un lugar · Arrastra para mover · Rueda o pellizca para ampliar · Esc para salir', centerMap: 'Centrar', closeMap: 'Cerrar',
     atlasBlocked: 'No puedes llegar ahí. Elige una calle cercana.',
     language: 'Idioma', loading: 'Cargando…',
-    help: 'W A S D / flechas: moverse · Mayús correr · C cámara · R volver a la calle\nArrastra para mirar · M mapa · V sonido\nF volar o aterrizar (Espacio subir, Ctrl bajar)\nB llamar a la bici · E subir o bajar de la bici o de un coche (Espacio freno de mano)\nG ver en Street View · N anotar un error\nP rendimiento · X vista de malla',
+    help: 'W A S D / flechas: moverse · Mayús correr · C cámara · R volver a la calle\nArrastra para mirar · M mapa · V sonido\nF volar o aterrizar (Espacio subir, Ctrl bajar)\nB llamar a la bici · E subir o bajar de la bici o de un coche (Espacio freno de mano)\nG ver en Street View · N anotar un error\nP rendimiento · X vista de malla\nEsc menú · I inventario · J misiones',
     sound: 'Volumen: {value} %. Pulsa para cambiarlo. V: silenciar o activar el sonido.',
     cathedral: 'Catedral', amphitheatre: 'Anfiteatro', beach: 'Playa', high: 'm de altura',
     terrain: 'PNOA, MDT y LiDAR', vehicles: 'Parque de vehículos', population: 'Población',
@@ -44,11 +57,17 @@ const TEXTS = {
     kind_ground: 'Terreno', kind_houses: 'Casas', kind_fronts: 'Fachadas', kind_landmarks: 'Monumentos', kind_trees: 'Árboles', kind_furniture: 'Mobiliario', kind_people: 'Peatones', kind_cars: 'Coches', kind_rail: 'Tren y estación', kind_player: 'Jugador',
   },
   en: {
+    menu: 'Menu', tab_missions: 'Missions', tab_bag: 'Inventory', tab_saves: 'Saved games', tab_options: 'Options', tab_controls: 'Controls', goOn: 'Continue', leave: 'Leave', health: 'Health', stamina: 'Energy', cash: 'Cash', day: 'Day',
+    story: 'Story: {done} of {all} missions', locked: 'Finish first: {names}', followed: 'Following', follow: 'Follow', again: 'Play again', empty: 'You carry nothing.', eat: 'Have it', neededNow: 'needed for the mission', autosave: 'The game saves itself in this browser. Here you can keep copies.', slot: 'Game', free: 'Empty', save: 'Save',
+    load: 'Load', newGame: 'New game', sure: 'Sure?', savedGame: 'Game saved', notSaved: 'The game could not be saved', volume: 'Volume', picture: 'Picture quality', low: 'Low', middle: 'Medium', best: 'High', fov: 'Field of view', lookSpeed: 'Look speed',
+    invert: 'Invert vertical axis', showHelp: 'Show the help', balance: 'In the account: {bank} · On you: {cash}', putIn: 'Pay in', takeOut: 'Withdraw', everything: 'All', buy: 'Buy', treat: 'Get treated', healthy: 'You are in good health.', treated: 'You are well again', useBank: 'E · Cash machine, {name}', useHospital: 'E · Emergency room, {name}',
+    fainted: 'You passed out', bill: 'Hospital bill: {sum}', carState: 'Condition', carDead: 'The engine is dead. Press E to get out.', layer_missions: 'Missions', layer_shops: 'Shops', layer_banks: 'Cash machines', layer_food: 'Food and drink', layer_care: 'Health', layer_police: 'Police', mark: 'Set as destination', unmark: 'Remove mark',
+    travel: 'Go there now', arrived: 'You have arrived',
     bank: 'Bank', missionDone: 'Mission complete', restored: 'energy full', skip: 'Enter: skip · Space: next line', leaveShop: 'Enter: leave', noMoney: 'Not enough money', paidCash: 'paid in cash', paidCard: 'paid by card', goIn: 'E · Enter {name}', getOff: 'E · Get off to enter {name}', tribute: 'A tribute to Eduard Boada (1942-2024). Fictional dialogue. AI-generated voice (ElevenLabs), not his own.',
-    atlasHelp: 'Tap to travel · Drag to move · Scroll or pinch to zoom · Esc to exit', centerMap: 'Recenter', closeMap: 'Close',
+    atlasHelp: 'Tap to choose a place · Drag to move · Scroll or pinch to zoom · Esc to exit', centerMap: 'Recenter', closeMap: 'Close',
     atlasBlocked: 'Cannot travel here. Choose a nearby street.',
     language: 'Language', loading: 'Loading…',
-    help: 'W A S D / arrows: move · Shift run · C camera · R back to the street\nDrag to look around · M map · V sound\nF fly or land (Space up, Ctrl down)\nB call the bike · E get on or off the bike, or in or out of a car (Space hand brake)\nG open in Street View · N report a mistake\nP performance · X mesh view',
+    help: 'W A S D / arrows: move · Shift run · C camera · R back to the street\nDrag to look around · M map · V sound\nF fly or land (Space up, Ctrl down)\nB call the bike · E get on or off the bike, or in or out of a car (Space hand brake)\nG open in Street View · N report a mistake\nP performance · X mesh view\nEsc menu · I inventory · J missions',
     sound: 'Volume: {value}%. Click to change. V: mute or unmute.',
     cathedral: 'Cathedral', amphitheatre: 'Amphitheatre', beach: 'Beach', high: 'm high',
     terrain: 'PNOA, MDT and LiDAR', vehicles: 'Vehicle fleet', population: 'Population',
@@ -81,14 +100,16 @@ function translate() {
   for (const f of listeners) f();
 }
 
+export function choose(code) {
+  chosen = code;
+  try { localStorage.setItem(KEY, code); } catch { /* private window */ }
+  translate();
+}
+
 for (const [code, name] of Object.entries(NAMES)) {
   const b = document.createElement('button');
   b.type = 'button'; b.lang = code; b.title = name; b.textContent = code.toUpperCase();
-  b.onclick = () => {
-    chosen = code;
-    try { localStorage.setItem(KEY, code); } catch { /* private window */ }
-    translate(); b.blur();
-  };
+  b.onclick = () => { choose(code); b.blur(); };
   box.append(b);
 }
 translate();

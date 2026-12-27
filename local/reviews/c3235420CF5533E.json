@@ -1,14 +1,10 @@
 {
- "ok": false,
- "round": 3,
+ "ok": true,
+ "round": 5,
  "faults": [
-  "_7 all nine balcony screens: important. They now read as nearly transparent panels between upright posts, with window and wall plainly visible behind. The photographs show dense metal sheet with small square holes, the most distinctive feature of the house. CODE: the author records that square-perforated sheet is unavailable; the visible result is still wrong.",
-  "_7 red render: too dark and wine-coloured in both comparisons. Patches, sRGB: photograph 151,74,58 and 154,75,56; game 103,43,40 and 108,50,51. Light is not identical, but the difference is plain in both rows.",
-  "_7 ground-floor stone: the wood-like veins are gone, but it is now too dark and has no horizontal joints. Patch: photograph 143,111,87; game 103,85,77. The photographs have a few wide horizontal joints.",
-  "_7 garage, x=5.59-8.65: still mainly horizontal laths rather than the open rectangular grid. The new threshold is a high pale wedge across the whole opening, about 0.25 m by the JSON; the photographs show paving almost level with the shutter.",
-  "Secondary: number 25 is still a white plate; the photographs show dark numerals on the stone."
+  "Nice: _7 garage, x=5.59-8.65 m: the grille openings are longer and shallower than the small rectangles in the photographs."
  ],
- "note": "Corrected since round 2: right window and balcony column and row heights, cream reveals, brown slabs, sign backing. Final review: not sent back again; the faults above remain open. Reviewed from the comparison and the two thirdE street views, all newer than the front. hidden_doors.py: no covered openings.",
+ "note": "All nine balcony screens now show square perforations. The garage threshold runs continuously between the jambs and meets the sloping pavement without the former abrupt step halfway across. Checked the original plates, the updated comparison and all seven street views. All eight renders postdate the descriptions. No covered openings detected.",
  "history": [
   {
    "ok": false,
@@ -33,6 +29,28 @@
     "_7 garage threshold, secondary: only a short pale slab appears at x=5.6-6.3 before the paving covers it. Make the threshold meet the sloping pavement across the full opening."
    ],
    "note": "Round 1 corrected: recessed dark garage, scissor grille, first-row blinds, vertical seams, number and right door step present. Reviewed from the current comparison, both street views and the plates. hidden_doors.py: no covered openings."
+  },
+  {
+   "ok": false,
+   "round": 3,
+   "faults": [
+    "_7 all nine balcony screens: important. They now read as nearly transparent panels between upright posts, with window and wall plainly visible behind. The photographs show dense metal sheet with small square holes, the most distinctive feature of the house. CODE: the author records that square-perforated sheet is unavailable; the visible result is still wrong.",
+    "_7 red render: too dark and wine-coloured in both comparisons. Patches, sRGB: photograph 151,74,58 and 154,75,56; game 103,43,40 and 108,50,51. Light is not identical, but the difference is plain in both rows.",
+    "_7 ground-floor stone: the wood-like veins are gone, but it is now too dark and has no horizontal joints. Patch: photograph 143,111,87; game 103,85,77. The photographs have a few wide horizontal joints.",
+    "_7 garage, x=5.59-8.65: still mainly horizontal laths rather than the open rectangular grid. The new threshold is a high pale wedge across the whole opening, about 0.25 m by the JSON; the photographs show paving almost level with the shutter.",
+    "Secondary: number 25 is still a white plate; the photographs show dark numerals on the stone."
+   ],
+   "note": "Corrected since round 2: right window and balcony column and row heights, cream reveals, brown slabs, sign backing. Final review: not sent back again; the faults above remain open. Reviewed from the comparison and the two thirdE street views, all newer than the front. hidden_doors.py: no covered openings."
+  },
+  {
+   "ok": false,
+   "round": 4,
+   "faults": [
+    "_7 garage x=5.59-8.65 m: the pavement cuts across the threshold near x=7.4 m, leaving a projecting step on the left. The photograph shows a continuous nearly level apron across the recess.",
+    "CODE: _7 all nine guards appear as solid grey boxes. The photographs show metal screens perforated with square holes.",
+    "Nice: _7 garage x=5.59-8.65 m: the shutter slots are much narrower than the photographed rectangular openings."
+   ],
+   "note": "The red wall, stone courses, nine balcony positions and door number agree. Final assessment; no further return. Checked original plates, comparison and all city views. Comparison and street images postdate all descriptions. No covered openings detected."
   }
  ]
 }

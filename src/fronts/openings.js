@@ -770,11 +770,11 @@ const OUTCURL = [[0, 0], [0, 0.66], [0.018, 0.86], [0.055, 1], [0.1, 1.075], [0.
 const BELLY = [[0, 0.02], [0.07, 0.075], [0.115, 0.17], [0.125, 0.29], [0.085, 0.44], [0.025, 0.58], [0, 0.7]];
 
 /** Wire mesh along a line seen from above, from h0 to h1. */
-function screen(f, line, h0, h1, s) {
+function screen(f, line, h0, h1, s, weave = [0.02, 0.29, 1]) {
   let u = 0;
   for (let i = 0; i + 1 < line.length; i++) {
     const [p, q] = [line[i], line[i + 1]], l = Math.hypot(q[0] - p[0], q[1] - p[1]), n = side(p, q);
-    f.mesh([flat(p, h0), flat(q, h0), flat(q, h1), flat(p, h1)], [[u, h0], [u + l, h0], [u + l, h1], [u, h1]], s, [0.02, 0.29, 1], [n[0], 0, n[1]]);
+    f.mesh([flat(p, h0), flat(q, h0), flat(q, h1), flat(p, h1)], [[u, h0], [u + l, h0], [u + l, h1], [u, h1]], s, weave, [n[0], 0, n[1]]);
     u += l;
   }
 }
@@ -785,6 +785,14 @@ function rail(f, b, e) {
   const along = (line, h0, h1, w, k = s) => sweep(f, line, [[-w / 2, h1], [w / 2, h1], [w / 2, h0], [-w / 2, h0], [-w / 2, h1]], k, { at: flat });
   /** The same of thin iron, without its upper side: nobody looks down on 14 mm. */
   const slat = (line, h0, h1, w) => sweep(f, line, f.mid || h1 - h0 < 0.013 && thrift > 1 ? [[w / 2, h1], [w / 2, h0], [-w / 2, h0]] : [[w / 2, h1], [w / 2, h0], [-w / 2, h0], [-w / 2, h1]], s, { at: flat });
+  if (type === 'solid' && r.style === 'square_perforated') {
+    const line = shift(e.line, -0.025);
+    along(line, h, h + 0.03, 0.035);
+    along(line, top - 0.035, top, 0.045);
+    screen(f, line, h + 0.03, top - 0.035, s, [0.072, 0.46, 0]);
+    for (const { line: [p] } of runs(line).slice(1)) bar(f, p[0], h, top - 0.035, p[1], 0.035, s, true);
+    return;
+  }
   if (type === 'solid' || type === 'mixed') {
     const tall = type === 'mixed' ? H * 0.55 : H, L = shift(e.line, -0.012), t = 0.1;
     sweep(f, L, [[-t, h], [-t, h + tall - 0.05]].map(([d, z]) => [d, z]), s, { at: flat });

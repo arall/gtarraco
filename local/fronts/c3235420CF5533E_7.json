@@ -1,6 +1,6 @@
 {
  "wall": "c3235420CF5533E_7",
- "note": "Nine perforated metal balconies in a red and ivory grid, slab-clad base with three entrances. CODE: square perforated sheet unavailable; wire mesh retained. Slab taper and threshold height approximate.",
+ "note": "Nine balconies with square-perforated sheet in a red and ivory grid above three entrances. The garage apron joins the pavement and levels out at the recessed shutter. Slab taper, perforation pitch and apron level are approximate. CODE: the fixed roller pitch gives narrower slots than photographed.",
  "sections": [
   {
    "x0": 0,
@@ -9,9 +9,9 @@
    "skin": {
     "m": "stucco_smooth",
     "t": [
-     176,
-     73,
-     53
+     211,
+     102,
+     70
     ]
    },
    "base": {
@@ -19,11 +19,11 @@
     "skin": {
      "m": "concrete",
      "t": [
-      175,
-      147,
-      125
+      206,
+      172,
+      141
      ],
-     "wear": 0.38
+     "wear": 0.21
     }
    },
    "ground": [
@@ -48,20 +48,30 @@
     {
      "x0": 5.59,
      "x1": 8.65,
-     "h0": 0.26,
+     "h0": 0.095,
      "h1": 2.71,
-     "kind": "roller",
-     "skin": {
-      "m": "metal_painted",
-      "t": [
-       72,
-       66,
-       63
+     "kind": "porch",
+     "thick": 0.16,
+     "deep": 0.28,
+     "inner": [5.59, 8.65],
+     "floor": {"m": "concrete", "t": [184, 171, 154]},
+     "wall": {"m": "concrete", "t": [206, 172, 141]},
+     "ceiling": {"style": "flat", "h": 2.71},
+     "back": {
+      "ground": [
+       {
+        "kind": "roller",
+        "x0": 5.59,
+        "x1": 8.65,
+        "h0": 0.095,
+        "h1": 2.71,
+        "skin": {"m": "metal_painted", "t": [72, 66, 63]},
+        "style": "see-through bars no sheet",
+        "depth": 0.1,
+        "inside": "dark"
+       }
       ]
-     },
-     "style": "see-through bars",
-     "depth": 0.54,
-     "inside": "dark"
+     }
     },
     {
      "x0": 10.64,
@@ -100,8 +110,16 @@
      "x1": 10.0,
      "h0": 2.72,
      "h1": 2.93,
-     "type": "house_number",
-     "text": "25"
+     "type": "sign",
+     "text": "25",
+     "board": null,
+     "ink": [
+      49,
+      43,
+      37
+     ],
+     "font": "bold",
+     "out": 0.012
     },
     {
      "type": "bar",
@@ -902,30 +920,17 @@
       "style": "moulded"
      },
      "rail": {
-      "type": "iron",
-      "style": "mesh",
+      "type": "solid",
+      "style": "square_perforated",
       "h": 1,
       "skin": {
        "m": "metal_painted",
        "t": [
-        169,
-        162,
-        149
+        151,
+        146,
+        138
        ]
-      },
-      "mesh": {
-       "m": "metal_painted",
-       "t": [
-        169,
-        162,
-        149
-       ]
-      },
-      "posts": [
-       1.9,
-       2.35,
-       2.8
-      ]
+      }
      }
     },
     {
@@ -947,30 +952,17 @@
       "style": "moulded"
      },
      "rail": {
-      "type": "iron",
-      "style": "mesh",
+      "type": "solid",
+      "style": "square_perforated",
       "h": 1,
       "skin": {
        "m": "metal_painted",
        "t": [
-        169,
-        162,
-        149
+        151,
+        146,
+        138
        ]
-      },
-      "mesh": {
-       "m": "metal_painted",
-       "t": [
-        169,
-        162,
-        149
-       ]
-      },
-      "posts": [
-       5.35,
-       5.8,
-       6.25
-      ]
+      }
      }
     },
     {
@@ -992,30 +984,17 @@
       "style": "moulded"
      },
      "rail": {
-      "type": "iron",
-      "style": "mesh",
+      "type": "solid",
+      "style": "square_perforated",
       "h": 1,
       "skin": {
        "m": "metal_painted",
        "t": [
-        169,
-        162,
-        149
+        151,
+        146,
+        138
        ]
-      },
-      "mesh": {
-       "m": "metal_painted",
-       "t": [
-        169,
-        162,
-        149
-       ]
-      },
-      "posts": [
-       9.975,
-       10.425,
-       10.875
-      ]
+      }
      }
     },
     {
@@ -1037,30 +1016,17 @@
       "style": "moulded"
      },
      "rail": {
-      "type": "iron",
-      "style": "mesh",
+      "type": "solid",
+      "style": "square_perforated",
       "h": 1,
       "skin": {
        "m": "metal_painted",
        "t": [
-        169,
-        162,
-        149
+        151,
+        146,
+        138
        ]
-      },
-      "mesh": {
-       "m": "metal_painted",
-       "t": [
-        169,
-        162,
-        149
-       ]
-      },
-      "posts": [
-       1.9,
-       2.35,
-       2.8
-      ]
+      }
      }
     },
     {
@@ -1082,30 +1048,17 @@
       "style": "moulded"
      },
      "rail": {
-      "type": "iron",
-      "style": "mesh",
+      "type": "solid",
+      "style": "square_perforated",
       "h": 1,
       "skin": {
        "m": "metal_painted",
        "t": [
-        169,
-        162,
-        149
+        151,
+        146,
+        138
        ]
-      },
-      "mesh": {
-       "m": "metal_painted",
-       "t": [
-        169,
-        162,
-        149
-       ]
-      },
-      "posts": [
-       5.35,
-       5.8,
-       6.25
-      ]
+      }
      }
     },
     {
@@ -1127,30 +1080,17 @@
       "style": "moulded"
      },
      "rail": {
-      "type": "iron",
-      "style": "mesh",
+      "type": "solid",
+      "style": "square_perforated",
       "h": 1,
       "skin": {
        "m": "metal_painted",
        "t": [
-        169,
-        162,
-        149
+        151,
+        146,
+        138
        ]
-      },
-      "mesh": {
-       "m": "metal_painted",
-       "t": [
-        169,
-        162,
-        149
-       ]
-      },
-      "posts": [
-       9.975,
-       10.425,
-       10.875
-      ]
+      }
      }
     },
     {
@@ -1172,30 +1112,17 @@
       "style": "moulded"
      },
      "rail": {
-      "type": "iron",
-      "style": "mesh",
+      "type": "solid",
+      "style": "square_perforated",
       "h": 1,
       "skin": {
        "m": "metal_painted",
        "t": [
-        169,
-        162,
-        149
+        151,
+        146,
+        138
        ]
-      },
-      "mesh": {
-       "m": "metal_painted",
-       "t": [
-        169,
-        162,
-        149
-       ]
-      },
-      "posts": [
-       1.9,
-       2.35,
-       2.8
-      ]
+      }
      }
     },
     {
@@ -1217,30 +1144,17 @@
       "style": "moulded"
      },
      "rail": {
-      "type": "iron",
-      "style": "mesh",
+      "type": "solid",
+      "style": "square_perforated",
       "h": 1,
       "skin": {
        "m": "metal_painted",
        "t": [
-        169,
-        162,
-        149
+        151,
+        146,
+        138
        ]
-      },
-      "mesh": {
-       "m": "metal_painted",
-       "t": [
-        169,
-        162,
-        149
-       ]
-      },
-      "posts": [
-       5.35,
-       5.8,
-       6.25
-      ]
+      }
      }
     },
     {
@@ -1262,30 +1176,17 @@
       "style": "moulded"
      },
      "rail": {
-      "type": "iron",
-      "style": "mesh",
+      "type": "solid",
+      "style": "square_perforated",
       "h": 1,
       "skin": {
        "m": "metal_painted",
        "t": [
-        169,
-        162,
-        149
+        151,
+        146,
+        138
        ]
-      },
-      "mesh": {
-       "m": "metal_painted",
-       "t": [
-        169,
-        162,
-        149
-       ]
-      },
-      "posts": [
-       9.975,
-       10.425,
-       10.875
-      ]
+      }
      }
     }
    ],
@@ -1724,20 +1625,99 @@
      "out": 0
     },
     {
-     "x0": 5.57,
-     "x1": 8.67,
-     "h0": 0.01,
-     "h1": 0.26,
-     "type": "plinth",
-     "out": 0.055,
+     "type": "joint",
+     "x0": 0,
+     "x1": 0.62,
+     "h0": 0.88,
+     "h1": 0.895,
+     "hs": [
+      0.88,
+      1.78
+     ],
+     "out": 0,
      "skin": {
-      "m": "concrete",
+      "m": "stucco_smooth",
       "t": [
-       211,
-       198,
-       177
-      ],
-      "wear": 0.45
+       137,
+       111,
+       91
+      ]
+     }
+    },
+    {
+     "type": "joint",
+     "x0": 3.47,
+     "x1": 5.59,
+     "h0": 0.88,
+     "h1": 0.895,
+     "hs": [
+      0.88,
+      1.78
+     ],
+     "out": 0,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       137,
+       111,
+       91
+      ]
+     }
+    },
+    {
+     "type": "joint",
+     "x0": 8.65,
+     "x1": 10.64,
+     "h0": 0.88,
+     "h1": 0.895,
+     "hs": [
+      0.88,
+      1.78
+     ],
+     "out": 0,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       137,
+       111,
+       91
+      ]
+     }
+    },
+    {
+     "type": "joint",
+     "x0": 11.84,
+     "x1": 12.6,
+     "h0": 0.88,
+     "h1": 0.895,
+     "hs": [
+      0.88,
+      1.78
+     ],
+     "out": 0,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       137,
+       111,
+       91
+      ]
+     }
+    },
+    {
+     "type": "joint",
+     "x0": 0,
+     "x1": 12.6,
+     "h0": 2.98,
+     "h1": 2.996,
+     "out": 0,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       137,
+       111,
+       91
+      ]
      }
     }
    ]

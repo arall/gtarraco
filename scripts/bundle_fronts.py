@@ -71,6 +71,28 @@ def sign_warnings(wall, sections):
                        f'({ratio:.2f}:1) on default board; check board or ink')
 
 
+def porch_warnings(wall, sections):
+    # Rear openings use facade coordinates. A custom plan can turn the back.
+    for section in sections:
+        for porch in section.get('ground', []):
+            back = porch.get('back')
+            if porch.get('kind') != 'porch' or porch.get('plan') or not isinstance(back, dict):
+                continue
+            starts = porch.get('xs') or [porch['x0']]
+            width = porch['x1'] - porch['x0']
+            bays = porch.get('openings') or [{'x0': x, 'x1': x + width} for x in starts]
+            left, right = porch.get('inner') or [
+                max(section['x0'] + .05, min(b.get('x0', porch['x0']) for b in bays) - .35),
+                min(section['x1'] - .05, max(b.get('x1', porch['x1']) for b in bays) + .35)]
+            for opening in back.get('ground', []):
+                if 'x0' not in opening or 'x1' not in opening:
+                    continue
+                span = opening['x1'] - opening['x0']
+                for x in opening.get('xs') or [opening['x0']]:
+                    if x >= right or x + span <= left:
+                        yield f'{wall}: rear opening at {x:.2f} outside porch {left:.2f}..{right:.2f}; use facade x coordinates'
+
+
 out, bad = {}, []
 for path in sorted(glob.glob('local/fronts/c*.json')):
     wall = os.path.basename(path)[:-5]
@@ -95,6 +117,7 @@ for path in sorted(glob.glob('local/fronts/c*.json')):
         if gaps or s[0]['x0'] > 0.03 or abs(end) > 0.03:
             bad.append(f"{wall}: start {s[0]['x0']} gaps {gaps} end {end:.2f}")
         bad.extend(sign_warnings(wall, spec['sections']))
+        bad.extend(porch_warnings(wall, s))
         spec['wall'], spec['zone'] = wall, zones[wall]
         out[wall] = spec
     except (ValueError, KeyError, AssertionError, TypeError) as e:

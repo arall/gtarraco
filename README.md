@@ -25,6 +25,7 @@ Open **http://localhost:5199**.
 - `F`: fly or land. `WASD` moves (the higher, the faster), `Space` goes up and `Ctrl` down.
 - `M`: toggle the map. `V`: mute or restore sound.
 - `G`: opens Street View at the same place, to compare by eye. `N`: tells of a fault: on the public page it opens an issue on GitHub, on your own machine it writes to `local/notes/`.
+- `P`: performance (frames, memory, what each kind of thing costs; click one to hide it). `X`: mesh, X-ray, density and overdraw views. `?debug` begins with it.
 - `1` to `8`: places. `#skip` at the end of the address leaves out the opening flight.
 
 ## State

@@ -29,6 +29,7 @@ default), Spanish and English: add every text to `src/i18n.js`, or `src/jokes.js
 | `src/lean.js` | less memory on telephones: smaller pictures, nothing kept twice once the card has it |
 | `src/zone.js` | `?at=`: only what is near one spot, for work on it |
 | `src/sight.js`, `src/shade.js`, `src/fronts/worker.js` | speed: skips what houses hide, redraws shadows only when needed, builds near fronts in a worker |
+| `src/debug.js` | keys `P` and `X`, `?debug`: frames, memory, load by kind of thing, mesh and X-ray views; a new root of the scene is given its kind in `debugging()` of `main.js` |
 | `src/fronts/` | houses described one by one: `core.js` (frame, primitives, walls), `openings.js`, `ground.js`, `trims.js`, `materials.js`, `street.js` (near and far versions), `fade.js` (one gives way to the other dot by dot) |
 | `src/relief.js` | fronts made by rule for the rest of the centre |
 | `src/facades.js` | the oldest system, photographs on walls; also loads the data of `local/` |

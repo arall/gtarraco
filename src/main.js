@@ -166,7 +166,7 @@ const buildings = makeBuildings(city, ground, roofPhoto, blocks, skip, photos, r
 const stone = await houseMaterial();
 if (relief) {
   const porch = (!zone || zone.meets(242, 292, -262, -208)) && porches(city, ground, blocks, stone, relief);
-  if (porch) scene.add(porch);
+  if (porch) { porch.name = 'porch'; scene.add(porch); }
   await loading('fronts');
   scene.add(await relief.build());
   relief.fronts.begun = relief.fronts.ahead(START.x, START.z);
@@ -182,9 +182,8 @@ ground.plain = false;
 buildings.userData.porches.teach();
 await loading('rest');
 performance.mark('ride:landmarks');
-scene.add(makeSky(sun), terrain, makeFar(city.far, farHeights, turned(farPhoto), ground), makeSea(ground, sun),
-  buildings, makeWalls(city, ground, blocks, buildings.userData.walls),
-  trees);
+const yardWalls = makeWalls(city, ground, blocks, buildings.userData.walls);
+scene.add(makeSky(sun), terrain, makeFar(city.far, farHeights, turned(farPhoto), ground), makeSea(ground, sun), buildings, yardWalls, trees);
 
 const amphitheatre = await only([262, 445, 78, 302], async () => makeAmphitheatre(arena, ground, blocks, terrain, relief?.fronts?.materials ?? await createMaterials()));
 scene.add(amphitheatre);
@@ -597,6 +596,8 @@ addEventListener('keydown', (e) => {
   if (e.code === 'KeyE' && !fly.on && intro >= 1) { if (me.mode === 'bike') third = true; change(); }
   if (e.code === 'KeyB' && !fly.on) callBike();
   if (e.code === 'KeyR') rescue();
+  if (e.code === 'KeyP') debugging('toggle');
+  if (e.code === 'KeyX') debugging('next');
   if (e.code === 'KeyF') { if (fly.on) land(); else takeOff(); }
   const seen = { x: me.x, z: me.z, yaw: me.yaw + look.yaw, pitch: look.pitch, ...(fly.on && { height: fly.y - me.y }) };
   if (e.code === 'KeyG') open(streetView(seen), 'streetview');
@@ -689,6 +690,20 @@ function frame(dt) {
   hud();
 }
 
+/** What the ride costs, and to whom: src/debug.js, fetched when first asked for. */
+let debug = null, debugAsked = null;
+function debugging(act) {
+  const landmarks = [scene.getObjectByName('porch'), amphitheatre, circus, cathedral, balco, palmeres, ferrers, oldWalls, font, august, unio, prim, santJoan, monuments], updates = (kind, ...list) => list.map((o) => [o?.userData, 'update', kind]);
+  debugAsked ??= import('./debug.js').then(({ Debug }) => {
+    debug = new Debug({ renderer, scene, camera, light, relief, finisher, sight, shade, me,
+      roots: [[buildings, 'houses'], [yardWalls, 'houses'], [photos?.group, 'houses'], [relief?.group, 'fronts'], ...landmarks.map((o) => [o, 'landmarks']), [trees, 'trees'], [furniture, 'furniture'], [signals.group, 'furniture'],
+        [crowd.group, 'people'], [cars.group, 'cars'], [traffic?.group, 'cars'], [trains.group, 'rail'], [railway, 'rail'], [station, 'rail'], [mine, 'player']],
+      work: [[crowd, 'update', 'people'], [traffic, 'update', 'cars'], [cars, 'update', 'cars'], [trains, 'update', 'rail'], ...updates('rail', station, railway), ...updates('houses', buildings), [photos, 'update', 'houses'], ...updates('trees', trees),
+        ...updates('furniture', furniture), [signals, 'update', 'furniture'], ...updates('ground', paving), ...updates('landmarks', ...landmarks), [relief, 'update', 'fronts'], [relief, 'reflect', 'fronts'], [sight, 'update', 'sight'], [shade, 'update', 'shadows'], [finisher, 'render', 'drawing']] });
+  });
+  debugAsked.then(() => debug[act]());
+}
+
 // What is drawn for the first time is slow: the mirrors of the panes and the parts of the cathedral are drawn once before the ride.
 performance.mark('ride:fronts');
 await relief?.fronts.ready();
@@ -720,9 +735,11 @@ let last = performance.now();
 renderer.setAnimationLoop((now) => {
   const dt = Math.min(0.05, (now - last) / 1000);
   last = now;
-  if (!navigation.open) frame(dt);
+  if (navigation.open) return;
+  debug?.begin(now); frame(dt); debug?.end();
 });
 loaded(!zone);
 performance.mark('ride:loaded');
 $('#loading').classList.add('gone');
+if (new URLSearchParams(location.search).has('debug')) debugging('toggle');
 if (import.meta.env.DEV || import.meta.env.VITE_RIDE_CHECK === '1') window.game = { signals, sight, shade, relief, paving, finisher, scene, city, places: PLACES, cars, crowd, traffic, trains, station, railwayPlan, zone, change, me, fly, look, keys, go: (i) => go(PLACES[i]), put, blocks, ground, camera, renderer, third: (on) => { third = on; } };

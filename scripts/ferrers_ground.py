@@ -106,7 +106,7 @@ def heights():
     y = field(STREET)(x, z)
     put = lambda shape, value: np.where(contains_xy(shape, x, z), value(x, z), y)
     y = put(Polygon([*RAMP, (138.5, -80.5), (141, -88), (126, -97), (121.8, -94.5)]), field(BESIDE))
-    y = put(Polygon([*[(p[0] + .04, p[1] - .12) for p in WALL], (172, -62), (180, -56), (166, -52), (151, -68.2), (151.6, -70.2)]), field(DOWN))
+    y = put(Polygon([*[(p[0] + .04, p[1] - .12) for p in WALL], (172, -62.8), (180, -56.8), (166, -52), (151, -68.2), (151.6, -70.2)]), field(DOWN))
     for part in steps.values():
         for q in part:
             y = put(Polygon(q['ring']).buffer(0).difference(road.buffer(.5)), field([q['level']]))

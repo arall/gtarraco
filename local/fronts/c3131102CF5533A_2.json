@@ -1,6 +1,6 @@
 {
   "wall": "c3131102CF5533A_2",
-  "note": "Three axes of stone balconies; sports shop and terrace railing.",
+  "note": "Three rows of weathered stone balconies above Tarracopetards and Futbolmania. A separate plan wall obscures the thresholds in the comparison.",
   "sections": [
     {
       "x0": 0,
@@ -467,15 +467,15 @@
           "h1": 3.05,
           "kind": "door",
           "skin": {
+            "m": "metal_painted",
             "t": [
-              95,
-              59,
-              43
-            ],
-            "m": "wood_varnished"
+              35,
+              34,
+              34
+            ]
           },
-          "style": "old iron and glass double door",
-          "leaves": 2,
+          "style": "dark glass low panel bell",
+          "leaves": 1,
           "fanlight": 0.67,
           "head": "segment",
           "rise": 0.21,
@@ -491,13 +491,14 @@
               ],
               "m": "ashlar"
             }
-          }
+          },
+          "depth": 0.11
         },
         {
           "x0": 1.99,
           "x1": 4.25,
           "h0": 0,
-          "h1": 2.53,
+          "h1": 3.05,
           "kind": "roller",
           "skin": {
             "t": [
@@ -510,18 +511,30 @@
           "style": "chain grille",
           "surround": {
             "style": "flat",
-            "w": 0.28,
+            "w": 0.29,
             "out": 0.032,
             "skin": {
+              "m": "ashlar_rough",
               "t": [
-                208,
                 195,
-                170
+                178,
+                151
               ],
-              "m": "stucco_smooth"
+              "wear": 0.21
             }
           },
-          "inside": "dark"
+          "inside": "dark",
+          "head": "segment",
+          "rise": 0.25,
+          "reveal": {
+            "m": "ashlar_rough",
+            "t": [
+              195,
+              178,
+              151
+            ],
+            "wear": 0.21
+          }
         },
         {
           "x0": 7.77,
@@ -583,7 +596,9 @@
             233,
             220
           ],
-          "style": "curved top"
+          "style": "curved top",
+          "rise": 0.25,
+          "out": 0.055
         },
         {
           "x0": 7.72,
@@ -593,9 +608,9 @@
           "type": "sign",
           "text": "",
           "board": [
-            178,
-            55,
-            36
+            241,
+            76,
+            43
           ],
           "ink": [
             237,
@@ -713,7 +728,7 @@
             ],
             [
               8.07,
-              3.93,
+              4.01,
               0.087
             ],
             [
@@ -729,46 +744,50 @@
           ],
           "w": 0.098,
           "skin": {
+            "m": "metal_painted",
             "t": [
-              174,
-              146,
-              112
-            ],
-            "m": "metal_painted"
+              70,
+              72,
+              73
+            ]
           },
           "style": "round"
         },
         {
           "x0": 7.81,
           "x1": 8.75,
-          "h0": 2.31,
-          "h1": 2.9,
+          "h0": 2.36,
+          "h1": 2.84,
           "type": "sign",
           "text": "FUTB",
           "board": null,
           "ink": [
-            237,
-            233,
-            220
+            251,
+            248,
+            235
           ],
           "out": 0.129,
-          "font": "condensed"
+          "font": "condensed",
+          "style": "filling",
+          "weight": 600
         },
         {
           "x0": 9.26,
           "x1": 10.81,
-          "h0": 2.31,
-          "h1": 2.9,
+          "h0": 2.36,
+          "h1": 2.84,
           "type": "sign",
           "text": "LMANIA",
           "board": null,
           "ink": [
-            237,
-            233,
-            220
+            251,
+            248,
+            235
           ],
           "out": 0.129,
-          "font": "condensed"
+          "font": "condensed",
+          "style": "filling",
+          "weight": 600
         },
         {
           "x0": 8.73,
@@ -851,6 +870,40 @@
               ]
             }
           ]
+        },
+        {
+          "type": "poster",
+          "x0": 6.65,
+          "x1": 6.9,
+          "h0": 1.35,
+          "h1": 1.55,
+          "style": "plain frameless",
+          "skin": {
+            "m": "plain",
+            "t": [
+              238,
+              236,
+              226
+            ]
+          },
+          "from": -0.065
+        },
+        {
+          "type": "sign",
+          "x0": 2.08,
+          "x1": 4.15,
+          "h0": 2.6,
+          "h1": 2.75,
+          "text": "www.tarracopetards.com",
+          "board": null,
+          "ink": [
+            60,
+            52,
+            46
+          ],
+          "font": "serif",
+          "style": "filling",
+          "out": 0.061
         }
       ],
       "trims": [
@@ -870,6 +923,26 @@
             "m": "ashlar"
           },
           "style": "moulded"
+        },
+        {
+          "type": "string",
+          "x0": 0,
+          "x1": 12.51,
+          "h0": 7.55,
+          "h1": 7.635,
+          "hs": [
+            7.55,
+            11.18
+          ],
+          "out": 0.08,
+          "skin": {
+            "m": "stucco_smooth",
+            "t": [
+              215,
+              209,
+              191
+            ]
+          }
         }
       ],
       "balconies": [
@@ -880,15 +953,16 @@
           "out": 0.57,
           "shape": "straight",
           "slab": {
-            "thick": 0.17,
+            "thick": 0.21,
             "style": "moulded",
             "skin": {
+              "m": "ashlar_rough",
               "t": [
-                181,
-                158,
-                132
+                222,
+                214,
+                195
               ],
-              "m": "ashlar"
+              "wear": 0.24
             }
           },
           "rail": {
@@ -913,15 +987,16 @@
           "out": 0.57,
           "shape": "straight",
           "slab": {
-            "thick": 0.17,
+            "thick": 0.21,
             "style": "moulded",
             "skin": {
+              "m": "ashlar_rough",
               "t": [
-                181,
-                158,
-                132
+                222,
+                214,
+                195
               ],
-              "m": "ashlar"
+              "wear": 0.24
             }
           },
           "rail": {
@@ -946,15 +1021,16 @@
           "out": 0.57,
           "shape": "straight",
           "slab": {
-            "thick": 0.17,
+            "thick": 0.21,
             "style": "moulded",
             "skin": {
+              "m": "ashlar_rough",
               "t": [
-                181,
-                158,
-                132
+                222,
+                214,
+                195
               ],
-              "m": "ashlar"
+              "wear": 0.24
             }
           },
           "rail": {
@@ -979,15 +1055,16 @@
           "out": 0.57,
           "shape": "straight",
           "slab": {
-            "thick": 0.17,
+            "thick": 0.21,
             "style": "moulded",
             "skin": {
+              "m": "ashlar_rough",
               "t": [
-                181,
-                158,
-                132
+                222,
+                214,
+                195
               ],
-              "m": "ashlar"
+              "wear": 0.24
             }
           },
           "rail": {
@@ -1012,15 +1089,16 @@
           "out": 0.57,
           "shape": "straight",
           "slab": {
-            "thick": 0.17,
+            "thick": 0.21,
             "style": "moulded",
             "skin": {
+              "m": "ashlar_rough",
               "t": [
-                181,
-                158,
-                132
+                222,
+                214,
+                195
               ],
-              "m": "ashlar"
+              "wear": 0.24
             }
           },
           "rail": {
@@ -1045,15 +1123,16 @@
           "out": 0.57,
           "shape": "straight",
           "slab": {
-            "thick": 0.17,
+            "thick": 0.21,
             "style": "moulded",
             "skin": {
+              "m": "ashlar_rough",
               "t": [
-                181,
-                158,
-                132
+                222,
+                214,
+                195
               ],
-              "m": "ashlar"
+              "wear": 0.24
             }
           },
           "rail": {
@@ -1078,15 +1157,16 @@
           "out": 0.57,
           "shape": "straight",
           "slab": {
-            "thick": 0.17,
+            "thick": 0.21,
             "style": "moulded",
             "skin": {
+              "m": "ashlar_rough",
               "t": [
-                181,
-                158,
-                132
+                222,
+                214,
+                195
               ],
-              "m": "ashlar"
+              "wear": 0.24
             }
           },
           "rail": {
@@ -1111,15 +1191,16 @@
           "out": 0.57,
           "shape": "straight",
           "slab": {
-            "thick": 0.17,
+            "thick": 0.21,
             "style": "moulded",
             "skin": {
+              "m": "ashlar_rough",
               "t": [
-                181,
-                158,
-                132
+                222,
+                214,
+                195
               ],
-              "m": "ashlar"
+              "wear": 0.24
             }
           },
           "rail": {
@@ -1144,15 +1225,16 @@
           "out": 0.57,
           "shape": "straight",
           "slab": {
-            "thick": 0.17,
+            "thick": 0.21,
             "style": "moulded",
             "skin": {
+              "m": "ashlar_rough",
               "t": [
-                181,
-                158,
-                132
+                222,
+                214,
+                195
               ],
-              "m": "ashlar"
+              "wear": 0.24
             }
           },
           "rail": {

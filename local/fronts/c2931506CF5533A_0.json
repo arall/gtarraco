@@ -1,6 +1,6 @@
 {
  "wall": "c2931506CF5533A_0",
- "note": "Brick corner block. All three balcony wraps belong to the chamfer; SOM CUBANOS window bands and painted emblem approximated.",
+ "note": "Brick corner block. All three balcony wraps belong to the chamfer; SON'S CUBANOS window bands and painted emblem approximated.",
  "sections": [
   {
    "x0": 0,
@@ -79,9 +79,9 @@
      "style": "",
      "grid": {
       "cols": 3,
-      "rows": 3
+      "rows": 2
      },
-     "panel": 0,
+     "panel": 1.01,
      "inside": "dark",
      "depth": 0.23
     },
@@ -894,42 +894,8 @@
     {
      "x0": 0,
      "x1": 13.76,
-     "h0": 13.71,
-     "h1": 13.93,
-     "type": "cornice",
-     "skin": {
-      "t": [
-       226,
-       218,
-       201
-      ],
-      "m": "stucco_smooth"
-     },
-     "out": 0.72,
-     "style": "plain"
-    },
-    {
-     "x0": 0,
-     "x1": 13.76,
      "h0": 14.86,
      "h1": 14.95,
-     "type": "string",
-     "skin": {
-      "t": [
-       171,
-       163,
-       151
-      ],
-      "m": "concrete"
-     },
-     "out": 0.09,
-     "style": "plain"
-    },
-    {
-     "x0": 0,
-     "x1": 13.76,
-     "h0": 4.62,
-     "h1": 4.76,
      "type": "string",
      "skin": {
       "t": [
@@ -988,11 +954,11 @@
     },
     {
      "x0": 1.7249999999999999,
-     "x1": 5.284999999999999,
+     "x1": 2.9117,
      "h0": 2.58,
      "h1": 3.1100000000000003,
      "type": "sign",
-     "text": "SOM CUBANOS",
+     "text": "SON'S | CUBANOS",
      "board": [
       119,
       130,
@@ -1004,8 +970,14 @@
       51
      ],
      "out": -0.137,
-     "font": "serif",
-     "spacing": 0.19
+     "font": "condensed",
+     "spacing": 0.08,
+     "xs": [
+      1.725,
+      2.9117,
+      4.0983
+     ],
+     "weight": 700
     },
     {
      "type": "bar",
@@ -1043,11 +1015,11 @@
     },
     {
      "x0": 8.985,
-     "x1": 13.115,
+     "x1": 10.3617,
      "h0": 2.58,
      "h1": 3.1100000000000003,
      "type": "sign",
-     "text": "SOM CUBANOS",
+     "text": "SON'S | CUBANOS",
      "board": [
       119,
       130,
@@ -1059,8 +1031,60 @@
       51
      ],
      "out": -0.137,
-     "font": "serif",
-     "spacing": 0.19
+     "font": "condensed",
+     "spacing": 0.08,
+     "xs": [
+      8.985,
+      10.3617,
+      11.7383
+     ],
+     "weight": 700
+    },
+    {
+     "type": "bar",
+     "line": [
+      [
+       1.69,
+       1.25,
+       -0.137
+      ],
+      [
+       5.32,
+       1.25,
+       -0.137
+      ]
+     ],
+     "w": 0.037,
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       89,
+       84,
+       81
+      ]
+     },
+     "hs": [
+      1.25,
+      1.302,
+      1.354,
+      1.406,
+      1.458,
+      1.51,
+      1.562,
+      1.614,
+      1.666,
+      1.718,
+      1.77,
+      1.822,
+      1.874,
+      1.926,
+      1.978,
+      2.03,
+      2.082,
+      2.134,
+      2.186
+     ],
+     "d": 0.066
     }
    ],
    "base": {
@@ -1074,6 +1098,78 @@
      "m": "travertine"
     }
    }
+  }
+ ],
+ "upper": [
+  {
+   "h0": 13.71,
+   "plan": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0.72
+    ],
+    [
+     14.166,
+     0.72
+    ]
+   ],
+   "back": [
+    [
+     13.76,
+     0
+    ]
+   ],
+   "under": {
+    "t": [
+     226,
+     218,
+     201
+    ],
+    "m": "stucco_smooth"
+   },
+   "roof": {
+    "h": 13.93,
+    "skin": {
+     "t": [
+      226,
+      218,
+      201
+     ],
+     "m": "stucco_smooth"
+    }
+   },
+   "sides": [
+    [
+     {
+      "top": 13.93,
+      "skin": {
+       "t": [
+        226,
+        218,
+        201
+       ],
+       "m": "stucco_smooth"
+      }
+     }
+    ],
+    [
+     {
+      "top": 13.93,
+      "skin": {
+       "t": [
+        226,
+        218,
+        201
+       ],
+       "m": "stucco_smooth"
+      }
+     }
+    ]
+   ]
   }
  ]
 }

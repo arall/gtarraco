@@ -1,6 +1,6 @@
 {
   "wall": "c3131101CF5533A_4",
-  "note": "Cream corner block with pink ironwork, small red diamonds and corner arcade. Rear edge 0 unseen; side shop inferred behind worksite.",
+  "note": "Cream corner block, grey-brown patterned rails, red diamonds and a round arcade column. Edge 0 unseen; left glazing on edge 5 inferred behind site cabins. Shop emblem approximate.",
   "sections": [
     {
       "x0": 0,
@@ -1087,16 +1087,16 @@
                 "x1": 3.98,
                 "h0": 0,
                 "h1": 2.7,
-                "kind": "shop",
+                "kind": "roller",
                 "skin": {
+                  "m": "shutter_metal",
                   "t": [
-                    54,
-                    53,
-                    51
-                  ],
-                  "m": "metal_painted"
+                    224,
+                    221,
+                    210
+                  ]
                 },
-                "style": "no poster",
+                "style": "",
                 "inside": "dark"
               }
             ],
@@ -1107,17 +1107,101 @@
                 "h0": 2.7,
                 "h1": 3.28,
                 "type": "sign",
-                "text": "mundoabuelo",
+                "text": "",
                 "board": [
-                  28,
-                  61,
-                  103
+                  35,
+                  116,
+                  186
                 ],
+                "style": "filling",
+                "out": 0.12
+              },
+              {
+                "type": "painting",
+                "x0": 0.42,
+                "x1": 0.78,
+                "h0": 2.7750000000000004,
+                "h1": 3.2049999999999996,
+                "out": 0.132,
+                "shapes": [
+                  {
+                    "t": [
+                      251,
+                      248,
+                      235
+                    ],
+                    "circle": [
+                      0.5,
+                      0.2,
+                      0.15
+                    ]
+                  },
+                  {
+                    "t": [
+                      251,
+                      248,
+                      235
+                    ],
+                    "points": [
+                      [
+                        0.04,
+                        0.33
+                      ],
+                      [
+                        0.5,
+                        0.5
+                      ],
+                      [
+                        0.96,
+                        0.33
+                      ],
+                      [
+                        0.66,
+                        0.64
+                      ],
+                      [
+                        0.5,
+                        0.97
+                      ],
+                      [
+                        0.34,
+                        0.64
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "sign",
+                "x0": 0.81,
+                "x1": 3.59,
+                "h0": 2.79,
+                "h1": 3.2049999999999996,
+                "text": "mundoabuelo",
                 "ink": [
-                  247,
-                  171,
-                  87
+                  250,
+                  96,
+                  53
                 ],
+                "board": null,
+                "out": 0.125,
+                "style": "filling",
+                "weight": 600
+              },
+              {
+                "type": "sign",
+                "x0": 0.53,
+                "x1": 3.62,
+                "h0": 2.24,
+                "h1": 2.61,
+                "text": "mundoabuelo",
+                "ink": [
+                  57,
+                  59,
+                  64
+                ],
+                "out": -0.06,
+                "board": null,
                 "style": "filling"
               }
             ]
@@ -1146,17 +1230,17 @@
             "at": [
               0.29
             ],
-            "w": 0.43,
+            "w": 0.47,
             "style": "round",
             "capital": "none",
             "base": false,
             "skin": {
+              "m": "concrete",
               "t": [
-                181,
-                158,
-                132
-              ],
-              "m": "ashlar"
+                155,
+                157,
+                155
+              ]
             }
           },
           "ceiling": {
@@ -1190,18 +1274,86 @@
                 "h0": 2.7,
                 "h1": 3.28,
                 "type": "sign",
-                "text": "mundoabuelo",
+                "text": "",
                 "board": [
-                  28,
-                  61,
-                  103
+                  35,
+                  116,
+                  186
                 ],
+                "style": "filling",
+                "out": 0.12
+              },
+              {
+                "type": "painting",
+                "x0": 0.18,
+                "x1": 0.54,
+                "h0": 2.7750000000000004,
+                "h1": 3.2049999999999996,
+                "out": 0.132,
+                "shapes": [
+                  {
+                    "t": [
+                      251,
+                      248,
+                      235
+                    ],
+                    "circle": [
+                      0.5,
+                      0.2,
+                      0.15
+                    ]
+                  },
+                  {
+                    "t": [
+                      251,
+                      248,
+                      235
+                    ],
+                    "points": [
+                      [
+                        0.04,
+                        0.33
+                      ],
+                      [
+                        0.5,
+                        0.5
+                      ],
+                      [
+                        0.96,
+                        0.33
+                      ],
+                      [
+                        0.66,
+                        0.64
+                      ],
+                      [
+                        0.5,
+                        0.97
+                      ],
+                      [
+                        0.34,
+                        0.64
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "sign",
+                "x0": 0.57,
+                "x1": 3.23,
+                "h0": 2.79,
+                "h1": 3.2049999999999996,
+                "text": "mundoabuelo",
                 "ink": [
-                  247,
-                  171,
-                  87
+                  250,
+                  96,
+                  53
                 ],
-                "style": "filling"
+                "board": null,
+                "out": 0.125,
+                "style": "filling",
+                "weight": 600
               }
             ]
           }
@@ -1248,29 +1400,39 @@
                 "h1": 2.3,
                 "kind": "door",
                 "skin": {
+                  "m": "metal_painted",
                   "t": [
-                    59,
-                    67,
-                    61
-                  ],
-                  "m": "metal_painted"
-                }
+                    40,
+                    42,
+                    40
+                  ]
+                },
+                "style": "flush",
+                "leaves": 1
               },
               {
                 "x0": 11.38,
                 "x1": 14.65,
                 "h0": 0,
                 "h1": 2.47,
-                "kind": "garage",
+                "kind": "roller",
                 "skin": {
+                  "m": "shutter_metal",
                   "t": [
                     67,
-                    62,
-                    60
-                  ],
-                  "m": "metal_painted"
+                    65,
+                    62
+                  ]
                 }
               }
+            ]
+          },
+          "floor": {
+            "m": "tile_ceramic",
+            "t": [
+              161,
+              115,
+              87
             ]
           }
         }
@@ -3541,24 +3703,6 @@
           }
         },
         {
-          "x0": 4.2,
-          "x1": 9.86,
-          "h0": 2.72,
-          "h1": 3.32,
-          "type": "sign",
-          "text": "mundoabuelo",
-          "board": [
-            27,
-            65,
-            112
-          ],
-          "ink": [
-            240,
-            161,
-            96
-          ]
-        },
-        {
           "x0": 6.15,
           "x1": 7.02,
           "h0": 3.43,
@@ -3588,6 +3732,92 @@
           "h0": 5.43,
           "h1": 5.53,
           "type": "cables"
+        },
+        {
+          "x0": 4.2,
+          "x1": 9.86,
+          "h0": 2.72,
+          "h1": 3.32,
+          "type": "sign",
+          "text": "",
+          "board": [
+            35,
+            116,
+            186
+          ],
+          "out": 0.12
+        },
+        {
+          "type": "painting",
+          "x0": 6.02,
+          "x1": 6.38,
+          "h0": 2.7950000000000004,
+          "h1": 3.2449999999999997,
+          "out": 0.132,
+          "shapes": [
+            {
+              "t": [
+                251,
+                248,
+                235
+              ],
+              "circle": [
+                0.5,
+                0.2,
+                0.15
+              ]
+            },
+            {
+              "t": [
+                251,
+                248,
+                235
+              ],
+              "points": [
+                [
+                  0.04,
+                  0.33
+                ],
+                [
+                  0.5,
+                  0.5
+                ],
+                [
+                  0.96,
+                  0.33
+                ],
+                [
+                  0.66,
+                  0.64
+                ],
+                [
+                  0.5,
+                  0.97
+                ],
+                [
+                  0.34,
+                  0.64
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "type": "sign",
+          "x0": 6.41,
+          "x1": 9.26,
+          "h0": 2.81,
+          "h1": 3.2449999999999997,
+          "text": "mundoabuelo",
+          "ink": [
+            250,
+            96,
+            53
+          ],
+          "board": null,
+          "out": 0.125,
+          "style": "filling",
+          "weight": 600
         }
       ],
       "trims": [
@@ -3634,29 +3864,32 @@
           "out": 0.72,
           "shape": "straight",
           "slab": {
-            "thick": 0.17,
+            "thick": 0.265,
             "style": "moulded",
             "skin": {
+              "m": "stucco_smooth",
               "t": [
-                208,
-                195,
-                170
-              ],
-              "m": "stucco_smooth"
+                226,
+                207,
+                175
+              ]
             }
           },
           "rail": {
             "type": "iron",
             "h": 1.02,
-            "style": "turned",
+            "style": "plain",
             "skin": {
+              "m": "metal_painted",
               "t": [
-                181,
-                148,
-                133
-              ],
-              "m": "metal_painted"
-            }
+                119,
+                114,
+                101
+              ]
+            },
+            "head": "interlaced",
+            "head_h": 0.24,
+            "cast": true
           },
           "plants": 0,
           "plan": [
@@ -3693,29 +3926,32 @@
           "out": 0.72,
           "shape": "straight",
           "slab": {
-            "thick": 0.17,
+            "thick": 0.265,
             "style": "moulded",
             "skin": {
+              "m": "stucco_smooth",
               "t": [
-                208,
-                195,
-                170
-              ],
-              "m": "stucco_smooth"
+                226,
+                207,
+                175
+              ]
             }
           },
           "rail": {
             "type": "iron",
             "h": 1.02,
-            "style": "turned",
+            "style": "plain",
             "skin": {
+              "m": "metal_painted",
               "t": [
-                181,
-                148,
-                133
-              ],
-              "m": "metal_painted"
-            }
+                119,
+                114,
+                101
+              ]
+            },
+            "head": "interlaced",
+            "head_h": 0.24,
+            "cast": true
           },
           "plants": 0
         },
@@ -3726,29 +3962,32 @@
           "out": 0.72,
           "shape": "straight",
           "slab": {
-            "thick": 0.17,
+            "thick": 0.265,
             "style": "moulded",
             "skin": {
+              "m": "stucco_smooth",
               "t": [
-                208,
-                195,
-                170
-              ],
-              "m": "stucco_smooth"
+                226,
+                207,
+                175
+              ]
             }
           },
           "rail": {
             "type": "iron",
             "h": 1.02,
-            "style": "turned",
+            "style": "plain",
             "skin": {
+              "m": "metal_painted",
               "t": [
-                181,
-                148,
-                133
-              ],
-              "m": "metal_painted"
-            }
+                119,
+                114,
+                101
+              ]
+            },
+            "head": "interlaced",
+            "head_h": 0.24,
+            "cast": true
           },
           "plants": 0
         },
@@ -3759,29 +3998,32 @@
           "out": 0.72,
           "shape": "straight",
           "slab": {
-            "thick": 0.17,
+            "thick": 0.265,
             "style": "moulded",
             "skin": {
+              "m": "stucco_smooth",
               "t": [
-                208,
-                195,
-                170
-              ],
-              "m": "stucco_smooth"
+                226,
+                207,
+                175
+              ]
             }
           },
           "rail": {
             "type": "iron",
             "h": 1.02,
-            "style": "turned",
+            "style": "plain",
             "skin": {
+              "m": "metal_painted",
               "t": [
-                181,
-                148,
-                133
-              ],
-              "m": "metal_painted"
-            }
+                119,
+                114,
+                101
+              ]
+            },
+            "head": "interlaced",
+            "head_h": 0.24,
+            "cast": true
           },
           "plants": 0
         },
@@ -3792,29 +4034,32 @@
           "out": 0.72,
           "shape": "straight",
           "slab": {
-            "thick": 0.17,
+            "thick": 0.265,
             "style": "moulded",
             "skin": {
+              "m": "stucco_smooth",
               "t": [
-                208,
-                195,
-                170
-              ],
-              "m": "stucco_smooth"
+                226,
+                207,
+                175
+              ]
             }
           },
           "rail": {
             "type": "iron",
             "h": 1.02,
-            "style": "turned",
+            "style": "plain",
             "skin": {
+              "m": "metal_painted",
               "t": [
-                181,
-                148,
-                133
-              ],
-              "m": "metal_painted"
-            }
+                119,
+                114,
+                101
+              ]
+            },
+            "head": "interlaced",
+            "head_h": 0.24,
+            "cast": true
           },
           "plants": 0,
           "plan": [
@@ -3851,29 +4096,32 @@
           "out": 0.72,
           "shape": "straight",
           "slab": {
-            "thick": 0.17,
+            "thick": 0.265,
             "style": "moulded",
             "skin": {
+              "m": "stucco_smooth",
               "t": [
-                208,
-                195,
-                170
-              ],
-              "m": "stucco_smooth"
+                226,
+                207,
+                175
+              ]
             }
           },
           "rail": {
             "type": "iron",
             "h": 1.02,
-            "style": "turned",
+            "style": "plain",
             "skin": {
+              "m": "metal_painted",
               "t": [
-                181,
-                148,
-                133
-              ],
-              "m": "metal_painted"
-            }
+                119,
+                114,
+                101
+              ]
+            },
+            "head": "interlaced",
+            "head_h": 0.24,
+            "cast": true
           },
           "plants": 0
         },
@@ -3884,29 +4132,32 @@
           "out": 0.72,
           "shape": "straight",
           "slab": {
-            "thick": 0.17,
+            "thick": 0.265,
             "style": "moulded",
             "skin": {
+              "m": "stucco_smooth",
               "t": [
-                208,
-                195,
-                170
-              ],
-              "m": "stucco_smooth"
+                226,
+                207,
+                175
+              ]
             }
           },
           "rail": {
             "type": "iron",
             "h": 1.02,
-            "style": "turned",
+            "style": "plain",
             "skin": {
+              "m": "metal_painted",
               "t": [
-                181,
-                148,
-                133
-              ],
-              "m": "metal_painted"
-            }
+                119,
+                114,
+                101
+              ]
+            },
+            "head": "interlaced",
+            "head_h": 0.24,
+            "cast": true
           },
           "plants": 0
         },
@@ -3917,29 +4168,32 @@
           "out": 0.72,
           "shape": "straight",
           "slab": {
-            "thick": 0.17,
+            "thick": 0.265,
             "style": "moulded",
             "skin": {
+              "m": "stucco_smooth",
               "t": [
-                208,
-                195,
-                170
-              ],
-              "m": "stucco_smooth"
+                226,
+                207,
+                175
+              ]
             }
           },
           "rail": {
             "type": "iron",
             "h": 1.02,
-            "style": "turned",
+            "style": "plain",
             "skin": {
+              "m": "metal_painted",
               "t": [
-                181,
-                148,
-                133
-              ],
-              "m": "metal_painted"
-            }
+                119,
+                114,
+                101
+              ]
+            },
+            "head": "interlaced",
+            "head_h": 0.24,
+            "cast": true
           },
           "plants": 0
         },
@@ -3950,29 +4204,32 @@
           "out": 0.72,
           "shape": "straight",
           "slab": {
-            "thick": 0.17,
+            "thick": 0.265,
             "style": "moulded",
             "skin": {
+              "m": "stucco_smooth",
               "t": [
-                208,
-                195,
-                170
-              ],
-              "m": "stucco_smooth"
+                226,
+                207,
+                175
+              ]
             }
           },
           "rail": {
             "type": "iron",
             "h": 1.02,
-            "style": "turned",
+            "style": "plain",
             "skin": {
+              "m": "metal_painted",
               "t": [
-                181,
-                148,
-                133
-              ],
-              "m": "metal_painted"
-            }
+                119,
+                114,
+                101
+              ]
+            },
+            "head": "interlaced",
+            "head_h": 0.24,
+            "cast": true
           },
           "plants": 0,
           "plan": [
@@ -4009,29 +4266,32 @@
           "out": 0.72,
           "shape": "straight",
           "slab": {
-            "thick": 0.17,
+            "thick": 0.265,
             "style": "moulded",
             "skin": {
+              "m": "stucco_smooth",
               "t": [
-                208,
-                195,
-                170
-              ],
-              "m": "stucco_smooth"
+                226,
+                207,
+                175
+              ]
             }
           },
           "rail": {
             "type": "iron",
             "h": 1.02,
-            "style": "turned",
+            "style": "plain",
             "skin": {
+              "m": "metal_painted",
               "t": [
-                181,
-                148,
-                133
-              ],
-              "m": "metal_painted"
-            }
+                119,
+                114,
+                101
+              ]
+            },
+            "head": "interlaced",
+            "head_h": 0.24,
+            "cast": true
           },
           "plants": 0.37
         },
@@ -4042,29 +4302,32 @@
           "out": 0.72,
           "shape": "straight",
           "slab": {
-            "thick": 0.17,
+            "thick": 0.265,
             "style": "moulded",
             "skin": {
+              "m": "stucco_smooth",
               "t": [
-                208,
-                195,
-                170
-              ],
-              "m": "stucco_smooth"
+                226,
+                207,
+                175
+              ]
             }
           },
           "rail": {
             "type": "iron",
             "h": 1.02,
-            "style": "turned",
+            "style": "plain",
             "skin": {
+              "m": "metal_painted",
               "t": [
-                181,
-                148,
-                133
-              ],
-              "m": "metal_painted"
-            }
+                119,
+                114,
+                101
+              ]
+            },
+            "head": "interlaced",
+            "head_h": 0.24,
+            "cast": true
           },
           "plants": 0.37
         },
@@ -4075,29 +4338,32 @@
           "out": 0.72,
           "shape": "straight",
           "slab": {
-            "thick": 0.17,
+            "thick": 0.265,
             "style": "moulded",
             "skin": {
+              "m": "stucco_smooth",
               "t": [
-                208,
-                195,
-                170
-              ],
-              "m": "stucco_smooth"
+                226,
+                207,
+                175
+              ]
             }
           },
           "rail": {
             "type": "iron",
             "h": 1.02,
-            "style": "turned",
+            "style": "plain",
             "skin": {
+              "m": "metal_painted",
               "t": [
-                181,
-                148,
-                133
-              ],
-              "m": "metal_painted"
-            }
+                119,
+                114,
+                101
+              ]
+            },
+            "head": "interlaced",
+            "head_h": 0.24,
+            "cast": true
           },
           "plants": 0
         },
@@ -4108,29 +4374,32 @@
           "out": 0.72,
           "shape": "straight",
           "slab": {
-            "thick": 0.17,
+            "thick": 0.265,
             "style": "moulded",
             "skin": {
+              "m": "stucco_smooth",
               "t": [
-                208,
-                195,
-                170
-              ],
-              "m": "stucco_smooth"
+                226,
+                207,
+                175
+              ]
             }
           },
           "rail": {
             "type": "iron",
             "h": 1.02,
-            "style": "turned",
+            "style": "plain",
             "skin": {
+              "m": "metal_painted",
               "t": [
-                181,
-                148,
-                133
-              ],
-              "m": "metal_painted"
-            }
+                119,
+                114,
+                101
+              ]
+            },
+            "head": "interlaced",
+            "head_h": 0.24,
+            "cast": true
           },
           "plants": 0.37,
           "plan": [
@@ -4167,29 +4436,32 @@
           "out": 0.72,
           "shape": "straight",
           "slab": {
-            "thick": 0.17,
+            "thick": 0.265,
             "style": "moulded",
             "skin": {
+              "m": "stucco_smooth",
               "t": [
-                208,
-                195,
-                170
-              ],
-              "m": "stucco_smooth"
+                226,
+                207,
+                175
+              ]
             }
           },
           "rail": {
             "type": "iron",
             "h": 1.02,
-            "style": "turned",
+            "style": "plain",
             "skin": {
+              "m": "metal_painted",
               "t": [
-                181,
-                148,
-                133
-              ],
-              "m": "metal_painted"
-            }
+                119,
+                114,
+                101
+              ]
+            },
+            "head": "interlaced",
+            "head_h": 0.24,
+            "cast": true
           },
           "plants": 0
         },
@@ -4200,29 +4472,32 @@
           "out": 0.72,
           "shape": "straight",
           "slab": {
-            "thick": 0.17,
+            "thick": 0.265,
             "style": "moulded",
             "skin": {
+              "m": "stucco_smooth",
               "t": [
-                208,
-                195,
-                170
-              ],
-              "m": "stucco_smooth"
+                226,
+                207,
+                175
+              ]
             }
           },
           "rail": {
             "type": "iron",
             "h": 1.02,
-            "style": "turned",
+            "style": "plain",
             "skin": {
+              "m": "metal_painted",
               "t": [
-                181,
-                148,
-                133
-              ],
-              "m": "metal_painted"
-            }
+                119,
+                114,
+                101
+              ]
+            },
+            "head": "interlaced",
+            "head_h": 0.24,
+            "cast": true
           },
           "plants": 0
         },
@@ -4233,29 +4508,32 @@
           "out": 0.72,
           "shape": "straight",
           "slab": {
-            "thick": 0.17,
+            "thick": 0.265,
             "style": "moulded",
             "skin": {
+              "m": "stucco_smooth",
               "t": [
-                208,
-                195,
-                170
-              ],
-              "m": "stucco_smooth"
+                226,
+                207,
+                175
+              ]
             }
           },
           "rail": {
             "type": "iron",
             "h": 1.02,
-            "style": "turned",
+            "style": "plain",
             "skin": {
+              "m": "metal_painted",
               "t": [
-                181,
-                148,
-                133
-              ],
-              "m": "metal_painted"
-            }
+                119,
+                114,
+                101
+              ]
+            },
+            "head": "interlaced",
+            "head_h": 0.24,
+            "cast": true
           },
           "plants": 0.37
         }

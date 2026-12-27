@@ -1,6 +1,6 @@
 {
  "wall": "c2931506CF5533A_2",
- "note": "Brick corner block. All three balcony wraps belong to the chamfer; SOM CUBANOS window bands and painted emblem approximated.",
+ "note": "Brick corner block. All three balcony wraps belong to the chamfer; SON'S CUBANOS window bands and painted emblem approximated.",
  "sections": [
   {
    "x0": 0,
@@ -143,11 +143,11 @@
      "deep": 1.31,
      "wall": {
       "t": [
-       218,
-       205,
-       182
+       214,
+       194,
+       163
       ],
-      "m": "ashlar"
+      "m": "travertine"
      },
      "back": {
       "ground": [
@@ -235,22 +235,25 @@
       ],
       "extras": [
        {
-        "x0": 7.79,
-        "x1": 10.08,
-        "h0": 3.18,
-        "h1": 3.56,
+        "x0": 7.29,
+        "x1": 10.26,
+        "h0": 3.07,
+        "h1": 4.08,
         "type": "sign",
-        "text": "EDIFICI CATALUNYA | 15  17",
+        "text": "EDIFICI | CATALUNYA | 15  17",
         "board": null,
         "ink": [
-         86,
-         72,
-         60
+         156,
+         146,
+         130
         ],
-        "font": "serif"
+        "font": "sans",
+        "spacing": 0.38,
+        "style": "filling"
        }
       ]
-     }
+     },
+     "light": 0.92
     },
     {
      "x0": 11.89,
@@ -1741,42 +1744,8 @@
     {
      "x0": 0,
      "x1": 23.88,
-     "h0": 13.71,
-     "h1": 13.93,
-     "type": "cornice",
-     "skin": {
-      "t": [
-       226,
-       218,
-       201
-      ],
-      "m": "stucco_smooth"
-     },
-     "out": 0.72,
-     "style": "plain"
-    },
-    {
-     "x0": 0,
-     "x1": 23.88,
      "h0": 14.86,
      "h1": 14.95,
-     "type": "string",
-     "skin": {
-      "t": [
-       171,
-       163,
-       151
-      ],
-      "m": "concrete"
-     },
-     "out": 0.09,
-     "style": "plain"
-    },
-    {
-     "x0": 0,
-     "x1": 23.88,
-     "h0": 4.62,
-     "h1": 4.76,
      "type": "string",
      "skin": {
       "t": [
@@ -1930,11 +1899,11 @@
     },
     {
      "x0": 11.955,
-     "x1": 15.315000000000001,
+     "x1": 13.075,
      "h0": 2.58,
      "h1": 3.1100000000000003,
      "type": "sign",
-     "text": "SOM CUBANOS",
+     "text": "SON'S | CUBANOS",
      "board": [
       119,
       130,
@@ -1946,8 +1915,14 @@
       51
      ],
      "out": -0.137,
-     "font": "serif",
-     "spacing": 0.19
+     "font": "condensed",
+     "spacing": 0.08,
+     "xs": [
+      11.955,
+      13.075,
+      14.195
+     ],
+     "weight": 700
     },
     {
      "type": "bar",
@@ -1985,11 +1960,11 @@
     },
     {
      "x0": 16.295,
-     "x1": 20.215,
+     "x1": 17.6017,
      "h0": 2.58,
      "h1": 3.1100000000000003,
      "type": "sign",
-     "text": "SOM CUBANOS",
+     "text": "SON'S | CUBANOS",
      "board": [
       119,
       130,
@@ -2001,8 +1976,14 @@
       51
      ],
      "out": -0.137,
-     "font": "serif",
-     "spacing": 0.19
+     "font": "condensed",
+     "spacing": 0.08,
+     "xs": [
+      16.295,
+      17.6017,
+      18.9083
+     ],
+     "weight": 700
     },
     {
      "type": "bar",
@@ -2040,11 +2021,11 @@
     },
     {
      "x0": 21.255000000000003,
-     "x1": 23.244999999999997,
+     "x1": 23.245,
      "h0": 2.58,
      "h1": 3.1100000000000003,
      "type": "sign",
-     "text": "SOM CUBANOS",
+     "text": "SON'S | CUBANOS",
      "board": [
       119,
       130,
@@ -2056,8 +2037,12 @@
       51
      ],
      "out": -0.137,
-     "font": "serif",
-     "spacing": 0.19
+     "font": "condensed",
+     "spacing": 0.08,
+     "xs": [
+      21.255
+     ],
+     "weight": 700
     }
    ],
    "base": {
@@ -2071,6 +2056,78 @@
      "m": "travertine"
     }
    }
+  }
+ ],
+ "upper": [
+  {
+   "h0": 13.71,
+   "plan": [
+    [
+     -0.408,
+     0.72
+    ],
+    [
+     23.88,
+     0.72
+    ],
+    [
+     23.88,
+     0
+    ]
+   ],
+   "back": [
+    [
+     0,
+     0
+    ]
+   ],
+   "under": {
+    "t": [
+     226,
+     218,
+     201
+    ],
+    "m": "stucco_smooth"
+   },
+   "roof": {
+    "h": 13.93,
+    "skin": {
+     "t": [
+      226,
+      218,
+      201
+     ],
+     "m": "stucco_smooth"
+    }
+   },
+   "sides": [
+    [
+     {
+      "top": 13.93,
+      "skin": {
+       "t": [
+        226,
+        218,
+        201
+       ],
+       "m": "stucco_smooth"
+      }
+     }
+    ],
+    [
+     {
+      "top": 13.93,
+      "skin": {
+       "t": [
+        226,
+        218,
+        201
+       ],
+       "m": "stucco_smooth"
+      }
+     }
+    ]
+   ]
   }
  ]
 }

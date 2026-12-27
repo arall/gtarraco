@@ -1,6 +1,6 @@
 {
  "wall": "c3032911CF5533A_4",
- "note": "Pale rose surrounds, split rails with solid centre and grey salon.",
+ "note": "Pale rose surrounds, split rails with solid centre and grey salon. Central roof crest estimated from plates. Salon lettering approximated in light italic; roller housing is automatic.",
  "sections": [
   {
    "x0": 0,
@@ -18,14 +18,14 @@
     {
      "x0": 0,
      "x1": 6.66,
-     "h0": 0,
+     "h0": -0.22,
      "h1": 1.04,
      "skin": {
-      "m": "ashlar_rough",
+      "m": "granite",
       "t": [
-       213,
-       196,
-       171
+       211,
+       208,
+       199
       ]
      },
      "out": 0.01
@@ -33,14 +33,14 @@
     {
      "x0": 0.015,
      "x1": 0.235,
-     "h0": 1.16,
+     "h0": 3.48,
      "h1": 13.15,
      "skin": {
       "m": "stucco_smooth",
       "t": [
+       218,
        161,
-       102,
-       92
+       148
       ]
      },
      "out": 0.04
@@ -53,9 +53,9 @@
      "skin": {
       "m": "stucco_smooth",
       "t": [
+       218,
        161,
-       102,
-       92
+       148
       ]
      },
      "out": 0.04
@@ -74,6 +74,57 @@
       ]
      },
      "out": 0.01
+    },
+    {
+     "x0": 0.15,
+     "x1": 0.84,
+     "h0": 0.23,
+     "h1": 0.97,
+     "out": 0.025,
+     "skin": {
+      "m": "rubble",
+      "size": "small",
+      "shape": "rough",
+      "t": [
+       209,
+       197,
+       178
+      ]
+     }
+    },
+    {
+     "x0": 2.43,
+     "x1": 3.27,
+     "h0": 0.23,
+     "h1": 0.97,
+     "out": 0.025,
+     "skin": {
+      "m": "rubble",
+      "size": "small",
+      "shape": "rough",
+      "t": [
+       209,
+       197,
+       178
+      ]
+     }
+    },
+    {
+     "x0": 6.23,
+     "x1": 6.63,
+     "h0": 0.23,
+     "h1": 0.97,
+     "out": 0.025,
+     "skin": {
+      "m": "rubble",
+      "size": "small",
+      "shape": "rough",
+      "t": [
+       209,
+       197,
+       178
+      ]
+     }
     }
    ],
    "windows": [
@@ -112,9 +163,9 @@
       "skin": {
        "m": "stucco_smooth",
        "t": [
+        218,
         161,
-        102,
-        92
+        148
        ]
       },
       "w": 0.16,
@@ -157,9 +208,9 @@
       "skin": {
        "m": "stucco_smooth",
        "t": [
+        218,
         161,
-        102,
-        92
+        148
        ]
       },
       "w": 0.16,
@@ -202,9 +253,9 @@
       "skin": {
        "m": "stucco_smooth",
        "t": [
+        218,
         161,
-        102,
-        92
+        148
        ]
       },
       "w": 0.16,
@@ -247,9 +298,9 @@
       "skin": {
        "m": "stucco_smooth",
        "t": [
+        218,
         161,
-        102,
-        92
+        148
        ]
       },
       "w": 0.16,
@@ -292,9 +343,9 @@
       "skin": {
        "m": "stucco_smooth",
        "t": [
+        218,
         161,
-        102,
-        92
+        148
        ]
       },
       "w": 0.16,
@@ -337,9 +388,9 @@
       "skin": {
        "m": "stucco_smooth",
        "t": [
+        218,
         161,
-        102,
-        92
+        148
        ]
       },
       "w": 0.16,
@@ -356,11 +407,11 @@
      "h1": 1.16,
      "type": "string",
      "skin": {
-      "m": "stucco_smooth",
+      "m": "granite",
       "t": [
-       235,
-       230,
-       218
+       211,
+       208,
+       199
       ]
      },
      "out": 0.09
@@ -374,9 +425,9 @@
      "skin": {
       "m": "stucco_smooth",
       "t": [
+       218,
        161,
-       102,
-       92
+       148
       ]
      },
      "out": 0.45,
@@ -391,12 +442,54 @@
      "skin": {
       "m": "stucco_smooth",
       "t": [
+       218,
        161,
-       102,
-       92
+       148
       ]
      },
      "out": 0.09
+    },
+    {
+     "type": "gable",
+     "style": "straight",
+     "points": [
+      [
+       2.95,
+       13.67
+      ],
+      [
+       2.95,
+       15.13
+      ],
+      [
+       4.23,
+       15.13
+      ],
+      [
+       4.23,
+       13.67
+      ]
+     ],
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       239,
+       229,
+       210
+      ]
+     },
+     "coping": {
+      "h": 0.075,
+      "out": 0.05,
+      "skin": {
+       "m": "stucco_smooth",
+       "t": [
+        218,
+        161,
+        148
+       ]
+      }
+     }
     }
    ],
    "ground": [
@@ -433,13 +526,14 @@
      "skin": {
       "m": "shutter_metal",
       "t": [
-       174,
-       175,
-       172
+       96,
+       71,
+       62
       ]
      },
      "style": "chain grille sheet to 0.6 m",
-     "inside": "dark"
+     "inside": "dark",
+     "depth": 0.27
     }
    ],
    "extras": [
@@ -451,26 +545,10 @@
      "type": "cables"
     },
     {
-     "x0": 0.17,
-     "x1": 0.265,
-     "h0": 0,
-     "h1": 13,
-     "type": "downpipe",
-     "skin": {
-      "m": "stucco_smooth",
-      "t": [
-       161,
-       102,
-       92
-      ]
-     },
-     "sleeve": true
-    },
-    {
-     "x0": 3.98,
-     "x1": 5.81,
-     "h0": 2.75,
-     "h1": 3.06,
+     "x0": 3.81,
+     "x1": 5.91,
+     "h0": 2.77,
+     "h1": 3.05,
      "type": "sign",
      "text": "L’esmalteria",
      "board": null,
@@ -479,8 +557,9 @@
       32,
       41
      ],
-     "font": "script",
-     "weight": "light"
+     "font": "serif",
+     "weight": 200,
+     "slant": true
     },
     {
      "x0": 2.6,
@@ -645,31 +724,6 @@
      },
      "w": 0.24,
      "d": 0.076
-    },
-    {
-     "type": "bar",
-     "line": [
-      [
-       3.98,
-       2.747,
-       0.045
-      ],
-      [
-       5.81,
-       2.747,
-       0.045
-      ]
-     ],
-     "skin": {
-      "m": "metal_painted",
-      "t": [
-       47,
-       45,
-       46
-      ]
-     },
-     "w": 0.02,
-     "d": 0.02
     }
    ],
    "balconies": [
@@ -679,14 +733,14 @@
      "h": 3.93,
      "out": 0.78,
      "slab": {
-      "thick": 0.18,
+      "thick": 0.215,
       "style": "moulded",
       "skin": {
        "m": "stucco_smooth",
        "t": [
-        239,
-        229,
-        210
+        180,
+        177,
+        165
        ]
       }
      },
@@ -697,11 +751,13 @@
       "skin": {
        "m": "metal_painted",
        "t": [
-        45,
-        43,
-        43
+        124,
+        122,
+        119
        ]
-      }
+      },
+      "foot": "rings",
+      "foot_h": 0.13
      },
      "plants": 0.28
     },
@@ -711,14 +767,14 @@
      "h": 7.23,
      "out": 0.78,
      "slab": {
-      "thick": 0.18,
+      "thick": 0.215,
       "style": "moulded",
       "skin": {
        "m": "stucco_smooth",
        "t": [
-        239,
-        229,
-        210
+        180,
+        177,
+        165
        ]
       }
      },
@@ -729,11 +785,13 @@
       "skin": {
        "m": "metal_painted",
        "t": [
-        45,
-        43,
-        43
+        124,
+        122,
+        119
        ]
-      }
+      },
+      "foot": "rings",
+      "foot_h": 0.13
      },
      "plants": 0
     },
@@ -743,14 +801,14 @@
      "h": 10.48,
      "out": 0.78,
      "slab": {
-      "thick": 0.18,
+      "thick": 0.215,
       "style": "moulded",
       "skin": {
        "m": "stucco_smooth",
        "t": [
-        239,
-        229,
-        210
+        180,
+        177,
+        165
        ]
       }
      },
@@ -761,11 +819,13 @@
       "skin": {
        "m": "metal_painted",
        "t": [
-        45,
-        43,
-        43
+        124,
+        122,
+        119
        ]
-      }
+      },
+      "foot": "rings",
+      "foot_h": 0.13
      },
      "plants": 0
     }

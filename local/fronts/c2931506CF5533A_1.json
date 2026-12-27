@@ -1,6 +1,6 @@
 {
  "wall": "c2931506CF5533A_1",
- "note": "Brick corner block. All three balcony wraps belong to the chamfer; SOM CUBANOS window bands and painted emblem approximated.",
+ "note": "Brick corner block. All three balcony wraps belong to the chamfer; SON'S CUBANOS window bands and painted emblem approximated.",
  "sections": [
   {
    "x0": 0,
@@ -350,42 +350,8 @@
     {
      "x0": 0,
      "x1": 4.91,
-     "h0": 13.71,
-     "h1": 13.93,
-     "type": "cornice",
-     "skin": {
-      "t": [
-       226,
-       218,
-       201
-      ],
-      "m": "stucco_smooth"
-     },
-     "out": 0.72,
-     "style": "plain"
-    },
-    {
-     "x0": 0,
-     "x1": 4.91,
      "h0": 14.86,
      "h1": 14.95,
-     "type": "string",
-     "skin": {
-      "t": [
-       171,
-       163,
-       151
-      ],
-      "m": "concrete"
-     },
-     "out": 0.09,
-     "style": "plain"
-    },
-    {
-     "x0": 0,
-     "x1": 4.91,
-     "h0": 4.62,
-     "h1": 4.76,
      "type": "string",
      "skin": {
       "t": [
@@ -703,7 +669,7 @@
        ]
       },
       {
-       "text": "SOM",
+       "text": "SON'S",
        "t": [
         244,
         241,
@@ -771,7 +737,7 @@
      "h0": 2.67,
      "h1": 3.2199999999999998,
      "type": "sign",
-     "text": "SOM | CUBANOS",
+     "text": "SON'S | CUBANOS",
      "board": [
       125,
       130,
@@ -791,7 +757,7 @@
      "h0": 2.67,
      "h1": 3.2199999999999998,
      "type": "sign",
-     "text": "SOM | CUBANOS",
+     "text": "SON'S | CUBANOS",
      "board": [
       125,
       130,
@@ -817,6 +783,65 @@
      "m": "travertine"
     }
    }
+  }
+ ],
+ "upper": [
+  {
+   "h0": 13.71,
+   "plan": [
+    [
+     -0.406,
+     0.72
+    ],
+    [
+     5.318,
+     0.72
+    ]
+   ],
+   "back": [
+    [
+     4.91,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "under": {
+    "t": [
+     226,
+     218,
+     201
+    ],
+    "m": "stucco_smooth"
+   },
+   "roof": {
+    "h": 13.93,
+    "skin": {
+     "t": [
+      226,
+      218,
+      201
+     ],
+     "m": "stucco_smooth"
+    }
+   },
+   "sides": [
+    [
+     {
+      "top": 13.93,
+      "skin": {
+       "t": [
+        226,
+        218,
+        201
+       ],
+       "m": "stucco_smooth"
+      }
+     }
+    ]
+   ]
   }
  ]
 }

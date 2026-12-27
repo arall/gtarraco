@@ -1,11 +1,11 @@
 {
   "wall": "c3636840CF5533F_1",
-  "note": "Narrow passage with iron gate and overhead wiring",
+  "note": "Low lane wall with iron gate, short stone hood and cable bundle.",
   "sections": [
     {
       "x0": 0,
       "x1": 6.9,
-      "top": 12.02,
+      "top": 3.55,
       "skin": {
         "m": "stucco_old",
         "t": [
@@ -15,7 +15,26 @@
         ],
         "wear": 0.24
       },
-      "trims": [],
+      "trims": [
+        {
+          "type": "cornice",
+          "style": "plain",
+          "x0": 4.58,
+          "x1": 6.86,
+          "h0": 3.01,
+          "h1": 3.18,
+          "out": 0.47,
+          "skin": {
+            "m": "masonry_old",
+            "t": [
+              207,
+              173,
+              129
+            ],
+            "wear": 0.64
+          }
+        }
+      ],
       "windows": [],
       "ground": [
         {
@@ -43,31 +62,6 @@
           "h0": 3.2399999999999998,
           "h1": 3.42,
           "type": "cables"
-        },
-        {
-          "x0": 6.26,
-          "x1": 6.79,
-          "h0": 5.58,
-          "h1": 7.16,
-          "type": "lamp",
-          "out": 1.12,
-          "style": "long arm with scrolls"
-        },
-        {
-          "x0": 6.41,
-          "x1": 6.9,
-          "h0": 7.8,
-          "h1": 11.98,
-          "type": "patch",
-          "skin": {
-            "m": "ashlar_rough",
-            "t": [
-              193,
-              162,
-              128
-            ],
-            "wear": 0.26
-          }
         }
       ],
       "balconies": [],

@@ -1,6 +1,6 @@
 {
   "wall": "c3131409CF5533A_0",
-  "note": "Orión and parking ramp. Plate clipped at 10.7 m: roof and second window row extrapolated from Catastro above survey 9.24. Abstract gym graphics; level proxy for ramp. Shallow dark parking interior and rising floor approximate the ramp over terrain. Sports silhouettes redrawn schematically.",
+  "note": "Orión and parking ramp. Plate clipped at 10.7 m: roof and second window row extrapolated from Catastro above survey 9.24. Abstract gym graphics. Shallow dark parking interior and rising floor approximate the ramp over terrain. Sports silhouettes redrawn schematically.",
   "sections": [
     {
       "x0": 0,
@@ -411,7 +411,7 @@
         {
           "x0": 1.03,
           "x1": 7.48,
-          "h0": 0.02,
+          "h0": -0.39,
           "h1": 3.98,
           "kind": "porch",
           "skin": {
@@ -488,12 +488,17 @@
             ]
           },
           "stepped": false,
-          "right": "open"
+          "right": "open",
+          "level": 0.02,
+          "inner": [
+            0.88,
+            7.55
+          ]
         },
         {
           "x0": 7.63,
           "x1": 15.08,
-          "h0": 0.25,
+          "h0": -0.18,
           "h1": 3.98,
           "kind": "porch",
           "skin": {
@@ -521,7 +526,7 @@
               {
                 "x0": 7.68,
                 "x1": 10.64,
-                "h0": 0.25,
+                "h0": 0.15,
                 "h1": 2.5,
                 "kind": "roller",
                 "skin": {
@@ -536,7 +541,7 @@
               {
                 "x0": 10.72,
                 "x1": 11.46,
-                "h0": 0.35,
+                "h0": 0.29,
                 "h1": 2.51,
                 "kind": "window",
                 "style": "frosted",
@@ -555,8 +560,8 @@
               {
                 "x0": 11.54,
                 "x1": 14.97,
-                "h0": 0.25,
-                "h1": 0.44,
+                "h0": 0.15,
+                "h1": 0.29,
                 "out": 0.48,
                 "skin": {
                   "m": "tile_ceramic",
@@ -601,7 +606,12 @@
             ]
           },
           "stepped": false,
-          "left": "open"
+          "left": "open",
+          "level": 0.15,
+          "inner": [
+            7.56,
+            15.2
+          ]
         }
       ],
       "extras": [

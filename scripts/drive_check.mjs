@@ -1,0 +1,60 @@
+// Drives src/street/driving.js without the game, on a flat place, a kerb, a slope and against a wall, and says how the car behaves.
+// usage: node scripts/drive_check.mjs
+import start from 'jolt-physics/wasm-compat';
+import { Blocks } from '../src/blocks.js';
+import { Driving } from '../src/street/driving.js';
+
+const Jolt = await start(), kind = { L: 4.2, W: 1.78, H: 1.45, base: 2.6, axles: [0.85, 3.45], track: 0.778, radius: 0.31 }, deg = 180 / Math.PI;
+let bad = 0; const check = (name, ok, more) => { if (!ok) bad++; console.log(ok ? 'ok  ' : 'BAD ', name, more); };
+
+let last = null;
+function place({ top = () => 0, walls = [], passing = () => [], fps = 60, stays = () => true } = {}) {
+  const blocks = new Blocks(); for (const w of walls) blocks.add(...w);
+  const stand = (c) => { const s = Math.sin(c.yaw), k = Math.cos(c.yaw), at = (x, z) => top(c.x + x * k + z * s, c.z - x * s + z * k), [a, b, d, e] = [at(-0.75, -1.27), at(0.75, -1.27), at(-0.75, 1.27), at(0.75, 1.27)]; c.y = (a + b + d + e) / 4; c.pitch = Math.atan((a + b - d - e) / 4 / 1.27); c.roll = Math.atan((b + e - a - d) / 4 / 0.75); };
+  last?.end();
+  const me = { x: 0, z: 0, yaw: 0, v: 0, steer: 0, rolled: 0 }, car = { kind }, d = last = new Driving(Jolt, { ground: { top, at: top }, blocks, stand, stays, passing });
+  /** Until `each` gives false; the seconds it took. */
+  const run = (seconds, keys = {}, each) => { for (let i = 0; i < Math.round(seconds * fps); i++) { d.update(me, car, { want: 0, ...keys }, 1 / fps); if (each?.(i / fps) === false) return i / fps; } return seconds; };
+  return { me, car, d, run };
+}
+
+{ const { me, car, run } = place(); run(3); check('stands level and still', Math.abs(car.y) < 0.02 && Math.abs(car.pitch * deg) < 0.4 && Math.hypot(me.x, me.z) < 0.02, `${(car.y * 100).toFixed(1)} cm, nose ${(car.pitch * deg).toFixed(2)} degrees`); }
+
+{ const { me, car, d, run } = place(), t = run(40, { gas: true }, () => me.v < 100 / 3.6); check('0 to 100 km/h', t > 9 && t < 15, `${t.toFixed(1)} s`);
+  check('wheels turn with the road', Math.abs(d.vehicle.GetWheel(2).GetAngularVelocity() * kind.radius - me.v) < 1, `${(d.vehicle.GetWheel(2).GetAngularVelocity() * kind.radius).toFixed(1)} and ${me.v.toFixed(1)} m/s`);
+  const z = me.z; let dive = 0; run(10, { back: true }, () => { dive = Math.min(dive, car.pitch); return me.v > 0.6; }); check('and to a stop', z - me.z > 33 && z - me.z < 60 && dive * deg < -0.5, `${(z - me.z).toFixed(1)} m, nose ${(dive * deg).toFixed(1)} degrees`);
+  run(3, { back: true }); check('goes back', me.v < -2, `${(me.v * 3.6).toFixed(0)} km/h`); }
+
+{ const { me, run } = place(); let x0 = 9, x1 = -9; run(1, { gas: true }); run(30, { want: 1 }, (t) => { x0 = Math.min(x0, me.x); x1 = Math.max(x1, me.x); return t < 1 || me.x < x0 + 0.5 || true; }); check('A goes to the left', x0 < -2 && x1 < 1, `${x0.toFixed(1)} to ${x1.toFixed(1)} m`); }
+
+for (const v of [50, 90]) {
+  const { me, d, car, run } = place(); run(60, { gas: true }, () => me.v < v / 3.6);
+  let slip = 0, lean = 0; run(3, { want: 1, gas: true }, () => { slip = Math.max(slip, Math.abs(d.slip)); lean = Math.min(lean, car.roll); });
+  check(`bend at ${v} km/h`, slip * deg < 14 && lean * deg < -1 && lean * deg > -8 && Math.abs(me.yaw) > 0.5, `slips ${(slip * deg).toFixed(1)}, leans ${(lean * deg).toFixed(1)} degrees`);
+}
+
+{ const { me, d, run } = place(); run(60, { gas: true }, () => me.v < 60 / 3.6); let slip = 0;
+  run(0.9, { want: 1, hand: true }, () => { slip = Math.max(slip, Math.abs(d.slip)); }); check('hand brake: the tail comes round', slip * deg > 20, `${(slip * deg).toFixed(0)} degrees`);
+  run(2.5, { gas: true }); check('and it is caught again', Math.abs(d.slip) * deg < 6 && me.v > 2, `${(d.slip * deg).toFixed(1)} degrees, ${(me.v * 3.6).toFixed(0)} km/h`); }
+
+{ const kerb = (x, z) => 0.13 * Math.min(1, Math.max(0, (-z - 20) * 2)), { me, car, run } = place({ top: kerb }); let high = 0, drawn = 0;
+  run(12, { gas: true }, () => { high = Math.max(high, car.y); drawn = Math.max(drawn, ...car.sprung.map((w) => Math.abs(w.up))); return me.z > -35; }); run(6, { back: true }, () => me.v > 0.6); run(3);
+  check('up a kerb', high > 0.13 && high < 0.35 && drawn > 0.01 && Math.abs(car.y - 0.13) < 0.02, `up to ${high.toFixed(2)} m, wheels move ${(drawn * 100).toFixed(1)} cm`); }
+
+{ const { me, car, run } = place({ top: (x, z) => -0.1 * z + 0.05 * x }); run(1); const x = me.x, z = me.z; run(5); check('stands on a slope', Math.hypot(me.x - x, me.z - z) < 0.05 && Math.abs(car.pitch - 0.0997) < 0.01, `${Math.hypot(me.x - x, me.z - z).toFixed(3)} m, nose ${(car.pitch * deg).toFixed(1)} degrees`); }
+
+{ const { me, d, run } = place({ walls: [[[-20, -40], [20, -40], 5]] }); let v = 0; run(8, { gas: true }, () => { v = Math.max(v, me.v); return me.z > -37; }); run(0.5);
+  check('stops at a wall', me.z > -38.2 && d.speed < v * 0.3 + 1, `${(v * 3.6).toFixed(0)} km/h before, ${(d.speed * 3.6).toFixed(0)} after, nose at ${(me.z - 2.1).toFixed(2)}`); }
+
+{ const post = [[[0.6, -30.1], [0.8, -29.9], 1.2], [[0.6, -29.9], [0.8, -30.1], 1.2]], { me, run } = place({ walls: post }); run(6, { gas: true }); check('a post at one side turns it', Math.abs(me.yaw) > 0.05, `${(me.yaw * deg).toFixed(0)} degrees`); }
+
+{ const other = { who: {}, x: 0, y: 0, z: -12, yaw: 0, long: 2, wide: 0.9, high: 1.4 }, { me, run } = place({ passing: () => [other] }); run(4, { gas: true }); check('stops at a car', me.z > -8.2, `at ${me.z.toFixed(1)}`); }
+
+{ const { me, run } = place({ stays: (x, z) => z > -30 }); run(6, { gas: true }); const z = me.z; run(3, { back: true }); check('stays in the town and comes back', z > -28 && me.z > z + 1, `${z.toFixed(1)}, then ${me.z.toFixed(1)}`); }
+
+{ const ends = [30, 60, 144].map((fps) => { const { me, run } = place({ fps }); run(4, { gas: true }); run(0.5, { want: 1, hand: true }); run(1, { gas: true }); return me; });
+  const off = Math.max(...ends.map((m) => Math.hypot(m.x - ends[1].x, m.z - ends[1].z))); check('the same at 30, 60 and 144 frames', off < 1.5, `${off.toFixed(2)} m apart: ${ends.map((m) => `${m.x.toFixed(2)},${m.z.toFixed(2)}`).join('  ')}`); }
+
+{ const { me, run, d } = place(); run(1); const t = performance.now(); run(10, { gas: true, want: 0.3 }); console.log(`a frame: ${((performance.now() - t) / 600).toFixed(2)} ms`); const x = me.x; for (let i = 0; i < 40; i++) { me.x += 0.5; d.update(me, { kind }, { want: 0 }, 1 / 60); } check('takes forty cars one after the other', me.x > x + 15, ''); }
+
+process.exit(bad ? 1 : 0);

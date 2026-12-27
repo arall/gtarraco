@@ -106,7 +106,7 @@ export class Cars {
   }
 
   /** Leaves the driven car where it is. */
-  leave({ kind: _, group, wheels, material, ...c }) {
+  leave({ kind: _, group, wheels, material, sprung, ...c }) {
     group.removeFromParent(); material.dispose();
     c.left = true;   // it may stand in the road
     this.stand(c); this.stop(c); this.all.push(c); this.eye.x = 1e9;

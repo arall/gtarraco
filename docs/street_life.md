@@ -12,6 +12,7 @@ The aim: a game in the real town. What moves in it follows figures of Tarragona 
 | `src/street/cars.js` | all cars of the town: which stands where, drawing, taking one and leaving it |
 | `public/cars/roads.json` | the lanes, turns, lights and rights of way; made by `scripts/roads.py`, `scripts/lanes.mjs`, then `scripts/signals_build.py` |
 | `public/city/signals.json`, `src/street/signals.js` | the traffic lights: where they stand, their kind, their clock |
+| `src/street/driving.js`, `jolt.js` | how the driven car moves: springs, tyres, knocks; the loading of the physics |
 | `src/street/traffic.js` | cars that drive near the player |
 | `public/city/railway.json` | the ways of the trains and tracks the map of the town lacked; made by `scripts/railway.py` from OpenStreetMap |
 | `public/city/timetable.json` | the trains of a day; made by `scripts/timetable.mjs` |
@@ -60,6 +61,11 @@ A new vehicle: a shape in `src/street/rolling.js`, its measures in `SIZE`, a tra
 **Over and under the tracks:** `stationWalks` in `src/landmarks/station.js` takes out the stretches of `walks.json` that would lead over the rails and adds the hall, the platforms, the footbridge and the way under the tracks. A node with a third
 number has that height, and between two such nodes people do not ask the ground (`high` in `crowd.js`). The player below the ground has `me.low` and is held by `Under`; one goes down on foot only.
 
+**Driving:** the physics are those of [Jolt](https://github.com/jrouwe/JoltPhysics.js) (MIT, some 900 kB on the way, fetched when the player first walks near a car). Jolt knows only what is near the driven car:
+the ground in tiles of 32 m, the walls of `Blocks`, and moving cars and trains, which push but cannot be pushed. All else in the town still goes by `blocks.push`. The numbers of the car are at the head of
+`driving.js` and in `build`: `GRIP`, `SLIDE` (hand brake), `SAG` and `DAMPING` (springs), torque and gears; all cars share them. After any change run `node scripts/drive_check.mjs` (seconds, no game needed), then
+`node scripts/drive_game_check.mjs <folder>` (the real game). Steps are always 1/120 s, so that a car drives alike on every screen.
+
 **Check:** `node scripts/play_check.mjs <folder>` gets off the bike, walks, takes a car, drives and gets out.
 
 ## Measured and guessed
@@ -89,6 +95,7 @@ number has that height, and between two such nodes people do not ask the ground 
 - Ten of 31 cars have a face of their own; the other 21 share that of their kind of body.
 - No vans, motorcycles, taxis or buses yet, though `fleet.json` has their numbers. Parking is known for 37 sides of streets only.
 - Traffic lights: some 31 posts stand on the road as it is drawn outside the surveyed streets; the posts are measured, the kerbs there are not. No light has a phase of its own for turning.
+- Driving: parked cars, posts and street furniture do not give way, and nothing is damaged yet. Weight, power, grip and springs are guessed, the same for every model.
 - Cars do not change lanes or overtake, and moving ones cannot be taken. Now and then two brush each other in a turn. A car pushes people aside, it does not hurt them.
 - Faces are simple, and there are no children, dogs or trolleys.
 

@@ -341,7 +341,7 @@ function change() {
     const wide = me.mode === 'car' ? car.kind.W / 2 + 0.45 : 0.6, yaw = me.yaw, s = Math.sin(yaw), c = Math.cos(yaw);
     // on the left as one does, or on the right where a wall is
     const side = [-1, 1].find((q) => blocks.free(me.x, me.z, me.x + q * c * (wide + 0.3), me.z - q * s * (wide + 0.3), me.y + 0.5) === 1) ?? -1;
-    if (me.mode === 'car') { cars.leave(Object.assign(car, { x: me.x, z: me.z, yaw })); car = null; }
+    if (me.mode === 'car') { driving?.remove(); cars.leave(Object.assign(car, { x: me.x, z: me.z, yaw })); car = null; }
     put(me.x + side * c * wide, me.z - side * s * wide, yaw);
     me.mode = 'foot';
   }
@@ -405,6 +405,7 @@ function ride(dt) {
 }
 
 function walk(dt) {
+  if (!drivingAsked && cars.nearest(me.x, me.z, 20)) askDriving();
   const on = (down('KeyW', 'ArrowUp') || touch.on ? 1 : 0) - (down('KeyS', 'ArrowDown') ? 1 : 0), side = (down('KeyD', 'ArrowRight') ? 1 : 0) - (down('KeyA', 'ArrowLeft') ? 1 : 0) + (touch.on ? touch.x : 0);
   const goes = on || side, want = play.sprint(goes && down('ShiftLeft', 'ShiftRight'), dt) ? 5.2 : goes ? 1.55 : 0;
   me.v += (want - me.v) * Math.min(1, dt * 8);
@@ -418,42 +419,17 @@ function walk(dt) {
   me.y += ((me.low ? under.space(me.x, me.z).floor : ground.top(me.x, me.z)) - me.y) * Math.min(1, dt * 18);
 }
 
+/** Springs, tyres and knocks: src/street/driving.js. It comes when the player first walks near a car; the car stands still until it is there. */
+let driving = null, drivingAsked = null;
+function askDriving() {
+  const passing = () => [...(traffic?.all.filter((c) => c.lane).map((c) => ({ who: c, x: c.x, y: c.y, z: c.z, yaw: c.yaw, long: cars.kinds[c.name].L / 2, wide: cars.kinds[c.name].W / 2, high: 1.3 })) ?? []),
+    ...(trains?.cars.map((c, i) => ({ who: `train ${i}`, x: c.x, y: c.y, z: c.z, yaw: c.yaw, long: c.half, wide: 1.5, high: 3.6 })) ?? [])];
+  drivingAsked ??= import('./street/jolt.js').then(({ loadDriving }) => loadDriving({ ground, blocks, passing, stand: (c) => cars.stand(c), stays: (x, z) => ground.inside(x, z, 12) && ground.at(x, z) > -0.25 && !under.well(x, z) }))
+    .then((d) => { driving = d; }).catch((e) => { console.error('no driving', e); drivingAsked = null; });
+}
 function drive(dt) {
-  const gas = down('KeyW', 'ArrowUp') || touch.on, back = down('KeyS', 'ArrowDown'), hand = down('Space'), k = car.kind;
-  const want = (down('KeyA', 'ArrowLeft') ? 1 : 0) - (down('KeyD', 'ArrowRight') ? 1 : 0) - (touch.on ? touch.x : 0);
-  // an ordinary car of 1200 kg and 75 kW: grip, power, drag of the air, rolling, slope
-  let a = -9.81 * Math.sin(car.pitch) - 0.00036 * me.v * Math.abs(me.v) - 0.18 * Math.sign(me.v) * Math.min(1, Math.abs(me.v) * 3);
-  if (gas) a += me.v < -0.3 ? 8 : Math.min(3.6, 54 / Math.max(me.v, 1));
-  if (back) a -= me.v > 0.3 ? 8 : Math.min(2.6, 30 / Math.max(-me.v, 1));
-  if (hand) a -= Math.sign(me.v) * 6;
-  if (!gas && !back && Math.abs(me.v) < 0.3) { a = 0; me.v = 0; }
-  me.v = Math.max(-7, Math.min(48, me.v + a * dt));
-  const most = Math.min(0.6, Math.atan(k.base * 7.5 / Math.max(1, me.v * me.v)));   // no more than the tyres hold
-  me.steer += Math.max(-dt * 1.8, Math.min(dt * 1.8, want * most - me.steer));
-  // it turns about the rear axle
-  const rear = k.axles[1] - k.L / 2, steps = Math.max(1, Math.ceil(Math.abs(me.v) * dt / 0.3)), t = dt / steps;
-  for (let i = 0; i < steps; i++) {
-    const x = me.x + Math.sin(me.yaw) * rear - Math.sin(me.yaw) * me.v * t, z = me.z + Math.cos(me.yaw) * rear - Math.cos(me.yaw) * me.v * t;
-    me.yaw += me.v * Math.tan(me.steer) / k.base * t;
-    const p = { x: x - Math.sin(me.yaw) * rear, z: z - Math.cos(me.yaw) * rear };
-    if (!ground.inside(p.x, p.z, 14) || ground.at(p.x, p.z) < -0.25) { me.v = 0; break; }
-    const r = k.W / 2, y = ground.at(p.x, p.z);
-    for (const o of [-(k.L / 2 - r), 0, k.L / 2 - r]) {
-      const ox = Math.sin(me.yaw) * o, oz = Math.cos(me.yaw) * o, q = { x: p.x + ox, z: p.z + oz }, hit = push(q, r, y);
-      if (!hit) continue;
-      const mx = q.x - ox - p.x, mz = q.z - oz - p.z, into = -(Math.sin(me.yaw) * hit.x + Math.cos(me.yaw) * hit.z);
-      p.x += mx; p.z += mz;
-      me.yaw += (mx * Math.cos(me.yaw) - mz * Math.sin(me.yaw)) * o / (k.L * k.L) * 2;   // a knock at one end turns it
-      if (into * me.v < 0) me.v *= Math.max(-0.15, 1 - 1.15 * Math.abs(into));
-    }
-    me.x = p.x; me.z = p.z;
-  }
-  me.rolled += me.v * dt;
-  Object.assign(car, { x: me.x, z: me.z, yaw: me.yaw });
-  const was = { y: car.y, pitch: car.pitch, roll: car.roll }, ease = Math.min(1, dt * 14);
-  cars.stand(car);
-  for (const n of ['y', 'pitch', 'roll']) car[n] = was[n] + (car[n] - was[n]) * ease;
-  me.y = car.y;
+  if (!driving) { askDriving(); return; }
+  driving.update(me, car, { gas: down('KeyW', 'ArrowUp') || touch.on, back: down('KeyS', 'ArrowDown'), hand: down('Space'), want: (down('KeyA', 'ArrowLeft') ? 1 : 0) - (down('KeyD', 'ArrowRight') ? 1 : 0) - (touch.on ? touch.x : 0) }, dt);
 }
 
 /** Puts what the player moves in its place. */
@@ -466,7 +442,11 @@ function pose(dt) {
     if (walker) { walker.group.position.set(me.x, me.y, me.z); walker.group.rotation.set(0, me.yaw, 0, 'YXZ'); walker.move(me.v, dt); }
   } else {
     car.group.position.set(me.x, car.y, me.z); car.group.rotation.set(car.pitch, me.yaw, car.roll, 'YXZ');
-    for (const { hub, w, q, front } of car.wheels) { if (front) hub.rotation.y = me.steer; w.rotation.set((q < 0 ? 1 : -1) * me.rolled / car.kind.radius, q < 0 ? Math.PI : 0, 0, 'YXZ'); }
+    car.wheels.forEach(({ hub, w, q, front }, i) => {
+      const s = car.sprung?.[i]; if (front) hub.rotation.y = me.steer;
+      hub.position.y = car.kind.radius + Math.min(0.06, s?.up ?? 0);   // no further up than the arch has room
+      w.rotation.set((q < 0 ? 1 : -1) * (s?.turned ?? me.rolled / car.kind.radius), q < 0 ? Math.PI : 0, 0, 'YXZ');
+    });
   }
   // From the saddle one sees one's arms and legs, on foot nothing of oneself.
   const own = !third && intro >= 1; if (walker) { walker.group.visible = me.mode !== 'car' && !(own && me.mode === 'foot'); walker.headless(own); } if (me.mode === 'bike') bike.group.visible = true;
@@ -551,6 +531,7 @@ function behind() {
   return f;
 }
 
+let drift = 0;
 function film(dt) {
   if (fly.on) {
     camera.position.set(me.x, fly.y, me.z);
@@ -558,7 +539,8 @@ function film(dt) {
     return;
   }
   if (me.mode !== 'foot' && !look.held && Math.abs(me.v) > 1) { look.yaw *= Math.exp(-dt * 1.2); look.pitch *= Math.exp(-dt * 1.2); }
-  const yaw = me.yaw + look.yaw;
+  drift += ((me.mode === 'car' && driving ? driving.slip : 0) - drift) * Math.min(1, dt * 4);
+  const yaw = me.yaw + look.yaw + (third ? drift * 0.6 : 0);   // in a slide it looks where the car goes
   if (third) {
     const p = 0.16 - look.pitch * 0.8, r = { bike: 4.6, foot: 3.4, car: 6.6 }[me.mode];
     chase.set(me.x + Math.sin(yaw) * Math.cos(p) * r, 0, me.z + Math.cos(yaw) * Math.cos(p) * r);
@@ -780,4 +762,4 @@ loaded(!zone);
 performance.mark('ride:loaded');
 $('#loading').classList.add('gone');
 if (new URLSearchParams(location.search).has('debug')) debugging('toggle');
-if (import.meta.env.DEV || import.meta.env.VITE_RIDE_CHECK === '1') window.game = { folk: folkStats, play, signals, sight, shade, relief, paving, finisher, scene, city, places: PLACES, cars, crowd, traffic, trains, station, railwayPlan, zone, change, me, fly, look, keys, go: (i) => go(PLACES[i]), put, blocks, ground, camera, renderer, third: (on) => { third = on; } };
+if (import.meta.env.DEV || import.meta.env.VITE_RIDE_CHECK === '1') window.game = { get driving() { return driving; }, get car() { return car; }, folk: folkStats, play, signals, sight, shade, relief, paving, finisher, scene, city, places: PLACES, cars, crowd, traffic, trains, station, railwayPlan, zone, change, me, fly, look, keys, go: (i) => go(PLACES[i]), put, blocks, ground, camera, renderer, third: (on) => { third = on; } };

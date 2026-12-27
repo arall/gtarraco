@@ -1211,7 +1211,7 @@ Object.assign(EXTRAS, {
     }
     const base = e.base ?? (has(st, 'piers', 'wall') ? 0.9 : 0.12), rubble = skin(e.wall, 'rubble', [206, 194, 172]), piers = has(st, 'piers') ? Math.max(1, Math.round(w / 4)) : 0, P = has(st, 'piers') ? 0.5 : 0;
     const cope = base > 0.5 ? 0.38 : 0, top = h0 + base;
-    f.box(x0, x1, h0 - 0.4, top - cope, o - 0.2, o + 0.2, rubble, cope ? 't' : '');
+    if (base > 0) f.box(x0, x1, h0 - 0.4, top - cope, o - 0.2, o + 0.2, rubble, cope ? 't' : '');
     if (cope) {   // bricks on edge, sloping to the street
       const b = { ...brick, turn: 1 }, A = [top, o - 0.12], B = [top - 0.3, o + 0.27], C = [top - cope - 0.01, o + 0.25];
       f.quad([x0, ...A], [x1, ...A], [x1, ...B], [x0, ...B], b, [0, 1, 0.8]); f.quad([x0, ...B], [x1, ...B], [x1, ...C], [x0, ...C], shade(b, 0.85), [0, 0, 1]); f.quad([x0, ...C], [x1, ...C], [x1, C[0], o + 0.19], [x0, C[0], o + 0.19], shade(b, 0.6), [0, -1, 0]);

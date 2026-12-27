@@ -1,6 +1,6 @@
 {
   "wall": "c3235409CF5533E_0",
-  "note": "Projecting grey mosaic box with ribbon side lights and two brown rollers per floor over dark shop glass. Cornice measured at 17.26 m; rear of rail set back. Porch checkerboard unavailable in floor vocabulary.",
+  "note": "Projecting grey mosaic box with ribbon side lights and two brown rollers per floor over dark shop glass. Cornice measured at 17.26 m; rear of rail set back. Porch checkerboard tiles estimated at 26 cm.",
   "sections": [
     {
       "x0": 0,
@@ -45,13 +45,11 @@
           "style": "",
           "deep": 1.6,
           "thick": 0.16,
+          "inner": [0.51, 1.81],
           "floor": {
-            "m": "tile_ceramic",
-            "t": [
-              165,
-              155,
-              137
-            ]
+            "m": "plain",
+            "t": [233, 223, 200],
+            "checker": {"size": 0.26, "t": [76, 58, 49]}
           },
           "back": {
             "ground": [

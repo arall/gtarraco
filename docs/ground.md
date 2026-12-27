@@ -4,6 +4,8 @@ Surveyed: the Rambla Nova (pilot), the upper town round the block of Carrer Majo
 `s` runs along the axis of a street, `t` to its right hand, metres.
 
 ## Files
+`scripts/hello_nails_ground.py` adds the narrow tiled strip outside Hello Nails. The estimated width is 1.05 m; the recessed entrances retain their grade.
+
 Register new standalone surveys in `src/pavings.json`. The game, parking fitter and street map use this list. Balcó, Ferrers and Prim have their own loaders.
 
 | file | does |

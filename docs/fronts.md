@@ -105,6 +105,7 @@ when they differ; a row is one porch. `h0` is its floor. Further fields, all opt
 `"piers": {"style": "square|round|octagonal|battered", "w": 0.4, "foot": 0.7, "capital": "plain|moulded|leaves|scrolls|none", "base": false, "skin"}` between openings less than 1.6 m apart (`foot`: width below of battered ones; `"at": [x, ...]` for columns inside an opening);
 `"back"`, `"left"`, `"right"`: what stands on those walls, with the lists of a section: `{"skin", "bands", "windows", "ground", "extras", "trims"}`; or `"open"` for no wall there. On the back x is that of the front; on the left wall it runs inward from 0, on the right one from the back outward.
 For example, behind a porch from x 3 to 5, a centred metre-wide door runs from x 3.5 to 4.5. The bundler warns when a rear ground opening falls completely outside a rectangular porch.
+For a rectangular porch with alternating floor tiles, add `"checker": {"size": 0.26, "t": [40, 40, 40]}` to the floor skin. Size is in metres and `t` is the second colour.
 For a straight through passage with `"back": "open"`, set `level` near the entrance pavement and `exitLevel` to the rear pavement height above the same wall foot. The floor slopes between them when the entrance joins the street.
 A corner porch is written whole on one wall with the side towards the other street `"open"`; on that other wall write its arch as a porch with `"deep": 0`. Set `thick` alike on both.
 `{"kind": "porch", "x0": 6.8, "x1": 8.8, "xs": [6.8, 9.35, 11.9], "h0": 0.15, "h1": 3.6, "head": "round", "piers": {"style": "round", "w": 0.4, "capital": "leaves"}, "ceiling": {"style": "beams"}, "back": {"ground": [{"kind": "door", ...}]}}`
@@ -175,7 +176,7 @@ Extra = `{"type": "downpipe|ac|awning|sign|blade_sign|lamp|flag|cable|vent|plaqu
 - terrace_canopy: cloth on posts from `"from"` (0: fixed to the wall) to `out`; h0 foot of the hanging edge, h1 ridge; style "striped", "sides", "glass sides".
 - fence: stands `out` before the plane of the wall, h1 the spear tips (or the top of a pier). style "railing", "railing with piers", "gate", "double gate", or "pier" for one alone;
   pier caps "horseshoe", "pyramid", "raked" (bricks falling to both sides) or flat. `"base"`: height of the wall or sheet below the bars; `"pier"`, `"wall"`: skins of the bricks and of the low wall.
-  The default `out` is 2 m. A railing extends its masonry 0.4 m below `h0` even with `base: 0`. Use thin bars for open window guards.
+  The default `out` is 2 m. Positive railing bases extend 0.4 m below `h0`. Use `base: 0` for open window guards without masonry.
 
 ## Building
 `src/fronts/core.js` has `Front`: the local frame (x, h, o) and the primitives. A part module exports one function per list:

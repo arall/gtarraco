@@ -78,9 +78,13 @@ def build():
     # The kerbs in Prim extend several metres past its fade. Soler fades
     # right at each cut, so mirror those fades to keep terrain underneath.
     ends = [G.end(77, 12, 0, -1, 5), G.end(279, -2, -1, 0, 7)]
+    # Beyond the west fade, replace only the aerial crown at the salon door.
+    salon = dict(k='elm', at=[-589.85, 212.4], h=8.5, low=3.3, w=3.5,
+                 full=.8, lean=[-.2, -.3])
     plan.write('public/city/gasometre.json', G, ends, sunk=TOP, dips=dips,
+               bare=[[[-589, 214], [-588, 214], [-588, 215], [-589, 215]]], trees=[salon],
                beside=[done.intersection(G.rect(30, -4, 39, 3.5))],
-               note='Estimated kerb heights, drops, border width and parking lines obscured by vehicles. Soler retains its existing road surface and fades.')
+               note='Estimated kerb heights, drops, border width and parking lines obscured by vehicles. Soler retains its existing road surface and fades. Tree position, species and crown at c2930409CF5523B_2 estimated from street photos.')
 
 
 if __name__ == '__main__':

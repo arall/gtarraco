@@ -118,7 +118,17 @@ export function porch(f, c, g) {
   // A floor level with the street begins at the paving, wherever that is, and comes to its own height at the back.
   const o1 = back - deep, { joins, height: floorAt } = floorOf({ g: p, at, F, T, X0, X1, deep, face }, f.street);
   if (deep || p.plan) {
-    if (!joins) flat(plan, F, tile, 1);
+    if (f.fine && !p.plan && p.floor?.checker) {
+      const { size, t } = p.floor.checker, alternate = { ...tile, t };
+      const step = max(0.1, size || 0.3), n = Math.ceil((X1 - X0) / step), m = Math.ceil(deep / step);
+      const point = (i, j) => {
+        const x = min(X1, X0 + i * step), o = max(o1, back - j * step);
+        return [x, floorAt(x, o), o];
+      };
+      for (let i = 0; i < n; i++) for (let j = 0; j < m; j++) {
+        q.quad(point(i, j), point(i + 1, j), point(i + 1, j + 1), point(i, j + 1), (i + j) % 2 ? alternate : tile, [0, 1, 0]);
+      }
+    } else if (!joins) flat(plan, F, tile, 1);
     else if (p.plan) { const v = plan.map((k) => new THREE.Vector2(...k)); for (const t of THREE.ShapeUtils.triangulateShape(v, [])) q.tri(...t.map((i) => [plan[i][0], floorAt(...plan[i]), plan[i][1]]), tile, [0, 1, 0]); }
     else { const n = f.fine ? 8 : 4, m = f.fine ? 6 : 3, P = (i, j) => { const x = mix(X0, X1, i / n), o = mix(back, o1, j / m); return [x, floorAt(x, o), o]; }; for (let i = 0; i < n; i++) for (let j = 0; j < m; j++) q.quad(P(i, j), P(i + 1, j), P(i + 1, j + 1), P(i, j + 1), tile, [0, 1, 0]); }
     if (!vault) flat(plan, H, skin(roof.skin, 'stucco_smooth', stone.t), -1);

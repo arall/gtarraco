@@ -1,5 +1,6 @@
 // Drives src/street/driving.js without the game, on a flat place, a kerb, a slope and against a wall, and says how the car behaves.
 // usage: node scripts/drive_check.mjs
+import { readFileSync } from 'node:fs';
 import start from 'jolt-physics/wasm-compat';
 import { Blocks } from '../src/blocks.js';
 import { Driving, harm } from '../src/street/driving.js';
@@ -8,11 +9,11 @@ const Jolt = await start(), kind = { L: 4.2, W: 1.78, H: 1.45, base: 2.6, axles:
 let bad = 0; const check = (name, ok, more) => { if (!ok) bad++; console.log(ok ? 'ok  ' : 'BAD ', name, more); };
 
 let last = null;
-function place({ top = () => 0, walls = [], passing = () => [], more = {}, fps = 60, stays = () => true } = {}) {
+function place({ top = () => 0, walls = [], passing = () => [], more = {}, fps = 60, stays = () => true, kind: own = kind } = {}) {
   const blocks = new Blocks(); for (const [a, b, h, own] of walls) Object.assign(blocks.add(a, b, h), own);
   const stand = (c) => { const s = Math.sin(c.yaw), k = Math.cos(c.yaw), at = (x, z) => top(c.x + x * k + z * s, c.z - x * s + z * k), [a, b, d, e] = [at(-0.75, -1.27), at(0.75, -1.27), at(-0.75, 1.27), at(0.75, 1.27)]; c.y = (a + b + d + e) / 4; c.pitch = Math.atan((a + b - d - e) / 4 / 1.27); c.roll = Math.atan((b + e - a - d) / 4 / 0.75); };
   last?.end();
-  const me = { x: 0, z: 0, yaw: 0, v: 0, steer: 0, rolled: 0 }, car = { kind }, d = last = new Driving(Jolt, { ground: { top, at: top }, blocks, stand, stays, passing, kind: () => kind, ...more });
+  const me = { x: 0, z: 0, yaw: 0, v: 0, steer: 0, rolled: 0 }, car = { kind: own }, d = last = new Driving(Jolt, { ground: { top, at: top }, blocks, stand, stays, passing, kind: () => kind, ...more });
   /** Until `each` gives false; the seconds it took. */
   const run = (seconds, keys = {}, each) => { for (let i = 0; i < Math.round(seconds * fps); i++) { d.update(me, car, { want: 0, ...keys }, 1 / fps); if (each?.(i / fps) === false) return i / fps; } return seconds; };
   return { me, car, d, run };
@@ -82,5 +83,13 @@ for (const v of [50, 90]) {
 
 { const hit = (x) => { const p = place({ walls: [[[x - 0.4, -40], [x + 0.4, -40], 5]] }); p.run(8, { gas: true }, () => p.me.z > -37.6); p.run(0.5); return p.car.harm; }, left = hit(-0.9), flat = hit(0);
   check('a wall bends the wheel it strikes', left?.bent[0] > 0.2 && left.bent[1] === 0 && flat?.engine > 0.1 && Math.abs(flat.bent[0] - flat.bent[1]) < 0.05, JSON.stringify([left, flat])); }
+
+{ const read = (n) => JSON.parse(readFileSync(`public/cars/${n}.json`)), catalogue = read('catalogue'), { cars } = read('fleet'), times = {};
+  for (const [name, { size: [L, W, H, base], body }] of Object.entries(catalogue)) {
+    const { kg, kw } = cars[name], first = (L - base) * 0.53, own = { L, W, H, base, axles: [first, first + base], track: W / 2 - 0.112, radius: Math.min(0.328, Math.max(0.294, W * 0.18)) + (body === 'suv' ? 0.027 : 0), kg, kw };
+    const { me, car, run } = place({ kind: own }); run(1); const still = Math.abs(car.y); times[name] = run(60, { gas: true }, () => me.v < 100 / 3.6); let lean = 0; run(2, { gas: true, want: 1 }, () => { lean = Math.min(lean, car.roll); });
+    if (!(kg > 800 && kw > 30 && still < 0.03 && lean * deg > -8 && lean * deg < -2 && times[name] < 25)) check(name, false, `${kg} kg, ${kw} kW, ${still.toFixed(2)} m, leans ${(lean * deg).toFixed(1)}, ${times[name].toFixed(1)} s`);
+  }
+  const list = Object.entries(times).sort((a, b) => a[1] - b[1]); check('every model drives in its own way', list.at(-1)[1] > list[0][1] * 1.25, `0 to 100: ${list.map(([n, t]) => `${n} ${t.toFixed(1)}`).join(', ')}`); }
 
 process.exit(bad ? 1 : 0);

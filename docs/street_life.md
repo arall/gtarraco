@@ -63,7 +63,7 @@ number has that height, and between two such nodes people do not ask the ground 
 
 **Driving:** the physics are those of [Jolt](https://github.com/jrouwe/JoltPhysics.js) (MIT, some 900 kB on the way, fetched when the player first walks near a car). Jolt knows only what is near the driven car:
 the ground in tiles of 32 m, the walls of `Blocks`, parked and moving cars, street furniture and trains. All else in the town still goes by `blocks.push`. The numbers of the car are at the head of
-`driving.js` and in `build`: `GRIP`, `SLIDE` (hand brake), `SAG` and `DAMPING` (springs), torque and gears; all cars share them. After any change run `node scripts/drive_check.mjs` (seconds, no game needed), then
+`driving.js` and in `build`: `GRIP`, `SLIDE` (hand brake), `SAG` and `DAMPING` (springs), torque and gears; all cars share them. Weight and power are those of each model, `kg` and `kw` in `fleet.json`: the middle ones of the cars registered in the town. After any change run `node scripts/drive_check.mjs` (seconds, no game needed), then
 `node scripts/drive_game_check.mjs <folder>` (the real game). Steps are always 1/120 s, so that a car drives alike on every screen.
 
 **Knocks:** a line of `Blocks` with `car` is a parked car, one with `thing` something that may fall. What falls, at what speed and what it costs the car: `FALLS` in `src/furniture.js`, `weight` in `signals.js`; its `fell()` takes it
@@ -78,7 +78,7 @@ CC0 recordings, cut by `scripts/sounds.py`, 200 kB, fetched with the physics. A 
 **Check:** `node scripts/play_check.mjs <folder>` gets off the bike, walks, takes a car, drives and gets out.
 
 ## Measured and guessed
-- Read: town, model and year of every car (DGT, 31-12-2025, CC BY 4.0). Measures of the models are from memory; the wheelbase was compared
+- Read: town, model, year, empty weight and power of every car (DGT, 31-12-2025, CC BY 4.0). Measures of the models are from memory; the wheelbase was compared
   with the register, which has none for nine of the older ones.
 - Guessed: how much old cars are driven (`USE` in `fleet.py`), much of the colours.
 - The catalogue covers 23 % of the cars of the town. The others are not shown at all.
@@ -104,7 +104,7 @@ CC0 recordings, cut by `scripts/sounds.py`, 200 kB, fetched with the physics. A 
 - Ten of 31 cars have a face of their own; the other 21 share that of their kind of body.
 - No vans, motorcycles, taxis or buses yet, though `fleet.json` has their numbers. Parking is known for 37 sides of streets only.
 - Traffic lights: some 31 posts stand on the road as it is drawn outside the surveyed streets; the posts are measured, the kerbs there are not. No light has a phase of its own for turning.
-- Driving: no glass flies, no wheel or bumper comes off, a car cannot be mended (one left some 170 m behind is whole again). A driver knocked out of the traffic does not get out. The arms of large traffic lights stop nobody. Weight, power, grip and springs are guessed, the same for every model.
+- Driving: no glass flies, no wheel or bumper comes off, a car cannot be mended (one left some 170 m behind is whole again). A driver knocked out of the traffic does not get out. The arms of large traffic lights stop nobody. Grip, springs, gears and the height of the centre of gravity are guessed, the same rule for every model; the power of hybrids (both motors) is from memory.
 - Cars do not change lanes or overtake, and moving ones cannot be taken. Now and then two brush each other in a turn. A car pushes people aside, it does not hurt them.
 - Faces are simple, and there are no children, dogs or trolleys.
 

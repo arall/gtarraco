@@ -59,6 +59,36 @@
       ]
      },
      "out": 0.12
+    },
+    {
+     "x0": 6.49,
+     "x1": 9.99,
+     "h0": 2.39,
+     "h1": 3.38,
+     "skin": {
+      "m": "panel",
+      "t": [
+       34,
+       68,
+       139
+      ]
+     },
+     "out": 0.05
+    },
+    {
+     "x0": 6.37,
+     "x1": 9.37,
+     "h0": 2.43,
+     "h1": 3.36,
+     "skin": {
+      "m": "fabric",
+      "t": [
+       249,
+       229,
+       133
+      ]
+     },
+     "out": 0.1
     }
    ],
    "windows": [],
@@ -70,37 +100,40 @@
      "h1": 2.29,
      "kind": "porch",
      "wall": {
-      "m": "metal_painted",
+      "m": "stucco_smooth",
       "t": [
-       54,
-       54,
-       57
+       160,
+       164,
+       172
       ]
      },
      "thick": 0.18,
-     "deep": 3.24,
-     "light": 0.31,
+     "deep": 2.65,
+     "light": 0.93,
      "back": {
       "ground": [
        {
-        "x0": 0.35,
-        "x1": 2.92,
+        "x0": 0.31,
+        "x1": 2.96,
         "h0": 0.025,
-        "h1": 2.22,
-        "kind": "door",
-        "style": "flush double door",
+        "h1": 2.21,
+        "kind": "garage",
+        "depth": 0.05,
         "skin": {
-         "m": "metal_painted",
+         "m": "shutter_metal",
          "t": [
-          152,
-          153,
-          152
+          217,
+          220,
+          224
          ]
-        },
-        "leaves": 2
+        }
        }
       ]
-     }
+     },
+     "inner": [
+      0.23,
+      3.04
+     ]
     },
     {
      "x0": 4.47,
@@ -131,42 +164,74 @@
     {
      "x0": 6.73,
      "x1": 9.78,
-     "h0": -0.15,
+     "h0": -0.1,
      "h1": 2.33,
-     "kind": "shop",
-     "skin": {
-      "m": "metal_painted",
+     "kind": "porch",
+     "thick": 0.24,
+     "deep": 2.72,
+     "light": 0.5,
+     "wall": {
+      "m": "stucco_smooth",
       "t": [
-       54,
-       54,
-       57
+       148,
+       138,
+       126
       ]
      },
-     "inside": "dark",
-     "style": "open entrance no poster"
+     "back": {
+      "ground": [
+       {
+        "x0": 6.8,
+        "x1": 9.7,
+        "h0": -0.1,
+        "h1": 2.21,
+        "kind": "shop",
+        "inside": "rails",
+        "style": "no poster",
+        "skin": {
+         "m": "metal_painted",
+         "t": [
+          39,
+          35,
+          38
+         ]
+        }
+       }
+      ]
+     },
+     "left": {
+      "extras": [
+       {
+        "x0": 0.1,
+        "x1": 0.85,
+        "h0": 0.48,
+        "h1": 1.88,
+        "type": "poster",
+        "style": "picture products"
+       }
+      ]
+     }
     }
    ],
    "trims": [],
    "extras": [
     {
-     "x0": 6.37,
-     "x1": 9.69,
-     "h0": 2.43,
-     "h1": 3.36,
+     "x0": 6.45,
+     "x1": 9.3,
+     "h0": 2.87,
+     "h1": 3.35,
      "type": "sign",
-     "text": "LIQUIDACIÓN | POR CIERRE   -50%",
-     "board": [
-      232,
-      214,
-      119
-     ],
+     "text": "LIQUIDACIÓN",
+     "out": 0.12,
      "ink": [
-      54,
-      54,
-      57
+      39,
+      35,
+      38
      ],
-     "font": "bold",
-     "out": 0.1
+     "font": "condensed",
+     "board": null,
+     "weight": 900,
+     "style": "filling"
     },
     {
      "x0": 0,
@@ -202,12 +267,52 @@
      }
     },
     {
-     "x0": 5.33,
-     "x1": 5.62,
-     "h0": 2.85,
-     "h1": 3.09,
-     "type": "house_number",
-     "text": "42"
+     "x0": 5.27,
+     "x1": 5.58,
+     "h0": 2.28,
+     "h1": 2.51,
+     "type": "sign",
+     "text": "42",
+     "out": -0.06,
+     "ink": [
+      221,
+      192,
+      141
+     ],
+     "font": "bold",
+     "board": null
+    },
+    {
+     "x0": 6.46,
+     "x1": 7.93,
+     "h0": 2.51,
+     "h1": 2.8,
+     "type": "sign",
+     "text": "POR CIERRE",
+     "out": 0.12,
+     "ink": [
+      39,
+      35,
+      38
+     ],
+     "font": "bold",
+     "board": null
+    },
+    {
+     "x0": 8,
+     "x1": 9.31,
+     "h0": 2.45,
+     "h1": 2.91,
+     "type": "sign",
+     "text": "-50%",
+     "out": 0.12,
+     "ink": [
+      39,
+      35,
+      38
+     ],
+     "font": "bold",
+     "board": null
     }
    ],
    "balconies": [],

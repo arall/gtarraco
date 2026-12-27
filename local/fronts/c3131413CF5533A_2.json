@@ -1,6 +1,6 @@
 {
   "wall": "c3131413CF5533A_2",
-  "note": "CEP Frada: five rows of aluminium sliders between three red strips. Pavement cropped, ground height uncertain. Catastro only: positions, depths, colours and roof type estimated from oblique photo, height from survey. Left blue vinyl approximated as opaque; small print omitted.",
+  "note": "CEP Frada: blue shutter closures and white lettering from the street view. Five rows of sliders; heights estimated from survey and Catastro.",
   "sections": [
     {
       "x0": 0,
@@ -57,9 +57,9 @@
           "skin": {
             "m": "stucco_old",
             "t": [
-              159,
-              69,
-              60
+              205,
+              125,
+              94
             ]
           },
           "out": 0.1
@@ -72,9 +72,9 @@
           "skin": {
             "m": "stucco_old",
             "t": [
-              159,
-              69,
-              60
+              205,
+              125,
+              94
             ]
           },
           "out": 0.1
@@ -87,9 +87,9 @@
           "skin": {
             "m": "stucco_old",
             "t": [
-              159,
-              69,
-              60
+              205,
+              125,
+              94
             ]
           },
           "out": 0.1
@@ -934,7 +934,7 @@
           "x1": 3.05,
           "h0": 0,
           "h1": 3.14,
-          "kind": "shop",
+          "kind": "roller",
           "skin": {
             "m": "metal_painted",
             "t": [
@@ -943,37 +943,25 @@
               123
             ]
           },
-          "style": "no poster fixed",
-          "inside": "dark",
-          "depth": 0.115
+          "style": "",
+          "depth": 0.14
         },
         {
           "x0": 6.65,
           "x1": 8.78,
           "h0": 0,
           "h1": 3.14,
-          "kind": "glazing",
+          "kind": "roller",
           "skin": {
             "m": "metal_painted",
             "t": [
-              206,
-              213,
-              211
+              29,
+              65,
+              123
             ]
           },
-          "style": "no poster fixed",
-          "inside": "dark",
-          "depth": 0.115,
-          "grid": {
-            "cols": 2,
-            "rows": 1
-          },
-          "door": {
-            "x0": 6.69,
-            "x1": 7.46,
-            "h1": 2.45
-          },
-          "transom": 2.45
+          "style": "",
+          "depth": 0.14
         },
         {
           "x0": 4.6,
@@ -1085,23 +1073,6 @@
           }
         },
         {
-          "x0": 0.87,
-          "x1": 2.26,
-          "h0": 1.22,
-          "h1": 1.8,
-          "type": "sign",
-          "text": "CEP FRADA | FORMACIÓ",
-          "board": null,
-          "ink": [
-            37,
-            75,
-            145
-          ],
-          "font": "bold",
-          "out": 0.04,
-          "slant": true
-        },
-        {
           "x0": 9.91,
           "x1": 10.84,
           "h0": 1.06,
@@ -1132,220 +1103,36 @@
           "from": -0.08
         },
         {
-          "x0": 7.54,
-          "x1": 8.69,
-          "h0": 0.13,
-          "h1": 2.38,
-          "type": "painting",
-          "skin": {
-            "m": "panel",
-            "t": [
-              57,
-              88,
-              122
-            ]
-          },
-          "shapes": [
-            {
-              "t": [
-                16,
-                43,
-                98
-              ],
-              "points": [
-                [
-                  0,
-                  0
-                ],
-                [
-                  0.27,
-                  0
-                ],
-                [
-                  0.71,
-                  0.62
-                ],
-                [
-                  0.45,
-                  0.62
-                ]
-              ]
-            },
-            {
-              "t": [
-                33,
-                62,
-                107
-              ],
-              "points": [
-                [
-                  0.32,
-                  0
-                ],
-                [
-                  0.5,
-                  0
-                ],
-                [
-                  0.96,
-                  0.62
-                ],
-                [
-                  0.77,
-                  0.62
-                ]
-              ]
-            }
-          ]
+          "x0": 0.9700000000000001,
+          "x1": 2.17,
+          "h0": 1.04,
+          "h1": 1.98,
+          "type": "sign",
+          "text": "CEP | FRADA | FORMACIÓ",
+          "board": null,
+          "ink": [
+            242,
+            239,
+            229
+          ],
+          "font": "bold",
+          "from": -0.073
         },
         {
-          "x0": 6.9,
-          "x1": 7.3,
-          "h0": 1.18,
-          "h1": 1.9,
-          "type": "painting",
-          "skin": {
-            "m": "metal_painted",
-            "t": [
-              242,
-              241,
-              233
-            ]
-          },
-          "shapes": [
-            {
-              "t": [
-                142,
-                151,
-                154
-              ],
-              "box": [
-                0.1,
-                0.9,
-                0.21,
-                0.235
-              ]
-            },
-            {
-              "t": [
-                142,
-                151,
-                154
-              ],
-              "box": [
-                0.1,
-                0.9,
-                0.32,
-                0.34500000000000003
-              ]
-            },
-            {
-              "t": [
-                142,
-                151,
-                154
-              ],
-              "box": [
-                0.1,
-                0.9,
-                0.43,
-                0.455
-              ]
-            },
-            {
-              "t": [
-                142,
-                151,
-                154
-              ],
-              "box": [
-                0.1,
-                0.9,
-                0.65,
-                0.675
-              ]
-            },
-            {
-              "t": [
-                142,
-                151,
-                154
-              ],
-              "box": [
-                0.1,
-                0.9,
-                0.76,
-                0.785
-              ]
-            }
-          ]
-        },
-        {
-          "type": "painting",
-          "x0": 0.18,
-          "x1": 2.96,
-          "h0": 0.12,
-          "h1": 2.43,
-          "skin": {
-            "m": "panel",
-            "t": [
-              86,
-              121,
-              150
-            ]
-          },
-          "shapes": [
-            {
-              "t": [
-                21,
-                52,
-                115
-              ],
-              "points": [
-                [
-                  0.12,
-                  0.59
-                ],
-                [
-                  0.155,
-                  0.59
-                ],
-                [
-                  0.21,
-                  0.73
-                ],
-                [
-                  0.175,
-                  0.73
-                ]
-              ]
-            },
-            {
-              "t": [
-                21,
-                52,
-                115
-              ],
-              "points": [
-                [
-                  0.17,
-                  0.59
-                ],
-                [
-                  0.20500000000000002,
-                  0.59
-                ],
-                [
-                  0.26,
-                  0.73
-                ],
-                [
-                  0.225,
-                  0.73
-                ]
-              ]
-            }
-          ]
+          "x0": 7.115,
+          "x1": 8.315,
+          "h0": 1.04,
+          "h1": 1.98,
+          "type": "sign",
+          "text": "CEP | FRADA | FORMACIÓ",
+          "board": null,
+          "ink": [
+            242,
+            239,
+            229
+          ],
+          "font": "bold",
+          "from": -0.073
         }
       ],
       "base": {
@@ -1353,9 +1140,9 @@
         "skin": {
           "m": "stucco_old",
           "t": [
-            159,
-            69,
-            60
+            201,
+            120,
+            90
           ]
         }
       }

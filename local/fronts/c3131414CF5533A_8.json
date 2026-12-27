@@ -1,6 +1,6 @@
 {
   "wall": "c3131414CF5533A_8",
-  "note": "Continuous twin-door balconies under broad timber eaves. Helvete sign, yellow base; bottom of both doors cropped. Catastro only: positions, depths, colours and roof type estimated from oblique photo, height from survey. Gothic helvete approximated with heavy serif; exact blackletter and ragged edges unavailable.",
+  "note": "Continuous balconies under timber eaves. Helvete lettering approximated in serif. Aluminium door and sandy plinth from street view; lobby interior estimated.",
   "sections": [
     {
       "x0": 0,
@@ -58,9 +58,9 @@
           "skin": {
             "m": "granite",
             "t": [
-              158,
-              133,
-              110
+              205,
+              183,
+              156
             ]
           },
           "out": 0.02
@@ -444,13 +444,15 @@
           "skin": {
             "m": "metal_brushed",
             "t": [
-              150,
-              148,
-              143
+              218,
+              222,
+              220
             ]
           },
-          "style": "dark glass",
-          "fanlight": 1.28
+          "style": "modern glass marble",
+          "fanlight": 1.28,
+          "inside": "empty",
+          "depth": 0.16
         },
         {
           "x0": 3.06,
@@ -529,17 +531,13 @@
           "text": "17"
         },
         {
-          "x0": 2.52,
-          "x1": 4.91,
-          "h0": 2.29,
-          "h1": 3.91,
+          "x0": 3.08,
+          "x1": 4.36,
+          "h0": 2.71,
+          "h1": 3.58,
           "type": "sign",
           "text": "helvete",
-          "board": [
-            26,
-            26,
-            32
-          ],
+          "board": null,
           "ink": [
             242,
             239,
@@ -547,7 +545,8 @@
           ],
           "font": "serif",
           "weight": 900,
-          "style": "filling"
+          "style": "filling",
+          "out": 0.042
         },
         {
           "x0": 0.09,
@@ -592,6 +591,151 @@
             ]
           },
           "out": 0.83
+        },
+        {
+          "type": "painting",
+          "x0": 2.43,
+          "x1": 5,
+          "h0": 2.24,
+          "h1": 3.95,
+          "skin": {
+            "m": "stucco_smooth",
+            "t": [
+              230,
+              199,
+              143
+            ]
+          },
+          "shapes": [
+            {
+              "t": [
+                26,
+                26,
+                32
+              ],
+              "points": [
+                [
+                  0.02,
+                  0.04
+                ],
+                [
+                  0.06,
+                  0.23
+                ],
+                [
+                  0.04,
+                  0.26
+                ],
+                [
+                  0.08,
+                  0.66
+                ],
+                [
+                  0.06,
+                  0.96
+                ],
+                [
+                  0.24,
+                  0.93
+                ],
+                [
+                  0.26,
+                  0.97
+                ],
+                [
+                  0.67,
+                  0.94
+                ],
+                [
+                  0.7,
+                  0.98
+                ],
+                [
+                  0.93,
+                  0.93
+                ],
+                [
+                  0.91,
+                  0.81
+                ],
+                [
+                  0.96,
+                  0.56
+                ],
+                [
+                  0.94,
+                  0.51
+                ],
+                [
+                  0.99,
+                  0.01
+                ],
+                [
+                  0.85,
+                  0.05
+                ],
+                [
+                  0.82,
+                  0.02
+                ],
+                [
+                  0.47,
+                  0.06
+                ],
+                [
+                  0.44,
+                  0.03
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "type": "lamp",
+          "style": "spot",
+          "x0": 2.04,
+          "x1": 2.26,
+          "xs": [
+            2.04,
+            3.61,
+            5.18
+          ],
+          "h0": 3.94,
+          "h1": 4.2,
+          "out": 0.77,
+          "skin": {
+            "m": "metal_painted",
+            "t": [
+              45,
+              45,
+              49
+            ]
+          }
+        },
+        {
+          "type": "bar",
+          "line": [
+            [
+              6.79,
+              0.89,
+              -0.074
+            ],
+            [
+              7.72,
+              0.89,
+              -0.074
+            ]
+          ],
+          "w": 0.104,
+          "d": 0.055,
+          "skin": {
+            "m": "metal_brushed",
+            "t": [
+              218,
+              222,
+              220
+            ]
+          }
         }
       ],
       "base": {
@@ -599,9 +743,9 @@
         "skin": {
           "m": "stucco_smooth",
           "t": [
-            225,
-            187,
-            117
+            232,
+            215,
+            186
           ]
         }
       }

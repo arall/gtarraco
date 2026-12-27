@@ -1,6 +1,6 @@
 {
   "wall": "c3131412CF5533A_2",
-  "note": "Teixits Forum, salmon frames around paired green blinds and raised central panel. Catastro only: positions, depths, colours and roof type estimated from oblique photo, height from survey. Raised glazing sill and shallow clothing display approximate the cropped threshold over steep terrain. Central frame relief and OLGA ROVIRA scale estimated; dark balcony screen approximated by a hedge.",
+  "note": "Closed grey shutter with dark transom and framed oval grille at no. 13 from street view. Upper dimensions estimated from Catastro and survey.",
   "sections": [
     {
       "x0": 0,
@@ -9,9 +9,9 @@
       "skin": {
         "m": "stucco_smooth",
         "t": [
-          209,
-          146,
-          112
+          228,
+          191,
+          158
         ]
       },
       "trims": [
@@ -625,18 +625,6 @@
           "x0": 0.59,
           "x1": 3.7,
           "h0": 0.33,
-          "h1": 3.27,
-          "kind": "glazing",
-          "skin": {
-            "m": "metal_painted",
-            "t": [
-              54,
-              49,
-              47
-            ]
-          },
-          "style": "no poster",
-          "inside": "clothes",
           "surround": {
             "style": "flat",
             "w": 0.21,
@@ -650,18 +638,19 @@
               ]
             }
           },
-          "depth": 0.075,
-          "grid": {
-            "cols": 3,
-            "rows": 1
+          "kind": "roller",
+          "h1": 3.77,
+          "style": "shutter to 3.27 m",
+          "skin": {
+            "m": "metal_painted",
+            "t": [
+              155,
+              157,
+              159
+            ]
           },
-          "transom": 2.66,
-          "door": {
-            "x0": 1.63,
-            "x1": 2.66,
-            "h1": 2.66
-          },
-          "panel": 0.07
+          "depth": 0.18,
+          "inside": "dark"
         },
         {
           "x0": 4.87,
@@ -672,12 +661,12 @@
           "skin": {
             "m": "metal_painted",
             "t": [
-              25,
-              24,
-              28
+              83,
+              81,
+              80
             ]
           },
-          "style": "flush dark glass",
+          "style": "dark glass low panel",
           "depth": 0.15,
           "leaves": 1
         },
@@ -743,25 +732,6 @@
           }
         },
         {
-          "x0": 0.59,
-          "x1": 3.7,
-          "h0": 3.27,
-          "h1": 3.93,
-          "type": "sign",
-          "text": "TEIXITS   FORUM",
-          "board": [
-            31,
-            36,
-            43
-          ],
-          "ink": [
-            225,
-            219,
-            92
-          ],
-          "font": "bold"
-        },
-        {
           "x0": 8.4,
           "x1": 9.98,
           "h0": 0.49,
@@ -787,256 +757,6 @@
               47
             ]
           }
-        },
-        {
-          "type": "bar",
-          "line": [
-            [
-              0.69,
-              0.47,
-              -0.16
-            ],
-            [
-              1.54,
-              0.47,
-              -0.16
-            ]
-          ],
-          "w": 0.22,
-          "skin": {
-            "m": "stucco_smooth",
-            "t": [
-              222,
-              214,
-              199
-            ]
-          },
-          "d": 0.22
-        },
-        {
-          "type": "bar",
-          "line": [
-            [
-              0.7699999999999999,
-              0.62,
-              -0.16
-            ],
-            [
-              1.46,
-              0.62,
-              -0.16
-            ]
-          ],
-          "w": 0.061,
-          "skin": {
-            "m": "fabric",
-            "t": [
-              183,
-              105,
-              66
-            ]
-          },
-          "d": 0.17
-        },
-        {
-          "type": "bar",
-          "line": [
-            [
-              0.7699999999999999,
-              0.688,
-              -0.16
-            ],
-            [
-              1.46,
-              0.688,
-              -0.16
-            ]
-          ],
-          "w": 0.061,
-          "skin": {
-            "m": "fabric",
-            "t": [
-              201,
-              185,
-              138
-            ]
-          },
-          "d": 0.17
-        },
-        {
-          "type": "bar",
-          "line": [
-            [
-              0.7699999999999999,
-              0.756,
-              -0.16
-            ],
-            [
-              1.46,
-              0.756,
-              -0.16
-            ]
-          ],
-          "w": 0.061,
-          "skin": {
-            "m": "fabric",
-            "t": [
-              85,
-              114,
-              106
-            ]
-          },
-          "d": 0.17
-        },
-        {
-          "type": "bar",
-          "line": [
-            [
-              0.7699999999999999,
-              0.8240000000000001,
-              -0.16
-            ],
-            [
-              1.46,
-              0.8240000000000001,
-              -0.16
-            ]
-          ],
-          "w": 0.061,
-          "skin": {
-            "m": "fabric",
-            "t": [
-              218,
-              205,
-              186
-            ]
-          },
-          "d": 0.17
-        },
-        {
-          "type": "bar",
-          "line": [
-            [
-              2.77,
-              0.47,
-              -0.16
-            ],
-            [
-              3.61,
-              0.47,
-              -0.16
-            ]
-          ],
-          "w": 0.22,
-          "skin": {
-            "m": "stucco_smooth",
-            "t": [
-              222,
-              214,
-              199
-            ]
-          },
-          "d": 0.22
-        },
-        {
-          "type": "bar",
-          "line": [
-            [
-              2.85,
-              0.62,
-              -0.16
-            ],
-            [
-              3.53,
-              0.62,
-              -0.16
-            ]
-          ],
-          "w": 0.061,
-          "skin": {
-            "m": "fabric",
-            "t": [
-              183,
-              105,
-              66
-            ]
-          },
-          "d": 0.17
-        },
-        {
-          "type": "bar",
-          "line": [
-            [
-              2.85,
-              0.688,
-              -0.16
-            ],
-            [
-              3.53,
-              0.688,
-              -0.16
-            ]
-          ],
-          "w": 0.061,
-          "skin": {
-            "m": "fabric",
-            "t": [
-              201,
-              185,
-              138
-            ]
-          },
-          "d": 0.17
-        },
-        {
-          "type": "bar",
-          "line": [
-            [
-              2.85,
-              0.756,
-              -0.16
-            ],
-            [
-              3.53,
-              0.756,
-              -0.16
-            ]
-          ],
-          "w": 0.061,
-          "skin": {
-            "m": "fabric",
-            "t": [
-              85,
-              114,
-              106
-            ]
-          },
-          "d": 0.17
-        },
-        {
-          "type": "bar",
-          "line": [
-            [
-              2.85,
-              0.8240000000000001,
-              -0.16
-            ],
-            [
-              3.53,
-              0.8240000000000001,
-              -0.16
-            ]
-          ],
-          "w": 0.061,
-          "skin": {
-            "m": "fabric",
-            "t": [
-              218,
-              205,
-              186
-            ]
-          },
-          "d": 0.17
         },
         {
           "x0": 4.04,
@@ -1071,9 +791,9 @@
           "skin": {
             "m": "metal_painted",
             "t": [
-              29,
-              30,
-              35
+              86,
+              84,
+              81
             ]
           }
         },
@@ -1150,9 +870,9 @@
           "skin": {
             "m": "metal_painted",
             "t": [
-              50,
-              48,
-              50
+              86,
+              84,
+              81
             ]
           },
           "style": "round"
@@ -1175,9 +895,9 @@
           "skin": {
             "m": "metal_painted",
             "t": [
-              29,
-              30,
-              35
+              86,
+              84,
+              81
             ]
           }
         },
@@ -1254,9 +974,9 @@
           "skin": {
             "m": "metal_painted",
             "t": [
-              50,
-              48,
-              50
+              86,
+              84,
+              81
             ]
           },
           "style": "round"
@@ -1279,9 +999,9 @@
           "skin": {
             "m": "metal_painted",
             "t": [
-              29,
-              30,
-              35
+              86,
+              84,
+              81
             ]
           }
         },
@@ -1358,9 +1078,9 @@
           "skin": {
             "m": "metal_painted",
             "t": [
-              50,
-              48,
-              50
+              86,
+              84,
+              81
             ]
           },
           "style": "round"
@@ -1383,9 +1103,9 @@
           "skin": {
             "m": "metal_painted",
             "t": [
-              29,
-              30,
-              35
+              86,
+              84,
+              81
             ]
           }
         },
@@ -1462,9 +1182,9 @@
           "skin": {
             "m": "metal_painted",
             "t": [
-              50,
-              48,
-              50
+              86,
+              84,
+              81
             ]
           },
           "style": "round"
@@ -1487,9 +1207,9 @@
           "skin": {
             "m": "metal_painted",
             "t": [
-              29,
-              30,
-              35
+              86,
+              84,
+              81
             ]
           }
         },
@@ -1566,9 +1286,9 @@
           "skin": {
             "m": "metal_painted",
             "t": [
-              50,
-              48,
-              50
+              86,
+              84,
+              81
             ]
           },
           "style": "round"
@@ -1591,9 +1311,9 @@
           "skin": {
             "m": "metal_painted",
             "t": [
-              29,
-              30,
-              35
+              86,
+              84,
+              81
             ]
           }
         },
@@ -1670,9 +1390,9 @@
           "skin": {
             "m": "metal_painted",
             "t": [
-              50,
-              48,
-              50
+              86,
+              84,
+              81
             ]
           },
           "style": "round"
@@ -1695,26 +1415,11 @@
           "skin": {
             "m": "metal_painted",
             "t": [
-              29,
-              30,
-              35
+              86,
+              84,
+              81
             ]
           }
-        },
-        {
-          "type": "sign",
-          "text": "OLGA ROVIRA",
-          "board": null,
-          "ink": [
-            238,
-            238,
-            231
-          ],
-          "x0": 0.65,
-          "x1": 1.41,
-          "h0": 3.29,
-          "h1": 3.4,
-          "out": 0.105
         },
         {
           "type": "planter",
@@ -1725,6 +1430,72 @@
           "h1": 6.05,
           "out": 0.21,
           "from": 0.33
+        },
+        {
+          "type": "ac",
+          "style": "plain",
+          "doors": 0,
+          "x0": 4.11,
+          "x1": 7.41,
+          "h0": 3.98,
+          "h1": 4.2,
+          "out": 0.12,
+          "skin": {
+            "m": "metal_painted",
+            "t": [
+              203,
+              208,
+              210
+            ]
+          }
+        },
+        {
+          "type": "bar",
+          "line": [
+            [
+              5.16,
+              0.17,
+              -0.072
+            ],
+            [
+              5.16,
+              2.94,
+              -0.072
+            ]
+          ],
+          "xs": [
+            5.16,
+            6.16
+          ],
+          "w": 0.05,
+          "skin": {
+            "m": "metal_painted",
+            "t": [
+              86,
+              84,
+              81
+            ]
+          }
+        },
+        {
+          "type": "sign",
+          "x0": 5.53,
+          "x1": 5.79,
+          "h0": 2.3,
+          "h1": 2.46,
+          "text": "13",
+          "board": [
+            227,
+            223,
+            211
+          ],
+          "ink": [
+            32,
+            32,
+            34
+          ],
+          "font": "bold",
+          "from": -0.045
         }
       ]
     }

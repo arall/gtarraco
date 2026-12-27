@@ -1,6 +1,6 @@
 {
  "wall": "c2931511CF5523B_1",
- "note": "Terracotta brick and bronze entrance, Copenhaguen café with a half shutter. Frosted dividers approximated by thin blue-grey panels.",
+ "note": "Terracotta brick and bronze entrance, Copenhaguen café with a half shutter. Frosted dividers approximated by thin pale grey panels.",
  "sections": [
   {
    "x0": 0,
@@ -8,9 +8,9 @@
    "top": 13.98,
    "skin": {
     "t": [
-     203,
-     137,
-     104
+     220,
+     184,
+     153
     ],
     "m": "brick_thin"
    },
@@ -23,12 +23,12 @@
      "skin": {
       "t": [
        218,
-       205,
-       182
+       215,
+       206
       ],
-      "m": "ashlar"
+      "m": "brick_thin"
      },
-     "out": 0.035
+     "out": 0.005
     }
    ],
    "ground": [
@@ -37,19 +37,31 @@
      "x1": 3.55,
      "h0": 0.06,
      "h1": 2.82,
-     "kind": "door",
+     "kind": "glazing",
      "skin": {
       "t": [
-       95,
-       75,
-       56
+       144,
+       131,
+       107
       ],
       "m": "metal_brushed"
      },
-     "style": "dark glass low panel bell",
+     "style": "dark glass",
      "fanlight": 0.67,
      "depth": 0.69,
-     "leaves": 1
+     "leaves": 1,
+     "grid": {
+      "cols": 1,
+      "rows": 1
+     },
+     "bar": 0.042,
+     "transom": 2.15,
+     "door": {
+      "x0": 2.18,
+      "x1": 3.46,
+      "h1": 2.15
+     },
+     "inside": "dark"
     },
     {
      "x0": 4.08,
@@ -87,14 +99,15 @@
          "rows": 1,
          "cols": 1
         },
-        "inside": "cafe",
+        "inside": "dark",
         "door": {
          "x0": 6.45,
          "x1": 7.39,
          "h1": 2.23
         },
         "transom": 2.23,
-        "depth": 0.085
+        "depth": 0.085,
+        "bar": 0.078
        }
       ],
       "extras": []
@@ -504,17 +517,22 @@
      "h1": 2.798,
      "type": "graffiti",
      "ink": [
-      49,
-      39,
-      43
+      189,
+      182,
+      165
      ],
      "style": "filled",
      "fill": [
-      62,
-      55,
-      59
+      38,
+      34,
+      40
      ],
-     "from": -0.021
+     "from": -0.021,
+     "fill2": [
+      55,
+      51,
+      55
+     ]
     },
     {
      "type": "bar",
@@ -606,9 +624,9 @@
      ],
      "skin": {
       "t": [
-       167,
-       192,
-       201
+       224,
+       222,
+       212
       ],
       "m": "panel"
      },
@@ -706,9 +724,9 @@
      ],
      "skin": {
       "t": [
-       167,
-       192,
-       201
+       224,
+       222,
+       212
       ],
       "m": "panel"
      },
@@ -789,6 +807,56 @@
      },
      "w": 0.033,
      "d": 0.033
+    },
+    {
+     "type": "painting",
+     "x0": 4.16,
+     "x1": 6.4,
+     "h0": 0.14,
+     "h1": 1.44,
+     "skin": {
+      "t": [
+       222,
+       220,
+       213
+      ],
+      "m": "panel"
+     },
+     "shapes": [
+      {
+       "t": [
+        41,
+        41,
+        40
+       ],
+       "box": [
+        0,
+        1,
+        0.8,
+        1
+       ]
+      },
+      {
+       "text": "RESTAURANT & CAFETERIA",
+       "ink": [
+        219,
+        175,
+        116
+       ],
+       "t": [
+        219,
+        175,
+        116
+       ],
+       "box": [
+        0.04,
+        0.96,
+        0.83,
+        0.975
+       ]
+      }
+     ],
+     "out": -0.37
     }
    ],
    "base": {

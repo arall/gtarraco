@@ -6,6 +6,9 @@ camera 2.12 m: dark bands cross both the sun and the shadow. The sharp
 change in brightness across the street is the shadow of the houses.
 West: 7382101-07 and 7382059-64 (walk along the parking ramp).
 Square: 7351371-72, 7382121-28. Narrow street: 7382217-36.
+West of Colom: 7382089, 7382093-94, 7351365-66 and 7382096-97.
+The camera track runs from t=-7.5 to -6.8. Estimate shaded walks,
+kerb lines and the transition to the level market paving at the corner.
 """
 import math
 
@@ -26,9 +29,20 @@ def build():
                      (78, 13), (78, 2), (63, 2), (55, 19), (40, 19),
                      (47, 5), (44, 1.5), (-42, 1.5), (-52, 11),
                      (-52, 26), (-58.5, 26), (-58.5, 15), (-58, 14)])
+    # Use Colom's terminal line directly: colom_ground runs after Reding.
+    colom = Street((-590.1011, 133.1751), (-534.4611, 50.0851))
+    mouth = colom.rect(90, -7, 102, 9)
+    west = R.poly([(-153, -15.5), (-58, -15.5), (-58, 4),
+                   (-70, 4), (-73, 8), (-81, 2), (-153, 2)])
+    bounds = bounds.union(west.difference(mouth.buffer(.002)))
     outline = bounds.difference(houses().buffer(-.7, join_style='mitre'))
     plan = Plan(outline)
     plan.lay('even', outline, 0, R, (0, -4.5))
+    # Keep the road flush: camera levels straddle the terrain height.
+    left = [(-153, -10.4), (-120, -10.4), (-85, -9.9), (-79, -9.9)]
+    right = [(-153, -4.5), (-120, -4.5), (-85, -4), (-79, -4)]
+    plan.lay('panot', R.rect(-154, -16, -79, 3), 0, R)
+    plan.lay('road', R.poly(left + right[::-1]), 0, R)
 
     # Dark stone on the market side and along the shopfronts. The cross
     # bands run obliquely; they are not perpendicular to the frontages.
@@ -58,10 +72,11 @@ def build():
         plan.lay('even', E.rect(-2, t - .09, 89, t + .09), 0, E)
     plan.lay('slate', E.rect(-2, -.21, 89, .21), 0, E)
 
-    ends = [R.end(-58, -1, 1, 0, 15), R.end(-55, 26, 0, -1, 4),
+    ends = [R.end(-153, -7, 1, 0, 9), R.end(-68, -15.5, 0, 1, 11),
+            R.end(-55, 26, 0, -1, 4),
             R.end(64, -15.5, 0, 1, 27), R.end(47.5, 19, 0, -1, 8)]
-    plan.write('public/city/reding.json', R, ends, sunk=0,
-               note='Approximate stone sizes and tones, ramp edge and band runs behind obstructions. Visible drain lengths only. Running bond stands in for interlocking blocks east of the square.')
+    plan.write('public/city/reding.json', R, ends, sunk=0, beside=[mouth],
+               note='Estimated western panot, road width, depth and transition at Colom. Approximate stone sizes and tones, ramp edge and band runs behind obstructions. Visible drain lengths only. Running bond stands in for interlocking blocks east of the square.')
 
 
 if __name__ == '__main__':

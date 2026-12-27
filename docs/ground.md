@@ -201,6 +201,7 @@ One picture of 20 cm a pixel tells the old ground where to stay away, whatever t
 `scripts/moragues_ground.py` surveys the head of the block on General Moragues and its two downhill streets to the southern junction. The shaded pavement, kerb heights and dropped kerbs are estimated. Regenerate after updating the parcels.
 
 Run `scripts/colom_ground.py` after Prat and Reding. It covers Cristòfor Colom from Prat towards the market ramp. The shaded kerbs, pavement material and kerb height are estimated.
+Reding now continues west of Colom to s=-153. The road is flush with the shaded walks; widths and the transition to the market paving are estimated from the camera track.
 
 Generate Smith before Martell and Torroja before Bach. Smith owns the crossing, including the paint. The change of level at Bach is estimated at 12 cm. On Ventallols, Sant Pau, the western approach to Pla de Palau and the eastern end of Plaça dels Carros, the surfaces continue those of the adjoining stretches where the views are in shade.
 

@@ -53,7 +53,7 @@ export function churchFence(ground, blocks) {
   run([-626.79,-287.6],corner,'gate');
   run(corner,end,'garden');
   run(end,[-607.32,-304.39],'return');
-  run([-615.89,-291.04],corner,'return');
+  run([-616.34,-291.20],corner,'return');
   const mesh = new THREE.Mesh(mergeGeometries(parts),new THREE.MeshLambertMaterial({vertexColors:true}));
   mesh.castShadow = mesh.receiveShadow = true;
   group.add(mesh);

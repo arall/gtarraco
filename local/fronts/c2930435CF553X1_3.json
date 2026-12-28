@@ -1,0 +1,85 @@
+{
+  "wall": "c2930435CF553X1_3",
+  "note": "Unseen, plain finish and roof edge estimated.",
+  "sections": [
+    {
+      "x0": 0,
+      "x1": 16.92,
+      "top": 12.92,
+      "skin": {
+        "m": "stucco_rough",
+        "t": [
+          222,
+          177,
+          155
+        ]
+      },
+      "windows": [],
+      "trims": [
+        {
+          "x0": 0,
+          "x1": 16.92,
+          "h0": 12.72,
+          "h1": 12.92,
+          "type": "cornice",
+          "skin": {
+            "m": "roof_tile",
+            "t": [
+              157,
+              100,
+              78
+            ]
+          },
+          "out": 0.26,
+          "style": "eaves_tile"
+        },
+        {
+          "x0": 0,
+          "x1": 16.92,
+          "h0": 0,
+          "h1": 0.25,
+          "type": "plinth",
+          "skin": {
+            "m": "rubble",
+            "t": [
+              207,
+              178,
+              142
+            ]
+          },
+          "out": 0.05
+        }
+      ],
+      "ground": [],
+      "extras": [],
+      "bands": [
+        {
+          "x0": 0,
+          "x1": 16.92,
+          "h0": 3.25,
+          "h1": 6.1,
+          "skin": {
+            "m": "brick_thin",
+            "t": [
+              218,
+              161,
+              127
+            ]
+          }
+        }
+      ],
+      "balconies": [],
+      "base": {
+        "top": 3.25,
+        "skin": {
+          "m": "brick_thin",
+          "t": [
+            177,
+            119,
+            95
+          ]
+        }
+      }
+    }
+  ]
+}

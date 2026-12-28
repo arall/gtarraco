@@ -13,8 +13,8 @@ import { Traffic } from '../src/street/traffic.js';
 import { loadPeople } from '../src/street/walker.js';
 import { $, Lines, Stage, cast, get } from './stage.js';
 
-// paths.html: where people of the street and the police go, and why. Both are those of the game; the little quarter is made up. The police can be guided by a
-// navigation mesh (Recast), which the game does not have: that is what this page is to help decide.
+// paths.html: where people of the street and the police go, and why. Both are those of the game; the little quarter is made up. The police find their way by
+// src/street/ways.js; to compare, they can also run straight on as they once did, or follow a navigation mesh (Recast), which the game does not have.
 const W = 42, H = 30, R = 6, LANE = 1.7, WALK = 5.2, KERB = 3.6;   // half sizes of the ring road, radius of its corners; metres from its middle line
 const ground = { at: () => 0, top: () => 0, inside: (x, z) => Math.abs(x) < 70 && Math.abs(z) < 58 };
 /** Walls inside the ring: [name, points, height]. */
@@ -77,23 +77,23 @@ function guide(a, to) {
 
 // ---------------------------------------------------------------- the player and the police
 const me = { mode: 'foot', x: 6, z: 20, y: 0, yaw: 0, v: 0, low: false }, keys = new Set(), POINTS = [0, 1, 2.4, 4.2, 6.5, 9.5]; let clock = 0, asked = 0, race = null, said = '';
-const police = new Police({ scene, me, ground, blocks, traffic, crowd, cars, extras, caught: () => { said = 'Te han cogido'; }, changed: () => {} }), looks = police.sees.bind(police); police.sees = (o) => $('#seen').checked || looks(o);
+const police = new Police({ scene, me, ground, blocks, traffic, crowd, cars, extras, caught: () => { said = 'Te han cogido'; }, changed: () => {} }), looks = police.sees.bind(police), own = police.guide; police.sees = (o) => $('#seen').checked || looks(o);
 const agent = (x, z) => { police.alight({ x, z, yaw: 0 }, null); const a = police.agents.at(-1); if (a) Object.assign(a, { x, z }); return a; };
 function wanted() { const n = +$('#stars').value; if (!n) { police.clear(); return; } police.points = Math.max(1.01, POINTS[n] + 0.01); police.last = { x: me.x, z: me.z }; police.hidden = 0; }
 const reset = () => { police.clear(); trails.clear(); said = ''; race = null; };
 
 /** All tests, by both ways of finding the way. `now` as fast as it can, else for the eye. */
-const results = {};
-function begin(name, by) { reset(); const [from, to] = TESTS[name]; Object.assign(me, { x: to[0], z: to[1], v: 0 }); $('#nav').checked = by === 'nav'; police.points = 1.01; police.last = { x: me.x, z: me.z }; const a = agent(...from); race = { name, by, a, t: 0, run: 0, x: a.x, z: a.z }; stage.orbit.target.set((from[0] + to[0]) / 2, 0, (from[1] + to[1]) / 2); }
+const results = {}, BY = { none: 'Antes', now: 'Juego', nav: 'Recast' };
+function begin(name, by) { reset(); const [from, to] = TESTS[name]; Object.assign(me, { x: to[0], z: to[1], v: 0 }); $('#nav').value = by; police.points = 1.01; police.last = { x: me.x, z: me.z }; const a = agent(...from); race = { name, by, a, t: 0, run: 0, x: a.x, z: a.z }; stage.orbit.target.set((from[0] + to[0]) / 2, 0, (from[1] + to[1]) / 2); }
 function judge(dt) {
   if (!race) return; const { a } = race; race.t += dt; race.run += Math.hypot(a.x - race.x, a.z - race.z); race.x = a.x; race.z = a.z; const there = Math.hypot(a.x - me.x, a.z - me.z) < 1.2 && blocks.free(a.x, a.z, me.x, me.z, 0.5) === 1, lost = !police.agents.includes(a); if (!there && !lost && race.t < 25) return;
-  (results[race.name] ??= {})[race.by] = there ? `${race.t.toFixed(1)} s, ${race.run.toFixed(0)} m` : 'no llega'; table(); const { all } = race, was = race; race = null; if (all) queue(all); else said = was.by === 'nav' ? 'Con malla: ' + results[was.name].nav : 'Como hoy: ' + results[was.name].now;
+  (results[race.name] ??= {})[race.by] = there ? `${race.t.toFixed(1)} s, ${race.run.toFixed(0)} m` : 'no llega'; table(); const { all } = race, was = race; race = null; if (all) queue(all); else said = `${BY[was.by]}: ${results[was.name][was.by]}`;
 }
 function queue(list) { const next = list.shift(); if (!next) { said = 'Pruebas terminadas'; reset(); return; } begin(...next); race.all = list; }
-const table = () => { $('#results').replaceChildren(...Object.entries({ Prueba: { now: 'Hoy', nav: 'Con malla' }, ...results }).map(([n, r]) => { const tr = document.createElement('tr'); for (const v of [n, r.now ?? '–', r.nav ?? '–']) tr.append(Object.assign(document.createElement('td'), { textContent: v, className: v === 'no llega' ? 'bad' : '' })); return tr; })); };
-const everything = () => Object.keys(TESTS).flatMap((n) => [[n, 'now'], ...(mesh ? [[n, 'nav']] : [])]);
+const table = () => { $('#results').replaceChildren(...Object.entries({ Prueba: BY, ...results }).map(([n, r]) => { const tr = document.createElement('tr'); for (const v of [n, ...Object.keys(BY).map((k) => r[k] ?? '–')]) tr.append(Object.assign(document.createElement('td'), { textContent: v, className: v === 'no llega' ? 'bad' : '' })); return tr; })); };
+const everything = () => Object.keys(TESTS).flatMap((n) => [[n, 'none'], [n, 'now'], ...(mesh ? [[n, 'nav']] : [])]);
 
-for (const n of Object.keys(TESTS)) { const b = document.createElement('button'); b.textContent = n; b.onclick = () => { b.blur(); begin(n, $('#nav').checked ? 'nav' : 'now'); }; $('#zones').append(b); }
+for (const n of Object.keys(TESTS)) { const b = document.createElement('button'); b.textContent = n; b.onclick = () => { b.blur(); begin(n, $('#nav').value); }; $('#zones').append(b); }
 $('#all').onclick = () => queue(everything()); $('#stars').onchange = () => { reset(); wanted(); }; $('#agent').onclick = () => { if (!police.stars) { police.points = 1.01; police.last = { x: me.x, z: me.z }; } agent(me.x + 14, me.z + 4); }; $('#none').onclick = () => { $('#stars').value = 0; reset(); };
 $('#mesh').onchange = (e) => { if (mesh) mesh.shown.visible = e.target.checked; }; $('#people').onchange = (e) => { if (!e.target.checked) for (const o of crowd.all) { crowd.part(o); o.walker.group.visible = false; } }; $('#traffic').onchange = (e) => { if (!e.target.checked) { for (const c of traffic.all) if (c.lane) traffic.gone(c); traffic.draw(); } else traffic.fresh = true; };
 for (const el of document.querySelectorAll('#panel input, #panel select, #panel button')) el.addEventListener('change', () => el.blur());
@@ -111,7 +111,7 @@ function show(dt) {
   lines.begin();
   if ($('#ways').checked) { for (const q of traffic.lanes) { lines.line(q.line.p.map(at), 0x9aa4ad); for (const t of q.turns) lines.line(t.line.p.map(at), 0x9aa4ad); } for (const e of crowd.edges) { lines.line([at(nodes[e.a]), at(nodes[e.b])], 0x2f7d4f); for (const z of e.zones ?? []) { const [a, b] = [nodes[e.a], nodes[e.b]], p = (t) => at([a[0] + (b[0] - a[0]) * t / e.l, a[1] + (b[1] - a[1]) * t / e.l]); lines.line([p(z.t0), p(z.t1)], z.on ? 0xffffff : z.wait ? 0xff4d4d : 0xe3b23a); } } }
   if ($('#plans').checked) for (const o of crowd.all) if (o.walker.group.visible && !o.fallen) { const colour = o.stuck > 0.4 ? 0xff4d4d : o.held > 0 && o.v < 0.3 ? 0xffa53d : o.mate ? 0xc58cff : 0x6ee7a0; lines.line([pt(o), at(nodes[o.to]), ...(o.plan ? [at(nodes[o.plan[1]])] : [])], colour); }
-  for (const a of police.agents) { const p = trails.get(a) ?? trails.set(a, []).get(a), l = p.at(-1); if (!l || Math.hypot(l[0] - a.x, l[2] - a.z) > 0.3) p.push(pt(a)); if (p.length > 400) p.shift(); lines.line(p, 0x4aa3ff); lines.line([pt(a), ...($('#nav').checked && a.path ? a.path.map(pt) : police.last ? [pt(police.last)] : [])], a.stuck > 0.1 || a.aside > 0 ? 0xff4d4d : 0xffd24a); }
+  for (const a of police.agents) { const p = trails.get(a) ?? trails.set(a, []).get(a), l = p.at(-1); if (!l || Math.hypot(l[0] - a.x, l[2] - a.z) > 0.3) p.push(pt(a)); if (p.length > 400) p.shift(); lines.line(p, 0x4aa3ff); lines.line([pt(a), ...($('#nav').value === 'nav' && a.path ? a.path.map(pt) : $('#nav').value === 'now' && a.route ? a.route.path.map(pt) : police.last ? [pt(police.last)] : [])], a.stuck > 0.1 || a.aside > 0 ? 0xff4d4d : 0xffd24a); }
   for (const a of trails.keys()) if (!police.agents.includes(a)) trails.delete(a);
   if (police.last) { const { x, z } = police.last; lines.line([[x - 0.6, Y, z - 0.6], [x + 0.6, Y, z + 0.6]], 0xffd24a); lines.line([[x - 0.6, Y, z + 0.6], [x + 0.6, Y, z - 0.6]], 0xffd24a); }
   lines.end();
@@ -121,11 +121,11 @@ function show(dt) {
 const blind = new THREE.PerspectiveCamera();
 let told = 0;
 function step(dt) {
-  clock += dt; walk(dt); blind.position.copy(stage.camera.position); blind.lookAt(blind.position.x * 2 - me.x, blind.position.y, blind.position.z * 2 - me.z); blind.updateMatrixWorld(); const player = { x: me.x, z: me.z, y: 0, yaw: me.yaw, v: me.v, long: 0.25, wide: 0.3 }; police.guide = $('#nav').checked && mesh ? guide : null;
+  clock += dt; walk(dt); blind.position.copy(stage.camera.position); blind.lookAt(blind.position.x * 2 - me.x, blind.position.y, blind.position.z * 2 - me.z); blind.updateMatrixWorld(); const player = { x: me.x, z: me.z, y: 0, yaw: me.yaw, v: me.v, long: 0.25, wide: 0.3 }; police.guide = { now: own, nav: mesh ? guide : own, none: (a, to) => to }[$('#nav').value];
   if (+$('#stars').value && !race && police.stars < +$('#stars').value) wanted(); if (race || !$('#cars').checked) police.wait = 1; police.update(dt, player, blind, false); judge(dt);
   if ($('#people').checked) crowd.update(dt, player, blind); else { crowd.group.updateMatrixWorld(true); crowd.all[0]?.walker.constructor.write(); if (!crowd.all.length && police.agents.length) police.agents[0].walker.constructor.write(); }
   if ($('#traffic').checked || police.units.length) traffic.update(dt, [player], [...crowd.all.filter((o) => o.walker.group.visible), ...police.agents], blind); police.draw(traffic.time); cars.update(0, 0); show(dt);
-  if ((told -= dt) < 0) { told = 0.15; const n = crowd.all.filter((o) => o.walker.group.visible); $('#state').textContent = race ? `${race.name}, ${race.by === 'nav' ? 'con malla' : 'como hoy'}: ${race.t.toFixed(1)} s` : said || `${n.length} peatones, ${n.filter((o) => o.held > 0 && o.v < 0.3).length} esperan, ${n.filter((o) => o.stuck > 0.4).length} atascados · ${police.agents.length} agentes${police.agents.length ? police.seen ? ', te ven' : ', te buscan' : ''}`; $('#cost').textContent = mesh ? `Malla: ${mesh.ms.toFixed(0)} ms en hacerse, ${asked.toFixed(2)} ms cada camino` : 'Sin malla'; }
+  if ((told -= dt) < 0) { told = 0.15; const n = crowd.all.filter((o) => o.walker.group.visible); $('#state').textContent = race ? `${race.name}, ${BY[race.by].toLowerCase()}: ${race.t.toFixed(1)} s` : said || `${n.length} peatones, ${n.filter((o) => o.held > 0 && o.v < 0.3).length} esperan, ${n.filter((o) => o.stuck > 0.4).length} atascados · ${police.agents.length} agentes${police.agents.length ? police.seen ? ', te ven' : ', te buscan' : ''}`; $('#cost').textContent = mesh ? `Malla: ${mesh.ms.toFixed(0)} ms en hacerse, ${asked.toFixed(2)} ms cada camino` : 'Sin malla'; }
 }
 table(); $('#wait').remove(); stage.run(step, () => ($('#slow').checked ? 0.2 : $('#fast').checked ? 2 : 1));
 window.playground = { stage, me, police, crowd, traffic, step, mesh, results, queue, everything, get race() { return race; } };

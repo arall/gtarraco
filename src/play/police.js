@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { random } from '../city/buildings.js';
 import { BAR } from '../street/car.js';
 import { pick } from '../street/cars.js';
+import { Ways } from '../street/ways.js';
 
 /**
  * The police: what one does wrong adds up to stars, cars come along the lanes (`chase` in src/street/traffic.js), their crew gets out and runs.
@@ -21,6 +22,8 @@ const someone = (dice) => { const one = (l) => l[Math.floor(dice() * l.length)],
 export class Police {
   constructor({ scene, me, ground, blocks, traffic, crowd, cars, extras, caught, changed }) {
     Object.assign(this, { me, ground, blocks, traffic, crowd, cars, extras, caught, changed, points: 0, units: [], agents: [], hidden: 0, seen: false, last: null, look: 0, wait: 0, held: 0, plan: 0, dice: random(9107), fleet: [['gut_kuga', 5], ['gut_corolla', 2]] });   // five and two were bought in 2023 and 2025
+    /** Where an agent goes first to get to a place: { x, z, stay }. */
+    this.ways = new Ways(blocks, ground); this.guide = (a, to, dt) => this.ways.next(a, to, dt);
     // the blue lights on the roof, one after the other
     this.lamps = [-1, 1].map((q) => { const m = new THREE.InstancedMesh(new THREE.BoxGeometry(BAR.wide * 0.275, BAR.high + 0.012, BAR.long + 0.012).translate(q * BAR.wide * 0.365, 0, 0), new THREE.MeshBasicMaterial({ toneMapped: false }), 8); m.count = 0; m.visible = m.frustumCulled = false; scene.add(m); return m; });
   }
@@ -114,15 +117,15 @@ export class Police {
       if (u.halt && c.v < 0.6 && u.crew > 0 && this.agents.length < AGENTS && slow && this.seen && (d < NEAR || (foot && there))) { u.crew--; this.alight(c, u); }
     }
 
-    let hold = false;
+    let hold = false; this.ways.tick(dt);
     this.agents = this.agents.filter((a) => {
       const d = Math.hypot(a.x - me.x, a.z - me.z), w = a.walker; a.lost = this.seen && d < 45 && (slow || d < 12) ? 0 : a.lost + dt;
       if (!a.fallen) this.crowd.struck(a, player); if (a.fallen) { this.crowd.lie(a, dt); return true; }
       const home = a.unit?.car.chase === a.unit ? a.unit.car : null, back = a.lost > 5, to = back && home ? home : this.last ?? me, l = Math.hypot(to.x - a.x, to.z - a.z) || 1;
       if ((back && home && l < 3) || d > 90 || (back && !home && (a.lost > 25 || !traffic.seen(a, camera)))) { if (home) a.unit.crew++; this.extras.free(a); return false; }
-      // `guide`, if somebody gives one, says where to go first to get there: { x, z }. Without it they run straight at him
-      const by = this.guide?.(a, to) ?? to, far = Math.hypot(by.x - a.x, by.z - a.z) || 1; let gx = (by.x - a.x) / far, gz = (by.z - a.z) / far; if ((a.aside -= dt) > 0) [gx, gz] = [gx * 0.3 - gz * a.way, gz * 0.3 + gx * a.way];
-      const turn = Math.atan2(-gx, -gz) - a.yaw, want = l < (to === home ? 2 : 0.9) ? 0 : 4.3 + 0.12 * stars; a.yaw += Math.atan2(Math.sin(turn), Math.cos(turn)) * Math.min(1, dt * 9); a.v += (want - a.v) * Math.min(1, dt * 5);
+      const by = this.guide(a, to, dt) ?? to, far = Math.hypot(by.x - a.x, by.z - a.z) || 1; let gx = (by.x - a.x) / far, gz = (by.z - a.z) / far; if ((a.aside -= dt) > 0) [gx, gz] = [gx * 0.3 - gz * a.way, gz * 0.3 + gx * a.way];
+      const turn = Math.atan2(-gx, -gz) - a.yaw, off = Math.abs(Math.atan2(Math.sin(turn), Math.cos(turn))), want = by.stay || l < (to === home ? 2 : 0.9) ? 0 : (4.3 + 0.12 * stars) * (off > 0.9 ? 0.45 : 1); if (a.v > 2 && a.leap <= 0 && this.ways.hurdle(a)) a.leap = 0.9;   // slower round a sharp corner
+       a.yaw += Math.atan2(Math.sin(turn), Math.cos(turn)) * Math.min(1, dt * 9); a.v += (want - a.v) * Math.min(1, dt * 5);
       const p = { x: a.x - Math.sin(a.yaw) * a.v * dt, z: a.z - Math.cos(a.yaw) * a.v * dt }; const leaps = (a.leap -= dt) > 0; if (!leaps) traffic.push(p, 0.24); this.blocks.push(p, 0.24, this.ground.at(p.x, p.z) + (leaps ? 1.3 : 0));
       // an arm's length from the player, and not inside each other
       for (const [o, room] of [...(foot ? [[me, 0.75]] : []), ...this.agents.filter((b) => b !== a && !b.fallen).map((b) => [b, 0.6])]) { const dx = p.x - o.x, dz = p.z - o.z, l = Math.hypot(dx, dz); if (l < room) { const w = l > 0.01 ? [dx / l, dz / l] : [Math.cos(a.yaw), -Math.sin(a.yaw)]; p.x += w[0] * (room - l); p.z += w[1] * (room - l); } }

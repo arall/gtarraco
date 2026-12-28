@@ -8,13 +8,13 @@
 <aside id="panel">
   <a href="./">← Pruebas</a>
   <label>Estrellas <select id="stars"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
-  <label><input type="checkbox" id="nav"> Guiar a la policía con Recast</label>
+  <label>Guía <select id="nav"><option value="now">La del juego</option><option value="none">Ninguna, como antes</option><option value="nav">Recast</option></select></label>
   <label><input type="checkbox" id="seen" checked> Siempre me ven</label>
   <label><input type="checkbox" id="cars" checked> Que vengan patrullas</label>
   <div class="row"><button id="agent">Añadir agente</button><button id="none">Quitar policía</button></div>
   <p class="help">Un agente contra cada obstáculo:</p>
   <div id="zones"></div>
-  <div class="row"><button id="all">Probarlos todos, hoy y con Recast</button></div>
+  <div class="row"><button id="all">Probarlos todos, de las tres maneras</button></div>
   <table id="results"></table>
   <p id="note"><span id="state"></span></p>
   <label><input type="checkbox" id="people" checked> Peatones</label>

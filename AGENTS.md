@@ -29,6 +29,7 @@ default), Spanish and English: add every text to `src/ui/i18n.js`, or `src/ui/jo
 | `src/yards/` | fences, gates and walls of single yards, one a file |
 | `src/landmarks/index.js`, `src/landmarks/placed.js` | the lists of the landmarks: those that need nothing but the plan and the ground; those with plans, materials or terrain of their own |
 | `public/city/ground/` | the surveyed pavings, one a street, listed in `src/city/pavings.json`; those of `balco`, `ferrers`, `palmeres` and `prim` lie in `public/city/` with the rest of their landmark |
+| `playground/` | pages to try one part of the game by hand, without the town, made of its own modules: `driving.html`, a course for the cars. Only with `npm run dev`; not published |
 | `src/ui/i18n.js`, `src/ui/jokes.js` | the words of the screen and of the loading, in three languages |
 | `src/city/buildings.js`, `src/city/roofs.js`, `src/city/terraces.js` | bodies, tiled roofs and flat roofs of the houses |
 | `src/engine/lean.js` | less memory on telephones: smaller pictures, nothing kept twice once the card has it |
@@ -89,6 +90,16 @@ then someone else reviews into `local/reviews/`. Solve heights with `true_at.py`
 5. Describe, review, correct; then the paving of the street (`docs/ground.md`).
 
 Plates and originals stay on your disk: commit only the zone, `local/plates/houses.json`, the descriptions and the reviews.
+
+## Showing what changed
+When you show a person a comparison or an improvement, also a trial, make a page for it and give its address; pictures in the chat alone are not enough.
+Write a small JSON and run `python3 scripts/checks/compare_page.py SPEC.json` (its head says what goes in): it writes `local/compare/<name>/index.html`. It holds:
+1. **The real thing**: our photographs, panoramas, Catastro, orthophoto. Of Google and Bing only a link, for their terms forbid copies (rule 6). If there is none, say so.
+2. **Before**: one or more pictures of the game as it was. Take them before you change anything.
+3. **Now**: the same views, with the same spot, lens and light. Show the faults that are left too.
+4. **Figures**, where they help to decide: fps, triangles, weight, memory; and what the work took: model, tokens, time. Only what was measured; write "sin medir" for the rest.
+
+The page is in Spanish and stays in `local/`: it shows photographs, so it is never committed (rule 1).
 
 ## Checking
 While you work on one spot open `http://localhost:5199/?plaza&at=<spot>`: it starts there and builds only 180 m round it (`&r=` for more), much quicker than the town.

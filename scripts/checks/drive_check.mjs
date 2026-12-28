@@ -42,6 +42,14 @@ for (const v of [50, 90]) {
   run(12, { gas: true }, () => { high = Math.max(high, car.y); drawn = Math.max(drawn, ...car.sprung.map((w) => Math.abs(w.up))); return me.z > -35; }); run(6, { back: true }, () => me.v > 0.6); run(3);
   check('up a kerb', high > 0.13 && high < 0.35 && drawn > 0.01 && Math.abs(car.y - 0.13) < 0.02, `up to ${high.toFixed(2)} m, wheels move ${(drawn * 100).toFixed(1)} cm`); }
 
+{ const fleet = JSON.parse(readFileSync('public/cars/catalogue.json')), sizes = Object.values(fleet).map((c) => c.size).sort((a, b) => a[0] - b[0]), worst = { high: 0, tilt: 0 };
+  for (const [L, W, H, base] of [sizes[0], [4.2, 1.78, 1.45, 2.6], sizes.at(-1)]) for (const kerb of [0.13, 0.2]) for (const v of [20, 30, 40, 50, 60, 80, 100]) for (const slant of [0, 0.6]) {
+    const own = { ...kind, L, W, H, base, axles: [(L - base) / 2, (L + base) / 2] }, { me, car, d, run } = place({ kind: own, top: (x, z) => (-z - x * slant > 25 ? kerb : 0) }); run(0.5);
+    d.bodies.SetLinearVelocity(d.body.GetID(), d.vec(0, 0, -v / 3.6)); for (let i = 0; i < 4; i++) d.vehicle.GetWheel(i).SetAngularVelocity(v / 3.6 / own.radius); d.gears.Set(v < 35 ? 1 : v < 65 ? 2 : 3, 1); d.engine.SetCurrentRPM(3000);
+    run(9, { gas: true }, () => { worst.high = Math.max(worst.high, car.y - kerb); worst.tilt = Math.max(worst.tilt, Math.abs(car.pitch), Math.abs(car.roll)); return me.z > -45; }); if (me.z > -45) worst.high = Infinity;
+  }
+  check('no kerb throws it into the air, at 20 to 100 km/h', worst.high < 0.15 && worst.tilt * deg < 12, `${(worst.high * 100).toFixed(0)} cm, ${(worst.tilt * deg).toFixed(0)} degrees at worst`); }
+
 { const { me, car, run } = place({ top: (x, z) => -0.1 * z + 0.05 * x }); run(1); const x = me.x, z = me.z; run(5); check('stands on a slope', Math.hypot(me.x - x, me.z - z) < 0.05 && Math.abs(car.pitch - 0.0997) < 0.01, `${Math.hypot(me.x - x, me.z - z).toFixed(3)} m, nose ${(car.pitch * deg).toFixed(1)} degrees`); }
 
 { const { me, d, run } = place({ walls: [[[-20, -40], [20, -40], 5]] }); let v = 0; run(8, { gas: true }, () => { v = Math.max(v, me.v); return me.z > -37; }); run(0.5);

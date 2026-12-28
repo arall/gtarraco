@@ -11,3 +11,12 @@
 - Buildings: `src/city/buildings.js` decides in the main thread (ground, fronts, blocks, porches) and writes a list of jobs; `src/city/shells.js` makes walls, roofs and terraces of it in a worker. What is added there must be plain data: no functions, no `ground`.
 - `src/city/clearing_worker.js` draws the picture of where the old ground goes, in pages of 51 m; only places with a surveyed street have one. Sixteen pages make a layer: a graphics card need not take more than 256 layers, and the town has some 700 pages. `paving.userData.ready` tells when it is there, and nothing may be shown before.
 - `ground.top` looks only at the stretches near a place. Ask for it by the ten thousand only where it is needed (`plan` in `src/ui/atlas.js` does so near the sea).
+
+## Models and meshopt
+
+- `vite build` packs the baked models (`.bin`, `.glb`) in its output with meshopt: `scripts/engine/pack_models.mjs`. The files in `public/` stay as their scripts write them, and the dev server gives them out unpacked.
+- Read a model with `fetchModel` of `src/engine/packed_model.js`. It opens both kinds and gives back the layout of the file in `public/`.
+- A new `.bin` or `.glb` must be named in `MODELS` (with where its meshes lie) or in `GRIDS` (heights in rows) of that script. The build stops at one it does not know, and at one that does not come back whole.
+- `node scripts/engine/pack_models.mjs` tells the sizes without writing anything.
+- Triangles and points of figures and of the crowd are put in another order; nothing is lost. Numbers of the `.glb` are rounded: places to 1/65536 m, directions to 1/4096, places in pictures to 1/32768.
+- Geometry made in the game: `tighten` of `src/engine/tighten.js` keeps equal points once and orders the triangles. Wait for `tightReady` first. Paving, walls, roofs, terraces and cars use it. Do not use it for what is seen through, nor where code counts on the place of a point.

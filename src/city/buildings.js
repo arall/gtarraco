@@ -8,6 +8,7 @@ import { restOn } from './relief.js';
 import { Floors, smaller } from './terraces.js';
 import { LAYER, makeShells, quad, rim } from './shells.js';
 import { shapeOf } from './packed.js';
+import { tightReady } from '../engine/tighten.js';
 import { Porches } from '../fronts/floors.js';
 import { Measured } from './measured.js';
 import { RoofColours, albedo } from './roof_colours.js';
@@ -405,7 +406,7 @@ function levelSlivers(city, ground, relief, seen) {
 }
 
 const shellsBeside = (work) => new Promise((done) => {
-  const here = (e) => { console.error('shell worker', e?.message); done(makeShells(work)); };
+  const here = (e) => { console.error('shell worker', e?.message); tightReady.then(() => done(makeShells(work))); };
   try {
     const w = new Worker(new URL('./shells_worker.js', import.meta.url), { type: 'module' });
     w.onmessage = ({ data }) => { w.terminate(); work.photo.close(); done(data); };

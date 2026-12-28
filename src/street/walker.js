@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { unpack } from '../landmarks/figure.js';
+import { fetchModel } from '../engine/packed_model.js';
 import { SHADOW } from '../engine/sight.js';
 
 /**
@@ -39,7 +40,7 @@ function weigh(p, zone, piece) {
 
 let pieces = null;
 export async function loadPeople(bodies = true) {
-  const base = `${import.meta.env.BASE_URL}people/`, [bin, wardrobe] = await Promise.all([bodies && fetch(`${base}pieces.bin`).then((r) => r.arrayBuffer()), fetch(`${base}wardrobe.json`).then((r) => r.json())]);
+  const base = `${import.meta.env.BASE_URL}people/`, [bin, wardrobe] = await Promise.all([bodies && fetchModel(`${base}pieces.bin`), fetch(`${base}wardrobe.json`).then((r) => r.json())]);
   if (bin) pieces = unpack(bin);
   return wardrobe;
 }

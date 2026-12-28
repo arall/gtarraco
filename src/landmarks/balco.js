@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { fetchModel } from '../engine/packed_model.js';
 import { Front, Yard } from '../fronts/core.js';
 import { random } from '../city/buildings.js';
 import { makePlants } from '../city/plants.js';
@@ -22,7 +23,7 @@ const S = { white: { m: 'travertine', t: [216, 212, 202] }, stone: { m: 'travert
 const IRON = lin([44, 58, 54]), CAST = lin([112, 114, 116]);
 
 export async function loadBalco() {
-  const [data, buffer, roger] = await Promise.all([['balco.json', 'json'], ['balco.bin', 'arrayBuffer'], ['roger.bin', 'arrayBuffer']].map(([n, k]) => fetch(base + n).then((r) => { if (!r.ok) throw new Error(n); return r[k](); })));
+  const [data, buffer, roger] = await Promise.all([['balco.json', 'json'], ['balco.bin', 'arrayBuffer'], ['roger.bin']].map(([n, k]) => (k ? fetch(base + n).then((r) => { if (!r.ok) throw new Error(n); return r[k](); }) : fetchModel(base + n))));
   const s = data.site, n = s.nx * s.nz, raw = new Int16Array(buffer), part = (i) => Float32Array.from(raw.subarray(i * n, (i + 1) * n), (v) => v / 100);
   [s.h, s.low, s.high] = [0, 1, 2].map(part);
   [s.kinds, data.shore] = await Promise.all([loadKinds(base + 'balco.png'), loadSeafront()]);

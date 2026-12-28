@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { tighten } from '../engine/tighten.js';
 import { phone, shedTexture } from '../engine/lean.js';
 import { PAINTS, READ, inks, letters, onGlass, patches } from './livery.js';
 
@@ -503,7 +504,7 @@ export function wheel(r, name = 'five') {
     }
     g.computeVertexNormals(); put(g.rotateX(i / o.spokes * 2 * Math.PI), o.tone);
   }
-  return mergeGeometries(parts);
+  return tight(mergeGeometries(parts));
 }
 export function wheelMaterial() {
   const material = new THREE.MeshStandardMaterial({ vertexColors:true });
@@ -536,9 +537,10 @@ export function steeringHub(k, q) {
   return hub;
 }
 
-/** All that is needed to draw one kind of car any number of times. `wide`: pixels of its picture. */
+const tight = (g) => { tighten(g); return g; };
+/** Wait for `tightReady` before. All that is needed to draw one kind of car any number of times. `wide`: pixels of its picture. */
 export function kind(entry, wide = phone ? 512 : 1024) {
   const d = describe(entry), f = frame(d), map = picture(d, wide);
   const words = d.livery ? letters(d, f) : null, material = coat(d, map, undefined, undefined, words);
-  return { ...f, radius: d.wheel, rim: d.rim, body: skin(d), distant: () => skin(d,true), map, material, alone: (code) => coat(d, map, code, material.userData.cityReflection, words) };
+  return { ...f, radius: d.wheel, rim: d.rim, body: tight(skin(d)), distant: () => tight(skin(d,true)), map, material, alone: (code) => coat(d, map, code, material.userData.cityReflection, words) };
 }

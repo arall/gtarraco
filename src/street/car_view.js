@@ -1,6 +1,9 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { kind, plate, steeringHub, wheel, wheelMaterial } from './car.js';
+import { tightReady } from '../engine/tighten.js';
+
+await tightReady;
 
 // cars.html : the cars of the catalogue side by side, to look at them while describing. ?cars=a,b picks some, ?yaw=30&up=1.4&away=8 sets the eye.
 const ask = new URLSearchParams(location.search), catalogue = Object.assign(...await Promise.all(['catalogue', 'service'].map(async (n) => (await fetch(`/cars/${n}.json`)).json())));

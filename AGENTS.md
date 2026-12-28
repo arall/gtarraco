@@ -33,6 +33,7 @@ default), Spanish and English: add every text to `src/ui/i18n.js`, or `src/ui/jo
 | `src/ui/i18n.js`, `src/ui/jokes.js` | the words of the screen and of the loading, in three languages |
 | `src/city/buildings.js`, `src/city/roofs.js`, `src/city/terraces.js` | bodies, tiled roofs and flat roofs of the houses |
 | `src/engine/lean.js` | less memory on telephones: smaller pictures, nothing kept twice once the card has it |
+| `scripts/engine/pack_models.mjs`, `src/engine/packed_model.js`, `src/engine/tighten.js` | meshopt: every build packs the baked models, the game opens them; geometry made in the game keeps equal points once: `docs/loading.md` |
 | `src/engine/zone.js` | `?at=`: only what is near one spot, for work on it |
 | `src/engine/sight.js`, `src/engine/shade.js`, `src/fronts/worker.js` | speed: skips what houses hide, redraws shadows only when needed, builds near fronts in a worker |
 | `src/engine/debug.js` | keys `P` and `X`, `?debug`: frames, memory, load by kind of thing, mesh and X-ray views; a new root of the scene is given its kind in `debugging()` of `main.js` |

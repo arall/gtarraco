@@ -41,6 +41,7 @@ import { zoneOf } from './engine/zone.js';
 import { Shade } from './engine/shade.js';
 import { compileAhead } from './engine/shaders.js';
 import { phone, shed } from './engine/lean.js';
+import { fetchModel } from './engine/packed_model.js';
 import { loadCars } from './street/cars.js';
 import { Crowd, loadWalks } from './street/crowd.js';
 import { Traffic, loadRoads } from './street/traffic.js';
@@ -121,7 +122,7 @@ const [city, heights, houseHeights, farHeights, mask, orto, farPhoto, street, st
   Promise.all(pavingNames.map(n => file(`ground/${n}.json`, 'json'))),
   location.search.includes('nowalls') ? [] : import('./landmarks/walls.js').then(async m => [m, await m.loadWalls()]).catch(e => (console.error('no Roman walls', e), [])),
   // Start the large static downloads before geometry construction occupies the main thread.
-  file('cathedral.bin','arrayBuffer'), file('monuments.bin','arrayBuffer'), mapOnly ? null : loadPeople(false), mapOnly ? null : loadWalks(), mapOnly ? null : loadRoads(), loadSignals(), loadRailway(), loadTimes(),
+  fetchModel(base + 'cathedral.bin'), fetchModel(base + 'monuments.bin'), mapOnly ? null : loadPeople(false), mapOnly ? null : loadWalks(), mapOnly ? null : loadRoads(), loadSignals(), loadRailway(), loadTimes(),
 ]).catch((e) => { failed('failed'); throw e; });
 fetchScans();
 // ?at= builds only what is near one spot: src/engine/zone.js

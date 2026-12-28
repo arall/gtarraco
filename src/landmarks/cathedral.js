@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { fetchModel } from '../engine/packed_model.js';
 import { NOISE } from '../city/ground.js';
 import { CATHEDRAL } from '../city/seu.js';
 import { Front } from '../fronts/core.js';
@@ -214,10 +215,7 @@ export const beginCathedral = () => new Promise((done) => {
 });
 
 export async function makeCathedral(city, ground, blocks, materials, base, data, begun) {
-  if (!data) {
-    const r = await fetch(`${base}cathedral.bin`); if (!r.ok) throw new Error('cathedral.bin');
-    data = await r.arrayBuffer();
-  }
+  data ??= await fetchModel(`${base}cathedral.bin`);
   const ready = await begun;
   const shapes = unpack(data), group = new THREE.Group(), stone = statuary(), white = statuary([0.6, 0.56, 0.49]), leaded = leadedGlass(), pairs = [], figures = [], statues = [];
   group.name = 'seu';

@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { random } from '../src/city/buildings.js';
 import { Blocks } from '../src/engine/blocks.js';
 import { plate } from '../src/street/car.js';
+import { tightReady } from '../src/engine/tighten.js';
 import { Cars } from '../src/street/cars.js';
 import { Crowd } from '../src/street/crowd.js';
 import { Person, loadFolk, throng } from '../src/street/folk.js';
@@ -16,6 +17,7 @@ const high = (x, z) => { const { half, tread, rise: up, n, flat } = STAIRS, d = 
 const ground = { at: high, top: high, inside: () => true }, blocks = new Blocks(), actors = new THREE.Group(), stage = new Stage(actors, [3.6, 2.2, 5.2], [0, 0.7, 0]);
 
 const [catalogue, fleet, colours, service, wardrobe] = await Promise.all([...['catalogue', 'fleet', 'colours', 'service'].map((n) => get(`cars/${n}.json`)), loadPeople(false), loadFolk(stage.renderer)]);
+await tightReady;
 const cars = new Cars(ground, blocks, { catalogue, fleet, colours, service, parking: [] }), crowd = new Crowd(ground, blocks, wardrobe, { nodes: [], edges: [] }); actors.add(cars.loose, crowd.group, throng());
 { // the floor as the physics feel it, and the wall
   const N = 120, S = 0.25, g = new THREE.PlaneGeometry(N * S * 2, N * S * 2, N * 2, N * 2).rotateX(-Math.PI / 2), p = g.attributes.position; for (let i = 0; i < p.count; i++) p.setY(i, high(p.getX(i), p.getZ(i))); g.computeVertexNormals();

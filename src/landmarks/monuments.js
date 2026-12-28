@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { fetchModel } from '../engine/packed_model.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { NOISE } from '../city/ground.js';
 import { random } from '../city/buildings.js';
@@ -301,11 +302,7 @@ function carPark(ground, blocks, group) {
 }
 
 export async function makeMonuments(ground, blocks, data) {
-  if (!data) {
-    const r = await fetch(`${import.meta.env.BASE_URL}city/monuments.bin`);
-    if (!r.ok) throw new Error('monuments.bin');
-    data = await r.arrayBuffer();
-  }
+  data ??= await fetchModel(`${import.meta.env.BASE_URL}city/monuments.bin`);
   const shapes = unpack(data), group = new THREE.Group(), pairs = new Pairs(group);
   group.name = 'monuments';
   castellers(shapes, ground, blocks, pairs);

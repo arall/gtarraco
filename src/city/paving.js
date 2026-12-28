@@ -1,3 +1,4 @@
+import { tighten, tightReady } from '../engine/tighten.js';
 import { shed, shedTexture } from '../engine/lean.js';
 import { ACROSS, PAGE, RIMMED, SHEET, drawClearing, sizeOf } from './clearing.js';
 import * as THREE from 'three';
@@ -734,6 +735,7 @@ const boxes = new WeakMap(), boxOf = (ring) => { if (!boxes.has(ring)) boxes.set
  * `userData.update(camera)` picks for every tile the version with all its stones or the plain one.
  */
 export async function makePaving(list, ground, cuts = []) {
+  await tightReady;
   // Porches have floors of their own.
   list = list.map((d) => ({ ...d, cuts }));
   const group = new THREE.Group(), [solid, fading, rim, fadingRim] = await pavingMaterials(), tiles = new Map(), top = ground.top.bind(ground);
@@ -741,6 +743,7 @@ export async function makePaving(list, ground, cuts = []) {
   const raise = (mould, visible) => [...mould.turn().tiles].map(([key, t]) => {
     const g = new THREE.BufferGeometry(), fades = key.endsWith('f');
     for (const [k, size] of SHAPE) g.setAttribute(k, new THREE.Float32BufferAttribute(t[k], size));
+    tighten(g);
     const m = new THREE.Mesh(g, fades ? fading : solid);
     m.receiveShadow = true; m.visible = visible; m.matrixAutoUpdate = false; m.userData.looks = fades ? [fading, fadingRim] : [solid, rim];
     group.add(m);

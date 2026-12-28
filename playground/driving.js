@@ -11,6 +11,7 @@ import { setupPlacing } from '../src/player/placing.js';
 import { playerState } from '../src/player/state.js';
 import { Bike } from '../src/street/bike.js';
 import { plate } from '../src/street/car.js';
+import { tightReady } from '../src/engine/tighten.js';
 import { Cars } from '../src/street/cars.js';
 import { contacts } from '../src/street/contact.js';
 import { Crowd } from '../src/street/crowd.js';
@@ -37,6 +38,7 @@ const get = async (n) => (await fetch(`${base}cars/${n}.json`)).json();
 const [catalogue, fleet, colours, service, wardrobe, walker, asphalt] = await Promise.all([get('catalogue'), get('fleet'), get('colours'), get('service'), loadPeople(false), human('player', { rhythm: 0.5 }, false), new THREE.TextureLoader().loadAsync(`${base}tex/asphalt_c.jpg`), loadFolk(renderer)]);
 asphalt.wrapS = asphalt.wrapT = THREE.RepeatWrapping; asphalt.anisotropy = 8; asphalt.colorSpace = THREE.SRGBColorSpace;
 
+await tightReady;
 const blocks = new Blocks(), { roads, walks, lights } = ways(), cars = new Cars(ground, blocks, { catalogue, fleet, colours, service, parking: [] });
 const crowd = new Crowd(ground, blocks, wardrobe, walks), traffic = new Traffic(ground, cars, roads), bike = new Bike(); traffic.meet(crowd); crowd.traffic = traffic; bike.group.visible = false;
 const actors = new THREE.Group(), mine = new THREE.Group(); mine.add(bike.group, walker.group); actors.add(mine, cars.loose, crowd.group, throng(), traffic.group); scene.add(actors, cars.group);

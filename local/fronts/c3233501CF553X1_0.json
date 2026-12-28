@@ -1,0 +1,17 @@
+{
+ "wall":"c3233501CF553X1_0",
+ "note":"No. 91. Three views put the opening at x 0.29 to 3.01 m. The dark perforated metal leaves are approximated by flush sheets. Heights refer to the midpoint of the widened front. Number position estimated.",
+ "sections":[{
+  "x0":0,"x1":3.73,"top":2.83,
+  "skin":{"m":"stucco_smooth","t":[224,208,186],"wear":0.2},
+  "bands":[{"x0":0,"x1":3.73,"h0":2.25,"h1":2.83,"out":0.08,"skin":{"m":"stucco_rough","t":[214,196,168],"wear":0.3}}],
+  "trims":[
+   {"type":"joint","style":"plain","x0":0,"x1":0.29,"h0":0.48,"h1":0.51,"hs":[0.48,1.08,1.68],"out":0,"skin":{"m":"stucco_smooth","t":[170,148,118]}},
+   {"type":"joint","style":"plain","x0":3.01,"x1":3.73,"h0":0.48,"h1":0.51,"hs":[0.48,1.08,1.68],"out":0,"skin":{"m":"stucco_smooth","t":[170,148,118]}},
+   {"type":"pilaster","style":"plain","x0":0.04,"x1":0.062,"xs":[0.04,0.12,0.2,0.28,0.36,0.44,0.52,0.6,0.68,0.76,0.84,0.92,1,1.08,1.16,1.24,1.32,1.4,1.48,1.56,1.64,1.72,1.8,1.88,1.96,2.04,2.12,2.2,2.28,2.36,2.44,2.52,2.6,2.68,2.76,2.84,2.92,3,3.08,3.16,3.24,3.32,3.4,3.48,3.56,3.64],"h0":2.26,"h1":2.82,"out":0.016,"skin":{"m":"stucco_rough","t":[223,207,183]}}
+  ],
+  "ground":[{"kind":"door","x0":0.29,"x1":3.01,"h0":0,"h1":2.25,"head":"flat","depth":0.39,"skin":{"m":"metal_painted","t":[52,52,56]},"style":"double flush metal door, no bell","surround":{"style":"none"}}],
+  "extras":[{"type":"house_number","text":"91","x0":3.14,"x1":3.42,"h0":1.85,"h1":2.05,"out":0.01,"skin":{"m":"panel","t":[226,222,212]}}],
+  "windows":[],"balconies":[]
+ }]
+}

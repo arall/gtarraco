@@ -1,10 +1,10 @@
 {
  "wall": "c3233501CF5533C_4",
- "note": "Hisenda (tax office) of 1954, side to the Rambla: smooth sand-coloured stone, four rows of windows in thin projecting frames, stone blocks under a plain cornice, a band of hewn stone over the basement. The real corner stands 1.15 m short of the plot: the rest is a sheet gate.",
+ "note": "Hisenda (tax office) of 1954, side to the Rambla: smooth sand-coloured stone, four rows of windows in thin projecting frames, stone blocks under a plain cornice, a band of hewn stone over the basement. The corner at 12.46 m meets the separate passage gate.",
  "sections": [
   {
    "x0": 0,
-   "x1": 12.35,
+   "x1": 12.46,
    "top": 21.53,
    "skin": {
     "m": "stucco_smooth",
@@ -18,7 +18,7 @@
    "bands": [
     {
      "x0": 0,
-     "x1": 12.35,
+     "x1": 12.46,
      "h0": 2.62,
      "h1": 3.2,
      "skin": {
@@ -34,7 +34,7 @@
     },
     {
      "x0": 0,
-     "x1": 12.35,
+     "x1": 12.46,
      "h0": -1.4,
      "h1": 2.62,
      "skin": {
@@ -53,7 +53,7 @@
     {
      "type": "joint",
      "x0": 0,
-     "x1": 12.35,
+     "x1": 12.46,
      "h0": 3.9,
      "h1": 3.912,
      "out": 0,
@@ -94,7 +94,7 @@
     {
      "type": "cornice",
      "x0": 0,
-     "x1": 12.35,
+     "x1": 12.46,
      "h0": 20.78,
      "h1": 21.53,
      "out": 0.36,
@@ -137,7 +137,7 @@
     {
      "type": "joint",
      "x0": 0,
-     "x1": 12.35,
+     "x1": 12.46,
      "h0": 0.85,
      "h1": 0.88,
      "out": 0,
@@ -447,47 +447,6 @@
      }
     }
    ]
-  },
-  {
-   "x0": 12.35,
-   "x1": 13.5,
-   "top": 2.62,
-   "skin": {
-    "m": "metal_painted",
-    "t": [
-     58,
-     58,
-     62
-    ]
-   },
-   "bands": [],
-   "trims": [],
-   "windows": [],
-   "balconies": [],
-   "ground": [
-    {
-     "kind": "gate",
-     "x0": 12.42,
-     "x1": 13.45,
-     "h0": 0.1,
-     "h1": 2.6,
-     "head": "flat",
-     "depth": 0.1,
-     "skin": {
-      "m": "metal_painted",
-      "t": [
-       52,
-       52,
-       56
-      ]
-     },
-     "style": "sheet gate",
-     "surround": {
-      "style": "none"
-     }
-    }
-   ],
-   "extras": []
   }
  ]
 }

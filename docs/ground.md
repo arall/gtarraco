@@ -227,6 +227,8 @@ Run `destral_ground.py` after Nau and Part Alta. The frame widths, widening and 
 
 Run `mendez_nord_ground.py` after Rambla and Pons. The shaded panel widths and spacing are estimates based on the Armanyà entrance and the orthophoto.
 
+Run `nau_east_ground.py` after Nau for the approach to the Pretori. The grey slab sizes and free edges near the planting are estimates.
+
 ### Carrer d'Ixart
 
 Run `ixart_ground.py` after `rambla_west_ground.py` and `august_ground.py`.

@@ -13,7 +13,7 @@ from shapely.geometry import LineString, Polygon
 from shapely.ops import unary_union
 
 from circus_ground import DUG
-from ground_plan import Plan, Street, houses
+from ground_plan import Plan, Street, cleared, houses, polygons, rings
 
 CAV = Street((61.0, -174.3), (188.5, -103.5))
 PALLOL = Street((60.6, -179.2), (62.2, -190.0))
@@ -47,14 +47,17 @@ destral, natzaret = DESTRAL.rect(-1, -5, 25, 5), NATZARET.rect(-1, -5, 19, 5)
 reach = unary_union([cavallers, nau, enrajolat, ferrers, pallol, comte, mediona, destral, natzaret])
 walk = unary_union([CAV.rect(8, 1.4, 14, 1.8), CAV.rect(34, -2.6, 143, -1.9), PALLOL.rect(-3, -1, 9, 1), COMTE.rect(3, .5, 13, 1), MEDIONA.rect(2, -1, 21, -.4), NAU.rect(4, -.3, 44, .3), NAU_LOW.rect(0, -.3, 48, .3), NAU_END.rect(0, -.3, 32, .3), DESTRAL.rect(3, 0, 24, .4),
                     NATZARET.rect(3, .5, 18, 1), ENR.rect(-3, -.3, 34, .3), ENR_E.rect(0, -1.5, 56, -1), FER.rect(0, -.3, 65, .3), FER_E.rect(0, -.3, 64, .3)])
-free = reach.difference(houses()).difference(old)
+# Keep the surveyed Enrajolat frontage independent of later parcel splits.
+front = Polygon([(203.85, -39.92), (169.5, -63.31), (172.84, -68.54), (184.88, -63.17), (208.65, -46.71)])
+blocks = houses().difference(front.buffer(1.5))
+free = reach.difference(blocks.union(front)).difference(old)
 free = unary_union([p for p in getattr(free, 'geoms', [free]) if p.intersects(walk)])
 # It runs on under the fronts, whose doors stand back; not into the pits of the circus, nor over what is surveyed already.
 outline = free.buffer(.7, join_style='mitre').intersection(reach).difference(old).difference(pits).buffer(0)
 outline = unary_union([p for p in getattr(outline, 'geoms', [outline]) if p.intersects(walk)])
 plan = Plan(outline)
 # Ferrers and Enrejolat continue in their own surveys.
-ends = [PALLOL.end(9.5, 0, -1, 0, 12), COMTE.end(14, 0, -1, 0, 5), MEDIONA.end(22, 0, -1, 0, 5), NATZARET.end(19, 0, -1, 0, 5), NAU_END.end(34, 0, -1, 0, 7)]
+ends = [PALLOL.end(9.5, 0, -1, 0, 12), COMTE.end(14, 0, -1, 0, 5), MEDIONA.end(22, 0, -1, 0, 5), NATZARET.end(19, 0, -1, 0, 5)]
 
 # ---------------------------------------------------------------- the lanes: dark slabs in courses across; Enrajolat and Ferrers paler
 plan.lay('sandy', outline, TOP, CAV)
@@ -132,4 +135,9 @@ plan.iron('drain', FER_E, [(15.4, 1.35, .3, .4)], TOP)
 vale = lambda street, a, b, half, deep: [*street.at(*a), *street.at(*b), half, half, deep, .2]
 # Bridge the joint without reading destral.json, which is built after Nau.
 joint = DESTRAL.rect(24.8, -1.4, 25.2, 1.7)
-plan.write('public/city/ground/nau.json', CAV, ends, beside=[old, joint], sunk=TOP, fine=.55, trees=[], vales=[vale(CAV, (34, -2.6), (142, -.9), 1.9, .05), vale(NAU, (5, 0), (43, 0), 2.2, .05), vale(NAU_LOW, (1, 0), (48, 0), 2.2, .05), vale(DESTRAL, (4, .2), (24, .2), 1.4, .05)], drop=['bollard'], things=[])
+# Nau East starts at s=34 and is generated next.
+east_joint = NAU_END.rect(33.8, -3.5, 34.2, 5.1)
+# Enrajolat clears its own joint. Retain Nau's original terrain cut there.
+mask = unary_union([outline.buffer(.02), old, joint, east_joint])
+cut = cleared(mask, [*ends, ENR_E.end(58, 0, -1, 0, 7)])
+plan.write('public/city/ground/nau.json', CAV, ends, clear=[rings(p) for p in polygons(cut)], sunk=TOP, fine=.55, trees=[], vales=[vale(CAV, (34, -2.6), (142, -.9), 1.9, .05), vale(NAU, (5, 0), (43, 0), 2.2, .05), vale(NAU_LOW, (1, 0), (48, 0), 2.2, .05), vale(DESTRAL, (4, .2), (24, .2), 1.4, .05)], drop=['bollard'], things=[])

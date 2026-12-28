@@ -16,6 +16,7 @@ const SIGHT = 75, WITNESS = 35, THEFT = 15, HIDE = 11, NEAR = 24;               
 const WAY = 260, ASTRAY = 650;                                         // metres of road from which a car may come at first; to go, after which another one takes over
 const COMES = 100, WALK = 420;                                         // seconds an agent takes at most to where one was seen last; metres he may be away meanwhile
 const STUCK = 6, LEAVES = 140;                                         // seconds a car stands in a queue before its crew goes on on foot, if it is no more metres than this
+const TALL = 1.6;                                                      // metres up at which one who is not in a car is looked for: over a parked car, which stops looks up to 1.4
 const HOLDS = 1.1;                                                    // seconds beside one who stands until he is caught
 // What agents wear since 2023 (tarragona.cat): midnight blue, yellow shoulders, a cap with a chequered band, or none
 const DRESS = { low: 'trousers', bag: '', pattern: 'police', tops: '#141a2c', lows: '#121726', shoes: '#0c0d0f', bags: '#141a2c', second: '#ffffff', pace: 1.4 }, SKINS = ['#e0b594', '#d3a07d', '#c08a66'], HAIRS = ['#2e2018', '#17120f', '#5a3d26'];
@@ -59,7 +60,7 @@ export class Police {
     if (a) this.agents.push(Object.assign(a, { x, z, y: this.ground.top(x, z), yaw: car.yaw, v: 0, unit, stuck: 0, aside: 0, leap: 0, tries: 0, lost: 0, comes: COMES, route: null, search: null, stage: null, astray: false }));
   }
 
-  sees(o) { const { me } = this, d = Math.hypot(o.x - me.x, o.z - me.z); return d < SIGHT && (d < 5 || this.blocks.free(o.x, o.z, me.x, me.z, me.y + 1.3) > 0.97); }
+  sees(o) { const { me } = this, d = Math.hypot(o.x - me.x, o.z - me.z); return d < SIGHT && (d < 5 || this.blocks.free(o.x, o.z, me.x, me.z, me.y + (me.mode === 'car' ? 1.3 : TALL)) > 0.97); }
 
   /** The lanes that cars can get to: some of the old town are cut off from all others. */
   net() {
@@ -148,7 +149,8 @@ export class Police {
       const step = Math.hypot(p.x - a.x, p.z - a.z); a.x = p.x; a.z = p.z; a.stuck = a.v > 1 && step < a.v * dt * 0.4 ? a.stuck + dt : 0; if (a.stuck > 0.3) { a.stuck = 0; if (++a.tries % 2) { a.aside = 1; a.way = this.dice() < 0.5 ? -1 : 1; } else { a.leap = 0.9; a.aside = 0; } }   // round it, else over it, if it is no higher than a car
       a.y += (this.ground.top(a.x, a.z) + (leaps ? 0.9 * Math.sin(Math.PI * Math.min(1, a.leap / 0.9)) : 0) - a.y) * Math.min(1, dt * 14); const eye = Math.hypot(a.x - camera.position.x, a.z - camera.position.z);
       w.group.position.set(a.x, a.y, a.z); w.group.rotation.set(0, a.yaw, 0, 'YXZ'); w.detail(eye > 16, eye < 32, eye); w.move(a.v, dt);
-      if (this.seen && !flying && d < (me.mode === 'car' ? 2.7 : 1.5) && Math.abs(me.v) < (foot ? 6 : 2.5)) hold = true;
+      // who can come no nearer, for one stands on a car, reaches further, but not through a wall
+      if (this.seen && !flying && d < (me.mode === 'car' || (by.stay && this.blocks.free(a.x, a.z, me.x, me.z, me.y + TALL) === 1) ? 2.7 : 1.5) && Math.abs(me.v) < (foot ? 6 : 2.5)) hold = true;
       return true;
     });
     this.held = hold ? this.held + dt : Math.max(0, this.held - dt * 2);

@@ -276,7 +276,8 @@ function eavesWood(f, c, t, s) {
   const cover = min(0.13, H * 0.35), fall = min(out * 0.32, H * 0.4), beam = lim(H - cover - fall, 0.07, 0.17), hb = t.h1 - cover, h = hb - fall, o = w + out;
   tiles(f, t.x0, t.x1, w - 0.04, hb, o, h, clay);
   // boards under the tiles, each lapping over the next
-  const lying = { ...wood, turn: wood.turn ? 0 : 1, lin: undefined }, dark = shade(lying, 0.9), n = max(2, round(out / 0.16)), at = (k) => hb - fall * k;
+  const across = { ...wood, turn: wood.turn ? 0 : 1, lin: undefined };
+  const lying = t.panelSkin ? skin(t.panelSkin) : across, dark = shade(lying, 0.9), n = t.panelSkin ? 1 : max(2, round(out / 0.16)), at = (k) => hb - fall * k;
   for (let i = 0; i < n; i++) {
     const a = i / n, b = (i + 1) / n, g = 0.012;
     f.quad([t.x0, at(a), w + (out - 0.07) * a], [t.x1, at(a), w + (out - 0.07) * a], [t.x1, at(b) - g, w + (out - 0.07) * b], [t.x0, at(b) - g, w + (out - 0.07) * b], i % 2 ? dark : lying, [0, -1, 0]);
@@ -285,11 +286,26 @@ function eavesWood(f, c, t, s) {
   f.quad([t.x0, h - 0.012, o - 0.07], [t.x1, h - 0.012, o - 0.07], [t.x1, h + 0.05, o - 0.06], [t.x0, h + 0.05, o - 0.06], lying, [0, 0, 1]);
   for (const [x, k] of [[t.x0, -1], [t.x1, 1]]) f.quad([x, hb + 0.05, w], [x, h + 0.05, o - 0.06], [x, h - 0.012, o - 0.07], [x, hb - 0.012, w], lying, [k, 0, 0]);
   // rafters with carved tails
-  const xs = evenly(t.x0 + 0.05, t.x1 - 0.05, 0.52), e = 0.045, L = out - 0.13;
+  const xs = evenly(t.x0 + 0.05, t.x1 - 0.05, t.rafterPitch > 0 ? max(0.2, t.rafterPitch) : 0.52), e = 0.045, L = out - 0.13;
+  if (t.panelSkin && t.panelLines) {
+    const ink = skin(t.panelLines), depth = out - 0.07;
+    const point = (x, d) => [x, at(d / depth) - 0.012 * d / depth - 0.004, w + d];
+    const stripe = (a, b, u, v) => f.quad(point(a, u), point(b, u), point(b, v), point(a, v), ink, [0, -1, 0]);
+    for (let i = 1; i < xs.length; i++) {
+      for (const [margin, width] of [[0.065, 0.035], [0.16, 0.016]]) {
+        const a = xs[i - 1] + e + margin, b = xs[i] - e - margin, end = depth - margin;
+        if (b - a <= 2 * width || end - margin <= 2 * width) continue;
+        stripe(a, b, margin, margin + width);
+        stripe(a, b, end - width, end);
+        stripe(a, a + width, margin + width, end - width);
+        stripe(b - width, b, margin + width, end - width);
+      }
+    }
+  }
   const tail = [[1, 0], [1, 0.3], [0.955, 0.42], [0.93, 0.62], [0.87, 0.72], [0.82, 0.95], [0.76, 1], [0, 1]].map(([d, k]) => [d * L, at(d * L / out) - k * beam - 0.004]);
   const low = strips([tail.slice(0, 2), tail.slice(1, 7), tail.slice(6)]);
   for (const x of xs) {
-    const tone = 0.86 + 0.2 * f.dice(x, 7), q = shade(wood, tone), cheek = shade(lying, tone);
+    const tone = 0.86 + 0.2 * f.dice(x, 7), q = shade(wood, tone), cheek = shade(across, tone);
     for (const { p, q: r, n: a, m: b } of low) face(f, [x - e, p[1], w + p[0]], [x + e, p[1], w + p[0]], [x + e, r[1], w + r[0]], [x - e, r[1], w + r[0]], q, [0, a[1], a[0]], [0, a[1], a[0]], [0, b[1], b[0]], [0, b[1], b[0]]);
     const top = (d) => at(d / out) + 0.01;
     for (const way of [-1, 1]) for (let i = 0; i + 1 < tail.length; i++) { const [d, k] = tail[i], [g, m] = tail[i + 1]; if (d - g > 1e-4) f.quad([x + way * e, top(d), w + d], [x + way * e, k, w + d], [x + way * e, m, w + g], [x + way * e, top(g), w + g], cheek, [way, 0, 0]); }

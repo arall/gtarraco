@@ -43,6 +43,8 @@ plinth, pilaster (style: plain | fluted | capital; `flare` adds metres of projec
 (eaves_tile: a `skin` of tile or brick colours the tiles, any other the mortar and the cove between them)
 relief (carved ornament; style: garland | shield | figure | rosette | scroll | frieze), bracket, parapet, balustrade, pediment, slab_edge, joint.
 
+For `eaves_wood`, `rafterPitch` is the approximate beam spacing in metres (default 0.52). `panelSkin` replaces the overlapping boards with a continuous painted soffit; optional `panelLines` gives the skin of the double border between rafters.
+
 Gable = a trim `{"type": "gable", "x0","x1","h0","h1","style": "round|segment|ogee|bell|shouldered|stepped|pointed", "thick": 0.3, "skin", "coping": {"h": 0.12, "out": 0.08, "skin"} or null, "finial": {"style": "ball|spike|urn|leaf", "h": 0.6, "skin"}, "holes": [{"x0","x1","h0","h1","head": "circle"}]}`:
 wall over the `top` of a section (h0, if left out) with a coping along its edge. Any other crest: `"points": [[x, h], ...]` from left to right instead of x0..h1, joined by a curve; a third number 1 marks a corner (`[15.3, 5.3, 1]`), style "straight" joins all by straight lines.
 

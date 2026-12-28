@@ -1,0 +1,345 @@
+{
+ "wall": "c2930429CF5523B_7",
+ "note": "26: pale stepped jambs, ochre bars, narrow upper blind and twin incisions.",
+ "sections": [
+  {
+   "x0": 0,
+   "x1": 5.01,
+   "top": 5.87,
+   "skin": {
+    "m": "stucco_rough",
+    "t": [
+     213,
+     205,
+     191
+    ]
+   },
+   "trims": [
+    {
+     "x0": 0,
+     "x1": 5.01,
+     "h0": 5.5,
+     "h1": 5.87,
+     "type": "cornice",
+     "skin": {
+      "m": "stucco_rough",
+      "t": [
+       222,
+       206,
+       182
+      ]
+     },
+     "out": 0.28,
+     "style": "moulded"
+    },
+    {
+     "x0": 0,
+     "x1": 5.01,
+     "h0": 2.74,
+     "h1": 2.765,
+     "type": "joint",
+     "skin": {
+      "m": "stucco_rough",
+      "t": [
+       157,
+       139,
+       116
+      ]
+     },
+     "out": 0.008,
+     "hs": [
+      2.74,
+      2.96
+     ]
+    },
+    {
+     "x0": 0.98,
+     "x1": 1.07,
+     "h0": 0.8,
+     "h1": 0.98,
+     "type": "string",
+     "skin": {
+      "m": "stucco_rough",
+      "t": [
+       222,
+       206,
+       182
+      ]
+     },
+     "out": 0.05,
+     "hs": [
+      0.8,
+      1.17,
+      1.54
+     ]
+    },
+    {
+     "x0": 2.54,
+     "x1": 2.63,
+     "h0": 0.8,
+     "h1": 0.98,
+     "type": "string",
+     "skin": {
+      "m": "stucco_rough",
+      "t": [
+       222,
+       206,
+       182
+      ]
+     },
+     "out": 0.05,
+     "hs": [
+      0.8,
+      1.17,
+      1.54
+     ]
+    },
+    {
+     "x0": 3.34,
+     "x1": 3.43,
+     "h0": 0.8,
+     "h1": 0.98,
+     "type": "string",
+     "skin": {
+      "m": "stucco_rough",
+      "t": [
+       222,
+       206,
+       182
+      ]
+     },
+     "out": 0.05,
+     "hs": [
+      0.8,
+      1.17,
+      1.54
+     ]
+    },
+    {
+     "x0": 4.56,
+     "x1": 4.65,
+     "h0": 0.8,
+     "h1": 0.98,
+     "type": "string",
+     "skin": {
+      "m": "stucco_rough",
+      "t": [
+       222,
+       206,
+       182
+      ]
+     },
+     "out": 0.05,
+     "hs": [
+      0.8,
+      1.17,
+      1.54
+     ]
+    }
+   ],
+   "ground": [
+    {
+     "x0": 3.56,
+     "x1": 4.43,
+     "h0": 0,
+     "h1": 1.85,
+     "kind": "door",
+     "skin": {
+      "m": "wood_varnished",
+      "t": [
+       115,
+       63,
+       39
+      ]
+     },
+     "style": "old wooden door eight panels brass letter slot",
+     "depth": 0.34,
+     "surround": {
+      "style": "flat",
+      "skin": {
+       "m": "stucco_rough",
+       "t": [
+        222,
+        206,
+        182
+       ]
+      },
+      "w": 0.16,
+      "out": 0.032
+     }
+    }
+   ],
+   "windows": [
+    {
+     "x0": 1.19,
+     "x1": 2.04,
+     "h0": 3.47,
+     "h1": 4.81,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        231,
+        228,
+        218
+       ]
+      },
+      "leaves": 2
+     },
+     "blind": {
+      "type": "roller",
+      "down": 1,
+      "skin": {
+       "m": "slats_roller",
+       "t": [
+        223,
+        216,
+        201
+       ]
+      }
+     },
+     "sill": {
+      "out": 0.05,
+      "skin": {
+       "m": "stucco_rough",
+       "t": [
+        222,
+        206,
+        182
+       ]
+      }
+     },
+     "surround": {
+      "style": "flat",
+      "skin": {
+       "m": "stucco_rough",
+       "t": [
+        222,
+        206,
+        182
+       ]
+      },
+      "w": 0.16,
+      "out": 0.032
+     }
+    },
+    {
+     "x0": 1.2,
+     "x1": 2.4,
+     "h0": 0.76,
+     "h1": 1.85,
+     "frame": {
+      "skin": {
+       "m": "wood_varnished",
+       "t": [
+        115,
+        63,
+        39
+       ]
+      },
+      "leaves": 2
+     },
+     "blind": {
+      "type": "roller",
+      "down": 0.15,
+      "skin": {
+       "m": "slats_roller",
+       "t": [
+        223,
+        216,
+        201
+       ]
+      }
+     },
+     "sill": {
+      "out": 0.05,
+      "skin": {
+       "m": "stucco_rough",
+       "t": [
+        222,
+        206,
+        182
+       ]
+      }
+     },
+     "grille": {
+      "style": "bars",
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        143,
+        103,
+        76
+       ]
+      },
+      "out": 0.025
+     },
+     "surround": {
+      "style": "flat",
+      "skin": {
+       "m": "stucco_rough",
+       "t": [
+        222,
+        206,
+        182
+       ]
+      },
+      "w": 0.16,
+      "out": 0.032
+     }
+    }
+   ],
+   "extras": [
+    {
+     "x0": 0,
+     "x1": 5.01,
+     "h0": 5.38,
+     "h1": 5.48,
+     "type": "cables"
+    },
+    {
+     "x0": 3.89,
+     "x1": 4.09,
+     "h0": 2.04,
+     "h1": 2.2,
+     "type": "house_number",
+     "text": "26"
+    },
+    {
+     "x0": 0.52,
+     "x1": 0.92,
+     "h0": 0.82,
+     "h1": 1.27,
+     "type": "ac",
+     "style": "meter box",
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       231,
+       228,
+       218
+      ]
+     }
+    },
+    {
+     "x0": 0.39,
+     "x1": 0.48,
+     "h0": 1.8,
+     "h1": 5.5,
+     "type": "cables"
+    }
+   ],
+   "base": {
+    "top": 0.76,
+    "skin": {
+     "m": "stucco_rough",
+     "t": [
+      222,
+      206,
+      182
+     ]
+    }
+   }
+  }
+ ]
+}

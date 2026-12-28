@@ -1,6 +1,6 @@
 {
  "wall": "c3232411CF5533A_2",
- "note": "Low bakery with a terrace railing, then two arched mesh shutters and two frosted displays. Pink upper floors alternate single balconies and square windows. Carmen and Carrión florist signs with simplified lettering.",
+ "note": "Low bakery with a terrace railing, then two arched mesh shutters and two frosted displays. Pink upper floors alternate single balconies and square windows. Carmen and Carrió florist signs with simplified lettering.",
  "sections": [
   {
    "x0": 0,
@@ -175,9 +175,9 @@
    "skin": {
     "m": "stucco_smooth",
     "t": [
-     210,
-     179,
-     172
+     199,
+     178,
+     168
     ],
     "wear": 0.16
    },
@@ -1049,7 +1049,7 @@
      "x1": 17.53,
      "h0": 0,
      "h1": 2.44,
-     "kind": "glazing",
+     "kind": "window",
      "skin": {
       "m": "metal_painted",
       "t": [
@@ -1059,18 +1059,15 @@
       ]
      },
      "depth": 0.18,
-     "grid": {
-      "cols": 1,
-      "rows": 1
-     },
-     "inside": "bright"
+     "leaves": 1,
+     "style": "frosted glass"
     },
     {
      "x0": 20.13,
      "x1": 22.06,
      "h0": 0,
      "h1": 2.44,
-     "kind": "glazing",
+     "kind": "window",
      "skin": {
       "m": "metal_painted",
       "t": [
@@ -1080,11 +1077,8 @@
       ]
      },
      "depth": 0.18,
-     "grid": {
-      "cols": 1,
-      "rows": 1
-     },
-     "inside": "bright"
+     "leaves": 1,
+     "style": "frosted glass"
     }
    ],
    "extras": [
@@ -1302,7 +1296,7 @@
      "x1": 13.09,
      "h0": 2.85,
      "h1": 3.06,
-     "text": "Carrión",
+     "text": "Carrió",
      "board": null,
      "font": "script",
      "ink": [

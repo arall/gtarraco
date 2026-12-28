@@ -3,7 +3,7 @@ import { unpack } from '../landmarks/figure.js';
 import { SHADOW } from '../sight.js';
 
 /**
- * People who walk. A person is put together from pieces (scripts/people.mjs) and hung on bones; `look` says which and in what colours:
+ * People who walk. A person is put together from pieces (scripts/street/people.mjs) and hung on bones; `look` says which and in what colours:
  * { sex, hair, top, low, bag, scale, wide, age, skin, hairs, tops, lows, shoes, sandals, bags, pattern: 'plain' | 'stripes' | 'print', second }.
  * `someone(wardrobe, dice)` makes looks as they are met in the town. Forward is -z; feet on y = 0.
  */

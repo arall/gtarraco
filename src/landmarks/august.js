@@ -4,7 +4,7 @@ import { makePlants } from '../plants.js';
 
 /**
  * The garden at the corner of Carrer d'August and Carrer Pau Casals: its fence of iron bars on a low stone wall between square piers, the open gate, the brick
- * wall over the way down, and the shrubs. Its ground and trees are scripts/august_ground.py. Metres on the axes A and C of that script.
+ * wall over the way down, and the shrubs. Its ground and trees are scripts/ground/august_ground.py. Metres on the axes A and C of that script.
  * Measured: piers, gate and heights along Carrer d'August (panoramas, 0.1 m), piers of Pau Casals (orthophoto, 0.2 m).
  * Guessed: how far the leaves of the gate stand open (0.3 m), the piers of Pau Casals hidden by the shelter, the oval basin, places of the shrubs behind the hedge.
  */

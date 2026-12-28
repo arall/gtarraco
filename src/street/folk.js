@@ -3,7 +3,7 @@ import { SHADOW } from '../sight.js';
 import { Human } from './human.js';
 
 /**
- * The crowd, all of it in one draw. A person is a head, hair, top, low, shoes and so on out of public/people/folk/ (scripts/folk.py); all pieces lie in one buffer, all
+ * The crowd, all of it in one draw. A person is a head, hair, top, low, shoes and so on out of public/people/folk/ (scripts/street/folk.py); all pieces lie in one buffer, all
  * pictures in two stacks, and what makes somebody himself (bones, dyes, girth) in two small textures. So a new shirt costs its few kilobytes once, and nothing a frame:
  * the frame pays for how many people are near, not for how many ways there are to dress them.
  * `Person` has the calls of `Walker`: dress, detail, move, sit, talk.

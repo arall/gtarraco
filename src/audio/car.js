@@ -1,5 +1,5 @@
 const REF = 1500, TURNS = 16;                    // rpm at which the buffer of the engine plays at its own speed, rounds of the crank in it
-const LOOP = [0.12, 2.1];                        // seconds between which the skid is repeated: within the overlap that scripts/sounds.py adds
+const LOOP = [0.12, 2.1];                        // seconds between which the skid is repeated: within the overlap that scripts/street/sounds.py adds
 const KNOCKS = { soft: ['soft_1', 'soft_2'], hard: ['hard_1', 'hard_2'], strike: ['strike_1', 'strike_2'], land: ['land_1', 'land_2'], glass: ['glass'], crack: ['crack'], post: ['post'], bin: ['bin'], open: ['open'], shut: ['shut_1', 'shut_2'] };
 const LOUD = 0.4;                                // of all of it, beside the town
 const KEY = 1.05, WAKES = [0.9, 1.3];            // seconds from the door to the key; from the key until the engine is heard under its recording, and until it is all there
@@ -20,7 +20,7 @@ export function blows(ctx, dice) {
 
 /**
  * The car that is driven. The engine is worked out from its rounds: a recording would jump between speeds. Skids and knocks are recordings
- * (scripts/sounds.py), fetched when somebody first gets in. `knock` plays one of KNOCKS.
+ * (scripts/street/sounds.py), fetched when somebody first gets in. `knock` plays one of KNOCKS.
  */
 export function createCar(ctx, output, noise, dice, base, beats = blows(ctx, dice)) {
   const mix = ctx.createWaveShaper(), loud = ctx.createGain(), all = ctx.createGain(), sounds = {}, turn = {}; let asked = null, since = null, last = -1, key = null;

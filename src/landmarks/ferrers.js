@@ -7,7 +7,7 @@ import { gridMesh, reader } from './cover.js';
 /**
  * The foot of Carrer Major and Carrer dels Ferrers behind it, one narrow house apart and 4 to 6 m higher: the ground between them in cells of 25 cm, the
  * steps on both sides of the road, the broad steps down to Sant Domènec with the ramp beside them, the wall over the lane, the terrace with its rail, and
- * the garden at the west end of Ferrers. Plan and heights come from scripts/ferrers_ground.py, which says what was measured and what was guessed.
+ * the garden at the west end of Ferrers. Plan and heights come from scripts/ground/ferrers_ground.py, which says what was measured and what was guessed.
  * Guessed here: the turning of the balusters, the shutters in the wall of the terrace (0.3 m), the height of the umbrellas.
  */
 const base = import.meta.env.BASE_URL + 'city/', paint = (m, t, wear = 0.2) => skin({ m, t, wear });

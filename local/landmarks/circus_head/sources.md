@@ -25,7 +25,7 @@ Wikimedia Commons, only read:
 - Torre de les Monges: eight corners from the plan, top 64.7 m, slits at 59.2 to 60 m.
 - Circus: podium, seats, vault mouths, walls of the arena and of the south stands off the orthophoto (5 cm) and panoramas 2181, 2184, 2186, 2192, 2197; arena floor 46.85 m, terrace 54.8 m.
 - Walls along the lawn and the road: line off the orthophoto, heights off panoramas 1616, 2187, 2174, 2203, 2210.
-- Street levels: camera of the car less 2.12 m (`scripts/circus_ground.py`).
+- Street levels: camera of the car less 2.12 m (`scripts/ground/circus_ground.py`).
 
 ## Guessed
 - Depth and inside of the vaults, floors under the terrace, the broken vaults west of the Pretori, the court between tower and museum below the stairs, heights of cypress and hedge.

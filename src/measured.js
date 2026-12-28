@@ -3,7 +3,7 @@ import { area, spread } from './roofs.js';
 import { albedo } from './roof_colours.js';
 
 /**
- * Roofs as the laser of the ICGC saw them (local/roofs.json, made by scripts/roofs_lidar.py, where the form of the data is told).
+ * Roofs as the laser of the ICGC saw them (local/roofs.json, made by scripts/houses/roofs_lidar.py, where the form of the data is told).
  * A house keeps its walls; they end where its roof does. `?nolidar` leaves all of it out.
  */
 const KERB = 0.15, OPEN = 1, WELD = 0.15, SLAB = 0.1, EAVES = 0.42, STRIP = 4;

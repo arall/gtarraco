@@ -15,7 +15,7 @@ const TINT = {
 };
 const lin = Object.fromEntries(Object.entries(TINT).map(([k, t]) => [k, new THREE.Color().setRGB(...t.map((v) => v / 255), THREE.SRGBColorSpace).toArray()]));
 
-/** What scripts/amphitheatre.py measured: the ground, its kinds, the seats, the tops of the walls. */
+/** What scripts/landmarks/amphitheatre.py measured: the ground, its kinds, the seats, the tops of the walls. */
 export async function loadAmphitheatre(base) {
   const get = (end, kind) => fetch(`${base}amphitheatre.${end}`).then((r) => { if (!r.ok) throw new Error(`amphitheatre.${end}`); return r[kind](); });
   const FINE = ['grain', 'pebble', 'grass', 'soil'].map((n) => `ground/${n}`), [data, buffer, blob, scans, bumps] = await Promise.all([get('json', 'json'), get('bin', 'arrayBuffer'), get('png', 'blob'), stack(FINE, 'c'), stack(FINE, 'n')]);

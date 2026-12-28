@@ -9,7 +9,7 @@ const TILE = 120, SEEN = 230, FINE = 28, STEP = 2;
 /** While the thin versions are made, for what stands further off than FINE: round things have fewer sides. */
 let thin = false;
 const sides = (n) => (thin ? Math.max(5, Math.round(n * 0.4)) : n);
-/** What scripts/promenade_things.py read off the panoramas of the Rambla Nova. */
+/** What scripts/ground/promenade_things.py read off the panoramas of the Rambla Nova. */
 const promenade = await fetch(`${import.meta.env.BASE_URL}city/promenade.json`).then((r) => r.json());
 const paint = (g, r, gr, b) => {
   g = g.index ? g.toNonIndexed() : g;
@@ -113,7 +113,7 @@ for (const k of ['redtable', 'darktable', 'canetable', 'steeltable']) SEATS[k] =
 export function makeFurniture(list, ground, blocks) {
   const group = new THREE.Group(), material = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide });
   const shapes = Object.fromEntries(Object.entries(PIECES).map(([k, make]) => [k, mergeGeometries(make())])), slim = {}, tiles = new Map(), rnd = random(77), seats = [];
-  // Metres along the Rambla Nova and to its right hand, as in scripts/promenade_things.py
+  // Metres along the Rambla Nova and to its right hand, as in scripts/ground/promenade_things.py
   const along = (x, z) => [(x + 270) * 0.83282 + (z - 28) * 0.55355, (z - 28) * 0.83282 - (x + 270) * 0.55355];
   const put = (kind, x, z, turn, surveyed) => {
     const key = `${kind},${Math.floor(x / TILE)},${Math.floor(z / TILE)},${surveyed ? 1 : 0}`;

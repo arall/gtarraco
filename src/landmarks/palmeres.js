@@ -6,7 +6,7 @@ import { bushLeaf, bushShape, leafy, painted, raisePalms } from './palms.js';
 
 /**
  * The edges of the Passeig de les Palmeres: its steps to the roundabout, the two walls with their beds under the Hotel Imperial Tarraco, the forecourt
- * and its stair, the two long steps beside the rail and the stairs from the sundial down to the gardens. The ground is made by scripts/palmeres.py.
+ * and its stair, the two long steps beside the rail and the stairs from the sundial down to the gardens. The ground is made by scripts/landmarks/palmeres.py.
  * Measured: heights and lines (laser), lamps and planting (orthophoto), the piers of the steps (panoramas 1550, 1553, 1559).
  * Guessed: the coping of the terrace of the hotel, the parapets of the lower stairs, the drawing of the painted wall.
  */

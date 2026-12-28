@@ -5,55 +5,55 @@ The aim: a game in the real town. What moves in it follows figures of Tarragona 
 | file | what it holds |
 |---|---|
 | `public/cars/catalogue.json` | the models: name, years, measures, kind of body, and under `look` whatever differs from that body |
-| `public/cars/fleet.json` | how many of each are registered in the town and how often they are met; made by `scripts/fleet.py` from the register of the DGT |
+| `public/cars/fleet.json` | how many of each are registered in the town and how often they are met; made by `scripts/street/fleet.py` from the register of the DGT |
 | `public/cars/colours.json` | share of colours by year, and the paints |
-| `public/cars/parking.json` | where cars stand; made by `scripts/parking.py` from OpenStreetMap, then `scripts/parking_fit.mjs` |
+| `public/cars/parking.json` | where cars stand; made by `scripts/street/parking.py` from OpenStreetMap, then `scripts/street/parking_fit.mjs` |
 | `src/street/car.js` | builds a car from its description; `BODIES` has the kinds of body |
 | `src/street/cars.js` | all cars of the town: which stands where, drawing, taking one and leaving it |
-| `public/cars/roads.json` | the lanes, turns, lights and rights of way; made by `scripts/roads.py`, `scripts/lanes.mjs`, then `scripts/signals_build.py` |
+| `public/cars/roads.json` | the lanes, turns, lights and rights of way; made by `scripts/street/roads.py`, `scripts/street/lanes.mjs`, then `scripts/city/signals_build.py` |
 | `public/city/signals.json`, `src/street/signals.js` | the traffic lights: where they stand, their kind, their clock |
 | `src/street/driving.js`, `jolt.js`, `knocks.js` | how the driven car moves: springs, tyres, knocks; the loading of the physics; what a knock does to the town: dents, fallen lamps, smoke |
 | `src/street/traffic.js` | cars that drive near the player |
-| `public/city/railway.json` | the ways of the trains and tracks the map of the town lacked; made by `scripts/railway.py` from OpenStreetMap |
-| `public/city/timetable.json` | the trains of a day; made by `scripts/timetable.mjs` |
+| `public/city/railway.json` | the ways of the trains and tracks the map of the town lacked; made by `scripts/street/railway.py` from OpenStreetMap |
+| `public/city/timetable.json` | the trains of a day; made by `scripts/street/timetable.mjs` |
 | `src/railway.js`, `src/catenary.js` | the level of the railway, bridges, ballast, sleepers, rails; masts and wires |
 | `src/street/timetable.js`, `rolling.js`, `trains.js` | which train is where; the shapes of the vehicles, words and graffiti; what is drawn |
 | `src/landmarks/station.js` | the station: building, hall, platforms, roofs, boards |
 | `src/street/walker.js` | a person put together from pieces and hung on bones; `someone()` makes people as they are met in the town |
 | `src/street/crowd.js` | who is about near the player, where they go, how they step aside |
 | `public/people/wardrobe.json` | who lives here by age and sex, what they wear and how often, colours |
-| `public/people/pieces.bin` | bodies, heads, garments, bags; baked by `scripts/people.mjs` |
-| `public/people/walks.json` | where people walk; made by `scripts/walks.py` from OpenStreetMap |
+| `public/people/pieces.bin` | bodies, heads, garments, bags; baked by `scripts/street/people.mjs` |
+| `public/people/walks.json` | where people walk; made by `scripts/street/walks.py` from OpenStreetMap |
 
 **A new car:** an entry in the catalogue with its `size` [length, width, height, wheelbase], then
-`python3 scripts/fleet.py <zip of the DGT>`; the script also lists the models most wanted next. Look at it with
-`cars.html?cars=<name>` or `node scripts/car_shot.mjs out.png "cars=<name>&yaw=35"`.
+`python3 scripts/street/fleet.py <zip of the DGT>`; the script also lists the models most wanted next. Look at it with
+`cars.html?cars=<name>` or `node scripts/checks/car_shot.mjs out.png "cars=<name>&yaw=35"`.
 
 **The face of a car:** `look` in the catalogue; the head of `src/street/car.js` lists what can be said: outline, panes, lamps, `marks`, rims.
 Read it from photographs with a free licence and add them to the list below. Never paste them.
 
-**A new garment:** a line in `scripts/people.mjs`, run it, then its name and share in `wardrobe.json`. Another season is another set of shares.
-Look at people with `people.html?n=24&seed=1&v=1.3`, or `PAGE=people node scripts/car_shot.mjs out.png "n=12&away=7"`.
+**A new garment:** a line in `scripts/street/people.mjs`, run it, then its name and share in `wardrobe.json`. Another season is another set of shares.
+Look at people with `people.html?n=24&seed=1&v=1.3`, or `PAGE=people node scripts/checks/car_shot.mjs out.png "n=12&away=7"`.
 
-`scripts/people_portrait.mjs` builds the head from cross sections in millimetres. `scripts/people.mjs` bakes its relief and the folds of garments before simplifying both levels of detail. The `hollow` byte stores local occlusion; on the head, values below half represent skin and the upper range is for hair and caps. Run `node scripts/people.mjs` to regenerate `pieces.bin`.
+`scripts/street/people_portrait.mjs` builds the head from cross sections in millimetres. `scripts/street/people.mjs` bakes its relief and the folds of garments before simplifying both levels of detail. The `hollow` byte stores local occlusion; on the head, values below half represent skin and the upper range is for hair and caps. Run `node scripts/street/people.mjs` to regenerate `pieces.bin`.
 
 `walker.js` varies the jaw, waist and shoulders before skinning. Hats and glasses are cached shapes in the same mesh; distant people lose glasses and keep a simpler brim. Prints, weave and stitching use the cloth's rest coordinates. Accessory shares, body proportions and the timing of short stops on wide pavements are guesses.
 
-The feet follow a support interval and a return arc. Hip and knee angles follow the ankle target on level ground; the two feet do not sample kerbs separately. `node scripts/people_check.mjs` captures the player standing, walking, running and stopping in third person under `local/people_check/`. The fixed player outfit gets the cyclist's helmet and glasses (`rider: true` also selects these explicitly).
+The feet follow a support interval and a return arc. Hip and knee angles follow the ankle target on level ground; the two feet do not sample kerbs separately. `node scripts/checks/people_check.mjs` captures the player standing, walking, running and stopping in third person under `local/people_check/`. The fixed player outfit gets the cyclist's helmet and glasses (`rider: true` also selects these explicitly).
 
-**Parked cars:** `python3 scripts/parking.py`, then `node scripts/parking_fit.mjs` (needs `npm run dev`): it moves cars off the pavements of the surveyed streets, whose
+**Parked cars:** `python3 scripts/street/parking.py`, then `node scripts/street/parking_fit.mjs` (needs `npm run dev`): it moves cars off the pavements of the surveyed streets, whose
 kerbs are not those of the map, leaves out places with no room, and then draws every car along a kerb up to it, 3 cm off and turned with it, whatever its width. Look at the street from above afterwards. Run both before the lanes when streets or paving change.
 
-**The lanes:** `python3 scripts/roads.py` reads them from OpenStreetMap, then `node scripts/lanes.mjs` (needs `npm run dev`) moves them off kerbs, parked cars and posts,
+**The lanes:** `python3 scripts/street/roads.py` reads them from OpenStreetMap, then `node scripts/street/lanes.mjs` (needs `npm run dev`) moves them off kerbs, parked cars and posts,
 leaves out those with no room, and works out the turns. Run both again when streets, paving or parking change. `?notraffic` starts the game without moving cars.
 
-**Traffic lights:** after `roads.py` and `lanes.mjs` run `python3 scripts/signals_build.py`: it gives the lanes the lights that stand beside them.
+**Traffic lights:** after `roads.py` and `lanes.mjs` run `python3 scripts/city/signals_build.py`: it gives the lanes the lights that stand beside them.
 
 **Who waits for whom:** stretches in `walks.json` that cross lanes get `zones` (`Traffic.meet`). On foot one waits at the kerb until `Traffic.free`; cars stop for who waits or crosses.
 At junctions a car holds its turn (`held`) until its rear has left; before that it looks at lights, the rank of the streets, and the right. Cars that wait for each other in a ring let the first of them go. Who has waited 50 s on foot crosses when no car comes, whatever the light.
 A light less than 7 m behind a junction is left out: those before the junction speak for it.
 
-**Trains:** `python3 scripts/railway.py` works out the ways along the tracks; it stops when OpenStreetMap has changed so that a place in `ROUTES` is no longer on a track. Then `node scripts/timetable.mjs`
+**Trains:** `python3 scripts/street/railway.py` works out the ways along the tracks; it stops when OpenStreetMap has changed so that a place in `ROUTES` is no longer on a track. Then `node scripts/street/timetable.mjs`
 writes the trains of a working day, drives the day through and stops if two trains meet. A new timetable is an edit of its lists `WEST` and `EAST` and of the calls of `own`. The clock of the station starts at the hour it is in Tarragona and runs
 four times as fast (`RATE` in `src/street/timetable.js`); after the last train it is morning again, and who comes at night finds 8 o'clock. The boards in the hall, on the platforms and on the trains read the same list.
 A new vehicle: a shape in `src/street/rolling.js`, its measures in `SIZE`, a train of them in `STOCK`, room for it in `MOST` (`trains.js`).
@@ -63,19 +63,19 @@ number has that height, and between two such nodes people do not ask the ground 
 
 **Driving:** the physics are those of [Jolt](https://github.com/jrouwe/JoltPhysics.js) (MIT, some 900 kB on the way, fetched when the player first walks near a car). Jolt knows only what is near the driven car:
 the ground in tiles of 32 m, the walls of `Blocks`, parked and moving cars, street furniture and trains. All else in the town still goes by `blocks.push`. The numbers of the car are at the head of
-`driving.js` and in `build`: `GRIP`, `SLIDE` (hand brake), `SAG` and `DAMPING` (springs), torque and gears; all cars share them. Weight and power are those of each model, `kg` and `kw` in `fleet.json`: the middle ones of the cars registered in the town. After any change run `node scripts/drive_check.mjs` (seconds, no game needed), then
-`node scripts/drive_game_check.mjs <folder>` (the real game). Steps are always 1/120 s, so that a car drives alike on every screen.
+`driving.js` and in `build`: `GRIP`, `SLIDE` (hand brake), `SAG` and `DAMPING` (springs), torque and gears; all cars share them. Weight and power are those of each model, `kg` and `kw` in `fleet.json`: the middle ones of the cars registered in the town. After any change run `node scripts/checks/drive_check.mjs` (seconds, no game needed), then
+`node scripts/checks/drive_game_check.mjs <folder>` (the real game). Steps are always 1/120 s, so that a car drives alike on every screen.
 
 **Knocks:** a line of `Blocks` with `car` is a parked car, one with `thing` something that may fall. What falls, at what speed and what it costs the car: `FALLS` in `src/furniture.js`, `weight` in `signals.js`; its `fell()` takes it
 out of its row and gives a mesh to throw about. A car of the traffic that is hit harder than `GIVES` leaves its lane for good. A hit car gets a skin of its own (`Cars.raise`), which `Cars.dent` presses in; without a dent, or far away, it goes back
 into the row (`fold`), whole again. What a knock does to the driving says `harm` in `driving.js`: at the nose it costs power, near a wheel it bends it, which pulls to that side, holds less and wobbles. All shares are guessed. Houses, trees, benches, tables and containers give way to nothing. Fallen things lie until the page is loaded again, the last 40 of them.
 
 **Sound of the car:** `src/audio/car.js`. The engine is worked out from the rounds of Jolt (four cylinders, through a filter for the exhaust), so it follows the gears without a jump; road and wind are noise. Skids, knocks, the doors and the turn of the key are
-CC0 recordings, cut by `scripts/sounds.py`, 200 kB, fetched with the physics. A lamp that falls is heard in parts: the blow, then iron and glass when it strikes the road (`landed` in `knocks.js`). `LOUD` is the volume of all of it; when tyres squeal is said by `squeal` in `driving.js`. Sound effects of ElevenLabs are not used: its terms do not allow them to be given away as separate files, which a public repository does.
-`node scripts/car_sound.mjs <file.wav>` drives a round without the game and writes what is heard.
+CC0 recordings, cut by `scripts/street/sounds.py`, 200 kB, fetched with the physics. A lamp that falls is heard in parts: the blow, then iron and glass when it strikes the road (`landed` in `knocks.js`). `LOUD` is the volume of all of it; when tyres squeal is said by `squeal` in `driving.js`. Sound effects of ElevenLabs are not used: its terms do not allow them to be given away as separate files, which a public repository does.
+`node scripts/checks/car_sound.mjs <file.wav>` drives a round without the game and writes what is heard.
 **Sound of the traffic:** `src/audio/traffic.js` gives an engine and tyres to the four nearest cars that move, each a little different, dulled when a house stands between. Their rounds follow from their speed: gears are guessed.
 
-**Check:** `node scripts/play_check.mjs <folder>` gets off the bike, walks, takes a car, drives and gets out.
+**Check:** `node scripts/checks/play_check.mjs <folder>` gets off the bike, walks, takes a car, drives and gets out.
 
 ## Measured and guessed
 - Read: town, model, year, empty weight and power of every car (DGT, 31-12-2025, CC BY 4.0). Measures of the models are from memory; the wheelbase was compared
@@ -87,7 +87,7 @@ CC0 recordings, cut by `scripts/sounds.py`, 200 kB, fetched with the physics. A 
   summer; right to some ten points at best. Only shares were kept, no pictures. Nobody below 15 years is made.
 - People, guessed: tones of skin and hair, shares of colours, heights, how age changes clothes, how many are about (`PER` in `crowd.js`).
 - Traffic, read (OpenStreetMap): lanes, directions, lights, give way, forbidden turns. Guessed: speeds where none is given, which lights change together, how many cars are about (`PER` in `traffic.js`).
-- Traffic lights, read off the panoramas of the ICGC: places, heights, kinds (`scripts/signals_find.py`, then `signals_detect.py`, which sees many more and also looked where the map has no light; `signals_place.py`, `signals_views.py`, a review by eye, `signals_build.py`; the last needs what the others leave in `local/signals/`).
+- Traffic lights, read off the panoramas of the ICGC: places, heights, kinds (`scripts/city/signals_find.py`, then `signals_detect.py`, which sees many more and also looked where the map has no light; `signals_place.py`, `signals_views.py`, a review by eye, `signals_build.py`; the last needs what the others leave in `local/signals/`).
   Where they look was read from four sides each (`signals_sides.py`). By rule: the sides of the heads, and those over the road. One place is guessed (`guess`). Rounds of 90 s are those of three junctions of Carrer Torres Jordi (mobility plan of the town, 2012); how they are shared out is guessed.
 - Guessed: how many seats are taken (`CHAIRS`, `BENCHES`), how often people stop to talk (`TALK`).
 - The last plate of every year is from memory.
@@ -96,7 +96,7 @@ CC0 recordings, cut by `scripts/sounds.py`, 200 kB, fetched with the physics. A 
 - The coal train is of the past: coal went by rail to the power station of Andorra (Teruel) until June 2019. It is kept as a memory of the port.
 - Station, read: plan (OpenStreetMap), roofs (orthophoto of the ICGC), street front (panoramas of the ICGC), platforms 68 cm over the rails (trenscat.com). Guessed: heights of the roofs, most of the inside of the hall, depth and tiles of the way under the tracks.
 
-**The people of the street now have real bodies:** `docs/humans.md`. `wardrobe.json` and `someone()` still say who is met and in what; the pieces of `scripts/people.mjs` are only used by `people.html`.
+**The people of the street now have real bodies:** `docs/humans.md`. `wardrobe.json` and `someone()` still say who is met and in what; the pieces of `scripts/street/people.mjs` are only used by `people.html`.
 
 ## Open
 - Trains: nobody gets on or off, one cannot ride along. The lifts of the station do not go. Intercity trains of long distance are missing: which of them still call here was not clear.

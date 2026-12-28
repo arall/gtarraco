@@ -4,7 +4,7 @@
 - [Tarraco Arena Plaça](https://ca.wikipedia.org/wiki/Tarraco_Arena_Pla%C3%A7a), Catalan Wikipedia contributors, CC BY-SA 4.0. 95 m across, 48 sides, three levels, local white masonry, red brick piers and round arches.
 - PNOA LiDAR surface and terrain, IGN/CNIG, CC BY 4.0. Radial median heights from data/mdsn_e025.bin at 0/10/16/21/26/32/40/45 m: 34.7/33/31.6/29/25.1/22.6/19/15.7 m above terrain. Approximate central datum 19 m from ground.bin.
 
-- `public/city/ground.bin` sampled via `scripts/views.py`, World(real=True): 17.77 m on the NW axis at radius 59 m; 15.53–20.02 m at the other gate axes at radius 48 m. Each leaf pair uses the local street level for the lower panels and pulls.
+- `public/city/ground.bin` sampled via `scripts/panos/views.py`, World(real=True): 17.77 m on the NW axis at radius 59 m; 15.53–20.02 m at the other gate axes at radius 48 m. Each leaf pair uses the local street level for the lower panels and pulls.
 
 ICGC 3D Carrers, Tarragona 251010, CC BY-NC-ND 4.0, private reference only. Single views rectified onto the NW entrance plane and the tangents of the ring (40 pixels/metre, approximate because of projection and relief):
 

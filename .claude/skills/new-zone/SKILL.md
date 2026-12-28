@@ -9,7 +9,7 @@ The result is a zone whose houses have plates and are listed in batches, ready f
 Read "A new zone" in `AGENTS.md` and all of `docs/data.md` first: they hold the method and the terms of the photographs. This skill gives the order.
 
 ## 1. Choose and claim
-1. Pull. Look at `mapa.html` in the running game, or run `python3 scripts/street_map.py`, for streets not begun.
+1. Pull. Look at `mapa.html` in the running game, or run `python3 scripts/houses/street_map.py`, for streets not begun.
 2. Look for the street in `local/zones.json`, in the open issues and in the open pull requests, so that it is not done twice.
 3. Propose one zone to the person and let them confirm it. Small is better: one street or block, about 15 to 40 walls.
 4. The claim is an issue that names the street. Offer to open it; publish it only when the person agrees.
@@ -21,12 +21,12 @@ These are public servers: one run at a time, only the streets of the zone, and l
 
 ## 3. Make the houses
 1. Add the polygon to `local/zones.json` under a new name, in game metres. Leave the other polygons as they are: walls are named after them.
-2. `python3 scripts/parcels.py`, then look for walls that are missing or doubled.
-3. `python3 scripts/unseen_walls.py`. Fronts it lists go into `street` in `local/plan_fixes.json`, then run `parcels.py` again.
-4. Look at the diff of `local/city.json`: only the new zone may have changed. Never run `scripts/split_blocks.py`; it would rename every wall outside the zones.
+2. `python3 scripts/houses/parcels.py`, then look for walls that are missing or doubled.
+3. `python3 scripts/houses/unseen_walls.py`. Fronts it lists go into `street` in `local/plan_fixes.json`, then run `parcels.py` again.
+4. Look at the diff of `local/city.json`: only the new zone may have changed. Never run `scripts/houses/split_blocks.py`; it would rename every wall outside the zones.
 
 ## 4. Make the plates
-`python3 scripts/house_plates.py <zone>`. It is slow, so run it in the background. Then open a few `local/plates/<wall>_clean.jpg`:
+`python3 scripts/houses/house_plates.py <zone>`. It is slow, so run it in the background. Then open a few `local/plates/<wall>_clean.jpg`:
 the wall must be the right house, square on, with its foot at 0 on the ruler.
 
 ## 5. Share out

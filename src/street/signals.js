@@ -31,7 +31,7 @@ const hood = (r, x, y, z, c) => paint(new THREE.CylinderGeometry(r, r, r * 1.5, 
 const man = () => mergeGeometries([new THREE.CircleGeometry(0.1, 10).translate(0, 0.38, 0), new THREE.PlaneGeometry(0.2, 0.38).translate(0, 0.08, 0), new THREE.PlaneGeometry(0.07, 0.36).translate(-0.16, 0.08, 0), new THREE.PlaneGeometry(0.07, 0.36).translate(0.16, 0.08, 0),
   new THREE.PlaneGeometry(0.085, 0.4).translate(-0.057, -0.3, 0), new THREE.PlaneGeometry(0.085, 0.4).translate(0.057, -0.3, 0)]);
 
-/** The traffic lights of public/city/signals.json (scripts/signals_build.py). All follow the clock that the cars obey. */
+/** The traffic lights of public/city/signals.json (scripts/city/signals_build.py). All follow the clock that the cars obey. */
 export class Signals {
   constructor({ posts }, ground, blocks) {
     this.group = new THREE.Group(); this.tiles = []; this.time = 0; this.said = -1;

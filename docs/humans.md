@@ -2,12 +2,12 @@
 
 | file | what it holds |
 |---|---|
-| `scripts/humans.json`, `scripts/humans.py` | people with a name and the player: body, face, skin, clothes; bakes `public/people/humans/<name>.glb` and its pictures |
-| `scripts/folk.json`, `scripts/folk.py`, `scripts/folk_pack.mjs` | the crowd: 18 heads, hair, hats, tops, lows, shoes, bags and glasses that all go together; bakes `public/people/folk/` |
-| `scripts/human_body.py` | shape from the targets of MakeHuman, clothes that fit, bones, weights |
+| `scripts/street/humans.json`, `scripts/street/humans.py` | people with a name and the player: body, face, skin, clothes; bakes `public/people/humans/<name>.glb` and its pictures |
+| `scripts/street/folk.json`, `scripts/street/folk.py`, `scripts/street/folk_pack.mjs` | the crowd: 18 heads, hair, hats, tops, lows, shoes, bags and glasses that all go together; bakes `public/people/folk/` |
+| `scripts/street/human_body.py` | shape from the targets of MakeHuman, clothes that fit, bones, weights |
 | `src/street/human.js` | `Human`: walks, sits, talks, rides the bike, moves its face |
 | `src/street/folk.js` | `Person`, with the calls of the old `Walker`; draws the whole crowd at once |
-| `scripts/lips.py` | when every letter of a scene is heard, for the lips |
+| `scripts/street/lips.py` | when every letter of a scene is heard, for the lips |
 
 `humans.html?who=boada,player,passer&v=1.3` shows those with a name alone (`src/street/humans_view.js` lists what can be asked).
 
@@ -18,7 +18,7 @@ four versions of every piece, up to 4.5, 13 and 32 m and beyond. What does grow 
 Check with `?wardrobe=4`, which loads everything four times over. Measured on the Rambla Nova with 48 people, 1600 x 900, a Mac: one draw instead of 48, some 40,000 triangles instead of 250,000, and no slower with four times the wardrobe.
 
 ## A new garment
-A line in `scripts/folk.json` (`slot`, `as`: the word `wardrobe.json` uses, `from`: folder of a pack), then `python3 scripts/folk.py && node scripts/folk_pack.mjs`.
+A line in `scripts/street/folk.json` (`slot`, `as`: the word `wardrobe.json` uses, `from`: folder of a pack), then `python3 scripts/street/folk.py && node scripts/street/folk_pack.mjs`.
 Tops bring the bare skin of arms, lows that of legs, so any top goes with any low. Pictures are made grey; `wardrobe.json` has the colours and how often each thing is worn.
 
 ## The data

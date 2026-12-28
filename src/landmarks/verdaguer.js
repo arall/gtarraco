@@ -3,7 +3,7 @@ import { Front, Letters, Yard, skin } from '../fronts/core.js';
 
 /**
  * What stands on Plaça Verdaguer: the monument, the low walls of the grass and the playground with its toys, the flower kiosk, awnings and umbrellas of the
- * terraces, two cabinets and the tall light mast. Its paving, trees, lamps, benches and tables are scripts/verdaguer_ground.py, on the same axis:
+ * terraces, two cabinets and the tall light mast. Its paving, trees, lamps, benches and tables are scripts/ground/verdaguer_ground.py, on the same axis:
  * metres down Carrer d'August (s) and to its right hand (t).
  * Measured: feet (orthophoto, 0.3 m), heights (LiDAR). Read off photographs of 2018 to 2021: shapes and colours. Guessed: the cabinets and the mast (1 m).
  * The monument itself is verdaguer_statue.js, placed by monuments.js.

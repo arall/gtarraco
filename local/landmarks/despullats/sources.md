@@ -1,5 +1,5 @@
 # Sources: Els Despullats (monument to the heroes of 1811, Julio Antonio)
-- ICGC "3D Carrers" panoramas, CC BY-NC-ND 4.0: 1886 1888 1889 1899 1910 1914 1917 1920 (numbers of `scripts/views.py`): place, stone, bed, paving, top of the head.
+- ICGC "3D Carrers" panoramas, CC BY-NC-ND 4.0: 1886 1888 1889 1899 1910 1914 1917 1920 (numbers of `scripts/panos/views.py`): place, stone, bed, paving, top of the head.
 - ICGC orthophoto; OpenStreetMap way 177663380 (ODbL).
 - Wikimedia Commons (`https://commons.wikimedia.org/wiki/File:<name>`), used for the joints of the figures:
   - Monument als Herois, Tarragona-1.JPG, -2, -3, -4: Deosringas, CC BY-SA 3.0

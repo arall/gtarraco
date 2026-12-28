@@ -14,7 +14,7 @@ Wikimedia Commons, only read:
 
 ## Measured
 - Heights of the seats, sand, terrace, walls and wooden steps: LiDAR (`points.npz`, made by `lidar.py`). Arches and doorways: panorama 2219 laid on the plane of the wall. Sedassos: panoramas 2909, 2913, 2916. Red wall of Carrer dels Ferrers: 2929, 2935, 2942.
-- Fences, kerb, low wall and garden: panoramas 2205, 2207, 2209, 2214, 2216, 2219, 2222, 2284 and the orthophoto. Street levels: `scripts/street_levels.py`, `local/reviews/nau_ground.txt`.
+- Fences, kerb, low wall and garden: panoramas 2205, 2207, 2209, 2214, 2216, 2219, 2222, 2284 and the orthophoto. Street levels: `scripts/ground/street_levels.py`, `local/reviews/nau_ground.txt`.
 
 ## Guessed
 - Depth of the vaults, single stones and shrubs, the narrow steps from the square down to the terrace, what lies in the yards behind the red wall. Of the graffiti only a few words are kept, by place and kind.

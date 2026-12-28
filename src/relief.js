@@ -39,7 +39,7 @@ export const restOn = (t, foot) => foot + t.h1 - (t.style === 'eaves_wood' ? Mat
 const empty = (shape) => Object.fromEntries(Object.keys(shape).map((k) => [k, []]));
 
 /**
- * House fronts built by rule from what scripts/relief.py read in the photographs: where the openings are, the paint,
+ * House fronts built by rule from what scripts/houses/relief.py read in the photographs: where the openings are, the paint,
  * the blinds and the awnings. Everything the eye rests on is made here. Full detail near the rider, plain fronts beyond.
  */
 export class Relief {

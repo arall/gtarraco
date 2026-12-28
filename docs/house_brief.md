@@ -9,11 +9,11 @@ Your houses are the list of your batch in `local/batches.json`. Read `docs/house
 - `colour_at.py` is only as good as the reference box: pick real white paint or grey stone in the same light. If a result is implausible
   (a channel near 255, strong yellow or blue), choose another reference or judge by eye. Painted stucco is usually pale and little saturated.
 - A plate may show a neighbour's wall in front, or be nearly all grey: then use the other views and the house's other walls.
-- Heights and `out` first: solve one sharp corner a storey in two or three plates (`scripts/true_at.py <wall> v0:x,h v1:x,h v2:x,h`) before you
+- Heights and `out` first: solve one sharp corner a storey in two or three plates (`scripts/houses/true_at.py <wall> v0:x,h v1:x,h v2:x,h`) before you
   write any number. Then look through the approved neighbours in `local/fronts/` for how things are described best.
-- The local check is `node scripts/house_check.mjs <house> [more houses]` (give several at once: starting the game is the slow part; it may wait for its turn).
+- The local check is `node scripts/houses/house_check.mjs <house> [more houses]` (give several at once: starting the game is the slow part; it may wait for its turn).
   The pictures are written to `local/checks/`, which is not shared.
-  It also prints gaps in your specs. Look at the picture, correct, and look again. `scripts/front_shot.mjs <wall>` shows one wall alone.
+  It also prints gaps in your specs. Look at the picture, correct, and look again. `scripts/houses/front_shot.mjs <wall>` shows one wall alone.
 - Edit only `local/fronts/<your walls>.json` and `local/houses/<your houses>.json`. No changes in `src/`, `scripts/`, the plan or the plates:
   report what is missing there. The dev server runs on port 5199; do not start or stop it. Delete nothing that is not yours, and leave git to whoever gave you the work.
 - Others work on the same machine: no heavy jobs of your own.
@@ -21,9 +21,9 @@ Your houses are the list of your batch in `local/batches.json`. Read `docs/house
   shared with other sessions and projects, and nothing loose in it may be overwritten. Not in `local/fronts` either.
 
 What reviewers sent back most often (24 Dec 2026, 45 of 60 houses). Go through this list before you report:
-- Seen only in the whole game: a bare wall of a body before the doors, pavement running up into a porch. Draw the free views of `docs/houses.md`, "Checking", and run `scripts/hidden_doors.py`.
+- Seen only in the whole game: a bare wall of a body before the doors, pavement running up into a porch. Draw the free views of `docs/houses.md`, "Checking", and run `scripts/houses/hidden_doors.py`.
 - Tints: pinks turned lilac, creams yellow, renders and stone too orange, greys and browns too dark. After the first check solve every large
-  colour with `scripts/tint_from_check.py` on patches of the same part in photograph and game; do not judge by eye.
+  colour with `scripts/houses/tint_from_check.py` on patches of the same part in photograph and game; do not judge by eye.
 - Stone: rough rubble is `rubble`, not squared blocks; no toothed or golden frames and corner stones where the real stone is smooth or flush.
 - Lines: when you level a cornice, level the rows below it too. Strings and cornices meet at the corner between two walls of a house.
 - Lettering about half the real size: measure the height and length of the words.

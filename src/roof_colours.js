@@ -1,5 +1,5 @@
 /**
- * Colours and kinds of roofs as numbers read from the orthophoto (local/roof_colours.json, made by scripts/roof_colours.py, which tells its form).
+ * Colours and kinds of roofs as numbers read from the orthophoto (local/roof_colours.json, made by scripts/houses/roof_colours.py, which tells its form).
  * Without them, or where nothing could be seen, roofs keep the rules of roofs.js and terraces.js.
  */
 const HAZE = [0.018, 0.022, 0.034], KEEP = 0.9;

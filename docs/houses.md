@@ -4,7 +4,7 @@ One agent describes a whole house: every wall on a street, and its roof. Another
 or sends it back. The words for fronts are in `docs/fronts.md`; this is the way of working.
 
 ## What there is
-- `local/zones.json`: the zones being worked on. Inside them `scripts/parcels.py` replaces the old pieces by one piece a house.
+- `local/zones.json`: the zones being worked on. Inside them `scripts/houses/parcels.py` replaces the old pieces by one piece a house.
 - When a survey fence covers a photographed entrance, `open_fronts` in `local/plan_fixes.json` identifies the fence by its original `ends` and the parcel by ID. Set `edge` and optionally `last_edge` to the inclusive run of facade edges. Check the surviving fence ends and the thresholds from both sides after regenerating the plan.
 - `extend_to` adds surveyed points for a recessed entrance or a gate beyond those edges. `modelled_fences` lists the endpoints of a complete fence replaced by the parcel's own geometry.
 - `local/plates/houses.json`: `{house: {zone, year, use, at, walls: [{wall, len, high, views, depth, clean}]}}`.
@@ -14,7 +14,7 @@ or sends it back. The words for fronts are in `docs/fronts.md`; this is the way 
 - `local/plates/<wall>_v0.jpg` to `_v3.jpg`: single panoramas. Read details here. `<wall>.jpg` has all of them and the Catastro photograph.
 - Walls without views (`views: 0`): describe them plainly, after the rest of the house, and say so in the note.
 
-Before describing a zone run `python3 scripts/unseen_walls.py`: it lists walls that can be seen from a street but are not counted as fronts.
+Before describing a zone run `python3 scripts/houses/unseen_walls.py`: it lists walls that can be seen from a street but are not counted as fronts.
 
 ## Describing
 1. Look at all the walls of the house first; decide storeys, heights, materials and colours once, for the whole house.
@@ -24,13 +24,13 @@ Before describing a zone run `python3 scripts/unseen_walls.py`: it lists walls t
 3. Specs that begin with "CARRIED OVER" were written for the old pieces: keep what is right, but check positions, ends and missing parts.
 4. Write `local/houses/<house>.json`: `{"roof": "tiled" or "flat", "note": "..."}`. A house whose parts differ in height gets `bodies` too, see below.
 5. Things that stand out (balconies, cornices, eaves, jutting storeys) look larger, higher and further from the middle on a plate than they are:
-   at 18 m up, seen from 10 m away, a cornice 0.8 m out is read almost 2 m too high. `python3 scripts/true_at.py <wall>_v0 x,h,out ...` gives the true place;
-   to find `out` read one sharp corner in three views: `python3 scripts/true_at.py <wall> v0:x,h v1:x,h v2:x,h`. Do this before reading heights. Authors and reviewers both use it, and `_clean` is not for measuring such parts.
+   at 18 m up, seen from 10 m away, a cornice 0.8 m out is read almost 2 m too high. `python3 scripts/houses/true_at.py <wall>_v0 x,h,out ...` gives the true place;
+   to find `out` read one sharp corner in three views: `python3 scripts/houses/true_at.py <wall> v0:x,h v1:x,h v2:x,h`. Do this before reading heights. Authors and reviewers both use it, and `_clean` is not for measuring such parts.
 6. Never invent lettering: what cannot be read is left out, graffiti without text are drawn as loops. Render rarely needs more than `wear` 0.25.
-7. Colours are measured, not guessed: `python3 scripts/colour_at.py local/plates/<wall>_v0.jpg x0,h0,x1,h1 white=x0,h0,x1,h1`
+7. Colours are measured, not guessed: `python3 scripts/houses/colour_at.py local/plates/<wall>_v0.jpg x0,h0,x1,h1 white=x0,h0,x1,h1`
    takes the cast of shade away by something of known colour in the same light. Use single views, not the clean plate.
 
-   When a tint looks wrong in the game although it was measured, `scripts/tint_from_check.py` corrects it from the check picture
+   When a tint looks wrong in the game although it was measured, `scripts/houses/tint_from_check.py` corrects it from the check picture
    (the same patch in photograph and game, both in sun or both in shade).
 
 ## Bodies: a house of several heights
@@ -47,8 +47,8 @@ a low wing or a yard needs them, in `local/houses/<house>.json`:
 - Let bodies meet the front where its sections change; else a strip of blank wall shows over the lower section, or sky behind the higher one.
 - Blank walls are made by the game: those of a body in the colour of the front it is measured from (`wall`), the bare sides of a house in that of its
   widest front, a little paler. Where a photograph shows another colour, give `"side": [r, g, b]`, for the whole house or in one of its `bodies`. Windows in set-back storeys cannot be described.
-- Read the plan from the orthophoto (`ortho` in `scripts/ground_views.py`), heights of what no street sees from `data/mdsn_e025.bin`
-  (as in `scripts/parcels.py`); it is smeared by 2 or 3 m at edges, so trust the fronts where they exist. Say in the `note` what comes from it.
+- Read the plan from the orthophoto (`ortho` in `scripts/panos/ground_views.py`), heights of what no street sees from `data/mdsn_e025.bin`
+  (as in `scripts/houses/parcels.py`); it is smeared by 2 or 3 m at edges, so trust the fronts where they exist. Say in the `note` what comes from it.
 
 Where a front has a cornice `eaves_wood` or `eaves_tile` at its top, the tiled roof goes on from it and has no underside there.
 A step of less than 0.8 m between two described walls needs no description: it takes the height and colours of the lower one.
@@ -65,21 +65,21 @@ A step of less than 0.8 m between two described walls needs no description: it t
 
 ## Checking
 
-For a local preview without street actors, use `?plaza&maponly&at=c3736606CF5533F&r=100` on the development server, or `MAP_ONLY=1 AT=c3736606CF5533F RADIUS=100 node scripts/shots.mjs jobs.json out`. Parked cars, pedestrians, moving traffic and trains are omitted. Check collisions and distant views in the full game before approval.
+For a local preview without street actors, use `?plaza&maponly&at=c3736606CF5533F&r=100` on the development server, or `MAP_ONLY=1 AT=c3736606CF5533F RADIUS=100 node scripts/houses/shots.mjs jobs.json out`. Parked cars, pedestrians, moving traffic and trains are omitted. Check collisions and distant views in the full game before approval.
 
 If an old block still covers a measured entrance after parcel replacement, `cuts` in `local/plan_fixes.json` maps the old block ID to a list of polygons in game metres. `parcels.py` subtracts these from the remaining block before matching its old edges. Check the surviving walls and the entrance from street level.
 
 Parcels of 12 m² or less are skipped unless explicitly included. Small parcels in `extra` follow the custom houses. For later repairs, add cadastral IDs to the end of `append` in `local/plan_fixes.json` to preserve existing indices. Check the photographs before restoring a narrow strip: it can carry the doorway between two neighbours.
 `append` also accepts IDs from `own` for measured additions absent from the cadastre. Keep the existing order and put new IDs last.
-`node scripts/house_check.mjs <house>` writes `local/checks/<house>.jpg`: photograph left, game right, from the same spot
-with the same lens: the three longest walls and one of every other side. Look at short walls with `scripts/front_shot.mjs <wall>`.
+`node scripts/houses/house_check.mjs <house>` writes `local/checks/<house>.jpg`: photograph left, game right, from the same spot
+with the same lens: the three longest walls and one of every other side. Look at short walls with `scripts/houses/front_shot.mjs <wall>`.
 Trees, street furniture and moving actors are hidden during the comparison so the rider cannot obscure the facade.
 Each comparison waits up to 90 seconds for the selected wall's detailed front and its fade. If it never loads, the comparison fails.
-Use `python3 scripts/house_views.py --plan HOUSE ...` to list the required originals before rendering. Selection is independent of the disk cache. `--fetch HOUSE ...` downloads only the missing ones to `local/full/`; `--street HOUSE ...` prints the free views asked for below as jobs for `scripts/shots.mjs`. The checker archives previous comparisons under `local/checks/.previous-*`, publishes each complete JPEG atomically and returns an error on missing originals or absent sight lines. A house without a panorama cannot pass the comparison. A review needs a comparison and the street views newer than the house and every front.
+Use `python3 scripts/houses/house_views.py --plan HOUSE ...` to list the required originals before rendering. Selection is independent of the disk cache. `--fetch HOUSE ...` downloads only the missing ones to `local/full/`; `--street HOUSE ...` prints the free views asked for below as jobs for `scripts/houses/shots.mjs`. The checker archives previous comparisons under `local/checks/.previous-*`, publishes each complete JPEG atomically and returns an error on missing originals or absent sight lines. A house without a panorama cannot pass the comparison. A review needs a comparison and the street views newer than the house and every front.
 
 **Then in the whole game.** A picture of a wall alone shows neither the `bodies` of the house nor the pavement, and faults between them were approved that way. For every wall on a
-street draw a free view from the pavement, 4 to 8 m before the ground floor where space allows, and one aslant along it (`view:` in `scripts/shots.mjs`). In narrow streets `--street` brings the camera closer using the opposite footprint. Check the framing and add close views wherever balconies or corners hide the wall. Ask of every door and shop: is the real leaf there
-or a flat sheet of wall? Does pavement, step or floor stick through? Does anything stand out that the photograph does not have? `python3 scripts/hidden_doors.py <house>` finds bodies that
+street draw a free view from the pavement, 4 to 8 m before the ground floor where space allows, and one aslant along it (`view:` in `scripts/houses/shots.mjs`). In narrow streets `--street` brings the camera closer using the opposite footprint. Check the framing and add close views wherever balconies or corners hide the wall. Ask of every door and shop: is the real leaf there
+or a flat sheet of wall? Does pavement, step or floor stick through? Does anything stand out that the photograph does not have? `python3 scripts/houses/hidden_doors.py <house>` finds bodies that
 cover openings; a body that reaches the outline takes its corners from `local/city.json` to the centimetre. No shape is faked by piling up things made for something else (flags, posters): report the missing word.
 A `bar` may stand for a solid straight piece that is really there, in its true place and size, such as the low panel of a door; it may not pose as something else.
 The reviewer looks at these views too: a house is not approved from pictures of its walls alone.

@@ -5,7 +5,7 @@ import { makeVerdaguer } from './verdaguer.js';
 
 /**
  * What stands on the Plaça de la Font: the steps of the town hall with their lamps and planters, the wall and gate of the alley beside it, the ways down to
- * the car park with their lift, the awnings of the terraces, lamps, benches and posts. Its paving is scripts/font_ground.py.
+ * the car park with their lift, the awnings of the terraces, lamps, benches and posts. Its paving is scripts/ground/font_ground.py.
  * Metres along the square from the town hall (s) and to its right hand (t), or along the front of the town hall (s) and out of it (t); heights over the sea.
  * Measured: levels of steps, ramps and roofs (LiDAR), edges and feet (panoramas, 0.1 to 0.3 m), awnings (orthophoto, 0.3 m).
  * Guessed: the ornament of the great lamps, benches beyond s 70 (0.5 m), what lies under the lintels of the ramps, the south end of the steps.

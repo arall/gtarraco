@@ -199,5 +199,5 @@ A part leaves nothing out silently: an unknown style falls back to the plainest 
 Budget for the fine version: about 25,000 triangles for a house 10 m wide and 20 m high; round only what the eye sees as round.
 Everything must be deterministic: use `f.dice(...)`, never Math.random.
 
-See one front: `node scripts/front_shot.mjs <wall>` writes `local/fronts/<wall>.png`: ours on the left (straight on), the photograph
+See one front: `node scripts/houses/front_shot.mjs <wall>` writes `local/fronts/<wall>.png`: ours on the left (straight on), the photograph
 beside it, and ours aslant from the pavement on the right. The dev server is already running on port 5199; do not start or stop it.

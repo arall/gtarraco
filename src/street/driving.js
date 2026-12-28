@@ -1,7 +1,7 @@
 /**
  * How the driven car moves. Jolt (github.com/jrouwe/JoltPhysics.js) works out springs, tyres, gears and knocks; here is what the car is like, how it is
  * steered, and the small piece of town round it that Jolt gets to know: the ground in tiles, the walls of `Blocks`, the cars and trains that pass.
- * No three.js and no loading in this file, so that scripts/drive_check.mjs can drive it in node. The game loads it with src/street/jolt.js.
+ * No three.js and no loading in this file, so that scripts/checks/drive_check.mjs can drive it in node. The game loads it with src/street/jolt.js.
  */
 const TICK = 1 / 120;                                            // seconds; always the same, so that a car drives alike on every screen
 const GROUND = 0, THING = 1, CAR = 2, WHEEL = 3, LOOSE = 4, HELD = 5;   // layers: wheels feel only the ground; held is what a hard enough knock sets loose

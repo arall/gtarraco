@@ -8,7 +8,7 @@ import { MAKERS } from './cathedral_parts.js';
 
 /**
  * The cathedral with the great steps before it. `levelSteps` comes before the paving is made, `makeCathedral` after everything that stands on the ground.
- * The statues are baked by `scripts/cathedral_figures.mjs`. Sources and measuring tools: local/landmarks/cathedral.
+ * The statues are baked by `scripts/landmarks/cathedral_figures.mjs`. Sources and measuring tools: local/landmarks/cathedral.
  */
 
 // ---------------------------------------------------------------- the steps

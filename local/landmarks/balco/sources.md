@@ -1,10 +1,10 @@
 # Balcó del Mediterrani, Roger de Llúria, Passeig de les Palmeres: sources
 
 - LiDAR v3 of the ICGC (2021-23), tiles 353552 and 353553, CC BY 4.0: levels, edge, cliff, palms, ledges of the monument (`lidar.py`, `points.npz`)
-- Orthophoto of the ICGC, 5 cm (`scripts/ground_views.py`): paving, beds, lamps, benches. It leans up to 3 m over the cliff: edges are from the laser.
+- Orthophoto of the ICGC, 5 cm (`scripts/panos/ground_views.py`): paving, beds, lamps, benches. It leans up to 3 m over the cliff: edges are from the laser.
 - ICGC panoramas 993, 997, 980, 983, 512, 514, 1546, 1548, 1549, 1552 (CC BY-NC-ND 4.0): the railing, walls
 - For the shore the same LiDAR as rasters of one metre (`lidar_wide.py`, `raster_wide.npz`), from the gardens to the marina; the orthophoto at 5 to 125 cm for walls, masts, roofs, jetties, sheds and the garden with the pool
-- ICGC panoramas 1011, 1540, 1546, 1550, 1552, 1553, 1559, 1560, 1564 (CC BY-NC-ND 4.0): steps to the roundabout, walls and hedge under the hotel, its porch, stairs to the gardens (`scripts/palmeres.py`)
+- ICGC panoramas 1011, 1540, 1546, 1550, 1552, 1553, 1559, 1560, 1564 (CC BY-NC-ND 4.0): steps to the roundabout, walls and hedge under the hotel, its porch, stairs to the gardens (`scripts/landmarks/palmeres.py`)
 - OpenStreetMap (ODbL): places of palms, lamps, telescopes, taps
 - Photographs of Wikimedia Commons, only looked at, kept in `photos/`:
 

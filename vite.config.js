@@ -7,7 +7,7 @@ const notes = {
   name: 'notes',
   configureServer(server) {
     // The map of what is done (mapa.html) is worked out afresh whenever it is asked for: about two seconds.
-    server.middlewares.use('/local/street_map.json', (_, __, next) => { execFile('python3', ['scripts/street_map.py'], () => next()); });
+    server.middlewares.use('/local/street_map.json', (_, __, next) => { execFile('python3', ['scripts/houses/street_map.py'], () => next()); });
     server.middlewares.use('/notes', (req, res) => {
       if (req.method !== 'POST') { res.statusCode = 405; res.end(); return; }
       const parts = [];

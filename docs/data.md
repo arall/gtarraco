@@ -35,24 +35,24 @@ Google (3D tiles, Street View) and Bing are not used on purpose: their terms do 
 ```sh
 pip install -r requirements.txt
 git config core.hooksPath .githooks          # the check before every commit; npm install sets it too
-python3 scripts/catastro.py                  # outlines, for a new zone
-python3 scripts/fetch_panos.py               # small panoramas of the centre, about 2.7 GB
-python3 scripts/masks.py <x> <z> <radius>    # sky, trees and cars in them, round a place in the game
-python3 scripts/house_plates.py <zone>       # full panoramas and plates of a zone of local/zones.json
-python3 scripts/house_photos.py              # photographs of the Catastro, optional: one request a house, slow on purpose
+python3 scripts/city/catastro.py                  # outlines, for a new zone
+python3 scripts/panos/fetch_panos.py               # small panoramas of the centre, about 2.7 GB
+python3 scripts/panos/masks.py <x> <z> <radius>    # sky, trees and cars in them, round a place in the game
+python3 scripts/houses/house_plates.py <zone>       # full panoramas and plates of a zone of local/zones.json
+python3 scripts/houses/house_photos.py              # photographs of the Catastro, optional: one request a house, slow on purpose
 ```
 Fetch only the streets you work on, one run at a time, and leave the pauses in the scripts as they are: these are public servers.
 Each script begins with what it does. The ICGC offers its viewer for looking freely; it has not said that it minds or welcomes scripts. If it asks you to stop, stop.
 
 Call scripts from the root of the project. The order for a zone: `parcels.py`, `house_plates.py`, then describe, then `bundle_fronts.py` (part of `npm run dev`).
 
-For rule-based fronts, `python3 scripts/relief.py <x> <z> <radius> detect` caches both detections per wall in
+For rule-based fronts, `python3 scripts/houses/relief.py <x> <z> <radius> detect` caches both detections per wall in
 `local/relief/turn-<radians>/`, keyed by `views.TURN`. Older unmarked files are left untouched and ignored.
 After a turn change, run `detect` over the full intended area before `ready`. The latter uses only complete pairs
 for the current turn and replaces the whole relief index and sheets, even for a small area. Use `detect` alone for samples.
 
 ## Before you share
-`python3 scripts/check_open.py --all` looks at every file git would take: pictures outside the few allowed ones, archives, raw data, keys. It runs before each commit and in every pull request.
+`python3 scripts/checks/check_open.py --all` looks at every file git would take: pictures outside the few allowed ones, archives, raw data, keys. It runs before each commit and in every pull request.
 A new open picture must be added to `PICTURES` there, with its source and licence in the table above.
 
 ## Making the base of the town again

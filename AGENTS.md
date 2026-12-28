@@ -8,10 +8,10 @@ default), Spanish and English: add every text to `src/i18n.js`, or `src/jokes.js
 
 ## Rules
 1. **No photograph enters this repository**, nor anything that shows one: plates, panoramas, facades, checks beside a photograph. They stay on your own disk in
-   `local/`, which git leaves out. `scripts/check_open.py` looks before every commit and in GitHub Actions; do not go round it. How to get them: `docs/data.md`.
+   `local/`, which git leaves out. `scripts/checks/check_open.py` looks before every commit and in GitHub Actions; do not go round it. How to get them: `docs/data.md`.
 2. **Photographs are read, never pasted.** Fronts are geometry and procedural materials. A few old buildings of note still wear a photo; do not add more.
 3. **What the photographs show counts.** Do not make up what can be seen; say in the `note` what was guessed.
-4. **Do not rerun `scripts/split_blocks.py`.** Everything outside the zones is named by its place in the list it writes.
+4. **Do not rerun `scripts/houses/split_blocks.py`.** Everything outside the zones is named by its place in the list it writes.
 5. **Out of scope for now:** better light, hands and bike. Walking, cars and people are being built: `docs/street_life.md`.
 6. **No Google or Bing imagery as a source.** Their terms forbid making content from it. People may compare by eye (key `G`) and leave notes
    (key `N`, `local/notes/`); what a note says is then read and measured in our own photographs.
@@ -35,23 +35,30 @@ default), Spanish and English: add every text to `src/i18n.js`, or `src/jokes.js
 | `src/facades.js` | the oldest system, photographs on walls; also loads the data of `local/` |
 | `src/paving.js` | real paving of the surveyed stretches; `src/ground.js` is the terrain elsewhere |
 | `src/street/`, `public/cars/`, `public/people/` | the player on foot, cars, people, and how often each is seen: `docs/street_life.md` |
-| `src/street/human.js`, `src/street/folk.js`, `scripts/humans.py`, `scripts/folk.py`, `public/people/humans/`, `public/people/folk/` | people with real bodies: those with a name and the player; the crowd in one draw: `docs/humans.md` |
-| `src/play/`, `public/missions/`, `public/characters/`, `scripts/voices.py` | missions, characters with a name, shops, money, health, work, police, home, menu, saved games, insides: `docs/missions.md` |
-| `src/railway.js`, `src/catenary.js`, `src/landmarks/station.js`, `src/street/trains.js`, `rolling.js`, `timetable.js`, `scripts/railway.py`, `scripts/timetable.mjs` | tracks, bridges, masts and wires, the station, the trains, their shapes, their timetable: `docs/street_life.md` |
+| `src/street/human.js`, `src/street/folk.js`, `scripts/street/humans.py`, `scripts/street/folk.py`, `public/people/humans/`, `public/people/folk/` | people with real bodies: those with a name and the player; the crowd in one draw: `docs/humans.md` |
+| `src/play/`, `public/missions/`, `public/characters/`, `scripts/street/voices.py` | missions, characters with a name, shops, money, health, work, police, home, menu, saved games, insides: `docs/missions.md` |
+| `src/railway.js`, `src/catenary.js`, `src/landmarks/station.js`, `src/street/trains.js`, `rolling.js`, `timetable.js`, `scripts/street/railway.py`, `scripts/street/timetable.mjs` | tracks, bridges, masts and wires, the station, the trains, their shapes, their timetable: `docs/street_life.md` |
 | `src/trees.js`, `src/furniture.js`, `src/pieces.js`, `src/seu.js` | trees, street furniture, its models and which stands where, the porch of Pla de la Seu |
-| `src/landmarks/cathedral*.js`, `scripts/cathedral_figures.mjs` | the cathedral (kit, front, body), its great steps and trees; bakes its statues into `public/city/cathedral.bin` |
-| `src/landmarks/circus_head.js`, `circus_stands.js`, `museum.js`, `scripts/circus_ground.py` | head of the Roman circus, Torre de les Monges, Torre del Pretori, the museum and the mural (`museum.js`), the north stands in Trinquet Vell and Sedassos (`circus_stands.js`), and the ground cut open for them |
-| `src/landmarks/figure.js`, `src/landmarks/monuments.js`, `scripts/monuments.mjs` | statues from joints; Els Despullats, the Castellers, the Font del Centenari, the Roman column, the ways down to the car park; bakes the figures into `public/city/monuments.bin` |
-| `src/landmarks/prim.js`, `scripts/prim_ground.py` | Plaça del General Prim: steps of the church, walls of the forecourt, island, fountain; run the script after `unio_ground.py` |
-| `src/landmarks/palmeres.js`, `scripts/palmeres.py` | the edges of the Passeig de les Palmeres: steps, walls, hedge, stairs to the gardens, forecourt of the Hotel Imperial Tarraco; run the script after `balco.py` |
-| `src/landmarks/balco.js`, `roger.js`, `palms.js`, `seafront.js`, `cover.js`, `scripts/balco.py`, `scripts/roger.mjs` | the Balcó, Roger de Llúria, the Passeig de les Palmeres and what is seen from there (railway, station, beach, marina, harbour); `palms.js` has palms for any place, `cover.js` measured ground with a picture of its surfaces; bakes the bronze into `public/city/roger.bin` |
+| `src/landmarks/cathedral*.js`, `scripts/landmarks/cathedral_figures.mjs` | the cathedral (kit, front, body), its great steps and trees; bakes its statues into `public/city/cathedral.bin` |
+| `src/landmarks/circus_head.js`, `circus_stands.js`, `museum.js`, `scripts/ground/circus_ground.py` | head of the Roman circus, Torre de les Monges, Torre del Pretori, the museum and the mural (`museum.js`), the north stands in Trinquet Vell and Sedassos (`circus_stands.js`), and the ground cut open for them |
+| `src/landmarks/figure.js`, `src/landmarks/monuments.js`, `scripts/landmarks/monuments.mjs` | statues from joints; Els Despullats, the Castellers, the Font del Centenari, the Roman column, the ways down to the car park; bakes the figures into `public/city/monuments.bin` |
+| `src/landmarks/prim.js`, `scripts/ground/prim_ground.py` | Plaça del General Prim: steps of the church, walls of the forecourt, island, fountain; run the script after `unio_ground.py` |
+| `src/landmarks/palmeres.js`, `scripts/landmarks/palmeres.py` | the edges of the Passeig de les Palmeres: steps, walls, hedge, stairs to the gardens, forecourt of the Hotel Imperial Tarraco; run the script after `balco.py` |
+| `src/landmarks/balco.js`, `roger.js`, `palms.js`, `seafront.js`, `cover.js`, `scripts/landmarks/balco.py`, `scripts/landmarks/roger.mjs` | the Balcó, Roger de Llúria, the Passeig de les Palmeres and what is seen from there (railway, station, beach, marina, harbour); `palms.js` has palms for any place, `cover.js` measured ground with a picture of its surfaces; bakes the bronze into `public/city/roger.bin` |
 | `local/fronts/<wall>.json`, `local/houses/<house>.json` | the descriptions: the main work of the project |
 | `local/zones.json`, `local/batches.json` | zones worked house by house; how they were shared out |
-| `scripts/` | data and checking tools; each file begins with what it does and how to call it |
+| `scripts/` | data and checking tools, called from the root; each file begins with what it does and how to call it |
+| `scripts/panos/` | the panoramas: which sees what (`views.py`), download, masks. Scripts of other folders that import from here put it on `sys.path` first |
+| `scripts/ground/` | one `<street>_ground.py` a survey, what they share (`ground_plan.py`), levels, courts |
+| `scripts/houses/` | parcels, plates, measuring, checking and bundling of the described houses, roofs |
+| `scripts/city/` | base of the town, furniture, traffic lights, shops, surfaces |
+| `scripts/landmarks/` | ground and statues of the landmarks |
+| `scripts/street/` | lanes, parked cars, trains, people, voices, sounds |
+| `scripts/checks/` | checks of the running game and of what is shared, the stable game, pictures of cars and of the cover |
 
 Coordinates are metres: x east, z south, y up; `x = E - 353450`, `z = 4553150 - N` (UTM 31N, ETRS89).
 Heights of houses are metres above the terrain as it was at first, `public/city/ground_houses.bin`: never change that file. Streets are drawn from
-`ground.bin`, which may be corrected (`scripts/street_levels.py`): the houses stay where they were measured.
+`ground.bin`, which may be corrected (`scripts/ground/street_levels.py`): the houses stay where they were measured.
 A house is `c<first 14 characters of its Catastro reference>`; a wall is `<house>_<edge>`, seen from the street with x from the left.
 
 ## Skills
@@ -65,14 +72,14 @@ Read `docs/houses.md` (method and what a house must pass) and `docs/fronts.md` (
 to an agent together with the name of a batch. The loop is: read the plates, write the JSON, `house_check.mjs`, correct,
 then someone else reviews into `local/reviews/`. Solve heights with `true_at.py` before writing any: this saved whole rounds.
 
-**What is open:** `mapa.html` in the running game shows every street as done, begun or not begun, with its share; `scripts/street_map.py` works it out from
+**What is open:** `mapa.html` in the running game shows every street as done, begun or not begun, with its share; `scripts/houses/street_map.py` works it out from
 `local/reviews/` and the surveyed pavings (register standalone surveys in `src/pavings.json`). The README lists the ways to help.
 
 **A new zone**
 1. Agree on who takes it. Add its polygon to `local/zones.json` under a new name; do not touch the polygons that exist.
-2. `python3 scripts/parcels.py`: one piece a house. Look for walls that are missing or doubled.
-   Then `python3 scripts/unseen_walls.py` for fronts it did not count, and corrections in `local/plan_fixes.json` (see the head of `parcels.py`).
-3. `python3 scripts/house_plates.py <zone>`: downloads the panoramas and makes the plates (about half an hour for the first 114 walls).
+2. `python3 scripts/houses/parcels.py`: one piece a house. Look for walls that are missing or doubled.
+   Then `python3 scripts/houses/unseen_walls.py` for fronts it did not count, and corrections in `local/plan_fixes.json` (see the head of `parcels.py`).
+3. `python3 scripts/houses/house_plates.py <zone>`: downloads the panoramas and makes the plates (about half an hour for the first 114 walls).
 4. Share out the houses in `local/batches.json`, 15 to 18 walls an agent, neighbours together.
 5. Describe, review, correct; then the paving of the street (`docs/ground.md`).
 
@@ -84,17 +91,17 @@ A spot is `x,z`, `x,z,tx,tz`, a house, a street or a name of the map (`at=estaci
 ```sh
 npm run dev                                   # port 5199, the scripts count on it; one server is enough for all
 npm run fronts                                # gathers and checks the descriptions; also runs before dev
-node scripts/house_check.mjs <house> ...      # photograph beside the game, same spot and lens -> local/checks/
-node scripts/front_shot.mjs <wall>            # one wall alone
-python3 scripts/hidden_doors.py [house ...]   # do bodies of a house cover its own doors and windows?
-node scripts/missing_letters.mjs              # goes past every described wall in the whole game: does every sign have its letters?
-node scripts/play_basics_check.mjs OUTDIR     # bars, clock, bank, shops, bag, map, saved games, hospital
-node scripts/play_systems_check.mjs OUTDIR    # work, police, workshop, home, skills
-node scripts/drive_check.mjs                  # how the driven car behaves, without the game: seconds
-node scripts/car_sound.mjs OUT.wav            # how a drive sounds, as a file to listen to
-node scripts/ride_check.mjs                   # rides the main streets: fps, worst frames with their place, draws and triangles; quiet machine for the fps
-scripts/stable_game.sh                        # after a commit: a second game on 5198 that house_check takes, safe from half edited files in src/
-python3 scripts/street_map.py                 # how much is done: the numbers behind mapa.html
+node scripts/houses/house_check.mjs <house> ...      # photograph beside the game, same spot and lens -> local/checks/
+node scripts/houses/front_shot.mjs <wall>            # one wall alone
+python3 scripts/houses/hidden_doors.py [house ...]   # do bodies of a house cover its own doors and windows?
+node scripts/houses/missing_letters.mjs              # goes past every described wall in the whole game: does every sign have its letters?
+node scripts/checks/play_basics_check.mjs OUTDIR     # bars, clock, bank, shops, bag, map, saved games, hospital
+node scripts/checks/play_systems_check.mjs OUTDIR    # work, police, workshop, home, skills
+node scripts/checks/drive_check.mjs                  # how the driven car behaves, without the game: seconds
+node scripts/checks/car_sound.mjs OUT.wav            # how a drive sounds, as a file to listen to
+node scripts/checks/ride_check.mjs                   # rides the main streets: fps, worst frames with their place, draws and triangles; quiet machine for the fps
+scripts/checks/stable_game.sh                        # after a commit: a second game on 5198 that house_check takes, safe from half edited files in src/
+python3 scripts/houses/street_map.py                 # how much is done: the numbers behind mapa.html
 npm run build                                 # must pass; into dist/, with the houses
 ```
 The two shot scripts need Chrome; set `CHROME` to its path when not on a Mac. Always look at the pictures: numbers do not show a wrong house.
@@ -107,7 +114,7 @@ Aim for 60 fps; a house 10 m wide and 20 m high may take about 25,000 triangles 
 - When something about the method changes, change the doc in the same commit.
 
 ## Known faults
-- Outside the zones the fronts follow rules, and the old panorama reading there still lacks the 1.1 degree turn (`TURN` in `scripts/views.py`).
+- Outside the zones the fronts follow rules, and the old panorama reading there still lacks the 1.1 degree turn (`TURN` in `scripts/panos/views.py`).
 - Roofs come from the aerial LiDAR (`src/measured.js`); glass roofs, plants on terraces and very broken roofs come out rough, and houses with `bodies` do not use it.
 - Wanted by several reviews and not built yet: curved fins, slanting walls.
 - Some 30 buildings can be ridden into through gaps; one blank dark wall stands in Carrer d'en Ventallols.

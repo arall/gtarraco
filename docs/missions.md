@@ -1,6 +1,6 @@
 # Missions, characters, places and money
 
-New content is data, not code. `python3 scripts/check_missions.py` says what is missing; `npm run build` runs it first.
+New content is data, not code. `python3 scripts/checks/check_missions.py` says what is missing; `npm run build` runs it first.
 
 | file | what it holds |
 |---|---|
@@ -9,7 +9,7 @@ New content is data, not code. `python3 scripts/check_missions.py` says what is 
 | `public/missions/<name>/<scene>.mp3`, `<scene>.ai.json` | the voices of a scene in Catalan; how they were made and when each line begins |
 | `public/characters/<name>.json` | somebody with a name: `body` (`public/people/humans/`), age, voice |
 | `public/items.json` | things: name, price, `at` the kinds of places that sell them, `here` when they are had at the counter, `effects` on the bars of the player |
-| `public/city/places.json` | shops and services by kind; made by `scripts/places.py` from OpenStreetMap. Do not edit it |
+| `public/city/places.json` | shops and services by kind; made by `scripts/city/places.py` from OpenStreetMap. Do not edit it |
 | `public/city/places_own.json` | places and corrections by hand; `door` is where one stands to go in |
 | `src/play/` | `index.js` steps, scenes, shops, screen; `rooms.js` and `boada.js` insides, built with `kit.js`; `cast.js` actors; `state.js` what is kept in the browser; `menu.js` the menu and the counters; `options.js` what the player chose; `jobs.js` work; `police.js` stars and chases; `extras.js` people with a part among those of the street |
 
@@ -18,8 +18,8 @@ New content is data, not code. `python3 scripts/check_missions.py` says what is 
 2. Steps: `go` (a place, maybe a `scene`), `buy` (`kinds` of places, `items`), `bring` (an `item` to a place; `wrong` says what happens with another one). `give`: `cash`, `eat`.
 3. Lines: `who` speaks, `shot` is a view of the room (`shots` in `rooms.js`), `act` shows a thing of the room, `fade` goes through black first. Characters say *tu* to the player.
    `"after": ["<name>"]` beside `title` keeps a mission shut until those are done. Several may be open at once: the player picks one in the menu or on the map.
-4. It can be played at once with subtitles only. Voices: `python3 scripts/voices.py <name>`, then `python3 scripts/lips.py <name>` for the lips; only lines that changed are spoken again. `"take": 2` gives another reading.
-5. `?play=new` begins from nothing. `node scripts/mission_check.mjs <folder>` plays the mission of Casa Boada through.
+4. It can be played at once with subtitles only. Voices: `python3 scripts/street/voices.py <name>`, then `python3 scripts/street/lips.py <name>` for the lips; only lines that changed are spoken again. `"take": 2` gives another reading.
+5. `?play=new` begins from nothing. `node scripts/checks/mission_check.mjs <folder>` plays the mission of Casa Boada through.
 
 ## The player
 - **Health** (`State.hurt`, `heal`): knocks in a car or on the bike, cars and trains that run into one. It comes back by itself up to half, the rest with food, a first-aid kit or at a hospital. At nothing one wakes at the nearest hospital the next morning, 60 € poorer, or less if there is less.
@@ -28,10 +28,10 @@ New content is data, not code. `python3 scripts/check_missions.py` says what is 
 - **Places**: a kind of place opens when something in `items.json` is sold there. Only supermarkets have a room; the others are a window.
 - **Cars** (`condition` in `main.js`): each knock adds its speed; at 120 m/s in all the engine stops. A car that is left with dents keeps them until it is far away.
 - **Saved games**: the game that goes on is written every 10 s and when a window shuts; three slots by hand. Kept: money, bag, bars, day and hour, missions, mark, place. Also kept: cars at home, skills, work done. Not kept: other cars, traffic, the police, the bike.
-- Prices, harm and what food does are guessed. `node scripts/play_basics_check.mjs <folder>` goes through all of it.
+- Prices, harm and what food does are guessed. `node scripts/checks/play_basics_check.mjs <folder>` goes through all of it.
 
 ## Work, police, workshop, home
-All rules and numbers are our own and guessed; no code or data of another game was used. `node scripts/play_systems_check.mjs <folder>` goes through all of it.
+All rules and numbers are our own and guessed; no code or data of another game was used. `node scripts/checks/play_systems_check.mjs <folder>` goes through all of it.
 - **Work** (`WORK` in `jobs.js`, key `T`): deliveries by bike or on foot from true bars, restaurants and bakeries to the door of a house; passengers and injured people in any car. Against the clock; what comes one after the other pays more, knocks cost. Flying or jumping over the map ends it.
 - **Police** (`police.js`): `WRONG` says how many points a deed gives, `STARS` how many make a star. Car thefts, crashes and broken things count only when somebody is near enough to see. Cars take the shortest way along the lanes (`chase` in `src/street/traffic.js`), others make way, the crew gets out and runs. They go to where one was last seen, then search wider; unseen for a while, a star goes. Caught: 40 € a star, and out of the police station the next morning.
 - **Guàrdia Urbana**: the cars are the Ford Kuga of 2023 and the Toyota Corolla estate of 2025 (`public/cars/service.json`, painted by `src/street/livery.js`), the uniform is that of 2023 (`uniformed` in `src/street/folk.js`), the siren is worked out in `src/audio/siren.js`. Read, never pasted, from:

@@ -3,7 +3,7 @@ import { Front, Letters, Yard, skin } from '../fronts/core.js';
 
 /**
  * The ramp before the Casa dels Concilis in Carrer de les Coques: a smooth floor on a low wall, and a rail of steel tube with two bars under it.
- * Metres up the street (s) and to its right hand (t), the axis A of scripts/coques_ground.py.
+ * Metres up the street (s) and to its right hand (t), the axis A of scripts/ground/coques_ground.py.
  * Measured: heights (LiDAR), posts (three panoramas, 0.15 m). Guessed: thickness of the tubes.
  */
 const A = [328.84, -244.65], B = [383.49, -328.52], L = Math.hypot(B[0] - A[0], B[1] - A[1]), D = [(B[0] - A[0]) / L, (B[1] - A[1]) / L];

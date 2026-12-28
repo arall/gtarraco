@@ -10,7 +10,7 @@ import { bushLeaf, bushShape, leafy, painted, raisePalms } from './palms.js';
 import { loadSeafront, makeSeafront, prepareSeafront } from './seafront.js';
 
 /**
- * The Balcó del Mediterrani, the monument to Roger de Llúria and the Passeig de les Palmeres, on the ground that scripts/balco.py measured.
+ * The Balcó del Mediterrani, the monument to Roger de Llúria and the Passeig de les Palmeres, on the ground that scripts/landmarks/balco.py measured.
  * Measured: lines and heights of the edge (laser), the railing (panoramas 993, 997: bays of 2.88 m with six bars, rail 0.72 over its kerb), the steps of
  * the monument (laser and photographs), palms, beds, lamps. Read by eye: ornament. Guessed: what the crowns hide.
  */
@@ -156,7 +156,7 @@ function railing(lines, pairs, blocks, y, yard) {
 }
 
 // ---------------------------------------------------------------- walls and rock under the edge
-/** What scripts/balco.py read off the laser: how far the face stands out every half metre. The upper `built` metres are masonry, the rest rock:
+/** What scripts/landmarks/balco.py read off the laser: how far the face stands out every half metre. The upper `built` metres are masonry, the rest rock:
  *  broken masses of limestone, each with a plane of its own, clefts between them. Nothing in it runs along a grid. */
 const dice = (a, b) => { const v = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return v - Math.floor(v); };
 const swell = (x, y) => { const i = Math.floor(x), j = Math.floor(y), u = x - i, v = y - j, a = u * u * (3 - 2 * u), b = v * v * (3 - 2 * v); return (dice(i, j) * (1 - a) + dice(i + 1, j) * a) * (1 - b) + (dice(i, j + 1) * (1 - a) + dice(i + 1, j + 1) * a) * b; };

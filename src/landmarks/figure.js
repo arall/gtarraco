@@ -18,7 +18,7 @@ import { NOISE } from '../ground.js';
  *   loose (wide trousers, with 'clothed'); wrinkles (1); beard; head (1, its size); hands 'open' | 'fist' | 'none'; build (1, thicker or thinner); scale; at [x, y, z] and turn (about y), applied last; without: ['legs', 'head'].
  * Own volumes: tube(points, radii, side) for anything long, limb(a, b, ra, rb), blob(centre, radii, turn), slab(a, b, side, [half width, half depth], [the same at b]), block(centre, halves, round, turn),
  *   folds(tops, bottoms, r) for hanging cloth; or a thin slab with a `skin` of its own on its part, { shapes, skin: (x, y, z) => metres outwards }, which looks more like cloth. Give them a `group` of their own so that they do not melt into the figure. Mix: carve([...person(..), { name: 'cloth', shapes }]).
- * Slow: 0.1 to 0.4 s a figure at 0.022 (17,000 triangles), about 0.05 s at 0.05. For more than one or two bake them beforehand as `scripts/monuments.mjs` does
+ * Slow: 0.1 to 0.4 s a figure at 0.022 (17,000 triangles), about 0.05 s at 0.05. For more than one or two bake them beforehand as `scripts/landmarks/monuments.mjs` does
  * (it runs in node; `pack` and `unpack` below), and repeat a few poses with InstancedMesh for a crowd.
  */
 

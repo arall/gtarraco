@@ -1,7 +1,7 @@
 import { Track } from '../railway.js';
 
 /**
- * Which train is where: reads public/city/timetable.json (scripts/timetable.mjs) and works out the place of every train at any time of the day.
+ * Which train is where: reads public/city/timetable.json (scripts/street/timetable.mjs) and works out the place of every train at any time of the day.
  * The clock of the station starts at the hour it is in Tarragona and runs RATE times as fast, or one would wait a quarter of an hour for a train; trains
  * drive at their true speed. Nothing runs at night: the clock goes from the end of the day to its beginning.
  */

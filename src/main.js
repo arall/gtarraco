@@ -147,7 +147,7 @@ const ground = new Ground(city.grid, heights);
 ground.houses(houseHeights);
 ground.raise(steps);
 prepare(arena, city, ground);
-// The survey took scaffolding, awnings and balcony plants for trees: scripts/false_trees.py lists them.
+// The survey took scaffolding, awnings and balcony plants for trees: scripts/city/false_trees.py lists them.
 const gone = new Set(noTrees.map(String));
 city.trees = city.trees.filter(([x, z]) => Math.hypot(x - 284, z + 238) > 17 && !gone.has(`${x},${z}`));
 // Run 0154: the palm stands in the planted corner, clear of both service doors.

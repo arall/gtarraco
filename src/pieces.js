@@ -3,7 +3,7 @@ import { toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
 
 /**
  * The models of street furniture that are really found in Tarragona, and which of them stands where (`modelAt`).
- * Read off the panoramas with scripts/furniture_views.py; sizes of the bins, benches, containers and meters after the sheets of like products
+ * Read off the panoramas with scripts/city/furniture_views.py; sizes of the bins, benches, containers and meters after the sheets of like products
  * (bin of Barcelona 0.95 m, NeoBarcino bench 1.8 m, side loaded container of 3200 l, Strada meter 1.57 m).
  * Guessed: the backs of what is seen from one side only, the reliefs of the iron fountains, and every model in a place no panorama shows.
  */

@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 
-/** Ground of the pieces that scripts/balco.py measures: a grid of heights drawn with as few triangles as it needs, and a picture of what covers it. */
+/** Ground of the pieces that scripts/landmarks/balco.py measures: a grid of heights drawn with as few triangles as it needs, and a picture of what covers it. */
 export const KINDS = ['old', 'lawn', 'scrub', 'soil', 'ballast', 'asphalt', 'slabs', 'red', 'bike', 'rock', 'sand', 'concrete', 'terrace', 'pale'];
 
 export async function loadKinds(url) {

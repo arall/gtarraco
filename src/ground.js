@@ -137,7 +137,7 @@ export function makeTerrain(ground, orto, mask, scans, bumps, yards) {
       grass = mix(grass, vec3(.175, .17, .085) * (.7 + .6 * blade), smoothstep(.62, .85, fbm(vW.xz * .16 + 50.)) * .35);
       vec3 dirt = scan(2., 1.7);
       vec3 land = photo * vec3(.66, .64, .6) * mix(vec3(1.), dirt, .75 * (1. - smoothstep(40., 130., dist)));
-      // Courts, back yards and car parks: quiet floors instead of the smears of the photograph (scripts/yards.py).
+      // Courts, back yards and car parks: quiet floors instead of the smears of the photograph (scripts/ground/yards.py).
       vec3 yard = texture2D(yards, q).rgb; float some = yard.r + yard.g + yard.b;
       if (some > .02) {
         vec2 lie = vec2(vW.x * .87 + vW.z * .5, vW.z * .87 - vW.x * .5);

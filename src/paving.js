@@ -729,7 +729,7 @@ const within = (ring, x, z) => { let odd = false; for (let i = 0, j = ring.lengt
 const boxes = new WeakMap(), boxOf = (ring) => { if (!boxes.has(ring)) boxes.set(ring, [0, 1].flatMap((i) => [Math.min(...ring.map((p) => p[i])), Math.max(...ring.map((p) => p[i]))])); return boxes.get(ring); };
 
 /**
- * The real ground of the surveyed stretches, from the plans that scripts/*_ground.py write. Call it before anything is stood on
+ * The real ground of the surveyed stretches, from the plans that scripts/ground/*_ground.py write. Call it before anything is stood on
  * the ground: it teaches ground.top the new heights. `userData.clear(object)` keeps the old ground out of them all,
  * `userData.update(camera)` picks for every tile the version with all its stones or the plain one.
  */

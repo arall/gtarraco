@@ -9,7 +9,7 @@ import { KINDS, coverMaterial, gridMesh, reader } from './cover.js';
  * What stands on Plaça del General Prim. By the church: its steps with ramp and railings, the platform before the convent, the rubble walls round the trees
  * and the bed of palms, the stairs down to Rebolledo, the concrete wall with its rusty parapet, the wall over the plot of the Roman theatre. On the island:
  * the old stone, grasses, signposts, two panels, signs, motorbikes. On the terrace: fountain and umbrellas; the separators along the lane for walkers.
- * Plan and heights come from scripts/prim_ground.py, which says what was measured and what was guessed; paving, lamps, trees and tables are there too.
+ * Plan and heights come from scripts/ground/prim_ground.py, which says what was measured and what was guessed; paving, lamps, trees and tables are there too.
  * Measured here: tops of the walls, the stone, panels (LiDAR, panoramas, 0.1 m). Guessed: the backs of what is seen from one side, the ship on the fountain
  * (about 60 cm high, drawn simply), which motorbikes stand there, four of the ten palms, the masks on the walls (plain ovals). The posters of the panels are fields of colour, scrawls are left out.
  */

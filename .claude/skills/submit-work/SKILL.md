@@ -20,7 +20,7 @@ If you cannot tell whose a change is, ask.
 ## 3. Check
 ```sh
 npm run build
-python3 scripts/check_open.py --all
+python3 scripts/checks/check_open.py --all
 ```
 Both must pass. If `check_open.py` names a file, take that file out of the commit. Do not add it to the allowed list, rename it or use `--no-verify`:
 the terms of the photographs do not let us pass them on, and what has been pushed cannot be called back.
@@ -30,7 +30,7 @@ the terms of the photographs do not let us pass them on, and what has been pushe
    Files you add as new must not exist there yet: if somebody has shared the same house meanwhile, keep theirs and ask the person before replacing anything.
 2. Stage by name, never `git add -A` or `git add .`. Read `git diff --cached --stat` before you commit.
 3. The message says in one line which street or subject and what was done, without lines that credit AI tools.
-4. On a conflict in `local/city.json` join `local/zones.json` and run `scripts/parcels.py` again; do not merge it by hand.
+4. On a conflict in `local/city.json` join `local/zones.json` and run `scripts/houses/parcels.py` again; do not merge it by hand.
 
 ## 5. Pull request
 Show the person the files, the message and the text of the pull request, and push only when they agree: from there on it is public.

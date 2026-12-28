@@ -3,7 +3,7 @@ import { block, noise, person, slab } from './figure.js';
 
 /**
  * The monument to Jacint Verdaguer. Metres from the middle of its round step: x down Carrer d'August, z to the right hand, y over the step.
- * Rock and woman are volumes for `scripts/monuments.mjs`; the ribbon and the birds are drawn here as thin sheets.
+ * Rock and woman are volumes for `scripts/landmarks/monuments.mjs`; the ribbon and the birds are drawn here as thin sheets.
  * Read in three photographs from three sides (verdaguer_02 along +x, 05 along -z, 08 along +z) and scaled by the LiDAR (rock top 1.9 m, highest bird 8.2 m); 0.15 m sure below, 0.3 m above.
  * Guessed: the rock behind the ribbon, which way each bird looks. The first words on the ribbon cannot be read and are left out.
  */

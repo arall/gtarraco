@@ -125,8 +125,8 @@ camera angles and checking colour. Opus still had the benefit of earlier correct
 ## Adding a model
 1. Copy the project to a folder outside the repository, without the descriptions, house files, reviews and checks of the five houses:
    `c3433615CF5533C` (_2), `c3433616CF5533C` (_3), `c3433620CF5533C` (_3), `c3634322CF5533D` (_0, _2), `c3634205CF5533D` (_0, _2).
-   Run `scripts/bundle_fronts.py` there, so that the gathered files do not hold them either.
-2. Give the model `docs/house_brief.md` and those seven walls, tell it to work only in that folder, and allow two rounds of `scripts/house_check.mjs`.
+   Run `scripts/houses/bundle_fronts.py` there, so that the gathered files do not hold them either.
+2. Give the model `docs/house_brief.md` and those seven walls, tell it to work only in that folder, and allow two rounds of `scripts/houses/house_check.mjs`.
    If it stops early, one prompt to go on, and note it.
 3. Draw its version and those to compare with in the same version of the game, mix them without names, and give them to a fresh reviewer.
    Marks of different reviews cannot be compared: put at least Opus and Sonnet in again.

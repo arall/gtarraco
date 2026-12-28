@@ -4,7 +4,7 @@ import { makePlants } from '../plants.js';
 
 /**
  * What stands on the island where Carrer Unió parts before Plaça del General Prim: two dragon trees, shrubs and grass, two signposts, the box of the traffic
- * lights and a sign. The island itself and the traffic lights are in scripts/unio_ground.py. Metres on the axis E of that script.
+ * lights and a sign. The island itself and the traffic lights are in scripts/ground/unio_ground.py. Metres on the axis E of that script.
  * Also the walled empty plot between c3230306CF5533A and c3230308CF5533A: its street wall, the bare ground behind it and the beams that still cross it.
  * Measured: feet of the trunks, posts and box (panoramas, 0.3 m), height of the crowns (LiDAR). Guessed: places of the single shrubs, how the boughs run.
  * The plot, measured: wall and openings (panoramas, 0.1 m), its top, the ground behind and the beams (LiDAR). Guessed: the wall that closes it 29 m behind the

@@ -7,7 +7,7 @@ To regenerate from the repository root:
 ```sh
 mkdir -p local
 curl -fL https://raw.githubusercontent.com/makehumancommunity/makehuman/master/makehuman/data/3dobjs/base.obj -o local/mh.obj
-node scripts/people.mjs
+node scripts/street/people.mjs
 ```
 
-`scripts/people_portrait.mjs` verifies the original bytes by SHA-256, crops the body group to the head and neck, fits the bind pose and adds eyes, hair and shading. Both detail levels are baked into `pieces.bin`. The rest of the body and wardrobe use the project's procedural geometry.
+`scripts/street/people_portrait.mjs` verifies the original bytes by SHA-256, crops the body group to the head and neck, fits the bind pose and adds eyes, hair and shading. Both detail levels are baked into `pieces.bin`. The rest of the body and wardrobe use the project's procedural geometry.

@@ -9,10 +9,10 @@ import { SEATS } from './centenari.js';
 import { birds, ribbon, strip, WOMAN } from './verdaguer_statue.js';
 import { APART, AXIS, FLOOR, SIDE } from './castellers.js';
 
-/** Els Despullats, the Castellers, the Font del Centenari and the Roman column, and the ways down to the car park by the Castellers. The figures come baked from `scripts/monuments.mjs`; here they are put in their places. */
+/** Els Despullats, the Castellers, the Font del Centenari and the Roman column, and the ways down to the car park by the Castellers. The figures come baked from `scripts/landmarks/monuments.mjs`; here they are put in their places. */
 const NEAR = 26, TAU = Math.PI * 2, UP = new THREE.Vector3(0, 1, 0);
 
-/** What the plan has wrong round the squares of the two monuments: lamps, seats and blocks as the panoramas show them. The ground and the trees are those of scripts/rambla_west_ground.py. */
+/** What the plan has wrong round the squares of the two monuments: lamps, seats and blocks as the panoramas show them. The ground and the trees are those of scripts/ground/rambla_west_ground.py. */
 export function tidySquares(city, things) {
   const at = (s, t) => [-270 + 0.83282 * s - 0.55355 * t, 28 + 0.55355 * s + 0.83282 * t], out = things.filter(([kind, x, z]) => !(kind === 'lamp' && Math.hypot(x + 533.85, z + 167.88) < 0.5));
   const seats = [[-333.6, -18.75, 0], [-308.1, -18.75, 0], [-303.4, -18.75, 0], [-299.1, -18.75, 0], [-294.4, -18.75, 0], [-333.3, -6.9, Math.PI]].map(([s, t, way]) => ['seat', ...at(s, t), way - 0.5866]);
@@ -266,7 +266,7 @@ function verdaguer(shapes, ground, blocks, pairs, group) {
 
 // ---------------------------------------------------------------- ways down to the car park
 /** The survey has walls round a floor at street level. Here the floor opens: a pane over it clears the depth of the picture, and what lies below is drawn after it.
- *  `room` is the height under the street at the far end. s and t as in scripts/rambla_west_ground.py, inside the walls. The slope and what is under the ground are guessed. */
+ *  `room` is the height under the street at the far end. s and t as in scripts/ground/rambla_west_ground.py, inside the walls. The slope and what is under the ground are guessed. */
 const DOWN = [{ s0: -327.8, s1: -288.5, t0: -8.1, t1: -4.3, room: 2.75 }, { s0: -291.4, s1: -254.4, t0: -21.3, t1: -18.1, room: 2.75 }, { s0: -319.7, s1: -315.4, t0: -21.1, t1: -17.9, room: 2.6, steps: 15 }];
 function carPark(ground, blocks, group) {
   const world = (s, t) => [-270 + 0.83282 * s - 0.55355 * t, 28 + 0.55355 * s + 0.83282 * t], pane = [], pos = [], col = [];

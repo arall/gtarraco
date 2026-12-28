@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
 /**
- * People with real bodies and faces, baked by scripts/humans.py. They move as those of walker.js do: same calls, same bones, so either can stand in for the other.
+ * People with real bodies and faces, baked by scripts/street/humans.py. They move as those of walker.js do: same calls, same bones, so either can stand in for the other.
  * `human(name)` gives one; bodies, pictures and materials are shared by all who look alike.
  */
 const Q = new THREE.Quaternion(), E1 = new THREE.Quaternion(), D = new THREE.Vector3(), loader = new GLTFLoader(), known = new Map(), soft = (a, b, v) => { const t = Math.min(1, Math.max(0, (v - a) / (b - a))); return t * t * (3 - 2 * t); };

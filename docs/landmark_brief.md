@@ -3,8 +3,8 @@
 A three.js model of the real Tarragona, ridden through by bike. Landmarks are what people know best: they must be
 recognised at once and hold up close by. Read `AGENTS.md`, `docs/data.md`, and see how `src/stands.js` and `src/seu.js` are made.
 
-**Sources.** ICGC panoramas (`local/full`, more through `plates.fetch`; `scripts/views.py` has positions and `TURN`), the orthophoto
-(`scripts/ground_views.py`: `ortho`), the height grid (`data/mdsn_e025.bin`, metres over ground, 1 m cells), OpenStreetMap (`data/map*.osm`).
+**Sources.** ICGC panoramas (`local/full`, more through `plates.fetch`; `scripts/panos/views.py` has positions and `TURN`), the orthophoto
+(`scripts/panos/ground_views.py`: `ortho`), the height grid (`data/mdsn_e025.bin`, metres over ground, 1 m cells), OpenStreetMap (`data/map*.osm`).
 Where no panorama reaches, photographs of Wikimedia Commons (API: commons.wikimedia.org/w/api.php; several sides, recent ones), and
 published measures (museum, city, Wikipedia). Keep a list in `local/landmarks/<name>/sources.md`: file page, author, licence.
 Photographs are read, never pasted on the model, and stay in `local/landmarks/`. Do not use Google or Bing imagery.
@@ -17,7 +17,7 @@ roofline against the relevant views. Mark hidden details as uncertain. If a defi
 **Geometry.** Measure first: outline, heights, levels, the ground about it (steps, walls, slopes). Then build geometry with procedural
 materials (`createMaterials` in `src/fronts/materials.js`, `houseMaterial`), one module a landmark in `src/landmarks/<name>.js`, data in
 `public/city/` if there is much. Old pieces of the plan that stand in its place: `gone` in `local/plan_fixes.json`, then
-`scripts/parcels.py`; reread the file right before you change it, touch only your keys, and check
+`scripts/houses/parcels.py`; reread the file right before you change it, touch only your keys, and check
 that nothing else changed in `local/city.json`. Deterministic, no `Math.random`.
 
 **Figures.** `src/landmarks/figure.js` makes statues from joints: `person(joints, { dress: 'nude' | 'clothed' | 'robe', ... })`, own volumes and hanging cloth,

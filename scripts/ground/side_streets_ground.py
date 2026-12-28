@@ -143,7 +143,7 @@ for s in (31, 34.2, 37.4, 40.6, 43.8, 47, 50.2):
 for s in (33.8, 35.7, 37.6, 39.5):
     put_on('recycling', F, s, 3.1, math.pi)
 bank = side.buffer(-.5)
-for kind, x, z, turn in json.load(open('public/city/furniture.json')):
+for kind, x, z, turn, *_ in json.load(open('public/city/furniture.json')):
     p = Point(x, z)
     if kind in ('lamp', 'stop') and outline.contains(p):
         if road.buffer(.4).contains(p):

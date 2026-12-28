@@ -274,7 +274,7 @@ for s in (118.8, 131.2, 142.8):
     put_on('litter', LOW, s, -6)
 # Lamps and shelters of the map: its points lie up to 3 m off, some in the road; those go to the nearest pavement, half a metre behind the kerb.
 bank = side.buffer(-.5)
-for kind, x, z, turn in json.load(open('public/city/furniture.json')):
+for kind, x, z, turn, *_ in json.load(open('public/city/furniture.json')):
     p = Point(x, z)
     if kind in ('lamp', 'stop') and outline.contains(p):
         if road.buffer(.4).contains(p):

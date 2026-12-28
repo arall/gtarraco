@@ -237,7 +237,11 @@ class Plan:
             left = unary_union([orient(p) for p in polygons(left)])
             for p in polygons(left.buffer(-.004, join_style='mitre').buffer(.004, join_style='mitre')):
                 # Neighbours overlap by a few millimetres: no light comes through the seams.
-                areas.append({'k': kind, 'h': round(h, 3), 'o': [round(float(v), 3) for v in o], 'a': round(turn, 5), 'p': rings(p.simplify(.002).buffer(.003, join_style='mitre'))})
+                laid, whole = p.simplify(.002).buffer(.003, join_style='mitre'), None
+                if not Polygon(rings(laid)[0], rings(laid)[1:]).is_valid:   # rounded to millimetres a ring may touch itself
+                    whole = polygons(set_precision(laid, .001))
+                for q in whole or [laid]:
+                    areas.append({'k': kind, 'h': round(h, 3), 'o': [round(float(v), 3) for v in o], 'a': round(turn, 5), 'p': rings(q)})
                 total[kind] = total.get(kind, 0) + p.area
         out = {'axis': [*street.a.tolist(), *street.b.tolist()], 'angle': round(street.angle, 6), 'ends': [[round(float(v), 4) for v in e] for e in ends], 'blend': BLEND,
                'outline': [rings(p) for p in polygons(self.outline)], 'clear': [rings(p) for p in polygons(cleared(unary_union([self.outline.buffer(.02), *beside]) if beside else self.outline, ends))],

@@ -46,8 +46,8 @@ export class Crowd {
       if (d > REACH || d < 3 || (!first && d < 55 && ahead > 0.35)) continue;
       const look = someone(this.wardrobe, this.dice), one = old || { walker: new Walker(look) };
       if (old) old.walker.dress(look); else { this.group.add(one.walker.group); this.all.push(one); }
-      Object.assign(one, { e, from, to, x, z, side: (this.dice() * 1.4 - 0.4) * e.half, yaw: Math.atan2(p[0] - q[0], p[1] - q[1]), v: look.pace, pace: look.pace, stuck: 0, plan: null, zone: null, mate: null, rest: this.dice() * REST, held: 0, y: e.high ? p[2] + (q[2] - p[2]) * t : this.ground.top(x, z) });
-      one.walker.phase = this.dice() * 6; one.walker.group.visible = true;
+      Object.assign(one, { e, from, to, x, z, side: (this.dice() * 1.4 - 0.4) * e.half, yaw: Math.atan2(p[0] - q[0], p[1] - q[1]), v: look.pace, pace: look.pace, stuck: 0, plan: null, zone: null, mate: null, fallen: 0, rest: this.dice() * REST, held: 0, y: e.high ? p[2] + (q[2] - p[2]) * t : this.ground.top(x, z) });
+      one.walker.phase = this.dice() * 6; one.walker.group.rotation.x = 0; one.walker.group.visible = true;
       one.pause = 0; one.stroll = 18 + 48 * look.rhythm;
       return true;
     }
@@ -96,7 +96,21 @@ export class Crowd {
   }
   part(o) { if (o.mate) { o.mate.mate = null; o.mate = null; } }
 
-  /** `player`: { x, z, yaw, v, long, wide } half sizes of what he moves. */
+  /** Is this one struck by what the player drives? Then he falls; `hit` is told. */
+  struck(o, p) {
+    if (!p.strikes || Math.abs(p.v) < 4.5 || Math.abs(o.y - p.y) > 1.5) return;
+    const rx = o.x - p.x, rz = o.z - p.z, s = Math.sin(p.yaw), c = Math.cos(p.yaw); if (Math.abs(rx * c - rz * s) > p.wide + 0.15 || Math.abs(rx * s + rz * c) > p.long + 0.3) return;
+    o.fallen = 9 + this.dice() * 5; o.time = 0; o.v = Math.min(7, Math.abs(p.v) * 0.45); o.way = p.yaw + (p.v < 0 ? Math.PI : 0); this.part(o); this.hit?.(o, Math.abs(p.v));
+  }
+
+  /** He is thrown a little, lies, and gets up again. */
+  lie(o, dt) {
+    o.fallen = Math.max(0, o.fallen - dt); o.time += dt; o.v *= Math.exp(-3 * dt); const q = { x: o.x - Math.sin(o.way) * o.v * dt, z: o.z - Math.cos(o.way) * o.v * dt }; this.blocks.push(q, 0.3, this.ground.at(q.x, q.z)); o.x = q.x; o.z = q.z;
+    const down = Math.min(1, o.time / 0.45, o.fallen / 1.3), { group } = o.walker; o.y = this.ground.top(o.x, o.z); o.walker.move(0, dt); group.position.set(o.x, o.y + 0.13 * down, o.z); group.rotation.set(down * Math.PI / 2, o.yaw, 0, 'YXZ');
+    if (!o.fallen) { group.rotation.x = o.v = 0; }
+  }
+
+  /** `player`: { x, z, yaw, v, long, wide } half sizes of what he moves; `strikes`: it is a car. */
   update(dt, player, camera) {
     if (Math.hypot(player.x - this.at.x, player.z - this.at.z) > 15) this.look(player.x, player.z);
     const first = !this.all.length || this.jumped > 0;
@@ -113,6 +127,7 @@ export class Crowd {
     for (const { seat, walker, way, x, z } of this.sitting) if (seat) { const d = Math.hypot(x - camera.position.x, z - camera.position.z); walker.detail(d > NEAR, d < SHADOWS, d); walker.sit(seat.high, way, dt); }
     for (const o of this.all) {
       if (!o.walker.group.visible) continue;
+      if (!o.fallen) this.struck(o, player); if (o.fallen) { this.lie(o, dt); continue; }
       const [ax, az] = this.nodes[o.from], [bx, bz] = this.nodes[o.to], l = o.e.l, dx = (bx - ax) / l, dz = (bz - az) / l, along = (o.x - ax) * dx + (o.z - az) * dz;
       if (along > l - 0.5 && !o.mate) { this.next(o); continue; }
       const wait = !o.mate && this.waits(o, along, dt); o.rest -= dt;
@@ -121,7 +136,7 @@ export class Crowd {
       const g = Math.hypot(gx, gz) || 1; gx /= g; gz /= g;
       let slow = 1;
       for (const p of this.all) {
-        if (p === o || !p.walker.group.visible) continue;
+        if (p === o || p.fallen || !p.walker.group.visible) continue;
         const ox = p.x - o.x, oz = p.z - o.z, d = Math.hypot(ox, oz);
         if (d < 1.5 && o.rest < 0 && p.rest < 0 && !o.mate && !p.mate && !wait && !o.zone && !p.zone && Math.cos(o.yaw - p.yaw) < 0) this.greet(o, p);
         if (d < 1.3 && ox * gx + oz * gz > 0) { gx += gz * 0.7 * (1.3 - d); gz -= gx * 0.7 * (1.3 - d); if (d < 0.6) slow = 0.5; }

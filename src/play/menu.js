@@ -3,7 +3,7 @@ import { CHOICES, choose, options } from './options.js';
 import { SLOTS } from './state.js';
 
 /** The menu and the counters of shops and banks: one window, before which the town stands still. */
-const TABS = ['missions', 'bag', 'saves', 'options', 'controls'];
+const TABS = ['missions', 'work', 'bag', 'saves', 'options', 'controls'];
 
 /** An element: h('button', { onclick }, 'text', other). */
 export function h(tag, props = {}, ...inside) { const e = Object.assign(document.createElement(tag), props); e.append(...inside.filter((v) => v !== null && v !== undefined && v !== false)); return e; }
@@ -28,8 +28,16 @@ export function makeMenu(game) {
           m.locked ? null : m.followed ? h('span', {}, t('followed')) : h('button', { onclick: () => { game.follow(m.id); draw(); } }, t(m.goal ? 'follow' : 'again'))));
       }
     },
+    work() {
+      page.append(h('p', {}, t('workHelp')));
+      for (const w of game.work()) {
+        const b = h('button', { onclick: () => { if (w.on) { game.stopWork(); draw(); } else { box.close(); game.startWork(w.kind); } } }, t(w.on ? 'stopWork' : 'startWork')); b.dataset.work = w.kind;
+        page.append(h('div', { className: `row${w.on ? ' on' : ''}` }, h('div', {}, h('strong', {}, `${w.icon} ${t(`work_${w.kind}`)}`), h('small', {}, `${t(`${w.kind}_help`)} · ${t('workDone', { n: w.done })}`)), b));
+      }
+    },
     bag() {
-      page.append(h('p', {}, `${t('cash')}: ${euro(state.cash)} · ${t('bank')}: ${euro(state.bank)}`), h('p', {}, `${t('health')}: ${Math.round(state.health * 100)} % · ${t('stamina')}: ${Math.round(state.stamina * 100)} %`));
+      page.append(h('p', {}, `${t('cash')}: ${euro(state.cash)} · ${t('bank')}: ${euro(state.bank)}`), h('p', {}, `${t('health')}: ${Math.round(state.health * 100)} % · ${t('stamina')}: ${Math.round(state.stamina * 100)} %`),
+        ...Object.entries(state.skill).map(([k, v]) => h('div', { className: 'skill' }, h('span', {}, `${t(`skill_${k}`)} ${Math.round(v * 100)} %`), h('div', { className: 'gauge' }, h('i', { style: `width:${v * 100}%` })))));
       const bag = Object.entries(state.bag); if (!bag.length) page.append(h('p', {}, t('empty')));
       for (const [i, n] of bag) page.append(h('div', { className: 'row' }, h('div', {}, h('strong', {}, `${say(items[i].name)} × ${n}`), h('small', {}, [game.needed(i) && t('neededNow'), effects(i)].filter(Boolean).join(' · '))),
         items[i].effects && h('button', { onclick: () => { game.eat(i); draw(); } }, t('eat'))));
@@ -70,11 +78,11 @@ export function makeMenu(game) {
   }
   function show() { sure = null; draw(); if (!box.open) { box.showModal(); game.opened(); } }
 
-  box.addEventListener('keydown', (e) => { e.stopPropagation(); if (!counter && !e.repeat && ((e.code === 'KeyI' && tab === 'bag') || (e.code === 'KeyJ' && tab === 'missions'))) box.close(); });
+  box.addEventListener('keydown', (e) => { e.stopPropagation(); if (!counter && !e.repeat && ((e.code === 'KeyI' && tab === 'bag') || (e.code === 'KeyJ' && tab === 'missions') || (e.code === 'KeyT' && tab === 'work'))) box.close(); });
   box.addEventListener('close', () => { counter = null; document.activeElement?.blur(); game.closed(); });
   onLanguage(() => { if (box.open) draw(); });
   return {
-    get on() { return box.open; },
+    get on() { return box.open; }, shut() { box.close(); },
     open(name = tab) { counter = null; tab = name; show(); },
     /** Something to buy or to do at a counter: `draw(page, again)` fills the window. */
     counter(name, fill) { counter = { title: name, draw: fill }; show(); },

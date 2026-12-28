@@ -111,6 +111,10 @@ export class Cars {
 
   pose(c) { c.group.position.set(c.x, c.y, c.z); c.group.rotation.set(c.pitch, c.yaw, c.roll, 'YXZ'); c.group.updateMatrixWorld(true); }
 
+  /** Beaten out and mended. */
+  mend(c) { const { position, normal, rest, out3, hurt } = c.skin.attributes; position.array.set(rest.array); normal.array.set(out3.array); hurt.array.fill(0); position.needsUpdate = normal.needsUpdate = hurt.needsUpdate = true; for (const n of ['hurt', 'steam', 'harm']) delete c[n]; }
+  paint(c, colour) { c.colour = new THREE.Color(colour); c.material.color.copy(c.colour); }
+
   /** Back into the row, as good as new. */
   fold(c) {
     c.group.removeFromParent(); c.material.dispose();

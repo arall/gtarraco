@@ -342,12 +342,17 @@ function go(place) {
 /** Down from the bike, into a car, out of it. */
 let car = null;
 const doors = (x, z) => { updateAudio.knock('open', 0.3, x, z); updateAudio.knock('shut', 0.45, x, z, 0.62); };
+/** Into a car that stands there. Who takes one that is not his had better not be seen. */
+function board(c) {
+  car = cars.take(c); reflectStreet(car.material); mine.add(car.group); put(c.x, c.z, c.yaw); me.mode = 'car'; doors(c.x, c.z);
+  if (!c.taken) { c.taken = true; play.wrong('steal'); }
+}
 function change() {
   if (mapOnly || me.low) return;
   if (me.mode === 'foot') {
     const c = cars.nearest(me.x, me.z), b = bike.group.position;
     if (bike.group.visible && Math.hypot(b.x - me.x, b.z - me.z) < 2 && (!c || Math.hypot(c.x - me.x, c.z - me.z) > 2.4)) { put(b.x, b.z, bike.group.rotation.y); me.mode = 'bike'; } else if (c) {
-      car = cars.take(c); reflectStreet(car.material); mine.add(car.group); put(c.x, c.z, c.yaw); me.mode = 'car'; doors(c.x, c.z);
+      board(c);
     } else return;
   } else {
     if (Math.abs(me.v) > 2.5) return;
@@ -365,6 +370,22 @@ function settle(x, z, yaw) {
   if (me.mode === 'car') { driving?.remove(); cars.leave(Object.assign(car, { x: me.x, z: me.z, yaw: me.yaw })); car = null; }
   fly.on = false; me.mode = 'foot'; third = true; bike.group.visible = false; if (x === undefined) go(zone?.place ?? PLACES[1]); else put(x, z, yaw);
 }
+/** What src/play/ does with the driven car. A car at home is kept as { name, year, colour, code, hurt, harm }. */
+const garage = {
+  get car() { return me.mode === 'car' ? car : null; },
+  mend() { cars.mend(car); }, paint(colour) { cars.paint(car, colour); },
+  keep(x, z, yaw) {
+    const c = car, { name, year, code, hurt = 0, harm = null } = c, kept = { name, year, colour: `#${c.colour.getHexString()}`, code: [code.x, code.y, code.say], hurt, harm };
+    driving?.remove(); car = null; me.mode = 'foot'; cars.fold(c); settle(x, z, yaw); return kept;
+  },
+  /** Onto the nearest free piece of road, with the player in it; false when there is none. */
+  out(kept, x, z) {
+    const busy = [...cars.all, ...(traffic?.all.filter((c) => c.lane) ?? [])], spots = roads.lanes.flatMap(({ p }) => p.slice(1).map(([bx, bz], i) => ({ x: (p[i][0] + bx) / 2, z: (p[i][1] + bz) / 2, yaw: Math.atan2(p[i][0] - bx, p[i][1] - bz) })));
+    const s = spots.map((q) => ({ ...q, d: Math.hypot(q.x - x, q.z - z) })).filter((q) => q.d < 120 && !busy.some((c) => Math.hypot(c.x - q.x, c.z - q.z) < 6)).sort((a, b) => a.d - b.d)[0]; if (!s || !cars.kinds[kept.name]) return false;
+    const c = cars.stand({ name: kept.name, year: kept.year, colour: new THREE.Color(kept.colour), code: Object.assign(new THREE.Vector2(kept.code[0], kept.code[1]), { say: kept.code[2] }), x: s.x, z: s.z, yaw: s.yaw, taken: true });
+    cars.all.push(c); cars.stop(c); board(c); if (kept.hurt) Object.assign(c, { hurt: kept.hurt, harm: kept.harm ?? undefined }); third = true; return true;
+  },
+};
 /** Metres to the nearest thing one could get on. */
 function reach() { const b = bike.group.position, c = cars?.nearest(me.x, me.z); return Math.min(bike.group.visible ? Math.hypot(b.x - me.x, b.z - me.z) : Infinity, c ? Math.max(0, Math.hypot(c.x - me.x, c.z - me.z) - 0.8) : Infinity); }
 /** What a car or train that runs into one costs. */
@@ -395,9 +416,9 @@ function ride(dt) {
   const want = (down('KeyA', 'ArrowLeft') ? 1 : 0) - (down('KeyD', 'ArrowRight') ? 1 : 0) - (touch.on ? touch.x : 0);
   const fx = -Math.sin(me.yaw), fz = -Math.cos(me.yaw);
   const slope = (ground.at(me.x + fx * 0.8, me.z + fz * 0.8) - ground.at(me.x - fx * 0.8, me.z - fz * 0.8)) / 1.6;
-  const power = play.sprint(down('ShiftLeft', 'ShiftRight'), dt) ? 1000 : 520;
+  const power = play.sprint(down('ShiftLeft', 'ShiftRight'), dt) ? 1000 : 520, strong = power * (1 + 0.3 * play.skill.legs);
   let a = -9.81 * Math.max(-0.35, Math.min(0.35, slope)) * 0.8 - 0.0042 * me.v * Math.abs(me.v) - 0.12 * Math.sign(me.v) * Math.min(1, Math.abs(me.v) * 4);
-  if (pedalling) a += Math.min(3.4, power / 88 / Math.max(me.v, 0.5));
+  if (pedalling) a += Math.min(3.4, strong / 88 / Math.max(me.v, 0.5));
   if (braking) a += me.v > 0.15 ? -6 : -1.2;
   else if (!pedalling && Math.abs(me.v) < 0.35) { a = 0; me.v = 0; }
   me.v = Math.max(braking ? -1.4 : pedalling ? 0.3 : -0.5, Math.min(18, me.v + a * dt));
@@ -447,7 +468,7 @@ function walk(dt) {
 let driving = null, drivingAsked = null, knocks = null;
 function askDriving() {
   drivingAsked ??= Promise.all([import('./street/jolt.js'), import('./street/knocks.js')]).then(async ([{ loadDriving }, { Knocks }]) => {
-    knocks = new Knocks({ ground, blocks, cars, traffic, trains, under, changed: () => shade.soon(), heard: (...q) => updateAudio.knock(...q), struck: (c, speed) => { if (c === car) play.hurt((speed - 6) * 0.03); } }); scene.add(knocks.smoke.points); driving = await loadDriving(knocks);
+    knocks = new Knocks({ ground, blocks, cars, traffic, trains, under, changed: () => shade.soon(), heard: (...q) => updateAudio.knock(...q), struck: (c, speed) => { if (c === car) { play.hurt((speed - 6) * 0.03); play.crash(speed); } }, fell: () => play.wrong('thing'), rammed: (c) => play.rammed(c) }); scene.add(knocks.smoke.points); driving = await loadDriving(knocks);
   }).catch((e) => { console.error('no driving', e); drivingAsked = null; });
 }
 /** What is left of a car, 1 to 0: `hurt` adds up the m/s of its knocks. */
@@ -455,6 +476,7 @@ const condition = (c) => Math.max(0, 1 - (c.hurt ?? 0) / 120);
 function drive(dt) {
   if (!driving) { askDriving(); return; }
   const goes = condition(car) > 0;   // a dead engine still lets one brake
+  driving.skill = play.skill.wheel;
   driving.update(me, car, { dead: !goes, gas: goes && (down('KeyW', 'ArrowUp') || touch.on), back: down('KeyS', 'ArrowDown') && (goes || me.v > 0.5), hand: down('Space'), want: (down('KeyA', 'ArrowLeft') ? 1 : 0) - (down('KeyD', 'ArrowRight') ? 1 : 0) - (touch.on ? touch.x : 0) }, dt);
 }
 
@@ -601,7 +623,7 @@ function film(dt) {
 // ---------------------------------------------------------------- screen
 import { atlas } from './atlas.js';
 const clock = { get minute() { return timetable.minute(trains?.time ?? previewTime); }, set minute(m) { if (trains) trains.time = Math.max(0, Math.min(timetable.day, timetable.second(m))); } };
-const play = await setupPlay({ renderer, scene, city, ground, blocks, me, keys, clock, settle, reach, zone, street: () => $('#street').textContent, map: () => $('#map').click() });
+const play = await setupPlay({ renderer, scene, city, ground, blocks, me, keys, clock, settle, reach, zone, traffic, crowd, cars, garage, street: () => $('#street').textContent, map: () => $('#map').click() });
 const dash = document.createElement('div'); dash.id = 'dash'; dash.className = 'pill'; dash.hidden = true; dash.innerHTML = '<span></span><b></b><div class="gauge"><i></i></div>'; document.body.append(dash);
 /** Name, gear and condition of the driven car. */
 function dashboard() {
@@ -645,10 +667,11 @@ addEventListener('keydown', (e) => {
   if (e.repeat) return;
   if (e.code === 'KeyM') { $('#map').click(); return; }
   keys.add(e.code);
-  const page = { Escape: undefined, KeyI: 'bag', KeyJ: 'missions' };
+  const page = { Escape: undefined, KeyI: 'bag', KeyJ: 'missions', KeyT: 'work' };
   if (e.code in page) { play.menu(page[e.code]); return; }
   if (e.code === 'KeyC') third = !third;
   if (e.code === 'KeyE' && !fly.on && intro >= 1 && !play.use()) { if (me.mode === 'bike') third = true; change(); }
+  if (e.code === 'KeyQ' && !fly.on) play.serve();
   if (e.code === 'KeyB' && !fly.on) callBike();
   if (e.code === 'KeyR') rescue();
   if (e.code === 'KeyP') debugging('toggle');
@@ -715,12 +738,13 @@ function frame(dt) {
   if (driving && me.mode !== 'car') driving.rest(dt);
   pose(dt);
   knocks?.update(dt, me.mode === 'car' && !fly.on ? car : null, driving, camera);
-  const player = { x: me.x, z: me.z, y: me.y, yaw: me.yaw, v: fly.on ? 0 : me.v, ...{ bike: { long: 0.9, wide: 0.35 }, foot: { long: 0.25, wide: 0.3 }, car: { long: (car?.kind.L ?? 4) / 2, wide: (car?.kind.W ?? 2) / 2 } }[me.mode] };
+  const player = { x: me.x, z: me.z, y: me.y, yaw: me.yaw, v: fly.on ? 0 : me.v, ...{ bike: { long: 0.9, wide: 0.35 }, foot: { long: 0.25, wide: 0.3 }, car: { long: (car?.kind.L ?? 4) / 2, wide: (car?.kind.W ?? 2) / 2, strikes: !fly.on } }[me.mode] };
+  play.before(dt, player, camera, fly.on);
   crowd?.update(dt, player, camera);
   if (traffic) {
     const still = cars.all.filter((c) => c.left).map((c) => ({ x: c.x, z: c.z, yaw: c.yaw, v: 0, long: cars.kinds[c.name].L / 2, wide: cars.kinds[c.name].W / 2 }));
     if (me.mode !== 'bike' && bike.group.visible) still.push({ x: bike.group.position.x, z: bike.group.position.z, yaw: bike.group.rotation.y, v: 0, long: 0.9, wide: 0.3 });
-    traffic.update(dt, [fly.on ? { ...player, long: -9, wide: -9 } : player, ...still], crowd.all.filter((o) => o.walker.group.visible), camera);
+    traffic.update(dt, [fly.on ? { ...player, long: -9, wide: -9 } : player, ...still], [...crowd.all.filter((o) => o.walker.group.visible), ...play.agents], camera);
   }
   trains?.update(dt, camera); station.userData.update(trains?.time ?? previewTime); railway.userData.update(camera);
   cars?.update(me.x, me.z);
@@ -747,6 +771,7 @@ function frame(dt) {
   ferrers.userData.update(camera);
   if (font.userData.update(camera)) shade.soon();
   camera.getWorldDirection(heading);
+  updateAudio.alarm = play.siren;
   if (!mapOnly) updateAudio(me, fly, heading, down('KeyW', 'ArrowUp') || touch.on, down('KeyS', 'ArrowDown'), trains, driving, traffic?.all, blocks);
   if (relief && !relief.update(me.x, me.z)) relief.reflect(renderer, scene, me.x, me.y, me.z);
   play.update(dt, fly.on);

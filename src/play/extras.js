@@ -1,0 +1,13 @@
+import { Person } from '../street/folk.js';
+
+/** People with a part of their own among those of the street: agents, passengers. They are drawn with the crowd, and move before it does. */
+export class Extras {
+  constructor(crowd) { this.crowd = crowd; this.spare = []; }
+  /** Somebody who looks like this; null when there is no more room in the crowd. */
+  get(look) {
+    let w = this.spare.pop(); if (w) w.dress(look); else { w = new Person(look); this.crowd.group.add(w.group); }
+    if (w.seat < 0) { this.spare.push(w); w.group.visible = false; return null; }
+    w.group.visible = true; return { walker: w, fallen: 0 };
+  }
+  free(one) { one.walker.group.visible = false; this.spare.push(one.walker); }
+}

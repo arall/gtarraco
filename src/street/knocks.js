@@ -48,11 +48,12 @@ export class Knocks {
 
   /** A car of the traffic leaves its lane for good and is one like the parked ones. */
   knocked(c) {
-    const { name, year, colour, code, x, y, z, yaw, pitch, roll } = c, own = { name, year, colour, code, x, y, z, yaw, pitch, roll, left: true, edges: [] };
-    this.traffic.gone(c); this.cars.all.push(own); return this.cars.raise(own);
+    const { name, year, colour, code, x, y, z, yaw, pitch, roll } = c, own = { name, year, colour, code, x, y, z, yaw, pitch, roll, left: true, edges: [] }, { chase } = c;
+    this.traffic.gone(c); this.cars.all.push(own); this.cars.raise(own); if (chase) this.rammed?.(own); return own;
   }
 
   felled(thing) {
+    this.fell?.(thing);
     this.heard(sort(thing), 0.8, thing.x, thing.z); if (thing.kind === 'signal') this.heard('crack', 0.5, thing.x, thing.z);
     const o = thing.fell(); o.traverse((m) => { m.castShadow = m.receiveShadow = true; m.layers.enable(SHADOW); });
     this.cars.loose.add(o); this.fallen.set(thing, o); this.moved(thing, [thing.x, thing.y, thing.z], [0, Math.sin(thing.turn / 2), 0, Math.cos(thing.turn / 2)]); this.changed();

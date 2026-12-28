@@ -1,7 +1,8 @@
 // What the player has and has done, kept in this browser. Characters and missions are data (public/); only what changes is here.
 // The game that goes on is written down by itself; the slots only when the player asks.
 const KEY = 'gtarraco.play', SLOT = 'gtarraco.slot.', REST = 10, HALF = 0.5;
-const FRESH = { cash: 20, bank: 150, bag: {}, health: 1, stamina: 1, day: 1, minute: null, step: {}, done: [], active: null, mark: null, at: null };
+const FRESH = { cash: 20, bank: 150, bag: {}, health: 1, stamina: 1, day: 1, minute: null, step: {}, done: [], active: null, mark: null, at: null, skill: { breath: 0, legs: 0, wheel: 0 }, worked: {}, garage: [] };
+const LEARN = { breath: 1 / 900, legs: 1 / 25000, wheel: 1 / 50000 };   // for a second of running, a metre by bike, a metre by car
 export const SLOTS = [1, 2, 3];
 
 const read = (key) => { try { return JSON.parse(localStorage.getItem(key)); } catch { return null; } };   // private window
@@ -32,6 +33,12 @@ export class State {
     return from;
   }
 
+  earn(sum) { this.cash = cents(this.cash + sum); }
+  /** Takes a fine or a bill, from the bank first; no more than there is. Gives what was paid. */
+  charge(sum) { const v = Math.min(sum, cents(this.cash + this.bank)), card = Math.min(v, this.bank); this.bank = cents(this.bank - card); this.cash = cents(this.cash - v + card); return v; }
+  /** One gets better at what one does. */
+  learn(what, much) { this.skill[what] = Math.min(1, this.skill[what] + much * LEARN[what]); }
+
   /** From one's pocket to the bank, or back when `sum` is negative; no more than there is. */
   deposit(sum) { const v = sum > 0 ? Math.min(sum, this.cash) : Math.max(sum, -this.bank); this.cash = cents(this.cash - v); this.bank = cents(this.bank + v); }
 
@@ -44,7 +51,7 @@ export class State {
   sprint(want, dt) {
     if (this.stamina <= 0) this.tired = true; else if (this.stamina > 0.2) this.tired = false;
     const goes = want && !this.tired;
-    this.stamina = Math.min(1, Math.max(0, this.stamina + (goes ? -dt / 25 : dt / 40)));
+    this.stamina = Math.min(1, Math.max(0, this.stamina + (goes ? -dt / (25 * (1 + this.skill.breath)) : dt / 40)));
     return goes;
   }
 

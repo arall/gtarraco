@@ -16,6 +16,7 @@ KINDS = {
     'supermarket': ('shop', 'supermarket'), 'corner_shop': ('shop', 'convenience'), 'bakery': ('shop', 'bakery'), 'arms': ('shop', 'weapons', 'hunting'),
     'pharmacy': ('amenity', 'pharmacy'), 'hospital': ('amenity', 'hospital'), 'police': ('amenity', 'police'), 'bank': ('amenity', 'bank'),
     'cash_machine': ('amenity', 'atm'), 'food': ('amenity', 'restaurant', 'fast_food'), 'bar': ('amenity', 'bar', 'pub', 'cafe'),
+    'garage': ('shop', 'car_repair'),
 }
 
 

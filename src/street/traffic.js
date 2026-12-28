@@ -40,7 +40,7 @@ export class Traffic {
       const body = k.body.clone(), mesh = new THREE.InstancedMesh(body, k.material, 10), codes = new THREE.InstancedBufferAttribute(new Float32Array(20), 2);
       body.setAttribute('code', codes); mesh.setColorAt(0, new THREE.Color()); this.kinds[name] = { mesh, codes, k }; this.show(mesh);
     }
-    this.wheels = Object.fromEntries(Object.keys(cars.wheels).map((rim) => [rim, this.show(new THREE.InstancedMesh(wheel(1, rim), cars.round, MOST * 4))]));
+    this.wheels = Object.fromEntries(Object.keys(cars.wheels).map((rim) => [rim, this.show(new THREE.InstancedMesh(wheel(1, rim), cars.round, (MOST + 6) * 4))]));
   }
 
   show(m) { m.count = 0; m.visible = false; m.frustumCulled = false; m.castShadow = m.receiveShadow = true; m.layers.enable(SHADOW); this.group.add(m); return m; }
@@ -94,25 +94,34 @@ export class Traffic {
     this.sum = this.near.reduce((s, q) => s + q.line.l * (1 + q.rank * 0.35), 0); this.want = Math.min(MOST, Math.round(this.near.reduce((s, q) => s + q.line.l, 0) / PER));
   }
 
-  choose(q) { const list = q.turns; if (!list.length) return null; let at = this.dice() * list.reduce((s, t) => s + (1 + t.to.rank) * (Math.abs(t.turn) < 0.5 ? 2 : 1), 0); for (const t of list) if ((at -= (1 + t.to.rank) * (Math.abs(t.turn) < 0.5 ? 2 : 1)) < 0) return t; return list.at(-1); }
+  /** Where to after a lane. Who chases (`chase`: { far, goal, halt, wants }, src/play/police.js) takes the shortest way. */
+  choose(q, c) {
+    const list = q.turns; if (!list.length) return null; if (c?.chase) { const far = (t) => c.chase.far.get(t.to) ?? 1e6; return list.reduce((a, b) => (far(b) < far(a) ? b : a)); }
+    let at = this.dice() * list.reduce((s, t) => s + (1 + t.to.rank) * (Math.abs(t.turn) < 0.5 ? 2 : 1), 0); for (const t of list) if ((at -= (1 + t.to.rank) * (Math.abs(t.turn) < 0.5 ? 2 : 1)) < 0) return t; return list.at(-1);
+  }
+
+  /** A car of one's own choice, somewhere in reach where nobody looks; null when there is no such place now. */
+  summon(own, camera) { if (!this.near.length) return null; let c = this.all.find((o) => !o.lane); if (!c) this.all.push(c = { lane: null }); return this.come(c, camera, false, own) ? c : null; }
 
   /** Puts a car on a lane in reach, where nobody sees it appear. */
-  come(c, camera, first) {
-    for (let turn = 0; turn < 10; turn++) {
-      let at = this.dice() * this.sum, q = this.near[0]; for (q of this.near) if ((at -= q.line.l * (1 + q.rank * 0.35)) < 0) break;
+  come(c, camera, first, own) {
+    // who chases comes from where the way is short, not from a street that leads away
+    const from = own?.chase ? this.near.filter((q) => own.chase.far.get(q) < own.within) : this.near, sum = own?.chase ? from.reduce((s, q) => s + q.line.l * (1 + q.rank * 0.35), 0) : this.sum; if (!from.length) return false;
+    for (let turn = 0; turn < (own ? 40 : 10); turn++) {
+      let at = this.dice() * sum, q = from[0]; for (q of from) if ((at -= q.line.l * (1 + q.rank * 0.35)) < 0) break;
       if (q.line.l < 9) continue;
       const s = 4 + this.dice() * (q.line.l - 8), { x, z } = q.line.at(s, {}), d = Math.hypot(x - this.where.x, z - this.where.z);
       const way = camera.getWorldDirection(new THREE.Vector3()), ahead = ((x - camera.position.x) * way.x + (z - camera.position.z) * way.z) / (Math.hypot(x - camera.position.x, z - camera.position.z) || 1);
       if (d > REACH || d < 14 || (!first && d < HIDDEN && (ahead > 0.2 || d < 40)) || this.all.some((o) => o !== c && o.lane && Math.hypot(o.x - x, o.z - z) < 13)) continue;
       if (q.cross.some((k) => Math.abs(k.s - s) < 5) || (q.stop && s < q.stop[0] + 4 && s > q.stop[0] - 5 - (q.v * 0.7) ** 2 / (2 * BRAKE))) continue;   // with room to stop at a red light
-      Object.assign(c, this.cars.some(this.dice), { lane: q, turn: null, before: null, s, next: this.choose(q), v: q.v * 0.7, eager: 0.88 + this.dice() * 0.2, rolled: 0, steer: 0, stuck: 0, waits: 0, yields: new Set(), holds: new Set(), by: null, dare: 0, past: new Set(), y: undefined });
+      Object.assign(c, this.cars.some(this.dice), { chase: null, rush: 0 }, own, { lane: q, turn: null, before: null, s, next: this.choose(q, own), v: q.v * 0.7, eager: own?.eager ?? 0.88 + this.dice() * 0.2, rolled: 0, steer: 0, stuck: 0, waits: 0, yields: new Set(), holds: new Set(), by: null, dare: 0, past: new Set(), y: undefined });
       this.pose(c, 1);
       return true;
     }
     return false;
   }
 
-  gone(c) { for (const t of c.holds) t.held.delete(c); c.holds.clear(); c.lane = null; }
+  gone(c) { for (const t of c.holds) t.held.delete(c); c.holds.clear(); c.lane = c.chase = null; }
 
   /** Do those who wait for each other stand in a ring, and is it for this one to go first? */
   ring(c) { let o = c.by, first = true; for (let n = 0; o && n < 12; n++) { if (o === c) return first; if (o.v > 0.3) return false; if (this.all.indexOf(o) < this.all.indexOf(c)) first = false; o = o.by; } return false; }
@@ -162,19 +171,20 @@ export class Traffic {
 
   /** `others`: { x, z, yaw, v, long, wide }: the player, and what he left in the road; `people`: those of the crowd. */
   drive(c, dt, others, people) {
-    const now = c.turn || c.lane, k = this.kinds[c.name].k, half = k.L / 2;
-    let go = (c.turn ? c.turn.v : c.lane.v) * c.eager, why = 0, by = null;
+    const now = c.turn || c.lane, k = this.kinds[c.name].k, half = k.L / 2, { chase } = c, bold = chase ? 1.6 : 1; c.rush -= dt;
+    let go = (c.turn ? c.turn.v * bold : chase ? Math.min(23, Math.max(14, c.lane.v * 1.9)) : c.lane.v) * c.eager, why = 0, by = null;
     const limit = (v, w) => { if (v < go) { go = v; why = w; } };
     if (!c.turn) {
       const left = c.lane.line.l - c.s, line = left - half - c.lane.hold;
-      if (c.next) limit(Math.sqrt(c.next.v ** 2 + 2 * BRAKE * 0.7 * Math.max(0, left - 1)), 0);
+      if (c.next) limit(Math.sqrt((c.next.v * bold) ** 2 + 2 * BRAKE * 0.7 * Math.max(0, left - 1)), 0);
       // who stands at a red light keeps no junction
-      const red = c.lane.stop && c.lane.stop[0] - c.s - half > -1.2 && this.light(c.lane) > 0; if (red && c.next?.held.delete(c)) c.holds.delete(c.next);
-      if (c.next && !red && left < 26 && left - half > -1 && !this.enter(c, c.next, line)) { limit(this.within(line - 0.3), 2); if (why === 2) by = this.block; }
-      if (c.lane.give === 2 && !c.halted) { if (line < 1.2 && c.v < 0.3) c.halted = true; else if (left < 26) limit(Math.max(0.25, this.within(line - 0.5)), 2); }
+      const red = c.lane.stop && c.lane.stop[0] - c.s - half > -1.2 && this.light(c.lane) > 0 && !chase && !(c.rush > 0); if (red && c.next?.held.delete(c)) c.holds.delete(c.next);
+      if (c.next && !chase && !red && left < 26 && left - half > -1 && !this.enter(c, c.next, line)) { limit(this.within(line - 0.3), 2); if (why === 2) by = this.block; }
+      if (c.lane.give === 2 && !c.halted && !chase) { if (line < 1.2 && c.v < 0.3) c.halted = true; else if (left < 26) limit(Math.max(0.25, this.within(line - 0.5)), 2); }
     }
+    if (chase?.halt) limit(0, 1); else if (chase?.wants && !c.turn && c.lane === chase.goal.lane && chase.goal.s > c.s - 3) limit(this.within(Math.max(0, chase.goal.s - c.s)), 1);
     // lights of this lane, and of the next one, which may stand right behind the turn
-    const lamp = (lane, off) => { if (!lane.stop) return; const d = off + lane.stop[0] - half, l = d > -1.2 && d < 45 ? this.light(lane) : 0; if (l === 2 || (l === 1 && d > c.v * c.v / (2 * BRAKE * 1.4))) limit(this.within(d), 1); };
+    const lamp = (lane, off) => { if (!lane.stop || chase || c.rush > 0) return; const d = off + lane.stop[0] - half, l = d > -1.2 && d < 45 ? this.light(lane) : 0; if (l === 2 || (l === 1 && d > c.v * c.v / (2 * BRAKE * 1.4))) limit(this.within(d), 1); };
     if (c.turn) lamp(c.turn.to, c.turn.line.l - c.s); else { lamp(c.lane, -c.s); if (c.next) lamp(c.next.to, c.lane.line.l - c.s + c.next.line.l); }
     // people who cross, or want to
     c.yields.clear();
@@ -199,14 +209,15 @@ export class Traffic {
         q.x = p.x; q.z = p.z;
       }
     }
+    if (chase && by && !by.chase) by.rush = 2;   // who hears the siren behind him gets out of the way, also past a red light
     const hard = why === 4 || why === 3 ? 7 : 4.5; c.why = why; c.by = by; c.dare -= dt;
     if (c.stuck > 4 && c.by && this.ring(c)) { if (c.dare <= 0) c.past.clear(); c.past.add(c.by); c.dare = 5; }
-    c.v = Math.max(0, go > c.v ? Math.min(go, c.v + PULL * (1 - c.v / 26) * dt) : Math.max(go, c.v - hard * dt));
+    c.v = Math.max(0, go > c.v ? Math.min(go, c.v + (chase ? 2 : 1) * PULL * (1 - c.v / 26) * dt) : Math.max(go, c.v - hard * dt));
     c.waits = c.v < 0.4 && why === 2 ? c.waits + dt : c.v > 2 ? 0 : c.waits; c.stuck = c.v < 0.2 && why !== 1 ? c.stuck + dt : 0;
     c.s += c.v * dt; c.rolled += c.v * dt;
     if (c.s > now.line.l) {
       c.s -= now.line.l; c.before = now;
-      if (c.turn) { c.lane = c.turn.to; c.turn = null; c.next = this.choose(c.lane); c.halted = false; } else if (c.next) { c.turn = c.next; c.turn.held.add(c); c.holds.add(c.turn); c.next = null; } else { this.gone(c); return; }
+      if (c.turn) { c.lane = c.turn.to; c.turn = null; c.next = this.choose(c.lane, c); c.halted = false; } else if (c.next) { c.turn = c.next; c.turn.held.add(c); c.holds.add(c.turn); c.next = null; } else { this.gone(c); return; }
     }
     // a junction is free again when the rear has left it
     if (c.holds.size) for (const t of c.holds) if (t !== c.turn && t !== c.next && (t.to !== c.lane || c.turn || c.s > half + 1.5)) { t.held.delete(c); c.holds.delete(t); }
@@ -240,7 +251,7 @@ export class Traffic {
       if (d > REACH || (c.stuck > 25 && (d > 90 || !this.seen(c, camera)))) this.gone(c); else if (!c.turn) c.lane.busy = true;
     }
     for (let k = this.fresh ? MOST : 1; k > 0 && this.near.length; k--) {
-      if (this.all.reduce((n, c) => n + (c.lane ? 1 : 0), 0) >= this.want) break;
+      if (this.all.reduce((n, c) => n + (c.lane && !c.chase ? 1 : 0), 0) >= this.want) break;
       let c = this.all.find((o) => !o.lane); if (!c) this.all.push(c = { lane: null });
       this.come(c, camera, this.fresh);
     }

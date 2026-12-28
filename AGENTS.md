@@ -36,7 +36,7 @@ default), Spanish and English: add every text to `src/i18n.js`, or `src/jokes.js
 | `src/paving.js` | real paving of the surveyed stretches; `src/ground.js` is the terrain elsewhere |
 | `src/street/`, `public/cars/`, `public/people/` | the player on foot, cars, people, and how often each is seen: `docs/street_life.md` |
 | `src/street/human.js`, `src/street/folk.js`, `scripts/humans.py`, `scripts/folk.py`, `public/people/humans/`, `public/people/folk/` | people with real bodies: those with a name and the player; the crowd in one draw: `docs/humans.md` |
-| `src/play/`, `public/missions/`, `public/characters/`, `scripts/voices.py` | missions, characters with a name, shops, money, health, menu, saved games, insides: `docs/missions.md` |
+| `src/play/`, `public/missions/`, `public/characters/`, `scripts/voices.py` | missions, characters with a name, shops, money, health, work, police, home, menu, saved games, insides: `docs/missions.md` |
 | `src/railway.js`, `src/catenary.js`, `src/landmarks/station.js`, `src/street/trains.js`, `rolling.js`, `timetable.js`, `scripts/railway.py`, `scripts/timetable.mjs` | tracks, bridges, masts and wires, the station, the trains, their shapes, their timetable: `docs/street_life.md` |
 | `src/trees.js`, `src/furniture.js`, `src/pieces.js`, `src/seu.js` | trees, street furniture, its models and which stands where, the porch of Pla de la Seu |
 | `src/landmarks/cathedral*.js`, `scripts/cathedral_figures.mjs` | the cathedral (kit, front, body), its great steps and trees; bakes its statues into `public/city/cathedral.bin` |
@@ -89,6 +89,7 @@ node scripts/front_shot.mjs <wall>            # one wall alone
 python3 scripts/hidden_doors.py [house ...]   # do bodies of a house cover its own doors and windows?
 node scripts/missing_letters.mjs              # goes past every described wall in the whole game: does every sign have its letters?
 node scripts/play_basics_check.mjs OUTDIR     # bars, clock, bank, shops, bag, map, saved games, hospital
+node scripts/play_systems_check.mjs OUTDIR    # work, police, workshop, home, skills
 node scripts/drive_check.mjs                  # how the driven car behaves, without the game: seconds
 node scripts/car_sound.mjs OUT.wav            # how a drive sounds, as a file to listen to
 node scripts/ride_check.mjs                   # rides the main streets: fps, worst frames with their place, draws and triangles; quiet machine for the fps

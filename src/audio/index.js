@@ -4,6 +4,7 @@ import { createBike } from './bike.js';
 import { blows, createCar } from './car.js';
 import { createCity } from './city.js';
 import { createTraffic } from './traffic.js';
+import { createSiren } from './siren.js';
 
 export function setupAudio() {
   if (!window.AudioContext) return Object.assign(() => {}, { knock() {} });
@@ -13,7 +14,7 @@ export function setupAudio() {
     const saved = localStorage.getItem('gtarraco.volume');
     if (saved !== null && levels.includes(Number(saved))) volume = Number(saved);
   } catch { /* Storage is optional. */ }
-  let previous = volume || 50, ctx, master, city, bike, car, traffic, side = null, next = 0;
+  let previous = volume || 50, ctx, master, city, bike, car, traffic, siren, side = null, next = 0;
   const button = document.createElement('button');
   document.querySelector('#menu').prepend(button);
   const credits = document.createElement('a');
@@ -47,6 +48,7 @@ export function setupAudio() {
         const chance = random(4127), beats = blows(ctx, chance);
         car = createCar(ctx, master, noise, chance, import.meta.env.BASE_URL, beats);
         traffic = createTraffic(ctx, master, noise, beats);
+        siren = createSiren(ctx, master);
         master.gain.setTargetAtTime(volume / 100, ctx.currentTime, 0.12);
       } catch (error) {
         console.warn('Audio unavailable', error);
@@ -86,6 +88,7 @@ export function setupAudio() {
     bike({ x, z, speed: Math.abs(me.v), pedaling, braking, riding: !fly.on && me.mode === 'bike' });
     side = { x, z, rightX: -heading.z / length, rightZ: heading.x / length };
     if (others) update.others = traffic({ ...side, up: fly.on ? fly.y - me.y : 0, inside: !fly.on && me.mode === 'car' }, others, (c) => fly.on || blocks.free(x, z, c.x, c.z, me.y + 1.7) === 1);
+    siren(update.alarm ?? null, side);
     if (driving) car.load();
     const drives = !fly.on && me.mode === 'car' && driving?.body; car.update(drives ? { rpm: driving.rpm, load: driving.load, speed: driving.speed, skid: driving.skid, dead: driving.dead } : null);
   };

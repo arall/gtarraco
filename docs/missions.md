@@ -11,7 +11,7 @@ New content is data, not code. `python3 scripts/check_missions.py` says what is 
 | `public/items.json` | things: name, price, `at` the kinds of places that sell them, `here` when they are had at the counter, `effects` on the bars of the player |
 | `public/city/places.json` | shops and services by kind; made by `scripts/places.py` from OpenStreetMap. Do not edit it |
 | `public/city/places_own.json` | places and corrections by hand; `door` is where one stands to go in |
-| `src/play/` | `index.js` steps, scenes, shops, screen; `rooms.js` and `boada.js` insides, built with `kit.js`; `cast.js` actors; `state.js` what is kept in the browser; `menu.js` the menu and the counters; `options.js` what the player chose |
+| `src/play/` | `index.js` steps, scenes, shops, screen; `rooms.js` and `boada.js` insides, built with `kit.js`; `cast.js` actors; `state.js` what is kept in the browser; `menu.js` the menu and the counters; `options.js` what the player chose; `jobs.js` work; `police.js` stars and chases; `extras.js` people with a part among those of the street |
 
 ## A new mission
 1. Copy `public/missions/pa_boada/`, change `mission.json`, add its name to `index.json`.
@@ -27,8 +27,16 @@ New content is data, not code. `python3 scripts/check_missions.py` says what is 
 - **Money**: shops take cash first, then the card. Every bank of the map has a cash machine.
 - **Places**: a kind of place opens when something in `items.json` is sold there. Only supermarkets have a room; the others are a window.
 - **Cars** (`condition` in `main.js`): each knock adds its speed; at 120 m/s in all the engine stops. A car that is left with dents keeps them until it is far away.
-- **Saved games**: the game that goes on is written every 10 s and when a window shuts; three slots by hand. Kept: money, bag, bars, day and hour, missions, mark, place. Not kept: cars, traffic, the bike.
+- **Saved games**: the game that goes on is written every 10 s and when a window shuts; three slots by hand. Kept: money, bag, bars, day and hour, missions, mark, place. Also kept: cars at home, skills, work done. Not kept: other cars, traffic, the police, the bike.
 - Prices, harm and what food does are guessed. `node scripts/play_basics_check.mjs <folder>` goes through all of it.
+
+## Work, police, workshop, home
+All rules and numbers are our own and guessed; no code or data of another game was used. `node scripts/play_systems_check.mjs <folder>` goes through all of it.
+- **Work** (`WORK` in `jobs.js`, key `T`): deliveries by bike or on foot from true bars, restaurants and bakeries to the door of a house; passengers and injured people in any car. Against the clock; what comes one after the other pays more, knocks cost. Flying or jumping over the map ends it.
+- **Police** (`police.js`): `WRONG` says how many points a deed gives, `STARS` how many make a star. Car thefts, crashes and broken things count only when somebody is near enough to see. Cars take the shortest way along the lanes (`chase` in `src/street/traffic.js`), others make way, the crew gets out and runs. They go to where one was last seen, then search wider; unseen for a while, a star goes. Caught: 40 € a star, and out of the police station the next morning.
+- **Workshops** (`garage`, `shop=car_repair` in OpenStreetMap): by car, key `Q`. Mending costs by the knocks. Another colour while nobody looks makes the police forget.
+- **Home** (`home` in `places_own.json`): made up, a house of Rambla Nova. A bed (heals, saves, moves the clock) and room for three cars.
+- **Skills** (`LEARN` in `state.js`): running gives breath, cycling stronger legs, driving a little more grip.
 
 ## What is made with AI
 Beside every sound lies `<scene>.ai.json` with provider, model, id, settings and prompt of each voice, seed and date. The voices were designed from a text; the id works for others only when
@@ -50,4 +58,5 @@ A tribute to Eduard Boada i Pascual (1942-2024), who ran the bar at Carrer Rovir
 - Boada is a likeness by eye (`docs/humans.md`).
 - The front of the house lacks its lattice door, the tiles "Casa Boada" and the window "Entrepans".
 - Insides are seen, not walked in. Shops are as OpenStreetMap has them; some have closed.
-- A bar for focus does not exist yet; food already names it. The armourer and the police do nothing yet.
+- A bar for focus does not exist yet; food already names it. The armourer does nothing yet.
+- The police use ordinary white cars with a blue light, without letters or stripes; agents have the clothes of the crowd. They do not block roads or ram.

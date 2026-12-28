@@ -105,7 +105,7 @@ CC0 recordings, cut by `scripts/sounds.py`, 200 kB, fetched with the physics. A 
 - No vans, motorcycles, taxis or buses yet, though `fleet.json` has their numbers. Parking is known for 37 sides of streets only.
 - Traffic lights: some 31 posts stand on the road as it is drawn outside the surveyed streets; the posts are measured, the kerbs there are not. No light has a phase of its own for turning.
 - Driving: no glass flies, no wheel or bumper comes off, a car cannot be mended (one left some 170 m behind is whole again). A driver knocked out of the traffic does not get out. The arms of large traffic lights stop nobody. Grip, springs, gears and the height of the centre of gravity are guessed, the same rule for every model; the power of hybrids (both motors) is from memory.
-- Cars do not change lanes or overtake, and moving ones cannot be taken. Now and then two brush each other in a turn. A car pushes people aside, it does not hurt them.
+- Cars do not change lanes or overtake, and moving ones cannot be taken. Now and then two brush each other in a turn. The driven car knocks people down from 16 km/h; they lie a while and get up. The other cars push them aside.
 - Faces are simple, and there are no children, dogs or trolleys.
 
 ## Photographs read for the cars

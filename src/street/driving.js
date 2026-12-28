@@ -258,8 +258,8 @@ export class Driving {
     // Jolt keeps the grip ahead and the grip aside of a tyre apart; in truth they share one, and a locked wheel has little left for the side.
     this.grip = new Jolt.WheeledVehicleControllerCallbacksJS(); const wheels = [0, 1, 2, 3].map((i) => this.vehicle.GetWheel(i));
     this.grip.OnTireMaxImpulseCallback = (i, out, press, ahead, aside) => {
-      const o = Jolt.wrapPointer(out, Jolt.TireMaxImpulseCallbackResult), sound = 1 - 0.4 * (car.harm?.bent[i] ?? 0), most = GRIP * sound * aside * press, used = Math.min(0.9 * most, Math.abs(wheels[i].GetLongitudinalLambda()));
-      o.mLongitudinalImpulse = GRIP * sound * ahead * press; o.mLateralImpulse = this.hand && i > 1 ? SLIDE * most : Math.sqrt(most * most - used * used);
+      const o = Jolt.wrapPointer(out, Jolt.TireMaxImpulseCallbackResult), sound = 1 - 0.4 * (car.harm?.bent[i] ?? 0), grip = GRIP * sound * (1 + 0.12 * (this.skill ?? 0)), most = grip * aside * press, used = Math.min(0.9 * most, Math.abs(wheels[i].GetLongitudinalLambda()));
+      o.mLongitudinalImpulse = grip * ahead * press; o.mLateralImpulse = this.hand && i > 1 ? SLIDE * most : Math.sqrt(most * most - used * used);
     };
     this.grip.SetWheeledVehicleController(this.controller);
   }
@@ -302,7 +302,7 @@ export class Driving {
     this.ahead = (vx * fx + vz * fz) / l; this.speed = Math.hypot(vx, vz); this.slip = this.ahead > 3 ? Math.atan2((vx * fz - vz * fx) / l, this.ahead) : 0;
   }
 
-  /** `keys`: { gas, back, hand, want }, `want` 1 for left, -1 for right; `dead`: the engine is silent. Moves `me` and `car`. */
+  /** `skill`, 0 to 1, of who drives gives the tyres a little more grip. `keys`: { gas, back, hand, want }, `want` 1 for left, -1 for right; `dead`: the engine is silent. Moves `me` and `car`. */
   update(me, car, { gas, back, hand, want, dead = false }, dt) {
     this.dead = dead;
     if (dt <= 0) return;

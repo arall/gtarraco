@@ -1,0 +1,252 @@
+{
+ "wall": "c2930431CF5523B_2",
+ "note": "30: brick-red surrounds, white foot, high narrow window with white guard.",
+ "sections": [
+  {
+   "x0": 0,
+   "x1": 5.29,
+   "top": 5.57,
+   "skin": {
+    "m": "stucco_rough",
+    "t": [
+     211,
+     177,
+     151
+    ]
+   },
+   "trims": [
+    {
+     "x0": 0,
+     "x1": 5.29,
+     "h0": 5.2,
+     "h1": 5.57,
+     "type": "cornice",
+     "skin": {
+      "m": "stucco_rough",
+      "t": [
+       172,
+       83,
+       67
+      ]
+     },
+     "out": 0.28,
+     "style": "moulded"
+    }
+   ],
+   "ground": [
+    {
+     "x0": 2.6,
+     "x1": 3.48,
+     "h0": 0,
+     "h1": 2.08,
+     "kind": "door",
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       54,
+       53,
+       51
+      ]
+     },
+     "style": "old iron and glass door to the ground plain bars",
+     "depth": 0.34,
+     "surround": {
+      "style": "flat",
+      "skin": {
+       "m": "stucco_rough",
+       "t": [
+        172,
+        83,
+        67
+       ]
+      },
+      "w": 0.16,
+      "out": 0.032
+     }
+    }
+   ],
+   "windows": [
+    {
+     "x0": 1.14,
+     "x1": 1.84,
+     "h0": 3.25,
+     "h1": 4.64,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        231,
+        228,
+        218
+       ]
+      },
+      "leaves": 2
+     },
+     "blind": {
+      "type": "roller",
+      "down": 0.03,
+      "skin": {
+       "m": "slats_roller",
+       "t": [
+        223,
+        216,
+        201
+       ]
+      }
+     },
+     "sill": {
+      "out": 0.05,
+      "skin": {
+       "m": "stucco_rough",
+       "t": [
+        222,
+        206,
+        182
+       ]
+      }
+     },
+     "surround": {
+      "style": "flat",
+      "skin": {
+       "m": "stucco_rough",
+       "t": [
+        172,
+        83,
+        67
+       ]
+      },
+      "w": 0.16,
+      "out": 0.032
+     }
+    },
+    {
+     "x0": 0.95,
+     "x1": 1.76,
+     "h0": 1.06,
+     "h1": 2.04,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        231,
+        228,
+        218
+       ]
+      },
+      "leaves": 2
+     },
+     "blind": {
+      "type": "roller",
+      "down": 0.83,
+      "skin": {
+       "m": "slats_roller",
+       "t": [
+        223,
+        216,
+        201
+       ]
+      }
+     },
+     "sill": {
+      "out": 0.05,
+      "skin": {
+       "m": "stucco_rough",
+       "t": [
+        222,
+        206,
+        182
+       ]
+      }
+     },
+     "grille": {
+      "style": "bars",
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        231,
+        228,
+        218
+       ]
+      },
+      "out": 0.025
+     },
+     "surround": {
+      "style": "flat",
+      "skin": {
+       "m": "stucco_rough",
+       "t": [
+        172,
+        83,
+        67
+       ]
+      },
+      "w": 0.16,
+      "out": 0.032
+     }
+    }
+   ],
+   "extras": [
+    {
+     "x0": 0,
+     "x1": 5.29,
+     "h0": 5.08,
+     "h1": 5.18,
+     "type": "cables"
+    },
+    {
+     "x0": 2.94,
+     "x1": 3.14,
+     "h0": 2.39,
+     "h1": 2.55,
+     "type": "house_number",
+     "text": "30"
+    },
+    {
+     "x0": 1.12,
+     "x1": 1.86,
+     "h0": 3.24,
+     "h1": 3.61,
+     "type": "fence",
+     "style": "railing",
+     "base": 0,
+     "out": 0.06,
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       231,
+       228,
+       218
+      ]
+     }
+    },
+    {
+     "x0": 2.58,
+     "x1": 2.85,
+     "h0": 1.14,
+     "h1": 1.47,
+     "type": "ac",
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       25,
+       98,
+       63
+      ]
+     },
+     "style": "plain"
+    }
+   ],
+   "base": {
+    "top": 0.46,
+    "skin": {
+     "m": "stucco_rough",
+     "t": [
+      222,
+      222,
+      216
+     ]
+    }
+   }
+  }
+ ]
+}

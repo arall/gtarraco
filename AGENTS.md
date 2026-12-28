@@ -45,7 +45,7 @@ default), Spanish and English: add every text to `src/ui/i18n.js`, or `src/ui/jo
 | `src/city/paving.js` | real paving of the surveyed stretches; `src/city/ground.js` is the terrain elsewhere |
 | `src/street/`, `public/cars/`, `public/people/` | the player on foot, cars, people, and how often each is seen: `docs/street_life.md` |
 | `src/street/human.js`, `src/street/folk.js`, `scripts/street/humans.py`, `scripts/street/folk.py`, `public/people/humans/`, `public/people/folk/` | people with real bodies: those with a name and the player; the crowd in one draw: `docs/humans.md` |
-| `src/play/`, `public/missions/`, `public/characters/`, `scripts/street/voices.py` | missions, characters with a name, shops, money, health, work, police, home, menu, saved games, insides: `docs/missions.md` |
+| `src/play/`, `public/missions/`, `public/characters/`, `scripts/street/voices.py` | missions, characters with a name, shops, money, health, work, police, home, menu, saved games, insides: `docs/missions.md`; the police, what brings them and who comes: `docs/police.md` |
 | `src/city/railway.js`, `src/city/catenary.js`, `src/landmarks/station.js`, `src/street/trains.js`, `rolling.js`, `timetable.js`, `scripts/street/railway.py`, `scripts/street/timetable.mjs` | tracks, bridges, masts and wires, the station, the trains, their shapes, their timetable: `docs/street_life.md` |
 | `src/city/trees.js`, `src/city/furniture.js`, `src/city/pieces.js`, `src/city/seu.js` | trees, street furniture, its models and which stands where, the porch of Pla de la Seu |
 | `src/landmarks/cathedral*.js`, `scripts/landmarks/cathedral_figures.mjs` | the cathedral (kit, front, body), its great steps and trees; bakes its statues into `public/city/cathedral.bin` |

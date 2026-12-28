@@ -10,6 +10,8 @@ Run `scripts/ground/claustre_lane_ground.py` after `scripts/ground/claustre_grou
 
 Register new standalone surveys in `src/city/pavings.json`. The game, parking fitter and street map use this list. Balcó, Ferrers and Prim have their own loaders.
 
+Run `cols_gap_ground.py` after `part_alta_ground.py` for the west end of Plaça de les Cols. The grid repeats and the slab margin continue the pattern visible on the square.
+
 | file | does |
 |---|---|
 | `scripts/panos/ground_views.py` | top views for reading: `ortho` (ICGC, 5 cm a pixel), `mosaic` (panoramas on the ground plane, 0.5-2 cm), `ruled` |

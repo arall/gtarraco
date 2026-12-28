@@ -55,7 +55,7 @@ free = unary_union([p for p in getattr(free, 'geoms', [free]) if p.intersects(wa
 # It runs on under the fronts, whose doors stand back.
 outline = free.buffer(.7, join_style='mitre').intersection(reach).buffer(0)
 plan = Plan(outline)
-ends = [MERCERIA.end(-33, -9, 1, 0, 16), CALDERERS.end(-9, 0, 1, 0, 6), CUIRATERIES.end(-27, 0, 1, 0, 6), CUIRATERIES.end(62, 1, -1, 0, 6),      # below BAIXADA scripts/ground/ferrers_ground.py goes on: no end there
+ends = [CALDERERS.end(-9, 0, 1, 0, 6), CUIRATERIES.end(-27, 0, 1, 0, 6), CUIRATERIES.end(62, 1, -1, 0, 6),      # below BAIXADA scripts/ground/ferrers_ground.py goes on: no end there
         COQUES.end(21, 0, -1, 0, 5),        # Coques goes on to the north in coques_ground.py: no end there
         FORUM.end(16, -35, -.32, .947, 7), FORUM.end(71, -7, -1, 0, 5), FORUM.end(66, 10, 0, -1, 6)]
 
@@ -304,5 +304,7 @@ vales = [vale(MID, (2.4, 0), (50.4, 0), 2.2, 2.2, .06, .2), vale(MID, (-5.4, 0),
 TABLES = [(13.6, -18.4), (15.4, -17.8), (17.4, -16.9), (19.2, -16.2), (12.9, -16), (15, -15.2), (17.2, -14.6), (11.9, -13.8), (14.3, -13), (16.6, -12.3), (11.6, -11.5), (13.9, -11), (11.2, -9.3)]
 post = lambda street, s, t: ['bollard', *street.at(s, t), 0]
 # Cavallers and Nau go on without a seam: scripts/ground/nau_ground.py
-plan.write('public/city/ground/part_alta.json', MAJOR, ends, beside=[MISERICORDIA.rect(4, -6, 8.1, 6), MISERICORDIA.rect(45.9, 0, 50, 10)], sunk=TOP, fine=.55, vales=vales, trees=[], drop=['bollard', 'table'],
+# cols_gap reads this outline, so describe its seam directly on the Merceria axis.
+cols_edge = MERCERIA.rect(-33.2, -12, -32.9, 5).difference(built.buffer(-.7))
+plan.write('public/city/ground/part_alta.json', MAJOR, ends, beside=[MISERICORDIA.rect(4, -6, 8.1, 6), MISERICORDIA.rect(45.9, 0, 50, 10), cols_edge], sunk=TOP, fine=.55, vales=vales, trees=[], drop=['bollard', 'table'],
            things=[*[['table', *FORUM.at(s, t), s * 1.3] for s, t in TABLES], post(CUIRATERIES, 2.5, -1.25), post(CUIRATERIES, 2.5, .15), post(CUIRATERIES, -3.2, .1), post(MERCERIA, 38.6, 3.05), post(MERCERIA, 38.6, -.95)])

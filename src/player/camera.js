@@ -1,0 +1,57 @@
+import * as THREE from 'three';
+
+/** The camera: from behind, from the saddle, from the seat, flying, and the flight down to the street. */
+export function setupCamera(my) {
+  const { camera, ground, blocks, under, bike, me, look, fly } = my;
+
+  const eye = new THREE.Vector3(), aim = new THREE.Vector3(), chase = new THREE.Vector3();
+  /** Below the ground: the share of the way back to the camera that is free. */
+  function behind() {
+    const { roof } = under.space(me.x, me.z); let f = 0.12;
+    for (let k = 3; k <= 20; k++) { const s = under.space(me.x + (chase.x - me.x) * k / 20, me.z + (chase.z - me.z) * k / 20, 0.15); if (!s || s.floor + 0.8 > roof) break; f = k / 20; }
+    return f;
+  }
+
+  let drift = 0;
+  function film(dt) {
+    if (fly.on) {
+      camera.position.set(me.x, fly.y, me.z);
+      camera.rotation.set(look.pitch, me.yaw, 0, 'YXZ');
+      return;
+    }
+    if (me.mode !== 'foot' && !look.held && Math.abs(me.v) > 1) { look.yaw *= Math.exp(-dt * 1.2); look.pitch *= Math.exp(-dt * 1.2); }
+    drift += ((me.mode === 'car' && my.driving ? my.driving.slip : 0) - drift) * Math.min(1, dt * 4);
+    const yaw = me.yaw + look.yaw + (my.third ? drift * 0.6 : 0);   // in a slide it looks where the car goes
+    if (my.third) {
+      const p = 0.16 - look.pitch * 0.8, r = { bike: 4.6, foot: 3.4, car: 6.6 }[me.mode];
+      chase.set(me.x + Math.sin(yaw) * Math.cos(p) * r, 0, me.z + Math.cos(yaw) * Math.cos(p) * r);
+      const f = me.low ? behind() : Math.max(0.12, blocks.free(me.x, me.z, chase.x, chase.z, me.y + 1.8) - 0.06);
+      eye.set(me.x + (chase.x - me.x) * f, me.y + 1.45 + Math.sin(p) * r * f, me.z + (chase.z - me.z) * f);
+      if (me.low) { const s = under.space(eye.x, eye.z), roof = Math.min(s?.roof ?? Infinity, under.space(me.x, me.z).roof); eye.y = Math.min(Math.max(eye.y, (s?.floor ?? me.y) + 0.5), roof - 0.2); } else eye.y = Math.max(eye.y, ground.at(eye.x, eye.z) + 0.4);
+      aim.set(me.x - Math.sin(yaw), me.y + 1.5, me.z - Math.cos(yaw));
+    } else if (me.mode !== 'bike') {
+      if (me.mode === 'car') my.car.group.localToWorld(eye.set(-0.36, my.car.kind.H * 0.8, 0.1)); else eye.set(me.x, me.y + 1.64, me.z);
+      const p = look.pitch + (me.mode === 'car' ? my.car.pitch - 0.04 : 0);
+      aim.set(eye.x - Math.sin(yaw) * Math.cos(p), eye.y + Math.sin(p), eye.z - Math.cos(yaw) * Math.cos(p));
+    } else {
+      bike.lean.updateMatrixWorld(true);
+      bike.lean.localToWorld(eye.set(0, 1.68, 0.42));
+      const p = me.pitch * 0.75 - 0.27 + look.pitch;
+      aim.set(eye.x - Math.sin(yaw) * Math.cos(p), eye.y + Math.sin(p), eye.z - Math.cos(yaw) * Math.cos(p));
+    }
+    camera.up.set(0, 1, 0);
+    if (my.intro < 1) {
+      my.intro = Math.min(1, my.intro + dt / (my.arriving ? 1.65 : 6));
+      const s = 1 - my.intro * my.intro * (3 - 2 * my.intro);
+      const h = s ** 2 * (my.arriving ? 145 : 620), back = s * (my.arriving ? 3 : 560);
+      if (my.intro === 1) my.arriving = false;
+      eye.x += Math.sin(yaw + s * 0.9) * back; eye.z += Math.cos(yaw + s * 0.9) * back; eye.y += h;
+      eye.y = Math.max(eye.y, ground.at(eye.x, eye.z) + 30 * Math.min(1, s * 8));
+    }
+    camera.position.copy(eye);
+    camera.lookAt(aim);
+    if (!my.third && me.mode === 'bike') camera.rotateZ(me.lean * 0.55);
+  }
+
+  Object.assign(my, { film });
+}

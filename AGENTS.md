@@ -23,10 +23,11 @@ default), Spanish and English: add every text to `src/ui/i18n.js`, or `src/ui/jo
 ## Where things are
 | | |
 |---|---|
-| `src/main.js` | puts the scene together; places, controls, camera |
+| `src/main.js` | puts the scene together, in an order that matters, and draws each frame |
+| `src/player/` | the player: `state.js` (what its modules share, `my`), `placing.js` (on and off things, flying, jumps), `moving.js`, `camera.js`, `controls.js`, `places.js`; the screen is `src/ui/hud.js` |
 | `src/city/`, `src/engine/`, `src/ui/` | the town by rule and its ground; speed, picture and tools; words, map, loading and notes |
 | `src/yards/` | fences, gates and walls of single yards, one a file |
-| `src/landmarks/index.js` | the list of the landmarks that need nothing but the plan and the ground |
+| `src/landmarks/index.js`, `src/landmarks/placed.js` | the lists of the landmarks: those that need nothing but the plan and the ground; those with plans, materials or terrain of their own |
 | `public/city/ground/` | the surveyed pavings, one a street, listed in `src/city/pavings.json`; those of `balco`, `ferrers`, `palmeres` and `prim` lie in `public/city/` with the rest of their landmark |
 | `src/ui/i18n.js`, `src/ui/jokes.js` | the words of the screen and of the loading, in three languages |
 | `src/city/buildings.js`, `src/city/roofs.js`, `src/city/terraces.js` | bodies, tiled roofs and flat roofs of the houses |

@@ -1,0 +1,113 @@
+/** How the player moves, a step at a time: riding, walking, driving, flying; `pose` puts bike, body or car in its place. */
+export function setupMoving(my) {
+  const { scene, ground, blocks, cars, traffic, trains, under, bike, walker, mine, shade, me, look, touch, fly, down, push, run } = my;
+
+  function ride(dt) {
+    const pedalling = down('KeyW', 'ArrowUp') || touch.on, braking = down('KeyS', 'ArrowDown');
+    const want = (down('KeyA', 'ArrowLeft') ? 1 : 0) - (down('KeyD', 'ArrowRight') ? 1 : 0) - (touch.on ? touch.x : 0);
+    const fx = -Math.sin(me.yaw), fz = -Math.cos(me.yaw);
+    const slope = (ground.at(me.x + fx * 0.8, me.z + fz * 0.8) - ground.at(me.x - fx * 0.8, me.z - fz * 0.8)) / 1.6;
+    const power = my.play.sprint(down('ShiftLeft', 'ShiftRight'), dt) ? 1000 : 520, strong = power * (1 + 0.3 * my.play.skill.legs);
+    let a = -9.81 * Math.max(-0.35, Math.min(0.35, slope)) * 0.8 - 0.0042 * me.v * Math.abs(me.v) - 0.12 * Math.sign(me.v) * Math.min(1, Math.abs(me.v) * 4);
+    if (pedalling) a += Math.min(3.4, strong / 88 / Math.max(me.v, 0.5));
+    if (braking) a += me.v > 0.15 ? -6 : -1.2;
+    else if (!pedalling && Math.abs(me.v) < 0.35) { a = 0; me.v = 0; }
+    me.v = Math.max(braking ? -1.4 : pedalling ? 0.3 : -0.5, Math.min(18, me.v + a * dt));
+
+    const most = 0.62 / (1 + (me.v / 4.2) ** 2 * 0.9);
+    me.steer += (want * most - me.steer) * Math.min(1, dt * 6);
+    const turn = me.v * Math.tan(me.steer) / 1.05;
+    me.yaw += turn * dt;
+    me.lean += (Math.atan(me.v * turn / 9.81) - me.lean) * Math.min(1, dt * 7);
+
+    const steps = Math.max(1, Math.ceil(Math.abs(me.v) * dt / 0.25));
+    for (let i = 0; i < steps; i++) {
+      const p = { x: me.x - Math.sin(me.yaw) * me.v * dt / steps, z: me.z - Math.cos(me.yaw) * me.v * dt / steps };
+      if (!ground.inside(p.x, p.z, 12) || ground.at(p.x, p.z) < -0.25) { me.v = 0; break; }
+      const hit = push(p, 0.5, ground.at(p.x, p.z)), before = me.v; run(hit);
+      if (hit) {
+        const into = -(Math.sin(me.yaw) * hit.x + Math.cos(me.yaw) * hit.z);
+        if (into * me.v < 0) me.v *= Math.max(0, 1 + into * Math.sign(me.v) * 0.35);
+        my.play.hurt((Math.abs(before) * Math.abs(into) - 6) * 0.03);
+      }
+      me.x = p.x; me.z = p.z;
+    }
+    me.rolled += me.v * dt;
+    if (pedalling) me.pedal += Math.max(me.v, 1) / 5.2 * 2 * Math.PI * dt * 0.75;
+
+    const y = ground.top(me.x, me.z);
+    me.y += (y - me.y) * Math.min(1, dt * 22);
+    me.pitch += (Math.atan(slope) - me.pitch) * Math.min(1, dt * 8);
+  }
+
+  function walk(dt) {
+    if (!drivingAsked && cars?.nearest(me.x, me.z, 20)) askDriving();
+    const on = (down('KeyW', 'ArrowUp') || touch.on ? 1 : 0) - (down('KeyS', 'ArrowDown') ? 1 : 0), side = (down('KeyD', 'ArrowRight') ? 1 : 0) - (down('KeyA', 'ArrowLeft') ? 1 : 0) + (touch.on ? touch.x : 0);
+    const goes = on || side, want = my.play.sprint(goes && down('ShiftLeft', 'ShiftRight'), dt) ? 5.2 : goes ? 1.55 : 0;
+    me.v += (want - me.v) * Math.min(1, dt * 8);
+    if (!goes && me.v < 0.05) me.v = 0;
+    if (goes) {   // towards where one looks; the eye stays, the body turns
+      const turn = Math.atan2(Math.sin(look.yaw - Math.atan2(side, on)), Math.cos(look.yaw - Math.atan2(side, on))) * Math.min(1, dt * 10);
+      me.yaw += turn; look.yaw -= turn;
+    }
+    const p = { x: me.x - Math.sin(me.yaw) * me.v * dt, z: me.z - Math.cos(me.yaw) * me.v * dt };
+    if (ground.inside(p.x, p.z, 12) && ground.at(p.x, p.z) > -0.25) { if (me.low) me.low = under.hold(p, 0.28); else { run(push(p, 0.28, ground.at(p.x, p.z))); me.low = under.well(p.x, p.z); } me.x = p.x; me.z = p.z; }
+    me.y += ((me.low ? under.space(me.x, me.z).floor : ground.top(me.x, me.z)) - me.y) * Math.min(1, dt * 18);
+  }
+
+  /** Springs, tyres and knocks: src/street/driving.js. It comes when the player first walks near a car; the car stands still until it is there. */
+  let drivingAsked = null;
+  function askDriving() {
+    drivingAsked ??= Promise.all([import('../street/jolt.js'), import('../street/knocks.js')]).then(async ([{ loadDriving }, { Knocks }]) => {
+      my.knocks = new Knocks({ ground, blocks, cars, traffic, trains, under, changed: () => shade.soon(), heard: (...q) => my.sound.knock(...q), struck: (c, speed) => { if (c === my.car) { my.play.hurt((speed - 6) * 0.03); my.play.crash(speed); } }, fell: () => my.play.wrong('thing'), rammed: (c) => my.play.rammed(c) }); scene.add(my.knocks.smoke.points); my.driving = await loadDriving(my.knocks);
+    }).catch((e) => { console.error('no driving', e); drivingAsked = null; });
+  }
+  /** What is left of a car, 1 to 0: `hurt` adds up the m/s of its knocks. */
+  const condition = (c) => Math.max(0, 1 - (c.hurt ?? 0) / 120);
+  function drive(dt) {
+    if (!my.driving) { askDriving(); return; }
+    const goes = condition(my.car) > 0;   // a dead engine still lets one brake
+    my.driving.skill = my.play.skill.wheel;
+    my.driving.update(me, my.car, { dead: !goes, gas: goes && (down('KeyW', 'ArrowUp') || touch.on), back: down('KeyS', 'ArrowDown') && (goes || me.v > 0.5), hand: down('Space'), want: (down('KeyA', 'ArrowLeft') ? 1 : 0) - (down('KeyD', 'ArrowRight') ? 1 : 0) - (touch.on ? touch.x : 0) }, dt);
+  }
+
+  /** Puts what the player moves in its place. */
+  function pose(dt) {
+    mine.visible = !fly.on; me.stamp++;
+    if (me.mode === 'bike') {
+      bike.group.position.set(me.x, me.y, me.z); bike.group.rotation.set(me.pitch, me.yaw, 0, 'YXZ'); bike.group.updateMatrixWorld(true);
+      bike.pose(me.rolled, me.pedal, me.steer, me.lean); walker?.ride(bike, me, dt);
+    } else if (me.mode === 'foot') {
+      if (walker) { walker.group.position.set(me.x, me.y, me.z); walker.group.rotation.set(0, me.yaw, 0, 'YXZ'); walker.move(me.v, dt); }
+    } else {
+      my.car.group.position.set(me.x, my.car.y, me.z); my.car.group.rotation.set(my.car.pitch, me.yaw, my.car.roll, 'YXZ');
+      my.car.wheels.forEach(({ hub, w, q, front }, i) => {
+        const s = my.car.sprung?.[i]; if (front) hub.rotation.y = me.steer;
+        hub.position.y = my.car.kind.radius + Math.min(0.06, s?.up ?? 0);   // no further up than the arch has room
+        w.rotation.set((q < 0 ? 1 : -1) * (s?.turned ?? me.rolled / my.car.kind.radius), q < 0 ? Math.PI : 0, 0.13 * (my.car.harm?.bent[i] ?? 0), 'YXZ');   // one that is bent wobbles
+      });
+    }
+    // From the saddle one sees one's arms and legs, on foot nothing of oneself.
+    const own = !my.third && my.intro >= 1; if (walker) { walker.group.visible = me.mode !== 'car' && !(own && me.mode === 'foot'); walker.headless(own); } if (me.mode === 'bike') bike.group.visible = true;
+    // Crowd updates its own skeletons after pose(). Traffic uses world-space instances.
+    mine.updateMatrixWorld(true);
+  }
+
+  function soar(dt) {
+    me.yaw += ((down('ArrowLeft') ? 1 : 0) - (down('ArrowRight') ? 1 : 0)) * 1.6 * dt;
+    const on = (down('KeyW', 'ArrowUp') ? 1 : 0) - (down('KeyS', 'ArrowDown') ? 1 : 0), side = (down('KeyD') ? 1 : 0) - (down('KeyA') ? 1 : 0), up = (down('Space') ? 1 : 0) - (down('ControlLeft', 'ControlRight') ? 1 : 0);
+    if (up) fly.rise = 0;
+    // The higher, the faster: slow beside a roof, quick over the town.
+    const speed = Math.min(160, 7 + 0.55 * (fly.y - me.y)) / Math.max(1, Math.hypot(on, side)), s = Math.sin(me.yaw), c = Math.cos(me.yaw), k = Math.min(1, dt * 6);
+    fly.vx += ((-s * on + c * side) * speed - fly.vx) * k;
+    fly.vz += ((-c * on - s * side) * speed - fly.vz) * k;
+    fly.vy += ((up ? up * speed * 0.7 : Math.min(18, fly.rise * 2)) - fly.vy) * k;
+    fly.rise = Math.max(0, fly.rise - Math.max(0, fly.vy) * dt);
+    if (ground.inside(me.x + fly.vx * dt, me.z, 12)) me.x += fly.vx * dt;
+    if (ground.inside(me.x, me.z + fly.vz * dt, 12)) me.z += fly.vz * dt;
+    me.y = Math.max(0, ground.top(me.x, me.z));
+    fly.y = Math.min(900, Math.max(me.y + 1.6, fly.y + fly.vy * dt));
+  }
+
+  Object.assign(my, { ride, walk, drive, soar, pose, condition });
+}

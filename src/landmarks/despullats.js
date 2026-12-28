@@ -1,6 +1,7 @@
 import { person, limb, slab, blob, block, tube, noise, vec } from './figure.js';
 
 /**
+ * No longer in the game: scripts/landmarks/despullats_blender.py builds the statue now, from the joints found here.
  * "Els Despullats", the monument to the heroes of 1811 by Julio Antonio: a woman holds up a dying man, another sits at her feet with a broken sword.
  * The bronze in metres over the top of its stone (1.63 wide, 1.26 deep): x to the right of who reads the inscription, z towards him. The joints were
  * solved to some 3 cm from the panoramas and five photographs (local/landmarks/despullats/joints.py). Guessed: the right leg of the sitting man, what lies inside the group.

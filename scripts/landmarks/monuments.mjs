@@ -1,12 +1,12 @@
-// Bakes the figures of src/landmarks/castellers.js, despullats.js, centenari.js, column.js and verdaguer_statue.js into public/city/monuments.bin: node scripts/landmarks/monuments.mjs [name ...]
-// Run it after changing a pose there or anything in src/landmarks/figure.js. Given names (despullats, push0, ...) only those are made again.
+// Bakes the figures of src/landmarks/castellers.js, centenari.js, column.js and verdaguer_statue.js into public/city/monuments.bin: node scripts/landmarks/monuments.mjs [name ...]
+// Run it after changing a pose there or anything in src/landmarks/figure.js. Given names (push0, column, ...) only those are made again.
+// `despullats` comes from Blender: DESPULLATS=<folder that scripts/landmarks/despullats_blender.py wrote>; without it the one in the file stays.
 // What other parts or neighbours hide is left out, then the skin is thinned to a number of triangles; `<name>_far` is the coarse version, which also throws the shadows.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import * as THREE from 'three';
 import { MeshoptSimplifier as M } from 'three/addons/libs/meshopt_simplifier.module.js';
 import { join, pack, shell, unpack } from '../../src/landmarks/figure.js';
 import { apart, crown, poses } from '../../src/landmarks/castellers.js';
-import { group } from '../../src/landmarks/despullats.js';
 import { column } from '../../src/landmarks/column.js';
 import { rock, woman } from '../../src/landmarks/verdaguer_statue.js';
 import { GROUPS } from '../../src/landmarks/centenari.js';
@@ -31,7 +31,15 @@ const add = (name, make, cell, near, far, hide) => {
   out[`${name}_far`] = thin(shell(parts.filter((p) => !/Hand|pipe|stick|rolls/.test(p.name)), far > 3000 ? 0.05 : 0.055, { hide, detail: false }), far);
   console.log(name, n.reduce((a, b) => a + b, 0), out[name].index.count / 3, out[`${name}_far`].index.count / 3);
 };
-add('despullats', group, 0.02, 62000, 9000, (p) => p[1] < 0.004);
+/** Points, normals, hollows, places in the picture of normals (near only) and corners, as Blender wrote them. */
+const blender = (folder, name) => {
+  const { points: n, triangles } = JSON.parse(readFileSync(`${folder}/${name}.json`)), b = new Uint8Array(readFileSync(`${folder}/${name}.bin`)).buffer, g = new THREE.BufferGeometry(); let at = 0;
+  for (const [k, size] of [['position', 3], ['normal', 3], ['hollow', 1], ['uv', 2]]) { if (k !== 'uv' || name === 'near') g.setAttribute(k, new THREE.BufferAttribute(new Float32Array(b, at, n * size), size)); at += n * size * 4; }
+  g.setIndex(new THREE.BufferAttribute(new Uint32Array(b, at, triangles * 3), 1)); return g;
+};
+const { DESPULLATS } = process.env, kept = unpack(new Uint8Array(readFileSync(file)).buffer);
+if (only.includes('despullats') && !DESPULLATS) throw Error('despullats: DESPULLATS=<folder> says where Blender left it');
+for (const [name, from] of [['despullats', 'near'], ['despullats_far', 'far']]) out[name] = DESPULLATS ? blender(DESPULLATS, from) : kept[name];
 const P = poses(), A = apart();
 for (const [name, parts] of Object.entries(P)) {
   const [near, far] = name.startsWith('push') ? [1400, 260] : name.startsWith('in') ? [380, 110] : name === 'hold' ? [450, 130] : [1400, 260];

@@ -21,6 +21,8 @@ export function tidySquares(city, things) {
   return [...beside, ['lamp', -319.5, -27.3, 0.96], ['lamp', -326.2, -16.9, 0.96], ...seats, ['cube', ...at(-316, -13.7), -0.5866], ['cube', ...at(-317.5, -12.5), -0.5866], ['litter', ...at(-324.8, -17.9), -0.5866]];
 }
 
+const normals = new THREE.TextureLoader().loadAsync(`${import.meta.env.BASE_URL}city/despullats_n.webp`).catch((e) => { console.error('despullats_n.webp', e); return null; });
+
 /** Two versions of one thing; `update` shows the one that suits the distance. The shadow is always that of the light one, a mesh of its own that the eye never sees. */
 class Pairs {
   constructor(group) { this.group = group; this.list = []; }
@@ -111,10 +113,12 @@ function limestone(hits = [], tone = [0.50, 0.445, 0.35], carved = false) {
   return m;
 }
 
-function despullats(shapes, ground, blocks, pairs, group) {
+/** `carved`: the picture of the normals of the fine model (scripts/landmarks/despullats_blender.py); without it the statue is a little softer. */
+function despullats(shapes, ground, blocks, pairs, group, carved) {
   const { x, z, turn, wide, deep, high } = STONE, corners = BED.map(([a, b]) => ground.top(a, b)), walk = corners.reduce((s, v) => s + v, 0) / 4, top = walk + 2.5, foot = top - high;
   const stand = (m, y) => { m.position.set(x, y, z); m.rotation.y = turn; m.castShadow = m.receiveShadow = true; return m; };
-  pairs.add(stand(new THREE.Mesh(shapes.despullats, bronze({ tone: [56, 56, 54], green: 0.3, worn: 0.25, rough: 0.35 })), top), stand(new THREE.Mesh(shapes.despullats_far, bronze({ tone: [56, 56, 54], green: 0.3, worn: 0.25, rough: 0.35 })), top), new THREE.Vector3(x, top, z), 30);
+  const metal = () => bronze({ tone: [56, 56, 54], green: 0.3, worn: 0.25, rough: 0.35 }), near = metal(); if (carved) { carved.anisotropy = 8; Object.assign(near, { normalMap: carved, normalMapType: THREE.ObjectSpaceNormalMap }); }
+  pairs.add(stand(new THREE.Mesh(shapes.despullats, near), top), stand(new THREE.Mesh(shapes.despullats_far, metal()), top), new THREE.Vector3(x, top, z), 30);
   const left = -wide / 2, rock = limestone([[left, high - 0.48, 0.38, 0.045], [left, high - 0.6, 0.06, 0.04], [left, high - 0.73, 0.28, 0.07], [left, high - 1.24, -0.36, 0.06], [left, high - 1.32, 0.03, 0.05]]);
   group.add(stand(new THREE.Mesh(new THREE.BoxGeometry(wide, high, deep).translate(0, high / 2, 0), rock), foot), stand(new THREE.Mesh(new THREE.BoxGeometry(wide + 0.42, 0.5, deep + 0.42).translate(0, -0.25, 0), limestone()), foot));
   const text = new THREE.Mesh(new THREE.PlaneGeometry(wide, 1.25), new THREE.MeshStandardMaterial({ map: letters(), alphaTest: 0.45, roughness: 0.6, metalness: 0.2 }));
@@ -305,7 +309,7 @@ export async function makeMonuments(ground, blocks, data) {
   const shapes = unpack(data), group = new THREE.Group(), pairs = new Pairs(group);
   group.name = 'monuments';
   castellers(shapes, ground, blocks, pairs);
-  const plants = despullats(shapes, ground, blocks, pairs, group), water = { userData: { update: centenari(shapes, ground, blocks, pairs, group) } };
+  const plants = despullats(shapes, ground, blocks, pairs, group, await normals), water = { userData: { update: centenari(shapes, ground, blocks, pairs, group) } };
   column(shapes, ground, blocks, pairs, group);
   carPark(ground, blocks, group);
   verdaguer(shapes, ground, blocks, pairs, group);

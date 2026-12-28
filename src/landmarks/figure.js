@@ -208,7 +208,7 @@ export function pack(all) {
   for (const [name, g] of Object.entries(all)) {
     g.computeBoundingBox();
     const { min, max } = g.boundingBox, o = min.toArray(), k = Math.max(max.x - min.x, max.y - min.y, max.z - min.z) / 65535, p = g.attributes.position, n = p.count;
-    head[name] = { n, m: g.index.count, o, k, wide: n > 65535, p: put(Uint16Array.from(p.array, (v, i) => Math.round((v - o[i % 3]) / k))), q: put(bytes(g.attributes.normal, Int8Array, 127)), h: put(bytes(g.attributes.hollow, Uint8Array, 255)), i: put(n > 65535 ? Uint32Array.from(g.index.array) : Uint16Array.from(g.index.array)) };
+    head[name] = { n, m: g.index.count, o, k, wide: n > 65535, p: put(Uint16Array.from(p.array, (v, i) => Math.round((v - o[i % 3]) / k))), q: put(bytes(g.attributes.normal, Int8Array, 127)), h: put(bytes(g.attributes.hollow, Uint8Array, 255)), i: put(n > 65535 ? Uint32Array.from(g.index.array) : Uint16Array.from(g.index.array)), ...(g.attributes.uv && { u: put(bytes(g.attributes.uv, Uint16Array, 65535)) }) };
   }
   let text = new TextEncoder().encode(JSON.stringify(head)); const pad = new Uint8Array(Math.ceil(text.length / 4) * 4).fill(32); pad.set(text);
   const out = new Uint8Array(4 + pad.length + at); new DataView(out.buffer).setUint32(0, pad.length, true); out.set(pad, 4);
@@ -221,6 +221,7 @@ export function unpack(buffer) {
     const g = out[name] = new THREE.BufferGeometry(), raw = new Uint16Array(buffer, from + h.p, h.n * 3), p = new Float32Array(h.n * 3);
     for (let i = 0; i < p.length; i++) p[i] = h.o[i % 3] + raw[i] * h.k;
     g.setAttribute('position', new THREE.BufferAttribute(p, 3)); g.setAttribute('normal', new THREE.BufferAttribute(new Int8Array(buffer, from + h.q, h.n * 3), 3, true)); g.setAttribute('hollow', new THREE.BufferAttribute(new Uint8Array(buffer, from + h.h, h.n), 1, true));
+    if (h.u !== undefined) g.setAttribute('uv', new THREE.BufferAttribute(new Uint16Array(buffer, from + h.u, h.n * 2), 2, true));
     g.setIndex(new THREE.BufferAttribute(h.wide ? new Uint32Array(buffer, from + h.i, h.m) : new Uint16Array(buffer, from + h.i, h.m), 1));
   }
   return out;

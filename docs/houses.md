@@ -67,6 +67,8 @@ A step of less than 0.8 m between two described walls needs no description: it t
 
 For a local preview without street actors, use `?plaza&maponly&at=c3736606CF5533F&r=100` on the development server, or `MAP_ONLY=1 AT=c3736606CF5533F RADIUS=100 node scripts/houses/shots.mjs jobs.json out`. Parked cars, pedestrians, moving traffic and trains are omitted. Check collisions and distant views in the full game before approval.
 
+If a surveyed building replaces over half an old block but the rest still stands, list the old ID in `keep_rest` in `local/plan_fixes.json`. The remaining footprint is clipped to the new parcels. Check it against the orthophoto and inspect the exposed walls.
+
 If an old block still covers a measured entrance after parcel replacement, `cuts` in `local/plan_fixes.json` maps the old block ID to a list of polygons in game metres. `parcels.py` subtracts these from the remaining block before matching its old edges. Check the surviving walls and the entrance from street level.
 
 Parcels of 12 m² or less are skipped unless explicitly included. Small parcels in `extra` follow the custom houses. For later repairs, add cadastral IDs to the end of `append` in `local/plan_fixes.json` to preserve existing indices. Check the photographs before restoring a narrow strip: it can carry the doorway between two neighbours.

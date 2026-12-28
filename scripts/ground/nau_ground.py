@@ -54,7 +54,7 @@ outline = free.buffer(.7, join_style='mitre').intersection(reach).difference(old
 outline = unary_union([p for p in getattr(outline, 'geoms', [outline]) if p.intersects(walk)])
 plan = Plan(outline)
 # Ferrers and Enrejolat continue in their own surveys.
-ends = [PALLOL.end(9.5, 0, -1, 0, 12), COMTE.end(14, 0, -1, 0, 5), MEDIONA.end(22, 0, -1, 0, 5), DESTRAL.end(25, 0, -1, 0, 4.5), NATZARET.end(19, 0, -1, 0, 5), NAU_END.end(34, 0, -1, 0, 7)]
+ends = [PALLOL.end(9.5, 0, -1, 0, 12), COMTE.end(14, 0, -1, 0, 5), MEDIONA.end(22, 0, -1, 0, 5), NATZARET.end(19, 0, -1, 0, 5), NAU_END.end(34, 0, -1, 0, 7)]
 
 # ---------------------------------------------------------------- the lanes: dark slabs in courses across; Enrajolat and Ferrers paler
 plan.lay('sandy', outline, TOP, CAV)
@@ -130,4 +130,6 @@ plan.iron('cover', FER, [(16.1, -1.35, .55, .4)], TOP)
 plan.iron('drain', FER_E, [(15.4, 1.35, .3, .4)], TOP)
 
 vale = lambda street, a, b, half, deep: [*street.at(*a), *street.at(*b), half, half, deep, .2]
-plan.write('public/city/ground/nau.json', CAV, ends, beside=[old], sunk=TOP, fine=.55, trees=[], vales=[vale(CAV, (34, -2.6), (142, -.9), 1.9, .05), vale(NAU, (5, 0), (43, 0), 2.2, .05), vale(NAU_LOW, (1, 0), (48, 0), 2.2, .05), vale(DESTRAL, (4, .2), (24, .2), 1.4, .05)], drop=['bollard'], things=[])
+# Bridge the joint without reading destral.json, which is built after Nau.
+joint = DESTRAL.rect(24.8, -1.4, 25.2, 1.7)
+plan.write('public/city/ground/nau.json', CAV, ends, beside=[old, joint], sunk=TOP, fine=.55, trees=[], vales=[vale(CAV, (34, -2.6), (142, -.9), 1.9, .05), vale(NAU, (5, 0), (43, 0), 2.2, .05), vale(NAU_LOW, (1, 0), (48, 0), 2.2, .05), vale(DESTRAL, (4, .2), (24, .2), 1.4, .05)], drop=['bollard'], things=[])

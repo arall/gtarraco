@@ -118,6 +118,7 @@ node scripts/checks/play_basics_check.mjs OUTDIR     # bars, clock, bank, shops,
 node scripts/checks/title_check.mjs OUTDIR          # main menu, flight down, Escape, new game
 node scripts/checks/screen_check.mjs OUTDIR         # what is on the screen, hints, touch controls, on a telephone too
 node scripts/checks/play_systems_check.mjs OUTDIR    # work, police, workshop, home, skills
+node scripts/checks/forces_check.mjs OUTDIR          # which police comes at how many stars, closed street, helicopter
 node scripts/checks/drive_check.mjs                  # how the driven car behaves, without the game: seconds
 node scripts/checks/car_sound.mjs OUT.wav            # how a drive sounds, as a file to listen to
 node scripts/checks/ride_check.mjs                   # rides the main streets: fps, worst frames with their place, draws and triangles; quiet machine for the fps

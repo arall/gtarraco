@@ -82,6 +82,9 @@ for n in ends:   # the corners
             linked.add(k)
             edges.append([n, int(m), 0.3, 0.5])
 edges = [e for e in edges if e[0] != e[1]]
+# Closed gate in src/yards/palma_gate.js. Keep the approaches on both sides.
+palma_crossing = {(89.8, -78.9), (92.1, -77.6)}
+edges = [e for e in edges if {tuple(out[e[0]]), tuple(out[e[1]])} != palma_crossing]
 json.dump({'nodes': out, 'edges': edges}, open('public/people/walks.json', 'w'), separators=(',', ':'))
 total = lambda f: sum(math.dist(out[e[0]], out[e[1]]) for e in edges if f(e)) / 1000
 print(f'{len(out)} places, {len(edges)} stretches, {total(lambda e: True):.0f} km; for walkers only {total(lambda e: e[2] in (4, 2.5, 1.5, 1.2) and e[3] != 0.6):.0f} km')

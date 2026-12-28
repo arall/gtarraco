@@ -3,6 +3,7 @@ import { Ground, makeFar, makeKerbs, makeLines, makeSea, makeSky, makeTerrain } 
 import { makeBuildings, makeWalls } from './buildings.js';
 import { claustreWall } from './claustreWall.js';
 import { latticeGate } from './latticeGate.js';
+import { ruinFence } from './ruinFence.js';
 import { schoolLotFence } from './schoolLotFence.js';
 import { stoneEnclosure } from './stoneEnclosure.js';
 import { residenceRear } from './residenceRear.js';
@@ -207,6 +208,7 @@ buildings.userData.porches.teach();
 await loading('rest');
 performance.mark('ride:landmarks');
 const yardWalls = makeWalls(city, ground, blocks, buildings.userData.walls);
+if (!zone || zone.meets(69, 75, -229, -223)) yardWalls.add(ruinFence(ground, blocks));
 if (!zone || zone.meets(-541, -538, 317, 324)) yardWalls.add(latticeGate(ground, blocks));
 if (!zone || zone.meets(-503, -496, -59, -56)) yardWalls.add(schoolLotFence(ground, blocks));
 if (!zone || zone.meets(-425, -375, 400, 450)) yardWalls.add(stoneEnclosure(ground, blocks));

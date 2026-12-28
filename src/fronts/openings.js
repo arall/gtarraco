@@ -503,7 +503,7 @@ const BLINDS = {
   },
   /** The rolled blind of cords and thin slats: down in front of the opening, or thrown over the railing. */
   cord(f, w, e, about) {
-    const s = blindSkin(w), { h0, h1 } = w, b = e.balcony, o = e.o + about.out + 0.035, x0 = w.x0 - 0.03, x1 = w.x1 + 0.03, over = b && !b.closed && b.rail?.type !== 'solid' && e.down > 0.35 && f.dice(e.i, 25, w.x0) < 0.65, lean = (f.dice(e.i, 26) - 0.5) * 0.07, top = h1 + 0.03, cord = { m: 'plain', t: [186, 176, 150] }, full = h1 - h0;
+    const s = blindSkin(w), { h0, h1 } = w, b = e.balcony, o = e.o + about.out + 0.035, x0 = w.x0 - 0.03, x1 = w.x1 + 0.03, over = b && !b.closed && b.rail?.type !== 'solid' && e.down > 0.35 && (w.blind.overRail ?? (f.dice(e.i, 25, w.x0) < 0.65)), lean = (f.dice(e.i, 26) - 0.5) * 0.07, top = h1 + 0.03, cord = { m: 'plain', t: [186, 176, 150] }, full = h1 - h0;
     f.box(x0 - 0.02, x1 + 0.02, top - 0.02, top + 0.03, e.o, o + 0.015, s);
     if (!over) {
       const long = Math.max(0.12, (full - 0.03) * e.down), foot = top - long, r = 0.028 + 0.05 * Math.sqrt(1 - e.down), sag = e.down > 0.9 ? 0.012 : 0;
@@ -613,7 +613,10 @@ function allBalconies(f, c) {
     const was = thrift, near = f; f = aloft(f, b.h); if (f !== near) thrift = 3;
     slab(f, b, e); brackets(f, b, e);
     if (b.closed?.wall) bay(f, b, e);
-    else if (b.closed) gallery(f, b, e);
+    else if (b.closed?.panes && b.plan?.length > 2) {
+      rail(f, b, e);
+      slidingPanes(f, b, e);
+    } else if (b.closed) gallery(f, b, e);
     else rail(f, b, e);
     if (b.stays) stays(f, b, e);
     if (b.plants > 0 && !b.closed) plants(f, b, e);
@@ -976,6 +979,23 @@ function rail(f, b, e) {
   }
   corners(0.026, true);
   for (const p of [L[0], L[L.length - 1]]) bar(f, p[0], h, top - 0.01, p[1] + 0.012, 0.022, s, true);
+}
+
+/** Thin sliding frames behind the existing guard, one count per plan edge. */
+function slidingPanes(f, b, e) {
+  const line = shift(e.line, -0.09), s = skin(b.closed.frame, 'metal_painted', [222, 224, 222]);
+  const h = b.h, top = b.closed.h1, seed = f.dice(e.i, 31, b.x0);
+  for (let i = 1; i < line.length; i++) {
+    const [a, z] = line.slice(i - 1, i + 1), length = Math.hypot(z[0] - a[0], z[1] - a[1]);
+    const n = clamp(Math.round(b.closed.panes[line.length - 1 - i] || 1), 1, 16); // plan() reverses the points
+    const g = spot(f, { line: [a, z] }, length); // local x runs back towards a
+    for (const y of [h, top - 0.04]) g.box(0, length, y, y + 0.04, -0.025, 0.025, s);
+    for (let j = 0; j <= n; j++) {
+      const x = length * j / n;
+      g.box(x - 0.022, x + 0.022, h + 0.04, top - 0.04, -0.025, 0.025, s);
+      if (j) g.glass(length * (j - 1) / n, x, h + 0.04, top - 0.04, -0.01, 0, seed, [0, length, h, top - h]);
+    }
+  }
 }
 
 /** A glazed gallery: panelled foot, lights with top lights, cornice and roof. */

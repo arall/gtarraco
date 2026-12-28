@@ -848,7 +848,7 @@
      "kind": "door",
      "x0": 8.35,
      "x1": 9.45,
-     "h0": 0.5,
+     "h0": 0.04,
      "h1": 2.65,
      "head": "flat",
      "depth": 0.25,
@@ -860,7 +860,9 @@
        44
       ]
      },
-     "style": "flush door",
+     "style": "flush double door with dark glass fanlight",
+     "leaves": 2,
+     "fanlight": 0.34,
      "surround": {
       "style": "flat",
       "w": 0.28,
@@ -896,6 +898,20 @@
     }
    ],
    "extras": [
+    {
+     "type": "bar",
+     "line": [[8.9, 2.38, -0.217], [8.9, 2.58, -0.217]],
+     "w": 0.19,
+     "d": 0.046,
+     "skin": {"m": "wood_painted", "t": [86, 56, 44]}
+    },
+    {
+     "type": "bar",
+     "style": "round",
+     "line": [[8.78, 1.32, -0.213], [8.78, 1.32, -0.145]],
+     "w": 0.067,
+     "skin": {"m": "metal_painted", "t": [79, 72, 61]}
+    },
     {
      "type": "sign",
      "x0": 13.5675,

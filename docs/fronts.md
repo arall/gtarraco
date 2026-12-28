@@ -63,6 +63,7 @@ Window = `{"x0","x1","h0","h1", "head": "flat|segment|round|pointed|parabolic|ci
  "glass": "home|dark|curtain|bright",            // dark: offices, no curtains; home is meant when left out
  "grille": null or {"style": "bars|ornate|fan|belly", "out": 0.18, "skin": Skin}}`   // fan: iron rays from the middle of the foot, for round heads; belly: close bars swelling out by `out` over the foot, with scrolls between rails
 `"leaded": {"cols": 5, "rows": 9, "style": "squares|lozenges", "colours": [[r,g,b], ...], "share": 0.35, "border": true}` in a window: small panes in lead; `share` of them coloured, `border`: the outer ones all.
+For `cord` blinds lowered beyond 35% on an open balcony with a non-solid rail, `"overRail": true` drapes the blind over the rail; `false` keeps it flat. Omit for seeded variation.
 A curtain of strong colour (`"blind": {"type": "curtain", "skin"}`) shows its colour; pale ones all look alike.
 h0 is the foot of the opening; a balcony door reaches the balcony floor.
 
@@ -76,7 +77,7 @@ Balcony = `{"x0","x1","h", "out": 0.6, "shape": "straight|rounded|bowed", "plan"
           // type "glass": optional "frosted": [174, 194, 183] gives opaque etched panes at every distance. The skin colours the frame.
           // type "solid": optional curl in metres projects the foot outwards, up to a quarter of the rail height.
           // type "solid", style "square_perforated": folded sheet with square holes (39 mm on a 72 mm grid), narrow top and bottom rails and corner posts. Use a metal skin. Solid from afar.
- "closed": null or {"h1", "frame": Skin},        // glazed-in gallery (tribuna)
+ "closed": null or {"h1", "frame": Skin},        // glazed-in gallery (tribuna); optional closed.panes: counts per plan edge for full-height sliding panes behind the rail
  "stays": {"xs": [3, 5], "h1": 7.6},             // optional: iron posts from the rail up to h1, strutted to the wall
  "plants": 0-1, "flowers": 0-1}`   // h: walking level; flowers: boxes hung on the rail; plants over 0.8: grown over, 1 a dense mass hanging over the rail
 Brackets: quarter: a hollow quarter round (`full`: bulging), ess: an S; `w` and `h` for these two only.

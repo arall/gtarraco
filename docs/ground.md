@@ -221,6 +221,8 @@ Run `scripts/ground/figueres_patch_ground.py` after Cristina for the López Pel�
 
 The surveys now include the mouths of Maliol, Vivaldi and the side street at s=226 on Companys, Port up to Reial, Smith towards Nou de Sant Pau, Reial towards Comerç and Cartagena to its T junction. Near Rovira, Salut, Torroja and Via Augusta the surveys stop at the terrain or imagery limits. Kerb locations in shadow and widths at the ends are estimates; see the individual survey scripts.
 
+Run `mendez_pons_ground.py` after `pons_ground.py` for Méndez Núñez between Armanyà and Pons d'Icart. Panel spacing, tile sizes and bollard offsets are estimates.
+
 ### Carrer d'Ixart
 
 Run `ixart_ground.py` after `rambla_west_ground.py` and `august_ground.py`.

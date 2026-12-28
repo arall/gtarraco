@@ -16,6 +16,7 @@ from shapely.geometry import Polygon
 from shapely.ops import unary_union
 
 from ground_plan import Marks, Plan, Street, houses, polygons
+from mendez_pons_ground import mendez_outline
 
 I = Street((-251.5, 229.5), (-221.9, 250.7))
 A = Street((-209, 175.2), (-187.3, 187.6))
@@ -60,8 +61,10 @@ plan.lay('brick', A.poly([(s, t - 3.4) for s, t in edge] + edge[::-1]), TOP, A)
 plan.lay('slab', A.poly(edge + [(ARM_STOP, 8), (17.9, 8)]), TOP, A)
 
 # Cover the old terrain mask's 3.2 m fade on the Unio side as well.
-ends = [I.end(STOP, 2, -1, 0, 8), I.end(74,-5,0,1,7),
+ends = [I.end(STOP, 2, -1, 0, 8),
         I.end(72,9,0,-1,8), I.end(165,-5,0,1,7),
         A.end(ARM_STOP, 3, -1, 0, 5),
-        A.end(65, -5, 0, 1, 6), A.end(64, 7, 0, -1, 8)]
-plan.write('public/city/ground/pons.json', I, ends, beside=[done.intersection(outline.buffer(5))], sunk=.12)
+        A.end(65, -5, 0, 1, 6)]
+near = outline.buffer(5)
+plan.write('public/city/ground/pons.json', I, ends,
+           beside=[done.intersection(near), mendez_outline(walls, outline).intersection(near)], sunk=.12)

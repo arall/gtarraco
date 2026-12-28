@@ -40,7 +40,9 @@ outline = free.buffer(.7, join_style='mitre').intersection(reach).difference(don
 outline = max(polygons(outline), key=lambda p: p.area)
 plan = Plan(outline)
 # pons_ground.py continues the pavements of Armanyà and Pons d'Icart.
-ends = [m.end(FAR, 0, -1, 0, 6) for m in (REDING, ARDENYA, CERVANTES)]
+ends = [m.end(FAR, 0, -1, 0, 6) for m in (REDING, ARDENYA)]
+# The continuation reads this outline, so use its entrance strip here.
+continuation = CERVANTES.rect(FAR - .1, -4, FAR + 1, 4)
 
 # ---------------------------------------------------------------- pavements: the kerb lines down the street, round into the streets it crosses
 A_L = [(4, -2.7), (20, -2.72), (35, -2.72), (50, -2.62), (60, -2.52), (66, -2.45)]
@@ -153,7 +155,7 @@ m = Marks(); m.zebra(2.8, 5.7, -.5, 3, 1.08); m.line('white', 7.6, 1.28, FAR, 1.
 m = Marks(); m.zebra(4.2, 7.5, -2.45, 3, 1.2); m.arrow(14.5, -1.1, 180, 3.4); put(ARDENYA, m)
 m = Marks(); m.zebra(4.9, 8.3, -1.5, 4, 1.02); m.line('white', 10.5, -1.75, 10.5, 1.75, .38)
 m.add('white', Polygon([(11.6, 0), (13.6, -.62), (13.6, .62)]).difference(Polygon([(12.1, 0), (13.42, -.41), (13.42, .41)])))
-m.line('white', 11.4, .95, FAR, .95, .16, .9, .72); put(CERVANTES, m)
+m.line('white', 11.4, .95, FAR + .9, .95, .16, .9, .72); put(CERVANTES, m)
 
 # ---------------------------------------------------------------- iron, and mends in the asphalt
 for street, spots in ((A, [(21, -3.4, .4), (32.8, -4.15, .5), (53.5, -3.5, .4)]), (B, [(3.9, -3.2, .45), (22.4, -4.6, .3), (33.6, -3.4, .32), (52.8, -3.75, .35)]),
@@ -193,6 +195,6 @@ for street, s, t in ((E, 46.6, 4), (F, 27.2, -4.5), (E, 45.2, -5.1), (E, 44.6, -
     put_on('signal', street, s, t, (-1, 0))
 
 plan.pieces = [(k, set_precision(g, 1e-4), *rest) for k, g, *rest in plan.pieces]        # lines that all but coincide confuse the cutting
-plan.write('public/city/ground/unio.json', A, ends, beside=[done.intersection(outline.buffer(1.5))], sunk=SUNK, fine=0, dips=dips, trees=[], things=things,
+plan.write('public/city/ground/unio.json', A, ends, beside=[done.intersection(outline.buffer(1.5)), continuation], sunk=SUNK, fine=0, dips=dips, trees=[], things=things,
            bare=[ring for p in [*polygons(outline), E.poly([(16, 7), (27, 6.6), (30.8, 36), (19.4, 36)])] for ring in rings(p)[:1]],        # in the empty plot a beam was taken for a tree
            drop=['bollard', 'bin', 'recycling', 'signal', 'lamp', 'stop', 'table', 'bench'])

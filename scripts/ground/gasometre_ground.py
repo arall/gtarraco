@@ -7,11 +7,12 @@ Soler itself fall inside the older survey. Keep its three-way junction
 with the new paving clipped to the published outline.
 """
 import json
+import sys
 
 from shapely.geometry import Polygon
 from shapely.ops import unary_union
 
-from ground_plan import Marks, Plan, Street, houses, laid_at, polygons
+from ground_plan import Marks, Plan, Street, cleared, houses, laid_at, polygons, rings
 
 
 G = Street((-319.6, 325.1), (-481.8, 249.4))
@@ -32,6 +33,21 @@ def build():
     bounds = unary_union([G.rect(31, -6.8, 171, 7.5), G.rect(72, 4, 82, 12),
                           G.rect(190, -8.7, 279, 4.7)])
     built = houses().buffer(-.7, join_style='mitre').difference(SHOP_CORNER)
+    ends = [G.end(279, -2, -1, 0, 7)]
+    fortuny = G.rect(72, 11.8, 82, 12.2).difference(built)
+    beside = [done.intersection(G.rect(30, -4, 39, 3.5)), fortuny]
+    if '--keep-outline' in sys.argv:
+        # Update the seam without importing unrelated parcel changes.
+        path = laid_at('gasometre')
+        with open(path) as source:
+            data = json.load(source)
+        outline = unary_union([Polygon(p[0], p[1:]) for p in data['outline']])
+        mask = cleared(unary_union([outline.buffer(.02), *beside]), ends)
+        data['ends'] = [[round(float(v), 4) for v in e] for e in ends]
+        data['clear'] = [rings(p) for p in polygons(mask)]
+        with open(path, 'w') as target:
+            json.dump(data, target, separators=(',', ':'))
+        return
     free = bounds.difference(done.buffer(.001)).difference(built)
     outline = unary_union([p for p in polygons(free) if p.area > 4])
     plan = Plan(outline)
@@ -77,13 +93,12 @@ def build():
 
     # The kerbs in Prim extend several metres past its fade. Soler fades
     # right at each cut, so mirror those fades to keep terrain underneath.
-    ends = [G.end(77, 12, 0, -1, 5), G.end(279, -2, -1, 0, 7)]
     # Beyond the west fade, replace only the aerial crown at the salon door.
     salon = dict(k='elm', at=[-589.85, 212.4], h=8.5, low=3.3, w=3.5,
                  full=.8, lean=[-.2, -.3])
     plan.write('public/city/ground/gasometre.json', G, ends, sunk=TOP, dips=dips,
                bare=[[[-589, 214], [-588, 214], [-588, 215], [-589, 215]]], trees=[salon],
-               beside=[done.intersection(G.rect(30, -4, 39, 3.5))],
+               beside=beside,
                note='Estimated kerb heights, drops, border width and parking lines obscured by vehicles. Soler retains its existing road surface and fades. Tree position, species and crown at c2930409CF5523B_2 estimated from street photos.')
 
 

@@ -60,10 +60,18 @@ function dyed({ cloths, skins, bones, inks }) {
         else if (p.z < 0. && x < .15) dye = mix(dye, vec3(.85), police((vec2(-p.x, p.y) - vec2(-.13, 1.3)) / vec2(.26, .05)));
         return dye;
       }
+      /** The Mossos d'Esquadra. kind 4: a red yoke edged with white; 5, 6: a dark vest over it, ARRO and GEI. The word is on the back of all. */
+      vec3 mosso(vec3 dye, vec3 p, float kind) {
+        float x = abs(p.x); if (p.y > 1.0 && p.y < 1.05 && x < .19) dye = vec3(.006);
+        if (kind < 4.5) { float yoke = p.y - 1.385 + .1 * (x - .1); if (yoke > 0. && x > .05) dye = yoke < .008 ? vec3(.8) : vec3(.46, .012, .016); if (p.z > .04 && length(p.xy - vec2(.085, 1.33)) < .018) dye = vec3(.75, .7, .5); }
+        else if (x < .2 && p.y > 1.05 && p.y < 1.45) { dye *= .55; if (p.z > .04 && p.y < 1.24 && (abs(x - .1) > .055 || fract(p.y * 9.) < .1)) dye *= .6; }
+        if (p.z < 0. && x < .15) dye = mix(dye, vec3(.8), police((vec2(-p.x, p.y) - vec2(-.12, 1.29)) / vec2(.24, .048))); else if (p.z > .04) dye = mix(dye, vec3(.8), police((p.xy - vec2(-.13, 1.325)) / vec2(.085, .018)));
+        return dye;
+      }
       vec4 ink(int i) { return texelFetch(inks, ivec2(i, vWho), 0); }`)
       .replace('#include <color_fragment>', `
         vec4 how = ink(6); int zone = vKind.y; vec3 dye = vec3(1.); float fine = 1. - smoothstep(.004, .02, fwidth(vRest.y));
-        if (zone == 0) { diffuseColor = vec4(texture(skins, vec3(vAt, how.x)).rgb * ink(0).rgb, 1.); }
+        if (zone == 0) { diffuseColor = vec4(texture(skins, vec3(vAt, how.x)).rgb * ink(0).rgb, 1.); if (how.y > 5.5 && vRest.y > 1.5 && !(vRest.y > 1.665 && vRest.y < 1.715 && vRest.z > .09)) diffuseColor.rgb = vec3(.012); }
         else {
           vec4 c = texture(cloths, vec3(vAt, float(vKind.x))); c = vec4(vec3(pow(c.r, 2.2)), c.g);
           bool hangs = zone == 1 || zone == 7; if (c.a < (hangs ? mix(.18, .42, fine) : .25)) discard;
@@ -76,7 +84,7 @@ function dyed({ cloths, skins, bones, inks }) {
               if (how.y > .5 && how.y < 1.5) dye = mix(dye, second.rgb, fine * smoothstep(.42, .5, abs(fract(vRest.y * 17.) - .5) * 2.) + .4 * (1. - fine));
               if (how.y > 1.5 && how.y < 2.5) dye = mix(dye, second.rgb, vKind.z > 100 ? smoothstep(.15, .5, c.r) : fine * step(length(fract(vRest.xy * vec2(16., 16.) + vec2(0., .5 * mod(floor(vRest.x * 16.), 2.))) - .5), .22));
             }
-            if (how.y > 2.5) { if (zone == 2) dye = uniformed(dye, vRest); else if (zone == 5 && vRest.y < 1.708 && vRest.y > 1.672 && vRest.z < .13) dye = mod(floor(vRest.y / .012) + floor(atan(vRest.x, vRest.z - .05) * 8.), 2.) < .5 ? vec3(.8) : vec3(.01); }
+            if (how.y > 3.5) { if (zone == 2) dye = mosso(dye, vRest, how.y); } else if (how.y > 2.5) { if (zone == 2) dye = uniformed(dye, vRest); else if (zone == 5 && vRest.y < 1.708 && vRest.y > 1.672 && vRest.z < .13) dye = mod(floor(vRest.y / .012) + floor(atan(vRest.x, vRest.z - .05) * 8.), 2.) < .5 ? vec3(.8) : vec3(.01); }
             diffuseColor.rgb = dye * mix(1., clamp(fold, .25, 1.7), zone == 5 ? .5 : .85);
           }
         }`)
@@ -129,7 +137,7 @@ export class Person extends Human {
     put('shoes', pick('shoes', look.sandals ? 'sandals' : look.low === 'trousers' && dice() < 0.5 ? 'leather' : 'shoes', 'shoes')); if (look.bag) put('bag', pick('bag', look.bag)); if (look.shades || (look.age > 45 && dice() < 0.45)) put('eyes', pick('eyes', look.shades ? 'shades' : 'glasses'));
     const tone = stock.doc.tones[head.skin], T = lin(`rgb(${tone})`), k = race === 'asian' ? 0 : 0.75, D = stock.inks.image.data, at = this.seat * INKS * 4, set = (i, rgb, a = 1) => D.set([...rgb, a], at + i * 4), second = lin(look.second ?? 0xffffff);
     set(0, skin.map((v, i) => 1 + (Math.min(1.5, Math.max(0.55, v * 1.12 / T[i])) - 1) * k)); set(1, lin(look.hairs ?? 0x2e2018)); set(2, lin(look.tops ?? 0xeeeeee)); set(3, lin(look.dress ? look.tops : look.lows ?? 0x23293a)); set(4, lin(look.shoes ?? 0x1d1d1f)); set(5, lin(look.bags || look.shoes || 0x6b4329), second[0]);
-    set(6, [head.skin, look.pattern === 'stripes' ? 1 : look.pattern === 'print' ? 2 : look.pattern === 'police' ? 3 : 0, second[1]], second[2]); set(7, [Math.max(-0.12, Math.min(1, ((look.wide || 1) - 0.98) * 2.6 + (look.build || 0) * 0.5)), 0, 0], 0); stock.inks.needsUpdate = true;
+    set(6, [head.skin, look.pattern === 'stripes' ? 1 : look.pattern === 'print' ? 2 : { police: 3, mossos: 4, arro: 5, gei: 6 }[look.pattern] ?? 0, second[1]], second[2]); set(7, [Math.max(-0.12, Math.min(1, ((look.wide || 1) - 0.98) * 2.6 + (look.build || 0) * 0.5)), 0, 0], 0); stock.inks.needsUpdate = true;
     this.root.scale.setScalar(look.scale || 1); this.meshes = [];
   }
 

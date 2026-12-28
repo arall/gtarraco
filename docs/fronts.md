@@ -12,7 +12,7 @@ with `"turn": 1` when the grain runs the other way (travertine with upright vein
 and `"wear": 0-1` when it is cleaner or dirtier than usual for its kind (0 clean, 1 very stained).
 
 Materials: stucco_smooth stucco_rough stucco_old ashlar ashlar_rough rusticated travertine marble granite granite_polished
-brick_red brick_brown brick_yellow brick_thin concrete concrete_board tile_ceramic tile_variegated tile_mosaic panel wood_varnished
+brick_red brick_brown brick_yellow brick_thin concrete concrete_board tile_ceramic tile_variegated tile_mosaic tile_floral panel wood_varnished
 wood_painted wood_old metal_painted metal_brushed metal_rust slats_roller slats_wood shutter_metal fabric roof_tile plain rubble masonry_old
 (rubble: irregular pale stones of mixed sizes in lime mortar, as in plinths and garden walls; masonry_old: the medieval upper town,
 roughly squared golden limestone in uneven courses, almost flat, with flush pale mortar and a few remains of render; `wear` above 0.7

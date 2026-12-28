@@ -30,6 +30,7 @@ const LOOKS = {
   concrete_board: ['concrete', 2.2, 1.5, 0.7, 0.9, 0, 1.2, 0.2, BLOCKS, 2.4, 0.13, 0.003, 1, 0.003, 0.004, 0.002, 0.2, 0.012, 0.65, 0.1],
   tile_ceramic: ['fine', 1.1, 0.8, 0.5, 0.12, 0, 0.12, 0.05, BLOCKS, 0.15, 0.15, 0.003, 0, 0.0016, 0.003, 0, 0.1, 0.02, 0.6, 0.7],
   tile_variegated: ['fine', 1.1, 0.8, 0.5, 0.12, 0, 0.12, 0.05, BLOCKS, 0.30, 0.15, 0.003, 0, 0.0016, 0.003, 0, 1.15, 0.02, 0.6, 0.7],
+  tile_floral: ['fine', 0.9, 1, 0.5, 0.78, 0, 0.3, 0.1, PLAIN],
   tile_mosaic: ['fine', 0.9, 1, 0.5, 0.2, 0, 0.3, 0.1, BLOCKS, 0.025, 0.025, 0.0022, 0, 0.001, 0.0015, 0, 0.42, 0.05, 0.85, 0.7],
   panel: ['fine', 2, 0.5, 0.12, 0.36, 0.05, 0.12, 0.05],
   wood_varnished: ['wood', 0.8, 0.85, 1.5, 0.27, 0, 0, 0.12],
@@ -324,6 +325,16 @@ const PAINT = /* glsl */`
   if (form == ${BLOCKS} && cut.z < .1) grain *= .15 + .85 * fine;   // small bricks, each from another place, would glitter from afar
   if (kind == ${MATERIALS.indexOf('marble')}) grain *= mix(-3.2, 1., smoothstep(.02, .11, grey));   // dark marble has light veins
   paint *= max(1. + grain * look.z * (1. - .6 * gap), .04);
+  if (kind == ${MATERIALS.indexOf('tile_floral')}) {
+    vec2 q = abs(fract(vAt / .29) - .5);
+    vec2 fold = vec2(max(q.x, q.y), min(q.x, q.y));
+    float petal = length(fold - vec2(.19, 0.)) - .105;
+    float border = abs(max(fold.x, .707107 * (fold.x + fold.y)) - .39) - .029;
+    float ink = min(border, min(petal, length(q) - .056));
+    float aa = clamp(.5 * pixel / .29, .001, .12);
+    float mask = mix(1. - smoothstep(-aa, aa, ink), .30, smoothstep(.022, .063, pixel));
+    paint *= 1. + .65 * (.30 - mask);
+  }
   rough += (bump.z - .5) * .7;
   vec2 slope = (bump.xy * 2. - 1.) * look.w;
   if (form == ${RUBBLE} || old) slope *= 1. - .75 * smoothstep(.003, .014, pixel);   // broken faces glitter before the stones are small

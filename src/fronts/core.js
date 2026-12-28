@@ -2,7 +2,7 @@ import * as THREE from 'three';
 
 export const MATERIALS = ['stucco_smooth', 'stucco_rough', 'stucco_old', 'ashlar', 'ashlar_rough', 'rusticated', 'travertine', 'marble', 'granite', 'granite_polished',
   'brick_red', 'brick_brown', 'brick_yellow', 'brick_thin', 'concrete', 'concrete_board', 'tile_ceramic', 'tile_mosaic', 'panel', 'wood_varnished',
-  'wood_painted', 'wood_old', 'metal_painted', 'metal_brushed', 'metal_rust', 'slats_roller', 'slats_wood', 'shutter_metal', 'fabric', 'roof_tile', 'plain', 'rubble', 'masonry_old', 'tile_variegated'];
+  'wood_painted', 'wood_old', 'metal_painted', 'metal_brushed', 'metal_rust', 'slats_roller', 'slats_wood', 'shutter_metal', 'fabric', 'roof_tile', 'plain', 'rubble', 'masonry_old', 'tile_variegated', 'tile_floral'];
 /** Added to the layer of a skin with `turn`: its grain runs the other way. */
 export const TURNED = 64;
 /** Added once or more for rubble of a given size and shape of its stones; none is the first kind, round and large. */

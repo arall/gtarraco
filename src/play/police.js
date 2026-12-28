@@ -3,7 +3,7 @@ import { random } from '../city/buildings.js';
 import { BAR } from '../street/car.js';
 import { pick } from '../street/cars.js';
 import { Afoot } from '../street/afoot.js';
-import { Ways } from '../street/ways.js';
+import { CLIMB, Ways } from '../street/ways.js';
 
 /**
  * The police: what one does wrong adds up to stars, cars come along the lanes (`chase` in src/street/traffic.js), their crew gets out and runs.
@@ -17,6 +17,7 @@ const WAY = 260, ASTRAY = 650;                                         // metres
 const COMES = 100, WALK = 420;                                         // seconds an agent takes at most to where one was seen last; metres he may be away meanwhile
 const STUCK = 6, LEAVES = 140;                                         // seconds a car stands in a queue before its crew goes on on foot, if it is no more metres than this
 const TALL = 1.6;                                                      // metres up at which one who is not in a car is looked for: over a parked car, which stops looks up to 1.4
+const STAYS = 45;                                                      // metres within which a car that began to stop does stop, though it rolls past
 const HOLDS = 1.1;                                                    // seconds beside one who stands until he is caught
 // What agents wear since 2023 (tarragona.cat): midnight blue, yellow shoulders, a cap with a chequered band, or none
 const DRESS = { low: 'trousers', bag: '', pattern: 'police', tops: '#141a2c', lows: '#121726', shoes: '#0c0d0f', bags: '#141a2c', second: '#ffffff', pace: 1.4 }, SKINS = ['#e0b594', '#d3a07d', '#c08a66'], HAIRS = ['#2e2018', '#17120f', '#5a3d26'];
@@ -71,8 +72,8 @@ export class Police {
 
   /** Where the cars stop for a place, and how far every lane is from there by driving: they take the turn from which it is less. `goal.foot`: metres left to walk, when they are many. */
   route({ x, z }) {
-    const { lanes } = this.traffic; this.reach ??= this.net(); this.afoot ??= new Afoot(this.crowd, this.reach, (p, q) => this.ways.open(p, q, 0.05));
-    let goal = Afoot.nearest(this.reach, x, z); const walks = goal.d > NEAR * 0.6 || !this.ways.open({ x, z }, goal.lane.line.at(goal.s, {}), 0.05), field = walks || this.agents.some((a) => Math.hypot(a.x - x, a.z - z) > 35) ? this.afoot.field(x, z) : null;
+    const { lanes } = this.traffic; this.reach ??= this.net(); this.afoot ??= new Afoot(this.crowd, this.reach, (p, q) => this.ways.open(p, q, 0.05, CLIMB));
+    let goal = Afoot.nearest(this.reach, x, z); const walks = goal.d > NEAR * 0.6 || !this.ways.open({ x, z }, goal.lane.line.at(goal.s, {}), 0.05, CLIMB), field = walks || this.agents.some((a) => Math.hypot(a.x - x, a.z - z) > 35) ? this.afoot.field(x, z) : null;
     if (walks && field.goal) goal = field.goal;
     this.into ??= lanes.map((q) => lanes.filter((o) => o.turns.some((t) => t.to === q)));
     const far = new Map([[goal.lane, 0]]), open = [goal.lane];
@@ -128,8 +129,8 @@ export class Police {
     this.units = this.units.filter((u) => u.car.chase === u);
     for (const u of this.units) {
       const c = u.car, d = Math.hypot(c.x - me.x, c.z - me.z), there = c.lane === u.goal.lane && Math.abs(c.s - u.goal.s) < 7, walks = there && foot && slow && !this.there && u.goal.foot > 0;   // no nearer by car: on foot from here, seen or not
-      u.wants = slow && (this.seen || (foot && !this.there && u.goal.foot > 0)); u.halt = this.seen && slow && (d < NEAR * 0.6 || (foot && there)) || walks || this.agents.some((a) => a.unit === u && (d < 60 || a.comes > 0 || a.lost > 5));
-      if (u.halt && c.v < 0.6 && u.crew > 0 && this.agents.length < AGENTS && slow && (walks || (this.seen && (d < NEAR || (foot && there))))) { u.crew--; this.alight(c, u); }
+      u.wants = slow && (this.seen || (foot && !this.there && u.goal.foot > 0)); u.halt = this.seen && slow && (d < (u.halt ? STAYS : NEAR * 0.6) || (foot && there)) || walks || this.agents.some((a) => a.unit === u && (d < 60 || a.comes > 0 || a.lost > 5));
+      if (u.halt && c.v < 0.6 && u.crew > 0 && this.agents.length < AGENTS && slow && (walks || (this.seen && (d < STAYS || (foot && there))))) { u.crew--; this.alight(c, u); }
       // Nothing moves before them: on foot from here
       else if (foot && slow && this.last && !c.turn && c.stuck > STUCK && d < LEAVES) { for (; u.crew > 0 && this.agents.length < AGENTS; u.crew--) this.alight(c, u); this.plan = 0; }
     }

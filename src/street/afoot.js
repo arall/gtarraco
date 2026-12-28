@@ -5,6 +5,7 @@
 const FROM = 45, MOST = 380, BEYOND = 40;   // metres from the place to the first nodes, on foot in all, and further than the lane that was found
 const KERB = 25;                            // metres from a node to a lane where a car may stop for it
 const NEAR = 3;                             // metres from a node at which the next one is the goal
+const SAME = 15;                            // metres a place may move and still be reached from the same last node
 const AIR = 1.3;                            // what a metre across the open counts, for nobody knows what stands there
 
 export class Afoot {
@@ -36,12 +37,14 @@ export class Afoot {
       if (!goal || d < goal.foot) { const k = this.kerb(n); if (k && (!goal || d + k.d * AIR < goal.foot)) goal = { lane: k.lane, s: k.s, foot: d + k.d * AIR }; }
       for (const e of ways[n]) if (!e.high) put(e.a === n ? e.b : e.a, d + e.l, n);
     }
-    return { far, next, goal };
+    return { x, z, far, next, goal };
   }
 
   /** Where `who` { x, z } runs to now on his way in: he keeps in `who.stage` the node he is after, and goes on to the next when he is near it. Null when the last one is behind him, or no pavement is near. */
   towards(field, who) {
     const { far, next } = field, { nodes } = this, away = (n) => Math.hypot(nodes[n][0] - who.x, nodes[n][1] - who.z), at = who.stage;
+    // Who has the last node behind him does not turn back to it because the place was looked up again
+    if (at?.n === null && at.field !== field && Math.hypot(at.field.x - field.x, at.field.z - field.z) < SAME) at.field = field;
     if (!at || at.field !== field) {
       // Another field after he was seen elsewhere: go on from the same node if it is in it
       let best = at?.n != null && far.has(at.n) ? at.n : null, least = Infinity;

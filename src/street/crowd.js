@@ -117,7 +117,8 @@ export class Crowd {
     if (this.last && Math.hypot(player.x - this.last.x, player.z - this.last.z) > 40) this.jumped = MOST;
     this.last = { x: player.x, z: player.z };
     for (let k = first ? 3 : 1; k > 0 && this.near.length; k--) {
-      const gone = this.all.find((o) => !o.walker.group.visible || Math.hypot(o.x - player.x, o.z - player.z) > REACH), out = this.all.filter((o) => o.walker.group.visible).length;
+      // those left behind first: they count as people who are about, and nobody would come here
+      const seen = (o) => o.walker.group.visible, gone = this.all.find((o) => seen(o) && Math.hypot(o.x - player.x, o.z - player.z) > REACH) ?? this.all.find((o) => !seen(o)), out = this.all.filter((o) => o.walker.group.visible).length;
       if (gone && out - (gone.walker.group.visible ? 1 : 0) >= this.want) { gone.walker.group.visible = false; this.part(gone); if (out <= this.want) break; } else if (gone) this.part(gone), this.come(gone, camera, first || !this.full); else if (this.all.length < this.want) this.come(null, camera, first || !this.full); else { this.full = true; break; }
     }
     if (this.jumped) this.jumped--;

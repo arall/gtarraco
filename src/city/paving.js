@@ -245,10 +245,13 @@ function kerbsOf({ data, ground, level }) {
       return [-(b[1] - a[1]) / l, (b[0] - a[0]) / l];
     });
     const spot = (at, o, y) => { const x = at.x + at.ox * o, z = at.z + at.oz * o; return [x, ground.at(x, z) + level.kerb(at.x, at.z, y, foot, k === 'coping' && !flat), z]; };
+    // Where the terrain turns within a metre the walk behind bends there; the stones have to follow it, or a gap opens between the two.
+    const back = (s) => { const q = post(s); return ground.at(q.x + q.ox * w, q.z + q.oz * w); };
+    const bent = Array.from({ length: Math.ceil(total) }, (_, i) => { const u = Math.min(total, i + 1), a = back(i), b = back(u); return [0.25, 0.5, 0.75].some((f) => Math.abs(back(i + (u - i) * f) - a - (b - a) * f) > 0.008); });
     const body = (mould, from, to, shape, tone, caps, far, apart = far) => {
       const stops = [from, ...start.filter((s) => s > from + 0.01 && s < to - 0.01), to];
       if (far) { for (let s = 2; s < to; s += 2) if (stops.every((v) => Math.abs(v - s) > 0.4)) stops.push(s); }
-      else for (let i = Math.ceil(from / 0.25); i * 0.25 < to; i++) { const s = i * 0.25, at = post(s); if ((i % 4 === 0 || (foot < 0.2 && Math.abs(level.kerb(at.x, at.z, 0, foot) - level.kerb(at.x, at.z, 0, 0.3)) > 1e-6)) && stops.every((v) => Math.abs(v - s) > 0.02)) stops.push(s); }
+      else for (let i = Math.ceil(from / 0.25); i * 0.25 < to; i++) { const s = i * 0.25, at = post(s); if ((i % 4 === 0 || bent[Math.floor(s)] || (foot < 0.2 && Math.abs(level.kerb(at.x, at.z, 0, foot) - level.kerb(at.x, at.z, 0, 0.3)) > 1e-6)) && stops.every((v) => Math.abs(v - s) > 0.02)) stops.push(s); }
       stops.sort((a, b) => a - b);
       const posts = stops.map((s) => [s, post(s)]), m = post((from + to) / 2);
       mould.open(m.x, m.z);

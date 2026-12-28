@@ -8,13 +8,9 @@ import json
 from shapely.geometry import LineString, Polygon
 from shapely.ops import snap, unary_union
 
-from fortuny_gas_ground import FORTUNY as F
+from cervantes_soler_ground import FORTUNY as F, JOIN, RAMPS
 from ground_plan import Marks, Plan, houses, laid_at, polygons, smooth
 
-JOIN = [tuple(round(float(v), 3) for v in F.at(s, 5))
-        for s in (43.10, 40.8, 36.9, 34.45)]
-RAMPS = [[*F.at(s, 3.65), *direction, .85, 1.35, .018]
-         for s, direction in [(36.9, -F.d), (40.8, F.d)]]
 beside = []
 for name in ('fortuny_gas', 'fortuny'):
     with open(laid_at(name)) as source:
@@ -74,8 +70,7 @@ for s, direction in [(36.9, -F.d), (40.8, F.d)]:
     dips.append([*F.at(s, -4.55), *direction, .85, 1.35, .018])
 # The one freestanding post beside the blue bays in 3463.77.
 things = [['lamp', *F.at(30.8, 2.48), -F.angle]]
-# Fade only across the mouth until Cervantes continues past t=5.
-ends = [F.end(38.775, 5, 0, -1, 4.325)]
-plan.write('public/city/ground/fortuny_mid.json', F, ends, beside=beside, sunk=.12,
+beside.append(F.rect(34.45, 5, 43.1, 7))
+plan.write('public/city/ground/fortuny_mid.json', F, [], beside=beside, sunk=.12,
            dips=dips, fine=.45, things=things, drop=['lamp'],
            note='Estimated slab size, parking paint, arrow and post positions, corner radii and ramp profiles. Wall lights omitted.')

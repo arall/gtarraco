@@ -1,0 +1,279 @@
+{
+ "wall": "c2930427CF5523B_8",
+ "note": "22: buff stone trim, white panelled leaf and two fine courses.",
+ "sections": [
+  {
+   "x0": 0,
+   "x1": 5.54,
+   "top": 5.61,
+   "skin": {
+    "m": "stucco_rough",
+    "t": [
+     221,
+     217,
+     208
+    ]
+   },
+   "trims": [
+    {
+     "x0": 0,
+     "x1": 5.54,
+     "h0": 5.24,
+     "h1": 5.61,
+     "type": "cornice",
+     "skin": {
+      "m": "stucco_rough",
+      "t": [
+       207,
+       163,
+       92
+      ]
+     },
+     "out": 0.28,
+     "style": "moulded"
+    },
+    {
+     "x0": 0,
+     "x1": 5.54,
+     "h0": 2.47,
+     "h1": 2.495,
+     "type": "joint",
+     "skin": {
+      "m": "stucco_rough",
+      "t": [
+       157,
+       139,
+       116
+      ]
+     },
+     "out": 0.008,
+     "hs": [
+      2.47,
+      2.69
+     ]
+    }
+   ],
+   "ground": [
+    {
+     "x0": 3.55,
+     "x1": 4.46,
+     "h0": 0,
+     "h1": 1.81,
+     "kind": "door",
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       231,
+       228,
+       218
+      ]
+     },
+     "style": "old wooden door four panels brass",
+     "depth": 0.34,
+     "surround": {
+      "style": "flat",
+      "skin": {
+       "m": "granite",
+       "t": [
+        209,
+        185,
+        159
+       ]
+      },
+      "w": 0.16,
+      "out": 0.032
+     }
+    }
+   ],
+   "windows": [
+    {
+     "x0": 1.45,
+     "x1": 2.59,
+     "h0": 3.23,
+     "h1": 4.39,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        231,
+        228,
+        218
+       ]
+      },
+      "leaves": 2
+     },
+     "blind": {
+      "type": "roller",
+      "down": 0.68,
+      "skin": {
+       "m": "slats_roller",
+       "t": [
+        223,
+        216,
+        201
+       ]
+      }
+     },
+     "sill": {
+      "out": 0.05,
+      "skin": {
+       "m": "stucco_rough",
+       "t": [
+        222,
+        206,
+        182
+       ]
+      }
+     },
+     "surround": {
+      "style": "flat",
+      "skin": {
+       "m": "granite",
+       "t": [
+        209,
+        185,
+        159
+       ]
+      },
+      "w": 0.16,
+      "out": 0.032
+     }
+    },
+    {
+     "x0": 1.46,
+     "x1": 2.61,
+     "h0": 0.63,
+     "h1": 1.7,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        54,
+        53,
+        51
+       ]
+      },
+      "leaves": 2
+     },
+     "blind": {
+      "type": "roller",
+      "down": 0.5,
+      "skin": {
+       "m": "slats_roller",
+       "t": [
+        223,
+        216,
+        201
+       ]
+      }
+     },
+     "sill": {
+      "out": 0.05,
+      "skin": {
+       "m": "stucco_rough",
+       "t": [
+        222,
+        206,
+        182
+       ]
+      }
+     },
+     "grille": {
+      "style": "bars",
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        54,
+        53,
+        51
+       ]
+      },
+      "out": 0.025
+     },
+     "surround": {
+      "style": "flat",
+      "skin": {
+       "m": "granite",
+       "t": [
+        209,
+        185,
+        159
+       ]
+      },
+      "w": 0.16,
+      "out": 0.032
+     }
+    }
+   ],
+   "extras": [
+    {
+     "x0": 0,
+     "x1": 5.54,
+     "h0": 5.12,
+     "h1": 5.22,
+     "type": "cables"
+    },
+    {
+     "x0": 3.9,
+     "x1": 4.1,
+     "h0": 2,
+     "h1": 2.16,
+     "type": "house_number",
+     "text": "22"
+    },
+    {
+     "x0": 2.59,
+     "x1": 3.01,
+     "h0": 0.01,
+     "h1": 0.22,
+     "type": "vent"
+    },
+    {
+     "x0": 4.65,
+     "x1": 4.92,
+     "h0": 0.88,
+     "h1": 1.24,
+     "type": "ac",
+     "style": "plain",
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       231,
+       228,
+       218
+      ]
+     }
+    },
+    {
+     "x0": 0.43,
+     "x1": 5.12,
+     "h0": 5.61,
+     "h1": 6.46,
+     "type": "fence",
+     "style": "railing",
+     "base": 0,
+     "out": 0.03,
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       54,
+       53,
+       51
+      ]
+     }
+    }
+   ],
+   "base": {
+    "top": 0.6,
+    "skin": {
+     "m": "granite",
+     "t": [
+      209,
+      185,
+      159
+     ]
+    }
+   }
+  }
+ ]
+}

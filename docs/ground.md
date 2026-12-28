@@ -223,6 +223,8 @@ The surveys now include the mouths of Maliol, Vivaldi and the side street at s=2
 
 Run `mendez_pons_ground.py` after `pons_ground.py` for Méndez Núñez between Armanyà and Pons d'Icart. Panel spacing, tile sizes and bollard offsets are estimates.
 
+Run `destral_ground.py` after Nau and Part Alta. The frame widths, widening and shaded transverse rows are estimated from nearby panels.
+
 ## Another street
 1. `Axis(a, b)` in `ground_views.py`, then `mosaic`: where two roadways lie at different heights read each with its `row` of cameras; with a `lift` for pavements, with `slope=True` on a hill (it takes the fall from the camera of the car).
    The panoramas are turned by `TURN` (`views.py`); the Rambla was read before that was known, up to 10 cm off at 5 m.

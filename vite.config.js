@@ -2,7 +2,7 @@ import { execFile } from 'node:child_process';
 import { cpSync, mkdirSync, writeFileSync } from 'node:fs';
 import { defineConfig } from 'vite';
 
-/** Keeps the notes made with the key N in local/notes/, each with a picture of the game (src/review.js). */
+/** Keeps the notes made with the key N in local/notes/, each with a picture of the game (src/ui/review.js). */
 const notes = {
   name: 'notes',
   configureServer(server) {

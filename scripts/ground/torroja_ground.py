@@ -155,6 +155,6 @@ for line, spot, count in [(west[2], (278, -557), 6), (east[2], (565, -347), 7)]:
     for i in range(count):
         t = i - (count - 1) / 2
         plan.lay('white', crossing.rect(-1.6, t-.23, 1.6, t+.23), 0, crossing)
-plan.write('public/city/torroja.json', axis, ends,
+plan.write('public/city/ground/torroja.json', axis, ends,
            beside=[mouth],
            note='ICGC 1942, 0093, 0798 and ortho. Interpolated widths beneath cars and trees; final 7.6 m widths carried forward; estimated 12 cm kerb. Tree pits and speed bumps omitted.')

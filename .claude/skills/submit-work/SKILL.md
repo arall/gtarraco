@@ -14,7 +14,7 @@ If you cannot tell whose a change is, ask.
 ## 2. Is it finished?
 - Houses: each has a review with `"ok": true` in `local/reviews/`, newer than its description. Others may go in only if the pull request says they are not approved.
 - A zone: polygon, `local/plates/houses.json`, `local/city.json`, `local/plan_fixes.json` and `local/batches.json` go together.
-- Ground: script, data, `src/pavings.json` and `docs/ground.md` go together.
+- Ground: script, data, `src/city/pavings.json` and `docs/ground.md` go together.
 - Text the player reads is there in Catalan, Spanish and English.
 
 ## 3. Check

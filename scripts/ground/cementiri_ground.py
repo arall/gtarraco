@@ -7,7 +7,7 @@ import json
 from shapely.geometry import LineString, Point, Polygon
 from shapely.ops import unary_union
 
-from ground_plan import Marks, Plan, Street, houses, polygons
+from ground_plan import Marks, Plan, Street, houses, laid_at, polygons
 
 TOP = .13
 north = [(113, -890), (106, -853), (97.2, -807)]
@@ -41,7 +41,7 @@ islands = unary_union([*(disc(x, z, inner) for x, z, _, inner in rounds),
                        Polygon([(146, -628), (152, -633), (154, -629)])])
 old = unary_union([Polygon(p[0], p[1:]).buffer(0) for name in
                    ('nastic', 'salut', 'catalunya', 'rovira', 'torroja')
-                   for p in json.load(open(f'public/city/{name}.json'))['outline']])
+                   for p in json.load(open(laid_at(name)))['outline']])
 outline = surface.buffer(1.35).difference(old.buffer(.04)).difference(houses()).simplify(.015)
 assert outline.is_valid and outline.disjoint(old)
 road = surface.difference(islands).intersection(outline)
@@ -93,5 +93,5 @@ for path, w, start in [(north, 10, False), (south, 10, True), (west, 5.5, True),
                        (links[7][0], 6, False)]:
     first, second = path[:2] if start else path[::-1][:2]
     ends.append(Street(first, second).end(0, 0, 1, 0, w))
-plan.write('public/city/cementiri.json', main, ends, sunk=TOP, dips=dips,
+plan.write('public/city/ground/cementiri.json', main, ends, sunk=TOP, dips=dips,
            note='Kerb heights, parking lines under vehicles and footway widths in shade estimated. Motorway excluded.')

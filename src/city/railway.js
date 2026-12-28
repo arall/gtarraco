@@ -1,10 +1,10 @@
 import * as THREE from 'three';
 import { makeCatenary } from './catenary.js';
 import { NOISE } from './ground.js';
-import { inStation, prepareStation } from './landmarks/station.js';
+import { inStation, prepareStation } from '../landmarks/station.js';
 
 /**
- * The railway: its level, the ground cut and bridged for it, ballast, sleepers and rails. The trains are in src/street/trains.js, wires in src/catenary.js, platforms in src/landmarks/station.js.
+ * The railway: its level, the ground cut and bridged for it, ballast, sleepers and rails. The trains are in src/street/trains.js, wires in src/city/catenary.js, platforms in src/landmarks/station.js.
  * The laser saw the streets under the bridges, and the banks beside the line spill over it. So one level is worked out along the main line, without
  * those dips and bumps, and all tracks beside it take it. Guessed: that all tracks lie level with each other, and the look of the bridges.
  */

@@ -75,7 +75,7 @@ def build():
     ends = [R.end(-153, -7, 1, 0, 9), R.end(-68, -15.5, 0, 1, 11),
             R.end(-55, 26, 0, -1, 4),
             R.end(64, -15.5, 0, 1, 27), R.end(47.5, 19, 0, -1, 8)]
-    plan.write('public/city/reding.json', R, ends, sunk=0, beside=[mouth],
+    plan.write('public/city/ground/reding.json', R, ends, sunk=0, beside=[mouth],
                note='Estimated western panot, road width, depth and transition at Colom. Approximate stone sizes and tones, ramp edge and band runs behind obstructions. Visible drain lengths only. Running bond stands in for interlocking blocks east of the square.')
 
 

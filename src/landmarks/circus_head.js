@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { Front, Letters, Yard, assemble, opening, shade as tone, skin } from '../fronts/core.js';
-import { makePlants } from '../plants.js';
+import { makePlants } from '../city/plants.js';
 import { raisePalms } from './palms.js';
 import { mural, museum, museumRing } from './museum.js';
 import { RAMP, RAMP_LEVEL, sedassos, sedassosWalls, standsPlants, standsTrees, terrace, trinquet, trinquetGarden, trinquetWalls, yards } from './circus_stands.js';

@@ -47,8 +47,8 @@ def strip(rows):
 
 
 def existing():
-    # Include surveys still waiting to be added to src/pavings.json.
-    for file in sorted(CITY.glob('*.json')):
+    # Include surveys still waiting to be added to src/city/pavings.json.
+    for file in sorted(CITY.rglob('*.json'), key=lambda p: p.stem):
         if file.stem == 'mozart':
             continue
         data = json.loads(file.read_text(encoding='utf8'))
@@ -134,6 +134,6 @@ ends = [st.end(length, 0, -1, 0, w) for st, length, _, w in branches]
 ends.append(station(522).end(0, 1, -1, 0, 10))
 assert road.contains(LineString([station(s).at(0, 0) for s in range(10, 522)]))
 print('checked', len(neighbours), 'surveys;', round(outline.area, 1), 'm2;', len(ends), 'ends')
-plan.write('public/city/mozart.json', WORLD, ends, beside=[near.intersection(outline.buffer(2))],
+plan.write('public/city/ground/mozart.json', WORLD, ends, beside=[near.intersection(outline.buffer(2))],
            sunk=0, grain=1, fine=.55, dips=dips,
            note='ICGC orthophoto. Estimated kerb heights, tiles and edges hidden by trees or vehicles.')

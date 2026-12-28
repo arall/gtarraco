@@ -10,7 +10,7 @@ import json
 from shapely.geometry import LineString, Point, Polygon
 from shapely.ops import unary_union
 
-from ground_plan import Marks, Plan, Street, houses
+from ground_plan import Marks, Plan, Street, houses, laid_at
 
 west = [
     (305.2, -660.5, 1.4, 2.45), (282.8, -630.4, 2.3, 2.8),
@@ -51,7 +51,7 @@ E, lane = survey(east)
 outline = approach.union(dirt).union(lane).difference(houses()).simplify(.01)
 assert outline.is_valid and outline.geom_type == 'Polygon'
 for name in ('torroja', 'rovira', 'catalunya', 'augusta', 'nastic'):
-    data = json.load(open(f'public/city/{name}.json'))
+    data = json.load(open(laid_at(name)))
     assert all(outline.disjoint(Polygon(p[0], p[1:]).buffer(0)) for p in data['outline'])
 
 plan = Plan(outline)
@@ -72,5 +72,5 @@ marks = Marks()
 marks.line('yellow', 2, -3, 26, -3, .11)
 marks.lay(plan, E[0], outline, ['yellow'])
 ends = [turn[0].end(0, 0, 1, 0, 2), W[-1].end(W[-1].len, 0, -1, 0, 3)]
-plan.write('public/city/salut.json', W[0], ends, sunk=0,
+plan.write('public/city/ground/salut.json', W[0], ends, sunk=0,
            note='North dirt bend in shadow, widths below trees and parked cars, extent of worn asphalt and paint under shadows estimated.')

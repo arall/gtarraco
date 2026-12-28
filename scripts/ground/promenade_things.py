@@ -2,8 +2,8 @@
 
 Metres on the axis of rambla_ground.py: s along it, t to its right hand. Read off the panoramas where two of them see the same foot
 (0.1 to 0.2 m sure); the north road lies about 0.5 m higher than the south one, so a foot seen from across is read too far away.
-Writes public/city/promenade.json: `things` are instanced pieces of src/furniture.js, [kind, x, z, turn]; `stands` are built once by
-src/stands.js, [kind, x, z, turn, ...what its sides show]; `plants` and `soil` go to src/plants.js. A turn of 0 on the axis faces the south road.
+Writes public/city/promenade.json: `things` are instanced pieces of src/city/furniture.js, [kind, x, z, turn]; `stands` are built once by
+src/city/stands.js, [kind, x, z, turn, ...what its sides show]; `plants` and `soil` go to src/city/plants.js. A turn of 0 on the axis faces the south road.
 East of s 215 the car drove to s 393; what stands beyond is read from there, on the known lines of seats and lamps, or from the orthophoto (0.5 to 1 m).
 Left out: what people had put there for the day (stands with leaflets, scooters, motorbikes).
 """

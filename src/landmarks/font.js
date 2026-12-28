@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { Front, Letters, Yard, skin } from '../fronts/core.js';
-import { makePlants } from '../plants.js';
+import { makePlants } from '../city/plants.js';
 import { makeVerdaguer } from './verdaguer.js';
 
 /**

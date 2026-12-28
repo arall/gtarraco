@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { FrameBudget } from '../../src/frame_budget.js';
+import { FrameBudget } from '../../src/engine/frame_budget.js';
 
 const b = new FrameBudget();
 const run = (frames, ms) => { for (let i=0; i<frames; ++i) b.sample(ms); };

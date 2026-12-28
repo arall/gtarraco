@@ -45,7 +45,7 @@ SQUARE = {
 SQUARE_AXIS = (2.0, -105.5), (124.0, -27.0)
 
 # Rambla Vella and the streets off it, the ground of the LiDAR every so many metres: axis, first s, step, {t: levels}. The rows on the road are given
-# as measured raised by the 0.13 m of the kerbs: the terrain lies at the height of the pavements, the road is let into it (src/paving.js).
+# as measured raised by the 0.13 m of the kerbs: the terrain lies at the height of the pavements, the road is let into it (src/city/paving.js).
 # The four streets down to the Rambla Nova come first and end in the terrain that was there. True: only the cells that the strip touches, for the gardens
 # behind the walls of these streets lie up to 5 m higher or 3 m lower.
 BANDS = [

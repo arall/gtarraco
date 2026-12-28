@@ -23,7 +23,7 @@ from prim_sud_levels import at
 C = Street((-398.612, 443.847), (-542, 407))
 A = Street((-334.504, 476.266), (-376, 639))
 TOP = .14
-with open('public/city/prim_sud.json') as file:
+with open('public/city/ground/prim_sud.json') as file:
     previous = json.load(file)
 sud = unary_union([Polygon(p[0], p[1:]) for p in previous['outline']])
 built = houses()
@@ -171,5 +171,5 @@ plan.iron('lid', A, [(40.4, .26, .36), (43, 2.95, .34)], 0)
 plan.iron('drain', A, [(6, 3.69, .65, .28), (36.65, 3.68, .69, .3), (40.75, -3.14, .8, .32)], 0)
 plan.iron('cover', A, [(39.85, 4.86, .51), (91.32, 5.19, .67), (97.34, 5.25, .68)], TOP)
 print(round(outline.area, 1), 'm2,', len(plan.kerbs), 'kerbs,', len(dips), 'dips')
-plan.write('public/city/cartagena.json', C, ends, beside=[sud.intersection(outline.buffer(2))],
+plan.write('public/city/ground/cartagena.json', C, ends, beside=[sud.intersection(outline.buffer(2))],
            sunk=.12, fine=.55, grain=1, dips=dips)

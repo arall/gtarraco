@@ -105,7 +105,7 @@ def by(s, a, b):
     return math.hypot(s[0] - a[0] - t * (b[0] - a[0]), s[1] - a[1] - t * (b[1] - a[1]))
 spots = [s for s in spots if not any(by(s, a, b) < w for a, b, w in BARE)]
 # nor where containers stand on the road (half of the longest row, 4.1 m, and half a car, less what the turn hides)
-rows = [t for f in glob.glob('public/city/*.json') for t in (lambda d: d.get('things') or [] if isinstance(d, dict) else [])(json.load(open(f))) if isinstance(t, list) and str(t[0]).startswith(('recycling', 'clothes'))]
+rows = [t for f in glob.glob('public/city/**/*.json', recursive=True) for t in (lambda d: d.get('things') or [] if isinstance(d, dict) else [])(json.load(open(f))) if isinstance(t, list) and str(t[0]).startswith(('recycling', 'clothes'))]
 def stands(s):
     for t in rows:
         half = .6 if t[0] == 'clothes' else 4.1

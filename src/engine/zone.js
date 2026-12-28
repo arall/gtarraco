@@ -1,4 +1,4 @@
-import { sites } from './atlas.js';
+import { sites } from '../ui/atlas.js';
 
 /**
  * ?at= starts the game at one spot and builds only what stands near it, for looking at a piece of work without waiting for the town.

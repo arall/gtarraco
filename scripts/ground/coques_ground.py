@@ -1,6 +1,6 @@
 """The ground of Carrer de les Coques, from the Pla de la Seu up to Carrer de Sant Pau, with the mouth of that street.
 
-Metres on the axes A (up the street), N (above Sant Pau) and S (Sant Pau) below. Writes public/city/coques.json; run part_alta_ground.py first: this goes on
+Metres on the axes A (up the street), N (above Sant Pau) and S (Sant Pau) below. Writes public/city/ground/coques.json; run part_alta_ground.py first: this goes on
 from its edge without a seam.
 Measured in the panoramas (0.1 to 0.2 m): kerbs, posts, lamps, beds, paint. Levels: ground of the ICGC LiDAR (street_levels.py).
 Guessed: the ground round the holm oaks (sewer works hid it), kerb behind the cars at s 67 to 82, floor under the old hospital.
@@ -23,7 +23,7 @@ on = lambda street, *p: [street.at(*q) for q in p]
 soft = lambda pts: smooth(pts, 2)
 
 # ---------------------------------------------------------------- the open space between the houses
-seu = json.load(open('public/city/part_alta.json'))
+seu = json.load(open('public/city/ground/part_alta.json'))
 done = unary_union([Polygon(p[0], p[1:]).buffer(0) for p in seu['outline']])
 hospital = unary_union([A.rect(39.2, 4, 60.8, 8.3), A.poly([(52.6, 8), (55.3, 8), (53.8, 12.6), (51.1, 12.6)])])        # its arcade, and the way through to the lane behind
 fence = [(55.3, -6.6), (59.9, -6.6), (85.4, -6.2), (104.2, -6), (115.8, -5.6)]
@@ -118,4 +118,4 @@ for q in ((70.7, 4.7, 6.2, 2.7, 4.2), (79.6, 4.7, 6, 2.7, 3.8), (81.8, 4.7, 6, 2
     tree('orange', *q)
 
 plan.pieces = [(k, set_precision(g, 1e-4), *rest) for k, g, *rest in plan.pieces]
-plan.write('public/city/coques.json', A, ends, beside=[done.intersection(outline.buffer(1.5))], sunk=SUNK, fine=0, dips=dips, trees=trees, things=things, drop=['bollard', 'lamp', 'bench'])
+plan.write('public/city/ground/coques.json', A, ends, beside=[done.intersection(outline.buffer(1.5))], sunk=SUNK, fine=0, dips=dips, trees=trees, things=things, drop=['bollard', 'lamp', 'bench'])

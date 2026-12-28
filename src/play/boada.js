@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { random } from '../buildings.js';
+import { random } from '../city/buildings.js';
 import { M, T, add, box, glass, group, painted, pipe, rod, slab, turned } from './kit.js';
 import { BREADS, loaf } from './rooms.js';
 

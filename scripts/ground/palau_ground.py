@@ -26,7 +26,7 @@ def on(axis, *pts):
     return [axis.at(*p) for p in pts]
 
 
-with open('public/city/coques.json') as f:
+with open('public/city/ground/coques.json') as f:
     done = unary_union([Polygon(r[0], r[1:]) for r in json.load(f)['outline']])
 
 # The parking area at the west end extends beyond the moving lane on both sides.
@@ -92,5 +92,5 @@ yellow(W, [(16, -1.91), (23, -1.99)])
 yellow(S, [(0, -2.25), (3, -2.55), (20, -2.92), (47, -3.42), (73, -2.8)])
 
 ends = [(171.6, -321.5, .854, -.5204, 5.1), (397.3111, -348.093, .5637, -.8259, 9)]
-plan.write('public/city/palau.json', S, ends, sunk=TOP, fine=.75,
+plan.write('public/city/ground/palau.json', S, ends, sunk=TOP, fine=.75,
            note='Kerbs interpolated under parked cars; stone types and 11 cm rise estimated. Green parking paint omitted. West widths and paving estimated along cameras 7355960–73.')

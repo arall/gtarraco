@@ -44,7 +44,7 @@ def build():
     # Include surveys already written but not yet listed in pavings.json.
     nearby = {}
     checked = 0
-    for path in sorted(CITY.glob('*.json')):
+    for path in sorted(CITY.rglob('*.json'), key=lambda p: p.stem):
         if path.stem == 'pin':
             continue
         data = json.loads(path.read_bytes())
@@ -80,7 +80,7 @@ def build():
         seam = outline.boundary.intersection(nearby[name].boundary.buffer(.002)).length
         print(name, 'join', round(seam, 2))
         assert seam > 9
-    output = CITY / 'pin.json'
+    output = CITY / 'ground/pin.json'
     plan.write(str(output), P, ends, beside=[done.intersection(outline.buffer(5))], sunk=TOP, dips=dips,
                note='ICGC ortho. Estimated tile type and height, kerbs under trees and cars, shaded crossings and side street widths.')
     written = json.loads(output.read_bytes())

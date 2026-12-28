@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { SHADOW } from '../sight.js';
+import { SHADOW } from '../engine/sight.js';
 import { RIMS, kind, plate, steeringHub, wheel, wheelMaterial } from './car.js';
 
 const REACH = 170, MOST = 110, AGAIN = 12;   // metres that cars are drawn, how many at most, metres to go before looking again

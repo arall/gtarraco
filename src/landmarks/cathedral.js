@@ -1,6 +1,6 @@
 import * as THREE from 'three';
-import { NOISE } from '../ground.js';
-import { CATHEDRAL } from '../seu.js';
+import { NOISE } from '../city/ground.js';
+import { CATHEDRAL } from '../city/seu.js';
 import { Front } from '../fronts/core.js';
 import { unpack } from './figure.js';
 import { Kit, LEVEL, SKIN, circle, hash, place, plan } from './cathedral_kit.js';
@@ -221,7 +221,7 @@ export async function makeCathedral(city, ground, blocks, materials, base, data,
   const ready = await begun;
   const shapes = unpack(data), group = new THREE.Group(), stone = statuary(), white = statuary([0.6, 0.56, 0.49]), leaded = leadedGlass(), pairs = [], figures = [], statues = [];
   group.name = 'seu';
-  // The light version always stands there and throws the shadows; when the full one is shown the eye does not see it (`off`, src/sight.js).
+  // The light version always stands there and throws the shadows; when the full one is shown the eye does not see it (`off`, src/engine/sight.js).
   const named = (o, name, casts) => o.traverse((m) => { m.name = `seu ${name}`; if (m.isMesh) { m.castShadow = casts; m.receiveShadow = true; } });
   const hide = (o, off) => o.traverse((m) => { m.userData.off = off; });
   const add = (name, make, at, reach) => {

@@ -16,7 +16,7 @@ The aim: a game in the real town. What moves in it follows figures of Tarragona 
 | `src/street/traffic.js` | cars that drive near the player |
 | `public/city/railway.json` | the ways of the trains and tracks the map of the town lacked; made by `scripts/street/railway.py` from OpenStreetMap |
 | `public/city/timetable.json` | the trains of a day; made by `scripts/street/timetable.mjs` |
-| `src/railway.js`, `src/catenary.js` | the level of the railway, bridges, ballast, sleepers, rails; masts and wires |
+| `src/city/railway.js`, `src/city/catenary.js` | the level of the railway, bridges, ballast, sleepers, rails; masts and wires |
 | `src/street/timetable.js`, `rolling.js`, `trains.js` | which train is where; the shapes of the vehicles, words and graffiti; what is drawn |
 | `src/landmarks/station.js` | the station: building, hall, platforms, roofs, boards |
 | `src/street/walker.js` | a person put together from pieces and hung on bones; `someone()` makes people as they are met in the town |
@@ -66,7 +66,7 @@ the ground in tiles of 32 m, the walls of `Blocks`, parked and moving cars, stre
 `driving.js` and in `build`: `GRIP`, `SLIDE` (hand brake), `SAG` and `DAMPING` (springs), torque and gears; all cars share them. Weight and power are those of each model, `kg` and `kw` in `fleet.json`: the middle ones of the cars registered in the town. After any change run `node scripts/checks/drive_check.mjs` (seconds, no game needed), then
 `node scripts/checks/drive_game_check.mjs <folder>` (the real game). Steps are always 1/120 s, so that a car drives alike on every screen.
 
-**Knocks:** a line of `Blocks` with `car` is a parked car, one with `thing` something that may fall. What falls, at what speed and what it costs the car: `FALLS` in `src/furniture.js`, `weight` in `signals.js`; its `fell()` takes it
+**Knocks:** a line of `Blocks` with `car` is a parked car, one with `thing` something that may fall. What falls, at what speed and what it costs the car: `FALLS` in `src/city/furniture.js`, `weight` in `signals.js`; its `fell()` takes it
 out of its row and gives a mesh to throw about. A car of the traffic that is hit harder than `GIVES` leaves its lane for good. A hit car gets a skin of its own (`Cars.raise`), which `Cars.dent` presses in; without a dent, or far away, it goes back
 into the row (`fold`), whole again. What a knock does to the driving says `harm` in `driving.js`: at the nose it costs power, near a wheel it bends it, which pulls to that side, holds less and wobbles. All shares are guessed. Houses, trees, benches, tables and containers give way to nothing. Fallen things lie until the page is loaded again, the last 40 of them.
 

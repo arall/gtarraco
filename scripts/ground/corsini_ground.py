@@ -17,7 +17,7 @@ from reding_ground import R
 
 
 def build():
-    with open('public/city/reding.json') as f:
+    with open('public/city/ground/reding.json') as f:
         reding = unary_union([Polygon(p[0], p[1:]) for p in json.load(f)['outline']])
     bounds = R.poly([(20, -64), (73, -64), (74, -75), (92, -75),
                      (92, -63), (110, -63), (110, -53), (98, -53),
@@ -59,7 +59,7 @@ def build():
     # beneath that fade. Remove both facing ends together if joining later.
     ends = [R.end(20, -55, 1, 0, 9), R.end(83, -75, 0, 1, 10),
             R.end(64, -15.5, 0, -1, 28)]
-    plan.write('public/city/corsini.json', R, ends, sunk=0,
+    plan.write('public/city/ground/corsini.json', R, ends, sunk=0,
                note='Slab sizes and tones approximate. Bands interpolated beneath tables and in shadow. Parking ramp and market steps at grade; only visible runs of drains included.')
 
 

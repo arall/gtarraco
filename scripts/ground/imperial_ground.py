@@ -8,14 +8,14 @@ import json
 from shapely.ops import unary_union
 from shapely.geometry import LineString, Polygon
 
-from ground_plan import Marks, Street, houses, polygons, smooth
+from ground_plan import Marks, Street, houses, laid_at, polygons, smooth
 from roma_ground import RomaPlan
 
 R = Street((-270, 28), (-103, 139))
 
 
 def previous(name):
-    with open(f'public/city/{name}.json') as f:
+    with open(laid_at(name)) as f:
         return unary_union([Polygon(p[0], p[1:]).buffer(0) for p in json.load(f)['outline']])
 
 
@@ -73,5 +73,5 @@ for neighbour in (roma, west):
     print('Join', round(seam, 2))
     assert seam > 20
 print('Area', round(outline.area, 2))
-plan.write('public/city/imperial.json', R, [R.end(-375.5, 23, 0, -1, 11)],
+plan.write('public/city/ground/imperial.json', R, [R.end(-375.5, 23, 0, -1, 11)],
            beside=[done.intersection(outline.buffer(5))], sunk=.12, dips=dips)

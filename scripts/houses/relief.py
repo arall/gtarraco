@@ -1,4 +1,4 @@
-"""Reads windows, doors and balconies off the straightened fronts, for src/relief.js to rebuild them.
+"""Reads windows, doors and balconies off the straightened fronts, for src/city/relief.js to rebuild them.
 
 Trial on the Placa de la Font; reads and writes local/relief. For private use: see icgc.py.
 usage: relief.py [x z radius [detect | ready]]   (detect: only look; ready: only build what was looked at)

@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { Front, Yard, skin } from '../fronts/core.js';
-import { RAIL } from '../railway.js';
+import { RAIL } from '../city/railway.js';
 
 /**
  * The station of Tarragona: the building of 1970 with its hall, which one can walk through, three platforms with their roofs, boards, lamps and benches.

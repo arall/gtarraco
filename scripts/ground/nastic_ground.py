@@ -7,7 +7,7 @@ import json
 from shapely.geometry import LineString, Polygon
 from shapely.ops import unary_union
 
-from ground_plan import Marks, Plan, Street, houses
+from ground_plan import Marks, Plan, Street, houses, laid_at
 
 # Centre, half width. The narrow lane branches north of the slip road.
 sections = [
@@ -39,7 +39,7 @@ for i, s, w, depth in [(25, 16, 5, 9), (28, 12, 3.2, 7), (28, 48, 3, 6),
 outline = unary_union(strips).difference(houses()).simplify(.015)
 assert outline.is_valid and outline.bounds[1] > -950
 for name in ('torroja', 'rovira', 'catalunya', 'augusta'):
-    data = json.load(open(f'public/city/{name}.json'))
+    data = json.load(open(laid_at(name)))
     assert all(outline.disjoint(Polygon(p[0], p[1:]).buffer(0)) for p in data['outline'])
 
 plan = Plan(outline)
@@ -55,5 +55,5 @@ m.text('white', 'STOP', 2.7, -.34, .39, 1.15, .55, -90)
 m.arrow(8.2, -1.32, 180, 3.7)
 m.lay(plan, stop, outline, ['white'])
 ends = [axes[0].end(0, 0, 1, 0, 5), axes[-1].end(axes[-1].len, 0, -1, 0, 3)]
-plan.write('public/city/nastic.json', axes[0], ends, sunk=0,
+plan.write('public/city/ground/nastic.json', axes[0], ends, sunk=0,
            note='Asphalt edges beneath trees and parked cars and widths of gate aprons estimated.')

@@ -10,13 +10,13 @@ import json
 from shapely.geometry import Polygon
 from shapely.ops import unary_union
 
-from ground_plan import Marks, Plan, Street, houses, polygons
+from ground_plan import Marks, Plan, Street, houses, laid_at, polygons
 
 F = Street((-248.58, 73.46), (-343, 218))
 
 
 def previous(name):
-    with open(f'public/city/{name}.json') as f:
+    with open(laid_at(name)) as f:
         return unary_union([Polygon(p[0], p[1:]).buffer(0) for p in json.load(f)['outline']])
 
 
@@ -64,4 +64,4 @@ for g in neighbours:
     print('Join', round(seam, 2))
     assert seam > 4
 print('Area', round(outline.area, 2))
-plan.write('public/city/fortuny.json', F, ends, beside=[done.intersection(outline.buffer(5))], sunk=.12)
+plan.write('public/city/ground/fortuny.json', F, ends, beside=[done.intersection(outline.buffer(5))], sunk=.12)

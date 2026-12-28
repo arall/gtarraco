@@ -9,7 +9,7 @@ import json
 from shapely.geometry import Polygon
 from shapely.ops import unary_union
 
-from ground_plan import Marks, Plan, Street, houses, polygons
+from ground_plan import Marks, Plan, Street, houses, laid_at, polygons
 
 
 J = Street((-776.7, 27.2), (-916.7, 555.1))
@@ -29,7 +29,7 @@ def build():
     adjacent = []
     ends = [J.end(4, .5, 1, 0, 8)]
     for name in ('mallorca', 'smith', 'mar'):
-        with open(f'public/city/{name}.json') as f:
+        with open(laid_at(name)) as f:
             data = json.load(f)
         adjacent.extend(Polygon(p[0], p[1:]) for p in data['outline'])
         for x, z, dx, dz, half in data['ends']:
@@ -78,7 +78,7 @@ def build():
     marks.dots(495, -3, 495, 4)
     marks.dots(490, 4.3, 495, 4.3)
     marks.lay(plan, J, road, ['white', 'yellow', 'blue'])
-    plan.write('public/city/jaume.json', J, ends, sunk=TOP, dips=dips,
+    plan.write('public/city/ground/jaume.json', J, ends, sunk=TOP, dips=dips,
                note='Estimated kerbs behind parked cars, walk tiles and heights, widths of crossings in shade. Green parking markings omitted. Mallorca, Smith and Mar retain their existing surfaces.')
 
 

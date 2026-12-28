@@ -8,21 +8,21 @@ Run `scripts/ground/claustre_lane_ground.py` after `scripts/ground/claustre_grou
 `scripts/ground/garage_apron_ground.py` replaces the rounded kerb at the double garage on c2930451CF5523B with asphalt. The flared edges are estimated from the gate and the adjoining road.
 `scripts/ground/hello_nails_ground.py` adds the narrow tiled strip outside Hello Nails. The estimated width is 1.05 m; the recessed entrances retain their grade.
 
-Register new standalone surveys in `src/pavings.json`. The game, parking fitter and street map use this list. Balcó, Ferrers and Prim have their own loaders.
+Register new standalone surveys in `src/city/pavings.json`. The game, parking fitter and street map use this list. Balcó, Ferrers and Prim have their own loaders.
 
 | file | does |
 |---|---|
 | `scripts/panos/ground_views.py` | top views for reading: `ortho` (ICGC, 5 cm a pixel), `mosaic` (panoramas on the ground plane, 0.5-2 cm), `ruled` |
-| `scripts/ground/rambla_ground.py` | the survey as numbers; writes `public/city/rambla.json` |
+| `scripts/ground/rambla_ground.py` | the survey as numbers; writes `public/city/ground/rambla.json` |
 | `scripts/ground/ground_plan.py` | shared by the later surveys: `Street` (axis), `Marks` (paint on the road), `Plan` (layers, iron, kerbs, writing), `cleared` |
-| `scripts/ground/part_alta_ground.py` | Major, Merceria, Calderers, Cuirateries, Plaça de les Cols; writes `public/city/part_alta.json` |
-| `scripts/ground/promenade_things.py` | kiosks, poster panels, seats, bins and blocks on the promenade; writes `public/city/promenade.json`, built by `src/furniture.js` (instanced) and `src/stands.js` (once each, posters drawn in `src/sheets.js`) |
+| `scripts/ground/part_alta_ground.py` | Major, Merceria, Calderers, Cuirateries, Plaça de les Cols; writes `public/city/ground/part_alta.json` |
+| `scripts/ground/promenade_things.py` | kiosks, poster panels, seats, bins and blocks on the promenade; writes `public/city/promenade.json`, built by `src/city/furniture.js` (instanced) and `src/city/stands.js` (once each, posters drawn in `src/city/sheets.js`) |
 | `scripts/ground/rambla_east.py` | trees of the Rambla from s 214 to 490, and the outlines below; writes `public/city/rambla_east_trees.json`, which `scripts/ground/rambla_east_ground.py` takes up |
-| `scripts/ground/rambla_east_ground.py` | Rambla Nova, s 209.5 to 488, up to the edge of the Balco; beds, gratings and trees from `rambla_east.py`; writes `public/city/rambla_east.json` |
-| `scripts/ground/rambla_west_ground.py` | Rambla Nova, s -350 to -3, with its trees; writes `public/city/rambla_west.json` |
+| `scripts/ground/rambla_east_ground.py` | Rambla Nova, s 209.5 to 488, up to the edge of the Balco; beds, gratings and trees from `rambla_east.py`; writes `public/city/ground/rambla_east.json` |
+| `scripts/ground/rambla_west_ground.py` | Rambla Nova, s -350 to -3, with its trees; writes `public/city/ground/rambla_west.json` |
 | `scripts/ground/street_levels.py` | true levels of streets whose 4 m terrain was wrong, set in `public/city/ground.bin`; the houses keep `ground_houses.bin` |
 | `scripts/ground/prim_sud_levels.py STAGING` | After the other levels, copy `public/city/ground.bin` and `local/panos.json` to STAGING. Check `STAGING/candidate/ground.bin` at the glazed entrance, garage and Rebolledo side door before copying it to `public/city/ground.bin`. The grade by the basement grilles is estimated from the sills because the photographs hide the foot of the wall. |
-| `scripts/ground/font_ground.py` | Plaça de la Font, Sant Domènec, Salines, Arcs, Palma, Sant Fructuós, the road at its foot, the mouths of Cuirateries and Trinquet; writes `public/city/font.json` |
+| `scripts/ground/font_ground.py` | Plaça de la Font, Sant Domènec, Salines, Arcs, Palma, Sant Fructuós, the road at its foot, the mouths of Cuirateries and Trinquet; writes `public/city/ground/font.json` |
 | `scripts/ground/ferrers_ground.py`, `src/landmarks/ferrers.js` | foot of Carrer Major, Plaça dels Sedassos, both ends of Ferrers, with finer heights in `ferrers.bin`; steps, walls and rails |
 | `scripts/ground/prim_ground.py`, `src/landmarks/prim.js` | Plaça del General Prim, with finer heights by the church in `prim.bin`; steps, walls, signs and what stands there |
 | `scripts/ground/prim_sud_ground.py` | Rebolledo, Apodaca and the pedestrian connection south of Prim. Run after `prim_ground.py` and the grade correction. |
@@ -37,9 +37,9 @@ Register new standalone surveys in `src/pavings.json`. The game, parking fitter 
 | `scripts/ground/gasometre_ground.py`, `scripts/ground/roma_ground.py` | Gasòmetre from Prim past Soler, Plaça Imperial Tàrraco and Avinguda de Roma to Vidal i Barraquer. |
 | `scripts/ground/vidal_ground.py`, `scripts/ground/imperial_ground.py`, `scripts/ground/augusta_ground.py`, `scripts/ground/torroja_ground.py` | Vidal i Barraquer, western Rambla, Via Augusta and Passeig de Torroja. |
 | `src/landmarks/font.js` | what stands on that square: steps of the town hall, great lamps, planters, gate of the alley, ways down to the car park, awnings, benches, posts |
-| `scripts/ground/yards_ground.py` | school yards and the pavement before their fence; writes `public/city/yards.json` |
+| `scripts/ground/yards_ground.py` | school yards and the pavement before their fence; writes `public/city/ground/yards.json` |
 | `scripts/city/ground_textures.py` | CC0 scans from Poly Haven into `public/tex/ground` |
-| `src/paving.js` | `makePaving([data, ...], ground)`: surfaces, kerbs, heights, tiles |
+| `src/city/paving.js` | `makePaving([data, ...], ground)`: surfaces, kerbs, heights, tiles |
 
 Pictures stay in `local/` (private use, see icgc.py); nothing of them goes into the game.
 
@@ -62,7 +62,7 @@ and whatever cars, bins and terraces hid. The camera of the car is taken as 2.12
 neighbouring panoramas; at 5 m from the car an error of 5 cm there moves things about 12 cm.
 
 ## Street furniture: which model stands where
-`src/pieces.js` holds the models (benches, bins, fountains, lamps, containers, signals, stops, meters) and `modelAt`, which says which one stands at a place.
+`src/city/pieces.js` holds the models (benches, bins, fountains, lamps, containers, signals, stops, meters) and `modelAt`, which says which one stands at a place.
 Not all of a kind are alike: `python3 scripts/city/furniture_views.py <kind>` makes sheets of what the panoramas on this disk show at each point of the map, in `local/plan/furniture/`.
 Look at them, then add a line to `SEEN` (round a point), `LINES` (along a street) or `MORE` (what the map lacks); `''` where nothing stands any more.
 Where no panorama shows a thing it gets the commonest model of its kind: that is a guess, above all for the lamps, most of which `scripts/city/furniture.py` adds by rule.
@@ -80,7 +80,7 @@ On the same axis; 0.2 m sure to s 393 (panoramas), about 0.5 m beyond (orthophot
 | way down for cars | 304.2-323.7, open at the west | -7 to -2.6 |
 
 The walk is beige asphalt to the crossing at s 291-301 and dark interlocking slabs east of it. Zebras: s 231-239 and 283-287 south, 283-288 north, 291-301 across the walk, 305-310 north, 322-327 south,
-373-378 and 424-428 north, 377-382 south, 473-478 both, 481-489 before the monument. The stairs and the way down stand on the uncut ground with a picture of the depth in them (`stair`, `ramp` in `src/stands.js`):
+373-378 and 424-428 north, 377-382 south, 473-478 both, 481-489 before the monument. The stairs and the way down stand on the uncut ground with a picture of the depth in them (`stair`, `ramp` in `src/city/stands.js`):
 a paving that opens the ground there should take those pictures away. At the ramp the old terrain dips by 0.7 m; the true walk is level.
 
 ## The east of the Rambla (s 209.5 to 488)
@@ -125,7 +125,7 @@ Steps of the town hall, axis `AJUNT`: landing 48.76, square 48.05 to 48.5, five 
 Measured: levels (LiDAR), edges and feet from the panoramas where the car drove (s 0-45, s 128-150, all the streets). From the orthophoto only: awnings and benches between s 45 and 128 (0.3 to 0.5 m).
 
 ## Cavallers, Nau and the lanes between
-`scripts/ground/nau_ground.py` writes `public/city/nau.json`: sandy slabs with panels of pebbles in Cavallers and Destral, dark slabs in Nau, Comte, Mediona and Natzaret, travertine in Enrajolat, sandy slabs in Ferrers,
+`scripts/ground/nau_ground.py` writes `public/city/ground/nau.json`: sandy slabs with panels of pebbles in Cavallers and Destral, dark slabs in Nau, Comte, Mediona and Natzaret, travertine in Enrajolat, sandy slabs in Ferrers,
 asphalt in the Pallol. It joins `part_alta.json` without a seam and stops at the pits of the circus. Guessed: the panels of Cavallers at s 54-62 and 84-96 (burnt out in the pictures).
 
 ## The two levels at the foot of Carrer Major
@@ -136,26 +136,26 @@ cannot hold both. As at the Balcó, its cells there have heights of their own, e
 The fine grid continues along the lower lane from x 170 to 205. Its estimated grade falls from 49.69 m to 49.46 m at x 183, then rises to 49.84 m. The transition to the upper level lies behind the north façades.
 
 ## Rambla Vella
-`scripts/ground/rambla_vella_ground.py` writes `public/city/rambla_vella.json`, on four axes (`VELLA`, `VELLA_MID`, `VELLA_LOW`, `VELLA_END`); it joins `font.json` in Sant Fructuós and Portalet. Dark pressed tiles, a pale band
+`scripts/ground/rambla_vella_ground.py` writes `public/city/ground/rambla_vella.json`, on four axes (`VELLA`, `VELLA_MID`, `VELLA_LOW`, `VELLA_END`); it joins `font.json` in Sant Fructuós and Portalet. Dark pressed tiles, a pale band
 that steps back round every tree, kerbs of limestone, elms. Guessed: kerbs behind parked cars and containers, Sant Agustí and Comte de Rius beyond 12 m, tree heights.
 
 ## The four streets between the two Ramblas
-`scripts/ground/side_streets_ground.py` writes `public/city/side_streets.json`: Sant Francesc, Assalt, Comte de Rius and Girona (axes `FRANCESC_S`, `ASSALT`, `RIUS_S`, `GIRONA_S`), without an end where they meet
+`scripts/ground/side_streets_ground.py` writes `public/city/ground/side_streets.json`: Sant Francesc, Assalt, Comte de Rius and Girona (axes `FRANCESC_S`, `ASSALT`, `RIUS_S`, `GIRONA_S`), without an end where they meet
 `rambla.json`, `rambla_east.json` and `rambla_vella.json`; a `vale` of 1 cm takes up the different `sunk` of the last. Run the three first. Guessed: kerbs behind parked cars, the spacing of the posts in Girona, and
 in Comte de Rius, where no panorama was taken, how far the pale line and the slabs at the sides run (two photographs of 2018 and the orthophoto).
 
 ## Plaça Verdaguer
-`scripts/ground/verdaguer_ground.py` writes `public/city/verdaguer.json`: the square, Carrer d'August and Sant Agustí, all on the axis `VERDAGUER`, without an end towards its neighbours. `src/landmarks/verdaguer.js` (called by
+`scripts/ground/verdaguer_ground.py` writes `public/city/ground/verdaguer.json`: the square, Carrer d'August and Sant Agustí, all on the axis `VERDAGUER`, without an end towards its neighbours. `src/landmarks/verdaguer.js` (called by
 `makeFont`) builds what stands there from the same numbers. The monument is `verdaguer_statue.js`: rock and woman baked by `scripts/landmarks/monuments.mjs`, ribbon and birds drawn in the game. No panorama was taken in the square: see the head of the script for what was read where and what was guessed.
 
 ## Carrer d'August
-`scripts/ground/august_ground.py` writes `public/city/august.json`: the street from Comte de Rius to Pau Casals in three stretches, between the pavings of the streets it crosses and without an end towards them, with the
+`scripts/ground/august_ground.py` writes `public/city/ground/august.json`: the street from Comte de Rius to Pau Casals in three stretches, between the pavings of the streets it crosses and without an end towards them, with the
 mouths of the street at the school (axis `X`) and of Pau Casals (`C`), where it ends. Run `side_streets_ground.py` first. On foot and of sandy slabs down to Sant Francesc, then a lane of asphalt; `ring` is the old
 pressed tile of its pavements. What was guessed is told at the head of the script.
 `src/landmarks/august.js` builds the fence, gate and shrubs of the garden at the corner of Pau Casals.
 
 ## Carrer Unió
-`scripts/ground/unio_ground.py` writes `public/city/unio.json`: the street from the edge of `rambla.json` to both its ends at Plaça del General Prim, on the axes `A`, `B`, `C`, `E` and `F` of the script, with 18 m of every
+`scripts/ground/unio_ground.py` writes `public/city/ground/unio.json`: the street from the edge of `rambla.json` to both its ends at Plaça del General Prim, on the axes `A`, `B`, `C`, `E` and `F` of the script, with 18 m of every
 street it crosses. `flower` is its pressed tile of 40 cm, a `band` of pale stone lies across every 4.6 m; Armanyà, Governador González and Reding have grey blocks without kerbs. What was guessed is told at the head
 of the script. `src/landmarks/unio.js` builds what stands on the island: dragon trees, shrubs, signposts, the box of the traffic lights; also the walled empty plot at (-302, 296): wall, ground and beams are measured, the wall at its back is a guess.
 
@@ -185,7 +185,7 @@ The camera less 2.12 m lies 0.22 m under the ground of the LiDAR at 355 places o
 over `blend` metres and its heights follow. `sunk`: how far it lies under the terrain (0.12 if left out). `vales`: lines to which a street sinks. `fine`: size of the pieces that bend.
 `things`: furniture seen in the panoramas; `drop` names the kinds of the map's furniture that they replace. `bare`: rings where no tree stands. `pits`: tree places. `cubes`: stone seats.
 `trees`: `k` species, `at`, `h` height, `low` lowest leaves, `w` width of the crown, `full` share of its leaves, `lean` of the crown; all metres, read on the upright
-plane of each row; the feet on the promenade from their bearings in two or three panoramas. The script keeps every trunk clear of the coping. `rows`: the strip (s0, s1, t0, t1) where they replace the trees of the aerial survey. Species are drawn by `SPECIES` in `src/trees.js`.
+plane of each row; the feet on the promenade from their bearings in two or three panoramas. The script keeps every trunk clear of the coping. `rows`: the strip (s0, s1, t0, t1) where they replace the trees of the aerial survey. Species are drawn by `SPECIES` in `src/city/trees.js`.
 
 The ends of a survey (`ends`) reach only 2.5 m outside, so that one end does not cut a street behind it. Sideways they reach as far as their last number, half the width of the street: always give it.
 Without it the end runs on along its line and dissolves whatever other street it meets. When a neighbour is surveyed later, look at the ends of the older surveys beside it.
@@ -195,7 +195,7 @@ The road lies 12 cm (upper town 15) under the old terrain so that the pavements 
 before anything is stood on the ground.
 
 ## Tiles
-Meshes are split into tiles of 32 m, in three steps (`SEEN`, `REACH`, `RIM` in `src/paving.js`):
+Meshes are split into tiles of 32 m, in three steps (`SEEN`, `REACH`, `RIM` in `src/city/paving.js`):
 - within 40 m every stone, joint of the kerbs and dropped kerb. These are laid while riding, tile by tile from 68 m on and a few ms a frame, and thrown away again beyond 96 m (`AHEAD`, `LEAVE`, `SLICE`);
   until they lie the plain version stays. The height for wheels (`standing`) does not come from them but from the plan itself, point by point when asked;
 - to about 230 m the plain version: `plain` in the data (`plain()` in `ground_plan.py`), with small things left out and neighbours of one kind joined; paint, setts and
@@ -225,7 +225,7 @@ The surveys now include the mouths of Maliol, Vivaldi and the side street at s=2
 2. Where two surveys meet: no `end` on either side, and the neighbour in `beside` of `Plan.write`, so that no strip of old ground is left.
    A survey script on `ground_plan.py`; `part_alta_ground.py` is the example. The outline is the free space between the houses of `local/city.json`, 0.7 m into them.
 3. Check that it says `missing 0.0`, draw the areas over the house plan, and look for lanes that end too early.
-4. Add its name to `src/pavings.json`.
+4. Add its name to `src/city/pavings.json`.
 5. New surface: a name in `KINDS` and a branch in the shader of `paving.js`. New kerb: a cross-section in `STONES`.
 6. Compare with `house_check.mjs`; judge colours in the sun and in the shade. The shader warms the light in the shade (by `aomap_fragment`), measured against
    26 spots in the panoramas; do not make a stone warmer to mend a blue shade.

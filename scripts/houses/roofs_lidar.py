@@ -1,4 +1,4 @@
-"""Real roofs from the aerial LiDAR of the ICGC (LiDAR Territorial v3, 2021-23, CC BY 4.0): writes local/roofs.json for src/measured.js.
+"""Real roofs from the aerial LiDAR of the ICGC (LiDAR Territorial v3, 2021-23, CC BY 4.0): writes local/roofs.json for src/city/measured.js.
 
 python3 scripts/houses/roofs_lidar.py [--tiles DIR] [house or piece ...]     with names: prints those only, writes nothing
 DIR holds 352552.laz, 352553.laz, 353552.laz, 353553.laz (docs/data.md says where from); needs laspy and lazrs. About ten minutes.

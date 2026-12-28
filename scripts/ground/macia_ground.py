@@ -73,7 +73,7 @@ def build():
     paint.line('blue', 118, 18.15, 170, 18.15, .1, 1, .6)
     paint.lay(plan, M, road, ['white', 'blue'])
     ends.append([west, M.a[1] + (west - M.a[0]) * M.d[1] / M.d[0], 1, 0, 42])
-    plan.write('public/city/macia.json', M, ends, sunk=TOP, dips=dips,
+    plan.write('public/city/ground/macia.json', M, ends, sunk=TOP, dips=dips,
                note='Estimated slab pattern, kerb heights, gaps in grass under trees and paint behind vehicles. Maliol widths extrapolated from the mouth to the bend. Short roundabout approaches simplified. Clipped at terrain grid x0.')
 
 

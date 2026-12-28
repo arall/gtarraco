@@ -21,7 +21,7 @@ def path(straight, bend):
     return [A.at(*p) for p in straight] + [B.at(*p) for p in bend]
 
 
-with open('public/city/catalunya.json') as f:
+with open('public/city/ground/catalunya.json') as f:
     done = unary_union([Polygon(r[0], r[1:]).buffer(0) for r in json.load(f)['outline']])
 
 # The curved stretch moves eight metres left of its chord. Include the mouths
@@ -38,7 +38,7 @@ outline = free.buffer(.7, join_style='mitre').intersection(reach).simplify(.015)
 # Resolve millimetre slivers before the JSON writer rounds the vertices.
 outline = set_precision(set_precision(outline.difference(done.buffer(.001, join_style='mitre')), .001), 0)
 
-with open('public/city/figueres.json') as f:
+with open('public/city/ground/figueres.json') as f:
     fig = json.load(f)
 mouth = unary_union([Polygon(r[0], r[1:]).buffer(0) for r in fig['outline']]) & A.rect(-12,-14,26,14)
 outline = surveyed_outline('claret', outline)
@@ -91,11 +91,11 @@ dips = [[*A.at(s,t), *(A.n*back), 2.1, 1.5, .015]
 ends = [A.end(104,16,0,-1,14.1),
         A.end(244.5,-16,0,1,20.6), A.end(244.5,16,0,-1,20.6),
         B.end(31,16,0,-1,9.1)]
-plan.write('public/city/claret.json', A, ends, beside=[mouth], sunk=TOP, fine=.8, dips=dips,
+plan.write('public/city/ground/claret.json', A, ends, beside=[mouth], sunk=TOP, fine=.8, dips=dips,
            note='Kerbs interpolated under trees and parked cars; tile types, rise and crossing widths estimated. Hidden markings and STOP lettering omitted.')
 
 # Plan expands both sides of a seam. Keep only Figueres' allowance here.
-with open('public/city/claret.json') as f:
+with open('public/city/ground/claret.json') as f:
     data = json.load(f)
 for key in ('areas', 'plain'):
     mask = unary_union([Polygon(a['p'][0], a['p'][1:]).buffer(0) for a in fig[key]])
@@ -108,5 +108,5 @@ for key in ('areas', 'plain'):
         for p in polygons(shape - mask):
             output.append(dict(a, p=[list(r.coords)[:-1] for r in [p.exterior, *p.interiors]]))
     data[key] = output
-with open('public/city/claret.json', 'w') as f:
+with open('public/city/ground/claret.json', 'w') as f:
     json.dump(data, f, separators=(',', ':'))

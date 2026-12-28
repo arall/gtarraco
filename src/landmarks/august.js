@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { Front, Letters, Yard, skin } from '../fronts/core.js';
-import { makePlants } from '../plants.js';
+import { makePlants } from '../city/plants.js';
 
 /**
  * The garden at the corner of Carrer d'August and Carrer Pau Casals: its fence of iron bars on a low stone wall between square piers, the open gate, the brick

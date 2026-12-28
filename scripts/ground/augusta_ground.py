@@ -9,7 +9,7 @@ from shapely.geometry import Polygon, box
 from shapely.ops import unary_union
 
 from circus_ground import DUG
-from ground_plan import Marks, Plan, Street, houses, polygons
+from ground_plan import Marks, Plan, Street, houses, laid_at, polygons
 
 A = Street((264.8, 111.3), (610.4, 2.6))
 TOP = .13
@@ -110,12 +110,12 @@ for cell in arena['cells']:
     assert not outline.intersects(box(x, z, x + 4, z + 4))
 avoid = unary_union([Polygon(r).buffer(0) for r in DUG] + [Polygon(p[0], p[1:]).buffer(0)
                      for name in ('rambla_vella', 'balco', 'casanova', 'torroja')
-                     for p in json.load(open(f'public/city/{name}.json'))['outline']])
+                     for p in json.load(open(laid_at(name)))['outline']])
 assert outline.is_valid and outline.disjoint(avoid)
 ends = [A.end(112, 1, 1, 0, 11), A.end(927, -42.9, -1, 0, 11), A.end(281.8, -12, 0, 1, 8)]
 ends.extend(A.end(s, t, 0, 1 if t < -10 else -1, half + 2) for s, t, half in mouths)
 dips = [[*A.at(s, t), *(A.n * sign), 2.6, 1.5, .02] for s, north, south in
         [(164.5, -4.88, 6.14), (270.7, -5, 5.6), (464, -6.1, 4.8),
          (635, -7.74, 3.84), (777, -22.5, -10.7)] for t, sign in [(north, -1), (south, 1)]]
-plan.write('public/city/augusta.json', A, ends, sunk=TOP, dips=dips,
+plan.write('public/city/ground/augusta.json', A, ends, sunk=TOP, dips=dips,
            note='ICGC 5 cm ortho. Kerbs beneath cars and tree cover, heights, tile types, worn paint and final south walk in shadow estimated.')

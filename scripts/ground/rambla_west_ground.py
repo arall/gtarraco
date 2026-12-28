@@ -3,7 +3,7 @@
 Read off the top views of both roadways, each on its own height; the round place with its islands and markings from the orthophoto too.
 Guessed: tree heights and kinds, the pavement south of s -84 to -48 beyond t 12, markings under parked cars. Not built: the fountain of the
 round place; the two car ramps and the stairs to the car park are walls round a floor at street level.
-Writes public/city/rambla_west.json. Run rambla_ground.py and yards_ground.py first.
+Writes public/city/ground/rambla_west.json. Run rambla_ground.py and yards_ground.py first.
 """
 import json
 import math
@@ -12,13 +12,13 @@ from shapely import affinity
 from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import unary_union
 
-from ground_plan import Marks, Plan, Street, bed_line, houses, polygons, smooth
+from ground_plan import Marks, Plan, Street, bed_line, houses, laid_at, polygons, smooth
 
 AXIS = Street((-270, 28), (-103, 139))
 rect, poly = AXIS.rect, AXIS.poly
 PAVE, WALK, LAWN, COPING, QUARTER = .14, .12, .31, .39, math.pi / 2
 S0, S1 = -350, -3
-outline_of = lambda name: unary_union([Polygon(p[0], p[1:]) for p in json.load(open(f'public/city/{name}.json'))['outline']])
+outline_of = lambda name: unary_union([Polygon(p[0], p[1:]) for p in json.load(open(laid_at(name)))['outline']])
 yards = outline_of('yards')
 
 # ---------------------------------------------------------------- the open space between the houses
@@ -199,5 +199,5 @@ trees += [tree('tipuana', s, t, 10.6 + 1.6 * near(s, t), 3.8, 6 + 1.2 * near(t, 
 
 plan.edges(side, road, 'granite', PAVE, .27)
 plan.edges(prom, road, 'lime', WALK, .28)
-plan.write('public/city/rambla_west.json', AXIS, ends, beside=[rect(S1 - .1, -42, S1 + 2, 11.5), yards], dips=dips, pits=[[round(float(v), 3) for v in AXIS.at(*p)] for p in pits], trees=trees, rows=[-350, -13, -31, 6],
+plan.write('public/city/ground/rambla_west.json', AXIS, ends, beside=[rect(S1 - .1, -42, S1 + 2, 11.5), yards], dips=dips, pits=[[round(float(v), 3) for v in AXIS.at(*p)] for p in pits], trees=trees, rows=[-350, -13, -31, 6],
            slopes=[[*[round(float(v), 4) for v in (*AXIS.at(0, -22.35), *AXIS.n)], 3.95, .15], [*[round(float(v), 4) for v in (*AXIS.at(0, -2.42), *-AXIS.n)], 4.6, .15]])

@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { Letters, MATERIALS, Yard } from '../fronts/core.js';
-import { random } from '../buildings.js';
-import { stack } from '../surfaces.js';
+import { random } from '../city/buildings.js';
+import { stack } from '../city/surfaces.js';
 
 /** The plan calls the monument by this name; its pieces are not built as houses. */
 export const ARENA = '274282056_';

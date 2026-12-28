@@ -1,6 +1,6 @@
 """The ground of Carrer d'August from Comte de Rius to Pau Casals, with the mouths of the street at the school and of Pau Casals.
 
-Metres on the axes A (down the street from Comte de Rius, t to the right hand), X (across at s 269.5) and C (Pau Casals) below. Writes public/city/august.json;
+Metres on the axes A (down the street from Comte de Rius, t to the right hand), X (across at s 269.5) and C (Pau Casals) below. Writes public/city/ground/august.json;
 run side_streets_ground.py first: this goes on from its edges in Comte de Rius, Sant Francesc and Assalt without an end. Levels: ground of the LiDAR (street_levels.py).
 Measured in the panoramas (0.1 to 0.2 m): kerbs, paint, covers, surfaces, posts and trees near the car. Crowns: LiDAR. Between s 23 and 60 no car drove: slabs and
 grey line carried on from s 58 to 68, orange trees from the LiDAR, tables from the map. Guessed: kerbs behind parked cars, the kerb behind the motorbikes in Pau
@@ -15,7 +15,7 @@ from shapely import affinity, set_precision
 from shapely.geometry import LineString, Point, Polygon
 from shapely.ops import unary_union
 
-from ground_plan import Marks, Plan, Street, houses, polygons, rings, smooth
+from ground_plan import Marks, Plan, Street, houses, laid_at, polygons, rings, smooth
 
 A, X, C = Street((-54, 66), (-345, -125.5)), Street((-293.4, -60.4), (-264.9, -103.9)), Street((-311.5, -139.4), (-375.2, -111.4))
 X = Street(X.b, X.a) if (X.d @ A.n) < 0 else X        # down the slope of t: s here is t of A + 26
@@ -24,7 +24,7 @@ on = lambda street, *p: [street.at(*q) for q in p]
 soft = lambda pts: smooth(pts, 2)
 
 # ---------------------------------------------------------------- the open space between the houses
-done = unary_union([Polygon(p[0], p[1:]).buffer(0) for n in ('rambla', 'rambla_west', 'side_streets', 'yards') for p in json.load(open(f'public/city/{n}.json'))['outline']])
+done = unary_union([Polygon(p[0], p[1:]).buffer(0) for n in ('rambla', 'rambla_west', 'side_streets', 'yards') for p in json.load(open(laid_at(n)))['outline']])
 fence = [*on(A, (312, -3.7), (336.5, -3.7)), *on(C, (33, -11.45), (58, -9.71))]
 garden = Polygon([*fence, C.at(58, -40), A.at(312, -40)]).buffer(0)
 RIM = [(324.6, -8.6), (322.8, -9.7), (321.2, -11), (318.6, -13.2), (317.6, -16), (317.7, -19), (318.8, -21.7), (321.3, -24), (324.5, -25.3)]
@@ -186,5 +186,5 @@ put_on('bin', A, 277.1, 5.3, math.pi)
 put_on('lamp', A, 335, -6.2)
 
 plan.pieces = [(k, set_precision(g, 1e-4), *rest) for k, g, *rest in plan.pieces]        # lines that all but coincide confuse the cutting
-plan.write('public/city/august.json', A, ends, beside=[done.intersection(outline.buffer(1.5))], sunk=SUNK, fine=0, dips=dips, trees=trees, things=things,
+plan.write('public/city/ground/august.json', A, ends, beside=[done.intersection(outline.buffer(1.5))], sunk=SUNK, fine=0, dips=dips, trees=trees, things=things,
            bare=[ring for p in polygons(outline) for ring in rings(p)[:1]], drop=['bollard', 'bin', 'recycling', 'signal', 'lamp', 'stop', 'table', 'bench'])

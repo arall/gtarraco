@@ -1,7 +1,7 @@
 """The ground of Cavallers, Nau, Enrajolat, Ferrers and the lanes between them, as read off the top views of ground_views.py (docs/ground.md).
 
 Metres on the axes CAVALLERS, PALLOL, COMTE, MEDIONA, NAU, NAU_LOW, NAU_END, DESTRAL, NATZARET, ENREJOLAT, ENREJOLAT_E, FERRERS and FERRERS_E there.
-Writes public/city/nau.json. It goes on without a seam from public/city/part_alta.json (run part_alta_ground.py first), into ferrers_ground.py at both ends of Ferrers, and stops at the pits of circus_ground.py.
+Writes public/city/ground/nau.json. It goes on without a seam from public/city/ground/part_alta.json (run part_alta_ground.py first), into ferrers_ground.py at both ends of Ferrers, and stops at the pits of circus_ground.py.
 Measured (0.1 m): borders, panels, drains and covers where the car did not hide them. Guessed: the middle of Cavallers at s 54-62 and 84-96, burnt out by the
 sun in the pictures, goes on as on both sides; the panels are taken to lie 4.04 m apart all along (seen at s 41, 45, 82, 102, 106 and 122).
 """
@@ -37,7 +37,7 @@ def strip(street, left, right, s0, s1):
 shift = lambda pts, d: [(s, t + d) for s, t in pts]
 
 # ---------------------------------------------------------------- the open space between the houses
-old = unary_union([Polygon(p[0], p[1:]).buffer(0) for p in json.load(open('public/city/part_alta.json'))['outline']])
+old = unary_union([Polygon(p[0], p[1:]).buffer(0) for p in json.load(open('public/city/ground/part_alta.json'))['outline']])
 TERRACE = [(216.94, -45.22), (257.03, -18.63), (255.64, -16.55), (253.2, -15.6), (214.12, -40.97)]      # RAMP of src/landmarks/circus_stands.js
 pits = unary_union([Polygon(r).buffer(0) for r in [*DUG, TERRACE]])
 cavallers, nau, enrajolat = CAV.rect(-2, -9, 147, 7), unary_union([NAU.rect(-2, -5, 46, 5), NAU_LOW.rect(-1, -6, 50, 5), NAU_END.rect(-1, -6, 34, 5)]), unary_union([ENR.rect(-9, -9, 36, 8), ENR_E.rect(-3, -4, 58, 7)])
@@ -130,4 +130,4 @@ plan.iron('cover', FER, [(16.1, -1.35, .55, .4)], TOP)
 plan.iron('drain', FER_E, [(15.4, 1.35, .3, .4)], TOP)
 
 vale = lambda street, a, b, half, deep: [*street.at(*a), *street.at(*b), half, half, deep, .2]
-plan.write('public/city/nau.json', CAV, ends, beside=[old], sunk=TOP, fine=.55, trees=[], vales=[vale(CAV, (34, -2.6), (142, -.9), 1.9, .05), vale(NAU, (5, 0), (43, 0), 2.2, .05), vale(NAU_LOW, (1, 0), (48, 0), 2.2, .05), vale(DESTRAL, (4, .2), (24, .2), 1.4, .05)], drop=['bollard'], things=[])
+plan.write('public/city/ground/nau.json', CAV, ends, beside=[old], sunk=TOP, fine=.55, trees=[], vales=[vale(CAV, (34, -2.6), (142, -.9), 1.9, .05), vale(NAU, (5, 0), (43, 0), 2.2, .05), vale(NAU_LOW, (1, 0), (48, 0), 2.2, .05), vale(DESTRAL, (4, .2), (24, .2), 1.4, .05)], drop=['bollard'], things=[])

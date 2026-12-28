@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { random } from './buildings.js';
-import { phone } from './lean.js';
+import { phone } from '../engine/lean.js';
 
 const WIDE = 4096, TALL = 4096, GAP = 6, SCALE = phone ? 0.5 : 1;
 const SANS = 'Avenir, Helvetica, sans-serif', FAT = '"Arial Black", "Avenir Next", Impact, sans-serif', THIN = '"Avenir Next Condensed", "Arial Narrow", sans-serif', HAND = 'hand';

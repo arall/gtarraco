@@ -2,7 +2,7 @@ import * as THREE from 'three';
 
 /**
  * Has the graphics card compile what is under `root` while the page goes on building: the first picture would wait for one shader after the other.
- * Only once the materials are final. The programs are those for pictures drawn into a target, as src/finish.js does.
+ * Only once the materials are final. The programs are those for pictures drawn into a target, as src/engine/finish.js does.
  */
 export function compileAhead(renderer, scene, camera, root) {
   if (!renderer.extensions.has('KHR_parallel_shader_compile')) return;

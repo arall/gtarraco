@@ -10,7 +10,7 @@ from shapely import set_precision
 from shapely.geometry import LineString, Point, Polygon
 from shapely.ops import unary_union
 
-from ground_plan import Marks, Plan, Street, houses, polygons
+from ground_plan import Marks, Plan, Street, houses, laid_at, polygons
 from prim_sud_levels import at
 
 R = Street((-376.3, 639.3), (-276.3, 664.8))
@@ -18,7 +18,7 @@ TOP = .14
 
 
 def survey(name):
-    with open(f'public/city/{name}.json') as f:
+    with open(laid_at(name)) as f:
         return unary_union([Polygon(p[0], p[1:]) for p in json.load(f)['outline']])
 
 
@@ -50,7 +50,7 @@ def bridge(a, b, c, d):
 reach.append(bridge(-5.3, 5.3, -5.3, 5.3))
 lanes.append(bridge(-2.8, 2.45, -2.55, 2.55))
 # Match the existing fade until the Reial side retires its Port end.
-with open('public/city/reial.json') as f:
+with open('public/city/ground/reial.json') as f:
     if any(Point(e[:2]).distance(Point(port.at(16, 0))) < .01 for e in json.load(f)['ends']):
         ends.append(port.end(16, 0, 1, 0, 5.3))
 neighbours = unary_union([survey(n) for n in ('carros', 'martell', 'reial', 'moll')])
@@ -121,5 +121,5 @@ errors = [min(q.distance(Point(R.at(-61, t))) for q in tips) for t in (31.05, 34
 print('Carros joints, mm', [round(d*1000) for d in errors])
 assert max(errors) < .02
 print('area', round(outline.area, 1), 'ends', len(ends))
-plan.write('public/city/mar.json', R, ends, beside=[neighbours.intersection(outline.buffer(2))],
+plan.write('public/city/ground/mar.json', R, ends, beside=[neighbours.intersection(outline.buffer(2))],
            sunk=.12, fine=.55, grain=1, dips=dips)

@@ -10,7 +10,7 @@ import json
 from shapely.geometry import LineString, Point, Polygon
 from shapely.ops import unary_union
 
-from ground_plan import Marks, Street, houses, polygons
+from ground_plan import Marks, Street, houses, laid_at, polygons
 from roma_ground import RomaPlan, R
 
 
@@ -37,12 +37,12 @@ SECTIONS = [
 
 
 def build():
-    with open('public/city/roma.json') as f:
+    with open('public/city/ground/roma.json') as f:
         roma = unary_union([Polygon(p[0], p[1:]) for p in json.load(f)['outline']])
     neighbours = [roma]
     ends = []
     for name, joint in [('macia', (-1143.62, -516.99)), ('smith', (-1059.39, 405.36)), ('martell', None)]:
-        with open(f'public/city/{name}.json') as f:
+        with open(laid_at(name)) as f:
             data = json.load(f)
         neighbours.extend(Polygon(p[0], p[1:]) for p in data['outline'])
         for x, z, dx, dz, half in data['ends']:
@@ -127,7 +127,7 @@ def build():
         paint.dots(-1070, z, -1048, z + 6)
     paint.lay(plan, WORLD, road, ['white'])
     # Continuous with Roma: no fade on either side of the common edge.
-    plan.write('public/city/vidal.json', WORLD, ends, sunk=TOP, dips=dips,
+    plan.write('public/city/ground/vidal.json', WORLD, ends, sunk=TOP, dips=dips,
                beside=[roma.intersection(outline.buffer(1))],
                note='ICGC ortho only. Estimated walk width and tiles, kerb heights, road edges in shade and lane marking intervals. Parallel access roads omitted.')
 

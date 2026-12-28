@@ -12,7 +12,7 @@ import json
 from shapely.geometry import Polygon
 from shapely.ops import unary_union
 
-from ground_plan import Marks, Plan, Street, houses, polygons
+from ground_plan import Marks, Plan, Street, houses, laid_at, polygons
 
 
 C = Street((-810, -346), (-1110, -545))
@@ -22,7 +22,7 @@ TOP = .12
 def build():
     adjacent, ends = [], []
     for name in ('roma', 'macia'):
-        with open(f'public/city/{name}.json') as f:
+        with open(laid_at(name)) as f:
             data = json.load(f)
         adjacent.extend(Polygon(p[0], p[1:]) for p in data['outline'])
     done = unary_union(adjacent)
@@ -86,7 +86,7 @@ def build():
         for offset in (0, 1.1):
             paint.dots(s + offset, 11.6, s + offset, 17.3)
     paint.lay(plan, C, road, ['white'])
-    plan.write('public/city/companys.json', C, ends, sunk=TOP, dips=dips,
+    plan.write('public/city/ground/companys.json', C, ends, sunk=TOP, dips=dips,
                note='Ortho and house outlines. Estimated paving units, kerb heights, bed limits beneath trees and road edges in shadow, including the 10.4 m approach at s 226. Parking ramps represented at grade.')
 
 

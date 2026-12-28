@@ -158,7 +158,7 @@ def light(spec, tile):
     return {'wall': spec['wall'], 'zone': spec['zone'], 'tile': tile, 'sections': sections}
 
 
-WHOLE = ('c3836902CF5533F', 'c3836901CF5533F')  # src/seu.js changes the descriptions of these two at the start
+WHOLE = ('c3836902CF5533F', 'c3836901CF5533F')  # src/city/seu.js changes the descriptions of these two at the start
 index, tiles = {'_houses': out['_houses']}, {}
 for wall, spec in out.items():
     if wall == '_houses':

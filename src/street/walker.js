@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { unpack } from '../landmarks/figure.js';
-import { SHADOW } from '../sight.js';
+import { SHADOW } from '../engine/sight.js';
 
 /**
  * People who walk. A person is put together from pieces (scripts/street/people.mjs) and hung on bones; `look` says which and in what colours:

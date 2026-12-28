@@ -7,7 +7,7 @@ import json
 from shapely.geometry import LineString, Polygon
 from shapely.ops import unary_union
 
-from ground_plan import Marks, Plan, Street, houses
+from ground_plan import Marks, Plan, Street, houses, laid_at
 
 A = Street((-952, 701.2), (-480, 823))
 TOP = .12
@@ -72,10 +72,10 @@ for s in (91.6, 92.6, 93.6, 94.6, 95.6, 96.6):
 m.lay(plan, A, road, ['white', 'yellow'])
 
 for name in ('carros', 'cartagena', 'gasometre', 'prim_sud', 'reial', 'vidal'):
-    data = json.load(open(f'public/city/{name}.json'))
+    data = json.load(open(laid_at(name)))
     assert all(outline.disjoint(Polygon(p[0], p[1:]).buffer(0)) for p in data['outline'])
 assert outline.bounds[2] < json.load(open('public/city/seafront.json'))['x0']
 ends = [A.end(6, -30, 1, 0, 8), A.end(501, -32, -1, 0, 10),
         A.end(94, -52, 0, 1, 6.5), A.end(6, 1, 1, 0, 5), A.end(448, 1, -1, 0, 5)]
-plan.write('public/city/moll.json', A, ends, sunk=TOP, dips=dips,
+plan.write('public/city/ground/moll.json', A, ends, sunk=TOP, dips=dips,
            note='Kerb heights, slab sizes and paint hidden by shadows are estimates.')

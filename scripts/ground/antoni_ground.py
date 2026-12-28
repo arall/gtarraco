@@ -23,7 +23,7 @@ TOP = .14
 def exclusions():
     # Include surveys still waiting for registration. Reserve the full terrain
     # triangles touched by the circus, including the lips of the excavations.
-    for path in sorted(CITY.glob('*.json')):
+    for path in sorted(CITY.rglob('*.json'), key=lambda p: p.stem):
         if path.stem == 'antoni':
             continue
         data = json.loads(path.read_bytes())
@@ -124,9 +124,9 @@ m.line('white',18,-1,76,-1.4,.11)
 m.arrow(25,-.2,0)
 m.lay(plan,C,road,['white'])
 ends = [A.end(127,-11,0,1,8.1), B.end(198,-11,0,1,7), C.end(100,0,-1,0,10.1)]
-plan.write('public/city/antoni.json', A, ends, sunk=TOP, fine=.7,
+plan.write('public/city/ground/antoni.json', A, ends, sunk=TOP, fine=.7,
            note='Parking edges under cars, kerb rise, paving modules and garden grid spacing estimated. Hidden markings, pergola and furniture omitted.')
-with open(CITY/'antoni.json') as f:
+with open(CITY/'ground/antoni.json') as f:
     saved = json.load(f)
 for key in ('areas','plain','outline','clear'):
     for item in saved[key]:

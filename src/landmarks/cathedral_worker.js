@@ -1,6 +1,6 @@
 import { Kit } from './cathedral_kit.js';
 import { MAKERS } from './cathedral_parts.js';
-import { buffers, measure } from '../packed.js';
+import { buffers, measure } from '../city/packed.js';
 
 self.onmessage = () => {
   const made = {}, all = [];

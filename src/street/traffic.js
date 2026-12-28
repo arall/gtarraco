@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { SHADOW } from '../sight.js';
+import { SHADOW } from '../engine/sight.js';
 import { wheel } from './car.js';
 import { phase, walkPhase } from './signals.js';
 

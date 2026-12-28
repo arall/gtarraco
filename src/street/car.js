@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { phone, shedTexture } from '../lean.js';
+import { phone, shedTexture } from '../engine/lean.js';
 import { PAINTS, READ, inks, letters, onGlass, patches } from './livery.js';
 
 /**

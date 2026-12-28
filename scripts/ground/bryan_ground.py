@@ -80,5 +80,5 @@ plan.iron('drain', A, [(2.8, 3.59, .66, .22), (47, 4.21, .62, .22), (93, 3.79, .
 plan.iron('lid', A, [(159.5, 1.79, .3), (205.7, 1.96, .31)], 0)
 plan.iron('cover', A, [(3.3, 4.24, .39)], TOP)
 print(round(outline.area, 1), 'm2')
-plan.write('public/city/bryan.json', A, ends, sunk=-.025, fine=.5, grain=1, dips=dips,
+plan.write('public/city/ground/bryan.json', A, ends, sunk=-.025, fine=.5, grain=1, dips=dips,
            note='Kerb heights, tiles and edges in shade are estimated. Viaduct by amphitheatre.js.')

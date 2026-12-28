@@ -24,4 +24,4 @@ plan.iron('cover', axis, [(4.46, -.81, .16), (20.36, -.99, .35),
                           (29.9, -1.48, 1.16, 1.04)], 0)
 ends = [axis.end(-3, -1.65, 1, 0, 2.6), axis.end(33, -1.65, -1, 0, 2.6),
         axis.end(2, -4.24, 0, 1, 1.38), axis.end(31.4, .7, 0, -1, 1.65)]
-plan.write('public/city/ripoll.json', axis, ends, sunk=0)
+plan.write('public/city/ground/ripoll.json', axis, ends, sunk=0)

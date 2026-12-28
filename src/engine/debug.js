@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { onLanguage, t as words } from './i18n.js';
+import { onLanguage, t as words } from '../ui/i18n.js';
 import './debug.css';
 
 /**

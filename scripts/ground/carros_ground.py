@@ -19,7 +19,7 @@ from prim_sud_levels import at
 
 R = Street((-376.3, 639.3), (-276.3, 664.8))
 TOP = .14
-with open('public/city/reial.json') as file:
+with open('public/city/ground/reial.json') as file:
     previous = json.load(file)
 reial = unary_union([Polygon(p[0], p[1:]) for p in previous['outline']])
 built = houses()
@@ -150,5 +150,5 @@ for s, t in [(-25, 23), (-17, 24), (-24, 29), (18, 25), (25, 23), (25, 29),
                       full=.95, lean=[0, 0]))
 bare = [list(island.exterior.coords)]
 verify()
-plan.write('public/city/carros.json', R, ends, beside=[reial.intersection(outline.buffer(2))],
+plan.write('public/city/ground/carros.json', R, ends, beside=[reial.intersection(outline.buffer(2))],
            sunk=.12, fine=.55, grain=1, dips=dips, trees=trees, bare=bare)

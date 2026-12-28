@@ -52,4 +52,4 @@ for a, b in [(-11, -2.90), (2.90, N.len-3.24), (N.len+3.24, N.len+11)]:
 ends.extend([N.end(-11, south, 1, 0, 8), N.end(N.len+11, south, -1, 0, 8)])
 
 print(round(outline.area, 1), 'm2')
-plan.write('public/city/moragues.json', N, ends, dips=dips)
+plan.write('public/city/ground/moragues.json', N, ends, dips=dips)

@@ -94,7 +94,7 @@ def build():
         for t, back in [(9.35, -sign), (15.1, sign)]:
             dips.append([*R.at(start + 2.25, t * sign), *(R.n * back), 2.15, 1.2, .025])
     marks.lay(plan, R, road, ['white', 'blue'])
-    plan.write('public/city/roma.json', R, ends, sunk=TOP, dips=dips,
+    plan.write('public/city/ground/roma.json', R, ends, sunk=TOP, dips=dips,
                note='Estimated kerb heights, walk tiles, lane stripes in shade, planted ends and paths under trees. Roundabout mouths simplified. Pond left on existing terrain.')
 
 

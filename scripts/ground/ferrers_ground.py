@@ -20,12 +20,12 @@ import sys
 sys.path.insert(0, 'scripts/panos')
 import views
 from circus_ground import DUG
-from ground_plan import Plan, Street, houses, polygons, rings
+from ground_plan import Plan, Street, houses, laid_at, polygons, rings
 
 TOP, LOW, QUARTER = .15, .04, math.pi / 2
 W, DOM, LANE = Street((12, -183.5), (45, -162.9)), Street((12.5, -129), (106, -90)), Street((151.5, -69.6), (170, -58))
 STEPS, FER_E, FOOT, UP = Street((121.4, -88.6), (146, -77.5)), Street((98.7, -126.1), (157, -85.5)), Street((143.5, -63.1), (101.4, 11.3)), Street((169.5, -74), (189.7, -101.7))
-ring = lambda name: unary_union([Polygon(p[0], p[1:]).buffer(0) for p in json.load(open(f'public/city/{name}.json'))['outline']])
+ring = lambda name: unary_union([Polygon(p[0], p[1:]).buffer(0) for p in json.load(open(laid_at(name)))['outline']])
 old = unary_union([ring(n) for n in ('part_alta', 'font', 'nau')])
 built = houses()
 

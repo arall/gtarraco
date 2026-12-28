@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { random } from '../buildings.js';
+import { random } from '../city/buildings.js';
 
 /**
  * Palms as they stand on the Passeig de les Palmeres and under the Balcó: Phoenix canariensis (feathers, a stem of lozenge scars), Washingtonia and

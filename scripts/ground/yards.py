@@ -1,4 +1,4 @@
-"""What lies on the ground where no street, pavement or lawn does: writes public/city/yards_ground.webp for src/ground.js.
+"""What lies on the ground where no street, pavement or lawn does: writes public/city/yards_ground.webp for src/city/ground.js.
 
 python3 scripts/ground/yards.py     after parcels.py or build_city.py; a few seconds
 

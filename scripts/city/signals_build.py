@@ -88,7 +88,7 @@ for i, p in real.items():
         if i in GREEN:
             posts[i]['green'] = 1
 # Those measured by hand for the paving surveys, where none of the above stands; the hand was up to 7 m off
-for name in ('unio', 'rambla_vella', 'promenade', 'side_streets', 'august'):
+for name in ('ground/unio', 'ground/rambla_vella', 'promenade', 'ground/side_streets', 'ground/august'):
     for x, z, turn in re.findall(r'\["(?:signal|lights)",([-\d.]+),([-\d.]+),([-\d.]+)', open(f'public/city/{name}.json').read()):
         x, z, turn = float(x), float(z), float(turn)
         if all(math.dist((x, z), p['p']) > 7 for p in posts.values()):

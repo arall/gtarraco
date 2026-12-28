@@ -15,7 +15,7 @@ from ground_plan import Plan, Street
 
 def build():
     street = Street((-217, -179), (-209, -168))
-    with open('public/city/cristina.json') as f:
+    with open('public/city/ground/cristina.json') as f:
         neighbour = json.load(f)
     mouth = unary_union([Polygon(p[0], p[1:]) for p in neighbour['outline']])
     x, z, dx, dz, half = next(e for e in neighbour['ends'] if abs(e[0]+218) < 1)
@@ -44,7 +44,7 @@ def build():
     things = [['bench', *street.at(-2.69, -3.27), pi/2-street.angle],
               ['bench', *street.at(-.11, -3.27), -pi/2-street.angle],
               ['bin', *street.at(5.65, -3.2), 0]]
-    plan.write('public/city/figueres_patch.json', street, ends, sunk=top,
+    plan.write('public/city/ground/figueres_patch.json', street, ends, sunk=top,
                trees=trees, rows=[[-8, 8, -5, 0]], things=things, drop=['bench', 'bin'],
                note='Estimated planting, stone pattern, bench offsets, crossing height and kerb transition to Cristina.')
 

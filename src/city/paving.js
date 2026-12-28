@@ -1,9 +1,9 @@
-import { shed, shedTexture } from './lean.js';
+import { shed, shedTexture } from '../engine/lean.js';
 import { ACROSS, PAGE, RIMMED, SHEET, drawClearing, sizeOf } from './clearing.js';
 import * as THREE from 'three';
 import { NOISE } from './ground.js';
 import { stack } from './surfaces.js';
-import { without } from './fronts/floors.js';
+import { without } from '../fronts/floors.js';
 import { random } from './buildings.js';
 
 /** Every surface has a number; the shader draws its pattern in real metres. */

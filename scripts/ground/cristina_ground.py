@@ -15,7 +15,7 @@ TOP = .14
 
 
 def build():
-    with open('public/city/catalunya.json') as f:
+    with open('public/city/ground/catalunya.json') as f:
         catalunya = unary_union([Polygon(p[0], p[1:]).buffer(0) for p in json.load(f)['outline']])
     # Station, walk limit, two kerbs, opposite walk limit. Turn at the
     # northeast end; the straight axis is retained for reading the ortho.
@@ -77,7 +77,7 @@ def build():
     joins = [p.boundary.intersection(catalunya.boundary.buffer(.002)).length for p in polygons(outline)]
     print('Area', round(outline.area, 2), 'joins', [round(v, 2) for v in joins])
     assert outline.is_valid and outline.disjoint(catalunya) and len(joins) == 2 and min(joins) > 10
-    plan.write('public/city/cristina.json', C, ends, beside=[catalunya.intersection(outline.buffer(5))],
+    plan.write('public/city/ground/cristina.json', C, ends, beside=[catalunya.intersection(outline.buffer(5))],
                sunk=TOP, dips=dips, note='Estimated: kerbs beneath cars, heights, tile sizes and markings under trees. Uphill fork follows terrain.')
 
 

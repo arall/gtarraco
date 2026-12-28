@@ -3,7 +3,7 @@
 //   "WALL"                              one wall alone beside its photograph (front_shot.mjs)
 //   "WALL?view=close&cx=3&ch=1.7..."    the same with a view of its own (docs/fronts.md)
 //   "view:NAME,x,h,z,tx,th,tz[,fov]"    the whole game from x, z and h metres over the ground, looking at tx, tz and th (over the ground there; above the sea when over 30)
-// PORT=5240 takes the game of another worktree. AT=estacio (or x,z or a house; src/zone.js) builds only what is near, for views that lie together.
+// PORT=5240 takes the game of another worktree. AT=estacio (or x,z or a house; src/engine/zone.js) builds only what is near, for views that lie together.
 // Name a close view WALL__NAME to wait for the full front and its fade before taking the shot.
 // MAP_ONLY=1 skips street actors. RADIUS sets the radius in metres with AT.
 //   "air:NAME,x,z,size"                 from straight above, a square of so many metres

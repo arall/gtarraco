@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { WIRE } from './street/rolling.js';
+import { WIRE } from '../street/rolling.js';
 
 /**
  * Masts and wires of the railway. Gantries by the station: read from the orthophoto (where their masts stand); all others are put every 48 m by rule. The

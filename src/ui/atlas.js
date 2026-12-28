@@ -1,6 +1,6 @@
 import { t, onLanguage } from './i18n.js';
 import './atlas.css';
-import { options } from './play/options.js';
+import { options } from '../play/options.js';
 
 export const sites = [
   [-754,-308,'Plaça Imperial Tàrraco'], [-848,-216,'Estació d’Autobusos'], [-771,211,'Tàrraco Arena Plaça'],

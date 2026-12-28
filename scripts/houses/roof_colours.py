@@ -1,4 +1,4 @@
-"""Colour and kind of every roof, read from the orthophoto of the ICGC: writes local/roof_colours.json for src/buildings.js and src/measured.js.
+"""Colour and kind of every roof, read from the orthophoto of the ICGC: writes local/roof_colours.json for src/city/buildings.js and src/city/measured.js.
 
 python3 scripts/houses/roof_colours.py     about ten minutes; keeps the photographs in local/orto/
 Run it again after roofs_lidar.py, or when houses get other `bodies`: what no longer fits is not used by the game, which then falls back on its rules.

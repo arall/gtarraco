@@ -1,9 +1,9 @@
 import { noPhoto } from './facades.js';
 import * as THREE from 'three';
 import { isOldTown } from './buildings.js';
-import { StreetFronts } from './fronts/street.js';
-import { meshes } from './fronts/fade.js';
-import { ALL } from './sight.js';
+import { StreetFronts } from '../fronts/street.js';
+import { meshes } from '../fronts/fade.js';
+import { ALL } from '../engine/sight.js';
 import { S, glassMaterial, houseMaterial, photoMaterial, railMaterial, railRow, lettering } from './surfaces.js';
 
 const SHEET = 4096, DEEP = 0.24, OUT = 0.62, TILE = 60, NEAR = 110, DROP = 150, MIRROR = 70, SLICE = 3;

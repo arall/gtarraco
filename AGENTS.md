@@ -4,7 +4,7 @@ A browser 3D model of the real Tarragona, ridden through by bike. The aim is the
 knows a street must recognise each house, also from close up. Quality comes before speed.
 
 The people on the project speak Spanish; answer them in Spanish, briefly. Code, comments and docs are in English. What the player reads is in Catalan (the
-default), Spanish and English: add every text to `src/i18n.js`, or `src/jokes.js`, in all three. Names of streets, squares and cars are not translated.
+default), Spanish and English: add every text to `src/ui/i18n.js`, or `src/ui/jokes.js`, in all three. Names of streets, squares and cars are not translated.
 
 ## Rules
 1. **No photograph enters this repository**, nor anything that shows one: plates, panoramas, facades, checks beside a photograph. They stay on your own disk in
@@ -24,21 +24,25 @@ default), Spanish and English: add every text to `src/i18n.js`, or `src/jokes.js
 | | |
 |---|---|
 | `src/main.js` | puts the scene together; places, controls, camera |
-| `src/i18n.js`, `src/jokes.js` | the words of the screen and of the loading, in three languages |
-| `src/buildings.js`, `src/roofs.js`, `src/terraces.js` | bodies, tiled roofs and flat roofs of the houses |
-| `src/lean.js` | less memory on telephones: smaller pictures, nothing kept twice once the card has it |
-| `src/zone.js` | `?at=`: only what is near one spot, for work on it |
-| `src/sight.js`, `src/shade.js`, `src/fronts/worker.js` | speed: skips what houses hide, redraws shadows only when needed, builds near fronts in a worker |
-| `src/debug.js` | keys `P` and `X`, `?debug`: frames, memory, load by kind of thing, mesh and X-ray views; a new root of the scene is given its kind in `debugging()` of `main.js` |
+| `src/city/`, `src/engine/`, `src/ui/` | the town by rule and its ground; speed, picture and tools; words, map, loading and notes |
+| `src/yards/` | fences, gates and walls of single yards, one a file |
+| `src/landmarks/index.js` | the list of the landmarks that need nothing but the plan and the ground |
+| `public/city/ground/` | the surveyed pavings, one a street, listed in `src/city/pavings.json`; those of `balco`, `ferrers`, `palmeres` and `prim` lie in `public/city/` with the rest of their landmark |
+| `src/ui/i18n.js`, `src/ui/jokes.js` | the words of the screen and of the loading, in three languages |
+| `src/city/buildings.js`, `src/city/roofs.js`, `src/city/terraces.js` | bodies, tiled roofs and flat roofs of the houses |
+| `src/engine/lean.js` | less memory on telephones: smaller pictures, nothing kept twice once the card has it |
+| `src/engine/zone.js` | `?at=`: only what is near one spot, for work on it |
+| `src/engine/sight.js`, `src/engine/shade.js`, `src/fronts/worker.js` | speed: skips what houses hide, redraws shadows only when needed, builds near fronts in a worker |
+| `src/engine/debug.js` | keys `P` and `X`, `?debug`: frames, memory, load by kind of thing, mesh and X-ray views; a new root of the scene is given its kind in `debugging()` of `main.js` |
 | `src/fronts/` | houses described one by one: `core.js` (frame, primitives, walls), `openings.js`, `ground.js`, `trims.js`, `materials.js`, `street.js` (near and far versions), `fade.js` (one gives way to the other dot by dot) |
-| `src/relief.js` | fronts made by rule for the rest of the centre |
-| `src/facades.js` | the oldest system, photographs on walls; also loads the data of `local/` |
-| `src/paving.js` | real paving of the surveyed stretches; `src/ground.js` is the terrain elsewhere |
+| `src/city/relief.js` | fronts made by rule for the rest of the centre |
+| `src/city/facades.js` | the oldest system, photographs on walls; also loads the data of `local/` |
+| `src/city/paving.js` | real paving of the surveyed stretches; `src/city/ground.js` is the terrain elsewhere |
 | `src/street/`, `public/cars/`, `public/people/` | the player on foot, cars, people, and how often each is seen: `docs/street_life.md` |
 | `src/street/human.js`, `src/street/folk.js`, `scripts/street/humans.py`, `scripts/street/folk.py`, `public/people/humans/`, `public/people/folk/` | people with real bodies: those with a name and the player; the crowd in one draw: `docs/humans.md` |
 | `src/play/`, `public/missions/`, `public/characters/`, `scripts/street/voices.py` | missions, characters with a name, shops, money, health, work, police, home, menu, saved games, insides: `docs/missions.md` |
-| `src/railway.js`, `src/catenary.js`, `src/landmarks/station.js`, `src/street/trains.js`, `rolling.js`, `timetable.js`, `scripts/street/railway.py`, `scripts/street/timetable.mjs` | tracks, bridges, masts and wires, the station, the trains, their shapes, their timetable: `docs/street_life.md` |
-| `src/trees.js`, `src/furniture.js`, `src/pieces.js`, `src/seu.js` | trees, street furniture, its models and which stands where, the porch of Pla de la Seu |
+| `src/city/railway.js`, `src/city/catenary.js`, `src/landmarks/station.js`, `src/street/trains.js`, `rolling.js`, `timetable.js`, `scripts/street/railway.py`, `scripts/street/timetable.mjs` | tracks, bridges, masts and wires, the station, the trains, their shapes, their timetable: `docs/street_life.md` |
+| `src/city/trees.js`, `src/city/furniture.js`, `src/city/pieces.js`, `src/city/seu.js` | trees, street furniture, its models and which stands where, the porch of Pla de la Seu |
 | `src/landmarks/cathedral*.js`, `scripts/landmarks/cathedral_figures.mjs` | the cathedral (kit, front, body), its great steps and trees; bakes its statues into `public/city/cathedral.bin` |
 | `src/landmarks/circus_head.js`, `circus_stands.js`, `museum.js`, `scripts/ground/circus_ground.py` | head of the Roman circus, Torre de les Monges, Torre del Pretori, the museum and the mural (`museum.js`), the north stands in Trinquet Vell and Sedassos (`circus_stands.js`), and the ground cut open for them |
 | `src/landmarks/figure.js`, `src/landmarks/monuments.js`, `scripts/landmarks/monuments.mjs` | statues from joints; Els Despullats, the Castellers, the Font del Centenari, the Roman column, the ways down to the car park; bakes the figures into `public/city/monuments.bin` |
@@ -73,7 +77,7 @@ to an agent together with the name of a batch. The loop is: read the plates, wri
 then someone else reviews into `local/reviews/`. Solve heights with `true_at.py` before writing any: this saved whole rounds.
 
 **What is open:** `mapa.html` in the running game shows every street as done, begun or not begun, with its share; `scripts/houses/street_map.py` works it out from
-`local/reviews/` and the surveyed pavings (register standalone surveys in `src/pavings.json`). The README lists the ways to help.
+`local/reviews/` and the surveyed pavings (register standalone surveys in `src/city/pavings.json`). The README lists the ways to help.
 
 **A new zone**
 1. Agree on who takes it. Add its polygon to `local/zones.json` under a new name; do not touch the polygons that exist.
@@ -87,7 +91,7 @@ Plates and originals stay on your disk: commit only the zone, `local/plates/hous
 
 ## Checking
 While you work on one spot open `http://localhost:5199/?plaza&at=<spot>`: it starts there and builds only 180 m round it (`&r=` for more), much quicker than the town.
-A spot is `x,z`, `x,z,tx,tz`, a house, a street or a name of the map (`at=estacio`): `src/zone.js`. Judge speed, far views and what is finished in the whole town.
+A spot is `x,z`, `x,z,tx,tz`, a house, a street or a name of the map (`at=estacio`): `src/engine/zone.js`. Judge speed, far views and what is finished in the whole town.
 ```sh
 npm run dev                                   # port 5199, the scripts count on it; one server is enough for all
 npm run fronts                                # gathers and checks the descriptions; also runs before dev
@@ -115,7 +119,7 @@ Aim for 60 fps; a house 10 m wide and 20 m high may take about 25,000 triangles 
 
 ## Known faults
 - Outside the zones the fronts follow rules, and the old panorama reading there still lacks the 1.1 degree turn (`TURN` in `scripts/panos/views.py`).
-- Roofs come from the aerial LiDAR (`src/measured.js`); glass roofs, plants on terraces and very broken roofs come out rough, and houses with `bodies` do not use it.
+- Roofs come from the aerial LiDAR (`src/city/measured.js`); glass roofs, plants on terraces and very broken roofs come out rough, and houses with `bodies` do not use it.
 - Wanted by several reviews and not built yet: curved fins, slanting walls.
 - Some 30 buildings can be ridden into through gaps; one blank dark wall stands in Carrer d'en Ventallols.
 - Riding still has one to three frames of 50-70 ms a street, probably old facade photographs being uploaded.

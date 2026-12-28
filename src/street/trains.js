@@ -1,6 +1,6 @@
 import * as THREE from 'three';
-import { RAIL } from '../railway.js';
-import { SHADOW } from '../sight.js';
+import { RAIL } from '../city/railway.js';
+import { SHADOW } from '../engine/sight.js';
 import { chance } from './cars.js';
 import { Decals, onFace, onSide, paint, paintBoards, paintMarks, shape } from './rolling.js';
 import { IDLE, SIZE, Timetable, made } from './timetable.js';

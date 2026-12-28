@@ -76,4 +76,4 @@ plan.iron('cover', R, [(s, t, .19, .23) for s, t in
 ends = [R.end(-77, -15, 1, 0, 4), R.end(-61, -2, 0, -1, 5.1),
         R.end(-12, -6, 0, 1, 4.8), R.end(-14, 4.9, 0, -1, 6.1),
         R.end(65, 6.5, -1, 0, 4)]
-plan.write('public/city/roser.json', R, ends, sunk=.10)
+plan.write('public/city/ground/roser.json', R, ends, sunk=.10)

@@ -1,21 +1,21 @@
 import * as THREE from 'three';
 
-import * as arena from './landmarks/arena.js';
-import * as fishing from './landmarks/fishing.js';
-import * as crane from './landmarks/port_crane.js';
-import * as mercat from './landmarks/mercat.js';
-import * as bus from './landmarks/bus_station.js';
-import * as camp from './landmarks/camp_mart.js';
-import * as imperial from './landmarks/imperial_square.js';
-import * as marina from './landmarks/marina.js';
-import * as miracle from './landmarks/miracle.js';
-import * as moll from './landmarks/moll_costa.js';
-import * as pere from './landmarks/sant_pere.js';
-import * as rafael from './landmarks/sant_rafael.js';
-import * as urv from './landmarks/urv.js';
-import * as courtyard from './landmarks/urv_plaza.js';
-import * as portMuseum from './landmarks/port_museum.js';
-import * as serralloWalk from './landmarks/serrallo_walk.js';
+import * as arena from './arena.js';
+import * as fishing from './fishing.js';
+import * as crane from './port_crane.js';
+import * as mercat from './mercat.js';
+import * as bus from './bus_station.js';
+import * as camp from './camp_mart.js';
+import * as imperial from './imperial_square.js';
+import * as marina from './marina.js';
+import * as miracle from './miracle.js';
+import * as moll from './moll_costa.js';
+import * as pere from './sant_pere.js';
+import * as rafael from './sant_rafael.js';
+import * as urv from './urv.js';
+import * as courtyard from './urv_plaza.js';
+import * as portMuseum from './port_museum.js';
+import * as serralloWalk from './serrallo_walk.js';
 
 const sites = [
   [portMuseum, -802, 685, 45], [serralloWalk, -1174, 808, 25],

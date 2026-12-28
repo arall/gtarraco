@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import './play.css';
-import { language, onLanguage, t } from '../i18n.js';
+import { language, onLanguage, t } from '../ui/i18n.js';
 import { Living } from './cast.js';
 import { CLERK, room } from './rooms.js';
 import { h, makeMenu } from './menu.js';
@@ -9,7 +9,7 @@ import { State } from './state.js';
 import { Extras } from './extras.js';
 import { Jobs, WORK } from './jobs.js';
 import { Police } from './police.js';
-import { Finisher } from '../finish.js';
+import { Finisher } from '../engine/finish.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 /**

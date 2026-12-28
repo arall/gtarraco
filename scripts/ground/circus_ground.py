@@ -131,7 +131,7 @@ def main():
             n[2] = round(float(np.median(near)), 2)
     # Carrer de la Nau has its level from scripts/ground/street_levels.py: where that has spoken, its height stays.
     first = np.fromfile('public/city/ground_houses.bin', '<i2').reshape(h.shape) / 100
-    nau = unary_union([Polygon(q[0]).buffer(0) for q in json.load(open('public/city/nau.json'))['outline']]).buffer(3)
+    nau = unary_union([Polygon(q[0]).buffer(0) for q in json.load(open('public/city/ground/nau.json'))['outline']]).buffer(3)
     nodes = [n for n in nodes if not (abs(h[n[1], n[0]] - first[n[1], n[0]]) > 0.02 and nau.contains(Point(x0 + n[0] * st, z0 + n[1] * st)))]
     # Under the house at the corner of the square of the Sedassos the slope from the street above is not seen; before it, it would stand out as a slab.
     nodes = [n for n in nodes if (x0 + n[0] * st, z0 + n[1] * st) != (130, -98)] + [[round((130 - x0) / st), round((-98 - z0) / st), 56.9]]

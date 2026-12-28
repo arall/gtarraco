@@ -1,7 +1,7 @@
 """The ground of Plaça Verdaguer, of Carrer d'August beside it and of Carrer Sant Agustí from the Rambla Vella down to the Rambla Nova.
 
 One axis for all, VERDAGUER of ground_views.py: s down Carrer d'August from Comte de Rius, t to its right hand; the square lies at s 94 to 168, t -50 to 0.
-Writes public/city/verdaguer.json; run rambla_east_ground.py, rambla_vella_ground.py and side_streets_ground.py first: this goes on from their edges.
+Writes public/city/ground/verdaguer.json; run rambla_east_ground.py, rambla_vella_ground.py and side_streets_ground.py first: this goes on from their edges.
 What stands here beyond the usual furniture is src/landmarks/verdaguer.js, from the same numbers. No panorama was taken here: layout from the orthophoto (0.2 to
 0.4 m, much of it in shade), levels, trees and awnings from the LiDAR, kinds and colours from photographs of 2018 to 2021 (local/landmarks/verdaguer).
 Guessed: the pale line in Carrer d'August, the spacing of the dark joints, benches and bins (1 m), tables under the awnings.
@@ -13,13 +13,13 @@ from shapely import set_precision
 from shapely.geometry import LineString, Point, Polygon
 from shapely.ops import unary_union
 
-from ground_plan import Plan, Street, houses, polygons, rings, smooth
+from ground_plan import Plan, Street, houses, laid_at, polygons, rings, smooth
 
 V = Street((-54, 66), (23.8, 117))
 TOP, SUNK, QUARTER = .14, .12, math.pi / 2        # as in side_streets.json
 
 # ---------------------------------------------------------------- the open space between the houses
-done = unary_union([Polygon(p[0], p[1:]).buffer(0) for n in ('rambla', 'rambla_east', 'rambla_vella', 'side_streets') for p in json.load(open(f'public/city/{n}.json'))['outline']])
+done = unary_union([Polygon(p[0], p[1:]).buffer(0) for n in ('rambla', 'rambla_east', 'rambla_vella', 'side_streets') for p in json.load(open(laid_at(n)))['outline']])
 reach = unary_union([V.rect(-6, -8.6, 98, 1.5), V.rect(92, -53, 170, 2.5), V.rect(91.5, 0, 101.5, 55), V.rect(93, -90, 103, -50), V.rect(140, -84, 155.5, -50)])
 walk = unary_union([V.rect(0, -5, 96, -2), V.rect(96, -47, 165, -3), V.rect(95, 0, 97.5, 46), V.rect(97, -82, 99, -47), V.rect(146, -76, 149, -47)])
 free = unary_union([p for p in polygons(reach.difference(houses()).difference(done)) if p.intersects(walk)])
@@ -90,5 +90,5 @@ put_on('darktable', [(s, t) for s in (160.9, 163) for t in (-21.3, -18.7, -16.1)
 put_on('canetable', [(138.1, -7), (138.2, -5.3), (140.2, -6.9), (140.3, -5.2), (142.4, -5.4), (143.9, -6.9), (146.6, -5.8), (134.8, -5.4), (147, -7.4)])
 
 plan.pieces = [(k, set_precision(g, 1e-4), *rest) for k, g, *rest in plan.pieces]        # lines that all but coincide confuse the cutting
-plan.write('public/city/verdaguer.json', V, [], beside=[done.intersection(outline.buffer(1.5))], sunk=SUNK, fine=0, trees=trees, things=things,
+plan.write('public/city/ground/verdaguer.json', V, [], beside=[done.intersection(outline.buffer(1.5))], sunk=SUNK, fine=0, trees=trees, things=things,
            bare=[ring for p in polygons(outline) for ring in rings(p)[:1]], drop=['bench', 'bin', 'recycling', 'lamp', 'table', 'bollard', 'tap'])

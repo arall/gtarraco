@@ -1,7 +1,7 @@
 """Finds bare walls of the bodies of a house (local/houses/) that stand close before or behind a described wall and so cover its doors and windows.
 
 usage: hidden_doors.py [house ...]     all houses without names; ends with an error if it finds any
-A corner of a body is moved onto the outline when it lies within 0.35 m of it (`snap` in src/buildings.js). When only one end of a side is moved, the side runs aslant
+A corner of a body is moved onto the outline when it lies within 0.35 m of it (`snap` in src/city/buildings.js). When only one end of a side is moved, the side runs aslant
 behind the front and shows through its openings. Cure: give the body the corners of the outline in local/city.json.
 """
 import json
@@ -10,7 +10,7 @@ import os
 import sys
 from glob import glob
 
-EDGE, ON = .35, .04        # as in src/buildings.js
+EDGE, ON = .35, .04        # as in src/city/buildings.js
 
 def beside(p, a, e):
     dx, dz = e[0] - a[0], e[1] - a[1]

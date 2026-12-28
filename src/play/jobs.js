@@ -1,4 +1,4 @@
-import { random } from '../buildings.js';
+import { random } from '../city/buildings.js';
 import { someone } from '../street/walker.js';
 
 /**

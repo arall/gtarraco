@@ -82,4 +82,4 @@ for i in range(3):
     plan.lay('white', LineString([a, b]).buffer(.09, cap_style='flat').intersection(road), 0, MID)
 
 ends = [[*point(149, 1929), .605, -.796, 4], cut.end(.9, 0, 0, 1, 5.5)]
-plan.write('public/city/claustre.json', LOW, ends, sunk=.11)
+plan.write('public/city/ground/claustre.json', LOW, ends, sunk=.11)

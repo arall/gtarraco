@@ -1,5 +1,5 @@
-import { onLanguage, t } from '../i18n.js';
-import { random } from '../buildings.js';
+import { onLanguage, t } from '../ui/i18n.js';
+import { random } from '../city/buildings.js';
 import { createBike } from './bike.js';
 import { blows, createCar } from './car.js';
 import { createCity } from './city.js';

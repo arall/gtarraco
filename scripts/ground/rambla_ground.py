@@ -1,7 +1,7 @@
 """The ground of a stretch of the Rambla Nova, as read off the top views of ground_views.py (see docs/ground.md).
 
 All numbers are metres on the street's own axis: s along it, t to its right hand. Later pieces lie over earlier ones and
-cut them, so that in the end every spot belongs to one piece only. Writes public/city/rambla.json in the game's metres.
+cut them, so that in the end every spot belongs to one piece only. Writes public/city/ground/rambla.json in the game's metres.
 """
 import json
 import math
@@ -317,7 +317,7 @@ OTHERS = [('elm', 32.95, -20.95, 11.5, 3.4, 6), ('elm', 38.2, -20.9, 11.5, 3.2, 
           ('orchid', 35.9, -3.9, 5.6, 2.3, 4.8, .8), ('orchid', 144.4, -4.15, 8, 2, 5), ('jacaranda', 118.5, -3.75, 9.8, 2.9, 5.6), ('jacaranda', 136.1, -4.2, 7.6, 2.4, 3.6, .6)]
 trees = [('orange', s, KERB_N - .54, *r) for s, *r in ORANGE_N] + [('orange', s, KERB_S + .54, *r) for s, *r in ORANGE_S]
 trees += [('tipuana', *r) for r in TIPU_N + TIPU_S] + OTHERS
-GIRTH = {'orange': .0125, 'tipuana': .0132, 'elm': .02, 'kurrajong': .02, 'orchid': .017, 'jacaranda': .012}    # as in SPECIES of src/trees.js
+GIRTH = {'orange': .0125, 'tipuana': .0132, 'elm': .02, 'kurrajong': .02, 'orchid': .017, 'jacaranda': .012}    # as in SPECIES of src/city/trees.js
 soil = [LineString(k['line']).envelope.buffer(-.3) for k in kerbs if k['k'] == 'coping']
 def clear(k, s, t, h):
     """A trunk with its flare stays 12 cm clear of the coping, whatever the few decimetres that beds and trees were read apart."""
@@ -388,7 +388,7 @@ out = {
     'slopes': [[*xz(0, WALK_N), *N.round(5), 3.95, .15], [*xz(0, WALK_S), *(-N).round(5), 4.6, .15]], 'pits': [xz(*p) for p in pits], 'trees': [tree(*t) for t in trees], 'rows': [-13, 214, -31, 6],
     'cubes': [[*xz(s, t), .5, .5, .5] for s, t in ((23.6, -18), (25.9, -18), (189.9, -20), (191.4, -20), (192.8, -20), (22.8, -7.6), (25.4, -7.3))],
 }
-json.dump(out, open('public/city/rambla.json', 'w'), separators=(',', ':'), default=float)
+json.dump(out, open('public/city/ground/rambla.json', 'w'), separators=(',', ':'), default=float)
 print(len(areas), 'areas', len(kerbs), 'kerbs', {k: round(v, 1) for k, v in sorted(total.items())}, 'missing', round(WORLD.difference(over).area, 3))
 
 if __name__ == '__main__':

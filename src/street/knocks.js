@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { SHADOW } from '../sight.js';
+import { SHADOW } from '../engine/sight.js';
 
 const FALLEN = 40, STEAMS = 14;   // things that lie about at most; m/s of knocks at the nose before it smokes
 

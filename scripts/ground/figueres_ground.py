@@ -10,7 +10,7 @@ import sys
 from shapely.geometry import LineString, Point, Polygon
 from shapely.ops import substring, unary_union
 
-from ground_plan import Marks, Plan, Street, houses, polygons, rings
+from ground_plan import Marks, Plan, Street, houses, laid_at, polygons, rings
 
 
 F = Street((-700, -300), (-140, -123))
@@ -21,7 +21,7 @@ def surveyed_outline(name, fresh):
     """Use --keep-outline on both scripts to retain previously surveyed house lines."""
     if '--keep-outline' not in sys.argv:
         return fresh
-    with open(f'public/city/{name}.json') as f:
+    with open(laid_at(name)) as f:
         return unary_union([Polygon(p[0], p[1:]) for p in json.load(f)['outline']])
 
 
@@ -51,7 +51,7 @@ def match_granite(data, kerb, granite):
 
 def join_cristina(data):
     """Keep the surveyed house line and replace only the west return."""
-    with open('public/city/cristina.json') as f:
+    with open('public/city/ground/cristina.json') as f:
         neighbour = json.load(f)
     C = Street(neighbour['axis'][:2], neighbour['axis'][2:])
     granite = next(k for k in neighbour['kerbs'] if Point(k['p'][-1]).distance(Point(C.at(0, -4.7))) < .05)
@@ -104,7 +104,7 @@ def join_cristina(data):
 def build():
     neighbours, ends = [], []
     for name in ('roma', 'imperial', 'rovira', 'rambla_vella'):
-        with open(f'public/city/{name}.json') as f:
+        with open(laid_at(name)) as f:
             data = json.load(f)
         neighbours.extend(Polygon(p[0], p[1:]).buffer(0) for p in data['outline'])
         for x, z, dx, dz, half in data['ends']:
@@ -132,7 +132,7 @@ def build():
     free = free.difference(houses().buffer(-.7, join_style='mitre'))
     outline = unary_union([p for p in polygons(free) if p.area > 4])
     if '--keep-outline' in sys.argv:
-        with open('public/city/figueres.json') as f:
+        with open('public/city/ground/figueres.json') as f:
             previous = json.load(f)
         outline = surveyed_outline('figueres', outline)
     carriageway = unary_union(roads)
@@ -177,9 +177,9 @@ def build():
     # Lower the last metres of asphalt to Claret's 13 cm at the shared edge.
     mouth = Street(F.at(171.5, 0), F.at(157, -14.5))
     vale = [*mouth.at(mouth.len, -8.5), *mouth.at(mouth.len, 8.5), 4, 4, .01, .05]
-    plan.write('public/city/figueres.json', F, ends, sunk=TOP, vales=[vale],
+    plan.write('public/city/ground/figueres.json', F, ends, sunk=TOP, vales=[vale],
                note='Estimated kerbs through deep shade, walk pattern and heights, corner radii and lane paint under cars. Existing paving retained at Imperial, Rovira and Rambla Vella.')
-    with open('public/city/figueres.json') as f:
+    with open('public/city/ground/figueres.json') as f:
         data = json.load(f)
     if '--keep-outline' in sys.argv:
         # The existing contour already has Cristina's cut and matched kerbs.
@@ -198,7 +198,7 @@ def build():
         data = previous
     else:
         join_cristina(data)
-    with open('public/city/figueres.json', 'w') as f:
+    with open('public/city/ground/figueres.json', 'w') as f:
         json.dump(data, f, separators=(',', ':'))
 
 

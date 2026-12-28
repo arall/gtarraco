@@ -2,7 +2,7 @@
 
 Beds, gratings, trees and their pits are those of rambla_east.py. Read off the top views of both roadways, each on its own height, to s 394;
 east of it the car did not drive: kerbs run on straight, crossings and the end by the Balco come from the orthophoto (0.3 m).
-Not seen: markings under parked cars and containers, the paving behind the terraces. Writes public/city/rambla_east.json.
+Not seen: markings under parked cars and containers, the paving behind the terraces. Writes public/city/ground/rambla_east.json.
 """
 import json
 import math
@@ -218,6 +218,6 @@ for g in getattr(rim, 'geoms', [rim]):
         p = g.parallel_offset(.27, 'right') if road.distance(Point(g.parallel_offset(1, 'right').interpolate(.5, normalized=True))) < .01 else g.parallel_offset(.27, 'left')
         plan.game_kerb('granite', p, balco, PAVE, .27)
 
-plan.write('public/city/rambla_east.json', AXIS, ends, beside=[rect(290, -43.5, 302, -41.9), rect(388, -51.5, 397, -49.9), rect(S0 - 2, -36.5, S0 + .1, 11.5), balco.buffer(-.01)], dips=dips, pits=[[round(float(v), 3) for v in AXIS.at(*p)] for p in pits],
+plan.write('public/city/ground/rambla_east.json', AXIS, ends, beside=[rect(290, -43.5, 302, -41.9), rect(388, -51.5, 397, -49.9), rect(S0 - 2, -36.5, S0 + .1, 11.5), balco.buffer(-.01)], dips=dips, pits=[[round(float(v), 3) for v in AXIS.at(*p)] for p in pits],
            slopes=[[*[round(float(v), 4) for v in (*AXIS.at(0, WALK_N), *AXIS.n)], 3.95, .15], [*[round(float(v), 4) for v in (*AXIS.at(0, WALK_S), *-AXIS.n)], 4.6, .15]],
            trees=json.load(open('public/city/rambla_east_trees.json'))['trees'], rows=[214, 490, -31, 6])

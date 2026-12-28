@@ -1,6 +1,6 @@
 // node scripts/houses/house_check.mjs HOUSE [HOUSE ...] : each house in the game beside its photograph, same place and lens.
 // Writes local/checks/<house>.jpg (photo left, game right; a row a view). Trees and street furniture are left out of the game half.
-// AT=<house> builds only what is near it (src/zone.js): quicker, but houses far behind are missing in the picture. Not for a review.
+// AT=<house> builds only what is near it (src/engine/zone.js): quicker, but houses far behind are missing in the picture. Not for a review.
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, readFileSync, readdirSync, renameSync, rmSync, statSync, utimesSync, writeFileSync } from 'node:fs';
 import puppeteer from 'puppeteer-core';

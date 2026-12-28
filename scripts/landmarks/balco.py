@@ -269,7 +269,7 @@ def face(line, down):
     print('face', a.shape, 'seen', round(float(seen), 2), 'median out', np.round(np.median(a, 0)[::4], 2)); return np.round(a, 2).tolist()
 faces = {'rail': face(RAIL, 52), 'east': face(EAST, 12)}
 
-# ---------------------------------------------------------------- paving, in the form src/paving.js reads
+# ---------------------------------------------------------------- paving, in the form src/city/paving.js reads
 turn = lambda a, b: round(math.atan2(b[1] - a[1], b[0] - a[0]), 5)
 areas = []
 def whole(p):

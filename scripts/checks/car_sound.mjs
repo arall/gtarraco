@@ -3,7 +3,7 @@
 import { writeFileSync } from 'node:fs';
 import start from 'jolt-physics/wasm-compat';
 import puppeteer from 'puppeteer-core';
-import { Blocks } from '../../src/blocks.js';
+import { Blocks } from '../../src/engine/blocks.js';
 import { Driving } from '../../src/street/driving.js';
 
 const kind = { L: 4.2, W: 1.78, H: 1.45, base: 2.6, axles: [0.85, 3.45], track: 0.778, radius: 0.31 }, flat = () => 0, RATE = 44100;

@@ -10,7 +10,7 @@ import json
 from shapely.geometry import Polygon
 from shapely.ops import unary_union
 
-from ground_plan import Marks, Plan, Street, cleared, houses, polygons, rings
+from ground_plan import Marks, Plan, Street, cleared, houses, laid_at, polygons, rings
 
 
 M = Street((-714, -362), (-554, -604))
@@ -28,7 +28,7 @@ SECTIONS = [(-6, -6, 9.81), (-2.6, -6, 9.81), (4.16, -6, 3.79),
 def build():
     adjacent, ends = [], []
     for name in ('roma', 'claret', 'catalunya'):
-        with open(f'public/city/{name}.json') as f:
+        with open(laid_at(name)) as f:
             data = json.load(f)
         adjacent.extend(Polygon(p[0], p[1:]).buffer(0) for p in data['outline'])
         for x, z, dx, dz, half in data['ends']:
@@ -88,7 +88,7 @@ def build():
     paint.lay(plan, M, road, ['white'])
     # The two fades at Imperial leave a submillimetre spike after rounding.
     mask = cleared(outline, ends).simplify(.003)
-    plan.write('public/city/montoliu.json', M, ends, sunk=TOP, clear=[rings(p) for p in polygons(mask)],
+    plan.write('public/city/ground/montoliu.json', M, ends, sunk=TOP, clear=[rings(p) for p in polygons(mask)],
                note='Estimated walk tiles, kerb heights, road edges behind vehicles and lane dash intervals. Existing approaches retained at Imperial, Claret and Catalunya.')
 
 

@@ -8,7 +8,7 @@ import puppeteer from 'puppeteer-core';
 
 const FILE = 'public/cars/parking.json', spots = JSON.parse(readFileSync(FILE)).map((s) => s.slice(0, 3));
 // the kerbs as they are drawn: those of the surveys, and those of the map where there is none
-const names = [...JSON.parse(readFileSync('src/pavings.json')), 'balco', 'ferrers', 'prim'];
+const names = [...JSON.parse(readFileSync('src/city/pavings.json')).map((n) => `ground/${n}`), 'balco', 'ferrers', 'prim'];
 const pavings = names.map((n) => JSON.parse(readFileSync(`public/city/${n}.json`)));
 const inside = (r, x, z) => r.reduce((odd, [ax, az], i) => { const [bx, bz] = r[(i + 1) % r.length]; return (az > z) !== (bz > z) && x < (bx - ax) * (z - az) / (bz - az) + ax ? !odd : odd; }, false), rims = pavings.flatMap((d) => (d.outline ?? []).map((p) => p[0]));
 const mapped = JSON.parse(readFileSync('public/city/street.json')).kerbs.flatMap((k) => k.slice(1).map((q, i) => [k[i], q].map((c) => c.slice(0, 2)))).filter(([a, b]) => !rims.some((r) => inside(r, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2)));

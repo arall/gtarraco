@@ -11,7 +11,7 @@ import json
 from shapely.geometry import LineString, Point, Polygon
 from shapely.ops import unary_union
 
-from ground_plan import Marks, Plan, Street, houses, polygons
+from ground_plan import Marks, Plan, Street, houses, laid_at, polygons
 
 A = Street((-110, -900), (-180, -694))
 B = Street((-173, -716), (-236, -500))
@@ -21,7 +21,7 @@ TOP = .13
 
 
 def neighbour(name):
-    with open(f'public/city/{name}.json') as f:
+    with open(laid_at(name)) as f:
         return unary_union([Polygon(r[0], r[1:]).buffer(0) for r in json.load(f)['outline']])
 
 
@@ -120,5 +120,5 @@ ends = [A.end(-46,-1,1,0,9.1), B.end(33.5,10,0,-1,10.6),
         C.end(105.5,-9,0,1,6), C.end(100.5,10,0,-1,8),
         C.end(199,-9,0,1,12), C.end(197,10,0,-1,14),
         D.end(118,-11,0,1,14), D.end(120,7.5,0,-1,14)]
-plan.write('public/city/rovira.json', A, ends, sunk=TOP, fine=.8, dips=dips,
+plan.write('public/city/ground/rovira.json', A, ends, sunk=TOP, fine=.8, dips=dips,
            note='Kerbs behind parked cars and trees, paving tile and rise inferred. Bridge deck, retaining walls and rails excluded. Existing terrain retained under bridge. Hidden markings omitted.')

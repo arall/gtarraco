@@ -2,7 +2,7 @@
 // usage: node scripts/checks/drive_check.mjs
 import { readFileSync } from 'node:fs';
 import start from 'jolt-physics/wasm-compat';
-import { Blocks } from '../../src/blocks.js';
+import { Blocks } from '../../src/engine/blocks.js';
 import { Driving, harm } from '../../src/street/driving.js';
 
 const Jolt = await start(), kind = { L: 4.2, W: 1.78, H: 1.45, base: 2.6, axles: [0.85, 3.45], track: 0.778, radius: 0.31 }, deg = 180 / Math.PI;

@@ -9,7 +9,7 @@ from shapely import set_precision
 from shapely.geometry import Point, Polygon
 from shapely.ops import unary_union
 
-from ground_plan import Marks, Street, houses, polygons
+from ground_plan import Marks, Street, houses, laid_at, polygons
 from roma_ground import RomaPlan
 
 A = Street((-779, -247), (-863.6, 24.5))
@@ -20,7 +20,7 @@ TOP = .12
 def build():
     adjacent = []
     for name in ('roma', 'imperial', 'vidal', 'reial', 'gasometre'):
-        with open(f'public/city/{name}.json') as f:
+        with open(laid_at(name)) as f:
             adjacent.append(unary_union([Polygon(p[0], p[1:]).buffer(0) for p in json.load(f)['outline']]))
     done = unary_union(adjacent)
     bounds = [A.rect(-3, -10, A.len + 1, 10), B.rect(-1, -10, 575, 10)]
@@ -54,7 +54,7 @@ def build():
     outline = max(polygons(surface), key=lambda p: p.area)
     assert outline.is_valid and outline.intersection(done).area < .001
     # Keep both approaches and the small pavement remnant beside the corner.
-    with open('public/city/smith.json') as f:
+    with open('public/city/ground/smith.json') as f:
         smith = unary_union([Polygon(p[0], p[1:]) for p in json.load(f)['outline']])
     outline = set_precision(outline, .001).difference(set_precision(smith, .001))
     done = done.union(smith)
@@ -103,7 +103,7 @@ def build():
     seam = outline.boundary.intersection(adjacent[0].boundary.buffer(.002)).length
     print('Roma join', round(seam, 2), 'area', round(outline.area, 2))
     assert seam > 6 and outline.distance(Point(B.at(574, 0))) < .01
-    plan.write('public/city/martell.json', A, ends, beside=[done.intersection(outline.buffer(5))],
+    plan.write('public/city/ground/martell.json', A, ends, beside=[done.intersection(outline.buffer(5))],
                sunk=TOP, dips=dips, note='Estimated kerbs under cars, taper at Smith, island radii beneath trees, tile type, crossing widths and heights. Ends before the railway underpass.')
 
 

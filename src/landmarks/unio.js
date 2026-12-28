@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { Front, Letters, Yard, skin } from '../fronts/core.js';
-import { makePlants } from '../plants.js';
+import { makePlants } from '../city/plants.js';
 
 /**
  * What stands on the island where Carrer Unió parts before Plaça del General Prim: two dragon trees, shrubs and grass, two signposts, the box of the traffic

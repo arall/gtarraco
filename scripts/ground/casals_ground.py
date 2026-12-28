@@ -12,14 +12,14 @@ import json
 from shapely.geometry import Polygon
 from shapely.ops import unary_union
 
-from ground_plan import Marks, Plan, Street, houses, polygons, smooth
+from ground_plan import Marks, Plan, Street, houses, laid_at, polygons, smooth
 
 C = Street((-311.5, -139.4), (-375.2, -111.4))
 TOP = .14
 
 
 def previous(name):
-    with open(f'public/city/{name}.json') as f:
+    with open(laid_at(name)) as f:
         return unary_union([Polygon(p[0], p[1:]).buffer(0) for p in json.load(f)['outline']])
 
 
@@ -72,5 +72,5 @@ for s, t in pits:
 
 assert outline.is_valid and all(outline.distance(g) < .001 and outline.intersection(g).area < .001 for g in (august, rambla))
 print('Area', round(outline.area, 2), 'm2')
-plan.write('public/city/casals.json', C, [C.end(-22.314, 6, .97045, -.2413, 12)], beside=[done.intersection(outline.buffer(5))],
+plan.write('public/city/ground/casals.json', C, [C.end(-22.314, 6, .97045, -.2413, 12)], beside=[done.intersection(outline.buffer(5))],
            sunk=.12, pits=[C.at(s, t) for s, t in pits])

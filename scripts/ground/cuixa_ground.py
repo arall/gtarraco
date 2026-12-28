@@ -59,7 +59,7 @@ assert outline.is_valid and outline.buffer(.01).covers(axis)
 # Include new surveys even before they are registered in pavings.json.
 city = Path('public/city')
 checked = 0
-for file in sorted(city.glob('*.json')):
+for file in sorted(city.rglob('*.json'), key=lambda p: p.stem):
     if file.stem == 'cuixa':
         continue
     with file.open('rb') as src:
@@ -109,5 +109,5 @@ m.arrow(5, -1.55, 180)
 m.lay(plan, frame(145), road, ['white'])
 
 ends = [frame(0).end(0, 0, 1, 0, 8), frame(L).end(0, 0, -1, 0, 8)]
-plan.write(city / 'cuixa.json', frame(0), ends, sunk=TOP, dips=dips,
+plan.write(city / 'ground/cuixa.json', frame(0), ends, sunk=TOP, dips=dips,
            note='Kerb heights, slab sizes and edges under parked cars and foliage estimated.')

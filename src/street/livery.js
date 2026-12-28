@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { phone, shedTexture } from '../lean.js';
+import { phone, shedTexture } from '../engine/lean.js';
 
 /**
  * How the cars of the Guàrdia Urbana of Tarragona are painted, read from the annex "Imatge externa" of the contract that ordered it (2025/249-G626) and from photographs of the

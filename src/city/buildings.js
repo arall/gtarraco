@@ -1,14 +1,14 @@
 import * as THREE from 'three';
-import { churchFence } from './churchFence.js';
-import { lotFence } from './lotFence.js';
-import { yardWall } from './yardWall.js';
+import { churchFence } from '../yards/church_fence.js';
+import { lotFence } from '../yards/lot_fence.js';
+import { yardWall } from '../yards/yard_wall.js';
 import { underPorch } from './seu.js';
 import { Roofs } from './roofs.js';
 import { restOn } from './relief.js';
 import { Floors, smaller } from './terraces.js';
 import { LAYER, makeShells, quad, rim } from './shells.js';
 import { shapeOf } from './packed.js';
-import { Porches } from './fronts/floors.js';
+import { Porches } from '../fronts/floors.js';
 import { Measured } from './measured.js';
 import { RoofColours, albedo } from './roof_colours.js';
 

@@ -1,6 +1,6 @@
 """The ground of the four streets between the Rambla Nova and the Rambla Vella: Sant Francesc, Assalt, Comte de Rius and Girona.
 
-Metres on the axes FRANCESC_S, ASSALT, RIUS_S and GIRONA_S of ground_views.py (docs/ground.md). Writes public/city/side_streets.json; run rambla_ground.py,
+Metres on the axes FRANCESC_S, ASSALT, RIUS_S and GIRONA_S of ground_views.py (docs/ground.md). Writes public/city/ground/side_streets.json; run rambla_ground.py,
 rambla_east_ground.py and rambla_vella_ground.py first: this goes on from their edges.
 Measured in the panoramas (0.1 to 0.2 m): kerbs, crossings, lines. Trees: crowns of the LiDAR and the orthophoto. Guessed: kerbs behind parked cars, spacing of the
 posts in Girona. No panorama in Comte de Rius: kinds of stone from two photographs of 2018 (local/landmarks/comte_rius), covers and drains from the orthophoto.
@@ -13,7 +13,7 @@ from shapely import set_precision
 from shapely.geometry import LineString, Point, Polygon
 from shapely.ops import nearest_points, unary_union
 
-from ground_plan import Marks, Plan, Street, houses, polygons, rings, smooth
+from ground_plan import Marks, Plan, Street, houses, laid_at, polygons, rings, smooth
 
 F, A, R, G = Street((-87.4, -22.5), (-137, 56)), Street((-172.5, -54.2), (-212, 7)), Street((-18, -14), (-83, 92)), Street((139.2, 120.1), (84, 203))
 TOP, SUNK, QUARTER = .14, .12, math.pi / 2        # as in rambla.json
@@ -21,7 +21,7 @@ on = lambda street, *p: [street.at(*q) for q in p]
 soft = lambda pts: smooth(pts, 2)
 
 # ---------------------------------------------------------------- the open space between the houses
-done = unary_union([Polygon(p[0], p[1:]).buffer(0) for n in ('rambla', 'rambla_east', 'rambla_vella', 'yards') for p in json.load(open(f'public/city/{n}.json'))['outline']])
+done = unary_union([Polygon(p[0], p[1:]).buffer(0) for n in ('rambla', 'rambla_east', 'rambla_vella', 'yards') for p in json.load(open(laid_at(n)))['outline']])
 reach = unary_union([F.rect(-4, -8.5, 96, 8.5), F.rect(48, -13, 58, 13), A.rect(-10, -7.5, 30, 6.5), A.rect(28, -13, 38, 13), A.rect(36, -6, 75, 5.05), R.rect(-3, -6, 128, 6.5), R.rect(78, -12, 90, 12), G.rect(-3, -3.4, 103, 4.5)])
 walk = unary_union([F.rect(-1, -2, 93, 2), A.rect(-7, -1, 72, 1), R.rect(0, -1, 124, 1), G.rect(0, -1, 100, 1)])
 free = unary_union([p for p in polygons(reach.difference(houses()).difference(done)) if p.intersects(walk)])
@@ -154,5 +154,5 @@ for kind, x, z, turn in json.load(open('public/city/furniture.json')):
 vales = [[*s.at(a - 3, 0), *s.at(a + 3, 0), 60, 60, .01, 0] for s, a in ((F, -1.85), (A, -7.9), (G, -.45))]
 plan.pieces = [(k, set_precision(g, 1e-4), *rest) for k, g, *rest in plan.pieces]        # lines that all but coincide confuse the cutting
 # `bare`: the aerial survey has trees in Comte de Rius where the photographs show none.
-plan.write('public/city/side_streets.json', F, ends, beside=[done.intersection(outline.buffer(1.5)), R.rect(78, -13.5, 90, -11.9)], sunk=SUNK, fine=0, dips=dips, vales=vales, trees=trees, things=things,
+plan.write('public/city/ground/side_streets.json', F, ends, beside=[done.intersection(outline.buffer(1.5)), R.rect(78, -13.5, 90, -11.9)], sunk=SUNK, fine=0, dips=dips, vales=vales, trees=trees, things=things,
            bare=[ring for p in polygons(outline) for ring in rings(p)[:1]], drop=['bollard', 'bin', 'recycling', 'signal', 'lamp', 'stop'])

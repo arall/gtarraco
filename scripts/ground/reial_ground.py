@@ -21,7 +21,7 @@ from prim_sud_levels import at
 
 R = Street((-376.3, 639.3), (-276.3, 664.8))
 TOP = .14
-with open('public/city/cartagena.json') as file:
+with open('public/city/ground/cartagena.json') as file:
     previous = json.load(file)
 cartagena = unary_union([Polygon(p[0], p[1:]) for p in previous['outline']])
 built = houses()
@@ -158,7 +158,7 @@ def footprint(data):
 def extend():
     # Keep the original survey's cuts and small details intact. Read the
     # extensions on the 5 cm ortho (x=-980 through -340, z=460 and 620).
-    target = Path('public/city/reial.json')
+    target = Path('public/city/ground/reial.json')
     neighbours = {n: footprint(json.loads(target.with_name(n + '.json').read_bytes()))
                   for n in ('jaume', 'mar')}
     done = unary_union([outline, *neighbours.values()])

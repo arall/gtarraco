@@ -52,7 +52,7 @@ GARDEN = box(250, 234, 262, 254)
 DOWN = unary_union([box(249.4, 246.6, 253.4, 250.4), box(253, 246.8, 258.4, 252.6), box(255.6, 239.4, 258.9, 247.2)])
 
 paved = Polygon(site['paved']).buffer(0)
-vella = unary_union([Polygon(p[0], p[1:]).buffer(0) for p in json.load(open('public/city/rambla_vella.json'))['outline']])
+vella = unary_union([Polygon(p[0], p[1:]).buffer(0) for p in json.load(open('public/city/ground/rambla_vella.json'))['outline']])
 hotel = [Polygon(np.array(b['r'][0]).reshape(-1, 2)).buffer(0) for b in json.load(open('local/city.json'))['buildings'] if b['id'] == 'c3731202CF5533B'][0]
 terrace = Polygon(TERRACE + [(210.8, 227), (207.8, 223.8), (202, 224.2), (202, 165.6)]).buffer(0)
 ledge = Polygon(LEDGE + [(210.8, 227), (210.8, 212)]).buffer(0)

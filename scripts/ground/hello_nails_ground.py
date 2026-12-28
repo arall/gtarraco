@@ -10,7 +10,7 @@ def build():
     plan = Plan(strip)
     plan.lay('panot', strip, .012, wall)
     plan.lay('band', wall.rect(0, .9, wall.len, 1.05), .012, wall)
-    plan.write('public/city/hello_nails.json', wall, [], sunk=0)
+    plan.write('public/city/ground/hello_nails.json', wall, [], sunk=0)
 
 
 if __name__ == '__main__':

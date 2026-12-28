@@ -102,5 +102,5 @@ ends = [C.end(72, 0, -1, 0, 6),  # cartagena_ground.py continues west and south.
 assert outline.is_valid and outline.intersection(prim).area < .02
 for q in [(-367.35, 447.62), (-344.52, 453.35)]:
     assert side.contains(Point(q))
-plan.write('public/city/prim_sud.json', R, ends, beside=[prim.intersection(outline.buffer(2))],
+plan.write('public/city/ground/prim_sud.json', R, ends, beside=[prim.intersection(outline.buffer(2))],
            sunk=.12, fine=.55, grain=1, dips=dips, trees=trees, bare=bare)

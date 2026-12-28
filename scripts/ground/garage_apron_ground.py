@@ -7,7 +7,7 @@ def build():
     apron = wall.poly([(.87, -.18), (4.78, -.18), (5.58, 3.6), (1.4, 3.6)])
     plan = Plan(apron)
     plan.lay('road', apron, .01, wall)
-    plan.write('public/city/garage_apron.json', wall, [], sunk=0)
+    plan.write('public/city/ground/garage_apron.json', wall, [], sunk=0)
 
 
 if __name__ == '__main__':

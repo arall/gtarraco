@@ -8,13 +8,13 @@ import json
 from shapely.geometry import Polygon
 from shapely.ops import unary_union
 
-from ground_plan import Plan, Street, houses, polygons
+from ground_plan import Plan, Street, houses, laid_at, polygons
 
 G = Street((-212, 173.3), (-237.6, 157.7))
 
 
 def previous(name):
-    with open(f'public/city/{name}.json') as f:
+    with open(laid_at(name)) as f:
         return unary_union([Polygon(p[0], p[1:]).buffer(0) for p in json.load(f)['outline']])
 
 
@@ -46,4 +46,4 @@ assert outline.is_valid and outline.intersection(done).area < .001
 for neighbour in (unio, corsini):
     assert outline.boundary.intersection(neighbour.boundary.buffer(.002)).length > 5
 print('Area', round(outline.area, 2), 'm2')
-plan.write('public/city/governador.json', G, ends, beside=[done.intersection(outline.buffer(5))], sunk=0)
+plan.write('public/city/ground/governador.json', G, ends, beside=[done.intersection(outline.buffer(5))], sunk=0)

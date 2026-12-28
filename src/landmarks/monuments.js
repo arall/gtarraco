@@ -1,9 +1,9 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { NOISE } from '../ground.js';
-import { random } from '../buildings.js';
-import { makePlants } from '../plants.js';
-import { SHADOW } from '../sight.js';
+import { NOISE } from '../city/ground.js';
+import { random } from '../city/buildings.js';
+import { makePlants } from '../city/plants.js';
+import { SHADOW } from '../engine/sight.js';
 import { bronze, unpack } from './figure.js';
 import { SEATS } from './centenari.js';
 import { birds, ribbon, strip, WOMAN } from './verdaguer_statue.js';
@@ -25,7 +25,7 @@ export function tidySquares(city, things) {
 class Pairs {
   constructor(group) { this.group = group; this.list = []; }
   add(near, far, centre, reach = NEAR) {
-    const cast = far.clone(); cast.layers.set(SHADOW); cast.frustumCulled = false; cast.castShadow = true; cast.receiveShadow = false;   // not culled: src/sight.js leaves its layers alone
+    const cast = far.clone(); cast.layers.set(SHADOW); cast.frustumCulled = false; cast.castShadow = true; cast.receiveShadow = false;   // not culled: src/engine/sight.js leaves its layers alone
     for (const m of [near, far]) { m.castShadow = false; m.receiveShadow = true; this.group.add(m); }
     this.group.add(cast); this.list.push([near, far, centre, reach]); far.visible = false;
   }

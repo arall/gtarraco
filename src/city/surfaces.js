@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { NOISE } from './ground.js';
-import { phone, shedTexture } from './lean.js';
+import { phone, shedTexture } from '../engine/lean.js';
 
 /** Surfaces of the houses. The first four are scans; the rest is drawn by the shader. */
 export const S = { plaster: 0, stone: 1, brick: 2, wood: 3, slats: 4, plain: 5 };

@@ -1,14 +1,14 @@
 import * as THREE from 'three';
 import { addSeaWall } from './miracle.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { random } from '../buildings.js';
+import { random } from '../city/buildings.js';
 import { coverMaterial, gridMesh, loadKinds, reader } from './cover.js';
 import { bushLeaf, bushShape, raisePalms } from './palms.js';
 
 /**
  * What is seen from the railing of the Balcó: gardens and street under the rock, the slope with its parapet,
  * the footbridge, the sea road with its red walk, rocks, beach, the marina and, far off, the harbour. Plain forms, for eyes 100 m and more away.
- * Measured by scripts/landmarks/balco.py: ground, walls, palms, trees (laser); jetties, sheds (orthophoto). Guessed: boats, cranes, ships. Tracks and station: src/railway.js, station.js.
+ * Measured by scripts/landmarks/balco.py: ground, walls, palms, trees (laser); jetties, sheds (orthophoto). Guessed: boats, cranes, ships. Tracks and station: src/city/railway.js, station.js.
  */
 const base = import.meta.env.BASE_URL + 'city/', TAU = Math.PI * 2, lin = (t) => new THREE.Color().setRGB(...t.map((v) => v / 255), THREE.SRGBColorSpace).toArray();
 export async function loadSeafront() {

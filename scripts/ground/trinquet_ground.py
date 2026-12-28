@@ -12,7 +12,7 @@ from shapely.geometry import LineString, Polygon
 from shapely.ops import unary_union
 
 from circus_ground import DUG
-from ground_plan import Marks, Plan, Street, houses, polygons
+from ground_plan import Marks, Plan, Street, houses, laid_at, polygons
 
 A = Street((164.6, -63.5), (235.6, -13))
 B = Street((235.6, -13), (218, 2))
@@ -27,7 +27,7 @@ protected = unary_union([garden, *(Polygon(p).buffer(0) for p in DUG)])
 old = unary_union([Polygon(p[0], p[1:]).buffer(0)
                    for name in ('ferrers', 'font', 'nau', 'part_alta', 'rambla_vella',
                                 'enrejolat', 'balco', 'rambla_east', 'rambla')
-                   for p in json.load(open(f'public/city/{name}.json'))['outline']])
+                   for p in json.load(open(laid_at(name)))['outline']])
 built = houses().buffer(-.7, join_style='mitre')
 
 
@@ -75,5 +75,5 @@ for k in range(-2, 4):
         plan.lay('yellow', line.buffer(.055).intersection(box), 0, C)
 marks.lay(plan, C, road, ['yellow'])
 ends = [B.end(39, -1, -1, 0, 8.5), C.end(106, 0, -1, 0, 6)]
-plan.write('public/city/trinquet.json', A, ends, sunk=TOP, fine=.55,
+plan.write('public/city/ground/trinquet.json', A, ends, sunk=TOP, fine=.55,
            beside=[old.intersection(outline.buffer(3))])

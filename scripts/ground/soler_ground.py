@@ -11,7 +11,7 @@ import json
 from shapely.geometry import Polygon
 from shapely.ops import unary_union
 
-from ground_plan import Marks, Plan, Street, houses, polygons
+from ground_plan import Marks, Plan, Street, houses, laid_at, polygons
 from reding_ground import R
 
 
@@ -23,7 +23,7 @@ TOP = .12
 def build():
     adjacent = []
     for name in ('reding', 'corsini', 'unio'):
-        with open(f'public/city/{name}.json') as f:
+        with open(laid_at(name)) as f:
             adjacent.extend(Polygon(p[0], p[1:]) for p in json.load(f)['outline'])
     done = unary_union(adjacent)
     # Keep the existing fades on both mouths at Reding.
@@ -79,7 +79,7 @@ def build():
             S.end(19, 40, 1, 0, 8), L.end(30, 0, -1, 0, 7)]
     for sign in (-1, 1):
         ends.append(S.end(73, sign * 13, 0, -sign, 9))
-    plan.write('public/city/soler.json', S, ends, sunk=TOP, dips=dips,
+    plan.write('public/city/ground/soler.json', S, ends, sunk=TOP, dips=dips,
                note='Estimated kerb heights and drops, bay markings behind cars and paving size. Cervantes to Gasòmetre from ortho only; kerbs interpolated through shade.')
 
 

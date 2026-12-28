@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { random } from '../buildings.js';
+import { random } from '../city/buildings.js';
 import { Pairs, Site, bench, inside, lamps } from './balco.js';
 import { coverMaterial, gridMesh, loadKinds, reader } from './cover.js';
 import { bushLeaf, bushShape, leafy, painted, raisePalms } from './palms.js';
@@ -15,7 +15,7 @@ const S = { wall: { m: 'rubble', t: [178, 156, 130] }, coping: { m: 'ashlar', t:
   green: { m: 'stucco_rough', t: [38, 52, 26] }, wood: { m: 'wood_painted', t: [112, 66, 48] }, white: { m: 'stucco_smooth', t: [222, 218, 222] }, orange: { m: 'plain', t: [214, 104, 46] }, lilac: { m: 'plain', t: [150, 146, 196] }, yellow: { m: 'plain', t: [226, 206, 96] } };
 const A = [247.3, 142.1], D = [-0.156567, 0.987667], st = (s, t) => [A[0] + s * D[0] - t * D[1], A[1] + s * D[1] + t * D[0]];
 const LAMPS = [[243.9, 149], [242.5, 157.8], [241.3, 167], [240.1, 174.2], [238.9, 183], [237.4, 192.6], [236, 199.8], [234.7, 209], [233.1, 217.9], [250.9, 149.6], [249.7, 158.2], [248.7, 167.7], [247.9, 175.1], [247, 183.9], [245.8, 193.4], [244.8, 201.5], [243.9, 209.8], [242.6, 218], [224.4, 246.6], [230, 249.4], [223.9, 257], [212.6, 257.8], [228.6, 261.2]];
-/** Bins and taps for src/furniture.js: those by the steps from the panoramas, those on the walk beside a lamp as the photographs show. */
+/** Bins and taps for src/city/furniture.js: those by the steps from the panoramas, those on the walk beside a lamp as the photographs show. */
 const THINGS = [['litter', 250.1, 139.2, 0.16], ['litter', 244.5, 138.4, 0.16], ['litter', 211.6, 258.6, 1], ['litter', 223.4, 255.9, 1], ['litter', 237.9, 192.0, 1.4], ['litter', 247.4, 174.5, 1.4], ['tap', 240, 244.4, 1.88], ['tap', 224.2, 267.1, 0.5], ['lamp', 231.9, 151.8, -1.4], ['lamp', 231.4, 160.3, -1.4]];
 const TREES = [['carob', 227.6, 163.4, 7.6, 6.2, 0.2], ['olive', 221.7, 146, 4.4, 3.4, 0.15]];
 

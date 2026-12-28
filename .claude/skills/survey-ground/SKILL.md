@@ -5,18 +5,18 @@ description: Surveys and builds the real ground of a street or square of the Tar
 
 # Survey the ground of a street
 
-The result is `scripts/ground/<street>_ground.py`, which holds the survey as numbers, and the `public/city/<street>.json` it writes.
+The result is `scripts/ground/<street>_ground.py`, which holds the survey as numbers, and the `public/city/ground/<street>.json` it writes.
 Read `docs/ground.md` first: "Files", "True levels of streets", "The data", "Heights" and "Another street" completely, and the parts on the streets that touch yours.
 
 ## Steps
-1. **Claim.** Look at `mapa.html`, `src/pavings.json` and the open issues: is the street free, and which neighbours are surveyed already?
+1. **Claim.** Look at `mapa.html`, `src/city/pavings.json` and the open issues: is the street free, and which neighbours are surveyed already?
 2. **Read.** Add the axis to `scripts/panos/ground_views.py` and make the top views (`mosaic`, `ortho`). Terms and downloads: `docs/data.md`; ask the person before the first download.
    Note widths, kerbs, materials with the size of their pieces, crossings, markings and tree pits, each in `s` and `t`.
 3. **Levels.** Compare the street with its true level before you draw. Correct the terrain only through `scripts/ground/street_levels.py`; never touch `public/city/ground_houses.bin`, the houses stand on it.
 4. **Write the script** on `scripts/ground/ground_plan.py`, with the script of a surveyed street of the same kind as example. Its head says what was measured and what was guessed.
    Where a neighbour is surveyed there is no `end` on either side, and it goes into `beside`.
 5. **Run it** until it says `missing 0.0`. Scripts of neighbours that must run first are named in `docs/ground.md`.
-6. **Register** the name in `src/pavings.json`: the game, the parking and the map read that list.
+6. **Register** the name in `src/city/pavings.json`: the game, the parking and the map read that list.
 7. **Look.** Draw the areas over the plan of the houses. Then take `view:` and `air:` pictures with `scripts/houses/shots.mjs`: along the street, at every seam with a neighbour, and at the doors.
    Look for strips of old ground, lanes that end too early, pavement through doors, and wrong scale or direction of the pattern. Correct and look again.
 8. **Finish the numbers.** `python3 scripts/houses/street_map.py` must count the street; `npm run build` must pass.

@@ -1,7 +1,7 @@
 """The ground of the Rambla Vella, from the Imperial Tarraco to the round place by the Passeig de Sant Antoni, with the mouths of its side streets.
 
 Metres on the axes VELLA, VELLA_MID, VELLA_LOW, VELLA_END, ASSALT_N, FRANCESC, RERA, AGUSTI, PORTALET, MARAGALL, GIRONA, CLARA and OLEGUER of
-ground_views.py, read off its top views (docs/ground.md). Writes public/city/rambla_vella.json; run font_ground.py first, whose streets it goes on from.
+ground_views.py, read off its top views (docs/ground.md). Writes public/city/ground/rambla_vella.json; run font_ground.py first, whose streets it goes on from.
 Measured (0.1 to 0.2 m): kerbs, bands, crossings, markings, covers. Guessed: what parked cars and containers hid (kerbs run on straight there), Sant Agusti and the lane of Comte de Rius beyond 12 m, seen aslant from the Rambla only.
 """
 import json
@@ -11,7 +11,7 @@ import numpy as np
 from shapely.geometry import LineString, Point, Polygon
 from shapely.ops import nearest_points, unary_union
 
-from ground_plan import Marks, Plan, Street, houses, smooth
+from ground_plan import Marks, Plan, Street, houses, laid_at, smooth
 
 WEST, MID, LOW, END = Street((-138, -124), (-60, -72.5)), Street((-60, -72.5), (91, 26)), Street((91, 26), (212, 107.5)), Street((212, 107.5), (262, 134))
 ASSALT, FRANCESC, RERA, RIUS = Street((-128, -113), (-172.5, -54.2)), Street((-61.2, -64.8), (-87.4, -22.5)), Street((-60.6, -86.8), (-50.6, -104.5)), Street((-5.1, -34.9), (-30, 5.7))
@@ -23,7 +23,7 @@ on = lambda street, *p: [street.at(*q) for q in p]
 soft = lambda pts: smooth(pts, 2)
 
 # ---------------------------------------------------------------- the open space between the houses
-done = unary_union([Polygon(p[0], p[1:]).buffer(0) for n in ('font', 'balco', 'yards', 'rambla_east') for p in json.load(open(f'public/city/{n}.json'))['outline']])
+done = unary_union([Polygon(p[0], p[1:]).buffer(0) for n in ('font', 'balco', 'yards', 'rambla_east') for p in json.load(open(laid_at(n)))['outline']])
 main = unary_union([WEST.rect(-4, -19, 40, 9.4), WEST.rect(-4, 5, 18, 17), WEST.rect(36, -13, 97, 11), MID.rect(-3, -14, 183, 13), LOW.rect(-3, -9.25, 150, 13), LOW.rect(96, -11.6, 108.2, -9), END.rect(-1, -9.3, 12, 13.4), END.rect(8, -26, 59, 14)])
 lawn = Polygon([*L((108.4, -9.25), (150, -9.25)), *E((4, -9.8), (8, -9.2), (13, -10.5), (16.5, -12.9), (19, -16), (20.5, -19), (21, -30), (-10, -34)), LOW.at(108.4, -40)])
 reach = unary_union([main, ASSALT.rect(2, -8, 66, 9), ASSALT.rect(12, 5, 36, 14), FRANCESC.rect(-4, -10, 48, 10), RERA.rect(-6, -6, 20, 6), RIUS.rect(3, -5, 24, 6), AGUSTI.rect(5, -6, 30, 7), PORTALET.rect(3, -8, 24, 8), MARAGALL.rect(3, -8, 32, 9), GIRONA.rect(3, -7, 48, 7),
@@ -281,4 +281,4 @@ for kind, x, z, turn in json.load(open('public/city/furniture.json')):
             p = nearest_points(bank, p)[0]
         things.append([kind, round(p.x, 2), round(p.y, 2), turn])
 SOUTH = unary_union([s.rect(a, -9, a + 2, 9) for s, a in ((ASSALT, 65.9), (FRANCESC, 47.9), (RIUS, 23.9), (GIRONA, 47.9), (AGUSTI, 29.9), (MARAGALL, 31.9))])
-plan.write('public/city/rambla_vella.json', MID, ends, beside=[SOUTH, done.intersection(unary_union([PORTALET.rect(10, -9, 30, 9), FRUCTUOS.rect(28, -5, 36, 5)]))], sunk=.13, fine=0, dips=dips, trees=trees, things=things, drop=['bollard', 'bin', 'recycling', 'signal', 'lamp', 'stop'])
+plan.write('public/city/ground/rambla_vella.json', MID, ends, beside=[SOUTH, done.intersection(unary_union([PORTALET.rect(10, -9, 30, 9), FRUCTUOS.rect(28, -5, 36, 5)]))], sunk=.13, fine=0, dips=dips, trees=trees, things=things, drop=['bollard', 'bin', 'recycling', 'signal', 'lamp', 'stop'])

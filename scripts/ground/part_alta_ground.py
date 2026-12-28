@@ -1,6 +1,6 @@
 """The ground of the upper town round the block of Carrer Major, as read off the top views of ground_views.py (docs/ground.md).
 
-Metres on the axes MAJOR, MERCERIA, CALDERERS and CUIRATERIES of ground_views.py. Writes public/city/part_alta.json.
+Metres on the axes MAJOR, MERCERIA, CALDERERS and CUIRATERIES of ground_views.py. Writes public/city/ground/part_alta.json.
 Also BAIXADA, MAJOR_LOW, MISERICORDIA, SEU, COQUES, IGLESIAS, MERCERIA_EAST and MERCERIA_END. The great steps of the cathedral are not
 here: their edges stand in local/landmarks/cathedral/ground_edge.md.
 Seen in the panoramas: Major, Merceria, Calderers, the crossings, the plaza's south half. Guessed: the middle of Cuirateries
@@ -304,5 +304,5 @@ vales = [vale(MID, (2.4, 0), (50.4, 0), 2.2, 2.2, .06, .2), vale(MID, (-5.4, 0),
 TABLES = [(13.6, -18.4), (15.4, -17.8), (17.4, -16.9), (19.2, -16.2), (12.9, -16), (15, -15.2), (17.2, -14.6), (11.9, -13.8), (14.3, -13), (16.6, -12.3), (11.6, -11.5), (13.9, -11), (11.2, -9.3)]
 post = lambda street, s, t: ['bollard', *street.at(s, t), 0]
 # Cavallers and Nau go on without a seam: scripts/ground/nau_ground.py
-plan.write('public/city/part_alta.json', MAJOR, ends, beside=[MISERICORDIA.rect(4, -6, 8.1, 6), MISERICORDIA.rect(45.9, 0, 50, 10)], sunk=TOP, fine=.55, vales=vales, trees=[], drop=['bollard', 'table'],
+plan.write('public/city/ground/part_alta.json', MAJOR, ends, beside=[MISERICORDIA.rect(4, -6, 8.1, 6), MISERICORDIA.rect(45.9, 0, 50, 10)], sunk=TOP, fine=.55, vales=vales, trees=[], drop=['bollard', 'table'],
            things=[*[['table', *FORUM.at(s, t), s * 1.3] for s, t in TABLES], post(CUIRATERIES, 2.5, -1.25), post(CUIRATERIES, 2.5, .15), post(CUIRATERIES, -3.2, .1), post(MERCERIA, 38.6, 3.05), post(MERCERIA, 38.6, -.95)])

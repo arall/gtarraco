@@ -1,7 +1,7 @@
 # Brief for an agent that builds landmarks
 
 A three.js model of the real Tarragona, ridden through by bike. Landmarks are what people know best: they must be
-recognised at once and hold up close by. Read `AGENTS.md`, `docs/data.md`, and see how `src/stands.js` and `src/seu.js` are made.
+recognised at once and hold up close by. Read `AGENTS.md`, `docs/data.md`, and see how `src/city/stands.js` and `src/city/seu.js` are made.
 
 **Sources.** ICGC panoramas (`local/full`, more through `plates.fetch`; `scripts/panos/views.py` has positions and `TURN`), the orthophoto
 (`scripts/panos/ground_views.py`: `ortho`), the height grid (`data/mdsn_e025.bin`, metres over ground, 1 m cells), OpenStreetMap (`data/map*.osm`).
@@ -27,8 +27,8 @@ Look at one alone: `node local/landmarks/statue_shot.mjs` (see its head).
 **Check.** Keep side-by-side comparisons private in `local/landmarks/<name>/`. Match each photo's camera position, height,
 direction and field of view. Check every listed feature, correct mismatches and inspect fresh views after each change.
 Ride the perimeter to verify that collision blocks walls and leaves paths clear. Check the silhouette across LOD transitions:
-about 150,000 triangles nearby, a light version from afar (`src/sight.js` hides what houses cover); frame rate as before.
-`npm run build` must pass. Others work at the same time: small additions only in shared files (`src/main.js`, `src/landmarks.js`),
+about 150,000 triangles nearby, a light version from afar (`src/engine/sight.js` hides what houses cover); frame rate as before.
+`npm run build` must pass. Others work at the same time: small additions only in shared files (`src/main.js`, `src/landmarks/index.js`),
 read again right before saving. One browser at a time on this Mac. No commit, no server start or stop, delete nothing that is not yours.
 
 **Approval.** A reviewer who did not build the model must check the original photos, feature list and comparisons independently.

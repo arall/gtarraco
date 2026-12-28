@@ -24,7 +24,7 @@ TOP = .12
 
 def existing():
     # Also check surveys whose registration is pending.
-    for path in sorted(CITY.glob('*.json')):
+    for path in sorted(CITY.rglob('*.json'), key=lambda p: p.stem):
         if path.stem == 'beethoven':
             continue
         data = json.loads(path.read_text(encoding='utf8'))
@@ -125,6 +125,6 @@ assert max(errors) < .02
 axis = LineString([mouth.at(16.1, 0), A.at(0, 0), A.at(260, 0), B.at(0, 0), B.at(105.9, 0)])
 assert road.union(old).buffer(.005).contains(axis)
 print('checked', len(surveys), 'surveys;', round(outline.area, 1), 'm2;', round(axis.difference(old).length, 1), 'm')
-plan.write('public/city/beethoven.json', A, ends, beside=[old.intersection(outline.buffer(2))],
+plan.write('public/city/ground/beethoven.json', A, ends, beside=[old.intersection(outline.buffer(2))],
            sunk=0, grain=1, fine=.55, dips=dips,
            note='ICGC orthophoto and car panoramas. Estimated kerb heights, tile units, parking paint and shaded Vivaldi kerbs.')

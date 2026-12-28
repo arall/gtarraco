@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { NOISE } from '../ground.js';
+import { NOISE } from '../city/ground.js';
 
 /**
  * Figures for statues. A figure is a list of soft volumes (limbs, ellipsoids, folds) that melt into each other like clay;

@@ -1,9 +1,9 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { Front, Yard } from '../fronts/core.js';
-import { random } from '../buildings.js';
-import { makePlants } from '../plants.js';
-import { SHADOW } from '../sight.js';
+import { random } from '../city/buildings.js';
+import { makePlants } from '../city/plants.js';
+import { SHADOW } from '../engine/sight.js';
 import { bronze, unpack } from './figure.js';
 import { coverMaterial, gridMesh, loadKinds, reader } from './cover.js';
 import { bushLeaf, bushShape, leafy, painted, raisePalms } from './palms.js';

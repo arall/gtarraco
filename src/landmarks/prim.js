@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { Letters, skin } from '../fronts/core.js';
-import { makePlants } from '../plants.js';
+import { makePlants } from '../city/plants.js';
 import { Pairs } from './balco.js';
 import { Site } from './circus_head.js';
 import { KINDS, coverMaterial, gridMesh, reader } from './cover.js';

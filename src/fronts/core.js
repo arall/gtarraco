@@ -372,7 +372,7 @@ export class Letters {
     this.data = new Uint8Array(size * size * pages);
     this.map = Object.assign(new THREE.DataArrayTexture(this.data, size, size, pages), { format: THREE.RedFormat, minFilter: THREE.LinearMipmapLinearFilter, magFilter: THREE.LinearFilter, generateMipmaps: true, anisotropy: 8, unpackAlignment: 1 });
     this.map.needsUpdate = true;
-    // no depth: the clear part of a sheet would count as a surface where src/finish.js looks for corners, and stand round the words as a pale square
+    // no depth: the clear part of a sheet would count as a surface where src/engine/finish.js looks for corners, and stand round the words as a pale square
     this.material = new THREE.MeshLambertMaterial({ vertexColors: true, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
     this.material.onBeforeCompile = (s) => {
       s.uniforms.pages = { value: this.map };

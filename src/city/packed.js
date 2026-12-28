@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { assemble, faces } from './fronts/core.js';
+import { assemble, faces } from '../fronts/core.js';
 
 /** For workers: measures what a yard has packed, so that nobody has to go through its points again. */
 export function measure(packed) {

@@ -1,7 +1,7 @@
 """The ground of Placa de la Font and the streets round it, as read off the top views of ground_views.py (docs/ground.md).
 
 Metres on the axes FONT, SANT_DOMENEC, SALINES, ARCS, PALMA, SANT_FRUCTUOS, FONT_FOOT, CUIRATERIES_W and TRINQUET of ground_views.py.
-Writes public/city/font.json. What stands on it is in src/landmarks/font.js; the ways down to the car park are holes in the outline.
+Writes public/city/ground/font.json. What stands on it is in src/landmarks/font.js; the ways down to the car park are holes in the outline.
 Seen from above: the square down to s 45, its foot from s 128, the mouth of Palma, all the streets. Between them the car did not drive: courses,
 gutters and tree pits go on as at both ends (their places from the orthophoto and the plan of trees). Guessed: the alley beside the town hall.
 """
@@ -163,6 +163,6 @@ things = []
 for s, t in ((36.2, -11.9), (33.6, -11.4), (41.2, -11.3), (75, -7), (77, -7), (80.4, -7), (82.4, -7), (86, -7), (88, -7), (53.2, 6), (55, 9.6), (59, 6.2), (61, 9.4), (64.6, 5.4), (65.6, 9.6), (81.2, 7), (83, 10.4), (86.6, 7), (88.6, 10.6), (97.2, 7), (99.2, 10.5), (102.8, 7), (104.8, 10.5), (108.4, 7), (110, 10.3), (113, 7), (115, 10.4),
              (120.5, -5.4), (125.5, -4.6), (128.5, -4.6), (123.5, 6), (126, 6)):
     things.append([*put('table', s, t, s * 1.7), 0])      # the last: no parasol, an awning stands over it
-plan.write('public/city/font.json', FONT, ends, beside=[*holes, FOOT.rect(83.9, -9, 87, 7), FRUCTUOS.rect(32.9, -4, 36, 4)],     # Rambla Vella goes on without a seam
+plan.write('public/city/ground/font.json', FONT, ends, beside=[*holes, FOOT.rect(83.9, -9, 87, 7), FRUCTUOS.rect(32.9, -4, 36, 4)],     # Rambla Vella goes on without a seam
            sunk=TOP, fine=0, vales=[], trees=trees,
            drop=['bench', 'bin', 'bollard', 'table', 'lamp', 'tap', 'recycling'], things=things)

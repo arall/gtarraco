@@ -1,6 +1,7 @@
-"""What the surveys of the ground share: streets with an axis, layers of paving that cut each other, and the file for src/paving.js."""
+"""What the surveys of the ground share: streets with an axis, layers of paving that cut each other, and the file for src/city/paving.js."""
 import json
 import math
+import os
 
 import numpy as np
 from shapely import affinity, set_precision
@@ -34,6 +35,11 @@ class Street:
     def end(self, s, t, ds, dt, half):
         """An end of the survey: the way in, and how far it reaches to both sides."""
         return [*self.at(s, t), *(self.d * ds + self.n * dt), half]
+
+def laid_at(name):
+    """The file of a survey; those of the landmarks lie beside the rest of what these need."""
+    path = f'public/city/ground/{name}.json'
+    return path if os.path.exists(path) else f'public/city/{name}.json'
 
 def houses(path='local/city.json'):
     city = json.load(open(path))
@@ -142,7 +148,7 @@ class Marks:
             plan.lay(c, shape.difference(over), 0, street)
             over = over.union(shape)
 
-# Seen from afar: small things are left out, and paint and squares lie on an uncut ground instead of being let into it (src/paving.js).
+# Seen from afar: small things are left out, and paint and squares lie on an uncut ground instead of being let into it (src/city/paving.js).
 SMALL = {'cover', 'lid', 'hatch', 'sheet', 'pit', 'patch', 'row', 'pale', 'earth', 'gutter', 'mortar', 'grid', 'drain'}
 OVER = {'white', 'yellow', 'blue', 'cobble', 'setts'}
 

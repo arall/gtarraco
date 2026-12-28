@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { makePlants } from './plants.js';
+import { makePlants } from '../city/plants.js';
 
 // Church yard beside the hotel. Surveyed endpoints; pier spacing, hedge
 // depth and gate width estimated from the street and cadastral photographs.

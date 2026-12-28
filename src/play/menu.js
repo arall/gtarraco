@@ -1,4 +1,4 @@
-import { NAMES, choose as speak, language, onLanguage, t } from '../i18n.js';
+import { NAMES, choose as speak, language, onLanguage, t } from '../ui/i18n.js';
 import { CHOICES, choose, options } from './options.js';
 import { SLOTS } from './state.js';
 

@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { NOISE } from '../ground.js';
+import { NOISE } from '../city/ground.js';
 import { SIZE } from './timetable.js';
 
 /**

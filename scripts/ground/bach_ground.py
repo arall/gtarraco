@@ -52,7 +52,7 @@ def strip(i, j):
 
 city = Path('public/city')
 others = {}
-for file in sorted(city.glob('*.json')):
+for file in sorted(city.rglob('*.json'), key=lambda p: p.stem):
     if file.stem == 'bach':
         continue
     with file.open('rb') as src:
@@ -119,6 +119,6 @@ for offset in np.arange(3.8, 7.1, .6):
     dips.append([*f.at(-offset, 0), *-f.d, 6, 7, 0])
 vales = [[*f.at(-4.2, -9), *f.at(-4.2, 9), 10, 10, .12, .05]]
 beside = old.union(others.get('beethoven', Polygon())).intersection(outline.buffer(3))
-plan.write(city / 'bach.json', frame(0), ends, beside=[beside],
+plan.write(city / 'ground/bach.json', frame(0), ends, beside=[beside],
            sunk=0, dips=dips, vales=vales, fine=.5,
            note='Kerb heights, tile units, grade into Torroja and parking stripes under cars estimated.')

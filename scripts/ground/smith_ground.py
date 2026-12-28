@@ -55,7 +55,7 @@ built = houses()
 free = max(polygons(reach.difference(built)), key=lambda p: p.area)
 outline = set_precision(free.buffer(.7, join_style='mitre').intersection(reach), .001)
 assert outline.is_valid
-with open('public/city/reial.json') as file:
+with open('public/city/ground/reial.json') as file:
     reial = unary_union([Polygon(p[0], p[1:]) for p in json.load(file)['outline']])
 assert outline.disjoint(reial)
 plan = Plan(outline)
@@ -153,5 +153,5 @@ plan.iron('cover', A, [(38, 5.69, .48), (163, -2.54, .56), (383.56, -3.59, .42)]
 verify()
 # Smith owns the crossing. Use the continuing street width before Martell is built.
 beside = martell.rect(390, -10, 445, 10).difference(built.buffer(-.7, join_style='mitre'))
-plan.write('public/city/smith.json', A, ends, beside=[beside], sunk=.12, fine=.55, grain=1, dips=dips,
+plan.write('public/city/ground/smith.json', A, ends, beside=[beside], sunk=.12, fine=.55, grain=1, dips=dips,
            note='Estimated kerb return and pavement width in shade at Nou de Sant Pau.')

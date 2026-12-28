@@ -1,23 +1,23 @@
 import * as THREE from 'three';
-import { Ground, makeFar, makeKerbs, makeLines, makeSea, makeSky, makeTerrain } from './ground.js';
-import { makeBuildings, makeWalls } from './buildings.js';
-import { claustreWall } from './claustreWall.js';
-import { latticeGate } from './latticeGate.js';
-import { ruinFence } from './ruinFence.js';
-import { schoolLotFence } from './schoolLotFence.js';
-import { stoneEnclosure } from './stoneEnclosure.js';
-import { residenceRear } from './residenceRear.js';
-import { loadFacades } from './facades.js';
-import { Relief } from './relief.js';
-import { calmScans, fetchScans, houseMaterial, scansReady, stack } from './surfaces.js';
-import { makeFurniture } from './furniture.js';
-import { Finisher } from './finish.js';
-import { makeTrees } from './trees.js';
-import { makePaving } from './paving.js';
+import { Ground, makeFar, makeKerbs, makeLines, makeSea, makeSky, makeTerrain } from './city/ground.js';
+import { makeBuildings, makeWalls } from './city/buildings.js';
+import { claustreWall } from './yards/claustre_wall.js';
+import { latticeGate } from './yards/lattice_gate.js';
+import { ruinFence } from './yards/ruin_fence.js';
+import { schoolLotFence } from './yards/school_lot_fence.js';
+import { stoneEnclosure } from './yards/stone_enclosure.js';
+import { residenceRear } from './yards/residence_rear.js';
+import { loadFacades } from './city/facades.js';
+import { Relief } from './city/relief.js';
+import { calmScans, fetchScans, houseMaterial, scansReady, stack } from './city/surfaces.js';
+import { makeFurniture } from './city/furniture.js';
+import { Finisher } from './engine/finish.js';
+import { makeTrees } from './city/trees.js';
+import { makePaving } from './city/paving.js';
 import { marketCut, marketRamp } from './landmarks/market_ramp.js';
-import pavingNames from './pavings.json';
+import pavingNames from './city/pavings.json';
 import { makeMonuments, tidySquares } from './landmarks/monuments.js';
-import { makeLandmarks } from './landmarks.js';
+import { makeLandmarks } from './landmarks/index.js';
 import { beginCathedral, levelSteps, makeCathedral } from './landmarks/cathedral.js';
 import { makeFont } from './landmarks/font.js';
 import { makeCoques } from './landmarks/coques.js';
@@ -26,25 +26,25 @@ import { makeUnio } from './landmarks/unio.js';
 import { loadPrim, makePrim, preparePrim } from './landmarks/prim.js';
 import { makeSantJoan } from './landmarks/sant_joan.js';
 import { circusHead, clearCircus, digCircus } from './landmarks/circus_head.js';
-import { CATHEDRAL, porches } from './seu.js';
+import { CATHEDRAL, porches } from './city/seu.js';
 import { loadAmphitheatre, makeAmphitheatre, own, prepare } from './landmarks/amphitheatre.js';
 import { createMaterials } from './fronts/materials.js';
 import { porchFloors } from './fronts/floors.js';
 import { loadBalco, makeBalco, ownThings, prepareBalco } from './landmarks/balco.js';
 import { loadFerrers, makeFerrers, prepareFerrers } from './landmarks/ferrers.js';
 import { loadPalmeres, makePalmeres, palmeresThings, preparePalmeres } from './landmarks/palmeres.js';
-import { Blocks } from './blocks.js';
-import { loadRailway, makeRailway, prepareRailway } from './railway.js';
-import { Bike } from './bike.js';
+import { Blocks } from './engine/blocks.js';
+import { loadRailway, makeRailway, prepareRailway } from './city/railway.js';
+import { Bike } from './street/bike.js';
 import { setupAudio } from './audio/index.js';
-import { onLanguage, t as words } from './i18n.js';
-import { failed, loaded, loading } from './progress.js';
-import { note, streetView } from './review.js';
-import { ALL, Sight } from './sight.js';
-import { zoneOf } from './zone.js';
-import { Shade } from './shade.js';
-import { compileAhead } from './shaders.js';
-import { phone, shed } from './lean.js';
+import { onLanguage, t as words } from './ui/i18n.js';
+import { failed, loaded, loading } from './ui/progress.js';
+import { note, streetView } from './ui/review.js';
+import { ALL, Sight } from './engine/sight.js';
+import { zoneOf } from './engine/zone.js';
+import { Shade } from './engine/shade.js';
+import { compileAhead } from './engine/shaders.js';
+import { phone, shed } from './engine/lean.js';
 import { loadCars } from './street/cars.js';
 import { Crowd, loadWalks } from './street/crowd.js';
 import { Traffic, loadRoads } from './street/traffic.js';
@@ -126,13 +126,13 @@ const [city, heights, houseHeights, farHeights, mask, orto, farPhoto, street, st
   texture(base + 'ground.webp', limit), texture(base + 'orto.jpg', limit), texture(base + 'far.jpg', limit),
   file('street.json', 'json'), file('step.webp', 'blob').then((b) => createImageBitmap(b, { colorSpaceConversion: 'none' })), stack(SOIL, 'c'), stack(SOIL, 'n'), file('furniture.json', 'json'), file('no_trees.json', 'json'), texture(base + 'yards_ground.webp', limit),
   facades, loadAmphitheatre(base), file('circus.json', 'json'), loadBalco(), loadPalmeres(), loadFerrers(), loadPrim(),
-  Promise.all(pavingNames.map(n => file(`${n}.json`, 'json'))),
+  Promise.all(pavingNames.map(n => file(`ground/${n}.json`, 'json'))),
   location.search.includes('nowalls') ? [] : import('./landmarks/walls.js').then(async m => [m, await m.loadWalls()]).catch(e => (console.error('no Roman walls', e), [])),
   // Start the large static downloads before geometry construction occupies the main thread.
   file('cathedral.bin','arrayBuffer'), file('monuments.bin','arrayBuffer'), mapOnly ? null : loadPeople(false), mapOnly ? null : loadWalks(), mapOnly ? null : loadRoads(), loadSignals(), loadRailway(), loadTimes(),
 ]).catch((e) => { failed('failed'); throw e; });
 fetchScans();
-// ?at= builds only what is near one spot: src/zone.js
+// ?at= builds only what is near one spot: src/engine/zone.js
 const zone = zoneOf(city, PLACES), START = zone?.place ?? lastPlace() ?? PLACES[1];
 if (zone) for (const b of city.buildings) { const [xs, zs] = [0, 1].map((k) => b.r[0].filter((_, i) => i % 2 === k)); if (!zone.meets(Math.min(...xs), Math.max(...xs), Math.min(...zs), Math.max(...zs))) b.gone = 1; }
 /** A landmark that fills the box x0, x1, z0, z1; an empty group when it is out of the zone. */
@@ -621,7 +621,7 @@ function film(dt) {
 }
 
 // ---------------------------------------------------------------- screen
-import { atlas } from './atlas.js';
+import { atlas } from './ui/atlas.js';
 const clock = { get minute() { return timetable.minute(trains?.time ?? previewTime); }, set minute(m) { if (trains) trains.time = Math.max(0, Math.min(timetable.day, timetable.second(m))); } };
 const play = await setupPlay({ renderer, scene, city, ground, blocks, me, keys, clock, settle, reach, zone, traffic, crowd, cars, garage, street: () => $('#street').textContent, map: () => $('#map').click() });
 const dash = document.createElement('div'); dash.id = 'dash'; dash.className = 'pill'; dash.hidden = true; dash.innerHTML = '<span></span><b></b><div class="gauge"><i></i></div>'; document.body.append(dash);
@@ -779,11 +779,11 @@ function frame(dt) {
   hud();
 }
 
-/** What the ride costs, and to whom: src/debug.js, fetched when first asked for. */
+/** What the ride costs, and to whom: src/engine/debug.js, fetched when first asked for. */
 let debug = null, debugAsked = null;
 function debugging(act) {
   const landmarks = [citySites, scene.getObjectByName('porch'), amphitheatre, circus, cathedral, balco, palmeres, ferrers, oldWalls, font, august, unio, prim, santJoan, ramp, monuments], updates = (kind, ...list) => list.map((o) => [o?.userData, 'update', kind]);
-  debugAsked ??= import('./debug.js').then(({ Debug }) => {
+  debugAsked ??= import('./engine/debug.js').then(({ Debug }) => {
     debug = new Debug({ renderer, scene, camera, light, relief, finisher, sight, shade, me,
       roots: [[buildings, 'houses'], [yardWalls, 'houses'], [photos?.group, 'houses'], [relief?.group, 'fronts'], ...landmarks.map((o) => [o, 'landmarks']), [trees, 'trees'], [furniture, 'furniture'], [signals.group, 'furniture'],
         [crowd?.group, 'people'], [cars?.group, 'cars'], [traffic?.group, 'cars'], [trains?.group, 'rail'], [railway, 'rail'], [station, 'rail'], [mine, 'player']],

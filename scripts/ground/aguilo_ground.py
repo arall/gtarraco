@@ -8,7 +8,7 @@ import numpy as np
 from shapely.geometry import LineString, Polygon
 from shapely.ops import unary_union
 
-from ground_plan import Marks, Plan, Street, houses, polygons
+from ground_plan import Marks, Plan, Street, houses, laid_at, polygons
 
 axis = LineString([(905.2, 23.1), (886.6, 28.1), (839.4, 23.5), (809.8, 21.3),
                    (728.6, 17.4), (696.2, 10.8), (667.9, 7.4), (653.6, 7.4),
@@ -55,7 +55,7 @@ def strip(extra):
 
 
 old = unary_union([Polygon(p[0], p[1:]).buffer(0) for name in ('augusta', 'casanova', 'torroja')
-                   for p in json.load(open(f'public/city/{name}.json'))['outline']])
+                   for p in json.load(open(laid_at(name)))['outline']])
 built = houses()
 outline = max(polygons(strip(1.75).difference(built.buffer(-.55)).difference(old.buffer(.015))), key=lambda p: p.area)
 assert outline.is_valid and outline.disjoint(old) and outline.buffer(.01).covers(axis)
@@ -85,5 +85,5 @@ m = Marks()
 m.add('white', Polygon([(-1.7, -2.4), (-1.7, -.9), (1.7, -1.65)]).boundary.buffer(.08))
 m.lay(plan, frame(187), road, ['white'])
 ends = [frame(0).end(0, 0, 1, 0, 8), frame(L).end(0, 0, -1, 0, 7)]
-plan.write('public/city/aguilo.json', frame(0), ends, sunk=TOP, dips=dips,
+plan.write('public/city/ground/aguilo.json', frame(0), ends, sunk=TOP, dips=dips,
            note='Kerb heights, tile units and parking edges hidden by vehicles or shade estimated.')

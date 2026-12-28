@@ -14,7 +14,7 @@ from shapely import set_precision
 from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import unary_union
 
-from ground_plan import Marks, Plan, Street, houses, polygons
+from ground_plan import Marks, Plan, Street, houses, laid_at, polygons
 from prim_sud_levels import at
 
 S = Street((-1240, 749), (-1009, 640))
@@ -51,7 +51,7 @@ free = unary_union([p for p in polygons(reach.difference(built)) if p.area > 100
 outline = set_precision(free.buffer(.55, join_style='mitre').intersection(reach), .001)
 assert outline.is_valid and outline.bounds[0] >= -1249
 for name in ('moll', 'martell'):
-    with open(f'public/city/{name}.json') as file:
+    with open(laid_at(name)) as file:
         others = json.load(file)['outline']
     assert all(outline.disjoint(Polygon(p[0], p[1:])) for p in others)
 
@@ -118,4 +118,4 @@ for st, t, lo, hi in [(S, -.45, 9, 245), (S, 17, 4, 245), (andreu, 0, -38, 16)]:
     levels = [at(grid, *p)/100 for p in run]
     print('levels', round(min(levels), 2), round(max(levels), 2))
 print('bounds', outline.bounds, 'm2', round(outline.area, 1), 'ends', len(ends))
-plan.write('public/city/serrallo.json', S, ends, sunk=TOP, grain=1, fine=.55, dips=dips)
+plan.write('public/city/ground/serrallo.json', S, ends, sunk=TOP, grain=1, fine=.55, dips=dips)

@@ -336,7 +336,7 @@ for k, (i, t, o, holes) in enumerate(found):
         'f': flags, 'r': [[round(c, 2) for p in ring for c in p] for ring in [o] + holes]})
 
 for b in buildings:
-    if b['id'] == '177663381':  # the kiosk "roslena" is built in src/stands.js
+    if b['id'] == '177663381':  # the kiosk "roslena" is built in src/city/stands.js
         b['gone'] = 1
 
 # ---------------------------------------------------------------- walls, rails, trees

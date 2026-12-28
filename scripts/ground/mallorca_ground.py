@@ -16,7 +16,7 @@ TOP = .12
 
 
 def build():
-    with open('public/city/martell.json') as f:
+    with open('public/city/ground/martell.json') as f:
         martell = unary_union([Polygon(p[0], p[1:]).buffer(0) for p in json.load(f)['outline']])
     # Walk limits and road edges, including the widening beside the arena.
     sections = [(0, -9, -5, 6, 9), (17, -9, -4.7, 6.1, 8),
@@ -65,7 +65,7 @@ def build():
     joins = [p.boundary.intersection(martell.boundary.buffer(.002)).length for p in polygons(outline)]
     assert len(joins) == 2 and min(joins) > 10
     print('Area', round(outline.area, 2), 'joins', [round(v, 2) for v in joins])
-    plan.write('public/city/mallorca.json', M, ends, beside=[martell.intersection(outline.buffer(5))],
+    plan.write('public/city/ground/mallorca.json', M, ends, beside=[martell.intersection(outline.buffer(5))],
                sunk=TOP, dips=dips, note='ICGC ortho. Estimated kerbs beneath cars, tile type, heights and zebra extent in shade.')
 
 

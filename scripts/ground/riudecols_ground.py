@@ -10,11 +10,11 @@ import json
 from shapely.geometry import LineString, Polygon
 from shapely.ops import unary_union
 
-from ground_plan import Plan, Street
+from ground_plan import Plan, Street, laid_at
 
 
 def neighbour(name):
-    with open(f'public/city/{name}.json') as f:
+    with open(laid_at(name)) as f:
         rings = json.load(f)['outline']
     return unary_union([Polygon(r[0], r[1:]) for r in rings])
 
@@ -39,5 +39,5 @@ plan.lay('slate', outline, 0, lane)
 plan.lay('slate', lane.rect(-8, -8, 1.8, 8), 0, abat)
 ends = [south.end(6, 0, -1, 0, 2.4), west.end(5, 0, -1, 0, 2.5)]
 # Keep the terrain under the two existing neighbours' fades.
-plan.write('public/city/riudecols.json', lane, ends, sunk=0, fine=.55,
+plan.write('public/city/ground/riudecols.json', lane, ends, sunk=0, fine=.55,
            note='Dark flags inferred between the mouths of Riudecols.')

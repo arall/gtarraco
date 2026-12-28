@@ -4,7 +4,7 @@ import { streetOf } from './floors.js';
 import { make } from './make.js';
 import { Patch, dropPiece, flat } from './tiles.js';
 import { Fades, meshes } from './fade.js';
-import { phone } from '../lean.js';
+import { phone } from '../engine/lean.js';
 
 const NEAR = 60, DROP = 80, CLOSE = 24, LEAVE = 32, AT_ONCE = 2, REST = 3;
 /** Far fronts stand in tiles of TILE metres as far as REACH; beyond LOSE they are flat, in lots of LOT metres. */

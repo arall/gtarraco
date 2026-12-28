@@ -161,7 +161,7 @@ SITE['deep'] = {**DEEP, 'cells': [round((z - grid['z0']) / 4) * (grid['nx'] - 1)
 # ---------------------------------------------------------------- the open space between the houses
 G, K, R, P = Street((-320, 323.2), (-363, 305)), Street((-357, 375.6), (-392, 367.6)), Street((-333, 352), (-360, 391)), Street((-306, 362), (-312.6, 389))
 U, FLOOR, WORLD = Street((-295, 337), (-302, 367)), Street((-353, 341), (-343, 352)), Street((0, 0), (1, 0))
-unio = unary_union([Polygon(p[0], p[1:]).buffer(0) for p in json.load(open('public/city/unio.json'))['outline']])
+unio = unary_union([Polygon(p[0], p[1:]).buffer(0) for p in json.load(open('public/city/ground/unio.json'))['outline']])
 FENCE = [CHURCH.at(28.2, .4), CHURCH.at(32.6, .4)], [CHURCH.at(19.2, .12), CHURCH.at(22.9, .12)]        # low walls of the platform
 facade = Polygon([*FACE, *[(p[0] - .37 * .82, p[1] - .37 * .572) for p in FACE[::-1]]]).buffer(0)
 walls = unary_union([LineString(RUBBLE).buffer(.2, cap_style='flat', join_style='bevel'), LineString(CHEEK).buffer(.2, cap_style='flat'), LineString(LOW).buffer(.12, cap_style='flat', join_style='bevel'), *[LineString(f).buffer(.14, cap_style='flat') for f in FENCE], facade])

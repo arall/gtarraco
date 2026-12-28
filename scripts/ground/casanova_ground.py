@@ -13,7 +13,7 @@ import json
 from shapely.geometry import LineString, Polygon, box
 from shapely.ops import unary_union
 
-from ground_plan import Marks, Plan, Street, smooth
+from ground_plan import Marks, Plan, Street, laid_at, smooth
 
 A = Street((300, 326), (480, 241))
 TOP = .12
@@ -155,7 +155,7 @@ print('visible centre lines, metres:', [round(line.length, 2) for line in
 # Check against the same 4 m terrain cell indices as balco.py.
 grid = json.load(open('public/city/city.json'))['grid']
 for name in ('amphitheatre', 'seafront', 'balco'):
-    data = json.load(open(f'public/city/{name}.json'))
+    data = json.load(open(laid_at(name)))
     for cell in data.get('site', data)['cells']:
         j, i = divmod(cell, grid['nx'] - 1)
         x, z = grid['x0'] + i * 4, grid['z0'] + j * 4
@@ -172,4 +172,4 @@ for a, b, length in [((627.3, 196.6), (632, 195.5), 4.7), ((824, 190.6), (829, 1
     bars.lay(plan, street, west_road.union(east_road), ['white'])
     for sign in (-1, 1):
         dips.append([*street.at(0, sign*3.24), *(street.n*sign), length/2-.45, 1.5, .02])
-plan.write('public/city/casanova.json', A, ends, sunk=TOP, dips=dips)
+plan.write('public/city/ground/casanova.json', A, ends, sunk=TOP, dips=dips)

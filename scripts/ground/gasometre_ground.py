@@ -11,7 +11,7 @@ import json
 from shapely.geometry import Polygon
 from shapely.ops import unary_union
 
-from ground_plan import Marks, Plan, Street, houses, polygons
+from ground_plan import Marks, Plan, Street, houses, laid_at, polygons
 
 
 G = Street((-319.6, 325.1), (-481.8, 249.4))
@@ -26,7 +26,7 @@ SHOP_CORNER = Polygon([(-374.3, 304.5), (-374.65, 306.3), (-371.64, 307.66),
 def build():
     neighbours = []
     for name in ('prim', 'soler', 'prim_sud', 'unio'):
-        with open(f'public/city/{name}.json') as f:
+        with open(laid_at(name)) as f:
             neighbours.extend(Polygon(p[0], p[1:]) for p in json.load(f)['outline'])
     done = unary_union(neighbours)
     bounds = unary_union([G.rect(31, -6.8, 171, 7.5), G.rect(72, 4, 82, 12),
@@ -81,7 +81,7 @@ def build():
     # Beyond the west fade, replace only the aerial crown at the salon door.
     salon = dict(k='elm', at=[-589.85, 212.4], h=8.5, low=3.3, w=3.5,
                  full=.8, lean=[-.2, -.3])
-    plan.write('public/city/gasometre.json', G, ends, sunk=TOP, dips=dips,
+    plan.write('public/city/ground/gasometre.json', G, ends, sunk=TOP, dips=dips,
                bare=[[[-589, 214], [-588, 214], [-588, 215], [-589, 215]]], trees=[salon],
                beside=[done.intersection(G.rect(30, -4, 39, 3.5))],
                note='Estimated kerb heights, drops, border width and parking lines obscured by vehicles. Soler retains its existing road surface and fades. Tree position, species and crown at c2930409CF5523B_2 estimated from street photos.')

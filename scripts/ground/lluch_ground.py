@@ -14,7 +14,7 @@ from ground_plan import Marks, Plan, Street, smooth
 
 A = Street((905.2, 23.1), (1217.5, -119.4))
 TOP = .13
-with open('public/city/aguilo.json') as f:
+with open('public/city/ground/aguilo.json') as f:
     done = unary_union([Polygon(r[0], r[1:]) for r in json.load(f)['outline']])
 
 reach = A.poly([(-1.5,-8), (9,-8), (14,-5.2), (125,-5.2), (125,-17),
@@ -55,5 +55,5 @@ m.lay(plan, A, road, ['white'])
 
 ends = [A.end(0,0,1,0,8), A.end(137.5,-17,0,1,12.6),
         A.end(318,-16,0,1,21.1), A.end(372,1.75,-1,0,8.35)]
-plan.write('public/city/lluch.json', A, ends, sunk=TOP, fine=.8, dips=dips,
+plan.write('public/city/ground/lluch.json', A, ends, sunk=TOP, fine=.8, dips=dips,
            note='Parking follows the newer orthophoto. Kerbs under cars, tile type, path width and dropped kerb depth estimated. Eastern limit set by the terrain grid.')

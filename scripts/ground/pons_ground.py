@@ -20,7 +20,7 @@ from ground_plan import Marks, Plan, Street, houses, polygons
 I = Street((-251.5, 229.5), (-221.9, 250.7))
 A = Street((-209, 175.2), (-187.3, 187.6))
 TOP = .14
-with open('public/city/unio.json') as f:
+with open('public/city/ground/unio.json') as f:
     done = unary_union([Polygon(p[0], p[1:]).buffer(0) for p in json.load(f)['outline']])
 walls = houses()
 
@@ -64,4 +64,4 @@ ends = [I.end(STOP, 2, -1, 0, 8), I.end(74,-5,0,1,7),
         I.end(72,9,0,-1,8), I.end(165,-5,0,1,7),
         A.end(ARM_STOP, 3, -1, 0, 5),
         A.end(65, -5, 0, 1, 6), A.end(64, 7, 0, -1, 8)]
-plan.write('public/city/pons.json', I, ends, beside=[done.intersection(outline.buffer(5))], sunk=.12)
+plan.write('public/city/ground/pons.json', I, ends, beside=[done.intersection(outline.buffer(5))], sunk=.12)

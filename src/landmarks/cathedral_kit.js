@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { Front, MATERIALS, Yard, skin } from '../fronts/core.js';
-import { raise } from '../packed.js';
+import { raise } from '../city/packed.js';
 
 /** Glass is drawn with a material of its own: faces of this skin are taken out of the stone when a part is built. */
 const PANES = MATERIALS.indexOf('tile_ceramic');

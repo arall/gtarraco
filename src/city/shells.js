@@ -1,4 +1,4 @@
-import { over } from './fronts/floors.js';
+import { over } from '../fronts/floors.js';
 import { House } from './measured.js';
 import { Roofs } from './roofs.js';
 import { Terraces } from './terraces.js';

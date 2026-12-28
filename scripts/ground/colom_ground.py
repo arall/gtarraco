@@ -9,13 +9,13 @@ import json
 from shapely.geometry import Polygon
 from shapely.ops import unary_union
 
-from ground_plan import Plan, Street, houses, polygons
+from ground_plan import Plan, Street, houses, laid_at, polygons
 
 
 def build():
     beside = []
     for name in ('prat', 'reding'):
-        with open(f'public/city/{name}.json') as f:
+        with open(laid_at(name)) as f:
             data = json.load(f)
         beside.extend(Polygon(p[0], p[1:]) for p in data['outline'])
 
@@ -34,7 +34,7 @@ def build():
         plan.kerb('lime', axis, line, .12, .18)
     ends = [axis.end(0, 0, 1, 0, 8.5), axis.end(102, -1, -1, 0, 7)]
     print(round(outline.area, 1), 'm²')
-    plan.write('public/city/colom.json', axis, ends, beside=beside)
+    plan.write('public/city/ground/colom.json', axis, ends, beside=beside)
 
 
 if __name__ == '__main__':

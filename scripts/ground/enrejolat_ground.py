@@ -13,7 +13,7 @@ from shapely.ops import unary_union
 from ground_plan import Plan, Street, houses, polygons
 
 street = Street((211.9, -50.1), (264.9, -12.8))
-nau = json.load(open('public/city/nau.json'))
+nau = json.load(open('public/city/ground/nau.json'))
 old = unary_union([Polygon(p[0], p[1:]).buffer(0) for p in nau['outline']])
 # Start just inside the old outline to use the exact rounded common edge.
 reach = street.poly([(57.99, -3.64), (73, -4.1), (73, 4.8),
@@ -28,5 +28,5 @@ plan.iron('cover', street, [(59.4, -2.52, .3), (62.36, -1.65, .52),
                             (61.46, 3.52, .31), (61.96, 3.6, .35)], top)
 plan.iron('lid', street, [(67.88, 4.55, .28)], top)
 ends = [street.end(73, .35, -1, 0, 5), street.end(60.5, 7, 0, -1, 2.5)]
-plan.write('public/city/enrejolat.json', street, ends,
+plan.write('public/city/ground/enrejolat.json', street, ends,
            beside=[old.intersection(reach.buffer(4))], sunk=top, fine=.55)

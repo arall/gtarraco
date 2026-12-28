@@ -1,7 +1,7 @@
 """The ground of Carrer Unió from the Rambla Nova to its two ends at Plaça del General Prim, with the mouths of the streets it crosses.
 
 Metres on the axes A, B, C (down the street), E (its west branch, to Carrer Rebolledo) and F (the east one) and on one for every cross street below. Writes
-public/city/unio.json; run rambla_ground.py first: this goes on from its edge without an end. Levels: ground of the LiDAR (street_levels.py).
+public/city/ground/unio.json; run rambla_ground.py first: this goes on from its edge without an end. Levels: ground of the LiDAR (street_levels.py).
 Measured in the panoramas (0.1 to 0.2 m): kerbs, paint, covers, drains, the bands of pale stone, posts, island. Guessed: kerbs, covers and paint under parked cars and
 containers, posts hidden by people (they stand every 2.27 m), the slabs of Armanyà beyond s 9, dropped kerbs beside parked cars. No trees stand in the street: what the aerial
 survey took for trees are balconies, lamps and signs. The lamps with three globes hang on the houses and belong to their fronts: A 23.9 and 52.9,
@@ -28,7 +28,7 @@ on = lambda street, *p: [street.at(*q) for q in p]
 soft = lambda pts: smooth(pts, 2)
 
 # ---------------------------------------------------------------- the open space between the houses
-done = unary_union([Polygon(p[0], p[1:]).buffer(0) for p in json.load(open('public/city/rambla.json'))['outline']])
+done = unary_union([Polygon(p[0], p[1:]).buffer(0) for p in json.load(open('public/city/ground/rambla.json'))['outline']])
 EDGE = [E.at(51.1, 9), (-318.8, 322), (-317.5, 327), (-314, 332.5), (-311, 336), (-305.3, 341.5)]        # here prim_ground.py goes on: no end
 before = Polygon([*EDGE, E.at(30, -40), A.at(-10, -40), A.at(-10, 40), E.at(30, 40), E.at(30, 9)])
 reach = unary_union([A.rect(4, -7, 72, 8), B.rect(-3, -7, 73, 8), C.rect(-3, -9, 60, 10), E.rect(-4, -12, 62, 10), F.rect(-22, -9, 36, 9), F.rect(34, -7.3, 60, 12), *[m.rect(-2, -7, FAR, 7) for m in MOUTHS]]).intersection(before)
@@ -193,6 +193,6 @@ for street, s, t in ((E, 46.6, 4), (F, 27.2, -4.5), (E, 45.2, -5.1), (E, 44.6, -
     put_on('signal', street, s, t, (-1, 0))
 
 plan.pieces = [(k, set_precision(g, 1e-4), *rest) for k, g, *rest in plan.pieces]        # lines that all but coincide confuse the cutting
-plan.write('public/city/unio.json', A, ends, beside=[done.intersection(outline.buffer(1.5))], sunk=SUNK, fine=0, dips=dips, trees=[], things=things,
+plan.write('public/city/ground/unio.json', A, ends, beside=[done.intersection(outline.buffer(1.5))], sunk=SUNK, fine=0, dips=dips, trees=[], things=things,
            bare=[ring for p in [*polygons(outline), E.poly([(16, 7), (27, 6.6), (30.8, 36), (19.4, 36)])] for ring in rings(p)[:1]],        # in the empty plot a beam was taken for a tree
            drop=['bollard', 'bin', 'recycling', 'signal', 'lamp', 'stop', 'table', 'bench'])

@@ -1,6 +1,6 @@
 import * as THREE from 'three';
-import { NOISE } from '../ground.js';
-import { stack } from '../surfaces.js';
+import { NOISE } from '../city/ground.js';
+import { stack } from '../city/surfaces.js';
 import { MATERIALS, STONES, TURNED } from './core.js';
 
 const SCANS = ['fine', 'rough', 'old', 'stone', 'rock', 'travertine', 'marble', 'granite', 'concrete', 'wood', 'oldwood', 'rust', 'metal', 'fabric'];

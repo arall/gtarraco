@@ -26,7 +26,7 @@ SECTIONS = [(-32, -8.8, .45), (-24, -8.8, .45), (-17, -4.7, 5),
 
 
 def build():
-    with open('public/city/roma.json') as f:
+    with open('public/city/ground/roma.json') as f:
         roma = json.load(f)
     done = unary_union([Polygon(p[0], p[1:]) for p in roma['outline']])
     ends = [[x, z, -dx, -dz, half] for x, z, dx, dz, half in roma['ends']
@@ -81,7 +81,7 @@ def build():
     paint.line('white', 394, -1.55, 418, -1.55, .11)
     paint.arrow(421, -3.2, 180)
     paint.lay(plan, P, road, ['white', 'yellow'])
-    plan.write('public/city/prat.json', P, ends, sunk=TOP, dips=dips,
+    plan.write('public/city/ground/prat.json', P, ends, sunk=TOP, dips=dips,
                note='Estimated kerb heights, walk tiles, corner radii and parking limits in shade. Only visible stretches of road paint included.')
 
 

@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { Letters, skin } from '../fronts/core.js';
-import { makePlants } from '../plants.js';
-import { SHADOW } from '../sight.js';
+import { makePlants } from '../city/plants.js';
+import { SHADOW } from '../engine/sight.js';
 import { Site, hash, rough, shade } from './circus_head.js';
 import { coverMaterial, gridMesh, loadKinds, reader } from './cover.js';
 
@@ -262,7 +262,7 @@ export function makeOldWalls(d, ground, blocks, terrain, materials) {
   const floor = gridMesh(d, ground, [d.h], () => 0, coverMaterial(terrain, d.kinds, d)), under = floor.clone(); under.position.y = -0.05; group.add(floor, under);
   for (const make of PARTS) {
     const [near, far] = [true, false].map((fine) => { const k = new Mason(fine); k.ground = ground; for (const m of make) m(k); const g = k.yard.build(materials, letters); g.traverse((o) => { if (o.isMesh) { o.castShadow = false; o.receiveShadow = true; } }); group.add(g); return g; });
-    const box = new THREE.Box3().setFromObject(far), shadow = far.clone(); shadow.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.frustumCulled = false; o.layers.mask = 1 << SHADOW; shades.push(o); } });   // src/sight.js leaves alone what is not culled
+    const box = new THREE.Box3().setFromObject(far), shadow = far.clone(); shadow.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.frustumCulled = false; o.layers.mask = 1 << SHADOW; shades.push(o); } });   // src/engine/sight.js leaves alone what is not culled
     group.add(shadow); near.visible = false; sites.push({ near, far, box });
   }
   const wall = (line, s0, s1, o, top) => { const n = Math.max(1, Math.ceil((s1 - s0) / 5)); for (let i = 0; i < n; i++) { const [a, b] = [i, i + 1].map((j) => line.spot(s0 + (s1 - s0) * j / n, o, 0)); blocks.add([a[0], a[2]], [b[0], b[2]], top); } }, tie = (line, s, o0, o1, top) => { const [a, b] = [line.spot(s, o0, 0), line.spot(s, o1, 0)]; blocks.add([a[0], a[2]], [b[0], b[2]], top); };

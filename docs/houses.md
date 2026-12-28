@@ -54,14 +54,14 @@ Where a front has a cornice `eaves_wood` or `eaves_tile` at its top, the tiled r
 A step of less than 0.8 m between two described walls needs no description: it takes the height and colours of the lower one.
 
 ## Roofs all over the town
-- Measured (`src/measured.js`): slopes, levels, stair heads and courts come from the LiDAR of the ICGC (`local/roofs.json`) for every building that has them. Described fronts
+- Measured (`src/city/measured.js`): slopes, levels, stair heads and courts come from the LiDAR of the ICGC (`local/roofs.json`) for every building that has them. Described fronts
   stay as they are: the roof is moved to them, and what would stand over them at the front is lowered. A house with `bodies` keeps its bodies and gets nothing from the LiDAR.
   The two points below hold for `bodies`, for what was not measured, and with `?nolidar`.
-- Tiled (`src/roofs.js`): all slopes of a plan rise equally to their ridges, 0.34 steep, flatter in broad plans. The few plans where this fails are drawn flat.
-- Flat (`src/terraces.js`): the kind of floor (ceramic tiles, screed, gravel, sheets, paint) and its colour follow the brighter half of the orthophoto over the roof;
+- Tiled (`src/city/roofs.js`): all slopes of a plan rise equally to their ridges, 0.34 steep, flatter in broad plans. The few plans where this fails are drawn flat.
+- Flat (`src/city/terraces.js`): the kind of floor (ceramic tiles, screed, gravel, sheets, paint) and its colour follow the brighter half of the orthophoto over the roof;
   no photograph is shown. Stair heads, chimneys, tanks, aerials and the like are guesses, always the same for the same house. Behind described
   fronts they stand back 2.4 times their height or more; none on roofs under 25 m2. `house_check.mjs` hides them.
-- Outside the zones, slivers of the old plan that stood over 1 m above the piece beside them take its height (`levelSlivers` in `src/buildings.js`).
+- Outside the zones, slivers of the old plan that stood over 1 m above the piece beside them take its height (`levelSlivers` in `src/city/buildings.js`).
 
 ## Checking
 

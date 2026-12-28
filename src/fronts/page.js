@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { Front, Letters, Yard, buildFront, loadParts, seedOf } from './core.js';
 import { createMaterials } from './materials.js';
-import { scansReady } from '../surfaces.js';
+import { scansReady } from '../city/surfaces.js';
 
 // ?wall=NAME&view=front|street|close&w=..&h=..&far  (far: the version for a distance; mid: the one between)
 const q = new URLSearchParams(location.search), W = +(q.get('w') || 1000), H = +(q.get('h') || 1000), view = q.get('view') || 'front';

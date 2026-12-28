@@ -3,7 +3,7 @@
 python3 scripts/houses/street_map.py     (also part of `npm run fronts`; needs nothing but Python)
 
 Every named street of local/city.json is walked in steps of about 2 m. At each step it is asked
-  - whether the ground is surveyed: the place lies in the outline of one of the pavings in public/city/;
+  - whether the ground is surveyed: the place lies in the outline of one of the pavings in public/city/ground/ or of the landmarks beside it;
   - whether the houses are done: the first house on the left and on the right, up to 25 m away, is approved in local/reviews/
     or is a landmark with a model of its own. Where no house stands on a side, that side asks for nothing.
 A step is done (2) with both, begun (1) with the ground or with a house that is done on either side, else not begun (0).
@@ -16,7 +16,7 @@ import math
 import os
 
 STEP, SIDE, TWIN, CELL = 2.0, 25.0, 16.0, 25.0
-PAVINGS = json.load(open('src/pavings.json')) + ['balco', 'ferrers', 'prim']
+PAVINGS = [f'ground/{n}' for n in json.load(open('src/city/pavings.json'))] + ['balco', 'ferrers', 'prim']
 # Buildings with a model of their own instead of a description. Keep in step with `skip` in src/landmarks/*.js.
 LANDMARKS = {
     'r20270010', 'c3836911CF5533F', 'c3833903CF5533D',   # the cathedral, and houses kept as models (`leave` in plan_fixes.json)

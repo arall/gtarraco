@@ -223,6 +223,8 @@ The surveys now include the mouths of Maliol, Vivaldi and the side street at s=2
 
 Run `mendez_pons_ground.py` after `pons_ground.py` for Méndez Núñez between Armanyà and Pons d'Icart. Panel spacing, tile sizes and bollard offsets are estimates.
 
+Run `destral_ground.py` after Nau and Part Alta. The frame widths, widening and shaded transverse rows are estimated from nearby panels.
+
 ### Carrer d'Ixart
 
 Run `ixart_ground.py` after `rambla_west_ground.py` and `august_ground.py`.

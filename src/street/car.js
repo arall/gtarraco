@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { phone, shedTexture } from '../lean.js';
+import { PAINTS, READ, inks, letters, onGlass, patches } from './livery.js';
 
 /**
  * Cars from a description: an entry of public/cars/catalogue.json gives `size` [length, width, height, wheelbase] and `body`, a key of BODIES.
@@ -18,6 +19,7 @@ import { phone, shedTexture } from '../lean.js';
  *   marks     anything else: [view, kind, points, options] with view 'face', 'back' or 'side' and a kind of KINDS.
  *             Options: bars (how many), mesh, rim (a kind, drawn round it), line (a stroke so many metres thick).
  *             Also [view, 'badge', [x, y], { form, r }], [view, 'text', [x, y], { say, high }]
+ *   livery    painted as those of the Guàrdia Urbana (livery.js); such a car must be white. bar: a light bar on the roof
  *   plate     its height at the nose and at the tail; rim: a key of RIMS; mirrors, handles: a kind
  */
 const HATCH = {
@@ -56,6 +58,7 @@ const dies = {
   'Citroën C3 I': [6,8,16,25,.42], 'Citroën Xsara Picasso': [6,10,8,0,.29], 'Citroën C4 I': [9,14,21,35,.4],
   'Nissan Qashqai (J11)': [24,22,22,117,.35], 'Toyota Yaris (XP130)': [16,18,14,65,.32], 'Toyota C-HR': [22,35,33,145,.48],
   'Toyota Yaris Cross': [20,27,27,111,.34], 'Kia Sportage (QL)': [25,21,23,120,.34], 'Hyundai Tucson (TL)': [21,26,25,118,.33], 'MG ZS': [17,18,20,104,.3],
+  'Toyota Corolla · Guàrdia Urbana': [18,24,22,70,.36], 'Ford Kuga · Guàrdia Urbana': [22,24,22,95,.35],
 };
 export const describe = (entry) => {
   const body = BODIES[entry.body], d = { ...body, ...entry.look, size: entry.size, die: dies[entry.name] || [14,18,16,65,body.lean] };
@@ -76,6 +79,13 @@ function line(points) {
     const h = points[i + 1][0] - points[i][0], t = (x - points[i][0]) / h, u = 1 - t;
     return points[i][1] * u * u * (1 + 2 * t) + m[i] * h * t * u * u + points[i + 1][1] * t * t * (3 - 2 * t) - m[i + 1] * h * t * t * u;
   };
+}
+
+/** The light bar: a dark foot, a clear middle, blue ends. `BAR`: metres of it, and where along the roof it stands. */
+export const BAR = { wide: 1.14, long: 0.3, high: 0.1, at: 0.5 };
+function lightBar(f) {
+  const y = f.top(BAR.at) + 0.05, box = (w, h, l, x, up, shade) => { const g = new THREE.BoxGeometry(w, h, l).translate(x, y + up, (BAR.at - 0.5) * f.L); g.deleteAttribute('uv'); g.setAttribute('dark', new THREE.Float32BufferAttribute(new Float32Array(g.attributes.position.count).fill(shade), 1)); return g; }, end = BAR.wide * 0.27;
+  return [box(BAR.wide * 0.96, 0.035, BAR.long * 0.9, 0, 0, 1), box(0.04, 0.07, 0.1, -0.42, -0.04, 1), box(0.04, 0.07, 0.1, 0.42, -0.04, 1), box(BAR.wide - 2 * end, BAR.high * 0.85, BAR.long * 0.92, 0, 0.06, 2), ...[-1, 1].map((q) => box(end, BAR.high, BAR.long, q * (BAR.wide - end) / 2, 0.062, 4))];
 }
 
 /** Measures of a car that the skin, the picture and whoever drives it share; metres. */
@@ -167,7 +177,8 @@ function skin(d, far = false) {
     g.setAttribute('dark', new THREE.Float32BufferAttribute(new Float32Array(p.length / 3).fill(shade), 1));
     return g;
   };
-  if (far) return mergeGeometries([make(body,0),make(dark,1)]);
+  const bar = d.bar ? lightBar(f) : [];
+  if (far) return mergeGeometries([make(body,0),make(dark,1),...bar]);
   // mirrors
   const s = d.panes[0][0] + 0.025, y = f.belt(s) + 0.078, mirrors = [-1, 1].flatMap((q) => {
     const part = (x, h, z, a, b, c, shade) => {
@@ -175,7 +186,7 @@ function skin(d, far = false) {
       g.deleteAttribute('uv'); g.setAttribute('dark', new THREE.Float32BufferAttribute(new Float32Array(g.attributes.position.count).fill(shade), 1)); return g;
     };
     return [part(-0.02, -0.035, -0.025, 0.135, 0.03, 0.043, 1), part(0.082, 0, 0, 0.115, 0.069, 0.064, 1),
-      part(0.082, 0.014, -0.012, 0.116, 0.063, 0.062, d.mirrors === 'paint' ? 0.5 : 1), part(0.069, 0, 0.056, 0.097, 0.052, 0.014, 2)];
+      part(0.082, 0.014, -0.012, 0.116, 0.063, 0.062, d.mirrors === 'paint' ? (d.livery ? 0.6 : 0.5) : 1), part(0.069, 0, 0.056, 0.097, 0.052, 0.014, 2)];
   });
   // Rolled roof extension, with a dark underside and a centre stop strip.
   const trim = (g, shade) => {
@@ -202,7 +213,7 @@ function skin(d, far = false) {
     const swell = Math.max(...axles.map(a=>soft(arch+.29,.15,Math.abs(x-a))));
     trim(new THREE.SphereGeometry(1,12,6).scale(.026,.017,.094).translate(q*(half(x)+.013*swell),y,x-L/2),d.handles==='paint'?.5:1);
   }
-  return mergeGeometries([make(body, 0), make(dark, 1), ...mirrors]);
+  return mergeGeometries([make(body, 0), make(dark, 1), ...mirrors, ...bar]);
 }
 
 // ---------------------------------------------------------------- the picture
@@ -222,7 +233,7 @@ export function plate(year, a, b) {
 /** Kinds of surface: colour, and in the alpha what it is: 255 paint (its colour comes from the car; kept here is how much is taken from it, so that no pale line shows beside dark things), 90 smooth as glass, 0 dull. */
 const KINDS = { paint: ['#000000', 255], joint: ['#fbfbfb', 255], glass: ['#0b0f12', 90], frame: ['#08090a', 0], trim: ['#17181a', 0], mesh: ['#3b3e41', 0], hole: ['#050506', 0], lamp: ['#c9d2d8', 90], bulb: ['#f7fafc', 90], red: ['#8e0d10', 90], amber: ['#b4560c', 90], chrome: ['#b9bdc1', 90], crease: ['#383838', 255], badge: ['#1d4f9e', 90], plate: ['#f1f1ec', 0], blue: ['#123a92', 0] };
 
-Object.assign(KINDS, { ruby: ['#ff3124',90], lens: ['#536779',90] });
+Object.assign(KINDS, PAINTS, { ruby: ['#ff3124',90], lens: ['#536779',90] });
 function picture(d, wide) {
   const f = frame(d), { L, W, H, axles } = f, k = wide / SPAN, sheets = [0, 1].map(() => { const c = document.createElement('canvas'); c.width = c.height = wide; return c.getContext('2d', { willReadFrequently: true }); });
   sheets.forEach((c) => { c.lineJoin = c.lineCap = 'round'; });
@@ -237,6 +248,8 @@ function picture(d, wide) {
   const box = (x0, y0, x1, y1) => [[x0, y0], [x1, y0], [x1, y1], [x0, y1]], row = (n) => n * wide;
   const side = view((s, y) => [s * k, row(ROWS.side) + (1.75 - y) * k]), top = view((s, x) => [s * k, row(ROWS.top) + x * k]);
   const ends = [0, 1].map((i) => view((x, y) => [((i ? x : -x) + 1 + i * 2.1) * k, row(ROWS.end) + (1.75 - y) * k]));
+
+  if (d.livery) patches(d, f, { side, top, ends });
 
   // side: the panes, in one dark band or each in its own frame
   const under = (s) => f.belt(s) + 0.022, over = (s) => Math.max(under(s) + 0.012, f.top(s) - 0.08), walk = (a, b, fn, n = 24) => Array.from({ length: n + 1 }, (_, i) => { const s = mix(a, b, i / n); return [s * L, fn(s)]; });
@@ -258,11 +271,11 @@ function picture(d, wide) {
   const clear = (s, y) => axles.every((a) => Math.hypot(s - a, y - d.wheel) > f.arch + 0.02 + (d.cladding ? 0.04 : 0));
   d.doors.forEach((s, i) => side.stroke('joint', Array.from({ length: 30 }, (_, j) => mix(sill, under(s), j / 29)).map((y) => [s * L + (i === 2 ? 0.05 * Math.sin(y * 3) : 0), y]).filter(([x, y]) => clear(x, y)), 0.006));
   side.stroke('joint', walk(d.doors[0], d.doors.at(-1), () => sill).filter(([x, y]) => clear(x, y)), 0.006);
-  side.stroke('crease', walk(0.14, 0.9, (s) => f.belt(s) - 0.15), 0.014);
+  if (!d.livery) side.stroke('crease', walk(0.14, 0.9, (s) => f.belt(s) - 0.15), 0.014);
   const oval = (x,y,w,h) => Array.from({length:24},(_,i)=>[x+w*Math.cos(i*Math.PI/12),y+h*Math.sin(i*Math.PI/12)]);
   d.doors.slice(1).forEach(s => {
     const y = f.belt(s)-.097, x = s*L-.138;
-    side.fill('crease',oval(x,y,.103,.043)); side.fill('joint',oval(x,y-.005,.078,.027));
+    if (!d.livery) side.fill('crease',oval(x,y,.103,.043)); side.fill('joint',oval(x,y-.005,.078,.027));
     side.stroke(d.handles,[[x-.081,y],[x+.081,y]],.029);
     side.stroke('chrome',[[x-.078,y+.01],[x+.079,y+.01]],.007);
     side.stroke('joint',[[x+.048,y-.012],[x+.048,y+.013]],.005);
@@ -321,6 +334,7 @@ function picture(d, wide) {
       }
     }
   });
+  if (d.livery) onGlass(d, f, ends[1]);
   const views = { face: [ends[0], W / 2], back: [ends[1], W / 2], side: [side, L] };
   for (const [name, kind, points, o = {}] of d.marks) {
     const [v, wide] = views[name];
@@ -355,11 +369,11 @@ function picture(d, wide) {
 }
 
 /** Paint, glass and plastic in one; which of them, the picture says. The four views meet where the skin turns. */
-function coat(d, map, code, reflection = { value: null }) {
+function coat(d, map, code, reflection = { value: null }, words = null) {
   const f = frame(d), m = new THREE.MeshStandardMaterial({ roughness: 0.35, metalness: 0 });
   m.userData.cityReflection = reflection;
   m.onBeforeCompile = (s) => {
-    s.uniforms.cityReflection = reflection;
+    s.uniforms.cityReflection = reflection; if (words) Object.assign(s.uniforms, { words: { value: words }, ink: { value: inks() } });
     s.uniforms.arch = { value: new THREE.Vector4(...f.axles, d.wheel, f.arch) };
     Object.assign(s.uniforms, { sheet: { value: map }, size: { value: new THREE.Vector3(f.L, f.W, SPAN) }, screen: { value: new THREE.Vector2(d.profile.cowl[0] * f.L, d.profile.top[0] * f.L) }, plates: { value: new THREE.Vector3(d.plate[0] * f.H, d.plate[1] * f.H, f.H * 0.52) }, own: { value: code || new THREE.Vector2() } });
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute float dark; varying float vDark; varying vec3 vOn, vOut; flat varying vec2 vCode; uniform vec2 own;\n#ifdef DENTED\nattribute vec3 rest, out3; attribute float hurt; varying float vHurt;\n#endif\n#ifdef USE_INSTANCING\nattribute vec2 code;\n#endif').replace('#include <begin_vertex>', '#include <begin_vertex>\nvDark = dark; vOn = position; vOut = normal; vCode = own;\n#ifdef USE_INSTANCING\nvCode = code;\n#endif\n#ifdef DENTED\nvOn = rest; vOut = out3; vHurt = hurt;\n#endif');
@@ -372,7 +386,7 @@ function coat(d, map, code, reflection = { value: null }) {
     s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
       varying vec3 vRay;
       uniform samplerCube cityReflection;
-      uniform vec4 arch;
+      uniform vec4 arch;${words ? ' uniform sampler2D words; uniform vec3 ink[4];' : ''}
       uniform sampler2D sheet; uniform vec3 size; uniform vec2 screen; uniform vec3 plates; flat varying vec2 vCode; varying float vDark; varying vec3 vOn, vOut;
       vec4 look; float glass, dull;
       #ifdef DENTED
@@ -429,9 +443,9 @@ function coat(d, map, code, reflection = { value: null }) {
             look = textureGrad(sheet, vec2((g + fract(cell)) / many, ${GLYPHS.at} + (.5 - q.y / .084) * ${GLYPHS.high}), px * vec2(16. / many, 0.) , vec2(0., py.x * .1 + px.y * .1));
           }
         }
-        if (vDark > 2.5) look = vec4(.51,.005,.008,.35); else if (vDark > 1.5) look = vec4(.22,.31,.38,.35); else if (vDark > .75) look = vec4(.009, .01, .012, 0.); else if (vDark > .25) look = vec4(0., 0., 0., 1.);
+        if (vDark > 3.5) look = vec4(.012,.07,.42,.35); else if (vDark > 2.5) look = vec4(.51,.005,.008,.35); else if (vDark > 1.5) look = vec4(.22,.31,.38,.35); else if (vDark > .75) look = vec4(.009, .01, .012, 0.); else if (vDark > .25) look = vec4(0., 0., 0., 1.);
         float paint = smoothstep(.62, .92, look.a); glass = smoothstep(.12, .33, look.a) * (1. - paint); dull = 1. - paint - glass;
-        diffuseColor.rgb = mix(look.rgb, (1. - look.rgb) * diffuseColor.rgb, paint);
+        diffuseColor.rgb = mix(look.rgb, (1. - look.rgb) * diffuseColor.rgb, paint);${words ? READ : ''}
         #ifdef DENTED
         { // paint scraped to the metal, panes crazed white, lamps out
           float worn = smoothstep(.3, .75, vHurt * (.45 + .9 * grain(vOn * vec3(9., 26., 9.)))) , star = step(.5, fract(grain(vOn * 34.) * 5.));
@@ -459,7 +473,7 @@ function coat(d, map, code, reflection = { value: null }) {
         totalEmissiveRadiance += look.rgb*red*.33;
       }`);
   };
-  m.customProgramCacheKey = () => 'car';
+  m.customProgramCacheKey = () => (words ? 'car with words' : 'car');
   return m;
 }
 
@@ -525,6 +539,6 @@ export function steeringHub(k, q) {
 /** All that is needed to draw one kind of car any number of times. `wide`: pixels of its picture. */
 export function kind(entry, wide = phone ? 512 : 1024) {
   const d = describe(entry), f = frame(d), map = picture(d, wide);
-  const material = coat(d, map);
-  return { ...f, radius: d.wheel, rim: d.rim, body: skin(d), distant: () => skin(d,true), map, material, alone: (code) => coat(d, map, code, material.userData.cityReflection) };
+  const words = d.livery ? letters(d, f) : null, material = coat(d, map, undefined, undefined, words);
+  return { ...f, radius: d.wheel, rim: d.rim, body: skin(d), distant: () => skin(d,true), map, material, alone: (code) => coat(d, map, code, material.userData.cityReflection, words) };
 }

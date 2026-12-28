@@ -3,7 +3,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { kind, plate, steeringHub, wheel, wheelMaterial } from './car.js';
 
 // cars.html : the cars of the catalogue side by side, to look at them while describing. ?cars=a,b picks some, ?yaw=30&up=1.4&away=8 sets the eye.
-const ask = new URLSearchParams(location.search), catalogue = await (await fetch('/cars/catalogue.json')).json();
+const ask = new URLSearchParams(location.search), catalogue = Object.assign(...await Promise.all(['catalogue', 'service'].map(async (n) => (await fetch(`/cars/${n}.json`)).json())));
 const names = (ask.get('cars') || Object.keys(catalogue).join()).split(','), across = +(ask.get('row') || Math.ceil(Math.sqrt(names.length)));
 const renderer = new THREE.WebGLRenderer({ canvas: document.querySelector('#view'), antialias: true, preserveDrawingBuffer: true }), scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(30, 1, 0.1, 500);
 renderer.shadowMap.enabled = true; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
@@ -15,7 +15,7 @@ scene.add(light, new THREE.HemisphereLight(0xbccfe6, 0xb8a68c, 2.25), floor);
 const PAINTS = [0xf2f2ee, 0x8d9196, 0x16181b, 0xa01a1c, 0x27466f, 0xc4c7c9], round = wheelMaterial(), done = {};
 names.forEach((n, i) => {
   const k = done[n] = kind(catalogue[n], +(ask.get('wide') || 1024)), g = new THREE.Group(), body = new THREE.Mesh(k.body, k.alone(plate(catalogue[n].years[0] + 1, (i * 0.37) % 1, (i * 0.61 + 0.123) % 1))), w1 = wheel(k.radius, k.rim);
-  body.material.color.set(ask.get('paint') ? '#' + ask.get('paint') : PAINTS[i % PAINTS.length]);
+  if (catalogue[n].look?.livery) body.material.color.set(0xffffff); else body.material.color.set(ask.get('paint') ? '#' + ask.get('paint') : PAINTS[i % PAINTS.length]);
   g.add(body);
   for (const q of [-1, 1]) for (const a of k.axles) {
     const w = new THREE.Mesh(w1, round), front = a === k.axles[0], hub = front ? steeringHub(k, q) : new THREE.Group();

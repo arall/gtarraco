@@ -26,7 +26,7 @@ function colour({ years, paints }, year, a, b) {
 
 /** Every car of the town: the parked ones, drawn together near the player, and the one that is driven. How often a kind is seen comes from fleet.json. */
 export class Cars {
-  constructor(ground, blocks, { catalogue, fleet, colours, parking }) {
+  constructor(ground, blocks, { catalogue, fleet, colours, parking, service = {} }) {
     Object.assign(this, { ground, blocks, group: new THREE.Group(), loose: new THREE.Group(), raised: new Set(), kinds: {}, changed: () => {} });
     const often = Object.entries(fleet.cars).map(([n, c]) => [n, c.weight]);
     this.round = wheelMaterial(); this.wheels = {};
@@ -36,8 +36,8 @@ export class Cars {
       const name = pick(often, chance(x, z, 1)), nearer = side * (0.9 - catalogue[name].size[1] / 2), year = +pick(Object.entries(fleet.cars[name].years), chance(x, z, 2));
       return this.stand({ name, year, colour: colour(colours, year, chance(x, z, 3), chance(x, z, 4)), code: plate(year, chance(x, z, 5), chance(x, z, 6)), x: x + nearer * Math.cos(yaw), z: z - nearer * Math.sin(yaw), yaw });
     });
-    for (const [name, entry] of Object.entries(catalogue)) {
-      const k = this.kinds[name] = Object.assign(kind(entry), { title: entry.name, kg: fleet.cars[name].kg, kw: fleet.cars[name].kw }), m = k.mesh = new THREE.InstancedMesh(k.body, k.material, 24);
+    for (const [name, entry] of Object.entries({ ...catalogue, ...service })) {
+      const k = this.kinds[name] = Object.assign(kind(entry), { title: entry.name, kg: (fleet.cars[name] ?? entry).kg, kw: (fleet.cars[name] ?? entry).kw }), m = k.mesh = new THREE.InstancedMesh(k.body, k.material, 24);
       m.setColorAt(0, new THREE.Color()); k.codes = new THREE.InstancedBufferAttribute(new Float32Array(48), 2); k.body.setAttribute('code', k.codes); this.show(m);
       k.farBody = k.distant().setAttribute('code', k.codes);
     }
@@ -152,6 +152,6 @@ export class Cars {
 }
 
 export async function loadCars(ground, blocks) {
-  const get = async (n) => (await fetch(`${import.meta.env.BASE_URL}cars/${n}.json`)).json(), [catalogue, fleet, colours, parking] = await Promise.all(['catalogue', 'fleet', 'colours', 'parking'].map(get));
-  return new Cars(ground, blocks, { catalogue, fleet, colours, parking });
+  const get = async (n) => (await fetch(`${import.meta.env.BASE_URL}cars/${n}.json`)).json(), [catalogue, fleet, colours, parking, service] = await Promise.all(['catalogue', 'fleet', 'colours', 'parking', 'service'].map(get));
+  return new Cars(ground, blocks, { catalogue, fleet, colours, parking, service });
 }

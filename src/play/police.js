@@ -1,5 +1,7 @@
 import * as THREE from 'three';
 import { random } from '../buildings.js';
+import { BAR } from '../street/car.js';
+import { pick } from '../street/cars.js';
 
 /**
  * The police: what one does wrong adds up to stars, cars come along the lanes (`chase` in src/street/traffic.js), their crew gets out and runs.
@@ -11,14 +13,16 @@ const CARS = [0, 1, 2, 2, 3, 4], CREW = 2, AGENTS = 6, EVERY = 4;      // cars b
 const SIGHT = 75, WITNESS = 35, THEFT = 15, HIDE = 11, NEAR = 24;                  // metres one is seen, metres from which others tell, and tell of a car that is taken, seconds unseen for a star, metres at which the crew gets out
 const WAY = 260, ASTRAY = 650;                                         // metres of road from which a car may come at first; to go, after which another one takes over
 const HOLDS = 1.1;                                                    // seconds beside one who stands until he is caught
-const CARS_OF = ['seat_leon_3', 'nissan_qashqai_2', 'seat_ibiza_5'], LOOK = { sex: 'man', age: 34, hair: 'cap', top: 'tee', low: 'trousers', bag: '', pattern: 'plain', skin: '#d3a07d', hairs: '#2e2018', tops: '#16233f', lows: '#141b2c', shoes: '#101113', bags: '#000', second: '#000', scale: 1, wide: 1.02, pace: 1.4 };
+// What agents wear since 2023 (tarragona.cat): midnight blue, yellow shoulders, a cap with a chequered band, or none
+const DRESS = { low: 'trousers', bag: '', pattern: 'police', tops: '#141a2c', lows: '#121726', shoes: '#0c0d0f', bags: '#141a2c', second: '#ffffff', pace: 1.4 }, SKINS = ['#e0b594', '#d3a07d', '#c08a66'], HAIRS = ['#2e2018', '#17120f', '#5a3d26'];
+const someone = (dice) => { const one = (l) => l[Math.floor(dice() * l.length)], man = dice() < 0.75; return { ...DRESS, sex: man ? 'man' : 'woman', age: 26 + dice() * 26, hair: man ? (dice() < 0.7 ? 'cap' : 'short') : 'tail', top: 'shirt', skin: one(SKINS), hairs: one(HAIRS), scale: (man ? 1.77 : 1.66) / 1.75 + (dice() - 0.5) * 0.06, wide: 1 + dice() * 0.05, rhythm: dice() }; };
 
 /** `caught(stars)` is called when they have one; `changed()` when the stars change. */
 export class Police {
-  constructor({ scene, me, ground, blocks, traffic, crowd, cars, extras, white, caught, changed }) {
-    Object.assign(this, { me, ground, blocks, traffic, crowd, cars, extras, white, caught, changed, points: 0, units: [], agents: [], hidden: 0, seen: false, last: null, look: 0, wait: 0, held: 0, plan: 0, dice: random(9107) });
+  constructor({ scene, me, ground, blocks, traffic, crowd, cars, extras, caught, changed }) {
+    Object.assign(this, { me, ground, blocks, traffic, crowd, cars, extras, caught, changed, points: 0, units: [], agents: [], hidden: 0, seen: false, last: null, look: 0, wait: 0, held: 0, plan: 0, dice: random(9107), fleet: [['gut_kuga', 5], ['gut_corolla', 2]] });   // five and two were bought in 2023 and 2025
     // the blue lights on the roof, one after the other
-    this.lamps = [-1, 1].map((q) => { const m = new THREE.InstancedMesh(new THREE.BoxGeometry(0.42, 0.11, 0.2).translate(q * 0.26, 0.05, 0.1), new THREE.MeshBasicMaterial({ toneMapped: false }), 8); m.count = 0; m.visible = m.frustumCulled = false; scene.add(m); return m; });
+    this.lamps = [-1, 1].map((q) => { const m = new THREE.InstancedMesh(new THREE.BoxGeometry(BAR.wide * 0.275, BAR.high + 0.012, BAR.long + 0.012).translate(q * BAR.wide * 0.365, 0, 0), new THREE.MeshBasicMaterial({ toneMapped: false }), 8); m.count = 0; m.visible = m.frustumCulled = false; scene.add(m); return m; });
   }
 
   get stars() { return STARS.filter((p) => this.points >= p).length; }
@@ -46,7 +50,7 @@ export class Police {
   rammed(car) { const u = this.units.find((q) => q.car.chase !== q); this.wrong('police'); if (u) for (; u.crew > 0 && this.agents.length < AGENTS; u.crew--) this.alight(car, null); }
 
   alight(car, unit) {
-    const side = this.dice() < 0.5 ? -1 : 1, x = car.x + side * 1.5 * Math.cos(car.yaw), z = car.z - side * 1.5 * Math.sin(car.yaw), a = this.extras.get({ ...LOOK, rhythm: this.dice() });
+    const side = this.dice() < 0.5 ? -1 : 1, x = car.x + side * 1.5 * Math.cos(car.yaw), z = car.z - side * 1.5 * Math.sin(car.yaw), a = this.extras.get(someone(this.dice));
     if (a) this.agents.push(Object.assign(a, { x, z, y: this.ground.top(x, z), yaw: car.yaw, v: 0, unit, stuck: 0, aside: 0, leap: 0, tries: 0, lost: 0 }));
   }
 
@@ -72,7 +76,7 @@ export class Police {
   draw(time) {
     const m = new THREE.Matrix4(), up = new THREE.Matrix4(), on = Math.floor(time * 5) % 2;
     this.lamps.forEach((lamp, i) => {
-      lamp.count = 0; for (const { car } of this.units) if (car.lane && lamp.count < 8) lamp.setMatrixAt(lamp.count++, this.cars.place(car, m).multiply(up.makeTranslation(0, this.cars.kinds[car.name].H, 0)));
+      lamp.count = 0; for (const { car } of this.units) if (car.lane && lamp.count < 8) lamp.setMatrixAt(lamp.count++, this.cars.place(car, m).multiply(up.makeTranslation(0, this.cars.kinds[car.name].top(BAR.at) + 0.112, (BAR.at - 0.5) * this.cars.kinds[car.name].L)));
       lamp.visible = lamp.count > 0; lamp.instanceMatrix.needsUpdate = true; lamp.material.color.setRGB(0.02, on === i ? 0.35 : 0.03, on === i ? 1.6 : 0.16);
     });
   }
@@ -99,7 +103,7 @@ export class Police {
       this.way = { far, goal };
     }
     if ((this.wait -= dt) < 0 && this.units.length < CARS[stars] && this.way) {
-      this.wait = EVERY; const u = { ...this.way, crew: CREW, halt: false, wants: false }, c = traffic.summon({ name: CARS_OF[Math.floor(this.dice() * CARS_OF.length)], year: 2019, colour: this.white, chase: u, eager: 1, within: this.wide ?? WAY }, camera);
+      this.wait = EVERY; const u = { ...this.way, crew: CREW, halt: false, wants: false }, c = traffic.summon({ name: pick(this.fleet, this.dice()), year: 2023, colour: new THREE.Color(0xffffff), chase: u, eager: 1, within: this.wide ?? WAY }, camera);
       if (c) { u.car = c; this.wide = WAY; this.units.push(u); } else { this.wait = 0.5; this.wide = Math.min(900, (this.wide ?? WAY) + 80); }
     }
     for (const u of this.units) if (u.crew === CREW && !u.car.turn && !((u.far.get(u.car.lane) ?? Infinity) < ASTRAY) && Math.hypot(u.car.x - me.x, u.car.z - me.z) > 60 && !traffic.seen(u.car, camera)) { traffic.gone(u.car); this.wait = Math.min(this.wait, 0.5); }
@@ -119,6 +123,8 @@ export class Police {
       let gx = (to.x - a.x) / l, gz = (to.z - a.z) / l; if ((a.aside -= dt) > 0) [gx, gz] = [gx * 0.3 - gz * a.way, gz * 0.3 + gx * a.way];
       const turn = Math.atan2(-gx, -gz) - a.yaw, want = l < (to === home ? 2 : 0.9) ? 0 : 4.3 + 0.12 * stars; a.yaw += Math.atan2(Math.sin(turn), Math.cos(turn)) * Math.min(1, dt * 9); a.v += (want - a.v) * Math.min(1, dt * 5);
       const p = { x: a.x - Math.sin(a.yaw) * a.v * dt, z: a.z - Math.cos(a.yaw) * a.v * dt }; const leaps = (a.leap -= dt) > 0; if (!leaps) traffic.push(p, 0.24); this.blocks.push(p, 0.24, this.ground.at(p.x, p.z) + (leaps ? 1.3 : 0));
+      // an arm's length from the player, and not inside each other
+      for (const [o, room] of [...(foot ? [[me, 0.75]] : []), ...this.agents.filter((b) => b !== a && !b.fallen).map((b) => [b, 0.6])]) { const dx = p.x - o.x, dz = p.z - o.z, l = Math.hypot(dx, dz); if (l < room) { const w = l > 0.01 ? [dx / l, dz / l] : [Math.cos(a.yaw), -Math.sin(a.yaw)]; p.x += w[0] * (room - l); p.z += w[1] * (room - l); } }
       const step = Math.hypot(p.x - a.x, p.z - a.z); a.x = p.x; a.z = p.z; a.stuck = a.v > 1 && step < a.v * dt * 0.4 ? a.stuck + dt : 0; if (a.stuck > 0.3) { a.stuck = 0; if (++a.tries % 2) { a.aside = 1; a.way = this.dice() < 0.5 ? -1 : 1; } else { a.leap = 0.9; a.aside = 0; } }   // round it, else over it, if it is no higher than a car
       a.y += (this.ground.top(a.x, a.z) + (leaps ? 0.9 * Math.sin(Math.PI * Math.min(1, a.leap / 0.9)) : 0) - a.y) * Math.min(1, dt * 14); const eye = Math.hypot(a.x - camera.position.x, a.z - camera.position.z);
       w.group.position.set(a.x, a.y, a.z); w.group.rotation.set(0, a.yaw, 0, 'YXZ'); w.detail(eye > 16, eye < 32, eye); w.move(a.v, dt);

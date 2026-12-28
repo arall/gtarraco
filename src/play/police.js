@@ -118,8 +118,8 @@ export class Police {
     for (const c of block.cars) { const i = cars.all.indexOf(c); if (i < 0 || c.taken) continue; if (c.group) cars.fold(c); cars.free(c); cars.all.splice(i, 1); } cars.eye.x = 1e9;
   }
 
-  /** The nearest of their cars, for the ear. */
-  get siren() { const d = (c) => Math.hypot(c.x - this.me.x, c.z - this.me.z); return this.units.map((u) => u.car).sort((a, b) => d(a) - d(b))[0] ?? null; }
+  /** The nearest of their cars with a siren on, for the ear: it is off once the whole crew is out, and a car without a light bar has none. */
+  get siren() { const d = (c) => Math.hypot(c.x - this.me.x, c.z - this.me.z); return this.units.filter((u) => u.crew && u.car.lane && u.car.chase === u && this.cars.kinds[u.car.name].lit).map((u) => u.car).sort((a, b) => d(a) - d(b))[0] ?? null; }
 
   /** After the traffic has moved. */
   draw(time) {

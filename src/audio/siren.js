@@ -2,7 +2,7 @@
  * The siren of the police. The bars of their cars come from Federal Signal Vama, whose sheets give the tones: a wail from 600 to 1200 Hz twelve times a minute, and a yelp, the same
  * 180 times a minute. No recording of one in Tarragona is free to use, so the tones are made here; that they wail on the way and yelp when they are near is guessed.
  */
-const LOW = 600, HIGH = 1200, WAIL = 60 / 12, YELP = 60 / 180, CLOSE = 28, LOUD = 0.13, HEARD = 260;
+const LOW = 600, HIGH = 1200, WAIL = 60 / 12, YELP = 60 / 180, CLOSE = 28, LOUD = 0.13, HEARD = 65;
 
 export function createSiren(ctx, output) {
   const all = ctx.createGain(), tone = ctx.createOscillator(), horn = ctx.createBiquadFilter(), ring = ctx.createBiquadFilter(), air = ctx.createBiquadFilter(), pan = ctx.createStereoPanner(); all.gain.value = 0;

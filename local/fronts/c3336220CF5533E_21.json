@@ -1,6 +1,6 @@
 {
   "wall": "c3336220CF5533E_21",
-  "note": "The parking threshold follows the pavement from -0.739 m at the left jamb to -0.475 m at the right, relative to the wall midpoint. Rear floor depth is approximate.",
+  "note": "The parking threshold follows the pavement from -0.739 m at the left jamb to -0.475 m at the right, relative to the wall midpoint. Rear floor depth is approximate. The ambulance bay ends at glazed doors beneath AMBULÀNCIES. Its 4.8 m depth, concealed right pane, extent of left glazing and sign projections are estimates. Small unreadable notices omitted.",
   "sections": [
     {
       "x0": 0,
@@ -2530,7 +2530,27 @@
           "style": "",
           "deep": 4.8,
           "thick": 0.28,
-          "back": "open",
+          "back": {
+            "ground": [{
+              "kind": "glazing", "x0": 23.92, "x1": 26.88, "h0": 0, "h1": 2.39,
+              "grid": {"cols": 4, "rows": 1},
+              "door": {"x0": 24.66, "x1": 26.14, "h1": 2.36},
+              "skin": {"m": "metal_brushed", "t": [184, 185, 175]},
+              "inside": "office", "depth": 0.06
+            }],
+            "extras": [{
+              "type": "sign", "x0": 23.92, "x1": 26.88, "h0": 2.47, "h1": 3.14,
+              "text": "AMBULÀNCIES", "font": "bold", "board": [197, 210, 159], "ink": [26, 35, 52]
+            }]
+          },
+          "left": {
+            "ground": [{
+              "kind": "glazing", "x0": 0.08, "x1": 2.68, "h0": 0, "h1": 3.29,
+              "grid": {"cols": 3, "rows": 1}, "transom": 2.5,
+              "skin": {"m": "metal_brushed", "t": [180, 180, 173]},
+              "inside": "office", "depth": 0.05
+            }]
+          },
           "skin": {
             "m": "travertine",
             "t": [
@@ -2628,12 +2648,20 @@
             214
           ],
           "ink": [
-            32,
-            60,
-            114
+            31,
+            111,
+            170
           ],
           "font": "bold",
           "style": "filling"
+        },
+        {
+          "type": "blade_sign", "x0": 23.49, "x1": 23.61, "h0": 3.83, "h1": 4.17,
+          "out": 1.05, "text": "URGÈNCIES", "font": "bold", "style": "outlined filling",
+          "board": [230, 233, 229], "ink": [31, 111, 170]
+        },
+        {
+          "type": "plaque", "style": "no parking", "x0": 23.42, "x1": 23.72, "h0": 2.04, "h1": 2.58
         },
         {
           "x0": 16.95,

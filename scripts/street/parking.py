@@ -98,7 +98,10 @@ for refs, t in ways.values():
             along += l
 spots = [s for s in spots if -1250 < s[0] < 1250 and -950 < s[1] < 950]
 # Seen otherwise in the panoramas: strips [from, to, half width] where the map has parking and the street has none (Carrer Unio: posts along the west kerb, Rambla to Reding, and the bus stop before Cardenal Cervantes).
-BARE = [((-170, 113), (-243.5, 221.4), 1.5), ((-275.2, 260.2), (-279.4, 267.2), 2)]
+BARE = [((-170, 113), (-243.5, 221.4), 1.5), ((-275.2, 260.2), (-279.4, 267.2), 2),
+        ((-91.9, -406.3), (-89.7, -408.8), 1.2),  # Poblet garage, sp_0861
+        ((-283.4, -281), (-279.65, -275.94), 1.2),  # Wooden garage on López Peláez, sp_1166
+        ((-274.38, -269.70), (-255.32, -244.00), 1.5)]  # Hospital emergency access on López Peláez
 def by(s, a, b):
     l = math.hypot(b[0] - a[0], b[1] - a[1])
     t = min(max(((s[0] - a[0]) * (b[0] - a[0]) + (s[1] - a[1]) * (b[1] - a[1])) / l ** 2, 0), 1)

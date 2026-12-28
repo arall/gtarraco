@@ -1,0 +1,34 @@
+{
+  "wall":"c3535814CF5533F_1",
+  "note":"Terracotta single bay, pale arch rising from a limestone dado, two diminishing iron balconies. Lower screen and upper flower boxes follow the panoramas; door detail from Catastro. Number unreadable.",
+  "sections":[{
+    "x0":0,"x1":4.21,"top":9.68,
+    "skin":{"m":"stucco_old","t":[210,135,104],"wear":0.15},
+    "base":{"top":1.78,"skin":{"m":"travertine","t":[182,171,154]}},
+    "bands":[{"x0":0,"x1":4.21,"h0":1.78,"h1":2.1,"skin":{"m":"stucco_smooth","t":[239,219,185]}}],
+    "ground":[{"kind":"door","x0":1.05,"x1":2.72,"h0":0.12,"h1":2.61,"head":"round","depth":0.41,"style":"old wooden plank door iron ring letter slot no knob","leaves":1,"fanlight":0.83,"skin":{"m":"wood_varnished","t":[82,46,34]},"surround":{"style":"flat","w":0.23,"out":0.012,"foot":0,"skin":{"m":"stucco_smooth","t":[239,219,185]}},"reveal":{"m":"stucco_smooth","t":[223,202,170]}}],
+    "windows":[
+      {"x0":1.36,"x1":2.61,"h0":3.77,"h1":6.17,"depth":0.3,"frame":{"skin":{"m":"wood_painted","t":[79,53,40]},"leaves":2},"surround":{"style":"flat","w":0.17,"out":0.015,"skin":{"m":"stucco_smooth","t":[237,218,185]}},"blind":{"type":"cord","down":0.14,"skin":{"m":"slats_wood","t":[139,102,69]}},"sill":null},
+      {"x0":1.42,"x1":2.52,"h0":6.63,"h1":8.87,"depth":0.22,"frame":{"skin":{"m":"metal_painted","t":[216,211,200]},"leaves":2},"surround":{"style":"flat","w":0.16,"out":0.015,"skin":{"m":"stucco_smooth","t":[241,228,206]}},"blind":{"type":"roller","down":0.19,"skin":{"m":"slats_roller","t":[229,225,216]}},"sill":null}
+    ],
+    "balconies":[
+      {"x0":0.96,"x1":3.07,"h":3.77,"out":0.63,"slab":{"style":"moulded","thick":0.13,"skin":{"m":"stucco_smooth","t":[231,215,189]}},"rail":{"type":"iron","style":"plain","h":0.99,"skin":{"m":"metal_painted","t":[43,41,39]}}},
+      {"x0":1.15,"x1":2.78,"h":6.63,"out":0.39,"slab":{"style":"moulded","thick":0.12,"skin":{"m":"stucco_smooth","t":[223,203,174]}},"rail":{"type":"iron","style":"plain","h":0.94,"skin":{"m":"metal_painted","t":[44,42,39]}},"plants":0.32}
+    ],
+    "trims":[
+      {"type":"cornice","style":"moulded","x0":1.32,"x1":2.71,"h0":3.37,"h1":3.64,"out":0.43,"skin":{"m":"stucco_smooth","t":[235,215,184]}},
+      {"type":"cornice","style":"moulded","x0":1.38,"x1":2.59,"h0":6.38,"h1":6.51,"out":0.24,"skin":{"m":"stucco_smooth","t":[232,211,181]}},
+      {"type":"cornice","style":"moulded","x0":0,"x1":4.21,"h0":9.27,"h1":9.62,"out":0.24,"skin":{"m":"stucco_smooth","t":[238,218,187]}},
+      {"type":"string","x0":0,"x1":4.21,"h0":9.62,"h1":9.68,"out":0.29,"skin":{"m":"roof_tile","t":[157,85,55]}}
+    ],
+    "extras":[
+      {"type":"net","style":"see-through","x0":0.98,"x1":3.05,"h0":3.8,"h1":4.74,"out":0.65,"skin":{"m":"fabric","t":[55,52,49]}},
+      {"type":"planter","x0":1.17,"x1":1.66,"xs":[1.17,2.24],"h0":7.33,"h1":7.54,"out":0.59,"skin":{"m":"metal_painted","t":[54,51,47]}},
+      {"type":"downpipe","x0":3.45,"x1":3.56,"h0":2.72,"h1":9.42,"skin":{"m":"metal_painted","t":[183,102,68]}},
+      {"type":"alarm","x0":3.02,"x1":3.24,"h0":5.54,"h1":5.83,"out":0.07},
+      {"type":"cable","x0":0,"x1":1.36,"h0":2.72,"h1":2.81},
+      {"type":"cable","x0":2.8,"x1":4.21,"h0":2.37,"h1":2.48},
+      {"type":"cables","x0":2.75,"x1":4.21,"h0":5.66,"h1":5.77}
+    ]
+  }]
+}

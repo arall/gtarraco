@@ -6,7 +6,9 @@ here: their edges stand in local/landmarks/cathedral/ground_edge.md.
 Seen in the panoramas: Major, Merceria, Calderers, the crossings, the plaza's south half. Guessed: the middle of Cuirateries
 (seen aslant from both ends), the empty plot in Calderers, all heights across the streets, what cars hid in the crossing by Merceria.
 """
+import json
 import math
+from pathlib import Path
 
 import numpy as np
 from shapely import affinity
@@ -54,10 +56,17 @@ walk = unary_union([MAJOR.rect(-10, -.3, 54, .3), MERCERIA.rect(-30, 0, 53, .3),
 free = unary_union([p for p in getattr(free, 'geoms', [free]) if p.intersects(walk)])
 # It runs on under the fronts, whose doors stand back.
 outline = free.buffer(.7, join_style='mitre').intersection(reach).buffer(0)
+# Neighbours were cut against the published footprint. Keep it when updating
+# surfaces: later edits to the house plan would otherwise move shared seams.
+target = Path('public/city/ground/part_alta.json')
+if target.exists():
+    footprint = json.loads(target.read_text())['outline']
+    parts = [Polygon(p[0], p[1:]) for p in footprint]
+    outline = parts[0] if len(parts) == 1 else unary_union(parts)
 plan = Plan(outline)
-ends = [MERCERIA.end(-33, -9, 1, 0, 16), CALDERERS.end(-9, 0, 1, 0, 6), CUIRATERIES.end(-27, 0, 1, 0, 6), CUIRATERIES.end(62, 1, -1, 0, 6),      # below BAIXADA scripts/ground/ferrers_ground.py goes on: no end there
+ends = [CALDERERS.end(-9, 0, 1, 0, 6), CUIRATERIES.end(-27, 0, 1, 0, 6), CUIRATERIES.end(62, 1, -1, 0, 6),      # below BAIXADA scripts/ground/ferrers_ground.py goes on: no end there
         COQUES.end(21, 0, -1, 0, 5),        # Coques goes on to the north in coques_ground.py: no end there
-        FORUM.end(16, -35, -.32, .947, 7), FORUM.end(71, -7, -1, 0, 5), FORUM.end(66, 10, 0, -1, 6)]
+        FORUM.end(71, -7, -1, 0, 5), FORUM.end(66, 10, 0, -1, 6)]
 
 along = lambda pts, s: float(np.interp(s, *np.array(pts).T))
 def strip(street, left, right, s0, s1):
@@ -216,7 +225,13 @@ plan.iron('cover', SEU, [(-.1, -.95, .5), (-1.3, .4, .35), (10.3, 7.3, 1, .85), 
 # asphalt from the east, its kerb round the head of the square, the pavement of the corner
 tarred = SEU.poly([(44.6, 2.4), (45.4, .2), (48.2, -5.4), (49.2, -7.6), (52, -7.9), (55.4, -9.3), (59.2, -12.1), (62, -15.3), (64.6, -19.6), (67, -24), (80, -24), (80, 15), (40, 15)])
 plan.lay('road', tarred.difference(IGLESIAS.rect(0, -8, 36, 8)), LOW, SEU)
-corner = SEU.poly([(62.8, -4.2), (63.4, -5.6), (64.6, -6.2), (66, -5.9), (76, 0), (86, 6), (86, 15), (66.8, 15), (67, 9.3), (65, 8), (63.4, 5.4), (62.3, 2.8), (62, .2), (62.2, -2.4)])
+# Run 0542, 1437718749.08: the kerb follows Patriarca past the five stripes
+# before rounding the corner. The diagonal survey boundary is not a kerb.
+PATRIARCA = Street((369.4, -186.4), (331.6, -214.3))
+turn = [PATRIARCA.at(s, t) for s, t in [(45.4, 1.14), (50.5, 1.14), (51, 1.3), (51.45, 1.7)]]
+corner = Polygon([*[SEU.at(*p) for p in [(62.8, -4.2), (63.4, -5.6), (64.6, -6.2), (66, -5.9), (76, 0), (86, 6), (86, 15)]],
+                  PATRIARCA.at(44, 5), PATRIARCA.at(44, 1.14), *turn,
+                  *[SEU.at(*p) for p in [(67, 9.3), (65, 8), (63.4, 5.4), (62.3, 2.8), (62, .2), (62.2, -2.4)]]])
 plan.lay('paver', corner, TOP, SEU)
 # guessed: a walk along the houses in the east, hidden by building works
 walk_e = built.buffer(1.3, join_style='mitre').intersection(SEU.rect(66, -26, 90, 1)).difference(corner)
@@ -227,7 +242,11 @@ bay = lambda s, t, a: SEU.shape(affinity.rotate(affinity.translate(LineString([(
 plan.lay('white', unary_union([bay(46.4 + k * 2, 1.4 + k * 1.33, 33) for k in range(4)]), LOW, SEU)
 box_ = LineString([(47.9, -5.9), (50.8, -6.6), (49.2, -4.2), (47.9, -5.9)]).buffer(.06, cap_style='flat')
 cage = LineString([(51.7, 9), (53.4, 7), (55, 8.4), (53.5, 10.3), (51.7, 9)]).buffer(.06, cap_style='flat')
-plan.lay('white', unary_union([SEU.rect(63.7 + k * .55, 9.9 + k * .75, 65.7 + k * .55, 10.25 + k * .75) for k in range(5)]).difference(corner), LOW, SEU)
+plan.game_kerb('granite', LineString([*turn, SEU.at(67, 9.3)]).intersection(outline), corner, TOP, .18)
+# Same estimated stripe spacing as patriarca_ground.py, clipped by each plan.
+for k in range(5):
+    t = -1.96 + k * .68
+    plan.lay('white', PATRIARCA.rect(47.92, t, 50.4, t + .34), LOW, PATRIARCA)
 plan.lay('yellow', unary_union([SEU.shape(g) for g in (box_, cage, LineString([(55.2, -8.6), (59, -11.6), (61.7, -14.8), (64.3, -19.2), (66.4, -23)]).buffer(.05))]).intersection(tarred), LOW, SEU)
 
 # ---------------------------------------------------------------- Coques and Pare Iglesias: cobbled squares between rows of stone
@@ -304,5 +323,9 @@ vales = [vale(MID, (2.4, 0), (50.4, 0), 2.2, 2.2, .06, .2), vale(MID, (-5.4, 0),
 TABLES = [(13.6, -18.4), (15.4, -17.8), (17.4, -16.9), (19.2, -16.2), (12.9, -16), (15, -15.2), (17.2, -14.6), (11.9, -13.8), (14.3, -13), (16.6, -12.3), (11.6, -11.5), (13.9, -11), (11.2, -9.3)]
 post = lambda street, s, t: ['bollard', *street.at(s, t), 0]
 # Cavallers and Nau go on without a seam: scripts/ground/nau_ground.py
-plan.write('public/city/ground/part_alta.json', MAJOR, ends, beside=[MISERICORDIA.rect(4, -6, 8.1, 6), MISERICORDIA.rect(45.9, 0, 50, 10)], sunk=TOP, fine=.55, vales=vales, trees=[], drop=['bollard', 'table'],
+# cols_gap reads this outline, so describe its seam directly on the Merceria axis.
+cols_edge = MERCERIA.rect(-33.2, -12, -32.9, 5).difference(built.buffer(-.7))
+# Patriarca also reads this outline. Clear both mouths.
+patriarca_edge = unary_union([PATRIARCA.rect(0, -2.1, 4.3, 1.1), PATRIARCA.rect(44, -3.4, 51.3, 3.1)])
+plan.write('public/city/ground/part_alta.json', MAJOR, ends, beside=[MISERICORDIA.rect(4, -6, 8.1, 6), MISERICORDIA.rect(45.9, 0, 50, 10), cols_edge, patriarca_edge], sunk=TOP, fine=.55, vales=vales, trees=[], drop=['bollard', 'table'],
            things=[*[['table', *FORUM.at(s, t), s * 1.3] for s, t in TABLES], post(CUIRATERIES, 2.5, -1.25), post(CUIRATERIES, 2.5, .15), post(CUIRATERIES, -3.2, .1), post(MERCERIA, 38.6, 3.05), post(MERCERIA, 38.6, -.95)])

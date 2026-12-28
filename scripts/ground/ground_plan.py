@@ -150,7 +150,7 @@ class Marks:
 
 # Seen from afar: small things are left out, and paint and squares lie on an uncut ground instead of being let into it (src/city/paving.js).
 SMALL = {'cover', 'lid', 'hatch', 'sheet', 'pit', 'patch', 'row', 'pale', 'earth', 'gutter', 'mortar', 'grid', 'drain'}
-OVER = {'white', 'yellow', 'blue', 'cobble', 'setts'}
+OVER = {'white', 'yellow', 'blue', 'green', 'cobble', 'setts'}
 
 def plain(pieces):
     """The ground for the distance out of the same layers: (kind, shape, h, o, turn)."""

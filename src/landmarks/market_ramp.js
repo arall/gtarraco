@@ -1,12 +1,15 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { tighten } from '../engine/tighten.js';
 
 // Along the shop fronts from c3032914 to c3032913. Estimated widths and
 // portal position; the camera car passed s=.9 and 5.8 at 31.16 and 30.17 m.
 const x0 = -496.31, z0 = 144.84, length = Math.hypot(16.24, 10.38);
 const dx = 16.24 / length, dz = -10.38 / length;
 const at = (s, t) => [x0 + dx*s - dz*t, z0 + dz*s + dx*t];
-const start = -1, end = 16, left = 3.15, right = 7.25;
+// The Lleida crossing kerb runs from t=6.34 to 6.40 along the mouth.
+// Meet its face with the outside of the 27 cm parapet.
+const start = -1, end = 16, left = 3.15, right = 6.21;
 export const marketCut = [at(start, left), at(end, left), at(end, right), at(start, right)];
 
 export function marketRamp(ground, blocks) {
@@ -69,7 +72,9 @@ export function marketRamp(ground, blocks) {
   for (const t of [left,centre,right]) pipe(point(end,t,y),point(end,t,y+.39),.019);
   blocks.add(at(end,left),at(end,right),y+.45);
   for (const [pieces, color] of [[road,0x535358],[stone,0xc7af99],[steel,0x999d9e],[dark,0x171516]]) {
-    const mesh = new THREE.Mesh(mergeGeometries(pieces),new THREE.MeshLambertMaterial({ color }));
+    const geometry = mergeGeometries(pieces);
+    tighten(geometry); // makePaving has already awaited tightReady.
+    const mesh = new THREE.Mesh(geometry,new THREE.MeshLambertMaterial({ color }));
     mesh.castShadow = mesh.receiveShadow = true;
     group.add(mesh);
   }

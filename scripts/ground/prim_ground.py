@@ -1,6 +1,6 @@
 """The ground of Plaça del General Prim: island, terrace, forecourt of the church of Sant Joan, and the mouths of Gasòmetre, Rebolledo, Apodaca and Caputxins.
 
-usage: python3 scripts/ground/prim_ground.py      after street_levels.py and unio_ground.py, from whose edge it goes on without an end
+usage: python3 scripts/ground/prim_ground.py      after street_levels.py, unio_ground.py and caputxins_prim_ground.py
 Writes public/city/prim.json (paving, and in `site` the steps, walls and beds that src/landmarks/prim.js builds) and public/city/prim.bin.
 The forecourt lies up to 3 m over Rebolledo beside it: the terrain of 4 m cannot hold both. prim.bin has the heights of the cells there every 12.5 cm
 (centimetres, rows from the north), with the leap inside the walls, prim_base.bin the same without the steps, for the paving to lie on; the houses stay where they were measured, views.World(real=True) reads the finer heights.
@@ -190,7 +190,8 @@ def whole_kerb(kind, line, high, h, w):
     lay_kerb(kind, LineString(p), high, h, w)
 plan.game_kerb = whole_kerb
 # Rebolledo and Apodaca continue in prim_sud_ground.py.
-ends = [K.end(18, 0, -1, 0, 7)]
+ends = []
+caputxins = Polygon(json.load(open('public/city/ground/caputxins_prim.json'))['outline'][0][0])
 
 # ---------------------------------------------------------------- pavements
 FOOT = [STAIRS.at(FLIGHT, 1.98), STAIRS.at(FLIGHT, -2.02)]
@@ -346,7 +347,7 @@ bare = [[[-372, 300], [-372, 372], [-363, 392], [-296, 392], [-278, 378], [-278,
 
 plan.pieces = [(k, set_precision(g, 1e-4), *rest) for k, g, *rest in plan.pieces]
 SITE |= {'church': church_steps, 'stairs': stair_steps, 'platform': platform_steps, 'ramp': rings(RAMP)[0], 'bed': rings(BED)[0], 'stones': STONES, 'rubble': RUBBLE, 'cheek': CHEEK, 'face': FACE, 'low': LOW, 'fence': FENCE, 'plot': BORDER, 'retain': [[round(v, 3) for v in p] for p in LineString(BORDER).offset_curve(.12).coords], 'separators': SEPARATORS, 'island': [[round(v, 3) for v in q] for q in island.exterior.coords[:-1]], 'ledges': LEDGES, 'shades': SHADES}
-plan.write('public/city/prim.json', R, ends, beside=[solid.intersection(outline.buffer(1.5)), solid, unio.intersection(outline.buffer(1.5))], sunk=SUNK, fine=.55, grain=1, dips=dips, trees=trees, things=things, bare=bare,
+plan.write('public/city/prim.json', R, ends, beside=[solid.intersection(outline.buffer(1.5)), solid, unio.intersection(outline.buffer(1.5)), caputxins.intersection(outline.buffer(1.5))], sunk=SUNK, fine=.55, grain=1, dips=dips, trees=trees, things=things, bare=bare,
            drop=['bollard', 'bin', 'recycling', 'signal', 'lamp', 'stop', 'table', 'bench', 'tap'], site=SITE)
 high.tofile('public/city/prim.bin'); base.tofile('public/city/prim_base.bin'); deep.tofile('public/city/prim_plot.bin')
 print('prim.bin', high.shape, high.min() / 100, high.max() / 100)

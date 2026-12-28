@@ -1,9 +1,17 @@
 {
  "wall": "c3835107CF5533F_1",
- "note": "Only a yard wall 3.3 m high: brown shutter in ochre render, a pier of bare golden stone, and the edge of the neighbour's arched gate.",
+ "note": "Yard wall with a brown shutter and golden stone pier. The first 40 cm belong to the adjoining gate: arched_gate.js draws the arch and right leaf here. The section keeps the roof height only.",
  "sections": [
   {
    "x0": 0,
+   "x1": 0.4,
+   "low": 3.32,
+   "top": 3.32,
+   "skin": {"m": "stucco_old", "t": [160, 144, 116]},
+   "bands": [], "trims": [], "windows": [], "balconies": [], "ground": [], "extras": []
+  },
+  {
+   "x0": 0.4,
    "x1": 0.42,
    "top": 3.32,
    "skin": {
@@ -18,26 +26,7 @@
    "trims": [],
    "windows": [],
    "balconies": [],
-   "ground": [
-    {
-     "kind": "gate",
-     "x0": 0.0,
-     "x1": 0.4,
-     "h0": -0.2,
-     "h1": 1.9,
-     "head": "flat",
-     "depth": 0.2,
-     "skin": {
-      "m": "metal_painted",
-      "t": [
-       40,
-       42,
-       46
-      ]
-     },
-     "style": "plain gate, full"
-    }
-   ],
+    "ground": [],
    "extras": []
   },
   {

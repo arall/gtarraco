@@ -1,0 +1,35 @@
+{
+  "wall":"c3331505CF5533A_0",
+  "note":"Catastro only, no plate views for triangulation. Four pale clad floors, deep left loggias, broad middle lights and narrow right lights. Storey levels, spacing, projections, recesses, frame divisions, blinds, guard and sign dimensions, materials and daylight colours estimated from the oblique photograph against the surveyed width and height. The foreground canopy hides the ground floor; its attachment is unclear, so neither canopy nor hidden entrances or shopfronts are specified.",
+  "sections":[{
+    "x0":0,"x1":9.89,"top":18.6,
+    "skin":{"m":"panel","t":[221,216,207],"wear":0.12},
+    "bands":[
+      {"x0":0.18,"x1":3.22,"h0":4.15,"h1":18.6,"out":0.87,"skin":{"m":"panel","t":[221,216,207]}},
+      {"x0":3.22,"x1":6.4,"h0":4.15,"h1":18.6,"out":0.98,"skin":{"m":"panel","t":[224,219,211]}},
+      {"x0":6.4,"x1":8.23,"h0":4.15,"h1":18.6,"out":0.53,"skin":{"m":"panel","t":[220,215,206]}}
+    ],
+    "windows":[
+      {"x0":0.46,"x1":2.9,"h0":5.4,"h1":7.37,"hs":[5.4,8.87,12.34,15.81],"depth":0.83,"frame":{"leaves":2,"skin":{"m":"metal_painted","t":[74,70,65]}},"glass":"dark","sill":null},
+      {"x0":3.55,"x1":5.97,"h0":5.4,"h1":7.23,"depth":0.24,"frame":{"leaves":2,"skin":{"m":"metal_painted","t":[107,105,99]}},"glass":"dark","sill":null},
+      {"x0":3.55,"x1":5.97,"h0":8.87,"h1":10.7,"hs":[8.87,15.81],"depth":0.24,"frame":{"leaves":2,"skin":{"m":"metal_painted","t":[107,105,99]}},"blind":{"type":"roller","down":0.78,"skin":{"m":"slats_roller","t":[190,188,181]}},"sill":null},
+      {"x0":3.55,"x1":5.97,"h0":12.34,"h1":14.17,"depth":0.24,"frame":{"leaves":2,"skin":{"m":"metal_painted","t":[107,105,99]}},"blind":{"type":"roller","down":0.25,"skin":{"m":"slats_roller","t":[190,188,181]}},"sill":null},
+      {"x0":6.88,"x1":7.82,"h0":5.4,"h1":7.23,"depth":0.22,"frame":{"leaves":1,"skin":{"m":"metal_painted","t":[101,98,93]}},"glass":"dark","sill":null},
+      {"x0":6.88,"x1":7.82,"h0":8.87,"h1":10.7,"hs":[8.87,12.34,15.81],"depth":0.22,"frame":{"leaves":1,"skin":{"m":"metal_painted","t":[101,98,93]}},"blind":{"type":"roller","down":0.85,"skin":{"m":"slats_roller","t":[183,180,173]}},"sill":null}
+    ],
+    "extras":[
+      {"type":"bar","line":[[0.44,5.49,0.89],[2.92,5.49,0.89]],"hs":[5.49,5.64,5.79,5.94,8.96,9.11,9.26,9.41,12.43,12.58,12.73,12.88,15.9,16.05,16.2,16.35],"w":0.055,"d":0.05,"skin":{"m":"metal_painted","t":[65,46,40]}},
+      {"type":"bar","line":[[0.62,5.4,0.89],[0.62,5.94,0.89]],"xs":[0.62,1.68,2.74],"hs":[5.4,8.87,12.34,15.81],"w":0.04,"d":0.045,"skin":{"m":"metal_painted","t":[65,46,40]}},
+      {"type":"bar","line":[[3.53,8.96,1],[5.99,8.96,1]],"hs":[8.96,9.11,9.26,9.41,12.43,12.58,12.73,12.88,15.9,16.05,16.2,16.35],"w":0.055,"d":0.05,"skin":{"m":"metal_painted","t":[65,46,40]}},
+      {"type":"bar","line":[[3.7,8.87,1],[3.7,9.41,1]],"xs":[3.7,4.76,5.82],"hs":[8.87,12.34,15.81],"w":0.04,"d":0.045,"skin":{"m":"metal_painted","t":[65,46,40]}},
+      {"type":"bar","line":[[6.86,5.49,0.55],[7.84,5.49,0.55]],"hs":[5.49,5.64,5.79,5.94,8.96,9.11,9.26,9.41,12.43,12.58,12.73,12.88,15.9,16.05,16.2,16.35],"w":0.055,"d":0.05,"skin":{"m":"metal_painted","t":[65,46,40]}},
+      {"type":"sign","x0":3.45,"x1":6.05,"h0":5.32,"h1":6.02,"out":0.1,"board":[241,240,232],"text":""},
+      {"type":"sign","x0":3.99,"x1":5.96,"h0":5.55,"h1":5.79,"out":0.015,"board":null,"ink":[31,66,122],"font":"serif","text":"Crédito y Caución"},
+      {"type":"painting","x0":3.53,"x1":3.92,"h0":5.48,"h1":5.86,"out":0.1,"shapes":[
+        {"t":[31,66,122],"curve":true,"points":[[0.18,0.65],[0.04,0.51],[0.05,0.21],[0.28,0.03],[0.59,0.04],[0.82,0.22],[0.61,0.44],[0.37,0.4]]},
+        {"t":[31,66,122],"curve":true,"points":[[0.66,0.61],[0.96,0.83],[0.97,0.43],[0.84,0.31]]},
+        {"t":[179,38,49],"curve":true,"points":[[0.25,0.76],[0.42,0.96],[0.79,0.97],[0.51,0.57]]}
+      ]}
+    ]
+  }]
+}

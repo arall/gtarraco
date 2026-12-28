@@ -12,7 +12,7 @@ from shapely import affinity
 from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import unary_union
 
-from ground_plan import Marks, Plan, Street, bed_line, houses, laid_at, polygons, smooth
+from ground_plan import Marks, Plan, Street, bed_line, cleared, houses, laid_at, polygons, rings, smooth
 
 AXIS = Street((-270, 28), (-103, 139))
 rect, poly = AXIS.rect, AXIS.poly
@@ -27,7 +27,9 @@ free = reach.difference(unary_union([houses(), yards]))
 free = max(polygons(free), key=lambda p: p.area)
 outline = max(polygons(free.buffer(.7, join_style='mitre').intersection(reach).difference(yards.buffer(-.02)).buffer(0)), key=lambda p: p.area)
 plan = Plan(outline)
-ends = [AXIS.end(-334.5, -46, 0, 1, 7), AXIS.end(-211, -46, 0, 1, 14), AXIS.end(-67, -46, 0, 1, 20), AXIS.end(-215, 19, 0, -1, 22), AXIS.end(-67, 24, 0, -1, 20)]
+# Cajal and Colom Nord meet t=19 from s=-232.88 to the east chamfer.
+ends = [AXIS.end(-334.5, -46, 0, 1, 7), AXIS.end(-211, -46, 0, 1, 14),
+        AXIS.end(-234.94, 19, 0, -1, 2.06), AXIS.end(-67, 24, 0, -1, 20)]
 
 side = unary_union([
     poly([(S0 - 2, -29.7)] + smooth([(-346.5, -29.7), (-343, -30.3), (-340.8, -31.9), (-339.6, -33.6), (-339, -36), (-339, -38)]) + [(-339, -50), (S0 - 2, -50)]),
@@ -199,5 +201,17 @@ trees += [tree('tipuana', s, t, 10.6 + 1.6 * near(s, t), 3.8, 6 + 1.2 * near(t, 
 
 plan.edges(side, road, 'granite', PAVE, .27)
 plan.edges(prom, road, 'lime', WALK, .28)
-plan.write('public/city/ground/rambla_west.json', AXIS, ends, beside=[rect(S1 - .1, -42, S1 + 2, 11.5), yards], dips=dips, pits=[[round(float(v), 3) for v in AXIS.at(*p)] for p in pits], trees=trees, rows=[-350, -13, -31, 6],
+# Ixart reads this outline. Keep its surveyed cut between the two corners:
+# the rectangular buffer alone misses the west chamfer and clips the east one.
+ixart = [[-292.599, -38.773], [-293.107, -39.111], [-292.947, -39.137], [-292.703, -39.203],
+         [-293.413, -42.151], [-294.126, -42.586], [-293.845, -43.035], [-293.861, -43.046],
+         [-293.607, -43.453], [-307.955, -52.991], [-308.132, -52.709], [-308.233, -52.599],
+         [-308.25, -52.61], [-309.018, -51.768], [-311.356, -51.241], [-311.357, -51.241]]
+mask = cleared(unary_union([outline.buffer(.02), rect(S1 - .1, -42, S1 + 2, 11.5), yards]), ends)
+clear = [rings(p) for p in polygons(mask)]
+east, west = [-290.332, -29.358], [-319.28, -49.454]
+edge = next(p[0] for p in clear if east in p[0])
+start = edge.index(east) + 1
+edge[start:edge.index(west, start)] = ixart
+plan.write('public/city/ground/rambla_west.json', AXIS, ends, clear=clear, dips=dips, pits=[[round(float(v), 3) for v in AXIS.at(*p)] for p in pits], trees=trees, rows=[-350, -13, -31, 6],
            slopes=[[*[round(float(v), 4) for v in (*AXIS.at(0, -22.35), *AXIS.n)], 3.95, .15], [*[round(float(v), 4) for v in (*AXIS.at(0, -2.42), *-AXIS.n)], 4.6, .15]])

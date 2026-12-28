@@ -75,15 +75,16 @@ def build():
     marks.bars([271.9], -4.4, -.9, .35)
     marks.lay(plan, G, road, ['white', 'yellow', 'blue'])
 
-    # The kerbs in Prim extend several metres past its fade. Soler fades
-    # right at each cut, so mirror those fades to keep terrain underneath.
-    ends = [G.end(77, 12, 0, -1, 5), G.end(279, -2, -1, 0, 7)]
-    # Beyond the west fade, replace only the aerial crown at the salon door.
+    # Fortuny reads this outline. Extend the cut across its mouth without
+    # reading its JSON back; gas_gap covers the western seam from its side.
+    fortuny = G.rect(72, 11.8, 82, 12.2).difference(built)
+    lleida = G.rect(277.5, 4.5, 279, 4.9)
+    # Beyond the west junction, replace only the aerial crown at the salon door.
     salon = dict(k='elm', at=[-589.85, 212.4], h=8.5, low=3.3, w=3.5,
                  full=.8, lean=[-.2, -.3])
-    plan.write('public/city/ground/gasometre.json', G, ends, sunk=TOP, dips=dips,
+    plan.write('public/city/ground/gasometre.json', G, [], sunk=TOP, dips=dips,
                bare=[[[-589, 214], [-588, 214], [-588, 215], [-589, 215]]], trees=[salon],
-               beside=[done.intersection(G.rect(30, -4, 39, 3.5))],
+               beside=[done.intersection(G.rect(30, -4, 39, 3.5)), fortuny, lleida],
                note='Estimated kerb heights, drops, border width and parking lines obscured by vehicles. Soler retains its existing road surface and fades. Tree position, species and crown at c2930409CF5523B_2 estimated from street photos.')
 
 

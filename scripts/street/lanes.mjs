@@ -86,5 +86,13 @@ try {
     return { roads: { fitted: true, groups: roads.groups, meet: roads.meet, lanes: final }, said: `${final.length} of ${lanes.length} lanes stay, ${km(final)} of ${km(lanes)} km; ${moved} points moved more than 30 cm; ${final.reduce((s, q) => s + q.next.length, 0)} turns, ${narrow} too narrow`, shut: lanes.filter((q) => q.shut).map((q) => [q.k, ...q.p[q.p.length >> 1].map(Math.round)]) };
   }, roads);
 } finally { await browser.close(); }
+// Cardenal Cervantes bends around Hello Nails. Keep the fitted junctions
+// and identify the eastbound lane by its ends, independent of lane order.
+const cervantes = out.roads.lanes.find(({ p }) =>
+  Math.hypot(p[0][0] + 569.68, p[0][1] - 110.73) < 1 &&
+  Math.hypot(p.at(-1)[0] + 503.49, p.at(-1)[1] - 151.92) < 1);
+if (cervantes) cervantes.p.splice(1, cervantes.p.length - 2,
+  [-563.65, 114.58], [-561.4, 116.35], [-558.8, 118.98], [-556.8, 120.62],
+  [-552.36, 123.04], [-543.9, 127.71], [-527.52, 137.27], [-508.92, 147.88]);
 writeFileSync(FILE, JSON.stringify(out.roads));
 console.log(out.said); const by = {}; for (const [k] of out.shut) by[k] = (by[k] || 0) + 1; console.log('left out', by, out.shut.filter(([, x, z]) => Math.abs(x) < 500 && Math.abs(z) < 350).slice(0, 40).map((s) => s.join(' ')).join(' | '));

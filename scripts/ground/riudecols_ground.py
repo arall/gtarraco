@@ -25,8 +25,8 @@ south = Street((203.5, -175.4), (196.9, -165.2))
 west = Street((203.5, -175.4), (197.6, -179.8))
 major = neighbour('part_alta')
 square = neighbour('ripoll')
-# Carry the edges about 70 cm inside the two long walls. The two stubs
-# allow the unsurveyed arms of the crossing to fade back to the terrain.
+# Carry the edges about 70 cm inside the two long walls. Only the south
+# arm fades; ripoll_sud bridges the terrain cut along the west edge.
 reach = Polygon([(210.68, -188.25), (215.3, -185.5), (207.45, -176.39),
                  (208, -175.7), (204.8, -171.2), (203.8, -171.9),
                  south.at(6, -2.35), south.at(6, 2.35), (200.4, -174.3),
@@ -37,7 +37,7 @@ assert outline.buffer(.002).union(square).covers(LineString([lane.a, lane.b]))
 plan = Plan(outline)
 plan.lay('slate', outline, 0, lane)
 plan.lay('slate', lane.rect(-8, -8, 1.8, 8), 0, abat)
-ends = [south.end(6, 0, -1, 0, 2.4), west.end(5, 0, -1, 0, 2.5)]
+ends = [south.end(6, 0, -1, 0, 2.4)]
 # Keep the terrain under the two existing neighbours' fades.
 plan.write('public/city/ground/riudecols.json', lane, ends, sunk=0, fine=.55,
            note='Dark flags inferred between the mouths of Riudecols.')

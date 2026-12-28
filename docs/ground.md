@@ -10,6 +10,26 @@ Run `scripts/ground/claustre_lane_ground.py` after `scripts/ground/claustre_grou
 
 Register new standalone surveys in `src/city/pavings.json`. The game, parking fitter and street map use this list. Balcó, Ferrers and Prim have their own loaders.
 
+- Run `destral_ground.py` after Nau. The intermediate pebble panels and frame widths follow the visible repeat.
+- Run `cervantes_unio_ground.py` after Unió and `cervantes_west_ground.py` after Hello Nails. Tile size, shaded kerbs and the continuation of the road markings are estimates.
+- Run `governador_corsini_ground.py` after Corsini. The widths of the dark bands and their continuation at the square are estimated.
+- Run `governador_colom_ground.py` after Governador Corsini. The flush paving follows the existing terrain. Tile sizes and the continuation of the bands through the shaded section are estimates.
+- Run `cajal_rambla_ground.py` after Rambla West. Vehicles hide part of the north kerb; its returns and the slab pattern are estimates.
+- Run `reding_fortuny_ground.py` after Fortuny and `poblet_cat_ground.py` after Catalunya. The gutters in shadow and the kerbs behind cars are estimates.
+- `lopez_rovira_ground.py`, `caputxins_prim_ground.py` and `adria_pons_ground.py` have free ends. Parking hides parts of the kerbs. The pavement patterns follow the neighbouring streets.
+- Run `cols_gap_ground.py` after Part Alta. The grid repeats and the slab margin continue the pattern visible on the square.
+- Run `gas_gap_ground.py` and `fortuny_gas_ground.py` after Gasòmetre. Kerbs under parked cars and tiles in shadow are estimated.
+- Run `lleida_ponent_ground.py` after Gasòmetre and its western extension. Run `cervantes_colom_ground.py` after Hello Nails and Cervantes West. Parking hides kerbs and parts of the corner returns.
+- Run `lleida_cross_ground.py` after both Lleida Ponent and Cervantes Colom. The western crossing follows the diagonal stop line. Kerb curves and drops are estimated.
+- Run `lleida_east_ground.py` after Soler and Lleida Cross. Slate and the narrow drain continue the visible pattern at Soler through the shaded part of the passage.
+- Run `ixart_ground.py` after Rambla West and August. The kerbs under parked cars and the painted parking dashes are estimates.
+- `sesse_ground.py` covers the loop on Cronista Sessé. The kerb and panot pattern beneath parked cars are estimates.
+- `sanahuja_ground.py` follows Hernández Sanahuja to the crossing. The kerb drops and the worn stripe of the crossing are estimated.
+- Run `via_imperi_ground.py` after Rambla Vella and Catalunya. The median edge and sheltered kerbs are estimated; the survey covers the eastern carriageway.
+- Run `mendez_pons_ground.py` after Pons and `patriarca_ground.py` after Part Alta. The courses in shade and the corner returns are estimated.
+- Run `cajal_west_ground.py` after Cajal Rambla. Parked cars obscure sections of kerb; the side opening and worn markings are estimated.
+- Run `cervantes_soler_ground.py` after Cervantes Unió and `fortuny_mid_ground.py` after Fortuny and Fortuny Gasòmetre. The two surveys share a crossing and can run in either order. Kerb returns, shaded walks and parking margins are estimated.
+
 | file | does |
 |---|---|
 | `scripts/panos/ground_views.py` | top views for reading: `ortho` (ICGC, 5 cm a pixel), `mosaic` (panoramas on the ground plane, 0.5-2 cm), `ruled` |
@@ -218,6 +238,12 @@ Run Figueres before Claret, both with `--keep-outline` to preserve the surveyed 
 Run `scripts/ground/figueres_patch_ground.py` after Cristina for the López Peláez benches and planting beds. Hidden edges, bench offsets and crossing height are estimated. In `scripts/ground/claustre_ground.py` the pavement past the ochre courtyard gate is estimated at 0.83 m including the kerb.
 
 The surveys now include the mouths of Maliol, Vivaldi and the side street at s=226 on Companys, Port up to Reial, Smith towards Nou de Sant Pau, Reial towards Comerç and Cartagena to its T junction. Near Rovira, Salut, Torroja and Via Augusta the surveys stop at the terrain or imagery limits. Kerb locations in shadow and widths at the ends are estimates; see the individual survey scripts.
+
+Run `mendez_nord_ground.py` after Rambla and Pons. The shaded panel widths and spacing are estimates based on the Armanyà entrance and the orthophoto.
+
+Run `nau_east_ground.py` after Nau for the approach to the Pretori. The grey slab sizes and free edges near the planting are estimates.
+
+Run `ripoll_sud_ground.py` after Riudecols. The shaded courses and lid position are estimated; the central widening remains outside the survey.
 
 ## Another street
 1. `Axis(a, b)` in `ground_views.py`, then `mosaic`: where two roadways lie at different heights read each with its `row` of cameras; with a `lift` for pavements, with `slope=True` on a hill (it takes the fall from the camera of the car).

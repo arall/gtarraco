@@ -76,7 +76,7 @@ def build():
     marks.lay(plan, S, road, ['white', 'yellow', 'blue'])
     plan.iron('lid', S, [(71.9, -.47, .32)], 0)
     ends = [S.end(246, 1, -1, 0, 8),
-            S.end(19, 40, 1, 0, 8), L.end(30, 0, -1, 0, 7)]
+            S.end(19, 40, 1, 0, 8)]
     for sign in (-1, 1):
         ends.append(S.end(73, sign * 13, 0, -sign, 9))
     plan.write('public/city/ground/soler.json', S, ends, sunk=TOP, dips=dips,

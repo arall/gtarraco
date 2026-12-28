@@ -10,7 +10,7 @@ import { random } from './buildings.js';
 /** Every surface has a number; the shader draws its pattern in real metres. */
 const KINDS = ['road', 'patch', 'gutter', 'promenade', 'white', 'yellow', 'slab', 'border', 'grid', 'grooved', 'panot', 'redtile', 'plate', 'concrete', 'mortar',
   'lawn', 'ivy', 'earth', 'gravel', 'pit', 'drain', 'cover', 'lid', 'hatch', 'sheet',
-  'setts', 'band', 'flag', 'cobble', 'cobbles', 'strip', 'pale', 'row', 'block', 'slate', 'marble', 'yard', 'paver', 'veined', 'travertine', 'octo', 'blue', 'brick', 'rosy', 'lilac', 'sandy', 'red', 'ashen', 'matdark', 'matsky', 'matred', 'matwhite', 'even', 'evenpale', 'porphyry', 'cream', 'worn', 'ring', 'sage', 'flower', 'granite', 'lime', 'coping', 'redstone', 'bench'];
+  'setts', 'band', 'flag', 'cobble', 'cobbles', 'strip', 'pale', 'row', 'block', 'slate', 'marble', 'yard', 'paver', 'veined', 'travertine', 'octo', 'blue', 'brick', 'rosy', 'lilac', 'sandy', 'red', 'ashen', 'matdark', 'matsky', 'matred', 'matwhite', 'even', 'evenpale', 'porphyry', 'cream', 'worn', 'ring', 'sage', 'flower', 'granite', 'lime', 'coping', 'redstone', 'bench', 'green'];
 const K = Object.fromEntries(KINDS.map((k, i) => [k, i]));
 const SCANS = ['tar', 'grain', 'pebble', 'grass', 'soil'].map((n) => `ground/${n}`);
 /** The road lies this much under the old terrain, so that the pavements meet the doors; FADE: how fast it gets there; LIFT: how much the new ground
@@ -25,7 +25,7 @@ const AHEAD = 28, LEAVE = 56, SLICE = 1.5, LATE = 2.5, HURRY = 4;
 const SOON = 700, FAR = 3;
 const placeOf = (x, z) => `${Math.floor(x / TILE)},${Math.floor(z / TILE)}`;
 /** In the plainer version these lie on the ground instead of being let into it. */
-const OVER = new Set(['white', 'yellow', 'blue', 'cobble', 'setts']), LAID = 100;
+const OVER = new Set(['white', 'yellow', 'blue', 'green', 'cobble', 'setts']), LAID = 100;
 /** Cross-sections of the kerbs: from the street inwards, and up. Stones: length and how much it varies. */
 const STONES = {
   granite: { long: 0.8, vary: 0.02, cut: (h, w) => [[0, -0.1], [0.012, h - 0.022], [0.03, h], [w, h]] },
@@ -225,9 +225,12 @@ const cross = (r) => r.reduce((n, p, i) => { const q = r[(i + 1) % r.length]; re
 /** The kerbs, ready to be laid: `stone` lays one of a kerb's `stones`, `bed` the mortar under them all, `far` the plainer version; `places` are the tiles it runs through. */
 function kerbsOf({ data, ground, level }) {
   const rnd = random(41);
-  return data.kerbs.map(({ k, h, w, p, flat }) => {
+  return data.kerbs.map(({ k, h, w, p, flat, backing }) => {
     const { long, vary, cut } = STONES[k], kind = K[k], ring = Math.hypot(p[0][0] - p[p.length - 1][0], p[0][1] - p[p.length - 1][1]) < 0.01;
-    const foot = k === 'coping' ? 0.12 : h, section = cut(h, w), low = section.map(([o, y]) => [o + (o < w / 2 ? 0.007 : -0.002), y - 0.014]);
+    const foot = k === 'coping' ? 0.12 : h, section = cut(h, w);
+    // Close the back of dropped stones where the walk bends independently.
+    if (backing) section.push([w, -0.1]);
+    const low = section.map(([o, y]) => [o + (o < w / 2 ? 0.007 : -0.002), y - 0.014]);
     const dir = p.slice(1).map((q, i) => { const l = Math.hypot(q[0] - p[i][0], q[1] - p[i][1]); return [(q[0] - p[i][0]) / l, (q[1] - p[i][1]) / l, l]; });
     const start = [0]; dir.forEach((d) => start.push(start[start.length - 1] + d[2]));
     const total = start[start.length - 1];
@@ -256,7 +259,13 @@ function kerbsOf({ data, ground, level }) {
       for (let r = 0; r + 1 < shape.length; r++) {
         const next = run + Math.hypot(shape[r + 1][0] - shape[r][0], shape[r + 1][1] - shape[r][1]);
         for (let i = 0; i + 1 < posts.length; i++) {
-          const v = (n, q, d) => { const [s, at] = posts[n]; return [spot(at, ...shape[q]), [at.ox * turn[q][0], turn[q][1], at.oz * turn[q][0]], [s, d]]; };
+          const v = (n, q, d) => {
+            const [s, at] = posts[n];
+            // Keep a sharp edge between the horizontal top and the vertical back.
+            const [across, up] = backing && q >= shape.length - 2
+              ? (r === shape.length - 2 ? [1, 0] : [0, 1]) : turn[q];
+            return [spot(at, ...shape[q]), [at.ox * across, up, at.oz * across], [s, d]];
+          };
           const a = v(i, r, run), b = v(i + 1, r, run), c = v(i + 1, r + 1, next), d = v(i, r + 1, next);
           if (apart) mould.open(a[0][0], a[0][2]);
           for (const q of [a, b, c, a, c, d]) mould.point(...q, [from, to], kind, tone);
@@ -287,7 +296,7 @@ function kerbsOf({ data, ground, level }) {
       p, w, stones, tops, places: new Set(Array.from({ length: Math.ceil(total) + 1 }, (_, i) => { const q = post(Math.min(total, i)); return placeOf(q.x, q.z); })),
       stone: (mould, { from, to, tone }) => body(mould, from, to, section, tone, true, false),
       bed: (mould) => body(mould, 0, total, low, -1, !ring, false, true),
-      far: (mould) => body(mould, 0, total, k === 'bench' ? section : [section[0], section[section.length > 5 ? 3 : 2], section[section.length - 1]], 0.5, false, true),
+      far: (mould) => body(mould, 0, total, k === 'bench' || backing ? section : [section[0], section[section.length > 5 ? 3 : 2], section[section.length - 1]], 0.5, false, true),
     };
   });
 }
@@ -373,7 +382,7 @@ async function pavingMaterials() {
       wide = fwidth(vAt); spot = vKind >= K_GRANITE || vTone > .8 ? vAt : vW.xz;
       vec2 p = vAt; vec3 col = vec3(.3); float seam = 0.; vec2 cell;
       float blotch = fbm(vW.xz * .45 + 3.), stain = smoothstep(.55, .8, fbm(vW.xz * 1.1 + 13.));
-      if (vKind == K_ROAD || vKind == K_PATCH || vKind == K_WHITE || vKind == K_YELLOW || vKind == K_BLUE || vKind == K_RED) {
+      if (vKind == K_ROAD || vKind == K_PATCH || vKind == K_WHITE || vKind == K_YELLOW || vKind == K_BLUE || vKind == K_GREEN || vKind == K_RED) {
         col = tar(vec3(.112, .110, .112)) * (vKind == K_PATCH ? .74 : 1.);
         float split = crack(vW.xz, .0045);
         col *= 1. - .5 * split; col *= 1. - .22 * smoothstep(.62, .8, fbm(vW.xz * .8 + 9.));
@@ -382,7 +391,8 @@ async function pavingMaterials() {
           // Paint goes first from the tips of the stones, and in whole flakes where wheels run.
           float wear = fbm(mat2(.8, .6, -.6, .8) * vW.xz * 9.) * .5 + clamp(1. - texture(scans, vec3(vW.xz / .85, 2.)).g, 0., 1.) * .38 + .4 * (fbm(vW.xz * .7 + 50.) - .5);
           float gone = smoothstep(.45, .56, wear) * .88; gone = max(gone, split * .8);
-          vec3 paint = vKind == K_WHITE ? vec3(.60, .60, .575) : vKind == K_BLUE ? vec3(.07, .16, .34) : vKind == K_RED ? vec3(.40, .055, .042) : vec3(.55, .33, .055);
+          vec3 paint = vKind == K_WHITE ? vec3(.60, .60, .575) : vKind == K_BLUE ? vec3(.07, .16, .34) :
+                       vKind == K_GREEN ? vec3(.055, .30, .115) : vKind == K_RED ? vec3(.40, .055, .042) : vec3(.55, .33, .055);
           if (vKind == K_YELLOW) gone = max(gone, smoothstep(.34, .48, wear) * .85);
           if (vKind == K_RED) gone *= .22;
           col = mix(paint * (.84 + .2 * blotch), col, gone); rub *= mix(.35, 1., gone); rough = mix(.62, .88, gone);

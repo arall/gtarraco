@@ -36,7 +36,10 @@ outline = free.buffer(.7, join_style='mitre').intersection(reach).difference(don
 outline = unary_union([p for p in getattr(outline, 'geoms', [outline]) if p.intersects(walk) and p.area > 3])
 plan = Plan(outline)
 # Assalt, Sant Francesc, Comte de Rius and Girona go on in side_streets_ground.py, Sant Agustí and Maragall in verdaguer_ground.py: no end there
-ends = [WEST.end(-4, 0, 1, 0, 14), WEST.end(16, -19, 0, 1, 22), RERA.end(20, 0, -1, 0, 6),
+# Via Imperi covers s=19.04..31.61. Keep the fade on either side only.
+imperi = WEST.rect(19.04, -20.5, 31.61, -18.9)
+ends = [WEST.end(-4, 0, 1, 0, 14), WEST.end(6.52, -19, 0, 1, 12.52),
+        WEST.end(34.805, -19, 0, 1, 3.195), RERA.end(20, 0, -1, 0, 6),
         OLEGUER.end(24, 0, -1, 0, 4), END.end(40, -26, 0, 1, 20), END.end(59, 0, -1, 0, 28)]
 
 # ---------------------------------------------------------------- blocks of pavement: the kerb line, then round behind the houses
@@ -281,4 +284,4 @@ for kind, x, z, turn, *_ in json.load(open('public/city/furniture.json')):
             p = nearest_points(bank, p)[0]
         things.append([kind, round(p.x, 2), round(p.y, 2), turn])
 SOUTH = unary_union([s.rect(a, -9, a + 2, 9) for s, a in ((ASSALT, 65.9), (FRANCESC, 47.9), (RIUS, 23.9), (GIRONA, 47.9), (AGUSTI, 29.9), (MARAGALL, 31.9))])
-plan.write('public/city/ground/rambla_vella.json', MID, ends, beside=[SOUTH, done.intersection(unary_union([PORTALET.rect(10, -9, 30, 9), FRUCTUOS.rect(28, -5, 36, 5)]))], sunk=.13, fine=0, dips=dips, trees=trees, things=things, drop=['bollard', 'bin', 'recycling', 'signal', 'lamp', 'stop'])
+plan.write('public/city/ground/rambla_vella.json', MID, ends, beside=[SOUTH, imperi, done.intersection(unary_union([PORTALET.rect(10, -9, 30, 9), FRUCTUOS.rect(28, -5, 36, 5)]))], sunk=.13, fine=0, dips=dips, trees=trees, things=things, drop=['bollard', 'bin', 'recycling', 'signal', 'lamp', 'stop'])

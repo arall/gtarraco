@@ -4,7 +4,8 @@
  * No three.js and no loading in this file, so that scripts/checks/drive_check.mjs can drive it in node. The game loads it with src/street/jolt.js.
  */
 const TICK = 1 / 120;                                            // seconds; always the same, so that a car drives alike on every screen
-const GROUND = 0, THING = 1, CAR = 2, WHEEL = 3, LOOSE = 4, HELD = 5;   // layers: wheels feel only the ground; held is what a hard enough knock sets loose
+export const LOOSE = 4;
+const GROUND = 0, THING = 1, CAR = 2, WHEEL = 3, HELD = 5;   // layers: wheels feel only the ground; held is what a hard enough knock sets loose
 const STEP = 0.25, SAMPLES = 128, TILE = STEP * (SAMPLES - 1);   // metres between heights, heights along a tile, metres along it
 const NEAR = 18, FAR = 45;                                       // metres round the car that Jolt must know, metres after which it may forget
 const MASS = 1200, POWER = 75, NOSE = 0.58, TALL = 0.345;        // an ordinary car with front drive: kg and kW where its kind has none, share of the weight in front, height of the centre of gravity as a share of its own

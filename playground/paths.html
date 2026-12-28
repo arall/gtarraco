@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Pruebas de caminos</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="playground.css">
+<canvas id="view"></canvas>
+<p id="wait">Cargando…</p>
+<aside id="panel">
+  <a href="./">← Pruebas</a>
+  <label>Estrellas <select id="stars"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+  <label><input type="checkbox" id="nav"> Guiar a la policía con Recast</label>
+  <label><input type="checkbox" id="seen" checked> Siempre me ven</label>
+  <label><input type="checkbox" id="cars" checked> Que vengan patrullas</label>
+  <div class="row"><button id="agent">Añadir agente</button><button id="none">Quitar policía</button></div>
+  <p class="help">Un agente contra cada obstáculo:</p>
+  <div id="zones"></div>
+  <div class="row"><button id="all">Probarlos todos, hoy y con Recast</button></div>
+  <table id="results"></table>
+  <p id="note"><span id="state"></span></p>
+  <label><input type="checkbox" id="people" checked> Peatones</label>
+  <label><input type="checkbox" id="traffic" checked> Tráfico</label>
+  <label><input type="checkbox" id="ways" checked> Ver rutas y cruces</label>
+  <label><input type="checkbox" id="plans" checked> Ver adónde va cada uno</label>
+  <label><input type="checkbox" id="mesh"> Ver la malla de Recast</label>
+  <label><input type="checkbox" id="slow"> Cámara lenta (L)</label>
+  <label><input type="checkbox" id="fast"> Doble velocidad</label>
+  <p class="help" id="cost"></p>
+  <p class="help">Clic en el suelo: ponerte ahí · WASD: andar, Mayús: correr · Arrastrar: girar · Rueda: acercarse · H: esconder el menú</p>
+  <p class="help">Líneas: verde, camina · naranja, espera para cruzar · rojo, atascado · lila, charla · azul, recorrido del agente · amarillo, adónde va el agente</p>
+  <div id="language" hidden></div>
+</aside>
+<script type="module" src="paths.js"></script>
+</html>

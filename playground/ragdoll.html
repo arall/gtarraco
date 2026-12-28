@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Pruebas de caídas</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="playground.css">
+<canvas id="view"></canvas>
+<p id="wait">Cargando…</p>
+<aside id="panel">
+  <a href="./">← Pruebas</a>
+  <p class="help">Todavía no está en el juego. Marca «Comparar» para ver al lado cómo se cae hoy la gente.</p>
+  <div id="zones"></div>
+  <p id="note"><span id="state"></span></p>
+  <label><input type="checkbox" id="today" checked> Comparar con el juego de hoy</label>
+  <label>Personas <input type="range" id="many" min="1" max="8" value="1"> <span id="manySays"></span></label>
+  <label>Rigidez <input type="range" id="stiff" min="0" max="80" value="14"> <span id="stiffSays"></span></label>
+  <label>Golpe <input type="range" id="blow" min="20" max="600" step="10" value="220"> <span id="blowSays"></span></label>
+  <label>Coche <select id="car"></select></label>
+  <label><input type="checkbox" id="brake" checked> El coche frena tras el golpe</label>
+  <label><input type="checkbox" id="self"> Se levantan solos</label>
+  <label><input type="checkbox" id="slow"> Cámara lenta (L)</label>
+  <div class="row"><button id="up">Levantarse (E)</button></div>
+  <div id="language" hidden></div>
+  <p class="help">Clic en una persona: golpe donde pulses · Arrastrar: girar la cámara · Rueda: acercarse · R: repetir · H: esconder el menú</p>
+</aside>
+<script type="module" src="ragdoll.js"></script>
+</html>

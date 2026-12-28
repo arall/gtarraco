@@ -5,7 +5,7 @@ body { margin: 0; font: 14px/1.4 system-ui, sans-serif; color: #f2f2ee; backgrou
 #panel { left: 12px; width: 264px; max-height: calc(100vh - 24px); overflow: auto; }
 #panel[hidden] { display: none; }
 #panel label { display: flex; align-items: center; gap: 8px; margin: 6px 0; }
-#panel select { flex: 1; min-width: 0; }
+#panel select, #panel input[type=range] { flex: 1; min-width: 0; }
 select, button { padding: 5px 7px; border: 1px solid #59626b; border-radius: 6px; font: inherit; color: inherit; background: #343c44; cursor: pointer; }
 button:hover, button.on { background: #b5512f; }
 #zones { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-top: 10px; }
@@ -21,3 +21,14 @@ a { color: #ffb48f; }
 dt { color: #b9c0c6; }
 dd { margin: 0; text-align: right; }
 main { max-width: 640px; margin: 8vh auto; padding: 0 20px; }
+main.wide { max-width: 1300px; margin: 20px auto; }
+.bar { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; margin-top: 16px; }
+.cards section { padding: 12px 16px; border-radius: 10px; background: #2d343a; }
+.cards h2 { margin: 0 0 8px; font-size: 17px; }
+.cards label { display: flex; align-items: center; gap: 8px; margin: 6px 0; }
+.cards input[type=range] { flex: 1; min-width: 60px; }
+.buttons { display: flex; flex-wrap: wrap; gap: 5px; }
+#results { width: 100%; margin-top: 8px; border-collapse: collapse; font-size: 12px; }
+#results td { padding: 2px 4px; border-top: 1px solid #454e56; }
+.bad { color: #ff8f8f; }

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Pruebas de sonido</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="playground.css">
+<main class="wide">
+  <a href="./">← Pruebas</a>
+  <h1>Sonidos</h1>
+  <p id="begin">Pulsa en cualquier sitio para activar el sonido.</p>
+  <div class="bar"><label>Volumen <input type="range" id="volume" min="0" max="100" value="100" data-unit="%"></label><canvas id="picture" width="480" height="70"></canvas><span id="peak"></span></div>
+  <div class="cards">
+    <section><h2>Coche que conduces</h2>
+      <label><input type="checkbox" id="carOn"> Motor encendido</label>
+      <label>Vueltas <input type="range" id="rpm" min="800" max="6000" step="50" value="900" data-unit="rpm"></label>
+      <label>Acelerador <input type="range" id="load" min="0" max="100" value="0" data-unit="%"></label>
+      <label>Velocidad <input type="range" id="speed" min="0" max="160" value="0" data-unit="km/h"></label>
+      <label>Derrape <input type="range" id="skid" min="0" max="100" value="0" data-unit="%"></label>
+      <label><input type="checkbox" id="dead"> Motor averiado</label>
+      <button id="ride">De 0 a 120 y frenar</button> <span id="said"></span></section>
+    <section><h2>Golpes y puertas</h2>
+      <label>Fuerza <input type="range" id="strength" min="5" max="100" value="80" data-unit="%"></label>
+      <label>Distancia <input type="range" id="away" min="0" max="80" value="0" data-unit="m"></label>
+      <label>Izquierda o derecha <input type="range" id="side" min="-100" max="100" value="0"></label>
+      <div class="buttons" id="knocks"></div></section>
+    <section><h2>Tráfico que pasa</h2>
+      <label><input type="checkbox" id="passOn"> Coche que pasa</label>
+      <label>Velocidad <input type="range" id="passSpeed" min="5" max="100" value="45" data-unit="km/h"></label>
+      <label>Distancia <input type="range" id="passAway" min="2" max="60" value="4" data-unit="m"></label>
+      <label><input type="checkbox" id="wall"> Detrás de una casa</label>
+      <label><input type="checkbox" id="inside"> Oído desde dentro de un coche</label></section>
+    <section><h2>Sirena</h2>
+      <label><input type="checkbox" id="sirenOn"> Patrulla con sirena</label>
+      <label>Distancia <input type="range" id="sirenAway" min="1" max="260" value="60" data-unit="m"></label>
+      <label>Izquierda o derecha <input type="range" id="sirenSide" min="-100" max="100" value="0"></label>
+      <p class="help">A menos de 28 m cambia de tono.</p></section>
+    <section><h2>Bici</h2>
+      <label><input type="checkbox" id="bikeOn"> En marcha</label>
+      <label>Velocidad <input type="range" id="bikeSpeed" min="0" max="65" value="20" data-unit="km/h"></label>
+      <label><input type="checkbox" id="pedal" checked> Pedaleando</label>
+      <label><input type="checkbox" id="brake"> Frenando</label></section>
+    <section><h2>Ambiente de la ciudad</h2><div class="buttons" id="places"></div>
+      <p class="help">Algunos suenan a ratos: espera unos segundos.</p></section>
+    <section><h2>Voces de las misiones</h2><div class="buttons" id="voices"></div></section>
+    <section><h2>Grabaciones sueltas</h2><div class="buttons" id="files"></div></section>
+  </div>
+</main>
+<script type="module" src="sounds.js"></script>
+</html>

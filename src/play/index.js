@@ -141,7 +141,7 @@ async function begin({ renderer, scene, city, ground, blocks, me, keys, clock, s
     const s = m.scenes[name], sheet = await get(`missions/${m.id}/${name}.ai.json`).catch(() => null), timed = new Map(sheet?.lines.map((l) => [l.id, l])); let at = 0.4;
     const lines = s.lines.map((l) => { const q = timed.get(l.id), a = q?.at ?? at + (l.fade ? 1.6 : 0.45), e = q?.end ?? a + Math.max(1.6, l.text.ca.length * 0.075); at = e; return { ...l, at: a, end: e, mouth: q?.mouth }; });
     await enter(s.room, [...new Set(['player', ...s.lines.map((l) => l.who)])]);
-    const voice = sheet && new Audio(`${base}missions/${m.id}/${sheet.file}`), heard = () => { try { return Number(localStorage.getItem('gtarraco.volume') ?? 50) / 100; } catch { return 0.5; } };
+    const voice = sheet && new Audio(`${base}missions/${m.id}/${sheet.file}`), heard = () => { try { return Number(localStorage.getItem('gtarraco.volume') ?? 100) / 100; } catch { return 1; } };
     skip.textContent = t('skip');
     await new Promise((done) => {
       let clock = 0, silent = !voice, line = -1, stuck = 0; const go = (time) => { clock = time; if (!silent) voice.currentTime = time; };

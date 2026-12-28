@@ -9,7 +9,7 @@ import { createSiren } from './siren.js';
 export function setupAudio() {
   if (!window.AudioContext) return Object.assign(() => {}, { knock() {} });
   const levels = [0, 25, 50, 75, 100];
-  let volume = 50;
+  let volume = 100;
   try {
     const saved = localStorage.getItem('gtarraco.volume');
     if (saved !== null && levels.includes(Number(saved))) volume = Number(saved);

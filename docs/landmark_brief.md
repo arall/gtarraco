@@ -7,7 +7,7 @@ recognised at once and hold up close by. Read `AGENTS.md`, `docs/data.md`, and s
 (`scripts/panos/ground_views.py`: `ortho`), the height grid (`data/mdsn_e025.bin`, metres over ground, 1 m cells), OpenStreetMap (`data/map*.osm`).
 Where no panorama reaches, photographs of Wikimedia Commons (API: commons.wikimedia.org/w/api.php; several sides, recent ones), and
 published measures (museum, city, Wikipedia). Keep a list in `local/landmarks/<name>/sources.md`: file page, author, licence.
-Photographs are read, never pasted on the model, and stay in `local/landmarks/`. Do not use Google or Bing imagery.
+Photographs are read, never pasted on the model, and stay in `local/landmarks/`. Google Street View only to settle a doubt (rule 6 of `AGENTS.md`); nothing from Bing.
 
 **Before modelling.** Assign one editor per building. Use OSM and LiDAR for footprint and height. The first Arena model based on them
 had three doors where there was one and three rows of windows where there were two. Inspect real photographs from several angles,

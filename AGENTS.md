@@ -13,8 +13,10 @@ default), Spanish and English: add every text to `src/ui/i18n.js`, or `src/ui/jo
 3. **What the photographs show counts.** Do not make up what can be seen; say in the `note` what was guessed.
 4. **Do not rerun `scripts/houses/split_blocks.py`.** Everything outside the zones is named by its place in the list it writes.
 5. **Out of scope for now:** better light, hands and bike. Walking, cars and people are being built: `docs/street_life.md`.
-6. **No Google or Bing imagery as a source.** Their terms forbid making content from it. People may compare by eye (key `G`) and leave notes
-   (key `N`, `local/notes/`); what a note says is then read and measured in our own photographs.
+6. **Google Street View only to settle a doubt.** First our own photographs: other panoramas, Catastro, orthophoto, LiDAR. If they are missing, blocked or leave a doubt, look at that wall in
+   Street View (key `G`) to tell what is there: openings, colours, signs. Look only: no downloads, no copies in the repository, no textures, no whole streets described from it. Measure in our own sources
+   wherever they show the wall; what could not be measured there is a guess, and the `note` says so. Mind the date of the picture. Google's terms restrict making content from its imagery: keep this rare.
+   Bing and Google's 3D tiles are not used. Notes (key `N`, `local/notes/`) are read and then checked in our own photographs.
 7. Building must be deterministic: `f.dice(...)` or `random(seed)`, never `Math.random`.
 8. Do not delete or overwrite work you did not make; several agents and people work at once.
 9. Commit messages carry no "Co-Authored-By" or "Generated with" lines for AI tools.

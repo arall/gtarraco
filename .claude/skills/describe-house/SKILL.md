@@ -43,7 +43,7 @@ If a check cannot run, say which one and why, and report the house as described 
 ## Limits
 - Edit only the files of your own houses. Missing words, faults of the plan and bugs are reported, not worked round.
 - Do not approve your own house: `local/reviews/` belongs to the reviewer.
-- Nothing from Google or Bing, no photograph on a wall, no picture outside `local/`.
+- Google Street View only to settle a doubt (rule 6 of `AGENTS.md`), nothing from Bing, no photograph on a wall, no picture outside `local/`.
 
 ## Finish
 Report in at most 12 lines, as `docs/house_brief.md` asks. Next: `review-house`, by another person or a fresh agent.

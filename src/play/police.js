@@ -15,6 +15,7 @@ const CARS = [0, 1, 2, 2, 3, 4], CREW = 2, AGENTS = 6, EVERY = 4;      // cars b
 const SIGHT = 75, WITNESS = 35, THEFT = 15, HIDE = 11, NEAR = 24;                  // metres one is seen, metres from which others tell, and tell of a car that is taken, seconds unseen for a star, metres at which the crew gets out
 const WAY = 260, ASTRAY = 650;                                         // metres of road from which a car may come at first; to go, after which another one takes over
 const COMES = 100, WALK = 420;                                         // seconds an agent takes at most to where one was seen last; metres he may be away meanwhile
+const STUCK = 6, LEAVES = 140;                                         // seconds a car stands in a queue before its crew goes on on foot, if it is no more metres than this
 const HOLDS = 1.1;                                                    // seconds beside one who stands until he is caught
 // What agents wear since 2023 (tarragona.cat): midnight blue, yellow shoulders, a cap with a chequered band, or none
 const DRESS = { low: 'trousers', bag: '', pattern: 'police', tops: '#141a2c', lows: '#121726', shoes: '#0c0d0f', bags: '#141a2c', second: '#ffffff', pace: 1.4 }, SKINS = ['#e0b594', '#d3a07d', '#c08a66'], HAIRS = ['#2e2018', '#17120f', '#5a3d26'];
@@ -70,8 +71,8 @@ export class Police {
   /** Where the cars stop for a place, and how far every lane is from there by driving: they take the turn from which it is less. `goal.foot`: metres left to walk, when they are many. */
   route({ x, z }) {
     const { lanes } = this.traffic; this.reach ??= this.net(); this.afoot ??= new Afoot(this.crowd, this.reach, (p, q) => this.ways.open(p, q, 0.05));
-    let goal = Afoot.nearest(this.reach, x, z), field = null;
-    if (goal.d > NEAR * 0.6 || !this.ways.open({ x, z }, goal.lane.line.at(goal.s, {}), 0.05)) { field = this.afoot.field(x, z); if (field.goal) goal = field.goal; }
+    let goal = Afoot.nearest(this.reach, x, z); const walks = goal.d > NEAR * 0.6 || !this.ways.open({ x, z }, goal.lane.line.at(goal.s, {}), 0.05), field = walks || this.agents.some((a) => Math.hypot(a.x - x, a.z - z) > 35) ? this.afoot.field(x, z) : null;
+    if (walks && field.goal) goal = field.goal;
     this.into ??= lanes.map((q) => lanes.filter((o) => o.turns.some((t) => t.to === q)));
     const far = new Map([[goal.lane, 0]]), open = [goal.lane];
     while (open.length) { let i = 0; for (let j = 1; j < open.length; j++) if (far.get(open[j]) < far.get(open[i])) i = j; const [q] = open.splice(i, 1), d = far.get(q) + q.line.l; if (d > 1500) continue; for (const o of this.into[q.n]) if (d < (far.get(o) ?? Infinity)) { if (!far.has(o)) open.push(o); far.set(o, d); } }
@@ -128,6 +129,8 @@ export class Police {
       const c = u.car, d = Math.hypot(c.x - me.x, c.z - me.z), there = c.lane === u.goal.lane && Math.abs(c.s - u.goal.s) < 7, walks = there && foot && slow && !this.there && u.goal.foot > 0;   // no nearer by car: on foot from here, seen or not
       u.wants = slow && (this.seen || (foot && !this.there && u.goal.foot > 0)); u.halt = this.seen && slow && (d < NEAR * 0.6 || (foot && there)) || walks || this.agents.some((a) => a.unit === u && (d < 60 || a.comes > 0 || a.lost > 5));
       if (u.halt && c.v < 0.6 && u.crew > 0 && this.agents.length < AGENTS && slow && (walks || (this.seen && (d < NEAR || (foot && there))))) { u.crew--; this.alight(c, u); }
+      // Nothing moves before them: on foot from here
+      else if (foot && slow && this.last && !c.turn && c.stuck > STUCK && d < LEAVES) { for (; u.crew > 0 && this.agents.length < AGENTS; u.crew--) this.alight(c, u); this.plan = 0; }
     }
 
     let hold = false; this.ways.tick(dt);

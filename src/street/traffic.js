@@ -4,6 +4,7 @@ import { wheel } from './car.js';
 import { phase, walkPhase } from './signals.js';
 
 const MOST = 24, REACH = 190, HIDDEN = 95, PER = 130;   // cars at once, metres they are kept, metres from which one may appear in sight, metres of lane for one of them
+const FURTHER = 400;                                     // metres of road from which those who chase are also looked for beyond the lanes near the player
 const CHASE = 340;                                       // metres that those who chase are kept: where they stop may be far from the player
 const GAP = 2.2, BRAKE = 2.6, PULL = 1.9, SIGHT = 34;    // metres to the one ahead, m/s2, m/s2, metres looked ahead
 const RANK = { service: 0, living_street: 1, residential: 2, unclassified: 2, tertiary: 3, secondary: 4, primary: 5, round: 6 };
@@ -107,7 +108,7 @@ export class Traffic {
   /** Puts a car on a lane in reach, where nobody sees it appear. */
   come(c, camera, first, own) {
     // who chases comes from where the way is short, not from a street that leads away
-    const from = own?.chase ? this.lanes.filter((q) => own.chase.far.get(q) < own.within) : this.near, sum = own?.chase ? from.reduce((s, q) => s + q.line.l * (1 + q.rank * 0.35), 0) : this.sum; if (!from.length) return false;
+    const from = own?.chase ? [this.near, this.lanes].map((l) => l.filter((q) => own.chase.far.get(q) < own.within)).find((l, i) => i || (l.length && own.within < FURTHER)) : this.near, sum = own?.chase ? from.reduce((s, q) => s + q.line.l * (1 + q.rank * 0.35), 0) : this.sum; if (!from.length) return false;
     for (let turn = 0; turn < (own ? 40 : 10); turn++) {
       let at = this.dice() * sum, q = from[0]; for (q of from) if ((at -= q.line.l * (1 + q.rank * 0.35)) < 0) break;
       if (q.line.l < 9) continue;
@@ -210,7 +211,7 @@ export class Traffic {
         q.x = p.x; q.z = p.z;
       }
     }
-    if (chase && by && !by.chase) by.rush = 2;   // who hears the siren behind him gets out of the way, also past a red light
+    if (chase) for (let o = by, n = 0; o && o !== c && n < 12; o = o.by, n++) if (!o.chase) o.rush = 2;   // who hears the siren behind him gets out of the way, also past a red light: the whole queue
     const hard = why === 4 || why === 3 ? 7 : 4.5; c.why = why; c.by = by; c.dare -= dt;
     if (c.stuck > 4 && c.by && this.ring(c)) { if (c.dare <= 0) c.past.clear(); c.past.add(c.by); c.dare = 5; }
     c.v = Math.max(0, go > c.v ? Math.min(go, c.v + (chase ? 2 : 1) * PULL * (1 - c.v / 26) * dt) : Math.max(go, c.v - hard * dt));

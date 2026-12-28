@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Pruebas de conducción</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="playground.css">
+<canvas id="view"></canvas>
+<p id="wait">Cargando…</p>
+<aside id="panel">
+  <a href="./">← Pruebas</a>
+  <label>Coche <select id="car"></select></label>
+  <label>Color <select id="paint"></select></label>
+  <label>Salida <select id="speed"></select></label>
+  <div id="zones"></div>
+  <p id="note"></p>
+  <div class="row"><button id="mend">Reparar coche (T)</button><button id="whole">Rehacer la pista</button></div>
+  <label><input type="checkbox" id="people" checked> Peatones</label>
+  <label><input type="checkbox" id="traffic" checked> Tráfico</label>
+  <label><input type="checkbox" id="slow"> Cámara lenta (L)</label>
+  <div id="menu"></div>
+  <div id="language" hidden></div>   <!-- src/ui/i18n.js fills it -->
+  <p class="help">WASD o flechas: conducir · Espacio: freno de mano · R: volver a la salida · E: bajar o subir · C: cámara · Arrastrar: mirar · V: sonido · H: esconder el menú</p>
+  <p class="help" id="credit"></p>
+</aside>
+<section id="meters"><div><b id="kmh">0</b> km/h</div><dl id="data"></dl></section>
+<script type="module" src="driving.js"></script>
+</html>

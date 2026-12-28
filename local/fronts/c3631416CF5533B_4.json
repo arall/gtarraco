@@ -1,0 +1,656 @@
+{
+ "wall": "c3631416CF5533B_4",
+ "note": "Okaïdi, paired central windows between brick balcony stacks. Street photo crops shop doors and upper corners: lower glazing, final row and blind positions uncertain. Left red shop text indistinct. No panorama plates. Storey levels, projections, widths and colours estimated from one oblique Catastro photo and survey height.",
+ "sections": [
+  {
+   "x0": 0,
+   "x1": 13.07,
+   "top": 28.71,
+   "skin": {
+    "m": "travertine",
+    "t": [
+     215,
+     207,
+     191
+    ]
+   },
+   "base": {
+    "top": 10.25,
+    "skin": {
+     "m": "travertine",
+     "t": [
+      186,
+      171,
+      151
+     ]
+    }
+   },
+   "bands": [
+    {
+     "x0": 0.35,
+     "x1": 3.5,
+     "h0": 10.25,
+     "h1": 26.02,
+     "skin": {
+      "m": "brick_brown",
+      "t": [
+       169,
+       105,
+       81
+      ]
+     }
+    },
+    {
+     "x0": 9.57,
+     "x1": 12.72,
+     "h0": 10.25,
+     "h1": 26.02,
+     "skin": {
+      "m": "brick_brown",
+      "t": [
+       169,
+       105,
+       81
+      ]
+     }
+    },
+    {
+     "x0": 0,
+     "x1": 13.07,
+     "h0": 26.02,
+     "h1": 28.45,
+     "skin": {
+      "m": "brick_brown",
+      "t": [
+       169,
+       105,
+       81
+      ]
+     }
+    }
+   ],
+   "trims": [
+    {
+     "x0": 0,
+     "x1": 13.07,
+     "h0": 28.41,
+     "h1": 28.71,
+     "type": "cornice",
+     "out": 0.23,
+     "skin": {
+      "m": "brick_brown",
+      "t": [
+       169,
+       105,
+       81
+      ]
+     },
+     "style": "moulded"
+    }
+   ],
+   "windows": [
+    {
+     "x0": 0.64,
+     "x1": 3.83,
+     "h0": 4.36,
+     "h1": 5.99,
+     "xs": [
+      0.64,
+      5.34,
+      9.24
+     ],
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        229,
+        227,
+        217
+       ]
+      },
+      "leaves": 4
+     },
+     "depth": 0.24
+    },
+    {
+     "x0": 0.95,
+     "x1": 2.89,
+     "h0": 7.61,
+     "h1": 9.51,
+     "xs": [
+      0.95,
+      10.2
+     ],
+     "hs": [
+      7.61
+     ],
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        229,
+        227,
+        217
+       ]
+      },
+      "leaves": 2
+     },
+     "depth": 0.23,
+     "blind": {
+      "type": "roller",
+      "down": 0.78,
+      "skin": {
+       "m": "slats_roller",
+       "t": [
+        219,
+        213,
+        197
+       ]
+      }
+     }
+    },
+    {
+     "x0": 4.09,
+     "x1": 6.05,
+     "h0": 7.61,
+     "h1": 9.51,
+     "xs": [
+      4.09,
+      7.01
+     ],
+     "hs": [
+      7.61,
+      10.77,
+      13.93
+     ],
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        229,
+        227,
+        217
+       ]
+      },
+      "leaves": 2
+     },
+     "depth": 0.23,
+     "blind": {
+      "type": "roller",
+      "down": 0.88,
+      "skin": {
+       "m": "slats_roller",
+       "t": [
+        219,
+        213,
+        197
+       ]
+      }
+     }
+    },
+    {
+     "x0": 4.09,
+     "x1": 6.05,
+     "h0": 17.09,
+     "h1": 18.51,
+     "xs": [
+      4.09,
+      7.01
+     ],
+     "hs": [
+      17.09,
+      20.25,
+      23.41,
+      26.57
+     ],
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        229,
+        227,
+        217
+       ]
+      },
+      "leaves": 2
+     },
+     "depth": 0.23,
+     "blind": {
+      "type": "roller",
+      "down": 0.34,
+      "skin": {
+       "m": "slats_roller",
+       "t": [
+        219,
+        213,
+        197
+       ]
+      }
+     }
+    },
+    {
+     "x0": 0.88,
+     "x1": 2.99,
+     "h0": 10.29,
+     "h1": 12.68,
+     "xs": [
+      0.88,
+      10.08
+     ],
+     "hs": [
+      10.29,
+      13.45,
+      16.61,
+      19.77,
+      22.93
+     ],
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        229,
+        227,
+        217
+       ]
+      },
+      "leaves": 2
+     },
+     "depth": 0.23,
+     "blind": {
+      "type": "roller",
+      "down": 0.25,
+      "skin": {
+       "m": "slats_roller",
+       "t": [
+        219,
+        213,
+        197
+       ]
+      }
+     }
+    },
+    {
+     "x0": 0.95,
+     "x1": 2.89,
+     "h0": 26.57,
+     "h1": 27.99,
+     "xs": [
+      0.95,
+      10.2
+     ],
+     "hs": [
+      26.57
+     ],
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        229,
+        227,
+        217
+       ]
+      },
+      "leaves": 2
+     },
+     "depth": 0.23,
+     "blind": {
+      "type": "roller",
+      "down": 0.44,
+      "skin": {
+       "m": "slats_roller",
+       "t": [
+        219,
+        213,
+        197
+       ]
+      }
+     }
+    }
+   ],
+   "balconies": [
+    {
+     "x0": 0.31,
+     "x1": 3.46,
+     "xs": [
+      0.31
+     ],
+     "h": 10.29,
+     "hs": [
+      10.29,
+      13.45,
+      16.61,
+      19.77,
+      22.93
+     ],
+     "out": 0.92,
+     "rail": {
+      "type": "iron",
+      "style": "plain",
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        229,
+        227,
+        217
+       ]
+      },
+      "h": 1.02
+     },
+     "slab": {
+      "thick": 0.16,
+      "style": "plain",
+      "skin": {
+       "m": "concrete",
+       "t": [
+        202,
+        195,
+        182
+       ]
+      }
+     }
+    },
+    {
+     "x0": 9.61,
+     "x1": 12.76,
+     "xs": [
+      9.61
+     ],
+     "h": 10.29,
+     "hs": [
+      10.29,
+      16.61,
+      22.93
+     ],
+     "out": 0.92,
+     "rail": {
+      "type": "iron",
+      "style": "plain",
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        229,
+        227,
+        217
+       ]
+      },
+      "h": 1.02
+     },
+     "slab": {
+      "thick": 0.16,
+      "style": "plain",
+      "skin": {
+       "m": "concrete",
+       "t": [
+        202,
+        195,
+        182
+       ]
+      }
+     },
+     "flowers": 1
+    },
+    {
+     "x0": 9.61,
+     "x1": 12.76,
+     "xs": [
+      9.61
+     ],
+     "h": 13.45,
+     "hs": [
+      13.45,
+      19.77
+     ],
+     "out": 0.92,
+     "rail": {
+      "type": "iron",
+      "style": "plain",
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        229,
+        227,
+        217
+       ]
+      },
+      "h": 1.02
+     },
+     "slab": {
+      "thick": 0.16,
+      "style": "plain",
+      "skin": {
+       "m": "concrete",
+       "t": [
+        202,
+        195,
+        182
+       ]
+      }
+     }
+    }
+   ],
+   "ground": [
+    {
+     "x0": 0.1,
+     "x1": 4.72,
+     "h0": 0,
+     "h1": 2.65,
+     "kind": "shop",
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       45,
+       43,
+       42
+      ]
+     },
+     "style": "no poster"
+    },
+    {
+     "x0": 5,
+     "x1": 7.74,
+     "h0": 0,
+     "h1": 3.68,
+     "kind": "door",
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       45,
+       43,
+       42
+      ]
+     },
+     "style": "dark glass double door",
+     "fanlight": 1.1,
+     "depth": 0.6
+    },
+    {
+     "x0": 8.03,
+     "x1": 13,
+     "h0": 0,
+     "h1": 2.62,
+     "kind": "shop",
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       45,
+       43,
+       42
+      ]
+     },
+     "inside": "rails",
+     "style": "no poster"
+    }
+   ],
+   "extras": [
+    {
+     "x0": 12.87,
+     "x1": 12.969999999999999,
+     "h0": 0,
+     "h1": 28.42,
+     "type": "downpipe",
+     "skin": {
+      "m": "concrete",
+      "t": [
+       202,
+       195,
+       182
+      ]
+     },
+     "out": 0.1
+    },
+    {
+     "x0": 7.76,
+     "x1": 7.859999999999999,
+     "h0": 0,
+     "h1": 7.22,
+     "type": "downpipe",
+     "skin": {
+      "m": "concrete",
+      "t": [
+       202,
+       195,
+       182
+      ]
+     },
+     "out": 0.1
+    },
+    {
+     "x0": 0,
+     "x1": 13.07,
+     "h0": 6.87,
+     "h1": 7.06,
+     "type": "cables"
+    },
+    {
+     "x0": 0.57,
+     "x1": 3.34,
+     "h0": 18.28,
+     "h1": 19.06,
+     "type": "awning",
+     "out": 1.24,
+     "skin": {
+      "m": "fabric",
+      "t": [
+       185,
+       55,
+       33
+      ]
+     }
+    },
+    {
+     "x0": 4.09,
+     "x1": 6.05,
+     "h0": 20.81,
+     "h1": 21.66,
+     "type": "awning",
+     "out": 0.87,
+     "skin": {
+      "m": "fabric",
+      "t": [
+       185,
+       55,
+       33
+      ]
+     }
+    },
+    {
+     "x0": 0.1,
+     "x1": 4.72,
+     "h0": 2.65,
+     "h1": 3.57,
+     "type": "sign",
+     "text": "",
+     "board": [
+      147,
+      32,
+      31
+     ],
+     "ink": [
+      248,
+      246,
+      238
+     ]
+    },
+    {
+     "x0": 8.03,
+     "x1": 13,
+     "h0": 2.62,
+     "h1": 3.44,
+     "type": "sign",
+     "text": "okaïdi",
+     "board": [
+      156,
+      163,
+      170
+     ],
+     "ink": [
+      26,
+      43,
+      147
+     ]
+    },
+    {
+     "x0": 8.03,
+     "x1": 13,
+     "h0": 3.45,
+     "h1": 3.78,
+     "type": "vent",
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       45,
+       43,
+       42
+      ]
+     }
+    },
+    {
+     "x0": 7.91,
+     "x1": 8.04,
+     "h0": 2.73,
+     "h1": 3.6,
+     "type": "blade_sign",
+     "out": 0.76,
+     "text": "OK",
+     "board": [
+      166,
+      173,
+      182
+     ],
+     "ink": [
+      26,
+      43,
+      147
+     ]
+    },
+    {
+     "x0": 5.34,
+     "x1": 7.53,
+     "h0": 6.02,
+     "h1": 6.55,
+     "type": "sign",
+     "text": "zenks",
+     "board": [
+      219,
+      219,
+      215
+     ],
+     "ink": [
+      59,
+      60,
+      63
+     ]
+    },
+    {
+     "x0": 12.45,
+     "x1": 12.88,
+     "h0": 6.38,
+     "h1": 7.7,
+     "type": "lamp",
+     "style": "standing",
+     "out": 1.05
+    }
+   ]
+  }
+ ]
+}

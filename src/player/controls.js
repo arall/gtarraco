@@ -1,12 +1,13 @@
 import { options } from '../play/options.js';
 import { note, streetView } from '../ui/review.js';
 import { PLACES } from './places.js';
+import { setupTouch } from './touch.js';
 
 const $ = (s) => document.querySelector(s);
 
-/** Keys, mouse and fingers. */
+/** Keys and mouse; fingers are in touch.js. */
 export function setupControls(my) {
-  const { renderer, finisher, debugging, me, keys, look, touch, fly, down, go, change, callBike, rescue, takeOff, land } = my;
+  const { renderer, finisher, debugging, me, keys, look, fly, down, go, change, callBike, rescue, takeOff, land } = my;
 
   const view = $('#view');
   addEventListener('keydown', (e) => {
@@ -17,8 +18,9 @@ export function setupControls(my) {
     if (e.repeat) return;
     if (e.code === 'KeyM') { $('#map').click(); return; }
     keys.add(e.code);
+    // Held back, for the browser would shut with the same Escape the window that it opens
     const page = { Escape: undefined, KeyI: 'bag', KeyJ: 'missions', KeyT: 'work' };
-    if (e.code in page) { my.play.menu(page[e.code]); return; }
+    if (e.code in page) { e.preventDefault(); my.play.menu(page[e.code]); return; }
     if (e.code === 'KeyC') my.third = !my.third;
     if (e.code === 'KeyE' && !fly.on && my.intro >= 1 && !my.play.use()) { if (me.mode === 'bike') my.third = true; change(); }
     if (e.code === 'KeyQ' && !fly.on) my.play.serve();
@@ -42,15 +44,9 @@ export function setupControls(my) {
   // Ctrl+W closes the tab on Windows and Linux and cannot be held back: the browser asks first.
   addEventListener('beforeunload', (e) => { if (fly.on && down('ControlLeft', 'ControlRight')) e.preventDefault(); });
   addEventListener('contextmenu', (e) => { if (fly.on) e.preventDefault(); });   // Control and a click on a Mac
-  addEventListener('blur', () => { keys.clear(); touch.on = look.held = false; });
-  view.addEventListener('pointerdown', (e) => {
-    view.setPointerCapture(e.pointerId);
-    if (e.pointerType === 'touch') { touch.on = true; touch.x = (e.clientX / innerWidth - 0.5) * 2; } else look.held = true;
-  });
-  view.addEventListener('pointermove', (e) => {
-    if (e.pointerType === 'touch') { touch.x = (e.clientX / innerWidth - 0.5) * 2; return; }
-    if (!look.held) return;
-    const right = e.movementX * options.look, below = e.movementY * options.look * (options.invert ? -1 : 1);
+  addEventListener('blur', () => { keys.clear(); look.held = false; });
+  my.turn = (x, y) => {
+    const right = x * options.look, below = y * options.look * (options.invert ? -1 : 1);
     if (fly.on) {
       me.yaw -= right * 0.004;
       look.pitch = Math.max(-1.55, Math.min(1.2, look.pitch - below * 0.004));
@@ -59,6 +55,9 @@ export function setupControls(my) {
     look.yaw -= right * 0.004;
     if (me.mode !== 'foot') look.yaw = Math.max(-2.6, Math.min(2.6, look.yaw));
     look.pitch = Math.max(-0.9, Math.min(0.9, look.pitch - below * 0.003));
-  });
-  for (const n of ['pointerup', 'pointercancel']) view.addEventListener(n, () => { touch.on = look.held = false; });
+  };
+  view.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'touch') { view.setPointerCapture(e.pointerId); look.held = true; } });
+  view.addEventListener('pointermove', (e) => { if (e.pointerType !== 'touch' && look.held) my.turn(e.movementX, e.movementY); });
+  for (const n of ['pointerup', 'pointercancel']) view.addEventListener(n, (e) => { if (e.pointerType !== 'touch') look.held = false; });
+  setupTouch(my);
 }

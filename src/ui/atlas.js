@@ -71,7 +71,7 @@ export function atlas(city, ground, me, keys, teleport, play) {
   const $ = s => document.querySelector(s), mini = $('#map'), dialog = $('#atlas'), canvas = $('#atlas canvas');
   const sheet = plan(city,ground), {x0,z0} = city.grid;
   let x, z, zoom, chosen = null;
-  const layers = document.createElement('div'), card = document.createElement('section'); layers.id = 'layers'; card.hidden = true; dialog.append(layers, card);
+  const layers = document.createElement('div'), card = document.createElement('section'); layers.id = 'layers'; card.hidden = true; dialog.append(card); $('#tops').prepend(layers);
   const button = (text, act) => { const b = document.createElement('button'); b.textContent = text; b.onclick = act; return b; };
   function sheets() {
     layers.replaceChildren(...play.layers.map(l => {

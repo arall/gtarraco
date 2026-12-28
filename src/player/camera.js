@@ -12,11 +12,18 @@ export function setupCamera(my) {
     return f;
   }
 
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  /** From high up nothing is near: what is far apart is then told apart better, and water and ground do not flicker through each other. */
+  function range() {
+    const near = Math.max(0.08, Math.min(20, (camera.position.y - ground.top(camera.position.x, camera.position.z) - 90) * 0.1));
+    if (near !== camera.near) { camera.near = near; camera.updateProjectionMatrix(); }
+  }
+
   let drift = 0;
   function film(dt) {
     if (fly.on) {
       camera.position.set(me.x, fly.y, me.z);
-      camera.rotation.set(look.pitch, me.yaw, 0, 'YXZ');
+      camera.rotation.set(look.pitch, me.yaw, 0, 'YXZ'); range();
       return;
     }
     if (me.mode !== 'foot' && !look.held && Math.abs(me.v) > 1) { look.yaw *= Math.exp(-dt * 1.2); look.pitch *= Math.exp(-dt * 1.2); }
@@ -41,15 +48,16 @@ export function setupCamera(my) {
     }
     camera.up.set(0, 1, 0);
     if (my.intro < 1) {
-      my.intro = Math.min(1, my.intro + dt / (my.arriving ? 1.65 : 6));
+      if (!my.waiting) my.intro = Math.min(1, my.intro + dt / (my.arriving ? 1.65 : 6)); else if (!calm.matches) my.waited += dt;
       const s = 1 - my.intro * my.intro * (3 - 2 * my.intro);
       const h = s ** 2 * (my.arriving ? 145 : 620), back = s * (my.arriving ? 3 : 560);
-      if (my.intro === 1) my.arriving = false;
-      eye.x += Math.sin(yaw + s * 0.9) * back; eye.z += Math.cos(yaw + s * 0.9) * back; eye.y += h;
+      const round = yaw + s * (0.9 + 0.15 * (1 - Math.cos(my.waited * 0.08)));
+      if (my.intro === 1) { my.arriving = false; my.waited = 0; }
+      eye.x += Math.sin(round) * back; eye.z += Math.cos(round) * back; eye.y += h;
       eye.y = Math.max(eye.y, ground.at(eye.x, eye.z) + 30 * Math.min(1, s * 8));
     }
     camera.position.copy(eye);
-    camera.lookAt(aim);
+    camera.lookAt(aim); range();
     if (!my.third && me.mode === 'bike') camera.rotateZ(me.lean * 0.55);
   }
 

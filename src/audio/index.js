@@ -69,7 +69,10 @@ export function setupAudio() {
   button.onclick = () => change((volume + 25) % 125);
   addEventListener('keydown', e => {
     if (e.repeat || e.metaKey || e.ctrlKey || e.altKey) return;
-    if (e.code === 'KeyV') change(volume ? 0 : previous);
+    if (e.code === 'KeyV') {
+      change(volume ? 0 : previous);
+      const note = document.querySelector('#note'), said = note.textContent = `${t('volume')}: ${volume} %`; setTimeout(() => { if (note.textContent === said) note.textContent = ''; }, 1500);
+    }
     else start();
   });
   for (const event of ['pointerdown', 'touchend']) addEventListener(event, e => {

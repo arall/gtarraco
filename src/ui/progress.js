@@ -7,12 +7,17 @@ const STAGES = { files: 1.5, ground: 1, trees: 1, houses: 2, fronts: 5, photos: 
 const names = Object.keys(STAGES), took = { ...STAGES };
 try { Object.assign(took, JSON.parse(localStorage.getItem(KEY))); } catch { /* first visit */ }
 const total = names.reduce((s, n) => s + took[n], 0), now = {};
-const READ = 2500;   // milliseconds a joke stays, when the page is not too busy to change it
-let stage = null, began = 0, left = 0, turn = 0, timer = 0, failure = '';
+const READ = 5500;   // milliseconds a joke stays at least, also when the next stage begins
+let stage = null, began = 0, left = 0, joke = null, timer = 0, failure = '';
 
 function say() {
-  const jokes = JOKES[language()][stage];
-  text.textContent = `${jokes[turn++ % jokes.length]}… · ${Math.max(1, Math.round(left - (performance.now() - began) / 1000))} s`;
+  const now = performance.now();
+  if (!joke || (now - joke.since > READ && left - (now - began) / 1000 > 3)) {   // none so late that it cannot be read
+    // Chance is fine here: nothing of the city is built from it.
+    const many = JOKES.ca[stage].length, turn = joke?.stage === stage ? joke.turn + 1 : Math.floor(Math.random() * many);
+    joke = { stage, turn: turn % many, since: now };
+  }
+  text.textContent = `${JOKES[language()][joke.stage][joke.turn]}… · ${Math.max(1, Math.round(left - (performance.now() - began) / 1000))} s`;
 }
 
 /**
@@ -30,11 +35,9 @@ export async function loading(name) {
   bar.style.transform = `scaleX(${(before + took[name] * 0.97) / total})`;
   delete text.dataset.t;
   stage = name; began = t; left = total - before;
-  // Chance is fine here: nothing of the city is built from it.
-  turn = Math.floor(Math.random() * JOKES.ca[name].length);
   clearInterval(timer);
   say();
-  timer = setInterval(say, READ);
+  timer = setInterval(say, 500);
   // let the page draw this before the work begins; a tab in the background gets no frames
   await new Promise((done) => { requestAnimationFrame(() => setTimeout(done)); setTimeout(done, 120); });
 }

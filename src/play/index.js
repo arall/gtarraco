@@ -31,8 +31,8 @@ export async function setupPlay(game) {
   try { return await begin(game); } catch (e) { console.error('no missions', e); return OFF; }
 }
 
-/** From main.js: `clock` { minute }, `settle(x, z, yaw)` puts the player there on foot, `reach()` metres to what one could get on, `street()`, `map()`; `zone` when only a part is built; `garage` { car, mend(), paint(colour), keep(x, z, yaw), out(kept, x, z) } is about the driven car. */
-async function begin({ renderer, scene, city, ground, blocks, me, keys, clock, settle, reach, street, map, zone, traffic, crowd, cars, garage }) {
+/** From main.js: `clock` { minute }, `settle(x, z, yaw)` puts the player there on foot, `reach()` metres to what one could get on, `offer()` what that is and `change()` gets on it, `street()`, `map()`; `zone` when only a part is built; `garage` { car, mend(), paint(colour), keep(x, z, yaw), out(kept, x, z) } is about the driven car. */
+async function begin({ renderer, scene, city, ground, blocks, me, keys, clock, settle, reach, offer, change, street, map, zone, traffic, crowd, cars, garage }) {
   const [listed, own, items, names] = await Promise.all([get('city/places.json'), get('city/places_own.json'), get('items.json'), get('missions/index.json')]);
   const places = new Map([...listed, ...own].filter((p) => !p.gone).map((p) => [p.id, p])), missions = await Promise.all(names.map(async (id) => ({ id, ...await get(`missions/${id}/mission.json`) })));
   const cast = {}, state = new State(), say = (texts) => texts[language()] ?? texts.ca;
@@ -142,7 +142,7 @@ async function begin({ renderer, scene, city, ground, blocks, me, keys, clock, s
     const lines = s.lines.map((l) => { const q = timed.get(l.id), a = q?.at ?? at + (l.fade ? 1.6 : 0.45), e = q?.end ?? a + Math.max(1.6, l.text.ca.length * 0.075); at = e; return { ...l, at: a, end: e, mouth: q?.mouth }; });
     await enter(s.room, [...new Set(['player', ...s.lines.map((l) => l.who)])]);
     const voice = sheet && new Audio(`${base}missions/${m.id}/${sheet.file}`), heard = () => { try { return Number(localStorage.getItem('gtarraco.volume') ?? 100) / 100; } catch { return 1; } };
-    skip.textContent = t('skip');
+    skip.textContent = t(fingers() ? 'skipTouch' : 'skip');
     await new Promise((done) => {
       let clock = 0, silent = !voice, line = -1, stuck = 0; const go = (time) => { clock = time; if (!silent) voice.currentTime = time; };
       show.next = () => { const n = lines.find((l) => l.at > clock + 0.05); if (n) go(n.at - 0.05); else done(); }; show.end = done;
@@ -165,7 +165,7 @@ async function begin({ renderer, scene, city, ground, blocks, me, keys, clock, s
   }
 
   async function shop(p, s) {
-    await enter('supermarket', ['clerk']); dim(0); words.textContent = p.name; skip.textContent = t('leaveShop');
+    await enter('supermarket', ['clerk']); dim(0); words.textContent = p.name; skip.textContent = t(fingers() ? 'leave' : 'leaveShop');
     const wanted = s?.do === 'buy' ? s.items : [], bought = await new Promise((done) => {
       show.end = () => done(null);
       for (const i of sold(p)) {
@@ -266,6 +266,8 @@ async function begin({ renderer, scene, city, ground, blocks, me, keys, clock, s
   if (state.minute !== null) last = clock.minute = state.minute;
   /** Writes the game down. A place under the ground or in the air is not kept, nor one of a town built in part. */
   function record(flying) { state.minute = Math.round(clock.minute * 10) / 10; if (!flying && !me.low && !zone) state.at = { x: Math.round(me.x * 10) / 10, z: Math.round(me.z * 10) / 10, yaw: Math.round(me.yaw * 100) / 100 }; return state.save(); }
+  /** A kept game, or a new one. */
+  function load(kept) { jobs.stop(); police.clear(); state.set(kept); last = clock.minute = state.minute ?? MORNING; if (state.at) settle(state.at.x, state.at.z, state.at.yaw); else settle(); state.save(); play.loaded?.(); }
   const menu = makeMenu({
     state, items, say, euro, follow, map, get volume() { return play.volume; },
     missions: () => missions.map((m) => { const s = step(m), over = state.done.includes(m.id) && !s; return { id: m.id, title: say(m.title), done: state.done.includes(m.id), followed: mission() === m, goal: over ? '' : say(s.goal), step: state.step[m.id] || 0, steps: m.steps.length, locked: opened(m) ? '' : m.after.filter((id) => !state.done.includes(id)).map((id) => say(missions.find((q) => q.id === id).title)).join(', ') }; }),
@@ -273,8 +275,8 @@ async function begin({ renderer, scene, city, ground, blocks, me, keys, clock, s
     needed: (i) => { const s = step(); return s?.item === i; },
     eat(i) { if (!state.bag[i]) return; state.take(i, -1); state.feel(items[i].effects); },
     keep(n) { record(play.flying); tell(t(state.keep(n, street()) ? 'savedGame' : 'notSaved')); },
-    load(kept) { jobs.stop(); police.clear(); state.set(kept); last = clock.minute = state.minute ?? MORNING; if (state.at) settle(state.at.x, state.at.z, state.at.yaw); else settle(); state.save(); },
-    drawn: () => purse(), opened() { keys.clear(); me.v = me.mode === 'foot' ? 0 : me.v; }, closed() { keys.clear(); record(play.flying); aim(); purse(); },
+    load, title: () => play.toTitle?.(),
+    drawn: () => purse(), opened() { keys.clear(); me.v = me.mode === 'foot' ? 0 : me.v; }, closed() { keys.clear(); if (play.began) record(play.flying); aim(); purse(); },
   });
   addEventListener('pagehide', () => { if (play.began) record(play.flying); });
 
@@ -293,6 +295,7 @@ async function begin({ renderer, scene, city, ground, blocks, me, keys, clock, s
     if (p.kind === 'supermarket') await shop(p, s); else if (BANKS.includes(p.kind)) machine(p); else if (p.kind === 'hospital') emergency(p); else if (p.kind === 'garage') workshop(p); else if (p.kind === 'home') home(p); else sells(p);
   }
   const drivesIn = (p) => p.kind === 'garage' || p.kind === 'home', serves = (p) => BANKS.includes(p.kind) || p.kind === 'hospital' || drivesIn(p) || sold(p).length > 0, open = (p) => step()?.at === p.id || serves(p);
+  const boards = (o) => (!o ? '' : o.bike ? t('getOnBike') : t('getInCar', { name: cars.kinds[o.car.name]?.title ?? o.car.name })), fingers = () => document.body.classList.contains('touch');
   const invites = (p) => t(step()?.at === p.id ? 'goIn' : BANKS.includes(p.kind) ? 'useBank' : p.kind === 'hospital' ? 'useHospital' : 'goIn', { name: p.name });
 
   // ---------------------------------------------------------------- the map
@@ -321,6 +324,9 @@ async function begin({ renderer, scene, city, ground, blocks, me, keys, clock, s
     },
     /** From within a car: the workshop, the place at home. */
     serve() { if (!busy && near && me.mode === 'car' && drivesIn(near) && Math.abs(me.v) < 1) visit(near); },
+    /** For the main menu (src/ui/title.js), which sets `toTitle` and `loaded`: a page by itself, a kept or a new game, the game that goes on in a line. */
+    page: (name) => menu.page(name), load, toTitle: null, loaded: null,
+    brief() { const m = Math.floor(clock.minute); return `${t('day')} ${state.day} · ${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')} · ${euro(state.cash + state.bank)}`; },
     /** Opens a page of the menu. */
     menu(tab) { if (!busy && !play.inside) menu.open(tab); },
     /** `harm`: share of one's health that a blow costs. */
@@ -342,7 +348,7 @@ async function begin({ renderer, scene, city, ground, blocks, me, keys, clock, s
       if (clock.minute < last - 60) state.day++; last = clock.minute; distances();
       near = null; let d = me.mode === 'foot' ? Math.min(ENTER, reach()) : ENTER;   // what one could get on goes first when it is nearer
       if (!flying && !busy && Math.abs(me.v) < 6) for (const p of places.values()) if (open(p) && Math.abs(p.x - me.x) < 40 && Math.abs(p.z - me.z) < 40) { const q = me.mode === 'car' && drivesIn(p) ? away(p) * ENTER / DRIVE_IN : away(p) * (step()?.at === p.id ? 0.6 : 1); if (q < d) { d = q; near = p; } }
-      const text = near ? (me.mode === 'foot' ? invites(near) : Math.abs(me.v) >= 1 ? '' : me.mode === 'car' && drivesIn(near) ? t('driveIn', { name: near.name }) : t('getOff', { name: near.name })) : ''; if (button.textContent !== text) button.textContent = text;
+      const text = near ? (me.mode === 'foot' ? invites(near) : Math.abs(me.v) >= 1 ? '' : me.mode === 'car' && drivesIn(near) ? t('driveIn', { name: near.name }) : t('getOff', { name: near.name })) : flying || busy ? '' : boards(offer()), said = fingers() ? text.replace(/^[EQ] · /, '') : text; if (button.textContent !== said) button.textContent = said;
       purse();
     },
     /** Shows the room; the town waits. */
@@ -373,7 +379,7 @@ async function begin({ renderer, scene, city, ground, blocks, me, keys, clock, s
     layers: Object.keys(LAYERS),
     toggle(layer) { choose('hidden', options.hidden.includes(layer) ? options.hidden.filter((l) => l !== layer) : [...options.hidden, layer]); },
   };
-  button.onclick = () => { if (me.mode === 'car') play.serve(); else play.use(); button.blur(); };
+  button.onclick = () => { if (me.mode === 'car') play.serve(); else if (!play.use()) change(); button.blur(); };
   skip.onclick = () => show?.end?.();
   stage.addEventListener('pointerdown', (e) => { if (!e.target.closest('button')) show?.next?.(); });
   // While inside, the keys of the town sleep; V (sound) goes on.

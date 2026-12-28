@@ -26,7 +26,7 @@ default), Spanish and English: add every text to `src/ui/i18n.js`, or `src/ui/jo
 | | |
 |---|---|
 | `src/main.js` | puts the scene together, in an order that matters, and draws each frame |
-| `src/player/` | the player: `state.js` (what its modules share, `my`), `placing.js` (on and off things, flying, jumps), `moving.js`, `camera.js`, `controls.js`, `places.js`; the screen is `src/ui/hud.js` |
+| `src/player/` | the player: `state.js` (what its modules share, `my`), `placing.js` (on and off things, flying, jumps), `moving.js`, `camera.js`, `controls.js` (keys, mouse), `touch.js` (fingers), `places.js`; the screen is `src/ui/hud.js`, the main menu `src/ui/title.js`, what each key does `src/ui/keys.js` |
 | `src/city/`, `src/engine/`, `src/ui/` | the town by rule and its ground; speed, picture and tools; words, map, loading and notes |
 | `src/yards/` | fences, gates and walls of single yards, one a file |
 | `src/landmarks/index.js`, `src/landmarks/placed.js` | the lists of the landmarks: those that need nothing but the plan and the ground; those with plans, materials or terrain of their own |
@@ -115,6 +115,8 @@ node scripts/houses/front_shot.mjs <wall>            # one wall alone
 python3 scripts/houses/hidden_doors.py [house ...]   # do bodies of a house cover its own doors and windows?
 node scripts/houses/missing_letters.mjs              # goes past every described wall in the whole game: does every sign have its letters?
 node scripts/checks/play_basics_check.mjs OUTDIR     # bars, clock, bank, shops, bag, map, saved games, hospital
+node scripts/checks/title_check.mjs OUTDIR          # main menu, flight down, Escape, new game
+node scripts/checks/screen_check.mjs OUTDIR         # what is on the screen, hints, touch controls, on a telephone too
 node scripts/checks/play_systems_check.mjs OUTDIR    # work, police, workshop, home, skills
 node scripts/checks/drive_check.mjs                  # how the driven car behaves, without the game: seconds
 node scripts/checks/car_sound.mjs OUT.wav            # how a drive sounds, as a file to listen to

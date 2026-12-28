@@ -61,6 +61,7 @@ import { PLACES } from './player/places.js';
 import { setupPlacing } from './player/placing.js';
 import { playerState } from './player/state.js';
 import { setupHud } from './ui/hud.js';
+import { makeTitle } from './ui/title.js';
 import { setupPlay } from './play/index.js';
 import { onOption, options } from './play/options.js';
 import { lastPlace } from './play/state.js';
@@ -290,9 +291,9 @@ if (relief) relief.changed = relief.fronts.changed = (come, gone, distant) => { 
 // ---------------------------------------------------------------- the player: src/player/
 const my = playerState({ scene, camera, renderer, city, ground, blocks, zone, roads, mapOnly, cars, traffic, trains, crowd, under, bike, walker, mine, shade, reflectStreet, debugging }, quick);
 setupPlacing(my); setupMoving(my); setupCamera(my);
-const { me, keys, look, touch, fly, down, put, go, change, settle, reach, garage, ride, walk, drive, soar, pose, film } = my;
+const { me, keys, look, touch, fly, ahead, back, put, go, offer, change, settle, reach, garage, ride, walk, drive, soar, pose, film } = my;
 const clock = { get minute() { return timetable.minute(trains?.time ?? previewTime); }, set minute(m) { if (trains) trains.time = Math.max(0, Math.min(timetable.day, timetable.second(m))); } };
-const play = my.play = await setupPlay({ renderer, scene, city, ground, blocks, me, keys, clock, settle, reach, zone, traffic, crowd, cars, garage, street: () => $('#street').textContent, map: () => $('#map').click() });
+const play = my.play = await setupPlay({ renderer, scene, city, ground, blocks, me, keys, clock, settle, reach, offer, change, zone, traffic, crowd, cars, garage, street: () => $('#street').textContent, map: () => $('#map').click() });
 setupHud(my);
 const { hud, navigation } = my;
 const finisher = my.finisher = new Finisher(renderer, scene, camera, !legacyAA);
@@ -305,7 +306,11 @@ function resize() {
   camera.updateProjectionMatrix();
 }
 setupControls(my);
-addEventListener('resize', resize);
+// Whoever asks for something in the address wants the town, not the main menu.
+const calm = matchMedia('(prefers-reduced-motion: reduce)'), title = quick || mapOnly || ['bike', 'plaza', 'play'].some((k) => new URLSearchParams(location.search).has(k)) ? null
+  : makeTitle(play, (flight) => { my.waiting = false; if (flight) my.intro = calm.matches ? 1 : 0; });
+if (title) { my.waiting = true; my.intro = 0; }
+addEventListener('resize', () => { resize(); if (play.paused || title?.still) finisher.render(); });
 resize();
 go(START);
 onOption(() => { document.body.classList.toggle('nohelp', !options.help); if (play.paused) { resize(); finisher.render(); } });
@@ -316,7 +321,7 @@ play.volume = updateAudio.volume;
 const heading = new THREE.Vector3();
 finisher.before = (fresh) => { sight.update(camera); shade.update(me, heading, fresh); };
 function frame(dt) {
-  if (!my.arriving && (touch.on || down('KeyW','ArrowUp'))) my.intro = 1;
+  if (!my.arriving && (touch.on || ahead())) my.intro = 1;
   if (fly.on) soar(dt); else if (my.intro >= 1) ({ bike: ride, foot: walk, car: drive })[me.mode](dt);
   if (my.driving && me.mode !== 'car') my.driving.rest(dt);
   pose(dt);
@@ -344,9 +349,9 @@ function frame(dt) {
   if (placed.update(camera)) shade.soon();
   camera.getWorldDirection(heading);
   updateAudio.alarm = play.siren;
-  if (!mapOnly) updateAudio(me, fly, heading, down('KeyW', 'ArrowUp') || touch.on, down('KeyS', 'ArrowDown'), trains, my.driving, traffic?.all, blocks);
+  if (!mapOnly) updateAudio(me, fly, heading, ahead(), back(), trains, my.driving, traffic?.all, blocks);
   if (relief && !relief.update(me.x, me.z)) relief.reflect(renderer, scene, me.x, me.y, me.z);
-  play.update(dt, fly.on);
+  if (!my.waiting) play.update(dt, fly.on);
   finisher.render(false);
   hud();
 }
@@ -396,12 +401,13 @@ let last = performance.now();
 renderer.setAnimationLoop((now) => {
   const dt = Math.min(0.05, (now - last) / 1000);
   last = now;
-  if (navigation.open || play.paused) return;
+  if (navigation.open || play.paused || title?.still) return;
   if (play.inside) { play.draw(dt); return; }
   debug?.begin(now); frame(dt); debug?.end();
 });
 loaded(!zone);
 performance.mark('ride:loaded');
 $('#loading').classList.add('gone');
+title?.open();
 if (new URLSearchParams(location.search).has('debug')) debugging('toggle');
 if (import.meta.env.DEV || import.meta.env.VITE_RIDE_CHECK === '1') window.game = { get driving() { return my.driving; }, get car() { return my.car; }, get knocks() { return my.knocks; }, updateAudio, folk: folkStats, play, signals, sight, shade, relief, paving, finisher, scene, city, settle, places: PLACES, cars, crowd, traffic, trains, station, railwayPlan, zone, change, me, fly, look, keys, go: (i) => go(PLACES[i]), put, blocks, ground, camera, renderer, third: (on) => { my.third = on; } };

@@ -1,6 +1,6 @@
 // Who comes at how many stars, the closed street and the helicopter, in the whole town. Pictures into OUTDIR.
 // usage: node scripts/checks/forces_check.mjs OUTDIR        PORT (5199) picks the server
-import { mkdirSync } from 'node:fs';
+import { mkdirSync, writeFileSync } from 'node:fs';
 import puppeteer from 'puppeteer-core';
 
 const out = process.argv[2], browser = await puppeteer.launch({ protocolTimeout: 600000, executablePath: process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: true, args: ['--mute-audio', ...({ darwin: ['--use-angle=metal'], win32: ['--use-angle=d3d11', '--ignore-gpu-blocklist', '--enable-gpu'] }[process.platform] ?? [])] });
@@ -21,6 +21,10 @@ try {
   }
   await run(() => game.play.police.air.leave()); await until('game.play.police.air.on && Math.hypot(game.play.police.air.x - game.me.x, game.play.police.air.z - game.me.z) < 120', 60); await look('air'); await wait(0.1); await shot('6_helicopter_comes');
   check('helicopter over him', await until('game.play.police.air.on && Math.hypot(game.play.police.air.x - game.me.x, game.play.police.air.z - game.me.z) < 70', 60)); await look('air'); await wait(0.2); await shot('6_helicopter');
+  // Is it really drawn where it flies? Seen from beside it, with it and without it.
+  const drawn = await run(() => { const { play, camera, renderer, scene } = game, a = play.police.air, c = camera.clone(), pixels = () => { renderer.setRenderTarget(null); renderer.render(scene, c); const k = Object.assign(document.createElement('canvas'), { width: 320, height: 180 }).getContext('2d'); k.drawImage(renderer.domElement, 0, 0, 320, 180); return k.getImageData(0, 0, 320, 180).data; };
+    c.position.set(a.x + 11, a.y + 3, a.z + 9); c.lookAt(a.x, a.y + 1.5, a.z); c.updateMatrixWorld(true); const one = pixels(), picture = renderer.domElement.toDataURL('image/jpeg', 0.9); a.model.visible = false; const two = pixels(); a.model.visible = true; let n = 0; for (let i = 0; i < one.length; i += 4) if (Math.abs(one[i] - two[i]) + Math.abs(one[i + 1] - two[i + 1]) + Math.abs(one[i + 2] - two[i + 2]) > 40) n++; return { share: n / 57600, picture }; });
+  writeFileSync(`${out}/8_air.jpg`, Buffer.from(drawn.picture.split(',')[1], 'base64')); check('helicopter is drawn', drawn.share > 0.03, drawn.share.toFixed(3));
   await run(() => { clearInterval(window.held); game.play.police.clear(); game.look.pitch = 0; }); check('all gone', await run(() => { const { police } = game.play; return !police.units.length && !police.agents.length && !police.air.on && !police.block; }));
   // A street is closed: tried from the middle of lanes until one has room
   const shut = await run(() => { const { play, me, cars, traffic } = game, { police } = play; const before = cars.all.length;

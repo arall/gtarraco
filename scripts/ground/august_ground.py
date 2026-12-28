@@ -39,7 +39,9 @@ garden = unary_union([terrace, way.difference(terrace)])
 outline = unary_union([outline, garden.buffer(.01)])
 plan = Plan(outline)
 # casals_ground.py continues both mouths of C and clears the two seams.
-ends = [X.end(8, 0, 1, 0, 9), X.end(47, 0, -1, 0, 9)]
+ends = [X.end(47, 0, -1, 0, 9)]
+# Ixart reads this outline; keep the shared strip independent of its JSON.
+ixart = X.rect(7.5, -8.6, 8.1, 8.6)
 
 # ---------------------------------------------------------------- pavements: the kerb line, then round behind the houses
 L2 = [(84, -.67), (88.6, -.67), (110, -.52), (135, -.46), (151.8, -.32), (156, -.32)]
@@ -186,5 +188,5 @@ put_on('bin', A, 277.1, 5.3, math.pi)
 put_on('lamp', A, 335, -6.2)
 
 plan.pieces = [(k, set_precision(g, 1e-4), *rest) for k, g, *rest in plan.pieces]        # lines that all but coincide confuse the cutting
-plan.write('public/city/ground/august.json', A, ends, beside=[done.intersection(outline.buffer(1.5))], sunk=SUNK, fine=0, dips=dips, trees=trees, things=things,
+plan.write('public/city/ground/august.json', A, ends, beside=[done.intersection(outline.buffer(1.5)), ixart], sunk=SUNK, fine=0, dips=dips, trees=trees, things=things,
            bare=[ring for p in polygons(outline) for ring in rings(p)[:1]], drop=['bollard', 'bin', 'recycling', 'signal', 'lamp', 'stop', 'table', 'bench'])

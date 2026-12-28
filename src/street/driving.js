@@ -8,7 +8,7 @@ const GROUND = 0, THING = 1, CAR = 2, WHEEL = 3, LOOSE = 4, HELD = 5;   // layer
 const STEP = 0.25, SAMPLES = 128, TILE = STEP * (SAMPLES - 1);   // metres between heights, heights along a tile, metres along it
 const NEAR = 18, FAR = 45;                                       // metres round the car that Jolt must know, metres after which it may forget
 const MASS = 1200, POWER = 75, NOSE = 0.58, TALL = 0.345;        // an ordinary car with front drive: kg and kW where its kind has none, share of the weight in front, height of the centre of gravity as a share of its own
-const HANG = 0.25, SAG = 0.1, PRESS = 0.09, DAMPING = 0.38;      // the springs: length at rest, how far the weight presses them, how far they go further: less than a kerb is high, and it throws the car into the air
+const HANG = 0.25, SAG = 0.1, PRESS = 0.18, DAMPING = 0.38;      // the springs: length at rest, how far the weight presses them, how far they go further: less than a kerb is high, and it throws the car into the air
 const MOST = 0.6;                                                // radians the front wheels turn
 const GRIP = 0.88, SLIDE = 0.35;                                 // of the tyres of Jolt, and what locked rear wheels keep of it for the side
 

@@ -8,11 +8,18 @@ export const LOOSE = 4;
 const GROUND = 0, THING = 1, CAR = 2, WHEEL = 3, HELD = 5;   // layers: wheels feel only the ground; held is what a hard enough knock sets loose
 const STEP = 0.25, SAMPLES = 128, TILE = STEP * (SAMPLES - 1);   // metres between heights, heights along a tile, metres along it
 const NEAR = 18, FAR = 45;                                       // metres round the car that Jolt must know, metres after which it may forget
-const MASS = 1200, POWER = 75, NOSE = 0.58, TALL = 0.345;        // an ordinary car with front drive: kg and kW where its kind has none, share of the weight in front, height of the centre of gravity as a share of its own
-const HANG = 0.25, SAG = 0.1, PRESS = 0.18, DAMPING = 0.38;      // the springs: length at rest, how far the weight presses them, how far they go further: less than a kerb is high, and it throws the car into the air
-const MOST = 0.6;                                                // radians the front wheels turn
-const GRIP = 0.88, SLIDE = 0.35;                                 // of the tyres of Jolt, and what locked rear wheels keep of it for the side
+const MASS = 1200, POWER = 75;                                   // an ordinary car with front drive: kg and kW where its kind has none
+const HANG = 0.25, PRESS = 0.18;                                 // the springs: length at rest, how far they go further: less than a kerb is high, and it throws the car into the air
+/** How the cars feel. playground/driving.html changes these while one drives; a car takes most of them when it is built. */
+export const FEEL = {
+  power: 1, brakes: 1,         // times what the car has
+  grip: 0.88, slide: 0.35,     // of the tyres of Jolt, and what locked rear wheels keep of it for the side
+  nose: 0.58, tall: 0.345,     // share of the weight in front, height of the centre of gravity as a share of the car's own
+  sag: 0.1, damping: 0.38,     // the springs: metres the weight presses them, how soon they come to rest
+  lock: 0.6, hands: 1.8,       // radians the front wheels turn, and in a second
+};
 
+const SOFT = 3.9;                                                // m/s that a knock against a person counts for the car at most: one dent for all of him, no harm to engine, wheels or driver
 const GIVES = 1.5, DENTS = 2.5, LANDS = 1.2;                     // m/s of a knock: takes a moving car out of its lane, leaves a dent, is heard on the ground
 
 const BEARS = 4, PULLS = 0.05;                                   // m/s of a knock that harms nothing but the skin; radians that a front wheel quite bent steers by itself
@@ -43,7 +50,7 @@ export class Driving {
     settings.mObjectLayerPairFilter = pairs; settings.mBroadPhaseLayerInterface = broad;
     settings.mObjectVsBroadPhaseLayerFilter = new Jolt.ObjectVsBroadPhaseLayerFilterTable(broad, 2, pairs, 6);
     const world = new Jolt.JoltInterface(settings); Jolt.destroy(settings);
-    Object.assign(this, { Jolt, town, world, system: world.GetPhysicsSystem(), tiles: new Map(), walls: new Map(), movers: new Map(), loose: new Map(), known: new Map(), shapes: new Map(), count: 1, hits: [], falls: new Map(), ticks: 0, touched: new Set(), left: {}, rpm: 0, load: 0, skid: 0, braked: 0, owed: 0, ahead: 0, slip: 0, speed: 0 });
+    Object.assign(this, { Jolt, town, world, system: world.GetPhysicsSystem(), tiles: new Map(), walls: new Map(), movers: new Map(), loose: new Map(), known: new Map(), dolls: new Set(), shapes: new Map(), count: 1, hits: [], falls: new Map(), ticks: 0, touched: new Set(), left: {}, rpm: 0, load: 0, skid: 0, braked: 0, owed: 0, ahead: 0, slip: 0, speed: 0 });
     this.bodies = this.system.GetBodyInterface();
     this.v = new Jolt.Vec3(); this.p = new Jolt.RVec3(); this.q = new Jolt.Quat();
     this.listen();
@@ -86,10 +93,10 @@ export class Driving {
       const set = Jolt.wrapPointer(settings, Jolt.ContactSettings);
       [A, B].forEach((e, i) => {
         if (!held[i]) return;
-        if (into > e.needs) { e.gave = true; return; }
+        if (into > e.needs && !(i ? A : B)?.doll) { e.gave = true; return; }   // a body thrown against it takes no car out of its lane and fells no lamp
         this.touched.add(e); if (i) { set.mInvMassScale2 = 0; set.mInvInertiaScale2 = 0; } else { set.mInvMassScale1 = 0; set.mInvInertiaScale1 = 0; }
       });
-      if (into > DENTS) [[A, B, -1], [B, A, 1]].forEach(([e, o, way]) => { if (e?.car) this.hits.push({ e, p, way: n.map((v) => v * way), speed: into * (o ? clamp(0.4 + 0.6 * o.mass / e.mass, 0.4, 1.25) : 1) }); });
+      if (into > DENTS) [[A, B, -1], [B, A, 1]].forEach(([e, o, way]) => { if (o?.doll) { if (o.doll.told) return; if (e?.car) o.doll.told = true; } if (e?.car) this.hits.push({ e, p, way: n.map((v) => v * way), speed: o?.doll ? Math.min(into * 0.25, SOFT) : into * (o ? clamp(0.4 + 0.6 * o.mass / e.mass, 0.4, 1.25) : 1) }); });
     };
     ear.OnContactValidate = () => Jolt.ValidateResult_AcceptAllContactsForThisBodyPair; ear.OnContactAdded = touch(true); ear.OnContactPersisted = touch(false); ear.OnContactRemoved = () => {};
     this.system.SetContactListener(ear);
@@ -134,7 +141,7 @@ export class Driving {
 
   /** While nobody drives: lets fall and roll what still does. */
   rest(dt) {
-    if (![...this.loose.values()].some((e) => !e.held && e.body.IsActive())) { this.tell(); return; }
+    if (!this.dolls.size && ![...this.loose.values()].some((e) => !e.held && e.body.IsActive())) { this.tell(); return; }
     this.owed += Math.min(dt, 0.05); for (; this.owed >= TICK; this.owed -= TICK) { this.world.Step(TICK, 1); this.settle(); }
     this.tell();
   }
@@ -143,7 +150,7 @@ export class Driving {
   hull(name, L, W, H) {
     const { Jolt } = this; if (this.shapes.has(name)) return this.shapes.get(name);
     const high = H * 0.36, box = new Jolt.BoxShapeSettings(this.vec(W / 2 - 0.03, high, L / 2 - 0.02), 0.02); this.turned(0);
-    const raised = new Jolt.RotatedTranslatedShapeSettings(this.vec(0, high, 0), this.q, box), shape = new Jolt.OffsetCenterOfMassShapeSettings(this.vec(0, TALL * H - high, 0), raised).Create().Get();
+    const raised = new Jolt.RotatedTranslatedShapeSettings(this.vec(0, high, 0), this.q, box), shape = new Jolt.OffsetCenterOfMassShapeSettings(this.vec(0, FEEL.tall * H - high, 0), raised).Create().Get();
     shape.AddRef(); this.shapes.set(name, shape); return shape;
   }
 
@@ -166,6 +173,8 @@ export class Driving {
   }
 
   // ---------------------------------------------------------------- the town round the car
+  /** Is the ground there known, so that something can fall on it? */
+  holds(x, z) { return this.tiles.has(`${Math.floor(x / TILE)},${Math.floor(z / TILE)}`); }
   tile(i, j) {
     const { Jolt } = this, x0 = i * TILE, z0 = j * TILE, mid = this.town.ground.top(x0 + TILE / 2, z0 + TILE / 2), h = new Float32Array(SAMPLES * SAMPLES);
     for (let b = 0; b < SAMPLES; b++) for (let a = 0; a < SAMPLES; a++) h[b * SAMPLES + a] = this.town.ground.top(x0 + a * STEP, z0 + b * STEP) - mid;
@@ -220,10 +229,10 @@ export class Driving {
 
   // ---------------------------------------------------------------- the car
   build(car) {
-    const { Jolt } = this, k = car.kind, { kg = MASS, kw = POWER } = k, middle = k.axles[0] - k.L / 2 + k.base * (1 - NOSE), low = 0.24, high = k.H * 0.72;
+    const { Jolt } = this, k = car.kind, { kg = MASS, kw = POWER } = k, middle = k.axles[0] - k.L / 2 + k.base * (1 - FEEL.nose), low = 0.24, high = k.H * 0.72;
     // the body, with its weight low down
     const box = new Jolt.BoxShapeSettings(this.vec(k.W / 2 - 0.02, (high - low) / 2, k.L / 2), 0.02); this.turned(0);
-    const raised = new Jolt.RotatedTranslatedShapeSettings(this.vec(0, (low + high) / 2, 0), this.q, box), whole = new Jolt.OffsetCenterOfMassShapeSettings(this.vec(0, TALL * k.H - (low + high) / 2, middle), raised), shape = whole.Create().Get();
+    const raised = new Jolt.RotatedTranslatedShapeSettings(this.vec(0, (low + high) / 2, 0), this.q, box), whole = new Jolt.OffsetCenterOfMassShapeSettings(this.vec(0, FEEL.tall * k.H - (low + high) / 2, middle), raised), shape = whole.Create().Get();
     this.at(car.x, car.y, car.z); this.turned(car.yaw, car.pitch, car.roll);
     this.body = this.add(shape, Jolt.EMotionType_Dynamic, CAR, { tune: (s) => {
       s.mOverrideMassProperties = Jolt.EOverrideMassProperties_CalculateInertia; s.mMassPropertiesOverride.mMass = kg;
@@ -234,18 +243,18 @@ export class Driving {
 
     const set = new Jolt.VehicleConstraintSettings(); set.mUp = this.vec(0, 1, 0); set.mForward = this.vec(0, 0, -1); set.mMaxPitchRollAngle = Math.PI / 3; set.mWheels.clear();
     k.axles.forEach((a, back) => { for (const q of [-1, 1]) {
-      const w = new Jolt.WheelSettingsWV(), load = kg * (back ? 1 - NOSE : NOSE) / 2;
+      const w = new Jolt.WheelSettingsWV(), load = kg * (back ? 1 - FEEL.nose : FEEL.nose) / 2;
       w.mPosition = this.vec(q * k.track, k.radius + HANG, a - k.L / 2); w.mSuspensionDirection = this.vec(0, -1, 0); w.mSteeringAxis = this.vec(0, 1, 0); w.mWheelUp = this.vec(0, 1, 0); w.mWheelForward = this.vec(0, 0, -1);
       w.mEnableSuspensionForcePoint = true; w.mSuspensionForcePoint = this.vec(q * k.track, 0, a - k.L / 2);   // tyres pull at the road: this makes it lean
-      w.mRadius = k.radius; w.mWidth = 0.19; w.mSuspensionMinLength = HANG - PRESS; w.mSuspensionMaxLength = HANG + SAG;
-      const stiff = load * 9.81 / SAG; w.mSuspensionSpring.mMode = Jolt.ESpringMode_StiffnessAndDamping; w.mSuspensionSpring.mStiffness = stiff; w.mSuspensionSpring.mDamping = 2 * DAMPING * Math.sqrt(stiff * load);
-      w.mMaxSteerAngle = back ? 0 : MOST; w.mMaxBrakeTorque = (back ? 0.75 : 1.67) * kg; w.mMaxHandBrakeTorque = back ? 3.33 * kg : 0;
+      w.mRadius = k.radius; w.mWidth = 0.19; w.mSuspensionMinLength = HANG - PRESS; w.mSuspensionMaxLength = HANG + FEEL.sag;
+      const stiff = load * 9.81 / FEEL.sag; w.mSuspensionSpring.mMode = Jolt.ESpringMode_StiffnessAndDamping; w.mSuspensionSpring.mStiffness = stiff; w.mSuspensionSpring.mDamping = 2 * FEEL.damping * Math.sqrt(stiff * load);
+      w.mMaxSteerAngle = back ? 0 : FEEL.lock; w.mMaxBrakeTorque = (back ? 0.75 : 1.67) * kg * FEEL.brakes; w.mMaxHandBrakeTorque = back ? 3.33 * kg : 0;
       set.mWheels.push_back(w);
     } });
     set.mAntiRollBars.clear();   // those of Jolt keep it all but level, whatever their number
 
     const c = new Jolt.WheeledVehicleControllerSettings(), d = new Jolt.VehicleDifferentialSettings(), { mEngine: engine, mTransmission: gears } = c;
-    engine.mMaxTorque = 2.2 * kw; engine.mMinRPM = 900; engine.mMaxRPM = 6000; engine.mInertia = 0.2;
+    engine.mMaxTorque = 2.2 * kw * FEEL.power; engine.mMinRPM = 900; engine.mMaxRPM = 6000; engine.mInertia = 0.2;
     for (const [list, ratios] of [[gears.mGearRatios, [3.4, 1.95, 1.32, 0.97, 0.76]], [gears.mReverseGearRatios, [-3.2]]]) { list.clear(); for (const r of ratios) list.push_back(r); }
     gears.mSwitchTime = 0.25; gears.mClutchReleaseTime = 0.15; gears.mShiftUpRPM = 5200; gears.mShiftDownRPM = 2300;
     d.mLeftWheel = 0; d.mRightWheel = 1; d.mDifferentialRatio = 3.9; c.mDifferentials.clear(); c.mDifferentials.push_back(d); Jolt.destroy(d);
@@ -259,8 +268,8 @@ export class Driving {
     // Jolt keeps the grip ahead and the grip aside of a tyre apart; in truth they share one, and a locked wheel has little left for the side.
     this.grip = new Jolt.WheeledVehicleControllerCallbacksJS(); const wheels = [0, 1, 2, 3].map((i) => this.vehicle.GetWheel(i));
     this.grip.OnTireMaxImpulseCallback = (i, out, press, ahead, aside) => {
-      const o = Jolt.wrapPointer(out, Jolt.TireMaxImpulseCallbackResult), sound = 1 - 0.4 * (car.harm?.bent[i] ?? 0), grip = GRIP * sound * (1 + 0.12 * (this.skill ?? 0)), most = grip * aside * press, used = Math.min(0.9 * most, Math.abs(wheels[i].GetLongitudinalLambda()));
-      o.mLongitudinalImpulse = grip * ahead * press; o.mLateralImpulse = this.hand && i > 1 ? SLIDE * most : Math.sqrt(most * most - used * used);
+      const o = Jolt.wrapPointer(out, Jolt.TireMaxImpulseCallbackResult), sound = 1 - 0.4 * (car.harm?.bent[i] ?? 0), grip = FEEL.grip * sound * (1 + 0.12 * (this.skill ?? 0)), most = grip * aside * press, used = Math.min(0.9 * most, Math.abs(wheels[i].GetLongitudinalLambda()));
+      o.mLongitudinalImpulse = grip * ahead * press; o.mLateralImpulse = this.hand && i > 1 ? FEEL.slide * most : Math.sqrt(most * most - used * used);
     };
     this.grip.SetWheeledVehicleController(this.controller);
   }
@@ -288,13 +297,13 @@ export class Driving {
 
   step(me, k, { gas, back, hand, want, harm: h }, dt) {
     // The hands: no more lock than the tyres can use, and into the slide when the tail comes round
-    const v = this.ahead, most = Math.min(MOST, Math.atan(k.base * 9 / Math.max(1, v * v)) + 0.04), over = hand || v < 3 ? 0 : Math.sign(this.slip) * Math.max(0, Math.abs(this.slip) - 0.1);
-    const rate = (over ? 3.6 : 1.8) * dt; me.steer += clamp(clamp(want * most + over * 0.8, -MOST, MOST) - me.steer, -rate, rate);
+    const v = this.ahead, most = Math.min(FEEL.lock, Math.atan(k.base * 9 / Math.max(1, v * v)) + 0.04), over = hand || v < 3 ? 0 : Math.sign(this.slip) * Math.max(0, Math.abs(this.slip) - 0.1);
+    const rate = (over ? 2 : 1) * FEEL.hands * dt; me.steer += clamp(clamp(want * most + over * 0.8, -FEEL.lock, FEEL.lock) - me.steer, -rate, rate);
     // The feet: who lets go of everything stands still in the end, also on a slope
     const stops = (gas && v < -0.5) || (back && v > 0.5), rests = !gas && !back && this.speed < 0.5;
     // A broken engine pulls less, and misses now and then; bent wheels steer to their side and hold it back
     const lost = h?.engine ?? 0, misses = lost > 0.3 && Math.sin(this.ticks * 0.05) + Math.sin(this.ticks * 0.131) > 2.4 - 1.6 * lost, power = misses ? 0 : 1 - lost, pull = h ? PULLS * (h.bent[0] - h.bent[1]) : 0, bends = h ? h.bent.reduce((s, b) => s + b, 0) : 0;
-    this.hand = hand; this.controller.SetDriverInput(stops ? 0 : gas ? power : back ? -0.7 * power : 0, clamp(-(me.steer + pull) / MOST, -1, 1), stops || rests ? 1 : 0, hand ? 1 : 0);
+    this.hand = hand; this.controller.SetDriverInput(stops ? 0 : gas ? power : back ? -0.7 * power : 0, clamp(-(me.steer + pull) / FEEL.lock, -1, 1), stops || rests ? 1 : 0, hand ? 1 : 0);
     let m = this.body.GetLinearVelocity(); const drag = this.speed < 0.5 ? 0 : 0.163 * k.W * k.H * this.speed + (0.142 * (k.kg ?? MASS) + 260 * bends) / this.speed;   // of the air, of rolling
     this.bodies.AddForce(this.body.GetID(), this.vec(-m.GetX() * drag, -m.GetY() * drag, -m.GetZ() * drag), this.Jolt.EActivation_Activate);
     this.world.Step(dt, 1); this.settle();

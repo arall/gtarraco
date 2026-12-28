@@ -1,6 +1,6 @@
 const VOICES = 4, HEARD = 75, KEEP = 8;          // cars heard at once, metres they are heard, metres another must be nearer to take the place of one
 const REF = 1500;                                // rpm at which the buffer of the engine plays at its own speed (car.js)
-const LOUD = 0.8, SHUT = 0.55;                   // of all of it; what is left of it inside a car
+const LOUD = 2, SHUT = 0.55;                   // of all of it; what is left of it inside a car
 const GEARS = [[4.2, 330], [8.3, 205], [13.5, 140], [99, 104]];   // up to so many m/s, rpm for every m/s
 
 /** Always the same for the same car: no two sound alike. */

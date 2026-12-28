@@ -36,7 +36,7 @@ export class Police {
     const { me } = this, near = (o) => Math.hypot(o.x - me.x, o.z - me.z) < (kind === 'steal' ? THEFT : WITNESS);
     if (!['person', 'police'].includes(kind) && !this.stars && !this.crowd?.all.some((o) => o.walker.group.visible && !o.fallen && near(o)) && !this.traffic.all.some((c) => c.lane && near(c))) return;
     const had = this.stars; this.points = Math.min(MOST, this.points + WRONG[kind] * much);
-    if (this.stars > had) { this.last = { x: me.x, z: me.z }; this.hidden = 0; this.there = false; if (!had) this.wait = 2; this.changed(); }
+    if (this.stars > had) { this.last = { x: me.x, z: me.z }; this.hidden = 0; this.there = false; if (!had) this.wait = 2; this.changed(kind); }
   }
 
   /** All is forgotten. */
@@ -73,7 +73,15 @@ export class Police {
   }
 
   /** The nearest of their cars, for the ear. */
-  get siren() { const d = (c) => Math.hypot(c.x - this.me.x, c.z - this.me.z); return this.units.map((u) => u.car).sort((a, b) => d(a) - d(b))[0] ?? null; }
+  get siren() {
+    let nearest = null, distance = Infinity;
+    for (const u of this.units) {
+      if (!u.crew || u.car.chase !== u || !u.car.lane) continue;
+      const d = Math.hypot(u.car.x - this.me.x, u.car.z - this.me.z);
+      if (d < distance) { nearest = u.car; distance = d; }
+    }
+    return nearest;
+  }
 
   /** After the traffic has moved. */
   draw(time) {

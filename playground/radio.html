@@ -1,0 +1,64 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Radio · Tarragona</title>
+<style>
+body{background:#10171e;color:#eef3fb;font:17px system-ui;margin:8vh auto;padding:20px;max-width:650px}small,output{color:#7fe8cb;font:14px monospace}section{display:flex;flex-wrap:wrap;gap:16px}label{display:grid;gap:8px;flex:auto;color:#adbed0}select,button{font:inherit;padding:12px;background:#203040;color:white;border:1px solid #425365;border-radius:7px}button{cursor:pointer}button:first-child{background:#7fe8cb;color:#10202b}p{padding:22px;background:#182630;line-height:1.6;border-left:3px solid #7fe8cb}footer{margin-top:24px;color:#91a7bb;font-size:14px}output{display:block;margin:22px 0}
+</style>
+<small>TARRAGONA / CANAL 01</small><h1>Emisora policial</h1>
+<section><label>Incidente<select id="kind"><option value="steal">Robo de vehículo<option value="person">Atropello<option value="crash">Colisión<option value="thing">Daños<option value="police">Refuerzos</select></label>
+<label>Ubicación<select id="place"><option value="rambla">Rambla Nova<option value="plaza">Plaça Imperial Tàrraco<option value="port">Carrer del Port</select></label></section>
+<p lang="ca"></p><section><label>Voz<select id="voice"><option value="aitana">Aitana<option value="juan">Juan</select></label><label>Sonido<select id="mode"><option value="radio">Emisora<option value="clean">Voz limpia</select></label><label>Estática<input type="range" id="hiss" min="0" max="40" value="12"></label></section>
+<output aria-live="polite">En espera</output><section><button id="play">▶ Emitir aviso</button><button id="stop">■ Parar</button></section>
+<footer>ElevenLabs · Tonos recreados · Códigos ficticios</footer>
+<div hidden id="language"></div>
+<script type="module">
+import { radioText } from '../src/ui/i18n.js';
+const $ = s => document.querySelector(s), status = $('output');
+let ctx;
+function parts() {
+  const kind = $('#kind').value, place = $('#place'), code = ['person','police'].includes(kind) ? 'emergency' : 'urgent';
+  $('p').textContent = `${radioText(kind)} ${place.selectedOptions[0].text}. ${radioText(code)}`;
+  return [kind,`${place.value}-${code}`];
+}
+function stop(){ctx?.close(); ctx = null; status.textContent = 'En espera';}
+document.onchange = () => {stop(); parts();}; parts(); $('#stop').onclick = stop;
+$('#play').onclick = async () => {
+  stop(); const c = ctx = new AudioContext(), voice = $('#voice').value, fx = $('#mode').value === 'radio';
+  status.textContent = 'Cargando…';
+  try {
+    const clips = await Promise.all(parts().map(async key => c.decodeAudioData(await (await fetch(`/local/radio/${voice}-${key}-trim.wav`)).arrayBuffer())));
+    if (ctx !== c) return;
+    const bus = c.createGain(); bus.gain.value = .78;
+    if (fx) {
+      const hi = c.createBiquadFilter(), lo = c.createBiquadFilter();
+      hi.type='highpass'; hi.frequency.value=360; lo.frequency.value=3100;
+      bus.connect(hi).connect(lo).connect(c.createDynamicsCompressor()).connect(c.destination);
+    } else bus.connect(c.destination);
+    const start = c.currentTime + .04;
+    let time = start;
+    function beep(freq, at, duration){
+      const osc=c.createOscillator(), gain=c.createGain(); osc.frequency.value=freq;
+      gain.gain.setValueAtTime(0,at); gain.gain.linearRampToValueAtTime(.055,at+.004);
+      gain.gain.setValueAtTime(.055,at+duration-.006); gain.gain.linearRampToValueAtTime(0,at+duration);
+      osc.connect(gain).connect(bus); osc.start(at); osc.stop(at+duration);
+    }
+    if(fx){for(let i=0;i<3;i++) beep(1040,start+.035+i*.055,.034); time+=.26;}
+    let last;
+    for(const clip of clips){
+      last=c.createBufferSource(); last.buffer=clip; last.connect(bus); last.start(time); time+=clip.duration+.015;
+    }
+    if(fx){
+      beep(980,time,.06); beep(720,time+.075,.085);
+      const noise=c.createBuffer(1,c.sampleRate,c.sampleRate), samples=noise.getChannelData(0);
+      let seed=731;
+      for(let i=0;i<samples.length;i++) {seed=seed*16807%2147483647; samples[i]=seed/1073741824-1;}
+      const gain=c.createGain(), level=Number($('#hiss').value)/1000;
+      gain.gain.setValueAtTime(level*4,start); gain.gain.linearRampToValueAtTime(level,start+.09);
+      gain.gain.setValueAtTime(level,time+.15); gain.gain.linearRampToValueAtTime(level*5,time+.17);
+      gain.gain.linearRampToValueAtTime(0,time+.25);
+      last=c.createBufferSource(); last.buffer=noise; last.loop=true;
+      last.connect(gain).connect(bus); last.start(start); last.stop(time+.26);
+    }
+    status.textContent = `EN EMISIÓN · ${voice.toUpperCase()}`;
+    last.onended=()=>{if(ctx===c) status.textContent='En espera';};
+  } catch(e){if(ctx===c) status.textContent='Faltan audios. Ejecuta scripts/street/radio_preview.py';}
+};
+</script></html>

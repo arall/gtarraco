@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import './play.css';
-import { language, onLanguage, t } from '../ui/i18n.js';
+import { language, onLanguage, radioText, t } from '../ui/i18n.js';
 import { Living } from './cast.js';
 import { CLERK, room } from './rooms.js';
 import { h, makeMenu } from './menu.js';
@@ -254,7 +254,25 @@ async function begin({ renderer, scene, city, ground, blocks, me, keys, clock, s
   }
 
   // ---------------------------------------------------------------- police and work
-  const extras = crowd && new Extras(crowd), police = new Police({ scene, me, ground, blocks, traffic, crowd, cars, extras, changed: () => wanted(), caught: (n) => arrest(n).catch((e) => { console.error('police', e); busy = false; curtain.style.opacity = 0; }) });
+  let dispatcher = 0;
+  window.speechSynthesis?.getVoices(); // Some browsers populate the list asynchronously.
+  function dispatch(kind) {
+    wanted();
+    const radio = window.speechSynthesis;
+    if (!kind || !radio || radio.speaking || radio.pending || show) return;
+    // Fictional priorities inspired by LAPD dispatch; local radio codes are unverified.
+    const priority = kind === 'person' || kind === 'police' ? 'emergency' : 'urgent';
+    const place = street()?.trim();
+    const call = new SpeechSynthesisUtterance([radioText(kind), place && `${place}.`, radioText(priority)].filter(Boolean).join(' '));
+    call.lang = 'ca-ES';
+    const voices = radio.getVoices().filter(v => /^ca([-_]|$)/i.test(v.lang));
+    if (voices.length) call.voice = voices[dispatcher++ % voices.length];
+    call.rate = 1.04;
+    call.pitch = 0.96;
+    try { call.volume = 0.7 * Number(localStorage.getItem('gtarraco.volume') ?? 100) / 100; } catch { return; }
+    if (call.volume > 0) radio.speak(call);
+  }
+  const extras = crowd && new Extras(crowd), police = new Police({ scene, me, ground, blocks, traffic, crowd, cars, extras, changed: dispatch, caught: (n) => arrest(n).catch((e) => { console.error('police', e); busy = false; curtain.style.opacity = 0; }) });
   const jobs = new Jobs({ me, city, ground, blocks, places, traffic, extras, wardrobe: crowd?.wardrobe, zone, door,
     asks: (aboard) => { aim(); if (!aboard) return; tell(t('goTo', { name: jobs.goal.name })); }, ends: (why) => { aim(); tell(t(why), 5); },
     paid: (kind, sum) => { state.earn(sum); state.worked[kind] = (state.worked[kind] ?? 0) + 1; state.save(); purse(); tell(`+ ${euro(sum)}\n${t(`work_${kind}`)}`); } });

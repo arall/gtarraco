@@ -5,6 +5,12 @@ export const NAMES = { ca: 'Català', es: 'Español', en: 'English' };
 
 const TEXTS = {
   ca: {
+    radio_urgent: 'Codi dos.', radio_emergency: 'Codi tres.',
+    radio_steal: 'Central a patrulles, robatori de vehicle.',
+    radio_person: 'Unitats de la zona, vianant atropellat.',
+    radio_crash: 'Central a patrulles, avís de col·lisió.',
+    radio_thing: 'Patrulla més propera, danys a la via pública.',
+    radio_police: 'Totes les unitats, agent demana reforços.',
     tab_work: 'Feines', home: 'Casa', wanted: 'La policia et busca', caught: 'Detingut', fine: 'Multa: {sum}', unknown: 'Ja no et reconeixen', notNow: 'Primer desfes-te de la policia.', work_delivery: 'Repartidor', work_taxi: 'Taxi', work_ambulance: 'Ambulància', delivery_help: 'Recull el menjar i porta\'l a casa del client, en bici o a peu', taxi_help: 'Porta passatgers amb qualsevol cotxe; sense cops paguen més',
     ambulance_help: 'Porta ferits a l\'hospital amb qualsevol cotxe', delivery_0: 'Recull la comanda a {name}', delivery_1: 'Porta-la a {name}', taxi_0: 'Recull el passatger a {name}', taxi_1: 'Porta\'l a {name}', ambulance_0: 'Recull el ferit a {name}', ambulance_1: 'Porta\'l a {name}', needCar: 'Et cal un cotxe', noCar: 'Deixa el cotxe: es reparteix en bici o a peu', goTo: 'Cap a {name}', tooLate: 'Has fet tard. N\'hi ha una altra.', noCheat: 'Feina cancel·lada: volant o saltant pel mapa no val.',
     noWork: 'Ara no hi ha feina per aquí.', workHelp: 'Un encàrrec darrere l\'altre: com més seguits, més paguen.', workDone: '{n} fets', startWork: 'Comença', stopWork: 'Plega', driveIn: 'Q · {name}', bringCar: 'Vine-hi amb un cotxe.', mend: 'Repara', sound_car: 'El cotxe està bé.', paint: 'Pinta', paint_white: 'Blanc', paint_grey: 'Gris',
@@ -36,6 +42,12 @@ const TEXTS = {
     kind_ground: 'Terreny', kind_houses: 'Cases', kind_fronts: 'Façanes', kind_landmarks: 'Monuments', kind_trees: 'Arbres', kind_furniture: 'Mobiliari', kind_people: 'Vianants', kind_cars: 'Cotxes', kind_rail: 'Tren i estació', kind_player: 'Jugador',
   },
   es: {
+    radio_urgent: 'Código dos.', radio_emergency: 'Código tres.',
+    radio_steal: 'Central a todas las patrullas. Nos comunican un robo de vehículo.',
+    radio_person: 'Atención, unidades de la zona. Atropello. Se precisa asistencia urgente.',
+    radio_crash: 'Central a patrullas. Aviso de colisión. ¿Quién puede acudir?',
+    radio_thing: 'Central a la patrulla más cercana. Nos avisan de daños en la vía pública.',
+    radio_police: 'Agente solicita auxilio. Patrullas de la zona, acudan en apoyo.',
     tab_work: 'Trabajos', home: 'Casa', wanted: 'Te busca la policía', caught: 'Detenido', fine: 'Multa: {sum}', unknown: 'Ya no te reconocen', notNow: 'Primero líbrate de la policía.', work_delivery: 'Repartidor', work_taxi: 'Taxi', work_ambulance: 'Ambulancia', delivery_help: 'Recoge la comida y llévala a casa del cliente, en bici o a pie', taxi_help: 'Lleva pasajeros con cualquier coche; sin golpes pagan más',
     ambulance_help: 'Lleva heridos al hospital con cualquier coche', delivery_0: 'Recoge el pedido en {name}', delivery_1: 'Llévalo a {name}', taxi_0: 'Recoge al pasajero en {name}', taxi_1: 'Llévalo a {name}', ambulance_0: 'Recoge al herido en {name}', ambulance_1: 'Llévalo a {name}', needCar: 'Necesitas un coche', noCar: 'Deja el coche: se reparte en bici o a pie', goTo: 'Hacia {name}', tooLate: 'Has llegado tarde. Hay otro encargo.', noCheat: 'Trabajo cancelado: volando o saltando por el mapa no vale.',
     noWork: 'Ahora no hay trabajo por aquí.', workHelp: 'Un encargo tras otro: cuantos más seguidos, más pagan.', workDone: '{n} hechos', startWork: 'Empezar', stopWork: 'Dejarlo', driveIn: 'Q · {name}', bringCar: 'Ven con un coche.', mend: 'Reparar', sound_car: 'El coche está bien.', paint: 'Pintar', paint_white: 'Blanco', paint_grey: 'Gris',
@@ -67,6 +79,12 @@ const TEXTS = {
     kind_ground: 'Terreno', kind_houses: 'Casas', kind_fronts: 'Fachadas', kind_landmarks: 'Monumentos', kind_trees: 'Árboles', kind_furniture: 'Mobiliario', kind_people: 'Peatones', kind_cars: 'Coches', kind_rail: 'Tren y estación', kind_player: 'Jugador',
   },
   en: {
+    radio_urgent: 'Code two.', radio_emergency: 'Code three.',
+    radio_steal: 'Dispatch to all units. We have a report of a stolen vehicle.',
+    radio_person: 'Units in the area. Pedestrian struck. Urgent assistance needed.',
+    radio_crash: 'Dispatch to patrols. Collision reported. Who can respond?',
+    radio_thing: 'Dispatch to nearest unit. Property damage reported in the street.',
+    radio_police: 'Officer needs help. Units in the area, respond.',
     tab_work: 'Work', home: 'Home', wanted: 'The police are after you', caught: 'Arrested', fine: 'Fine: {sum}', unknown: 'They no longer recognise you', notNow: 'Get rid of the police first.', work_delivery: 'Delivery rider', work_taxi: 'Taxi', work_ambulance: 'Ambulance', delivery_help: 'Fetch the food and take it to the customer, by bike or on foot', taxi_help: 'Drive passengers in any car; they pay more without knocks',
     ambulance_help: 'Drive the injured to hospital in any car', delivery_0: 'Fetch the order at {name}', delivery_1: 'Take it to {name}', taxi_0: 'Pick up the passenger at {name}', taxi_1: 'Drive to {name}', ambulance_0: 'Pick up the injured at {name}', ambulance_1: 'Drive to {name}', needCar: 'You need a car', noCar: 'Leave the car: deliveries go by bike or on foot', goTo: 'To {name}', tooLate: 'Too late. There is another one.', noCheat: 'Work cancelled: no flying or jumping over the map.',
     noWork: 'No work around here now.', workHelp: 'One after another: the longer the run, the better the pay.', workDone: '{n} done', startWork: 'Start', stopWork: 'Stop', driveIn: 'Q · {name}', bringCar: 'Come here with a car.', mend: 'Repair', sound_car: 'The car is fine.', paint: 'Paint', paint_white: 'White', paint_grey: 'Grey',
@@ -104,6 +122,7 @@ try { const kept = localStorage.getItem(KEY); if (Object.hasOwn(TEXTS, kept)) ch
 const listeners = [], box = document.querySelector('#language');
 
 export const language = () => chosen;
+export const radioText = (key) => TEXTS.ca[`radio_${key}`];
 export const t = (key, values = {}) => TEXTS[chosen][key].replace(/\{(\w+)\}/g, (_, name) => values[name]);
 export const onLanguage = (f) => { listeners.push(f); };
 

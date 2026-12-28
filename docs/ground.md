@@ -225,6 +225,8 @@ Run `mendez_pons_ground.py` after `pons_ground.py` for Méndez Núñez between A
 
 Run `destral_ground.py` after Nau and Part Alta. The frame widths, widening and shaded transverse rows are estimated from nearby panels.
 
+Run `mendez_nord_ground.py` after Rambla and Pons. The shaded panel widths and spacing are estimates based on the Armanyà entrance and the orthophoto.
+
 ### Carrer d'Ixart
 
 Run `ixart_ground.py` after `rambla_west_ground.py` and `august_ground.py`.

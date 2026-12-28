@@ -11,7 +11,8 @@ from shapely import affinity
 from shapely.geometry import LinearRing, LineString, MultiPolygon, Point, Polygon, box
 from shapely.ops import linemerge, unary_union
 
-from ground_plan import BLEND, bed_line, cleared, plain, polygons, rings as rings_of
+from ground_plan import BLEND, bed_line, cleared, houses, plain, polygons, rings as rings_of
+from mendez_nord_ground import nord_outline
 
 A, B = np.array([-270.0, 28.0]), np.array([-103.0, 139.0])
 D = (B - A) / np.hypot(*(B - A))
@@ -375,13 +376,14 @@ def closed_right(line):
 for k in kerbs:
     if k['line'].is_ring:
         k['line'] = closed_right(k['line'])
-# To the north Assalt, Sant Francesc and Comte de Rius go on in side_streets_ground.py: no end there. Each end is only as wide as
-# its street: without a width it would run on across Carrer Unio (s 122 to 134), which goes on in unio_ground.py
-ENDS = [[*xz(194, 26), *(-N).round(5), 9]]
+# All mouths continue in neighbouring surveys, including Méndez Núñez at s=194.
+ENDS = []
 GAME = affinity.affine_transform(WORLD, [D[0], N[0], D[1], N[1], *A])
+beside = nord_outline(houses(), GAME).intersection(GAME.buffer(5))
+mask = cleared(GAME.buffer(.02).union(beside), ENDS)
 out = {
     'axis': [*A.tolist(), *B.tolist()], 'angle': round(ANGLE, 6),
-    'ends': ENDS, 'blend': BLEND, 'outline': [rings_of(p) for p in polygons(GAME)], 'clear': [rings_of(p) for p in polygons(cleared(GAME.buffer(.02), ENDS))],
+    'ends': ENDS, 'blend': BLEND, 'outline': [rings_of(p) for p in polygons(GAME)], 'clear': [rings_of(p) for p in polygons(mask)],
     'areas': areas, 'plain': plain([(k, affinity.affine_transform(s, [D[0], N[0], D[1], N[1], *A]), h, xz(*o), ANGLE + turn) for k, s, h, o, turn in pieces]), 'kerbs': [{'k': k['k'], 'h': round(k['h'], 3), 'w': k.get('w', .3), 'p': [xz(*c) for c in k['line'].coords]} for k in kerbs],
     'dips': dips,
     # beds fall towards the promenade: origin, direction, width, fall

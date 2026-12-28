@@ -1,0 +1,654 @@
+{
+ "wall": "c3430307CF5533A_5",
+ "note": "Three ochre bays with deep segmental portal, barred sidelights, two corbelled sills, central iron guard and low side door.",
+ "sections": [
+  {
+   "x0": 0,
+   "x1": 9.36,
+   "top": 19.81,
+   "skin": {
+    "m": "stucco_old",
+    "t": [
+     216,
+     193,
+     153
+    ]
+   },
+   "windows": [
+    {
+     "x0": 1.34,
+     "x1": 2.29,
+     "h0": 2.57,
+     "h1": 4.02,
+     "xs": [
+      1.34,
+      6.74
+     ],
+     "hs": [
+      2.57
+     ],
+     "depth": 0.34,
+     "glass": "dark",
+     "frame": {
+      "skin": {
+       "m": "wood_varnished",
+       "t": [
+        108,
+        63,
+        40
+       ]
+      },
+      "leaves": 1
+     },
+     "sill": null,
+     "grille": {
+      "style": "bars",
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        64,
+        64,
+        65
+       ]
+      },
+      "out": 0.035
+     }
+    },
+    {
+     "x0": 1.24,
+     "x1": 2.42,
+     "h0": 6.52,
+     "h1": 8.47,
+     "xs": [
+      1.24,
+      6.65
+     ],
+     "hs": [
+      6.52
+     ],
+     "depth": 0.34,
+     "glass": "dark",
+     "frame": {
+      "skin": {
+       "m": "wood_varnished",
+       "t": [
+        108,
+        63,
+        40
+       ]
+      },
+      "leaves": 2,
+      "bars": 3
+     },
+     "sill": {
+      "out": 0.07,
+      "skin": {
+       "m": "travertine",
+       "t": [
+        209,
+        200,
+        185
+       ]
+      }
+     },
+     "surround": {
+      "style": "flat",
+      "w": 0.29,
+      "skin": {
+       "m": "ashlar",
+       "t": [
+        230,
+        217,
+        193
+       ]
+      },
+      "out": 0.07
+     }
+    },
+    {
+     "x0": 3.84,
+     "x1": 5.26,
+     "h0": 5.49,
+     "h1": 8.47,
+     "xs": [
+      3.84
+     ],
+     "hs": [
+      5.49
+     ],
+     "depth": 0.34,
+     "glass": "dark",
+     "frame": {
+      "skin": {
+       "m": "wood_varnished",
+       "t": [
+        108,
+        63,
+        40
+       ]
+      },
+      "leaves": 2,
+      "bars": 3
+     },
+     "sill": {
+      "out": 0.07,
+      "skin": {
+       "m": "travertine",
+       "t": [
+        209,
+        200,
+        185
+       ]
+      }
+     },
+     "surround": {
+      "style": "moulded",
+      "w": 0.35,
+      "out": 0.13,
+      "skin": {
+       "m": "ashlar",
+       "t": [
+        230,
+        217,
+        193
+       ]
+      }
+     }
+    },
+    {
+     "x0": 1.24,
+     "x1": 2.42,
+     "h0": 11.55,
+     "h1": 13.87,
+     "xs": [
+      1.24,
+      3.96,
+      6.65
+     ],
+     "hs": [
+      11.55
+     ],
+     "depth": 0.34,
+     "glass": "dark",
+     "frame": {
+      "skin": {
+       "m": "wood_varnished",
+       "t": [
+        108,
+        63,
+        40
+       ]
+      },
+      "leaves": 2,
+      "bars": 3
+     },
+     "sill": {
+      "out": 0.07,
+      "skin": {
+       "m": "travertine",
+       "t": [
+        209,
+        200,
+        185
+       ]
+      }
+     },
+     "surround": {
+      "style": "flat",
+      "w": 0.29,
+      "skin": {
+       "m": "ashlar",
+       "t": [
+        230,
+        217,
+        193
+       ]
+      },
+      "out": 0.07
+     }
+    },
+    {
+     "x0": 1.33,
+     "x1": 2.39,
+     "h0": 16.24,
+     "h1": 17.38,
+     "xs": [
+      1.33,
+      4.02,
+      6.74
+     ],
+     "hs": [
+      16.24
+     ],
+     "depth": 0.34,
+     "glass": "dark",
+     "frame": {
+      "skin": {
+       "m": "wood_varnished",
+       "t": [
+        108,
+        63,
+        40
+       ]
+      },
+      "leaves": 2
+     },
+     "sill": {
+      "out": 0.07,
+      "skin": {
+       "m": "travertine",
+       "t": [
+        209,
+        200,
+        185
+       ]
+      }
+     },
+     "surround": {
+      "style": "flat",
+      "w": 0.29,
+      "skin": {
+       "m": "ashlar",
+       "t": [
+        230,
+        217,
+        193
+       ]
+      },
+      "out": 0.07
+     }
+    }
+   ],
+   "ground": [
+    {
+     "x0": 3.5,
+     "x1": 5.62,
+     "h0": 0.29,
+     "h1": 4.39,
+     "head": "segment",
+     "rise": 0.34,
+     "depth": 0.68,
+     "kind": "door",
+     "style": "old wooden double door four panels no knob",
+     "skin": {
+      "m": "wood_varnished",
+      "t": [
+       108,
+       63,
+       40
+      ]
+     },
+     "leaves": 2
+    }
+   ],
+   "trims": [
+    {
+     "x0": 3.5,
+     "x1": 5.62,
+     "h0": 0.29,
+     "h1": 4.39,
+     "type": "voussoirs",
+     "skin": {
+      "m": "ashlar",
+      "t": [
+       230,
+       217,
+       193
+      ]
+     },
+     "out": 0.04,
+     "head": "segment",
+     "rise": 0.34,
+     "w": 0.44
+    },
+    {
+     "x0": 1.04,
+     "x1": 2.59,
+     "h0": 4.03,
+     "h1": 4.66,
+     "type": "voussoirs",
+     "skin": {
+      "m": "ashlar",
+      "t": [
+       230,
+       217,
+       193
+      ]
+     },
+     "out": 0.04,
+     "xs": [
+      1.04,
+      6.44
+     ]
+    },
+    {
+     "x0": 0,
+     "x1": 9.36,
+     "h0": 5.06,
+     "h1": 5.43,
+     "type": "cornice",
+     "skin": {
+      "m": "ashlar",
+      "t": [
+       230,
+       217,
+       193
+      ]
+     },
+     "out": 0.21,
+     "style": "moulded"
+    },
+    {
+     "x0": 0,
+     "x1": 9.36,
+     "h0": 15.16,
+     "h1": 15.75,
+     "type": "cornice",
+     "skin": {
+      "m": "ashlar",
+      "t": [
+       230,
+       217,
+       193
+      ]
+     },
+     "out": 0.28,
+     "style": "moulded"
+    },
+    {
+     "x0": 0,
+     "x1": 9.36,
+     "h0": 18.3,
+     "h1": 19.81,
+     "type": "cornice",
+     "skin": {
+      "m": "ashlar",
+      "t": [
+       230,
+       217,
+       193
+      ]
+     },
+     "out": 0.55,
+     "style": "dentils"
+    },
+    {
+     "x0": 1.06,
+     "x1": 2.71,
+     "h0": 9.68,
+     "h1": 10.49,
+     "type": "panel",
+     "skin": {
+      "m": "ashlar",
+      "t": [
+       230,
+       217,
+       193
+      ]
+     },
+     "out": 0.06,
+     "style": "raised",
+     "xs": [
+      1.06,
+      3.79,
+      6.47
+     ]
+    },
+    {
+     "x0": 3.3,
+     "x1": 5.85,
+     "h0": 9.21,
+     "h1": 9.94,
+     "type": "cornice",
+     "skin": {
+      "m": "ashlar",
+      "t": [
+       230,
+       217,
+       193
+      ]
+     },
+     "out": 0.42,
+     "style": "moulded"
+    },
+    {
+     "x0": 0.78,
+     "x1": 2.92,
+     "h0": 6.28,
+     "h1": 6.51,
+     "type": "slab_edge",
+     "skin": {
+      "m": "ashlar",
+      "t": [
+       230,
+       217,
+       193
+      ]
+     },
+     "out": 0.4,
+     "xs": [
+      0.78,
+      6.19
+     ]
+    },
+    {
+     "x0": 1,
+     "x1": 1.18,
+     "h0": 5.98,
+     "h1": 6.29,
+     "type": "bracket",
+     "skin": {
+      "m": "ashlar",
+      "t": [
+       230,
+       217,
+       193
+      ]
+     },
+     "out": 0.29,
+     "xs": [
+      1,
+      2.49,
+      6.41,
+      7.9
+     ]
+    }
+   ],
+   "extras": [
+    {
+     "x0": 3.85,
+     "x1": 5.24,
+     "h0": 5.49,
+     "h1": 6.38,
+     "type": "fence",
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       64,
+       64,
+       65
+      ]
+     },
+     "out": 0.05,
+     "style": "railing",
+     "base": 0
+    },
+    {
+     "x0": 0,
+     "x1": 9.36,
+     "h0": 5.21,
+     "h1": 5.31,
+     "type": "cables",
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       64,
+       64,
+       65
+      ]
+     },
+     "out": 0.26
+    },
+    {
+     "x0": 9.07,
+     "x1": 9.18,
+     "h0": -0.32,
+     "h1": 18.38,
+     "type": "downpipe",
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       64,
+       64,
+       65
+      ]
+     },
+     "out": 0.12
+    }
+   ],
+   "bands": [
+    {
+     "x0": 0,
+     "x1": 9.36,
+     "h0": -0.55,
+     "h1": 2.57,
+     "skin": {
+      "m": "ashlar",
+      "t": [
+       195,
+       177,
+       154
+      ]
+     },
+     "out": 0.02
+    }
+   ],
+   "base": {
+    "top": 5.23,
+    "skin": {
+     "m": "rusticated",
+     "t": [
+      211,
+      191,
+      165
+     ]
+    }
+   }
+  },
+  {
+   "x0": 9.36,
+   "x1": 11.39,
+   "top": 9.67,
+   "skin": {
+    "m": "stucco_old",
+    "t": [
+     216,
+     193,
+     153
+    ]
+   },
+   "windows": [],
+   "ground": [
+    {
+     "x0": 9.82,
+     "x1": 10.73,
+     "h0": -0.02,
+     "h1": 2.32,
+     "kind": "door",
+     "style": "old wooden door two panels",
+     "skin": {
+      "m": "wood_varnished",
+      "t": [
+       108,
+       63,
+       40
+      ]
+     },
+     "leaves": 1
+    }
+   ],
+   "trims": [
+    {
+     "x0": 9.36,
+     "x1": 11.39,
+     "h0": 9.55,
+     "h1": 9.67,
+     "type": "string",
+     "skin": {
+      "m": "wood_varnished",
+      "t": [
+       108,
+       63,
+       40
+      ]
+     },
+     "out": 0.05
+    },
+    {
+     "x0": 9.36,
+     "x1": 11.39,
+     "h0": 5.06,
+     "h1": 5.43,
+     "type": "cornice",
+     "skin": {
+      "m": "ashlar",
+      "t": [
+       230,
+       217,
+       193
+      ]
+     },
+     "out": 0.21,
+     "style": "moulded"
+    }
+   ],
+   "extras": [
+    {
+     "x0": 9.42,
+     "x1": 9.88,
+     "h0": 4.73,
+     "h1": 5.48,
+     "type": "lamp",
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       64,
+       64,
+       65
+      ]
+     },
+     "out": 0.92,
+     "style": "modern"
+    },
+    {
+     "x0": 9.36,
+     "x1": 11.39,
+     "h0": 5.21,
+     "h1": 5.31,
+     "type": "cables",
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       64,
+       64,
+       65
+      ]
+     },
+     "out": 0.26
+    }
+   ],
+   "bands": [],
+   "base": {
+    "top": 5.23,
+    "skin": {
+     "m": "travertine",
+     "t": [
+      209,
+      200,
+      185
+     ]
+    }
+   }
+  }
+ ]
+}

@@ -75,12 +75,10 @@ export class Police {
 
   /** Where the cars stop for a place, and how far every lane is from there by driving: they take the turn from which it is less. `goal.foot`: metres left to walk, when they are many. */
   route({ x, z }) {
-    const { lanes } = this.traffic; this.reach ??= this.net(); this.afoot ??= new Afoot(this.crowd, this.reach, (p, q) => this.ways.open(p, q, 0.05, CLIMB));
+    const { traffic } = this; this.reach ??= this.net(); this.afoot ??= new Afoot(this.crowd, this.reach, (p, q) => this.ways.open(p, q, 0.05, CLIMB));
     let goal = Afoot.nearest(this.reach, x, z); const walks = goal.d > NEAR * 0.6 || !this.ways.open({ x, z }, goal.lane.line.at(goal.s, {}), 0.05, CLIMB), field = walks || this.agents.some((a) => Math.hypot(a.x - x, a.z - z) > 35) ? this.afoot.field(x, z) : null;
     if (walks && field.goal) goal = field.goal;
-    this.into ??= lanes.map((q) => lanes.filter((o) => o.turns.some((t) => t.to === q)));
-    const far = new Map([[goal.lane, 0]]), open = [goal.lane];
-    while (open.length) { let i = 0; for (let j = 1; j < open.length; j++) if (far.get(open[j]) < far.get(open[i])) i = j; const [q] = open.splice(i, 1), d = far.get(q) + q.line.l; if (d > 1500) continue; for (const o of this.into[q.n]) if (d < (far.get(o) ?? Infinity)) { if (!far.has(o)) open.push(o); far.set(o, d); } }
+    const far = traffic.toward(goal.lane);
     return { far, goal, field };
   }
 

@@ -2,6 +2,7 @@ import { random } from '../src/city/buildings.js';
 import { createBike } from '../src/audio/bike.js';
 import { blows, createCar } from '../src/audio/car.js';
 import { createCity } from '../src/audio/city.js';
+import { HORNS, createHorn } from '../src/audio/horn.js';
 import { createSiren } from '../src/audio/siren.js';
 import { createTraffic } from '../src/audio/traffic.js';
 
@@ -13,18 +14,20 @@ const PLACES = { 'En ningún sitio': [5000, 5000], 'Campana de la catedral': [31
 const FILES = ['birds', 'capona', 'train', 'arrival', ...['skid', 'start', 'soft_1', 'soft_2', 'hard_1', 'hard_2', 'strike_1', 'strike_2', 'land_1', 'land_2', 'glass', 'crack', 'post', 'bin', 'open', 'shut_1', 'shut_2'].map((n) => `car/${n}`)].map((n) => `audio/${n}.mp3`);
 const VOICES = await fetch(`${base}missions/index.json`).then((r) => r.json()).then((l) => Promise.all((Array.isArray(l) ? l : l.missions).map(async (m) => { const id = m.id ?? m, { scenes } = await (await fetch(`${base}missions/${id}/mission.json`)).json(); return Object.keys(scenes).map((s) => `missions/${id}/${s}`); }))).then((l) => l.flat());
 
-let ctx, master, meter, city, bike, car, traffic, siren, bytes;
+let ctx, master, meter, city, bike, car, traffic, siren, horn, bytes;
 function begin() {
   if (ctx) { ctx.resume(); return; }
   ctx = new AudioContext(); master = ctx.createGain(); meter = ctx.createAnalyser(); meter.fftSize = 2048; bytes = new Uint8Array(meter.frequencyBinCount); master.connect(meter).connect(ctx.destination); master.gain.value = value('volume') / 100;
   // the same noise and the same dice as in the game
   const noise = ctx.createBuffer(1, ctx.sampleRate * 3, ctx.sampleRate), data = noise.getChannelData(0), dice = random(7231), chance = random(4127); for (let i = 0; i < data.length; i++) data[i] = dice() * 2 - 1; const beats = blows(ctx, chance);
-  city = createCity(ctx, master, noise); bike = createBike(ctx, master, noise); car = createCar(ctx, master, noise, chance, base, beats); traffic = createTraffic(ctx, master, noise, beats); siren = createSiren(ctx, master); car.load(); $('#begin').hidden = true;
+  city = createCity(ctx, master, noise); bike = createBike(ctx, master, noise); car = createCar(ctx, master, noise, chance, base, beats); traffic = createTraffic(ctx, master, noise, beats); siren = createSiren(ctx, master); horn = createHorn(ctx, master); car.load(); $('#begin').hidden = true;
 }
 addEventListener('pointerdown', begin); addEventListener('keydown', begin);
 
 const button = (to, text, f) => { const b = document.createElement('button'); b.textContent = text; b.onclick = () => { begin(); f(b); }; $(to).append(b); return b; };
 for (const [kind, name] of Object.entries(KNOCKS)) button('#knocks', name, () => car.load().then(() => { car.knock(kind, value('strength') / 100 / (1 + (value('away') / 18) ** 2), value('side') / 100 * 0.8); }));
+const MODELS = Object.values(Object.assign({}, ...await Promise.all(['catalogue', 'service'].map(async (n) => (await fetch(`${base}cars/${n}.json`)).json()))));
+for (const [id, { name }] of Object.entries(HORNS)) button('#horns', name, () => { horn({ x: 0, z: -value('hornAway') }, { x: 0, z: 0, ...ear }, { horn: id, long: value('hornLong') / 100 }); $('#hornOf').textContent = `${name}: ${MODELS.filter((m) => m.horn === id).map((m) => m.name).join(', ')}`; });
 let place = 'En ningún sitio', since = 0; for (const name of Object.keys(PLACES)) button('#places', name, (b) => { place = name; since = performance.now(); for (const o of $('#places').children) o.classList.toggle('on', o === b); });
 /** One at a time, by the player of the browser: how the file itself sounds. */
 let playing = null; const listen = (src, b, loud = 1) => { const same = playing?.b === b; if (playing) { playing.a.pause(); playing.b.classList.remove('on'); playing = null; } if (same) return; const a = new Audio(base + src); a.volume = Math.min(1, value('volume') / 100 * loud); a.onended = () => { b.classList.remove('on'); playing = null; }; b.classList.add('on'); playing = { a, b }; a.play(); };

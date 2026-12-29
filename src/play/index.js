@@ -6,7 +6,7 @@ import { CLERK, room } from './rooms.js';
 import { h, makeMenu } from './menu.js';
 import { brief } from '../ui/brief.js';
 import { sign, stamp } from '../ui/icons.js';
-import { choose, options } from './options.js';
+import { choose, onOption, options } from './options.js';
 import { State } from './state.js';
 import { Extras } from './extras.js';
 import { Jobs, WORK } from './jobs.js';
@@ -40,8 +40,8 @@ async function begin({ renderer, scene, city, ground, blocks, me, keys, clock, s
   const places = new Map([...listed, ...own].filter((p) => !p.gone).map((p) => [p.id, p])), missions = await Promise.all(names.map(async (id) => ({ id, ...await get(`missions/${id}/mission.json`) })));
   const cast = {}, state = new State(), say = (texts) => texts[language()] ?? texts.ca;
   const [side, tray, corner] = ['#side', '#tray', '#corner'].map((q) => document.querySelector(q)), wallet = el('<div id="wallet" class="brief"><time></time><b></b><span></span></div>'), vitals = el('<div id="vitals" class="brief"><div id="health"><span><i></i></span></div><div id="stamina"><span><i></i></span></div></div>'), stars = el('<div id="stars" role="img"></div>');
-  const task = el('<div id="job"></div>'), goal = el('<div id="goal" class="brief"></div>'), button = el('<button id="use"></button>'), told = el('<div id="told" role="status"></div>');
-  for (const [n, e] of [['heart', vitals.children[0]], ['bolt', vitals.children[1]]]) e.prepend(sign(n)); side.prepend(vitals, goal, task); tray.append(stars, wallet, told); corner.insertBefore(button, corner.querySelector('#speed'));
+  const task = el('<div id="job"></div>'), goal = el('<div id="goal" class="brief"></div>'), button = el('<button id="use"></button>'), told = el('<div id="told" role="status"></div>'), spoken = el('<div id="spoken"></div>');
+  for (const [n, e] of [['heart', vitals.children[0]], ['bolt', vitals.children[1]]]) e.prepend(sign(n)); side.prepend(vitals, goal, task); tray.append(stars, wallet, told); corner.prepend(spoken); corner.insertBefore(button, corner.querySelector('#speed'));
   const stage = el('<div id="stage"><div class="bar"></div><div class="bar low"></div><div id="words"></div><div id="shelf"></div><button id="skip"></button></div>'), curtain = el('<div id="curtain"></div>'), pain = el('<div id="pain"></div>'), [words, shelf, skip] = ['#words', '#shelf', '#skip'].map((s) => stage.querySelector(s));
   const camera = new THREE.PerspectiveCamera(40, 1, 0.05, 40), from = new THREE.Vector3(), to = new THREE.Vector3();
 
@@ -171,7 +171,7 @@ async function begin({ renderer, scene, city, ground, blocks, me, keys, clock, s
         const i = lines.findLastIndex((l) => clock >= l.at - (l.fade ? 0.7 : 0.15)), l = lines[i], says = l && clock >= l.at && clock <= l.end;
         if (i !== line) { line = i; show.shot = l.shot; show.begun = show.time; for (let k = 0; k <= i; k++) { const o = show.room.things[lines[k].act]; if (o) o.visible = true; } if (show.room.things.serve?.visible) show.room.things.bread.visible = false; }
         const dark = lines.reduce((v, q) => (q.fade ? Math.max(v, 1 - Math.abs(clock - q.at + 0.8) / 0.55) : v), 0); curtain.style.transition = 'none'; curtain.style.opacity = Math.max(0, Math.min(1, dark * 1.8, 1), show.time < FADE ? 1 - show.time / FADE : 0);
-        show.says = says ? l.who : null; show.letter = says && l.mouth ? l.mouth.findLast(([m]) => m <= clock + 0.04)?.[1] ?? '' : null; const text = l && clock <= l.end + 0.35 ? say(l.text) : '';
+        show.says = says ? l.who : null; show.letter = says && l.mouth ? l.mouth.findLast(([m]) => m <= clock + 0.04)?.[1] ?? '' : null; const text = l && clock <= l.end + 0.35 && (options.subtitles || silent) ? say(l.text) : '';
         const key = text && l.who + text; if (show.key !== key) { show.key = key; words.replaceChildren(); if (text) { const e = document.createElement('em'), n = cast[l.who].sheet.name; e.textContent = `${typeof n === 'string' ? n : say(n)}: `; words.append(e, text); } }
         if (clock > lines.at(-1).end + 0.6) done();
       };
@@ -273,7 +273,11 @@ async function begin({ renderer, scene, city, ground, blocks, me, keys, clock, s
   const extras = crowd && new Extras(crowd), police = new Police({ scene, me, ground, blocks, traffic, crowd, cars, extras, changed: () => wanted(), arrives: (force) => tell(t(`force_${force}`)), tells: (...q) => radio.tell(...q), caught: (n) => arrest(n).catch((e) => { console.error('police', e); busy = false; curtain.style.opacity = 0; }) });
   /** The name of the paint that is most like that of a car. */
   const dyes = Object.entries({ ...cars?.paints, yellow: [PAINTS.yellow] }).flatMap(([name, list]) => list.map((v) => [name, new THREE.Color(v)])), dyed = ({ colour: c }) => dyes.map(([name, d]) => [(c.r - d.r) ** 2 + (c.g - d.g) ** 2 + (c.b - d.b) ** 2, name]).sort((a, b) => a[0] - b[0])[0][1];
-  const radio = new Dispatch({ police, me, street, car: () => garage.car, shape: (c) => cars.kinds[c.name]?.shape, colour: dyed, speaker: () => play.speaker });
+  const radio = new Dispatch({ police, me, street, car: () => garage.car, shape: (c) => cars.kinds[c.name]?.shape, colour: dyed, speaker: () => play.speaker, drawn: (list) => { hears = list; subtitles(); } });
+  /** What the police say, and who of them. */
+  let hears = []; const CORPS = { gut: 'Guàrdia Urbana', mossos: 'Mossos', arro: 'ARRO', gei: 'GEI' };
+  function subtitles() { spoken.replaceChildren(...(options.subtitles ? hears : []).map((m) => h('div', {}, h('strong', {}, `${t(`says_${m.who}`, { n: m.n, corps: CORPS[m.force] ?? '' })}: `), say(m.texts)))); }
+  onOption(subtitles); onLanguage(subtitles);
   const jobs = new Jobs({ me, city, ground, blocks, places, traffic, extras, wardrobe: crowd?.wardrobe, zone, door,
     asks: (aboard) => { aim(); if (!aboard) return; tell(t('goTo', { name: jobs.goal.name })); }, ends: (why) => { aim(); tell(t(why), 5); },
     paid: (kind, sum) => { state.earn(sum); state.worked[kind] = (state.worked[kind] ?? 0) + 1; state.save(); purse(); tell(`+ ${euro(sum)}\n${t(`work_${kind}`)}`); } });

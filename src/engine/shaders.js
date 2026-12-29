@@ -26,5 +26,12 @@ export function ask(renderer, scene, camera, list) {
   some.children.length = 0; target.dispose();
 }
 
+/** The same for materials that nothing wears yet; three only asks which of these attributes there are. */
+export function askFor(renderer, scene, camera, materials) {
+  const g = new THREE.BufferGeometry();
+  for (const [k, size] of [['position', 3], ['normal', 3], ['uv', 2], ['color', 3]]) g.setAttribute(k, new THREE.BufferAttribute(new Float32Array(3 * size), size));
+  ask(renderer, scene, camera, materials.map((m) => { const mesh = new THREE.Mesh(g, m); mesh.receiveShadow = true; return mesh; }));
+}
+
 /** Can this material be drawn without waiting? Only for one that was asked for. */
 export const compiled = (renderer, material) => !!renderer.properties.get(material).currentProgram?.isReady();

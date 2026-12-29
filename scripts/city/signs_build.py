@@ -25,6 +25,7 @@ SIZE = {'p_load': (.62, .86), 'p_motos_online': (.62, .86), 'p_permit': (.62, .8
         'twoway': (.7, .62), 'warnwalk': (.7, .62), 'warnhump': (.7, .62)}
 # x, z, then for each board: sheet, where it looks, its middle over the pavement
 SIGNS = [
+    (-151.53, 212.79, ('deadend', -170, 2.45)),
     (-288.02, 21.27, ('p_load', C, 2.88)), (-291.96, 128.26, ('residential', B, 2.5)), (-281.21, 128.52, ('noleft', B, 3.03), ('stop', B, 2.4), ('closed', D, 3.03)),
     (-288.6, 136.35, ('closed', C, 3.63)), (-289.37, 140.25, ('nopark_load', D, 2.68)), (-223.58, -52.61, ('meter', B, 2.74), ('meter', D, 2.74)),
     (-222.52, 16.96, ('kiss', B, 2.27)), (-259.86, 39.7, ('p_motos', C, 2.61)), (-254.35, 43.4, ('walk', D, 2.58)), (-248.21, 47.52, ('closed', B, 2.7)),

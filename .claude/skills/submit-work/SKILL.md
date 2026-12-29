@@ -15,6 +15,7 @@ If you cannot tell whose a change is, ask.
 - Houses: each has a review with `"ok": true` in `local/reviews/`, newer than its description. Others may go in only if the pull request says they are not approved.
 - A zone: polygon, `local/plates/houses.json`, `local/city.json`, `local/plan_fixes.json` and `local/batches.json` go together.
 - Ground: script, data, `src/city/pavings.json` and `docs/ground.md` go together.
+- Traffic signs: `scripts/city/signs_build.py` and `public/city/signs.json` go together, with `src/city/sheets.js` and `stands.js` for a new kind. If a street has none yet, the pull request says so.
 - Text the player reads is there in Catalan, Spanish and English.
 
 ## 3. Check

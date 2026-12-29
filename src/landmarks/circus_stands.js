@@ -1,4 +1,5 @@
 import { skin } from '../fronts/core.js';
+import { tighten, tightReady } from '../engine/tighten.js';
 import { Line, S, along_, bosses, face, fields, hash, inside, layered, over, rough, run, shade } from './circus_head.js';
 
 /**
@@ -91,10 +92,52 @@ export function trinquet(k, ground) {
   if (k.fine) { for (let i = 0; i < 25; i++) { const x = 1.95 + i * 0.118, r = 1.45, top = 54.49 + Math.sqrt(Math.max(0, r * r - (x - 3.35) ** 2)) * 0.9; if (x < 2.75 || x > 4.2) g.box(x - 0.012, x + 0.012, 51.72, top, -0.36, -0.33, W.bar, 'bk'); else g.box(x - 0.012, x + 0.012, 54.4, top, -0.36, -0.33, W.bar, 'bk'); } for (let h = 51.9; h < 55.6; h += 0.2) for (const [a, b] of h > 54.4 ? [[2.2, 4.5]] : [[1.95, 2.75], [4.2, 4.75]]) g.box(a, b, h, h + 0.015, -0.35, -0.32, W.bar); }
 }
 
+// The east exit meets the crossfall of the street (panoramas 7355719 and 7355733).
+// Estimate the start of the rise six metres back. The two outer edges follow the
+// centimetre-rounded cut in nau.json. Sample the street before the flat deck override.
+function landing(k, ground) {
+  const start = A(50, -11.5), lip = [[257.03, -18.63], [255.64, -16.55], RAMP[3]];
+  const edge = new Line([RAMP[4], RAMP[3]]), end = edge.at(edge.len * (50 - 7.9) / (54.4884 - 7.9));
+  const base = [start, A(50, -9), end], rows = [];
+  for (let i = 0; i < 2; i++) {
+    const outer = new Line(lip.slice(i, i + 2)), inner = new Line(base.slice(i, i + 2));
+    for (let j = i; j <= 8; j++) {
+      const [x, z] = outer.at(outer.len * j / 8), [u, v] = inner.at(inner.len * j / 8);
+      rows.push([[u, RAMP_LEVEL, v], [x, ground.now(x, z), z]]);
+    }
+  }
+  k.flat([RAMP[0], start, end, RAMP[4]], RAMP_LEVEL, W.deck);
+  k.sheet(rows, W.deck, [0, 1, 0]);
+  // Close small differences between the street's triangulation and the lip.
+  k.sheet(rows.map(([, p]) => [p, [p[0], p[1] - 0.15, p[2]]]), W.deck, [-0.83, 0, -0.55]);
+  if (k.fine) {
+    // Use the same diagonal as Front.quad for the wheels and feet.
+    const at = ground.at.bind(ground), triangles = [];
+    for (let i = 1; i < rows.length; i++) {
+      const [a, b] = rows[i - 1], [d, c] = rows[i];
+      triangles.push([a, b, c], [a, c, d]);
+    }
+    ground.at = (x, z) => {
+      if (!ground.plain && x > 249 && x < 258 && z > -23 && z < -15) for (const [a, b, c] of triangles) {
+        const dx = x - a[0], dz = z - a[2], bx = b[0] - a[0], bz = b[2] - a[2], cx = c[0] - a[0], cz = c[2] - a[2];
+        const det = bx * cz - bz * cx, u = (dx * cz - dz * cx) / det, v = (bx * dz - bz * dx) / det;
+        if (u >= 0 && v >= 0 && u + v <= 1) return a[1] + u * (b[1] - a[1]) + v * (c[1] - a[1]);
+      }
+      return at(x, z);
+    };
+  }
+}
+
 /** The paved terrace under Carrer de l'Enrajolat, its walls and three fences. */
 export function terrace(k, ground) {
-  const Y = RAMP_LEVEL, street = (p) => ground.at(...p) + 0.1;
-  k.flat(RAMP, Y, W.deck);
+  const Y = RAMP_LEVEL, street = (p) => ground.now(...p) + 0.1;
+  landing(k, ground);
+  const build = k.build.bind(k);
+  k.build = (materials, letters) => {
+    const group = build(materials, letters);
+    tightReady.then(() => { for (const m of group.children) if (m.material === materials.solid) tighten(m.geometry); });
+    return group;
+  };
   const line = [A(7.9, -6.4), A(18, -6.4), A(32.6, -6.4), A(43, -6.4), [253.2, -15.6]];
   for (let i = 0; i + 1 < line.length; i++) { const f = k.front(line[i], line[i + 1]); f.quad([0, 51.4, 0], [f.len, 51.4, 0], [f.len, Y - 0.05, 0], [0, Y - 0.05, 0], W.pale, [0, 0, 1]); f.box(-0.02, f.len + 0.02, Y - 0.1, Y + 0.06, -0.35, 0.1, W.cap); fence(k, line[i], line[i + 1], Y + 0.06, Y + 0.06, { high: 1.1, low: 0.6, rail: 0 }); }
   // the wall to the street above, that runs out where the two meet

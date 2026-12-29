@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { ask, canWait, compiled } from '../engine/shaders.js';
+import { askFor, canWait, compiled } from '../engine/shaders.js';
 
 const TIME = 450, MOST = 8;   // ms a change takes, changes at once
 
@@ -57,9 +57,7 @@ export class Fades {
     if (!canWait(renderer)) return;
     this.renderer = renderer; this.first ??= new Map(); this.lead ??= { share: { value: 0 }, come: new Map(), gone: new Map() };
     for (const m of materials) this.first.set(m, this.copy(this.lead, m, 'come'));
-    const g = new THREE.BufferGeometry();
-    for (const [k, size] of [['position', 3], ['normal', 3], ['uv', 2], ['color', 3]]) g.setAttribute(k, new THREE.BufferAttribute(new Float32Array(3 * size), size));
-    ask(renderer, scene, camera, [...this.first].flat().map((m) => { const mesh = new THREE.Mesh(g, m); mesh.receiveShadow = true; return mesh; }));
+    askFor(renderer, scene, camera, [...this.first].flat());
   }
 }
 

@@ -40,7 +40,7 @@ import { failed, loaded, loading } from './ui/progress.js';
 import { ALL, Sight } from './engine/sight.js';
 import { zoneOf } from './engine/zone.js';
 import { Shade } from './engine/shade.js';
-import { compileAhead } from './engine/shaders.js';
+import { askFor, canWait, compileAhead } from './engine/shaders.js';
 import { phone, shed } from './engine/lean.js';
 import { fetchModel } from './engine/packed_model.js';
 import { loadCars } from './street/cars.js';
@@ -161,6 +161,7 @@ levelSteps(ground, surveys, things, city);
 const laid = zone ? surveys.filter((d) => { const rim = d.outline.flatMap((p) => p[0]), [xs, zs] = [0, 1].map((i) => rim.map((p) => p[i])); return zone.meets(Math.min(...xs), Math.max(...xs), Math.min(...zs), Math.max(...zs)); }) : surveys;
 const nearRamp = !zone || zone.meets(-500, -476, 133, 154);
 const paving = await makePaving(laid, ground, [...(porchFloors(photos?.relief?.fronts, city, ground) ?? []), ...palmeresPlan.site.cuts, ...(nearRamp ? [marketCut] : [])]);
+if (canWait(renderer)) askFor(renderer, scene, camera, paving.userData.materials);
 // Two tree detections fall on the west steps of Sant Pere.
 city.trees = paving.userData.plant(city.trees).filter(([x, z]) =>
   (!zone || zone.holds(x, z)) && !(x === -1195.5 && (z === 772.5 || z === 777.5)));

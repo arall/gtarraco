@@ -1,6 +1,6 @@
 {
   "wall": "c3332215CF5533A_2",
-  "note": "Brick apartments over the parking ramp. Central arch approximated by segment glazing with two piers. Estimated balcony and awning projections, mural shapes and hidden end of ramp.",
+  "note": "Brick apartments over the parking ramp. Brick arch over a separate rectangular light and two glazed shoulders approximated by stepped panes between mullions. Estimated balcony and awning projections, mural shapes and hidden end of ramp.",
   "sections": [
     {
       "x0": 0,
@@ -600,10 +600,10 @@
           "inside": "dark"
         },
         {
-          "x0": 7.11,
-          "x1": 14.92,
-          "h0": 3.27,
-          "h1": 5.26,
+          "x0": 9.86,
+          "x1": 11.59,
+          "h0": 3.3,
+          "h1": 5.2,
           "kind": "glazing",
           "skin": {
             "m": "metal_painted",
@@ -614,13 +614,12 @@
             ]
           },
           "grid": {
-            "cols": 12,
-            "rows": 4
+            "cols": 2,
+            "rows": 3
           },
           "depth": 0.18,
           "inside": "dark",
-          "head": "segment",
-          "rise": 1.94
+          "bar": 0.083
         },
         {
           "x0": 16.36,
@@ -722,11 +721,11 @@
                 "h1": 2.36,
                 "kind": "glazing",
                 "skin": {
-                  "m": "metal_painted",
+                  "m": "metal_brushed",
                   "t": [
                     227,
                     225,
-                    216
+                    215
                   ]
                 },
                 "grid": {
@@ -734,11 +733,13 @@
                   "rows": 1
                 },
                 "door": {
-                  "x0": 10.47,
-                  "x1": 11.33,
+                  "x0": 10.4,
+                  "x1": 11.4,
                   "h1": 2.1
                 },
-                "inside": "dark"
+                "inside": "dark",
+                "depth": 0.12,
+                "bar": 0.068
               }
             ],
             "extras": [
@@ -749,9 +750,36 @@
                 "h1": 2.34,
                 "type": "house_number",
                 "text": "7"
+              },
+              {
+                "type": "bar",
+                "line": [
+                  [
+                    10.43,
+                    1.06,
+                    -0.035
+                  ],
+                  [
+                    11.37,
+                    1.06,
+                    -0.035
+                  ]
+                ],
+                "w": 2,
+                "d": 0.045,
+                "style": "square",
+                "skin": {
+                  "m": "panel",
+                  "t": [
+                    234,
+                    231,
+                    221
+                  ]
+                }
               }
             ]
-          }
+          },
+          "light": 0.92
         },
         {
           "x0": 15.84,
@@ -797,6 +825,182 @@
               }
             ]
           }
+        },
+        {
+          "x0": 7.2,
+          "x1": 7.76,
+          "h0": 3.3,
+          "h1": 3.76,
+          "kind": "glazing",
+          "skin": {
+            "m": "metal_painted",
+            "t": [
+              227,
+              225,
+              216
+            ]
+          },
+          "grid": {
+            "cols": 1,
+            "rows": 1
+          },
+          "depth": 0.18,
+          "inside": "dark",
+          "bar": 0.034
+        },
+        {
+          "x0": 14.22,
+          "x1": 14.78,
+          "h0": 3.3,
+          "h1": 3.76,
+          "kind": "glazing",
+          "skin": {
+            "m": "metal_painted",
+            "t": [
+              227,
+              225,
+              216
+            ]
+          },
+          "grid": {
+            "cols": 1,
+            "rows": 1
+          },
+          "depth": 0.18,
+          "inside": "dark",
+          "bar": 0.034
+        },
+        {
+          "x0": 7.76,
+          "x1": 8.32,
+          "h0": 3.3,
+          "h1": 4.24,
+          "kind": "glazing",
+          "skin": {
+            "m": "metal_painted",
+            "t": [
+              227,
+              225,
+              216
+            ]
+          },
+          "grid": {
+            "cols": 1,
+            "rows": 2
+          },
+          "depth": 0.18,
+          "inside": "dark",
+          "bar": 0.034
+        },
+        {
+          "x0": 13.66,
+          "x1": 14.22,
+          "h0": 3.3,
+          "h1": 4.24,
+          "kind": "glazing",
+          "skin": {
+            "m": "metal_painted",
+            "t": [
+              227,
+              225,
+              216
+            ]
+          },
+          "grid": {
+            "cols": 1,
+            "rows": 2
+          },
+          "depth": 0.18,
+          "inside": "dark",
+          "bar": 0.034
+        },
+        {
+          "x0": 8.32,
+          "x1": 8.88,
+          "h0": 3.3,
+          "h1": 4.6,
+          "kind": "glazing",
+          "skin": {
+            "m": "metal_painted",
+            "t": [
+              227,
+              225,
+              216
+            ]
+          },
+          "grid": {
+            "cols": 1,
+            "rows": 3
+          },
+          "depth": 0.18,
+          "inside": "dark",
+          "bar": 0.034
+        },
+        {
+          "x0": 13.1,
+          "x1": 13.66,
+          "h0": 3.3,
+          "h1": 4.6,
+          "kind": "glazing",
+          "skin": {
+            "m": "metal_painted",
+            "t": [
+              227,
+              225,
+              216
+            ]
+          },
+          "grid": {
+            "cols": 1,
+            "rows": 3
+          },
+          "depth": 0.18,
+          "inside": "dark",
+          "bar": 0.034
+        },
+        {
+          "x0": 8.88,
+          "x1": 9.44,
+          "h0": 3.3,
+          "h1": 4.87,
+          "kind": "glazing",
+          "skin": {
+            "m": "metal_painted",
+            "t": [
+              227,
+              225,
+              216
+            ]
+          },
+          "grid": {
+            "cols": 1,
+            "rows": 4
+          },
+          "depth": 0.18,
+          "inside": "dark",
+          "bar": 0.034
+        },
+        {
+          "x0": 12.54,
+          "x1": 13.1,
+          "h0": 3.3,
+          "h1": 4.87,
+          "kind": "glazing",
+          "skin": {
+            "m": "metal_painted",
+            "t": [
+              227,
+              225,
+              216
+            ]
+          },
+          "grid": {
+            "cols": 1,
+            "rows": 4
+          },
+          "depth": 0.18,
+          "inside": "dark",
+          "bar": 0.034
         }
       ],
       "balconies": [
@@ -1216,26 +1420,6 @@
             13.65
           ],
           "out": 0.025
-        },
-        {
-          "x0": 9.49,
-          "x1": 10.05,
-          "h0": 3.26,
-          "h1": 5.09,
-          "xs": [
-            9.49,
-            11.75
-          ],
-          "type": "pilaster",
-          "out": 0.035,
-          "skin": {
-            "m": "brick_red",
-            "t": [
-              193,
-              127,
-              102
-            ]
-          }
         },
         {
           "x0": 7.11,
@@ -1662,6 +1846,32 @@
               ]
             }
           ]
+        },
+        {
+          "type": "bar",
+          "line": [
+            [
+              10.06,
+              2.56,
+              -0.065
+            ],
+            [
+              11.74,
+              2.56,
+              -0.065
+            ]
+          ],
+          "w": 0.26,
+          "d": 0.13,
+          "style": "square",
+          "skin": {
+            "m": "metal_brushed",
+            "t": [
+              227,
+              225,
+              215
+            ]
+          }
         }
       ]
     }

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EMT · Tarragona</title>
+<style>
+*{box-sizing:border-box}body{margin:0;display:grid;grid-template-columns:310px 1fr;height:100dvh;font:14px system-ui;color:#132f38;background:#eef3f2}
+aside{background:white;padding:18px;overflow:auto}h1{font-size:20px;margin:4px 0}b{background:#00795d;color:white;border-radius:6px;padding:4px 10px}p,small{color:#506773}button,select{font:inherit;color:inherit;border:none;border-radius:6px;padding:8px;cursor:pointer}nav button{display:flex;width:100%;background:white;text-align:left;gap:9px}small{margin-left:auto}button:hover,button.active{background:#ccf3e7}main{display:grid;grid-template-rows:1fr auto;min-height:0;min-width:0}svg{width:100%;height:100%;min-height:0;touch-action:none;cursor:grab}footer{background:white;padding:14px;display:flex;align-items:center;flex-wrap:wrap;gap:8px}input{width:100%;accent-color:#00795d}output{margin-left:auto}g{cursor:pointer}text{font:bold 20px system-ui;pointer-events:none}a{color:#00795d}
+@media(max-width:700px){body{grid-template-columns:1fr;grid-template-rows:62dvh 38dvh}main{grid-row:1}}
+</style>
+<aside><h1><b>21</b> Estació · Circular</h1><p id="summary">Cargando…</p><a href="emt.html">Modelo 3D y sonido ↗</a><nav></nav><p>Paradas aproximadas. Falta Dissuasiu cementiri. <a href="https://mou.cat/linies/bus/bus-tar-emt/21" target="_blank">Ver referencia ↗</a></p></aside>
+<main><svg aria-label="Recorrido de la línea 21"></svg>
+<footer><input type="range" min="0" value="0" aria-label="Metros recorridos">
+<button id="play">▶ Recorrer</button><select id="mode" aria-label="Reproducción"><option value="quick">Vista rápida</option><option value="sim">Semáforos y paradas</option></select><select id="speed" aria-label="Velocidad de vista previa"><option>10 m/s</option><option selected>50 m/s</option><option>150 m/s</option></select><button id="fit">Ver línea entera</button><output></output></footer></main>
+<script type="module">
+import { Traffic, loadRoads } from '../src/street/traffic.js';
+const $=s=>document.querySelector(s), svg=$('svg'), slider=$('input');
+const traffic=new Traffic(null,{kinds:{},wheels:{},stand(){}},await loadRoads());
+const bus=traffic.all.find(c=>c.bus),route=bus?.bus;
+if(!route){$('#summary').textContent='Revisar conexiones de carriles';throw Error('Missing route');}
+const names=['Estació','Pilats','Sant Antoni','Pg. Torroja, 52','Pg. Torroja, 1','Cap Muralles','Catalunya','Campus Catalunya','Montoliu','Claret','Pl. Imperial Tàrraco','Rambla Nova','Rambla Nova, 64','Prim','Apodaca, 11','Pl. Carros'];
+function add(tag,attrs,parent=svg){
+  const el=document.createElementNS(svg.namespaceURI,tag);
+  for(const [key,value] of Object.entries(attrs))el.setAttribute(key,value);
+  parent.append(el);return el;
+}
+add('path',{d:traffic.lanes.map(q=>'M'+q.p.join(' ')).join(''),stroke:'#c2d1d3','stroke-width':4,fill:'none'});
+let length=0, start=route.calls[0].s;
+const points=[], stops=[];
+for(const t of route.turns.values()){
+  for(const call of route.calls.filter(c=>c.lane===t.from)) stops.push({...t.from.line.at(call.s,{}),d:length+call.s-start});
+  for(const line of [t.from.line,t.line]){points.push(...line.p);length+=line.l;}
+}
+const path=add('path',{d:'M'+points.join(' ')+'Z',stroke:'#00795d','stroke-width':8,fill:'none','stroke-linejoin':'round'});
+slider.max=Math.floor(length);
+$('#summary').textContent=`${stops.length} paradas · ${(length/1000).toFixed(2)} km · Juego`;
+function view(x,z,w){svg.setAttribute('viewBox',`${x-w/2} ${z-w/2} ${w} ${w}`);}
+function fit(){view(-80,-40,1680);}
+fit();$('#fit').onclick=fit;
+const marker=add('circle',{r:25,fill:'#ff7539',stroke:'white','stroke-width':4,'pointer-events':'none'});
+let distance=0,playing=false,sim=false,time=0,frame;
+const samples=[], arrivals=[];
+const clock=t=>`${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,'0')}`;
+function simulate(){
+  if(samples.length)return;
+  for(let i=0;i<60000;i++){
+    const waiting=route.wait>0;
+    traffic.drive(bus,.05,[],[]);
+    if(!waiting && route.wait>0)arrivals.push(i);
+    samples.push({d:bus.rolled,v:bus.v,wait:route.wait,why:bus.why});
+    if(arrivals.length===stops.length+1)return;
+    traffic.time+=.05;
+  }
+  throw Error('Incomplete lap');
+}
+function seek(value){
+  time=value;slider.value=value;
+  const sample=sim?samples[Math.floor(value)]:null;
+  const d=distance=sample?sample.d:value;
+  const p=path.getPointAtLength((d+start)%length);
+  marker.setAttribute('cx',p.x);marker.setAttribute('cy',p.y);
+  const i=sim?arrivals.findLastIndex(t=>t<=value)%stops.length:stops.findLastIndex(s=>s.d<=d), next=(i+1)%stops.length;
+  stops.forEach((s,j)=>s.button.classList.toggle('active',i===j));
+  const state=sample?.wait>0?`Parada · ${Math.ceil(sample.wait)} s`:sample?.why===1 && sample.v===0?'Semáforo':`${Math.round((sample?.v??0)*3.6)} km/h`;
+  $('output').textContent=sim?`${clock(value/20)} · ${state} · ${names[i]} → ${names[next]}`:`${Math.floor(d)} m · ${names[i]} → ${names[next]}`;
+}
+function run(on){cancelAnimationFrame(frame);playing=on;$('#play').textContent=on?'Ⅱ Pausa':'▶ Recorrer';}
+$('#mode').onchange=()=>{
+  run(false);sim=$('#mode').value==='sim';
+  if(sim)simulate();
+  slider.max=sim?samples.length-1:Math.floor(length);
+  slider.setAttribute('aria-label',sim?'Tiempo de vuelta':'Metros recorridos');
+  $('#speed').replaceChildren(...(sim?['1×','10×','60×']:['10 m/s','50 m/s','150 m/s']).map(v=>new Option(v,v)));
+  $('#speed').selectedIndex=1;
+  stops.forEach((s,i)=>s.button.lastChild.textContent=sim?clock(arrivals[i]/20):`${Math.round(s.d)} m`);
+  $('#summary').textContent=sim?`${clock(slider.max/20)} · Sin coches ni peatones`:`${stops.length} paradas · ${(length/1000).toFixed(2)} km · Juego`;
+  const at=sim?samples.findIndex(s=>s.d>=distance):distance;
+  seek(at<0?0:at);
+};
+stops.forEach((s,i)=>{
+  const g=add('g',{transform:`translate(${s.x} ${s.z})`});
+  add('circle',{r:18,fill:'white',stroke:'#00795d','stroke-width':4},g);
+  add('text',{'text-anchor':'middle',y:7},g).textContent=i+1;
+  add('title',{},g).textContent=names[i];
+  const btn=s.button=document.createElement('button');
+  btn.textContent=`${i+1} · ${names[i]}`;
+  const hint=document.createElement('small');hint.textContent=`${Math.round(s.d)} m`;btn.append(hint);$('nav').append(btn);
+  g.onclick=btn.onclick=()=>{run(false);seek(sim?arrivals[i]:s.d);view(s.x,s.z,480);};
+});
+seek(0);slider.oninput=()=>{run(false);seek(+slider.value);};
+let last;
+function tick(now){if(!playing)return;seek((time+Math.min(100,now-last)*parseInt($('#speed').value)*(sim?20:1)/1000)%(sim?samples.length:length));last=now;frame=requestAnimationFrame(tick);}
+$('#play').onclick=()=>{run(!playing);if(playing){last=performance.now();tick(last);}};
+const local=e=>new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());
+svg.onwheel=e=>{e.preventDefault();const p=local(e),v=svg.viewBox.baseVal,w=Math.max(160,Math.min(3200,v.width*Math.exp(e.deltaY*.001)));view(p.x+(v.x+v.width/2-p.x)*w/v.width,p.y+(v.y+v.height/2-p.y)*w/v.height,w);};
+let origin;
+svg.onpointerdown=e=>{if(!e.target.closest('g')){origin=local(e);svg.setPointerCapture(e.pointerId);}};
+svg.onpointermove=e=>{if(origin){const p=local(e),v=svg.viewBox.baseVal;v.x+=origin.x-p.x;v.y+=origin.y-p.y;}};
+svg.onlostpointercapture=()=>origin=null;
+</script></html>

@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { NavMeshQuery, getNavMeshPositionsAndIndices, init } from '@recast-navigation/core';
 import { generateSoloNavMesh } from '@recast-navigation/generators';
 import { Blocks } from '../src/engine/blocks.js';
+import { Dispatch } from '../src/play/dispatch.js';
 import { Extras } from '../src/play/extras.js';
 import { Police } from '../src/play/police.js';
 import { plate } from '../src/street/car.js';
@@ -13,6 +14,7 @@ import { human } from '../src/street/human.js';
 import { Traffic } from '../src/street/traffic.js';
 import { loadPeople } from '../src/street/walker.js';
 import { $, Lines, Stage, cast, get } from './stage.js';
+import { hearing } from './voices.js';
 
 // paths.html: where people of the street and the police go, and why. Both are those of the game; the little quarter is made up. The police find their way by
 // src/street/ways.js; to compare, they can also run straight on as they once did, or follow a navigation mesh (Recast), which the game does not have.
@@ -79,7 +81,8 @@ function guide(a, to) {
 
 // ---------------------------------------------------------------- the player and the police
 const me = { mode: 'foot', x: 6, z: 20, y: 0, yaw: 0, v: 0, low: false }, keys = new Set(), POINTS = [0, 1, 2.4, 4.2, 6.5, 9.5]; let clock = 0, asked = 0, race = null, said = '';
-const police = new Police({ scene, me, ground, blocks, traffic, crowd, cars, extras, caught: () => { said = 'Te han cogido'; }, changed: () => {} }), looks = police.sees.bind(police), own = police.guide.bind(police); police.sees = (o) => $('#seen').checked || looks(o);
+const police = new Police({ scene, me, ground, blocks, traffic, crowd, cars, extras, caught: () => { said = 'Te han cogido'; radio.tell('caught'); }, changed: () => {}, tells: (...q) => radio.tell(...q) }), looks = police.sees.bind(police), own = police.guide.bind(police); police.sees = (o) => $('#seen').checked || looks(o);
+const { sound, cries, radio: tells, listen } = hearing({ crowd, traffic, agents: () => police.agents }), radio = new Dispatch({ police, me, street: () => '', car: () => null, shape: () => null, colour: () => null, speaker: () => sound.radio, drawn: tells });
 const agent = (x, z) => { police.alight({ x, z, yaw: 0 }, null); const a = police.agents.at(-1); if (a) Object.assign(a, { x, z }); return a; };
 function wanted() { const n = +$('#stars').value; if (!n) { police.clear(); return; } police.points = Math.max(1.01, POINTS[n] + 0.01); police.last = { x: me.x, z: me.z }; police.hidden = 0; }
 const reset = () => { police.clear(); trails.clear(); said = ''; race = null; };
@@ -125,9 +128,10 @@ let told = 0;
 function step(dt) {
   clock += dt; walk(dt); blind.position.copy(stage.camera.position); blind.lookAt(blind.position.x * 2 - me.x, blind.position.y, blind.position.z * 2 - me.z); blind.updateMatrixWorld(); const player = { x: me.x, z: me.z, y: 0, yaw: me.yaw, v: me.v, long: 0.25, wide: 0.3 }; police.guide = { now: own, nav: mesh ? guide : own, none: (a, to) => to }[$('#nav').value];
   if (+$('#stars').value && !race && police.stars < +$('#stars').value) wanted(); if (race || !$('#cars').checked) police.wait = 1; police.update(dt, player, blind, false); judge(dt);
+  cries.update(dt, player); radio.update(dt, false); listen(me, stage.camera);
   if ($('#people').checked) crowd.update(dt, player, blind); else { crowd.group.updateMatrixWorld(true); crowd.all[0]?.walker.constructor.write(); if (!crowd.all.length && police.agents.length) police.agents[0].walker.constructor.write(); }
   if ($('#traffic').checked || police.units.length) traffic.update(dt, [player], [...crowd.all.filter((o) => o.walker.group.visible), ...police.agents], blind); police.draw(traffic.time); cars.update(0, 0); show(dt);
   if ((told -= dt) < 0) { told = 0.15; const n = crowd.all.filter((o) => o.walker.group.visible); $('#state').textContent = race ? `${race.name}, ${BY[race.by].toLowerCase()}: ${race.t.toFixed(1)} s` : said || `${n.length} peatones, ${n.filter((o) => o.held > 0 && o.v < 0.3).length} esperan, ${n.filter((o) => o.stuck > 0.4).length} atascados · ${police.agents.length} agentes${police.agents.length ? police.seen ? ', te ven' : ', te buscan' : ''}`; $('#cost').textContent = mesh ? `Malla: ${mesh.ms.toFixed(0)} ms en hacerse, ${asked.toFixed(2)} ms cada camino` : 'Sin malla'; }
 }
 table(); $('#wait').remove(); stage.run(step, () => ($('#slow').checked ? 0.2 : $('#fast').checked ? 2 : 1));
-window.playground = { stage, me, police, crowd, traffic, step, mesh, results, queue, everything, get race() { return race; } };
+window.playground = { cries, radio, sound, stage, me, police, crowd, traffic, step, mesh, results, queue, everything, get race() { return race; } };

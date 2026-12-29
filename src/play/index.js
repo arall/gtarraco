@@ -11,6 +11,7 @@ import { State } from './state.js';
 import { Extras } from './extras.js';
 import { Jobs, WORK } from './jobs.js';
 import { Police } from './police.js';
+import { Cries } from './cries.js';
 import { Dispatch } from './dispatch.js';
 import { Finisher } from '../engine/finish.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
@@ -274,9 +275,10 @@ async function begin({ renderer, scene, city, ground, blocks, me, keys, clock, s
   /** The name of the paint that is most like that of a car. */
   const dyes = Object.entries({ ...cars?.paints, yellow: [PAINTS.yellow] }).flatMap(([name, list]) => list.map((v) => [name, new THREE.Color(v)])), dyed = ({ colour: c }) => dyes.map(([name, d]) => [(c.r - d.r) ** 2 + (c.g - d.g) ** 2 + (c.b - d.b) ** 2, name]).sort((a, b) => a[0] - b[0])[0][1];
   const radio = new Dispatch({ police, me, street, car: () => garage.car, shape: (c) => cars.kinds[c.name]?.shape, colour: dyed, speaker: () => play.speaker, drawn: (list) => { hears = list; subtitles(); } });
-  /** What the police say, and who of them. */
-  let hears = []; const CORPS = { gut: 'Guàrdia Urbana', mossos: 'Mossos', arro: 'ARRO', gei: 'GEI' };
-  function subtitles() { spoken.replaceChildren(...(options.subtitles ? hears : []).map((m) => h('div', {}, h('strong', {}, `${t(`says_${m.who}`, { n: m.n, corps: CORPS[m.force] ?? '' })}: `), say(m.texts)))); }
+  const cries = crowd && new Cries({ crowd, agents: () => police.agents, speaker: () => play.cry, drawn: (list) => { cried = list; subtitles(); } });
+  /** What the police say, and who of them; what is shouted in the street. */
+  let hears = [], cried = []; const CORPS = { gut: 'Guàrdia Urbana', mossos: 'Mossos', arro: 'ARRO', gei: 'GEI' };
+  function subtitles() { spoken.replaceChildren(...(options.subtitles ? [...hears, ...cried] : []).map((m) => h('div', {}, h('strong', {}, `${t(`says_${m.who}`, { n: m.n, corps: CORPS[m.force] ?? '' })}: `), say(m.texts)))); }
   onOption(subtitles); onLanguage(subtitles);
   const jobs = new Jobs({ me, city, ground, blocks, places, traffic, extras, wardrobe: crowd?.wardrobe, zone, door,
     asks: (aboard) => { aim(); if (!aboard) return; tell(t('goTo', { name: jobs.goal.name })); }, ends: (why) => { aim(); tell(t(why), 5); },
@@ -333,7 +335,7 @@ async function begin({ renderer, scene, city, ground, blocks, me, keys, clock, s
   }
 
   play = {
-    inside: false, flying: false, began: false, volume: null, speaker: null, state, places, mark, follow,
+    inside: false, flying: false, began: false, volume: null, speaker: null, cry: null, cries, state, places, mark, follow,
     get paused() { return menu.on; }, get agents() { return police.agents; }, get siren() { return police.siren; }, get rotor() { return police.air.on ? police.air : null; }, get skill() { return state.skill; }, police, radio, jobs,
     /** For the map: where the line leads, work first, then what the player marked; where the police look for one. */
     get heading() { return jobs.goal ?? state.mark ?? (target && { x: door(target)[0], z: door(target)[1] }); },
@@ -345,7 +347,7 @@ async function begin({ renderer, scene, city, ground, blocks, me, keys, clock, s
     rammed(car) { police.rammed(car); },
     /** Before the crowd moves: those of it who have a part here. */
     before(dt, player, camera, flying) {
-      shaken -= dt; if (busy) return; police.update(dt, player, camera, flying); jobs.update(dt, camera, flying);
+      shaken -= dt; if (busy) return; police.update(dt, player, camera, flying); cries?.update(dt, player); jobs.update(dt, camera, flying);
       if (flying) return; const v = Math.abs(me.v); if (me.mode === 'bike') state.learn('legs', v * dt); else if (me.mode === 'car') state.learn('wheel', v * dt); else if (v > 3) state.learn('breath', dt);
     },
     /** From within a car: the workshop, the place at home. */

@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { Blocks } from '../src/engine/blocks.js';
 import { tightReady } from '../src/engine/tighten.js';
+import { Dispatch } from '../src/play/dispatch.js';
 import { plate } from '../src/street/car.js';
 import { Cars } from '../src/street/cars.js';
 import { Crowd } from '../src/street/crowd.js';
@@ -9,6 +10,7 @@ import { Signals } from '../src/street/signals.js';
 import { Traffic } from '../src/street/traffic.js';
 import { loadPeople } from '../src/street/walker.js';
 import { $, Lines, Stage, cast, fill, get } from './stage.js';
+import { hearing } from './voices.js';
 
 // traffic.html: how cars drive, and why. Lanes, lights, ways of the people, parked cars and houses are those of the town, the houses as mere blocks and the ground flat;
 // the cars are moved by src/street/traffic.js as in the game. ?at=<place>&mood=<-1 to 1>&much=<0.2 to 1.6> say how it begins.
@@ -47,7 +49,7 @@ function leave(at) {
 const busy = () => { const list = traffic.near.filter((q) => q.line.l > 45 && q.k !== 'service' && Math.hypot(q.line.at(q.line.l * 0.6, {}).x - focus.x, q.line.at(q.line.l * 0.6, {}).z - focus.z) < 90).sort((a, b) => b.rank - a.rank), q = list[left.length % Math.max(1, Math.min(6, list.length))]; return q && { lane: q, s: q.line.l * 0.6, ...q.line.at(q.line.l * 0.6, {}) }; };
 /** A patrol car that goes from place to place, or to one that was clicked, and stands there a while. */
 function patrol(siren, at, after = false) {
-  let u = at && patrols.find((p) => p.car.lane && !p.thief); if (!u) { u = { siren, halt: false, wants: false, crew: 2, wait: 0, thief: after }; if (after && thief) { u.goal = { lane: thief.lane, s: thief.s }; u.far = traffic.toward(thief.lane); } else aim(u, at); const c = traffic.summon({ name: patrols.length % 2 ? 'mossos_ateca' : 'gut_kuga', year: 2023, colour: new THREE.Color(0xffffff), code: plate(2023, traffic.dice(), traffic.dice()), chase: u, eager: 1, within: 395 }, blind); if (!c) { say('No hay sitio para que salga; prueba otra vez'); return; } u.car = c; patrols.push(u); if (after) return; chosen = c; say(siren ? 'Sale una patrulla con sirena' : 'Sale una patrulla sin sirena'); } else { aim(u, at); u.siren = siren; u.wait = 0; chosen = u.car; say('La patrulla va hacia ahí'); }
+  let u = at && patrols.find((p) => p.car.lane && !p.thief); if (!u) { u = { siren, halt: false, wants: false, crew: 2, wait: 0, thief: after }; if (after && thief) { u.goal = { lane: thief.lane, s: thief.s }; u.far = traffic.toward(thief.lane); } else aim(u, at); const c = traffic.summon({ name: patrols.length % 2 ? 'mossos_ateca' : 'gut_kuga', year: 2023, colour: new THREE.Color(0xffffff), code: plate(2023, traffic.dice(), traffic.dice()), chase: u, eager: 1, within: 395 }, blind); if (!c) { say('No hay sitio para que salga; prueba otra vez'); return; } u.car = c; patrols.push(u); u.force = c.name.split('_')[0]; if (after) { radio.tell('sent'); return; } chosen = c; say(siren ? 'Sale una patrulla con sirena' : 'Sale una patrulla sin sirena'); } else { aim(u, at); u.siren = siren; u.wait = 0; chosen = u.car; say('La patrulla va hacia ahí'); }
 }
 function aim(u, at) {
   if (!at) { const list = traffic.near.filter((q) => q.line.l > 30 && q.k !== 'service' && q.k !== 'round' && (!u.car?.lane || Math.hypot(q.p[0][0] - u.car.x, q.p[0][1] - u.car.z) > 90)), q = list[Math.floor(traffic.dice() * list.length)] ?? traffic.near[0]; at = { lane: q, s: q.line.l * 0.6 }; }
@@ -58,7 +60,7 @@ function shoot(x, z) { const n = traffic.scare(x, z), m = $('#people').checked ?
 let thief = null;
 function flee() {
   const list = traffic.near.filter((q) => q.line.l > 40 && q.k !== 'service').sort((a, b) => Math.hypot(a.p[0][0] - focus.x, a.p[0][1] - focus.z) - Math.hypot(b.p[0][0] - focus.x, b.p[0][1] - focus.z)); if (thief) surrender(); const c = cars.raise(cars.stand({ ...cars.some(traffic.dice), ...list[0].line.at(2, {}), yaw: 0 })); cars.raised.delete(c); cars.loose.add(c.group);
-  thief = { car: c, lane: list[0], turn: null, s: 2, v: 0, x: c.x, z: c.z, yaw: 0 }; for (let i = 0; i < 3; i++) patrol(true, null, true); chosen = null; say('Huye: tres patrullas detrás');
+  thief = { car: c, lane: list[0], turn: null, s: 2, v: 0, x: c.x, z: c.z, yaw: 0 }; for (let i = 0; i < 3; i++) patrol(true, null, true); chosen = null; say('Huye: tres patrullas detrás'); radio.tell('deed', 'steal');
 }
 function surrender() { if (!thief) return; thief.car.group.removeFromParent(); thief = null; for (const u of patrols) { u.hunt = null; u.thief = false; if (u.car.lane) aim(u); } }
 function run(dt) {
@@ -70,13 +72,19 @@ function run(dt) {
   if ((t.plan = (t.plan ?? 0) - dt) < 0) { t.plan = 1; const far = traffic.toward(t.lane); for (const u of patrols) if (u.thief) { u.far = far; u.goal = { lane: t.lane, s: t.s }; } if (patrols.filter((u) => u.thief).length < 3) patrol(true, null, true); }
   const pack = patrols.filter((u) => u.thief && u.car.lane).sort((p, q) => Math.hypot(p.car.x - t.x, p.car.z - t.z) - Math.hypot(q.car.x - t.x, q.car.z - t.z)); pack.forEach((u, i) => { const d = Math.hypot(u.car.x - t.x, u.car.z - t.z); u.halt = u.wants = false; u.hunt = d < (u.hunt ? 210 : 150) ? { x: t.x, z: t.z, yaw: t.yaw, v: t.v, long: k.L / 2, wide: k.W / 2, ram: i === 0, cut: i === 1 } : null; });
 }
+/** The police as src/play/dispatch.js wants to see them, and who flees as the player. */
+const law = { cars, agents: [], block: null, there: false, hidden: 0, seen: false, air: { on: false }, get stars() { return thief ? 2 : 0; }, get units() { return patrols.filter((u) => u.thief); } }, me = { mode: 'car', x: 0, z: 0, v: 0, low: false };
+const dyes = Object.entries(cars.paints ?? {}).flatMap(([name, list]) => list.map((v) => [name, new THREE.Color(v)])), dyed = ({ colour: c }) => dyes.map(([name, d]) => [(c.r - d.r) ** 2 + (c.g - d.g) ** 2 + (c.b - d.b) ** 2, name]).sort((a, b) => a[0] - b[0])[0]?.[1];
+const { sound, cries, radio: tells, listen } = hearing({ crowd, traffic }), radio = new Dispatch({ police: law, me, street: () => '', car: () => thief?.car ?? null, shape: (c) => cars.kinds[c.name]?.shape, colour: dyed, speaker: () => sound.radio, drawn: tells });
+/** What is heard: from where the picture is turned to. */
+function hear(dt, player) { if (thief) { Object.assign(me, { x: thief.x, z: thief.z, v: thief.v }); law.seen = law.units.some(({ car: c }) => Math.hypot(c.x - me.x, c.z - me.z) < 90 && blocks.free(c.x, c.z, me.x, me.z, 1.5) === 1); law.hidden = law.seen ? 0 : law.hidden + dt; } radio.update(dt, false); cries.update(dt, player); listen(focus, camera); }
 function clean() { surrender(); for (const c of left.splice(0)) { const i = cars.all.indexOf(c); if (i >= 0) cars.all.splice(i, 1); cars.free(c); } for (const u of patrols.splice(0)) if (u.car.lane) traffic.gone(u.car); cars.eye.x = 1e9; for (const c of traffic.all) c.fear = 0; chosen = null; }
 function go(key) { const [, x, z] = PLACES[key]; clean(); $('#place').value = key; orbit.target.set(x, 0, z); camera.position.set(x + 20, 75, z + 78); Object.assign(focus, { x, z }); chosen = null; tell(); }
 const tell = () => { const { mood, much } = traffic; $('#moodSays').textContent = mood < -0.6 ? 'prudentes' : mood < -0.15 ? 'tranquilos' : mood < 0.2 ? 'variado' : mood < 0.65 ? 'con prisa' : 'agresivos'; $('#muchSays').textContent = `${Math.round(much * 100)} %`; history.replaceState(null, '', `?${new URLSearchParams({ at: $('#place').value, mood, much })}`); };
 
 fill($('#place'), Object.entries(PLACES).map(([k, [n]]) => [k, n])); $('#place').onchange = () => go($('#place').value);
 for (const [id, a, b, first] of [['mood', -1, 1, 0], ['much', 0.2, 1.6, 1]]) { const v = Math.min(b, Math.max(a, +(ask.get(id) ?? first) || 0)); traffic[id] = v; $(`#${id}`).value = v; $(`#${id}`).oninput = () => { const was = traffic[id]; traffic[id] = +$(`#${id}`).value; if (id === 'mood') for (const c of traffic.all) if (c.lane && !c.chase) { c.temper = Math.max(0, Math.min(1, c.temper + traffic.mood - was)); c.eager = 0.84 + c.temper * 0.28; } traffic.look(focus.x, focus.z); tell(); }; }
-$('#patrol').onclick = () => patrol(true); $('#lone').onclick = () => patrol(false); $('#block').onclick = () => leave(busy()); $('#shot').onclick = () => shoot(orbit.target.x, orbit.target.z); $('#clean').onclick = clean; $('#flee').onclick = flee; $('#calm').onclick = () => { surrender(); say('Persecución terminada'); };
+$('#patrol').onclick = () => patrol(true); $('#lone').onclick = () => patrol(false); $('#block').onclick = () => leave(busy()); $('#shot').onclick = () => shoot(orbit.target.x, orbit.target.z); $('#clean').onclick = clean; $('#flee').onclick = flee; $('#calm').onclick = () => { if (thief) radio.tell('caught'); surrender(); say('Persecución terminada'); };
 $('#tall').onchange = (e) => { houses.scale.y = e.target.checked ? 1 : 0.06; stage.shade.stale = true; };
 $('#people').onchange = (e) => { if (!e.target.checked) for (const o of [...crowd.all, ...crowd.sitting]) { crowd.part(o); o.walker.group.visible = false; o.seat = null; } };
 for (const el of document.querySelectorAll('#panel input, #panel select, #panel button')) for (const event of ['change', 'click']) el.addEventListener(event, () => { if (el.tagName !== 'SELECT' || event === 'change') el.blur(); });
@@ -110,12 +118,12 @@ function step(dt) {
   run(dt); for (const u of patrols) { const c = u.car; if (!c.lane || u.thief) continue; const there = c.lane === u.goal.lane && !c.turn && Math.abs(c.s - u.goal.s) < 8; u.wants = c.lane === u.goal.lane; if (there && c.v < 1) { u.halt = true; if ((u.wait += dt) > 5) { u.halt = false; u.wait = 0; aim(u); } } }
   for (let i = patrols.length - 1; i >= 0; i--) if (!patrols[i].car.lane) patrols.splice(i, 1);
   for (const s of shots) s.t += dt; shots = shots.filter((s) => s.t < 1.2);
-  const nobody = thief ? { x: thief.x, z: thief.z, y: 0, yaw: thief.yaw, v: thief.v, long: 2.05, wide: 0.89 } : { x: focus.x, z: focus.z, y: 0, yaw: 0, v: 0, long: -9, wide: -9 }, stand = left.map((c) => ({ x: c.x, z: c.z, yaw: c.yaw, v: 0, long: cars.kinds[c.name].L / 2, wide: cars.kinds[c.name].W / 2 }));
-  if ($('#people').checked) crowd.update(dt, nobody, blind);
+  const nobody = thief ? { x: thief.x, z: thief.z, y: 0, yaw: thief.yaw, v: thief.v, long: 2.05, wide: 0.89, strikes: true } : { x: focus.x, z: focus.z, y: 0, yaw: 0, v: 0, long: -9, wide: -9 }, stand = left.map((c) => ({ x: c.x, z: c.z, yaw: c.yaw, v: 0, long: cars.kinds[c.name].L / 2, wide: cars.kinds[c.name].W / 2 }));
+  hear(dt, nobody); if ($('#people').checked) crowd.update(dt, nobody, blind);
   for (const u of patrols) u.car.fear = 0; traffic.update(dt, [nobody, ...stand], crowd.all.filter((o) => o.walker.group.visible), blind); cars.update(focus.x, focus.z); signals.update(traffic.time, camera); blink(); show();
   sayFor -= dt; if ((told -= dt) > 0) return; told = 0.2; const on = traffic.all.filter((c) => c.lane), n = (f) => on.filter(f).length;
   $('#state').textContent = sayFor > 0 ? said : `${on.length} coches, ${n((c) => c.v < 0.3)} parados (${n((c) => c.v < 0.3 && c.why === 1)} en semáforo)${n((c) => c.gives) ? ` · ${n((c) => c.gives)} ceden` : ''}${n((c) => c.fear > 0) ? ` · ${n((c) => c.fear > 0)} huyen` : ''} · retirados por atasco: ${count.removed}`;
   const c = chosen; $('#who').textContent = c?.lane ? `${cars.kinds[c.name].title ?? c.name}: ${(c.v * 3.6).toFixed(0)} km/h · ${c.chase ? (c.chase.halt ? 'ha llegado' : c.chase.siren ? 'con sirena' : 'sin sirena') : c.fear > 0 ? 'huye' : WHY[c.why ?? 0]}${c.path && !c.path.pull ? ' · rodea o cambia de carril' : ''}${c.gives ? c.gives.on ? ' · deja paso avanzando' : ' · se aparta' : ''} · carácter ${Math.round(c.temper * 100)} %` : 'Clic en un coche: seguirlo y ver qué piensa';
 }
 go(PLACES[ask.get('at')] ? ask.get('at') : 'imperial'); $('#wait').remove(); stage.run((dt) => { const n = $('#fast').checked ? 3 : 1; for (let i = 0; i < n; i++) step(dt); }, () => ($('#slow').checked ? 0.2 : 1));
-window.playground = { flee, get thief() { return thief; }, stage, traffic, cars, crowd, patrols, left, patrol, leave, busy, shoot, clean, go, step, get chosen() { return chosen; }, set chosen(c) { chosen = c; } };
+window.playground = { cries, radio, sound, flee, get thief() { return thief; }, stage, traffic, cars, crowd, patrols, left, patrol, leave, busy, shoot, clean, go, step, get chosen() { return chosen; }, set chosen(c) { chosen = c; } };

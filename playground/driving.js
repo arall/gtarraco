@@ -4,7 +4,6 @@ import { makeSky } from '../src/city/ground.js';
 import { Blocks } from '../src/engine/blocks.js';
 import { Shade } from '../src/engine/shade.js';
 import { SHADOW } from '../src/engine/sight.js';
-import { setupAudio } from '../src/audio/index.js';
 import { setupCamera } from '../src/player/camera.js';
 import { setupMoving } from '../src/player/moving.js';
 import { setupPlacing } from '../src/player/placing.js';
@@ -21,6 +20,7 @@ import { human } from '../src/street/human.js';
 import { Signals } from '../src/street/signals.js';
 import { Traffic } from '../src/street/traffic.js';
 import { loadPeople } from '../src/street/walker.js';
+import { hearing } from './voices.js';
 import { ZONES, draw, ground, labels, parked, stops, things, walls, ways } from './course.js';
 
 // driving.html: the cars of the game on a course of their own, for people to try them. All that moves is the code of the game; here it is only put together,
@@ -51,7 +51,7 @@ const none = () => {}, last = { blow: 0, most: 0 };
 const my = playerState({ scene, camera, renderer, ground, blocks, roads, cars, traffic, crowd, bike, walker, mine, shade, zone: null, trains: null, mapOnly: false, city: { roads: [], streets: [], buildings: [] }, under: { well: () => false }, reflectStreet: none }, true);
 my.play = { skill: { wheel: 0, legs: 0 }, sprint: (on) => on, hurt: none, wrong: none, rammed: none, crash(speed) { last.blow = speed; last.most = Math.max(last.most, speed); } };
 setupPlacing(my); setupMoving(my); setupCamera(my); my.third = true;
-const { me, keys, look, down } = my, sound = my.sound = setupAudio(); traffic.warns = (c, kind, how) => sound.horn(c, how);
+const { me, keys, look, down } = my, { sound, cries } = hearing({ crowd, traffic }); my.sound = sound;
 
 // ---------------------------------------------------------------- the course, whole again whenever one wants
 let props = [], signals, furniture;
@@ -149,7 +149,7 @@ function frame(dt) {
   ({ bike: my.ride, foot: my.walk, car: my.drive })[me.mode](dt); if (my.driving && me.mode !== 'car') my.driving.rest(dt); measure(dt);
   my.pose(dt); my.knocks?.update(dt, my.car, my.driving, camera);
   const player = { x: me.x, z: me.z, y: me.y, yaw: me.yaw, v: me.v, ...{ bike: { long: 0.9, wide: 0.35 }, foot: { long: 0.25, wide: 0.3 }, car: { long: (my.car?.kind.L ?? 4) / 2, wide: (my.car?.kind.W ?? 2) / 2, strikes: true } }[me.mode] };
-  if ($('#people').checked) crowd.update(dt, player, camera);
+  if ($('#people').checked) { cries.update(dt, player); crowd.update(dt, player, camera); }
   if ($('#traffic').checked) traffic.update(dt, [player, ...cars.all.filter((c) => c.left).map((c) => ({ x: c.x, z: c.z, yaw: c.yaw, v: 0, long: cars.kinds[c.name].L / 2, wide: cars.kinds[c.name].W / 2 }))], crowd.all.filter((o) => o.walker.group.visible), camera); else traffic.time += dt;
   cars.update(me.x, me.z); my.film(dt); contact(camera, my.car, bike, walker, cars.raised); furniture.userData.update(camera); signals.update(traffic.time, camera); camera.getWorldDirection(heading);
   sound(me, my.fly, heading, down('KeyW', 'ArrowUp'), down('KeyS', 'ArrowDown'), null, my.driving, traffic.all, blocks);
@@ -159,4 +159,4 @@ function frame(dt) {
 rebuild(); start(); $('#wait').remove();
 let before = performance.now();
 renderer.setAnimationLoop((now) => { const dt = Math.min(0.05, Math.max(0, (now - before) / 1000)) * ($('#slow').checked ? 0.2 : 1); before = now; frame(dt); tell(now); });
-window.playground = { my, cars, crowd, traffic, blocks, ground, zones: ZONES, start, rebuild, swap, mend, last, timer, renderer };
+window.playground = { my, cries, sound, cars, crowd, traffic, blocks, ground, zones: ZONES, start, rebuild, swap, mend, last, timer, renderer };

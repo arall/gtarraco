@@ -1,0 +1,169 @@
+{
+ "note": "What people in the street shout at the player. The same form as public/radio/lines.json; recorded with SET=street python3 scripts/street/radio.py. A trial, not in the game yet. Rude, as people are in the street, but nothing against where somebody comes from, sex or whom he loves.",
+ "speech": {
+  "provider": "elevenlabs",
+  "model": "eleven_v4",
+  "language": "ca",
+  "settings": {
+   "stability": 0.5
+  },
+  "seeds": [
+   7341,
+   7342,
+   7343
+  ]
+ },
+ "tones": {
+  "rage": "[startled, furious, shouting]",
+  "scream": "[screams in pain]",
+  "groan": "[groaning in pain, out of breath]",
+  "hurt": "[in pain, furious, shouting]"
+ },
+ "voices": {
+  "roger": {
+   "name": "Roger (Pleasant)",
+   "id": "v3BBYDYanVCwHfSwi9YJ"
+  },
+  "mariona": {
+   "name": "Mariona",
+   "id": "S9ubO6rXrW3Lt3YOGl3u"
+  }
+ },
+ "cast": {
+  "walker": [
+   "roger",
+   "mariona"
+  ]
+ },
+ "lines": [
+  {
+   "id": "near",
+   "group": "Casi atropellados",
+   "when": "You nearly run somebody over",
+   "when_es": "Casi atropellas a alguien",
+   "who": "walker",
+   "say": [
+    {
+     "text": "Animal! Que em mates, collons!",
+     "es": "¡Animal! ¡Que me matas, cojones!",
+     "en": "You animal! You nearly killed me, for fuck's sake!",
+     "tone": "rage",
+     "by": "roger"
+    },
+    {
+     "text": "Hòstia puta! Que vas cec o què?",
+     "es": "¡Hostia puta! ¿Vas ciego o qué?",
+     "en": "Holy shit! Are you blind or what?",
+     "tone": "rage",
+     "by": "mariona"
+    },
+    {
+     "text": "Mira per on vas, fill de puta!",
+     "es": "¡Mira por dónde vas, hijo de puta!",
+     "en": "Watch where you're going, you son of a bitch!",
+     "tone": "rage",
+     "by": "roger"
+    },
+    {
+     "text": "Frena, desgraciat! Frena!",
+     "es": "¡Frena, desgraciado! ¡Frena!",
+     "en": "Brake, you bastard! Brake!",
+     "tone": "rage",
+     "by": "mariona"
+    },
+    {
+     "text": "Però què fots, imbècil?",
+     "es": "¿Pero qué coño haces, imbécil?",
+     "en": "What the fuck are you doing, you idiot?",
+     "tone": "rage",
+     "by": "roger"
+    },
+    {
+     "text": "Qui t'ha donat el carnet, inútil? Ves a cagar!",
+     "es": "¿Quién te ha dado el carné, inútil? ¡Vete a cagar!",
+     "en": "Who gave you a licence, you useless prick? Piss off!",
+     "tone": "rage",
+     "by": "mariona"
+    }
+   ]
+  },
+  {
+   "id": "hit",
+   "group": "Atropellados",
+   "when": "You run somebody over",
+   "when_es": "Atropellas a alguien",
+   "who": "walker",
+   "say": [
+    {
+     "text": "Aaaah!",
+     "es": "¡Aaaah!",
+     "en": "Aaaah!",
+     "tone": "scream",
+     "by": "roger",
+     "sound": true
+    },
+    {
+     "text": "Aaaah!",
+     "es": "¡Aaaah!",
+     "en": "Aaaah!",
+     "tone": "scream",
+     "by": "mariona",
+     "sound": true
+    },
+    {
+     "text": "Aaah... collons...",
+     "es": "Aaah... cojones...",
+     "en": "Aaah... fuck...",
+     "tone": "groan",
+     "by": "roger",
+     "sound": true
+    },
+    {
+     "text": "Aaai... merda...",
+     "es": "Aaay... mierda...",
+     "en": "Aaah... shit...",
+     "tone": "groan",
+     "by": "mariona",
+     "sound": true
+    }
+   ]
+  },
+  {
+   "id": "up",
+   "group": "Al levantarse",
+   "when": "Somebody you ran over gets up",
+   "when_es": "Se levanta alguien a quien atropellaste",
+   "who": "walker",
+   "say": [
+    {
+     "text": "La mare que et va parir! M'has trencat l'esquena!",
+     "es": "¡La madre que te parió! ¡Me has roto la espalda!",
+     "en": "You motherfucker! You broke my back!",
+     "tone": "hurt",
+     "by": "roger"
+    },
+    {
+     "text": "T'he vist la cara, malparit! Et denunciaré!",
+     "es": "¡Te he visto la cara, malnacido! ¡Te voy a denunciar!",
+     "en": "I saw your face, you bastard! I'm reporting you!",
+     "tone": "hurt",
+     "by": "mariona"
+    },
+    {
+     "text": "Torna aquí si tens collons, fill de puta!",
+     "es": "¡Vuelve aquí si tienes cojones, hijo de puta!",
+     "en": "Come back here if you've got the balls, you son of a bitch!",
+     "tone": "hurt",
+     "by": "roger"
+    },
+    {
+     "text": "Quin mal, hòstia! Ets un puto perill!",
+     "es": "¡Qué daño, hostia! ¡Eres un puto peligro!",
+     "en": "That hurts, damn it! You're a fucking menace!",
+     "tone": "hurt",
+     "by": "mariona"
+    }
+   ]
+  }
+ ]
+}

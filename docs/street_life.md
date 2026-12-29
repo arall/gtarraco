@@ -78,6 +78,8 @@ All of these numbers are guessed. `node scripts/checks/traffic_check.mjs` checks
 
 **People who are afraid** (`src/street/fright.js`): `crowd.scare(x, z)` makes those near a place run from it along the pavements, without waiting at the kerb; who sits gets up. They also run when somebody is run over near them, and before the player's car when it drives over a pavement or a square. A shot would call `crowd.scare` and `traffic.scare`; nothing in the game shoots yet.
 
+**What people shout** (`src/play/cries.js`, heard through `src/audio/voices.js`): who is nearly run over, is run over, gets up again or runs away, and drivers who have to dodge the player. Sentences and recordings are in `public/street/`, a first trial of 14 in two voices that nobody has approved yet; drivers borrow those of the people on foot. `voices` in the options turns them and the police radio off, in the game and in `playground/`.
+
 **How cars feel** is `FEEL` in `src/street/driving.js`; `playground/driving.html` changes it while one drives.
 
 **Knocks:** a line of `Blocks` with `car` is a parked car, one with `thing` something that may fall. What falls, at what speed and what it costs the car: `FALLS` in `src/city/furniture.js`, `weight` in `signals.js`, `SIGN` in `src/city/stands.js` (a sign falls with its post, or with the lamp or traffic light it hangs on: `userData.hang`); its `fell()` takes it

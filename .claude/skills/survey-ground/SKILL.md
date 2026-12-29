@@ -20,7 +20,8 @@ Read `docs/ground.md` first: "Files", "True levels of streets", "The data", "Hei
 7. **Look.** Draw the areas over the plan of the houses. Then take `view:` and `air:` pictures with `scripts/houses/shots.mjs`: along the street, at every seam with a neighbour, and at the doors.
    Look for strips of old ground, lanes that end too early, pavement through doors, and wrong scale or direction of the pattern. Correct and look again.
 8. **Traffic signs.** Follow `docs/signs.md` for the street: find, place, read by eye, write, build, look. If only the signs are asked for, do this step alone. After a new stop line at a traffic light run `scripts/city/signals_build.py`, as told there.
-9. **Finish the numbers.** `python3 scripts/houses/street_map.py` must count the street; `npm run build` must pass.
+9. **Walk the approaches.** Follow [Access and surface checks](../../../docs/ground.md#access-and-surface-checks) at both ends, side entrances and every stair or ramp. Record the paths tested and any remaining uneven ground.
+10. **Finish the numbers.** `python3 scripts/houses/street_map.py` must count the street; `npm run build` must pass.
 
 ## Limits
 - Surfaces are procedural. No photograph or orthophoto becomes a texture; pictures stay in `local/`.

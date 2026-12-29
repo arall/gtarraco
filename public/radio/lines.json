@@ -91,10 +91,14 @@
    "say": [
     {
      "text": "Atenció a totes les unitats, robatori de vehicle. {place}.",
+     "es": "Atención a todas las unidades, robo de vehículo. {place}.",
+     "en": "All units, vehicle theft. {place}.",
      "tone": "calm"
     },
     {
      "text": "Central a patrulles, s'acaben d'endur un cotxe. {place}.",
+     "es": "Central a patrullas, acaban de llevarse un coche. {place}.",
+     "en": "Control to patrols, a car has just been taken. {place}.",
      "tone": "calm"
     }
    ]
@@ -108,10 +112,14 @@
    "say": [
     {
      "text": "Atenció, atropellament amb fugida. {place}. Hi ha una persona ferida.",
+     "es": "Atención, atropello con fuga. {place}. Hay una persona herida.",
+     "en": "Attention, hit and run. {place}. One person is hurt.",
      "tone": "calm"
     },
     {
      "text": "Central a patrulles, han atropellat un vianant. {place}. L'ambulància ja hi va.",
+     "es": "Central a patrullas, han atropellado a un peatón. {place}. La ambulancia ya va.",
+     "en": "Control to patrols, a pedestrian has been run over. {place}. The ambulance is on its way.",
      "tone": "calm"
     }
    ]
@@ -125,10 +133,14 @@
    "say": [
     {
      "text": "Central a patrulles, conductor perillós. {place}.",
+     "es": "Central a patrullas, conductor peligroso. {place}.",
+     "en": "Control to patrols, dangerous driver. {place}.",
      "tone": "calm"
     },
     {
      "text": "Ens truquen per un cotxe que va donant cops. {place}.",
+     "es": "Nos llaman por un coche que va dando golpes. {place}.",
+     "en": "We have calls about a car hitting everything. {place}.",
      "tone": "calm"
     }
    ]
@@ -142,6 +154,8 @@
    "say": [
     {
      "text": "Central a patrulles, danys a la via pública. {place}.",
+     "es": "Central a patrullas, daños en la vía pública. {place}.",
+     "en": "Control to patrols, damage to street property. {place}.",
      "tone": "calm"
     }
    ]
@@ -155,11 +169,15 @@
    "say": [
     {
      "text": "Central, han envestit una patrulla! Necessitem ajuda!",
+     "es": "¡Central, han embestido una patrulla! ¡Necesitamos ayuda!",
+     "en": "Control, they have rammed a patrol car! We need help!",
      "tone": "tense",
      "by": "marc"
     },
     {
      "text": "Agent ferit! Envieu una ambulància!",
+     "es": "¡Agente herido! ¡Enviad una ambulancia!",
+     "en": "Officer hurt! Send an ambulance!",
      "tone": "tense",
      "by": "gabriel"
     }
@@ -174,6 +192,8 @@
    "say": [
     {
      "text": "Rebut, l'ambulància surt ara. Totes les unitats, doneu suport.",
+     "es": "Recibido, la ambulancia sale ahora. Todas las unidades, dad apoyo.",
+     "en": "Received, the ambulance is leaving now. All units, give support.",
      "tone": "calm"
     }
    ]
@@ -187,10 +207,14 @@
    "say": [
     {
      "text": "Última posició, {place}.",
+     "es": "Última posición, {place}.",
+     "en": "Last position, {place}.",
      "tone": "calm"
     },
     {
      "text": "El tenim localitzat. {place}.",
+     "es": "Lo tenemos localizado. {place}.",
+     "en": "We have located him. {place}.",
      "tone": "calm"
     }
    ]
@@ -204,6 +228,8 @@
    "say": [
     {
      "text": "{car} {colour}.",
+     "es": "{car} {colour}.",
+     "en": "{car}, {colour}.",
      "tone": "calm"
     }
    ]
@@ -217,6 +243,8 @@
    "say": [
     {
      "text": "Atenció, ha canviat de vehicle. {car} {colour}.",
+     "es": "Atención, ha cambiado de vehículo. {car} {colour}.",
+     "en": "Attention, he has changed vehicles. {car}, {colour}.",
      "tone": "calm"
     }
    ]
@@ -230,6 +258,8 @@
    "say": [
     {
      "text": "Atenció, s'ha endut un cotxe patrulla. Repeteixo, va amb un cotxe nostre.",
+     "es": "Atención, se ha llevado un coche patrulla. Repito, va con un coche nuestro.",
+     "en": "Attention, he has taken a patrol car. I repeat, he is in one of ours.",
      "tone": "calm"
     }
    ]
@@ -243,11 +273,15 @@
    "say": [
     {
      "text": "Ha deixat el cotxe! Va a peu!",
+     "es": "¡Ha dejado el coche! ¡Va a pie!",
+     "en": "He has left the car! He is on foot!",
      "tone": "tense",
      "by": "pol"
     },
     {
      "text": "Surt corrents! El seguim a peu!",
+     "es": "¡Sale corriendo! ¡Lo seguimos a pie!",
+     "en": "He is running! We are following on foot!",
      "tone": "tense",
      "by": "marc"
     }
@@ -262,6 +296,8 @@
    "say": [
     {
      "text": "Va en bicicleta, central. Sí, en bicicleta.",
+     "es": "Va en bicicleta, central. Sí, en bicicleta.",
+     "en": "He is on a bicycle, control. Yes, a bicycle.",
      "tone": "busy",
      "by": "gabriel"
     }
@@ -276,16 +312,22 @@
    "say": [
     {
      "text": "Rebut, central. Hi anem.",
+     "es": "Recibido, central. Vamos para allá.",
+     "en": "Received, control. On our way.",
      "tone": "busy",
      "by": "pol"
     },
     {
      "text": "Som a prop, ens n'encarreguem.",
+     "es": "Estamos cerca, nos encargamos.",
+     "en": "We are close, we will take it.",
      "tone": "busy",
      "by": "marc"
     },
     {
      "text": "Rebut, sortim cap allà.",
+     "es": "Recibido, salimos hacia allí.",
+     "en": "Received, heading there now.",
      "tone": "busy",
      "by": "gabriel"
     }
@@ -300,11 +342,15 @@
    "say": [
     {
      "text": "El tenim davant, central.",
+     "es": "Lo tenemos delante, central.",
+     "en": "He is right in front of us, control.",
      "tone": "busy",
      "by": "pol"
     },
     {
      "text": "Ja el veig! Anem a per ell!",
+     "es": "¡Ya lo veo! ¡Vamos a por él!",
+     "en": "I see him! Let's get him!",
      "tone": "tense",
      "by": "marc"
     }
@@ -319,11 +365,15 @@
    "say": [
     {
      "text": "El tornem a veure!",
+     "es": "¡Lo volvemos a ver!",
+     "en": "We see him again!",
      "tone": "tense",
      "by": "gabriel"
     },
     {
      "text": "Aquí el tens! Ja el tenim!",
+     "es": "¡Aquí está! ¡Ya lo tenemos!",
+     "en": "Here he is! We have him!",
      "tone": "tense",
      "by": "pol"
     }
@@ -338,11 +388,15 @@
    "say": [
     {
      "text": "Va molt ràpid! Ens costa seguir-lo!",
+     "es": "¡Va muy rápido! ¡Nos cuesta seguirlo!",
+     "en": "He is going very fast! We can hardly keep up!",
      "tone": "tense",
      "by": "marc"
     },
     {
      "text": "Aquest es matarà! Compte als encreuaments!",
+     "es": "¡Este se va a matar! ¡Cuidado en los cruces!",
+     "en": "He is going to kill himself! Watch the junctions!",
      "tone": "tense",
      "by": "gabriel"
     }
@@ -357,6 +411,8 @@
    "say": [
     {
      "text": "Estem encallats al trànsit. Continuem a peu.",
+     "es": "Estamos atrapados en el tráfico. Seguimos a pie.",
+     "en": "We are stuck in traffic. Going on on foot.",
      "tone": "busy",
      "by": "pol"
     }
@@ -371,11 +427,15 @@
    "say": [
     {
      "text": "L'hem perdut, central.",
+     "es": "Lo hemos perdido, central.",
+     "en": "We have lost him, control.",
      "tone": "busy",
      "by": "marc"
     },
     {
      "text": "Ha girat i ja no el veiem.",
+     "es": "Ha girado y ya no lo vemos.",
+     "en": "He turned and we can't see him any more.",
      "tone": "busy",
      "by": "gabriel"
     }
@@ -390,10 +450,14 @@
    "say": [
     {
      "text": "Rebut. Continueu buscant per la zona.",
+     "es": "Recibido. Seguid buscando por la zona.",
+     "en": "Received. Keep searching the area.",
      "tone": "calm"
     },
     {
      "text": "Rebut. No pot ser gaire lluny.",
+     "es": "Recibido. No puede estar muy lejos.",
+     "en": "Received. He can't be very far.",
      "tone": "calm"
     }
    ]
@@ -407,11 +471,15 @@
    "say": [
     {
      "text": "Aquí no hi és. Mirem al carrer del costat.",
+     "es": "Aquí no está. Miramos en la calle de al lado.",
+     "en": "He is not here. We will check the next street.",
      "tone": "busy",
      "by": "pol"
     },
     {
      "text": "Res, central. Seguim buscant.",
+     "es": "Nada, central. Seguimos buscando.",
+     "en": "Nothing, control. Still searching.",
      "tone": "busy",
      "by": "marc"
     }
@@ -426,6 +494,8 @@
    "say": [
     {
      "text": "Demanem suport als Mossos d'Esquadra.",
+     "es": "Pedimos apoyo a los Mossos d'Esquadra.",
+     "en": "We are asking the Mossos d'Esquadra for support.",
      "tone": "calm"
     }
    ]
@@ -439,11 +509,15 @@
    "say": [
     {
      "text": "Control muntat. L'esperem aquí.",
+     "es": "Control montado. Lo esperamos aquí.",
+     "en": "Roadblock ready. We are waiting for him here.",
      "tone": "busy",
      "by": "gabriel"
     },
     {
      "text": "Carrer tallat, central. Que vingui.",
+     "es": "Calle cortada, central. Que venga.",
+     "en": "Street closed, control. Let him come.",
      "tone": "busy",
      "by": "pol"
     }
@@ -458,6 +532,8 @@
    "say": [
     {
      "text": "S'ha saltat el control! Continua en marxa!",
+     "es": "¡Se ha saltado el control! ¡Sigue en marcha!",
+     "en": "He went through the roadblock! He is still going!",
      "tone": "tense",
      "by": "marc"
     }
@@ -472,6 +548,8 @@
    "say": [
     {
      "text": "Això se'ns escapa de les mans. L'ARRO va cap allà.",
+     "es": "Esto se nos va de las manos. La ARRO va para allá.",
+     "en": "This is getting out of hand. The ARRO is on its way.",
      "tone": "calm"
     }
    ]
@@ -485,6 +563,8 @@
    "say": [
     {
      "text": "Activem el GEI. Demanem també l'helicòpter.",
+     "es": "Activamos el GEI. Pedimos también el helicóptero.",
+     "en": "We are calling in the GEI. The helicopter too.",
      "tone": "calm"
     }
    ]
@@ -498,6 +578,8 @@
    "say": [
     {
      "text": "Central, helicòpter en vol. Arribem de seguida.",
+     "es": "Central, helicóptero en vuelo. Llegamos enseguida.",
+     "en": "Control, helicopter airborne. We will be there shortly.",
      "tone": "busy",
      "by": "jordi"
     }
@@ -512,11 +594,15 @@
    "say": [
     {
      "text": "El tenim a la vista des de dalt.",
+     "es": "Lo tenemos a la vista desde arriba.",
+     "en": "We have him in sight from up here.",
      "tone": "busy",
      "by": "jordi"
     },
     {
      "text": "El veig perfectament. Us el vaig cantant.",
+     "es": "Lo veo perfectamente. Os lo voy cantando.",
+     "en": "I see him perfectly. I will talk you in.",
      "tone": "busy",
      "by": "jordi"
     }
@@ -531,6 +617,8 @@
    "say": [
     {
      "text": "Des d'aquí dalt no el veiem. S'ha posat a cobert.",
+     "es": "Desde aquí arriba no lo vemos. Se ha puesto a cubierto.",
+     "en": "We can't see him from up here. He has taken cover.",
      "tone": "busy",
      "by": "jordi"
     }
@@ -545,6 +633,8 @@
    "say": [
     {
      "text": "Retirem unitats. La resta, continueu buscant.",
+     "es": "Retiramos unidades. El resto, seguid buscando.",
+     "en": "We are pulling units back. The rest, keep searching.",
      "tone": "calm"
     }
    ]
@@ -558,6 +648,8 @@
    "say": [
     {
      "text": "Finalitzem la recerca. Torneu tots a la patrulla.",
+     "es": "Finalizamos la búsqueda. Volved todos a la patrulla.",
+     "en": "We are ending the search. Everybody back on patrol.",
      "tone": "calm"
     }
    ]
@@ -571,11 +663,15 @@
    "say": [
     {
      "text": "Central, detingut. Ja el tenim.",
+     "es": "Central, detenido. Ya lo tenemos.",
+     "en": "Control, one arrested. We have him.",
      "tone": "busy",
      "by": "gabriel"
     },
     {
      "text": "El tenim emmanillat. Cap a comissaria.",
+     "es": "Lo tenemos esposado. A comisaría.",
+     "en": "He is in handcuffs. Off to the station.",
      "tone": "busy",
      "by": "pol"
     }
@@ -590,6 +686,8 @@
    "say": [
     {
      "text": "Rebut. Bona feina a tots.",
+     "es": "Recibido. Buen trabajo a todos.",
+     "en": "Received. Good work, everybody.",
      "tone": "calm"
     }
    ]
@@ -603,11 +701,15 @@
    "say": [
     {
      "text": "Policia! Pari el vehicle!",
+     "es": "¡Policía! ¡Pare el vehículo!",
+     "en": "Police! Stop the vehicle!",
      "tone": "command",
      "by": "joan"
     },
     {
      "text": "Aturi's a la dreta! Ara mateix!",
+     "es": "¡Deténgase a la derecha! ¡Ahora mismo!",
+     "en": "Pull over to the right! Right now!",
      "tone": "command",
      "by": "artur"
     }
@@ -622,32 +724,44 @@
    "say": [
     {
      "text": "Policia! Quiet!",
+     "es": "¡Policía! ¡Quieto!",
+     "en": "Police! Freeze!",
      "tone": "shout",
      "by": "artur"
     },
     {
      "text": "Atura't! No corris!",
+     "es": "¡Para! ¡No corras!",
+     "en": "Stop! Don't run!",
      "tone": "shout",
      "by": "joan"
     },
     {
      "text": "Para! No tens sortida!",
+     "es": "¡Alto! ¡No tienes salida!",
+     "en": "Stop! There is no way out!",
      "tone": "shout",
      "by": "alex"
     },
     {
      "text": "Eh, tu! Atura't ara mateix!",
+     "es": "¡Eh, tú! ¡Párate ahora mismo!",
+     "en": "Hey, you! Stop right now!",
      "tone": "shout",
      "by": "artur"
     },
     {
      "text": "No et moguis!",
+     "es": "¡No te muevas!",
+     "en": "Don't move!",
      "tone": "shout",
      "by": "joan",
      "near": true
     },
     {
      "text": "A terra! Ensenya'm les mans!",
+     "es": "¡Al suelo! ¡Enséñame las manos!",
+     "en": "On the ground! Show me your hands!",
      "tone": "shout",
      "by": "alex",
      "near": true
@@ -713,6 +827,164 @@
    "green": "de color verd",
    "beige": "de color beix",
    "yellow": "de color groc"
+  },
+  "texts": {
+   "a la Rambla Nova": {
+    "es": "en la Rambla Nova",
+    "en": "on Rambla Nova"
+   },
+   "a la Rambla Vella": {
+    "es": "en la Rambla Vella",
+    "en": "on Rambla Vella"
+   },
+   "al carrer Vidal i Barraquer": {
+    "es": "en la calle Vidal i Barraquer",
+    "en": "on Carrer Vidal i Barraquer"
+   },
+   "al passeig Marítim": {
+    "es": "en el paseo Marítimo",
+    "en": "on Passeig Marítim"
+   },
+   "a l'avinguda Catalunya": {
+    "es": "en la avenida Catalunya",
+    "en": "on Avinguda Catalunya"
+   },
+   "a l'avinguda Roma": {
+    "es": "en la avenida Roma",
+    "en": "on Avinguda Roma"
+   },
+   "a la Via Augusta": {
+    "es": "en la Via Augusta",
+    "en": "on Via Augusta"
+   },
+   "al carrer Rovira i Virgili": {
+    "es": "en la calle Rovira i Virgili",
+    "en": "on Carrer Rovira i Virgili"
+   },
+   "al carrer Pere Martell": {
+    "es": "en la calle Pere Martell",
+    "en": "on Carrer Pere Martell"
+   },
+   "a la plaça Imperial Tàrraco": {
+    "es": "en la plaza Imperial Tàrraco",
+    "en": "at Plaça Imperial Tàrraco"
+   },
+   "al Serrallo": {
+    "es": "en el Serrallo",
+    "en": "in El Serrallo"
+   },
+   "a la Part Alta": {
+    "es": "en la Part Alta",
+    "en": "in the Part Alta"
+   },
+   "a l'Eixample": {
+    "es": "en el Eixample",
+    "en": "in the Eixample"
+   },
+   "als barris marítims": {
+    "es": "en los barrios marítimos",
+    "en": "in the maritime quarters"
+   },
+   "al Nou Eixample": {
+    "es": "en el Nou Eixample",
+    "en": "in the Nou Eixample"
+   },
+   "als barris de Llevant": {
+    "es": "en los barrios de Levante",
+    "en": "in the Llevant quarters"
+   },
+   "a la ciutat": {
+    "es": "en la ciudad",
+    "en": "in the city"
+   },
+   "Condueix un turisme": {
+    "es": "Conduce un turismo",
+    "en": "He is driving a car"
+   },
+   "Condueix un tot terreny": {
+    "es": "Conduce un todoterreno",
+    "en": "He is driving an SUV"
+   },
+   "Condueix un monovolum": {
+    "es": "Conduce un monovolumen",
+    "en": "He is driving a people carrier"
+   },
+   "Condueix un vehicle": {
+    "es": "Conduce un vehículo",
+    "en": "He is driving a vehicle"
+   },
+   "de color blanc": {
+    "es": "de color blanco",
+    "en": "white"
+   },
+   "de color gris": {
+    "es": "de color gris",
+    "en": "grey"
+   },
+   "de color negre": {
+    "es": "de color negro",
+    "en": "black"
+   },
+   "de color blau": {
+    "es": "de color azul",
+    "en": "blue"
+   },
+   "de color vermell": {
+    "es": "de color rojo",
+    "en": "red"
+   },
+   "de color verd": {
+    "es": "de color verde",
+    "en": "green"
+   },
+   "de color beix": {
+    "es": "de color beige",
+    "en": "beige"
+   },
+   "de color groc": {
+    "es": "de color amarillo",
+    "en": "yellow"
+   },
+   "Condueix un SEAT Ibiza": {
+    "es": "Conduce un SEAT Ibiza",
+    "en": "He is driving a SEAT Ibiza"
+   },
+   "Condueix un SEAT León": {
+    "es": "Conduce un SEAT León",
+    "en": "He is driving a SEAT León"
+   },
+   "Condueix un SEAT Arona": {
+    "es": "Conduce un SEAT Arona",
+    "en": "He is driving a SEAT Arona"
+   },
+   "Condueix un Dacia Sandero": {
+    "es": "Conduce un Dacia Sandero",
+    "en": "He is driving a Dacia Sandero"
+   },
+   "Condueix un Volkswagen Golf": {
+    "es": "Conduce un Volkswagen Golf",
+    "en": "He is driving a Volkswagen Golf"
+   },
+   "Condueix un Renault Clio": {
+    "es": "Conduce un Renault Clio",
+    "en": "He is driving a Renault Clio"
+   },
+   "Condueix un Toyota Yaris": {
+    "es": "Conduce un Toyota Yaris",
+    "en": "He is driving a Toyota Yaris"
+   },
+   "Condueix un Nissan Qashqai": {
+    "es": "Conduce un Nissan Qashqai",
+    "en": "He is driving a Nissan Qashqai"
+   },
+   "Condueix un Ford Focus": {
+    "es": "Conduce un Ford Focus",
+    "en": "He is driving a Ford Focus"
+   },
+   "Condueix un Ford Fiesta": {
+    "es": "Conduce un Ford Fiesta",
+    "en": "He is driving a Ford Fiesta"
+   }
   }
  }
 }

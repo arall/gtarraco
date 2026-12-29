@@ -19,6 +19,7 @@ const SIGHT = 75, WITNESS = 35, THEFT = 15, HIDE = 11, NEAR = 24;               
 const WAY = 260, ASTRAY = 650;                                         // metres of road from which a car may come at first; to go, after which another one takes over
 const COMES = 100, WALK = 420;                                         // seconds an agent takes at most to where one was seen last; metres he may be away meanwhile
 const STUCK = 6, LEAVES = 140;                                         // seconds a car stands in a queue before its crew goes on on foot, if it is no more metres than this
+const HUNTS = [150, 210], HARD = 2;                                    // metres from which a car drives after one who flees in a car or on the bike without heeding any rule, and until which it goes on; stars from which it rams
 const TALL = 1.6;                                                      // metres up at which one who is not in a car is looked for: over a parked car, which stops looks up to 1.4
 const STAYS = 45;                                                      // metres within which a car that began to stop does stop, though it rolls past
 const HOLDS = 1.1;                                                    // seconds beside one who stands until he is caught
@@ -166,6 +167,12 @@ export class Police {
       if (d < BLOCK.crew && this.seen && b.crew > 0 && this.agents.length < AGENTS) { b.crew--; this.alight(b.cars[b.crew % b.cars.length], null, 'mossos'); }
       if (stars < BLOCK.from || d > 260 || (b.time > BLOCK.lasts && d > 60 && !traffic.seen(b, camera))) this.open();
     } else if (stars >= BLOCK.from && this.seen && me.mode !== 'foot' && Math.abs(me.v) > 5 && (this.close -= dt) < 0) { const at = this.ahead(); if (at) this.shut(at); else this.close = 1.5; }
+    // Who flees on wheels is hunted: the nearest pushes from behind from two stars on, the next gets before him, the others stay close
+    const flees = this.seen && !foot && !flying && Math.abs(me.v) > 4, pack = flees || this.units.some((u) => u.hunt) ? this.units.filter((u) => u.car.lane && u.crew === FORCES[u.force].crew).sort((a, b) => Math.hypot(a.car.x - me.x, a.car.z - me.z) - Math.hypot(b.car.x - me.x, b.car.z - me.z)) : [];
+    for (const u of this.units) {
+      const i = pack.indexOf(u), l = Math.hypot(u.car.x - me.x, u.car.z - me.z), on = i >= 0 && !foot && !flying && (this.seen || l < 60) && l < HUNTS[u.hunt ? 1 : 0] && (flees || (u.hunt && Math.abs(me.v) > 1));
+      u.hunt = on ? { x: me.x, z: me.z, yaw: me.yaw, v: me.v, long: player.long, wide: player.wide, ram: stars >= HARD && i === 0 && me.mode === 'car', cut: stars >= HARD && i === 1 } : null;
+    }
     for (const u of this.units) {
       const c = u.car, d = Math.hypot(c.x - me.x, c.z - me.z), there = c.lane === u.goal.lane && Math.abs(c.s - u.goal.s) < 7, walks = there && foot && slow && !this.there && u.goal.foot > 0;   // no nearer by car: on foot from here, seen or not
       u.wants = slow && (this.seen || (foot && !this.there && u.goal.foot > 0)); u.halt = this.seen && slow && (d < (u.halt ? STAYS : NEAR * 0.6) || (foot && there)) || walks || this.agents.some((a) => a.unit === u && (d < 60 || a.comes > 0 || a.lost > 5));

@@ -42,7 +42,7 @@ export class Knocks {
 
   passing() {
     const { cars, traffic, trains } = this;
-    return [...(traffic?.all.filter((c) => c.lane).map((c) => { const { L, W, H, kg } = cars.kinds[c.name]; return { who: c, x: c.x, y: c.y, z: c.z, yaw: c.yaw, v: c.v, long: L / 2, car: { name: c.name, L, W, H, kg } }; }) ?? []),
+    return [...(traffic?.all.filter((c) => c.lane).map((c) => { const { L, W, H, kg } = cars.kinds[c.name]; return { who: c, x: c.x, y: c.y, z: c.z, yaw: c.yaw, v: c.v, hunts: !!c.chase?.hunt, long: L / 2, car: { name: c.name, L, W, H, kg } }; }) ?? []),
       ...(trains?.cars.map((c, i) => ({ who: `train ${i}`, x: c.x, y: c.y, z: c.z, yaw: c.yaw, long: c.half, wide: 1.5, high: 3.6 })) ?? [])];
   }
 

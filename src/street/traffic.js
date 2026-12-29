@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { SHADOW } from '../engine/sight.js';
 import { wheel } from './car.js';
+import { roam } from './roam.js';
 import { phase, walkPhase } from './signals.js';
 
 const MOST = 24, REACH = 190, HIDDEN = 95, PER = 130;   // cars at once, metres they are kept, metres from which one may appear in sight, metres of lane for one of them
@@ -15,6 +16,7 @@ const CALM = 6;                                          // seconds between two 
 const SHORT = 9;                                         // metres of lane between two junctions where nobody can stand: one goes in when all junctions up to a longer one are free
 const HEARS = 55, CLAIMS = 2.6, BLIND = 10;              // metres a siren is heard ahead; seconds before a junction that such a car takes it; m/s at which it goes into one where others have the right
 const PULLS = [1.5, 1.2, 0.9, 0.6];                      // metres one goes to the right to let it by, as many as there is room for
+const LEAVES = 2.5, RAMS = 1.8;                          // seconds a siren stands in a queue until it leaves the lane, over the pavement or against the traffic; m/s with which it pushes the one it hunts
 const FEAR = 18;                                         // seconds that a fright lasts
 const RANK = { service: 0, living_street: 1, residential: 2, unclassified: 2, tertiary: 3, secondary: 4, primary: 5, round: 6 };
 const CELL = 16;
@@ -157,7 +159,8 @@ export class Traffic {
       for (const o of this.all) {
         if (!o.lane || o.chase || o.gives?.same) continue; const rx = o.x - e.x, rz = o.z - e.z, d = Math.hypot(rx, rz); if (d > HEARS) continue;
         const f = rx * fx + rz * fz, r = rz * fx - rx * fz, dot = Math.cos(o.yaw - e.yaw); if (f < -7) continue;
-        if (dot > 0.5 && (way.has(o.lane) || Math.abs(r) < 6)) o.gives = { same: true, on: on || !(o.turn ? o.turn.to : o.lane).left && !(o.turn ? o.turn.to : o.lane).over }; else if (dot < -0.5 && Math.abs(r) < 8 && d < 40) o.gives = { same: false };
+        if (dot > 0.5 && (way.has(o.lane) || Math.abs(r) < 6)) o.gives = { same: true, on: on || o.noside > this.time || !(o.turn ? o.turn.to : o.lane).left && !(o.turn ? o.turn.to : o.lane).over }; else if (dot < -0.5 && Math.abs(r) < 8 && d < 40) o.gives = { same: false };
+        if (o.gives?.on) o.rush = Math.max(o.rush, 0.6);
       }
     }
   }
@@ -188,14 +191,14 @@ export class Traffic {
       if (q.cross.some((k) => Math.abs(k.s - s) < 5) || (q.stop && s < q.stop[0] + 4 && s > q.stop[0] - 5 - (q.v * 0.7) ** 2 / (2 * BRAKE))) continue;   // with room to stop at a red light
       // temper: 0 for who drives with care, 1 for who is always in a hurry
       const some = this.cars.some(this.dice), temper = own?.temper ?? (own?.chase ? 1 : Math.max(0, Math.min(1, this.dice() + this.mood)));
-      Object.assign(c, some, { chase: null, rush: 0, fear: 0, from: null, gives: null, temper }, own, { lane: q, turn: null, before: null, s, next: this.choose(q, own), v: q.v * 0.7, eager: own?.eager ?? 0.84 + temper * 0.28, rolled: 0, steer: 0, stuck: 0, waits: 0, yields: new Set(), holds: new Set(), by: null, dare: 0, past: new Set(), y: undefined, more: [], way: 0, path: null, front: null, calm: 0 });
+      Object.assign(c, some, { chase: null, rush: 0, fear: 0, from: null, gives: null, temper }, own, { lane: q, turn: null, before: null, s, next: this.choose(q, own), v: q.v * 0.7, eager: own?.eager ?? 0.84 + temper * 0.28, rolled: 0, steer: 0, stuck: 0, waits: 0, yields: new Set(), holds: new Set(), by: null, dare: 0, past: new Set(), y: undefined, more: [], way: 0, path: null, front: null, calm: 0, free: null, noside: 0, presses: 0 });
       this.pose(c, 1);
       return true;
     }
     return false;
   }
 
-  gone(c) { for (const t of c.holds) t.held.delete(c); c.holds.clear(); c.lane = c.chase = c.path = c.front = null; }
+  gone(c) { for (const t of c.holds) t.held.delete(c); c.holds.clear(); c.lane = c.chase = c.path = c.front = c.free = null; }
 
   /** Do those who wait for each other stand in a ring, and is it for this one to go first? */
   ring(c) { let o = c.by, first = true; for (let n = 0; o && n < 12; n++) { if (o === c) return first; if (o.v > 0.3) return false; if (this.all.indexOf(o) < this.all.indexOf(c)) first = false; o = o.by; } return false; }
@@ -252,6 +255,7 @@ export class Traffic {
   pull(c, boxes) {
     const w = c.way, { L } = this.kinds[c.name].k;
     for (const off of c.gives.same ? PULLS : PULLS.slice(2)) { const slope = Math.max(5, 0.8 * Math.sqrt(SHARP * off)), path = Object.assign([[w + 0.5, 0], [w + 0.5 + slope, off], [w + 400, off]], { pull: true }); if (this.clear(c, path, boxes, slope + 1)) { c.path = path; return; } }
+    if (c.gives.same) c.noside = this.time + 4;   // no room: on, also past a red light
   }
 
   /** Onto the lane beside, when it goes better there and there is a gap. */
@@ -302,7 +306,7 @@ export class Traffic {
     for (const o of t.cross) for (const h of o.held) if (h !== c && !gives(h)) { this.block = h; return false; }
     // no stopping in the middle of it: there must be room behind it
     const brief = this.short(t.to); for (const o of this.all) if (o !== c && o.lane && !o.turn && o.lane === t.to && (brief || o.s < 7.5) && o.v < 2 && !gives(o)) { this.block = o; return false; }
-    if (!(c.fear > 0) && c.waits < 12 - 6 * c.temper) for (const o of this.all) {
+    if (!(c.fear > 0) && !(c.gives?.on && c.rush > 0) && c.waits < 12 - 6 * c.temper) for (const o of this.all) {
       if (o === c || !o.lane || o.turn || o.lane === from || !o.next || !t.cross.includes(o.next)) continue;
       const away = o.lane.line.l - o.s, red = o.lane.stop && this.light(o.lane) > 0; if (red || away > Math.max(9, o.v * 3)) continue;
       const mine = from.stop ? 9 : from.rank, his = o.lane.stop ? 9 : o.lane.rank;
@@ -317,8 +321,13 @@ export class Traffic {
 
   /** `others`: { x, z, yaw, v, long, wide }: the player, and what he left in the road; `people`: those of the crowd. */
   drive(c, dt, others, people) {
-    const now = c.turn || c.lane, k = this.kinds[c.name].k, half = k.L / 2, { chase } = c, afraid = c.fear > 0, hot = afraid ? 1 : c.temper, bold = chase ? 1.75 : afraid ? 1.4 : 1, keep = GAP * (chase ? 0.6 : 1.35 - 0.7 * hot); c.rush -= dt; c.fear = Math.max(0, c.fear - dt); if (afraid) c.rush = Math.max(c.rush, 0.5);
-    let go = (c.turn ? c.turn.v * bold : chase ? Math.min(25, Math.max(15, c.lane.v * 2)) : c.lane.v * (afraid ? 1.6 : c.gives?.on ? 1.35 : 1)) * c.eager, why = 0, by = null;
+    if (c.chase?.hunt) { this.freely(c, dt, others, people); if (c.free) c.free.hunted = true; return; }
+    if (c.free) { this.freely(c, dt, others, people); if (c.lane) this.leaves(c); return; }
+    // behind somebody slow it does not wait until all stand
+    c.held = c.chase && c.front?.who && c.front.d < 14 && c.v < 9 && !c.chase.halt && !c.chase.wants ? (c.held ?? 0) + dt : Math.max(0, (c.held ?? 0) - dt * 2);
+    if (this.wails(c) && (c.stuck > LEAVES || c.held > LEAVES) && !c.path) { this.freely(c, dt, others, people); return; }
+    const k = this.kinds[c.name].k, half = k.L / 2, { chase } = c, afraid = c.fear > 0, hot = afraid ? 1 : c.temper, bold = chase ? 1.9 : afraid ? 1.4 : 1, keep = GAP * (chase ? 0.6 : 1.35 - 0.7 * hot); c.rush -= dt; c.fear = Math.max(0, c.fear - dt); if (afraid) c.rush = Math.max(c.rush, 0.5);
+    let go = (c.turn ? c.turn.v * bold : chase ? Math.min(28, Math.max(20, c.lane.v * 2.4)) : c.lane.v * (afraid ? 1.6 : c.gives?.on ? 1.35 : 1)) * c.eager, why = 0, by = null;
     const limit = (v, w) => { if (v < go) { go = v; why = w; } };
     this.plan(c);
     c.calm -= dt; if (c.path) { if (c.way > c.path.at(-1)[0] + half) c.path = null; else if (c.path.pull) { if (!c.gives || c.gives.on) c.path = [[c.way, this.off(c.path, c.way)], [c.way + 9, 0]]; } else if (c.path.length > 2) limit(chase ? 13 : afraid ? 9 : 6, 0); }
@@ -326,7 +335,7 @@ export class Traffic {
     if (c.gives && !c.turn) { if (!c.gives.same) limit(5, 5); else if (!c.gives.on) limit(c.path?.pull && c.way > c.path[1][0] ? 0 : 4, 5); }
     if (!c.turn) {
       const left = c.lane.line.l - c.s, line = left - half - c.lane.hold;
-      if (c.next) limit(Math.sqrt((c.next.v * bold) ** 2 + 2 * BRAKE * 0.7 * Math.max(0, left - 1)), 0);
+      if (c.next) limit(Math.sqrt((c.next.v * bold) ** 2 + 2 * BRAKE * (chase ? 1.8 : 0.7) * Math.max(0, left - 1)), 0);
       // who stands at a red light keeps no junction
       const red = c.lane.stop && c.lane.stop[0] - c.s - half > -1.2 && this.light(c.lane) > 0 && !chase && !(c.rush > 0); if (red && c.next?.held.delete(c)) c.holds.delete(c.next);
       if (c.next && !chase && !red && left < 26 && left - half > -1 && !this.enter(c, c.next, line, c.more)) { limit(this.within(line - 0.3), 2); if (why === 2) by = this.block; }
@@ -379,17 +388,86 @@ export class Traffic {
     if (chase) for (let o = by, n = 0; o && o !== c && n < 12; o = o.by, n++) if (!o.chase) o.rush = 2;   // who hears the siren behind him gets out of the way, also past a red light: the whole queue
     const hard = why === 4 || why === 3 || chase ? 7 : 4.5; c.why = why; c.by = by; c.dare -= dt;
     if (c.stuck > 8 && c.by && this.ring(c)) { if (c.dare <= 0) c.past.clear(); c.past.add(c.by); c.dare = 5; }
-    c.v = Math.max(0, go > c.v ? Math.min(go, c.v + (chase ? 2.2 : afraid ? 1.7 : 0.8 + 0.4 * hot) * PULL * (1 - c.v / 26) * dt) : Math.max(go, c.v - hard * dt));
+    c.v = Math.max(0, go > c.v ? Math.min(go, c.v + (chase ? 2.8 : afraid ? 1.7 : 0.8 + 0.4 * hot) * PULL * (1 - c.v / 26) * dt) : Math.max(go, c.v - hard * dt));
     c.waits = c.v < 0.4 && why === 2 ? c.waits + dt : c.v > 2 ? 0 : c.waits; c.stuck = c.v < 0.2 && why !== 1 && !this.queued(c) ? c.stuck + dt : 0;
     c.s += c.v * dt; c.way += c.v * dt; c.rolled += c.v * dt;
-    const on = c.turn || c.lane;   // another one after a change of lane
-    if (c.s > on.line.l) {
-      c.s -= on.line.l; c.before = on;
-      if (c.turn) { c.lane = c.turn.to; c.turn = null; c.next = c.more[0]?.from === c.lane ? c.more.shift() : this.choose(c.lane, c); c.halted = false; } else if (c.next) { c.turn = c.next; c.turn.held.add(c); c.holds.add(c.turn); c.next = null; } else { this.gone(c); return; }
-    }
-    // a junction is free again when the rear has left it
-    if (c.holds.size) for (const t of c.holds) if (t !== c.turn && t !== c.next && !c.more.includes(t) && (t.to !== c.lane || c.turn || c.s > half + 1.5)) { t.held.delete(c); c.holds.delete(t); }
+    const long = (c.turn || c.lane).line.l; if (c.s > long && !this.on(c, long)) return;   // another lane perhaps than at the beginning
+    this.leaves(c);
     this.pose(c, Math.min(1, dt * 12));
+  }
+
+  /** The lane that lies nearest, one that runs as the car does if there is any: { lane, s, off, d }. */
+  under(c, most = 25) {
+    let best = null, least = most; for (const q of this.near) { if (!q.p.some(([a, b]) => Math.abs(a - c.x) < q.line.l + 20 && Math.abs(b - c.z) < q.line.l + 20)) continue; const n = q.line.beside(c.x, c.z), a = q.line.at(n.s, {}), b = q.line.at(Math.min(q.line.l, n.s + 1), {}), o = b.x === a.x && b.z === a.z ? q.line.at(Math.max(0, n.s - 1), {}) : null, dx = o ? a.x - o.x : b.x - a.x, dz = o ? a.z - o.z : b.z - a.z, l = Math.hypot(dx, dz) || 1, d = Math.hypot(a.x - c.x, a.z - c.z), same = -(dx * Math.sin(c.yaw) + dz * Math.cos(c.yaw)) / l, cost = d + (same < 0.3 ? 9 : 0); if (cost < least) { least = cost; best = { lane: q, ...n, d, same }; } }
+    return best;
+  }
+
+  /** Metres from a place to the middle of the nearest lane or turn. */
+  road(x, z) {
+    if (this.paved !== this.near) { this.paved = this.near; this.stones = new Map(); for (const q of this.near) for (const { line } of [q, ...q.turns]) for (let d = 0; d <= line.l; d += 2) { const p = line.at(d, {}), k = Math.floor(p.x / 6) * 65536 + Math.floor(p.z / 6); if (!this.stones.has(k)) this.stones.set(k, []); this.stones.get(k).push(p); } }
+    let best = 8; const i = Math.floor(x / 6), j = Math.floor(z / 6); for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) for (const p of this.stones.get((i + a) * 65536 + j + b) ?? []) best = Math.min(best, Math.hypot(p.x - x, p.z - z)); return best;
+  }
+
+  /** How far every junction is from a place by road, whichever way the street runs: Map node -> metres. Against the traffic counts for more. */
+  anyway(x, z, most = 900) {
+    if (!this.ends) { this.ends = new Map(); for (const q of this.lanes) for (const [n, o, k] of [[q.b, q.a, 1], [q.a, q.b, 1.35]]) { if (!this.ends.has(n)) this.ends.set(n, []); this.ends.get(n).push([o, q.line.l * k + 6]); } }
+    let lane = null, s = 0, best = 60; for (const q of this.near) { const n = q.line.beside(x, z), a = q.line.at(n.s, {}), d = Math.hypot(a.x - x, a.z - z); if (d < best) { best = d; lane = q; s = n.s; } } if (!lane) return null;
+    const far = new Map([[lane.a, s], [lane.b, lane.line.l - s]]), open = [lane.a, lane.b], done = new Set();
+    while (open.length) { let i = 0; for (let j = 1; j < open.length; j++) if (far.get(open[j]) < far.get(open[i])) i = j; const [n] = open.splice(i, 1), d = far.get(n); if (done.has(n) || d > most) continue; done.add(n); for (const [o, l] of this.ends.get(n) ?? []) if (d + l < (far.get(o) ?? Infinity)) { far.set(o, d + l); open.push(o); } }
+    return { far, lane, s };
+  }
+
+  /** The point some metres on along the shortest way by road to where `way` (of `anyway`) leads. */
+  ways(c, way, lead) {
+    const u = this.under(c, 40); if (!u) return null; let { lane, s } = u, left = lead;
+    if (lane === way.lane || (lane.a === way.lane.b && lane.b === way.lane.a)) return null;
+    const cost = (n) => way.far.get(n) ?? 1e6; let on = cost(lane.b) + lane.line.l - s <= cost(lane.a) + s;
+    for (let n = 0; n < 8; n++) {
+      const room = on ? lane.line.l - s : s; if (left <= room) return lane.line.at(on ? s + left : s - left, {}); left -= room; const node = on ? lane.b : lane.a; let best = null, least = cost(node) + 1;
+      for (const q of this.near) for (const [m, o, ahead] of [[q.a, q.b, true], [q.b, q.a, false]]) if (m === node && q !== lane) { const d = cost(o) + q.line.l * (ahead ? 1 : 1.35); if (cost(o) < cost(node) && d < least + 30 && (!best || d < best.d)) best = { q, ahead, d }; }
+      if (!best) return lane.line.at(on ? lane.line.l : 0, {}); lane = best.q; on = best.ahead; s = on ? 0 : lane.line.l;
+    }
+    return lane.line.at(s, {});
+  }
+
+  /** Drives without lanes: after somebody (`chase.hunt`: { x, z, yaw, v, long, wide, ram, cut }), or out of a queue, along its way but beside the lane. */
+  freely(c, dt, others, people) {
+    const { chase } = c, k = this.kinds[c.name].k, size = { L: k.L, W: k.W, base: k.axles[1] - k.axles[0] }, hunt = chase.hunt, boxes = [], fx = -Math.sin(c.yaw), fz = -Math.cos(c.yaw);
+    if (!c.free) { c.free = { look: 0, time: 0 }; c.path = c.front = null; } c.free.time += dt; c.why = 7; c.by = null; c.yields.clear();
+    for (const o of this.all) if (o !== c && o.lane && Math.hypot(o.x - c.x, o.z - c.z) < 32) boxes.push([o.x, o.z, o.yaw, o.v, this.kinds[o.name].k.L / 2, this.kinds[o.name].k.W / 2, 0]);
+    others.forEach((o, i) => { if (!(hunt && !i) && o.long > 0 && Math.hypot(o.x - c.x, o.z - c.z) < 32) boxes.push([o.x, o.z, o.yaw, o.v, o.long, o.wide, 0]); }); for (const o of people) if (Math.abs(o.x - c.x) < 24 && Math.abs(o.z - c.z) < 24) boxes.push([o.x, o.z, o.yaw, o.v, 0.25, 0.25, 1]);
+    let to;
+    if (chase.halt) to = { x: c.x + fx * 4, z: c.z + fz * 4, v: 0 };
+    else if (hunt) {
+      const hx = -Math.sin(hunt.yaw), hz = -Math.cos(hunt.yaw), d = Math.hypot(hunt.x - c.x, hunt.z - c.z), lead = Math.min(1.1, d / 25), behind = hunt.ram ? 0 : -(hunt.long + k.L / 2 + 2.5), ahead = hunt.cut && d < 30 ? 7 + hunt.v * 0.5 : behind;
+      to = { x: hunt.x + hx * (hunt.v * lead + ahead), z: hunt.z + hz * (hunt.v * lead + ahead), v: Math.min(31, Math.max(9, Math.abs(hunt.v) + (d > 25 ? 9 : 5))) }; if (!hunt.ram && !hunt.cut) Object.assign(to, { keep: 1, along: hunt.v });
+      // where houses stand between them: by road, also against the traffic
+      if (d > 18 && this.cars.blocks?.free(c.x, c.z, hunt.x, hunt.z, (c.y ?? 0) + 1.6) < 0.97) { if ((c.free.route = (c.free.route ?? 0) - dt) < 0) { c.free.route = 0.6; c.free.way = this.anyway(hunt.x, hunt.z); } const p = c.free.way && this.ways(c, c.free.way, 14 + Math.abs(c.v) * 0.8); if (p) to = { ...p, v: 25 }; }
+    } else { const p = this.ahead(c, 13 + Math.max(0, c.v) * 0.7, {}); to = { x: p.x, z: p.z, v: 14 }; }
+    const stood = c.v; roam(c, size, to, { blocks: this.cars.blocks, ground: this.ground, road: (x, z) => this.road(x, z) }, boxes, dt);
+    // it pushes the one it hunts, but does not go into him
+    if (hunt) { const rx = hunt.x - c.x, rz = hunt.z - c.z, f = rx * fx + rz * fz, a = Math.abs(rx * fz - rz * fx), t = Math.abs(Math.cos(hunt.yaw - c.yaw)), n = Math.abs(Math.sin(hunt.yaw - c.yaw)), room = f - k.L / 2 - hunt.long * t - hunt.wide * n; if (f > 0 && a < k.W / 2 + hunt.wide * t + hunt.long * n - 0.1 && room < 0.05) { const his = hunt.v * (-Math.sin(hunt.yaw) * fx - Math.cos(hunt.yaw) * fz); c.v = Math.min(c.v, Math.max(0, his) + (hunt.ram ? RAMS : 0)); if (room < -0.15) { c.x += fx * room; c.z += fz * room; } } }
+    this.cars.stand(c); c.stuck = Math.abs(c.v) < 0.2 && !chase.halt ? c.stuck + dt : 0;
+    // where that is on the lanes, for all others and for the way back
+    if (hunt) { if ((c.free.find = (c.free.find ?? 0) - dt) < 0) { c.free.find = 0.4; const u = this.under(c); if (u) { for (const t of c.holds) t.held.delete(c); c.holds.clear(); if (c.lane !== u.lane || c.turn) { c.turn = null; c.lane = u.lane; c.more = []; c.before = null; c.next = this.choose(u.lane, c); } c.s = u.s; } } return; }
+    if (c.free.hunted) { c.free.hunted = false; const u = this.under(c); if (u) { c.turn = null; c.lane = u.lane; c.s = u.s; c.more = []; c.before = null; c.next = this.choose(u.lane, c); } }
+    this.plan(c); const line = (c.turn || c.lane).line, n = line.beside(c.x, c.z); if (n.s > c.s - 6) c.s = Math.min(line.l + 0.01, n.s >= line.l - 0.6 ? line.l + 0.01 : n.s); if (c.s > line.l) this.on(c, line.l);
+    const q = (c.turn || c.lane).line, m = q.beside(c.x, c.z), a = q.at(Math.max(0, m.s - 0.5), {}), b = q.at(Math.min(q.l, m.s + 0.5), {}), l = Math.hypot(b.x - a.x, b.z - a.z) || 1, same = ((b.x - a.x) * fx + (b.z - a.z) * fz) / l;
+    // back onto the lane, when nothing stands before it there
+    if (c.free.time > 1.2 && c.v > 1 && same > 0.93 && Math.abs(m.off) < 1.6 && m.s > 0.5 && m.s < q.l - 0.5) {
+      const p = {}; let free = true; for (let d = k.L / 2 + 1; d < 16 && free; d += 2) { this.ahead(c, d, p); free = !boxes.some(([x, z, , v, long, , soft]) => !soft && v < 2 && Math.hypot(x - p.x, z - p.z) < long + 0.6); }
+      if (free) { c.s = m.s; c.path = [[c.way, m.off], [c.way + 9, 0]]; c.free = null; c.stuck = c.held = 0; }
+    }
+  }
+
+  /** A junction is free again when the rear has left it. */
+  leaves(c) { if (c.holds.size) for (const t of c.holds) if (t !== c.turn && t !== c.next && !c.more.includes(t) && (t.to !== c.lane || c.turn || c.s > this.kinds[c.name].k.L / 2 + 1.5)) { t.held.delete(c); c.holds.delete(t); } }
+
+  /** Over the end of a lane or a turn onto what comes next; false when there is nothing. */
+  on(c, l) {
+    c.s -= l; c.before = c.turn || c.lane;
+    if (c.turn) { c.lane = c.turn.to; c.turn = null; c.next = c.more[0]?.from === c.lane ? c.more.shift() : this.choose(c.lane, c); c.halted = false; } else if (c.next) { c.turn = c.next; c.turn.held.add(c); c.holds.add(c.turn); c.next = null; } else { this.gone(c); return false; }
+    return true;
   }
 
   /** Moves the point `p` {x, z} out of the cars; returns the push direction, or null. */

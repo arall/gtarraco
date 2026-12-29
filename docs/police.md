@@ -78,6 +78,6 @@ node scripts/checks/play_systems_check.mjs OUTDIR    # struck, chased, caught, f
 `cars.html?cars=mossos_ateca,arro_sprinter`, `cars.html?cars=none&heli=0` and `people.html?police=gut,mossos,arro,gei` show them alone; `playground/paths.html` how they find their way.
 
 ## Open
-- The police do not ram, and nobody shoots. Their station (Carrer de l'Arquebisbe Josep Pont i Gol) lies some 300 m beyond the edge of the map, so one comes out of that of the Policia Nacional.
+- Who flees on wheels is hunted off the lanes (`HUNTS`, `hunt` in `police.js`): from two stars on the nearest car pushes from behind and the next one tries to get before him. A push does not count against who is pushed. Nobody shoots. Their station (Carrer de l'Arquebisbe Josep Pont i Gol) lies some 300 m beyond the edge of the map, so one comes out of that of the Policia Nacional.
 - The siren of the Guàrdia Urbana is made from the tones of the maker of their light bars; somebody who knows the real one found it the same by ear (December 2026). When it wails and when it yelps is guessed. There is no recording of it with a free licence.
 - The closed street was tried by placing it, not yet in a chase by car. The sound of the helicopter was not yet judged by ear.

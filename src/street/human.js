@@ -61,12 +61,12 @@ export class Human {
     const { bones: b } = this, rhythm = this.look.rhythm ?? 0.5, old = this.look.old ?? 0; this.time += dt; this.pace += (Math.abs(v) - this.pace) * (1 - Math.exp(-12 * dt));
     const [up, low, sole] = this.leg, size = (up + low + sole) / 0.9, p = this.pace / size, run = soft(1.85, 3.45, p), go = soft(0, 0.85, p), step = (Math.min(0.69, 0.34 + 0.235 * p) * (0.96 + 0.08 * rhythm - 0.09 * old) + 0.46 * run) * size;
     this.phase += Math.PI * dt * this.pace / step; const cycle = this.phase / (2 * Math.PI), swing = go * Math.cos(this.phase), sway = go * Math.sin(this.phase), t = this.time, rest = (1 - go) * Math.sin(0.85 * t);
-    // The hips are as high as the straighter of the legs that bear allows.
+    // The hips are as high as the straighter of the legs that bear allows; from `run` 0.42 on both may be in the air, then both count.
     const legs = ['l', 'r'].map((e, i) => {
       const u = (((cycle + i * 0.5) % 1) + 1) % 1, bears = 0.6 - 0.24 * run, a = Math.max(0, (u - bears) / (1 - bears)), span = step * go * bears * 1.7, z = u < bears ? span * (0.5 - u / bears) : span * (-0.5 + soft(0, 1, a));
       const roll = go * (u < bears ? -0.24 * soft(0.12, 0, u) + 0.5 * soft(bears - 0.2, bears, u) : 0.5 * (1 - soft(0, 0.55, a)) - 0.24 * soft(0.6, 1, a)); return { e, z, roll, bears: u < bears, lift: Math.max(0, roll) * 0.14 * size + go * Math.sin(Math.PI * a) ** 1.5 * (0.055 + 0.2 * run) * size };
     });
-    const L = (up + low) * (0.9985 - 0.03 * run), hip = Math.min(...legs.filter((q) => q.bears || run > 0.5).map((q) => Math.sqrt(L * L - q.z * q.z) + q.lift)) * (1 - 0.5 * go * (1 - run)) + L * 0.5 * go * (1 - run) - 0.006 * go; this.hip = (this.hip ?? hip) + (hip - (this.hip ?? hip)) * Math.min(1, dt * 30);
+    const L = (up + low) * (0.9985 - 0.03 * run), hip = Math.min(...legs.filter((q) => q.bears || run > 0.4).map((q) => Math.sqrt(L * L - q.z * q.z) + q.lift)) * (1 - 0.5 * go * (1 - run)) + L * 0.5 * go * (1 - run) - 0.006 * go; this.hip = (this.hip ?? hip) + (hip - (this.hip ?? hip)) * Math.min(1, dt * 30);
     b.pelvis.position.set(this.rest.x + 0.02 * sway + 0.012 * rest, sole + this.hip + this.drop, this.rest.z); b.pelvis.rotation.set(0.02 * go + 0.1 * run, -0.075 * swing, 0.035 * sway);
     for (const { e, z, roll, lift } of legs) {
       const side = e === 'l' ? 1 : -1, y = this.hip - lift;

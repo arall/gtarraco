@@ -43,7 +43,7 @@ DYING = dict(
     rShoulder=[-.565, 1.95, .08], rElbow=[-.64, 1.56, .02], rWrist=[-.64, 1.23, .09], rTip=[-.64, 1.0, .14], rPalm=[.9, 0, -.3],
     lHip=[-.23, 1.38, .2], lKnee=[-.315, .84, .37], lAnkle=[-.27, .32, .3], lToe=[-.2, .18, .42], rHip=[-.455, 1.36, .19], rKnee=[-.46, .86, .27], rAnkle=[-.24, .27, .36], rToe=[-.2, .12, .54])
 SITTING = dict(
-    pelvis=[.12, .48, .12], waist=[.1, .67, .17], chest=[.08, .88, .24], neck=[.05, 1.1, .28], head=[.05, 1.31, .35], look=[.6, -.16, .8], crown=[-.6, 1, .15],
+    pelvis=[.12, .48, .12], waist=[.1, .67, .17], chest=[.08, .88, .24], neck=[.05, 1.1, .28], head=[.035, 1.3, .365], look=[.5, -.42, .8], crown=[-.62, 1, .42],
     lShoulder=[.29, 1.03, .22], lElbow=[.45, .79, .26], lWrist=[.52, 1.14, .19], lTip=[.33, 1.12, .3], lPalm=[-.1, -1, .1],
     rShoulder=[-.13, .97, .33], rElbow=[-.14, .62, .36], rWrist=[.12, .44, .48], rTip=[.2, .25, .55], rPalm=[.2, -.4, -.9],
     lHip=[.25, .45, .15], lKnee=[.57, .74, .21], lAnkle=[.27, .3, .4], lToe=[.42, .18, .52], rHip=[0, .43, .17], rKnee=[-.13, .29, .36], rAnkle=[.03, .14, .36], rToe=[-.03, .1, .47])
@@ -479,27 +479,29 @@ def face(c, man):
     if man:
         c.stroke([c.front(.25, 6.95), c.front(.36, 6.75), c.front(.38, 6.6)], .09, -.015), c.push((.48, 7.15, 1.3), (.22, .15, .25), (.03, 0, .04))
 
-def man(c):
+def man(c, dying=False):
+    """The dying one hangs: a flatter breast, the arch of the ribs over a full belly, the muscles of it slack."""
+    breast, fields, belly, waist = (.07, .06, .3, .02) if dying else (.13, .14, .19, .12)
     trunk = c.of('hips', 'belly', 'chest')
     # the breast of the base mesh goes, a broad chest over narrow hips comes
     x, y, z = c.p.T
     flat = 1.2 - .3 * (x / 1.35) ** 2 - .05 * (y - 4) ** 2 - .12 * ease(y, 4.6, 5.6)
     k = ease(y, 2.9, 3.5) * (1 - ease(y, 4.9, 5.5)) * ease(z, .35, .8) * (1 - ease(np.abs(x), 1.25, 1.6)) * trunk
     c.p[:, 2] += k * (np.minimum(flat, z + .1) - z)
-    c.p[:, 0] *= 1 + trunk * (.14 + .1 * ease(y, 2.2, 4.3) - .12 * (1 - ease(y, .8, 2.4)))
+    c.p[:, 0] *= 1 + trunk * (.14 + .1 * ease(y, 2.2, 4.3) - waist * (1 - ease(y, .8, 2.4)))
     c.p[:, 2] -= trunk * .2 * (1 - ease(y, -.2, 1.2)) * (z < -.3) * (z + .3)
     c.p = c.p + (smooth(c.p, c.edges, 30) - c.p) * (k * .9)[:, None]
     c.thicken(), c.feel()
     F, L = c.front, c.limb
-    c.plate([(.05, 3.72), (.05, 4.95), (.75, 5.3), (1.5, 5.1), (1.75, 4.7), (1.42, 4.1), (1.0, 3.72), (.5, 3.6)], .13, .26)
+    c.plate([(.05, 3.72), (.05, 4.95), (.75, 5.3), (1.5, 5.1), (1.75, 4.7), (1.42, 4.1), (1.0, 3.72), (.5, 3.6)], breast, .4 if dying else .26)
     c.feel()
-    c.stroke([F(.0, 3.6), F(.5, 3.5), F(1.0, 3.62), F(1.4, 3.98)], .17, -.08), c.stroke([F(0, 5.0), F(0, 4.4), F(0, 3.75)], .13, -.035, both=False)
+    c.stroke([F(.0, 3.6), F(.5, 3.5), F(1.0, 3.62), F(1.4, 3.98)], .17, -.6 * breast), c.stroke([F(0, 5.0), F(0, 4.4), F(0, 3.75)], .13, -.035, both=False)
     c.stroke([F(.78, 3.98)], .06, .035)
     # the arch of the ribs, the straight muscle in its fields, the flanks that lie over the hip
     c.stroke([F(.1, 3.42), F(.5, 3.2), F(.85, 2.75), F(1.0, 2.25)], .19, .11), c.stroke([F(.12, 3.22), F(.45, 2.98), F(.72, 2.55), F(.78, 2.2)], .13, -.075)
     for y1, y0, w in ((3.3, 2.92, .42), (2.82, 2.36, .52), (2.26, 1.72, .54)):
-        c.plate([(.05, y0), (.05, y1), (w, y1 - .08), (w + .04, y0 + .04)], .14, .2)
-    c.plate([(0, -.1), (0, 1.62), (.55, 1.62), (.85, 1.3), (.8, .8), (.45, .15)], .19, .4)
+        c.plate([(.05, y0), (.05, y1), (w, y1 - .08), (w + .04, y0 + .04)], fields, .2)
+    c.plate([(0, -.1), (0, 1.62), (.55, 1.62), (.85, 1.3), (.8, .8), (.45, .15)], belly, .5 if dying else .4)
     c.stroke([F(0, 3.4), F(0, 2.4), F(0, 1.9)], .1, -.045, both=False), c.stroke([F(.62, 2.8), F(.68, 2.1), F(.75, 1.6)], .15, -.08)
     c.plate([(.78, 1.35), (.8, 2.3), (1.2, 2.75), (1.9, 2.4), (1.9, 1.35), (1.3, 1.08)], .17, .3)
     c.feel()
@@ -663,17 +665,17 @@ def cloth():
     out.append(sheet([[c + (V(*q) - c) * V(.45, .1, .5) for q in top], [V(*q) - V(0, .05, 0) for q in top], mid, low], 14, .036, .05, flip=True, seed=.7))
     out.append(rope(lines([[.345, 2.0, -.18], [.345, 1.5, -.18], [.35, .66, -.16]], 12), [.05, .08] + [.1] * 10))
     # swags from her breast to the elbow
-    for i in range(8):
-        out.append(swag([-.02 + i * .014, 2.26 - i * .05, -.13 + .004 * i], [.36, 2.16 - i * .024, -.1], .03 + i * .012, (0, 0, .055), .05 + .005 * (i % 2)))
+    for i, (y0, y1, deep, r) in enumerate(((2.26, 2.16, .02, .045), (2.2, 2.14, .06, .062), (2.11, 2.11, .055, .04), (2.06, 2.07, .1, .068), (1.95, 2.03, .09, .044), (1.91, 2.0, .13, .058))):   # no two alike, or they look like ribs
+        out.append(swag([-.02 + i * .018, y0, -.13 + .005 * i], [.36, y1, -.1], deep, (0, 0, .05 + .012 * (i % 3)), r))
     out.append(sheet([[[-.06, 2.24, -.17], [.15, 2.15, -.16], [.36, 2.12, -.17]], [[.02, 1.98, -.18], [.18, 1.9, -.17], [.36, 1.95, -.18]]], 1, .0, .07, flip=True, nv=30, nu=40))
     # its end in loops about his wrist
-    for i in range(7):
-        out.append(swag([.4 + i * .004, 2.0 - i * .024, .01], [.55 - i * .008, 1.86 - i * .018, -.09], .04 + i * .022, (0, 0, .03), .03 + .004 * (i % 2)))
+    for i, (y0, y1, deep, r) in enumerate(((2.0, 1.87, .03, .036), (1.965, 1.85, .085, .028), (1.94, 1.83, .12, .042), (1.9, 1.8, .19, .03), (1.87, 1.765, .235, .044))):
+        out.append(swag([.4 + i * .006, y0, .01], [.55 - i * .011, y1, -.09], deep, (0, 0, .03 + .008 * (i % 2)), r))
     out.append(ball([.46, 1.84, -.08], [.07, .15, .05]))
     # from his side to the rock, and behind him between her legs
     out.append(sheet([[[-.36, 1.66, -.15], [-.5, 1.56, -.13], [-.585, 1.42, -.02], [-.56, 1.33, .12], [-.46, 1.33, .1]], [[-.38, 1.1, -.2], [-.53, 1.1, -.17], [-.62, 1.05, -.03], [-.58, 1.0, .13], [-.47, 1.0, .12]], [[-.4, .6, -.28], [-.6, .6, -.22], [-.68, .56, -.02], [-.62, .42, .2], [-.46, .42, .2]]], 9, .034, .1, seed=2.1))
-    for i in range(6):
-        out.append(swag([-.5, 1.4 - i * .05, -.17], [-.6, 1.27 - i * .045, .13], .05 + i * .02, (-.035, 0, 0), .034))
+    for i, (y0, y1, deep, r) in enumerate(((1.4, 1.27, .05, .04), (1.33, 1.22, .08, .03), (1.26, 1.13, .14, .046), (1.17, 1.06, .15, .032))):
+        out.append(swag([-.5, y0, -.17], [-.6, y1, .13], deep, (-.035 - .008 * (i % 2), 0, 0), r))
     out.append(sheet([[[-.45, 1.62, -.06], [-.25, 1.62, -.03], [-.02, 1.5, -.07]], [[-.47, 1.2, -.13], [-.2, 1.2, -.12], [.06, 1.2, -.13]], [[-.5, .6, -.12], [-.2, .6, -.1], [.16, .6, -.12]]], 10, .035, .1, flip=True, seed=4.4))
     return out
 
@@ -739,7 +741,7 @@ def build():
     parts = []
     for name, fig in FIGURES.items():
         c = Clay(base, fig['sex'])
-        (man if fig['sex'] == 'man' else woman)(c)
+        man(c, name == 'dying') if fig['sex'] == 'man' else woman(c)
         c.p += (smooth(c.p, c.edges, 5) - c.p) * (1 - np.clip(c.of('head', 'Hand', 'F', 'Foot'), 0, 1))[:, None]
         c.feel(), face(c, fig['sex'] == 'man'), c.feel()
         locks = hair(c, name)

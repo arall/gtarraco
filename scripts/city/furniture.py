@@ -101,6 +101,11 @@ for p, w in lines:
             walked += 26
         walked -= l
 
+# Ixart by UGT: estimated from two panoramas, 45 cm inside the pavement.
+for piece in out:
+    if piece[:3] == ['lamp', -294.46, -64.87]:
+        piece[1:3] = [-297.61, -61.76]
+
 # Terraces: tables before bars that stand on a pavement or square wide enough.
 taken = []
 for x, z, sure in terraces:

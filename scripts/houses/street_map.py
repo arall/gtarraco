@@ -16,7 +16,7 @@ import math
 import os
 
 STEP, SIDE, TWIN, CELL = 2.0, 25.0, 16.0, 25.0
-PAVINGS = [f'ground/{n}' for n in json.load(open('src/city/pavings.json'))] + ['balco', 'ferrers', 'prim']
+PAVINGS = [f'ground/{n}' for n in json.load(open('src/city/pavings.json'))] + ['balco', 'palmeres', 'ferrers', 'prim']
 # Buildings with a model of their own instead of a description. Keep in step with `skip` in src/landmarks/*.js.
 LANDMARKS = {
     'r20270010', 'c3836911CF5533F', 'c3833903CF5533D',   # the cathedral, and houses kept as models (`leave` in plan_fixes.json)

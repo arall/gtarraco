@@ -27,7 +27,10 @@ free = reach.difference(unary_union([houses(), yards]))
 free = max(polygons(free), key=lambda p: p.area)
 outline = max(polygons(free.buffer(.7, join_style='mitre').intersection(reach).difference(yards.buffer(-.02)).buffer(0)), key=lambda p: p.area)
 plan = Plan(outline)
-ends = [AXIS.end(-334.5, -46, 0, 1, 7), AXIS.end(-211, -46, 0, 1, 14), AXIS.end(-67, -46, 0, 1, 20), AXIS.end(-215, 19, 0, -1, 22), AXIS.end(-67, 24, 0, -1, 20)]
+# Ixart reads this outline; only clear the strip across its mouth here.
+ixart = rect(-76.4, -46.5, -59.2, -45.9)
+ends = [AXIS.end(-334.5, -46, 0, 1, 7), AXIS.end(-211, -46, 0, 1, 14),
+        AXIS.end(-215, 19, 0, -1, 22), AXIS.end(-67, 24, 0, -1, 20)]
 
 side = unary_union([
     poly([(S0 - 2, -29.7)] + smooth([(-346.5, -29.7), (-343, -30.3), (-340.8, -31.9), (-339.6, -33.6), (-339, -36), (-339, -38)]) + [(-339, -50), (S0 - 2, -50)]),
@@ -199,5 +202,5 @@ trees += [tree('tipuana', s, t, 10.6 + 1.6 * near(s, t), 3.8, 6 + 1.2 * near(t, 
 
 plan.edges(side, road, 'granite', PAVE, .27)
 plan.edges(prom, road, 'lime', WALK, .28)
-plan.write('public/city/ground/rambla_west.json', AXIS, ends, beside=[rect(S1 - .1, -42, S1 + 2, 11.5), yards], dips=dips, pits=[[round(float(v), 3) for v in AXIS.at(*p)] for p in pits], trees=trees, rows=[-350, -13, -31, 6],
+plan.write('public/city/ground/rambla_west.json', AXIS, ends, beside=[rect(S1 - .1, -42, S1 + 2, 11.5), yards, ixart], dips=dips, pits=[[round(float(v), 3) for v in AXIS.at(*p)] for p in pits], trees=trees, rows=[-350, -13, -31, 6],
            slopes=[[*[round(float(v), 4) for v in (*AXIS.at(0, -22.35), *AXIS.n)], 3.95, .15], [*[round(float(v), 4) for v in (*AXIS.at(0, -2.42), *-AXIS.n)], 4.6, .15]])

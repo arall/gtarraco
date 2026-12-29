@@ -203,6 +203,9 @@ for g, members in enumerate(groups.values()):
             what['stop'][1:3] = [g, axis]
 roads['groups'] = len(groups)
 for p in posts.values():
+    # Gasòmetre at Lleida: estimated BBVA post position 0.44 m inside the surveyed kerb.
+    if p['p'] == [-571.30, 206.37]:
+        p['p'] = [-570.98, 205.69]
     del p['way'], p['rank']
     for a in p['arms']:
         del a['way']

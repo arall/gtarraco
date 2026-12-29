@@ -82,6 +82,38 @@ for n in ends:   # the corners
             linked.add(k)
             edges.append([n, int(m), 0.3, 0.5])
 edges = [e for e in edges if e[0] != e[1]]
+
+# Closed gate in src/yards/palma_gate.js. Keep the approaches on both sides.
+palma_crossing = {(89.8, -78.9), (92.1, -77.6)}
+edges = [e for e in edges if {tuple(out[e[0]]), tuple(out[e[1]])} != palma_crossing]
+
+# Lleida: split the OSM centreline after corner linking so no shortcut crosses
+# the market ramp (s=-1..16, t=3.15..7.25 in src/landmarks/market_ramp.js).
+def lleida(s, t):
+    length = math.hypot(16.24, 10.38)
+    return node(-496.31 + (16.24*s + 10.38*t)/length,
+                144.84 + (16.24*t - 10.38*s)/length, ('lleida', s, t))
+
+soler, crossing = index.get('822206853'), index.get('822206871')
+for i, (a, b, busy, half) in enumerate(edges):
+    if {a, b} == {soler, crossing}:
+        fork = lleida(24, 4.1)
+        edges[i] = [soler, fork, busy, half]
+        for t in (1.6, 8.8):
+            path = [fork, lleida(18, t), lleida(-3, t), crossing]
+            for u, v in zip(path, path[1:]):
+                edges.append([u, v, busy / 2, 0.5])
+        break
+
+# The diagonal pavement also clips the mouth. Join both side paths before it.
+corners = [index.get(('68286811', -1, i)) for i in (1, 2)]
+for i, (a, b, busy, half) in enumerate(edges):
+    if [a, b] == corners and ('lleida', -3, 1.6) in index:
+        left, right = lleida(-3, 1.6), lleida(-3, 8.8)
+        edges[i] = [a, right, busy, half]
+        edges.extend([[left, a, busy, half], [right, b, busy, half]])
+        break
+
 json.dump({'nodes': out, 'edges': edges}, open('public/people/walks.json', 'w'), separators=(',', ':'))
 total = lambda f: sum(math.dist(out[e[0]], out[e[1]]) for e in edges if f(e)) / 1000
 print(f'{len(out)} places, {len(edges)} stretches, {total(lambda e: True):.0f} km; for walkers only {total(lambda e: e[2] in (4, 2.5, 1.5, 1.2) and e[3] != 0.6):.0f} km')

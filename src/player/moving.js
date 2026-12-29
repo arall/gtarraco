@@ -58,8 +58,8 @@ export function setupMoving(my) {
   /** Springs, tyres and knocks: src/street/driving.js. It comes when the player first walks near a car; the car stands still until it is there. */
   let drivingAsked = null;
   function askDriving() {
-    drivingAsked ??= Promise.all([import('../street/jolt.js'), import('../street/knocks.js')]).then(async ([{ loadDriving }, { Knocks }]) => {
-      my.knocks = new Knocks({ ground, blocks, cars, traffic, trains, under, changed: () => shade.soon(), heard: (...q) => my.sound.knock(...q), struck: (c, speed) => { if (c === my.car) { my.play.hurt((speed - 6) * 0.03); my.play.crash(speed); } }, fell: () => my.play.wrong('thing'), rammed: (c) => my.play.rammed(c) }); scene.add(my.knocks.smoke.points); my.driving = await loadDriving(my.knocks);
+    drivingAsked ??= Promise.all([import('../street/jolt.js'), import('../street/knocks.js'), import('../street/ragdoll.js')]).then(async ([{ loadDriving }, { Knocks }, { Falls }]) => {
+      my.knocks = new Knocks({ ground, blocks, cars, traffic, trains, under, changed: () => shade.soon(), heard: (...q) => my.sound.knock(...q), struck: (c, speed) => { if (c === my.car) { my.play.hurt((speed - 6) * 0.03); my.play.crash(speed); } }, fell: () => my.play.wrong('thing'), rammed: (c) => my.play.rammed(c) }); scene.add(my.knocks.smoke.points); my.driving = await loadDriving(my.knocks); if (my.crowd) my.crowd.falls = new Falls(my.driving, ground);
     }).catch((e) => { console.error('no driving', e); drivingAsked = null; });
   }
   /** What is left of a car, 1 to 0: `hurt` adds up the m/s of its knocks. */

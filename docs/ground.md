@@ -179,6 +179,8 @@ Run `scripts/ground/gasometre_ground.py` after Prim, Soler, Prim Sud and Unió. 
 ## True levels of streets
 The camera less 2.12 m lies 0.22 m under the ground of the LiDAR at 355 places of the old town (10 to 90 %: 0.19 to 0.27), so a street stands at camera less 1.90 m.
 `street_levels.py` sets every corner of the cells that a street touches. Compare with the laser before and after; doors that end up sunk or hanging go into `local/reviews/`.
+At the foot of c3733701CF5533D the nodes are fitted to the LiDAR. Node (278, 6) keeps its old height, since raising it would lift the edge of the circus excavation by up to 2.4 m:
+the last 1.5 m of pavement at the corner by the ruins therefore still lie up to 1.2 m low, and need cells of their own.
 
 ## The data
 `areas`: `k` surface, `h` height over the road, `o` and `a` origin and turn of the pattern, `p` rings. They never overlap (but for 3 mm at the seams).

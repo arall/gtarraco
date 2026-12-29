@@ -238,7 +238,8 @@ The connector uses both pairs of kerb endpoints. Kerb positions behind parked ca
 the slab repeat and the worn parking dashes are estimates.
 
 At the foot of c3733701CF5533D the nodes are fitted to the LiDAR. Node (278, 6) keeps its old height, since raising it would lift the edge of the circus excavation by up to 2.4 m:
-the last 1.5 m of pavement at the corner by the ruins therefore still lie up to 1.2 m low, and need cells of their own.
+`SHELF` in `src/landmarks/circus_head.js` therefore gives the pavement between the fence and the corner heights of its own (that node at 57.05, 0.10 m from the 74 laser points on average), stopping at the edge of the excavation.
+The same place lays the slabs along the house and the concrete slope to its garage. Guessed: the rubble face under the edge, and the reach of the slope, 0.35 m before the wall where the real one lies inside the reveal.
 
 Run `nau_east_ground.py` after Nau for the approach to the Pretori. The grey slab sizes and free edges near the planting are estimates.
 

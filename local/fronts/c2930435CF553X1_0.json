@@ -1,0 +1,132 @@
+{
+  "wall": "c2930435CF553X1_0",
+  "note": "Narrow return of the screened gallery; lattice approximated by bars.",
+  "sections": [
+    {
+      "x0": 0,
+      "x1": 0.98,
+      "top": 13.32,
+      "skin": {
+        "m": "stucco_rough",
+        "t": [
+          222,
+          177,
+          155
+        ]
+      },
+      "windows": [
+        {
+          "x0": 0.06,
+          "x1": 0.92,
+          "h0": 2.05,
+          "h1": 3.61,
+          "frame": {
+            "skin": {
+              "m": "metal_painted",
+              "t": [
+                231,
+                228,
+                216
+              ]
+            },
+            "leaves": 2
+          },
+          "sill": {
+            "out": 0.07,
+            "skin": {
+              "m": "concrete",
+              "t": [
+                206,
+                196,
+                179
+              ]
+            }
+          },
+          "hs": [
+            2.05,
+            4.9,
+            7.73,
+            10.56
+          ],
+          "grille": {
+            "style": "bars",
+            "out": 0.06,
+            "skin": {
+              "m": "concrete",
+              "t": [
+                206,
+                196,
+                179
+              ]
+            }
+          }
+        }
+      ],
+      "trims": [
+        {
+          "x0": 0,
+          "x1": 0.98,
+          "h0": 13.120000000000001,
+          "h1": 13.32,
+          "type": "cornice",
+          "skin": {
+            "m": "roof_tile",
+            "t": [
+              157,
+              100,
+              78
+            ]
+          },
+          "out": 0.26,
+          "style": "eaves_tile"
+        },
+        {
+          "x0": 0,
+          "x1": 0.98,
+          "h0": 0,
+          "h1": 0.33999999999999986,
+          "type": "plinth",
+          "skin": {
+            "m": "rubble",
+            "t": [
+              207,
+              178,
+              142
+            ]
+          },
+          "out": 0.05
+        }
+      ],
+      "ground": [],
+      "extras": [],
+      "bands": [
+        {
+          "x0": 0,
+          "x1": 0.98,
+          "h0": 3.65,
+          "h1": 6.5,
+          "skin": {
+            "m": "brick_thin",
+            "t": [
+              218,
+              161,
+              127
+            ]
+          }
+        }
+      ],
+      "balconies": [],
+      "base": {
+        "top": 3.65,
+        "skin": {
+          "m": "brick_thin",
+          "t": [
+            177,
+            119,
+            95
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 {
  "wall": "c3129802CF5532G_2",
- "note": "SCENA wrap with printed Roman temple, brown masonry, Latin lettering and white folding gate. Printed details simplified.",
+ "note": "SCENA wrap with printed Roman temple, brown masonry, Latin lettering and white folding gate. Printed details simplified. Dark backing behind the lattice estimated.",
  "sections": [
   {
    "x0": 0,
@@ -31,7 +31,8 @@
        219
       ]
      },
-     "style": "folding scissor grille"
+     "style": "folding scissor grille",
+     "depth": 0.24
     }
    ],
    "extras": [
@@ -191,6 +192,31 @@
      "type": "lamp",
      "style": "flood",
      "out": 0.45
+    },
+    {
+     "type": "bar",
+     "line": [
+      [
+       4.56,
+       0.14,
+       -0.224
+      ],
+      [
+       4.56,
+       1.96,
+       -0.224
+      ]
+     ],
+     "w": 3.44,
+     "d": 0.012,
+     "skin": {
+      "m": "panel",
+      "t": [
+       36,
+       32,
+       30
+      ]
+     }
     }
    ],
    "balconies": []

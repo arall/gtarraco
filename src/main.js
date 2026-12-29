@@ -299,7 +299,7 @@ const my = playerState({ scene, camera, renderer, city, ground, blocks, zone, ro
 setupPlacing(my); setupMoving(my); setupCamera(my);
 const { me, keys, look, touch, fly, ahead, back, put, go, offer, change, settle, reach, garage, ride, walk, drive, soar, pose, film } = my;
 const clock = { get minute() { return timetable.minute(trains?.time ?? previewTime); }, set minute(m) { if (trains) trains.time = Math.max(0, Math.min(timetable.day, timetable.second(m))); } };
-const play = my.play = await setupPlay({ renderer, scene, city, ground, blocks, me, keys, clock, settle, reach, offer, change, zone, traffic, crowd, cars, garage, street: () => $('#street').textContent });
+const play = my.play = await setupPlay({ renderer, scene, city, ground, blocks, me, keys, clock, settle, reach, offer, change, zone, traffic, crowd, cars, garage, walker, street: () => $('#street').textContent });
 setupHud(my);
 const { hud, navigation } = my;
 const finisher = my.finisher = new Finisher(renderer, scene, camera, temporal, temporal ? 1.25 : 1.5);

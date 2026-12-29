@@ -1,0 +1,34 @@
+// Buy clothes, change at home and check recognition. PORT=5199 node scripts/checks/wardrobe_check.mjs OUTDIR
+import assert from 'node:assert/strict';
+import { mkdirSync } from 'node:fs';
+import puppeteer from 'puppeteer-core';
+
+const out = process.argv[2]; mkdirSync(out, { recursive: true });
+const browser = await puppeteer.launch({ executablePath: process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', args: ['--mute-audio', '--enable-gpu', '--ignore-gpu-blocklist'] });
+try {
+  const page = await browser.newPage();
+  await page.evaluateOnNewDocument(() => { window.WebSocket = class { addEventListener() {} }; });
+  await page.goto(`http://localhost:${process.env.PORT || 5199}/?play=new#skip`);
+  await page.waitForFunction('window.game', { timeout: 300000 });
+  await page.evaluate(() => game.go(1));
+  const visit = async (kind) => {
+    await page.evaluate((kind) => { const p = [...game.play.places.values()].find((p) => p.kind === kind); game.put(...(p.door ?? [p.x, p.z]), 0); }, kind);
+    await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
+    await page.waitForFunction(() => game.me.mode === 'foot' && game.play.use());
+    await page.waitForSelector('#pause[open] [data-outfit=blue]');
+    await page.screenshot({ path: `${out}/${kind}.png` });
+  };
+  await visit('corner_shop');
+  await page.click('[data-outfit=red]');
+  assert.deepEqual(await page.evaluate(() => { const s = JSON.parse(localStorage.getItem('gtarraco.play')); return [s.wearing, s.bank, s.outfits.includes('red')]; }), ['red', 120, true]);
+  await page.evaluate(() => document.querySelector('#pause').close());
+  await visit('home');
+  assert.deepEqual(await page.evaluate(() => {
+    const p = game.play.police; p.known = { person: true, look: 'bike' }; p.seen = true;
+    document.querySelector('[data-outfit=black]').click(); const seen = p.known.person; p.seen = false;
+    document.querySelector('[data-outfit=red]').click(); const vehicle = p.known.look;
+    p.known = { person: true, look: null }; document.querySelector('[data-outfit=blue]').click();
+    return [seen, vehicle, p.known.person, p.matches(1), game.play.state.bank];
+  }), [true, 'bike', false, false, 120]);
+  console.log('ok wardrobe');
+} finally { await browser.close(); }

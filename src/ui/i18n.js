@@ -5,6 +5,7 @@ export const NAMES = { ca: 'Català', es: 'Español', en: 'English' };
 
 const TEXTS = {
   ca: {
+    wardrobe: 'Roba', wearOutfit: 'Posa-t’ho', wearingOutfit: 'Ho portes posat', buyOutfit: 'Compra i posa-t’ho',
     tools: 'Eines per treballar en la ciutat',
     peek: 'Mostra-ho tot', touchPeek: 'L\'ull mostra la salut, els diners i la missió',
     key_shift: 'Maj', key_space: 'Espai', key_drag: 'Arrossega', on_foot: 'A peu', on_bike: 'En bici', on_car: 'En cotxe', on_fly: 'Volant', on_always: 'Sempre', on_tools: 'Eines', walk: 'Camina', run: 'Corre', lookRound: 'Mira al voltant',
@@ -43,6 +44,7 @@ const TEXTS = {
     kind_ground: 'Terreny', kind_houses: 'Cases', kind_fronts: 'Façanes', kind_landmarks: 'Monuments', kind_trees: 'Arbres', kind_furniture: 'Mobiliari', kind_people: 'Vianants', kind_cars: 'Cotxes', kind_rail: 'Tren i estació', kind_player: 'Jugador',
   },
   es: {
+    wardrobe: 'Ropa', wearOutfit: 'Ponértelo', wearingOutfit: 'Lo llevas puesto', buyOutfit: 'Comprar y ponértelo',
     tools: 'Herramientas para trabajar en la ciudad',
     peek: 'Mostrar todo', touchPeek: 'El ojo muestra la salud, el dinero y la misión',
     key_shift: 'Mayús', key_space: 'Espacio', key_drag: 'Arrastra', on_foot: 'A pie', on_bike: 'En bici', on_car: 'En coche', on_fly: 'Volando', on_always: 'Siempre', on_tools: 'Herramientas', walk: 'Caminar', run: 'Correr', lookRound: 'Mirar alrededor',
@@ -81,6 +83,7 @@ const TEXTS = {
     kind_ground: 'Terreno', kind_houses: 'Casas', kind_fronts: 'Fachadas', kind_landmarks: 'Monumentos', kind_trees: 'Árboles', kind_furniture: 'Mobiliario', kind_people: 'Peatones', kind_cars: 'Coches', kind_rail: 'Tren y estación', kind_player: 'Jugador',
   },
   en: {
+    wardrobe: 'Clothes', wearOutfit: 'Wear', wearingOutfit: 'Wearing', buyOutfit: 'Buy and wear',
     tools: 'Tools for working on the town',
     peek: 'Show everything', touchPeek: 'The eye shows health, money and the mission',
     key_shift: 'Shift', key_space: 'Space', key_drag: 'Drag', on_foot: 'On foot', on_bike: 'By bike', on_car: 'By car', on_fly: 'Flying', on_always: 'Always', on_tools: 'Tools', walk: 'Walk', run: 'Run', lookRound: 'Look around',

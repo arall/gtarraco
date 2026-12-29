@@ -41,36 +41,37 @@ def seconds(name):
     return float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', name], capture_output=True, check=True, text=True).stdout)
 
 
-if len(sys.argv) < 2:
-    sys.exit(__doc__)
-folder = f'public/missions/{sys.argv[1]}'
-out = os.environ.get('OUT', folder)
-os.makedirs(out, exist_ok=True)
-mission = json.load(open(f'{folder}/mission.json'))
-for scene in sys.argv[2:] or mission['scenes']:
-    s = mission['scenes'][scene]
-    voices = {w: json.load(open(f'public/characters/{w}.json'))['voice'] for w in dict.fromkeys(l['who'] for l in s['lines'])}
-    for w, v in voices.items():
-        v['id'] = os.environ.get(f'VOICE_{w}', v['id'])
-    seed, parts = 4300 + s.get('take', 1), []
-    for l in s['lines']:
-        if not parts or l.get('fade'):
-            parts.append([])
-        parts[-1].append(l)
-    at, lines, sounds, chain = 0.3, [], [], []
-    for i, part in enumerate(parts):
-        at += FADE if i else 0
-        name, segments = converse(part, voices, seed)
-        for k, l in enumerate(part):
-            own = [g for g in segments if g['dialogue_input_index'] == k]
-            lines.append({'id': l['id'], 'who': l['who'], 'text': l['text'][LANGUAGE], **({'say': l['say']} if l.get('say') else {}), 'at': round(at + own[0]['start_time_seconds'], 2), 'end': round(at + own[-1]['end_time_seconds'], 2)})
-        sounds += ['-i', name]
-        chain.append(f'[{i}]adelay={round(at * 1000)}:all=1[a{i}]')
-        at += seconds(name)
-    mix = ';'.join(chain) + ';' + ''.join(f'[a{i}]' for i in range(len(parts))) + f'amix=inputs={len(parts)}:normalize=0,loudnorm=I=-18:TP=-2,apad=pad_dur=0.6[o]'
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', *sounds, '-filter_complex', mix, '-map', '[o]', '-ac', '1', '-ar', '44100', '-b:a', '96k', '-map_metadata', '-1', f'{out}/{scene}.mp3'], check=True)
-    made = {'file': f'{scene}.mp3', 'provider': 'elevenlabs', 'model': MODEL, 'how': 'text to dialogue, the whole conversation at once', 'settings': {'stability': 0.5}, 'seed': seed, 'language': LANGUAGE, 'date': str(datetime.date.today()),
-            'script': 'scripts/street/voices.py', 'edited': 'loudness evened, silence at fades, with ffmpeg', 'voices': voices, 'lines': lines}
-    with open(f'{out}/{scene}.ai.json', 'w') as f:
-        f.write(json.dumps(made, ensure_ascii=False, indent=1) + '\n')
-    print(scene, f'{at:.1f} s', len(lines), 'lines')
+if __name__ == '__main__':
+    if len(sys.argv) < 2:
+        sys.exit(__doc__)
+    folder = f'public/missions/{sys.argv[1]}'
+    out = os.environ.get('OUT', folder)
+    os.makedirs(out, exist_ok=True)
+    mission = json.load(open(f'{folder}/mission.json'))
+    for scene in sys.argv[2:] or mission['scenes']:
+        s = mission['scenes'][scene]
+        voices = {w: json.load(open(f'public/characters/{w}.json'))['voice'] for w in dict.fromkeys(l['who'] for l in s['lines'])}
+        for w, v in voices.items():
+            v['id'] = os.environ.get(f'VOICE_{w}', v['id'])
+        seed, parts = 4300 + s.get('take', 1), []
+        for l in s['lines']:
+            if not parts or l.get('fade'):
+                parts.append([])
+            parts[-1].append(l)
+        at, lines, sounds, chain = 0.3, [], [], []
+        for i, part in enumerate(parts):
+            at += FADE if i else 0
+            name, segments = converse(part, voices, seed)
+            for k, l in enumerate(part):
+                own = [g for g in segments if g['dialogue_input_index'] == k]
+                lines.append({'id': l['id'], 'who': l['who'], 'text': l['text'][LANGUAGE], **({'say': l['say']} if l.get('say') else {}), 'at': round(at + own[0]['start_time_seconds'], 2), 'end': round(at + own[-1]['end_time_seconds'], 2)})
+            sounds += ['-i', name]
+            chain.append(f'[{i}]adelay={round(at * 1000)}:all=1[a{i}]')
+            at += seconds(name)
+        mix = ';'.join(chain) + ';' + ''.join(f'[a{i}]' for i in range(len(parts))) + f'amix=inputs={len(parts)}:normalize=0,loudnorm=I=-18:TP=-2,apad=pad_dur=0.6[o]'
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', *sounds, '-filter_complex', mix, '-map', '[o]', '-ac', '1', '-ar', '44100', '-b:a', '96k', '-map_metadata', '-1', f'{out}/{scene}.mp3'], check=True)
+        made = {'file': f'{scene}.mp3', 'provider': 'elevenlabs', 'model': MODEL, 'how': 'text to dialogue, the whole conversation at once', 'settings': {'stability': 0.5}, 'seed': seed, 'language': LANGUAGE, 'date': str(datetime.date.today()),
+                'script': 'scripts/street/voices.py', 'edited': 'loudness evened, silence at fades, with ffmpeg', 'voices': voices, 'lines': lines}
+        with open(f'{out}/{scene}.ai.json', 'w') as f:
+            f.write(json.dumps(made, ensure_ascii=False, indent=1) + '\n')
+        print(scene, f'{at:.1f} s', len(lines), 'lines')

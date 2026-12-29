@@ -628,18 +628,17 @@ export function clearCircus(city, ground, data, photos, things = []) {
   // The streets get their true level; the houses stay where they were measured (see Ground.houses).
   ground.earlier ??= new Float32Array(ground.h.length);
   for (const [i, j, h] of data.nodes) { const k = j * ground.nx + i; ground.earlier[k] += ground.h[k] - h; ground.h[k] = h; }
-  // Enrejolat: the 4 m triangles borrow a node from the pit. Replace only its
-  // barycentric contribution on the street side of the two retaining walls.
+  // The three low nodes under no. 11 belong to the excavation. Keep the
+  // upper walk on its own grade, including the rounded paving margins.
+  const walk = [[198,-55],[214,-55],[214,-40.85],[213.85,-40.85],
+    [207.89,-45.21],[206.79,-43.68],[205.88,-44.14],[207.55,-46.51],[198,-53.05]];
   const at = ground.at.bind(ground);
   ground.at = (x, z) => {
     const y = at(x, z);
-    if (ground.plain || x <= 206 || x >= 214 || z <= -46 || z > -40.99) return y;
-    // Use the rounded paving vertices from nau.json, including the corner.
-    const rim = -40.995 + Math.min((x - 213.9) * 4.992 / 4.899, (213.9 - x) * 4.401 / 2.901);
-    if (z > rim + 1e-6) return y;
-    const dx = x - 210, dz = z + 42;
-    const weight = Math.max(0, 1 - Math.max(Math.abs(dx), Math.abs(dz), Math.abs(dx + dz)) / 4);
-    return y + weight * (57.24 - 51.22);
+    if (ground.plain || x < 198 || x >= 214 || z < -55 || z > -40.85 || !inside(walk, x, z)) return y;
+    const weight = (a,b) => Math.max(0, 1 - Math.max(Math.abs(x-a), Math.abs(z-b), Math.abs(x-a+z-b)) / 4);
+    return y + weight(210,-42) * (57.24 - 51.22) + weight(206,-42) * (57.16 - 50.43)
+      + weight(202,-46) * (56.98 - 51.95);
   };
 }
 

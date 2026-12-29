@@ -63,7 +63,7 @@ function rebuild() {
   for (const o of props) { o.removeFromParent(); o.traverse((m) => { m.geometry?.dispose(); if (m.isSprite) { m.material.map.dispose(); m.material.dispose(); } }); }
   cars.all.length = 0; blocks.cells.clear(); stops(blocks);
   parked.forEach(([x, z, yaw], i) => { const c = cars.stand({ name: ['renault_clio_4', 'seat_leon_3', 'dacia_sandero_2'][i % 3], year: 2016, colour: new THREE.Color(Object.values(PAINTS)[i % 5]), code: plate(2016, i / 9, i / 11), x, z, yaw }); cars.all.push(c); cars.stop(c); });
-  furniture = makeFurniture(things, ground, blocks); signals = new Signals(lights, ground, blocks); props = [furniture, signals.group, labels(blocks)]; props.forEach(cast); scene.add(...props);
+  furniture = makeFurniture(things, ground, blocks); signals = new Signals(lights, ground, blocks); furniture.userData.hang(); props = [furniture, signals.group, labels(blocks)]; props.forEach(cast); scene.add(...props);
   crowd.seats = furniture.userData.seats; cars.eye.x = 1e9; shade.stale = true;
 }
 

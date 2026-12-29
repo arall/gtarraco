@@ -24,7 +24,7 @@ export const sites = [
 // Rows: zone number, label x/z, closed boundary in game metres.
 import areas from './barris.json';
 const names = {1:'Part Alta',2:'Eixample',3:'Barris Marítims',4:'Nou Eixample Nord',5:'Nou Eixample Sud',12:'Barris de Llevant'};
-function district(x,z) {
+export function district(x,z) {
   for (const [id,,,ring] of areas) {
     let inside = false;
     for (let i=2;i<ring.length;i+=2) {

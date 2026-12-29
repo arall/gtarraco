@@ -31,7 +31,7 @@ try {
   check('traffic is heard', await page.evaluate(() => game.updateAudio.others) > 0, `${await page.evaluate(() => game.updateAudio.others)} cars`);
   // no traffic here: a car that crosses would be hit first
   await page.evaluate(() => { const t = game.traffic; for (const c of t.all) if (c.lane) t.gone(c); t.come = () => false; game.tried = new Set(); });
-  for (const kind of ['lamp1', 'hoop', 'bollard', 'signal', 'parked']) for (let turn = 0; turn < 4; turn++) {
+  for (const kind of ['lamp1', 'hoop', 'bollard', 'signal', 'sign', 'parked']) for (let turn = 0; turn < 4; turn++) {
     const found = await page.evaluate((kind) => { for (const t of kind === 'parked' ? game.cars.all.filter((c) => Math.hypot(c.x + 200, c.z) < 600) : game.things.get(kind) ?? []) if (!game.tried.has(t) && game.run(t.x, t.z, kind === 'parked' ? 20 : 17, t.y)) { game.goal = t; game.tried.add(t); return true; } return false; }, kind);
     if (!found) { check(`a way to a ${kind}`, false); break; }
     await page.evaluate(() => { const k = game.knocks, own = k.own ??= k.heard; game.told = []; k.heard = (...q) => { game.told.push(`${(performance.now() / 1000).toFixed(2)} ${q[0]} ${q[1].toFixed(2)}`); own(...q); }; });

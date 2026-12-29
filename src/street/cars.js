@@ -28,7 +28,7 @@ function colour({ years, paints }, year, a, b) {
 /** Every car of the town: the parked ones, drawn together near the player, and the one that is driven. How often a kind is seen comes from fleet.json. */
 export class Cars {
   constructor(ground, blocks, { catalogue, fleet, colours, parking, service = {} }) {
-    Object.assign(this, { ground, blocks, group: new THREE.Group(), loose: new THREE.Group(), raised: new Set(), kinds: {}, changed: () => {} });
+    Object.assign(this, { ground, blocks, paints: colours.paints, group: new THREE.Group(), loose: new THREE.Group(), raised: new Set(), kinds: {}, changed: () => {} });
     const often = Object.entries(fleet.cars).map(([n, c]) => [n, c.weight]);
     this.round = wheelMaterial(); this.wheels = {};
     /** Any car as they are met here. */
@@ -38,7 +38,7 @@ export class Cars {
       return this.stand({ name, year, colour: colour(colours, year, chance(x, z, 3), chance(x, z, 4)), code: plate(year, chance(x, z, 5), chance(x, z, 6)), x: x + nearer * Math.cos(yaw), z: z - nearer * Math.sin(yaw), yaw });
     });
     for (const [name, entry] of Object.entries({ ...catalogue, ...service })) {
-      const k = this.kinds[name] = Object.assign(kind(entry), { title: entry.name, kg: (fleet.cars[name] ?? entry).kg, kw: (fleet.cars[name] ?? entry).kw }), m = k.mesh = new THREE.InstancedMesh(k.body, k.material, 24);
+      const k = this.kinds[name] = Object.assign(kind(entry), { title: entry.name, shape: entry.body, kg: (fleet.cars[name] ?? entry).kg, kw: (fleet.cars[name] ?? entry).kw }), m = k.mesh = new THREE.InstancedMesh(k.body, k.material, 24);
       m.setColorAt(0, new THREE.Color()); k.codes = new THREE.InstancedBufferAttribute(new Float32Array(48), 2); k.body.setAttribute('code', k.codes); this.show(m);
       k.farBody = k.distant().setAttribute('code', k.codes);
     }

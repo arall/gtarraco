@@ -4,7 +4,7 @@ import { SHADOW } from '../engine/sight.js';
 const FALLEN = 40, STEAMS = 14;   // things that lie about at most; m/s of knocks at the nose before it smokes
 
 /** What it sounds like when a car strikes it. */
-const sort = ({ kind }) => (/^(bollard|pilona|pilonaring|flex|arrow|stoppole)$/.test(kind) ? 'post' : /^(bin|litter|bincorsini|meter)$/.test(kind) ? 'bin' : 'strike');
+const sort = ({ kind }) => (/^(bollard|pilona|pilonaring|flex|arrow|stoppole|sign)$/.test(kind) ? 'post' : /^(bin|litter|bincorsini|meter)$/.test(kind) ? 'bin' : 'strike');
 
 /** Puffs that rise, grow and fade: from tyres that slide and from a broken nose. */
 class Smoke {

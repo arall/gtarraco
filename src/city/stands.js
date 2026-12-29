@@ -295,9 +295,15 @@ const IN_BED = new Set(['bons', 'telpark', 'hung', 'post', 'jungle', 'vent', 'pa
 // Long ones lie on the slope of the street between their ends, whatever dip the terrain has there: half their length
 const LYING = { ramp: 9.7, stair: 2.6 };
 
-/** Kiosks, poster panels and cabinets of the promenade: [kind, x, z, turn, ...]. All share one picture and one material. */
+/** A sign on its post, for a car that knocks against it: kg, m/s of the knock that fells it, m/s that it costs the car. Guessed. */
+const SIGN = [18, 3.5, 0.4];
+
+/**
+ * Kiosks, poster panels and cabinets of the promenade: [kind, x, z, turn, ...]. All share one picture and one material.
+ * Signs may fall: those on a post of their own with it, the others with the lamp or traffic light they hang on, which `userData.hang` looks for.
+ */
 export function makeStands(list, ground, blocks) {
-  const sheets = paintSheets(), tiles = new Map(), group = new THREE.Group();
+  const sheets = paintSheets(), tiles = new Map(), group = new THREE.Group(), signs = new Map();
   const material = new THREE.MeshLambertMaterial({ map: sheets.map, vertexColors: true, side: THREE.DoubleSide });
   // The tone curve of the picture darkens and deepens paint; colours here are as photographed, so it is taken back beforehand.
   material.onBeforeCompile = (shader) => { shader.fragmentShader = shader.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
@@ -306,13 +312,18 @@ export function makeStands(list, ground, blocks) {
     const k = new Kit(sheets), c = Math.cos(turn), s = Math.sin(turn), foot = IN_BED.has(kind) || (x + 270) * 0.83282 + (z - 28) * 0.55355 > 212.5 ? ground.top(x, z) : ground.at(x, z), key = `${Math.floor(x / TILE)},${Math.floor(z / TILE)}`;
     STANDS[kind](k, ...more);
     if (!tiles.has(key)) tiles.set(key, { pos: [], nor: [], uv: [], col: [] });
-    const t = tiles.get(key), half = LYING[kind], [up, low] = half ? [1, -1].map((q) => ground.top(x + q * c * half, z - q * s * half)) : [foot, foot], lie = half ? (up - low) / 2 / half : 0, base = (up + low) / 2;
+    const t = tiles.get(key), from = t.pos.length, half = LYING[kind], [up, low] = half ? [1, -1].map((q) => ground.top(x + q * c * half, z - q * s * half)) : [foot, foot], lie = half ? (up - low) / 2 / half : 0, base = (up + low) / 2;
     for (let i = 0; i < k.pos.length; i += 3) {
       t.pos.push(x + k.pos[i] * c + k.pos[i + 2] * s, base + k.pos[i + 1] + lie * k.pos[i], z - k.pos[i] * s + k.pos[i + 2] * c);
       t.nor.push(k.nor[i] * c + k.nor[i + 2] * s, k.nor[i + 1], -k.nor[i] * s + k.nor[i + 2] * c);
     }
     for (const v of k.uv) t.uv.push(v);
     for (const v of k.col) t.col.push(v);
+    if (kind === 'post' || kind === 'hung') {
+      const at = `${x},${z}`; if (!signs.has(at)) signs.set(at, { x, z, y: foot, turn, boards: [], parts: [] });
+      const o = signs.get(at); o.boards.push([kind, turn, ...more]); o.parts.push([t, from, t.pos.length]);
+      if (kind === 'post') { o.post = true; continue; }
+    }
     for (const [ring, top] of k.walls) { const at = ring.map(([u, v]) => [x + u * c + v * s, z - u * s + v * c]); at.forEach((p, i) => blocks.add(p, at[(i + 1) % 4], ground.at(x, z) + top)); }
   }
   for (const t of tiles.values()) {
@@ -320,7 +331,50 @@ export function makeStands(list, ground, blocks) {
     for (const [name, data, size] of [['position', t.pos, 3], ['normal', t.nor, 3], ['uv', t.uv, 2], ['color', t.col, 3]]) g.setAttribute(name, new THREE.Float32BufferAttribute(data, size));
     const m = new THREE.Mesh(g, material);
     m.castShadow = m.receiveShadow = true;
-    group.add(m);
+    group.add(m); t.at = g.attributes.position; t.kept = t.at.array;
   }
+  /** Takes the boards of a place out of the mesh of their tile and gives them as one of their own, in the frame of what falls. */
+  const loose = (o, { x, y, z, turn }) => {
+    for (const [t, a, b] of o.parts) { t.at.array = t.kept; t.kept.fill(0, a, b); t.at.needsUpdate = true; }   // a telephone has let go of the list: src/engine/lean.js
+    const all = { pos: [], nor: [], uv: [], col: [] };
+    for (const [kind, way, ...more] of o.boards) {
+      const k = new Kit(sheets), c = Math.cos(way - turn), s = Math.sin(way - turn), dx = o.x - x, dz = o.z - z, u = dx * Math.cos(turn) - dz * Math.sin(turn), w = dx * Math.sin(turn) + dz * Math.cos(turn);
+      STANDS[kind](k, ...more);
+      for (let i = 0; i < k.pos.length; i += 3) {
+        all.pos.push(u + k.pos[i] * c + k.pos[i + 2] * s, o.y - y + k.pos[i + 1], w - k.pos[i] * s + k.pos[i + 2] * c);
+        all.nor.push(k.nor[i] * c + k.nor[i + 2] * s, k.nor[i + 1], -k.nor[i] * s + k.nor[i + 2] * c);
+      }
+      for (const v of k.uv) all.uv.push(v);
+      for (const v of k.col) all.col.push(v);
+    }
+    const g = new THREE.BufferGeometry();
+    for (const [name, data, size] of [['position', all.pos, 3], ['normal', all.nor, 3], ['uv', all.uv, 2], ['color', all.col, 3]]) g.setAttribute(name, new THREE.Float32BufferAttribute(data, size));
+    return new THREE.Mesh(g, material);
+  };
+  for (const o of signs.values()) {
+    if (!o.post) continue;
+    const { x, y, z, turn } = o, high = Math.max(...o.boards.map(([, , , h, , tall]) => h + tall / 2)), top = ground.at(x, z) + 2, r = 0.05;
+    const thing = { kind: 'sign', x, y, z, turn, r, high, weight: SIGN, plates: o.boards.map(([, way, , h, wide, tall]) => [way - turn, h, wide, tall]) };
+    thing.lines = [blocks.add([x - r, z - r], [x + r, z + r], top), blocks.add([x - r, z + r], [x + r, z - r], top)]; for (const l of thing.lines) l.thing = thing;
+    thing.fell = () => { for (const l of thing.lines) l.top = -Infinity; const all = new THREE.Group(); all.add(loose(o, thing)); return all; };
+  }
+  /** Ties the signs without a post to what carries them. Call it when lamps and traffic lights stand. */
+  group.userData.hang = () => {
+    const free = [];
+    for (const o of signs.values()) {
+      if (o.post) continue;
+      let best = null, least = 0.4;
+      for (const { thing } of blocks.near(o.x, o.z, 8)) {
+        if (!thing || thing.kind === 'sign') continue;
+        for (const [ax, az] of [[thing.x, thing.z], ...(thing.arms ?? [])]) {      // the post, or anywhere on its arm over the road
+          const dx = ax - thing.x, dz = az - thing.z, l = dx * dx + dz * dz, f = l ? Math.max(0, Math.min(1, ((o.x - thing.x) * dx + (o.z - thing.z) * dz) / l)) : 0, d = Math.hypot(thing.x + dx * f - o.x, thing.z + dz * f - o.z);
+          if (d < least) { least = d; best = thing; }
+        }
+      }
+      if (!best) { free.push([o.x, o.z]); continue; }
+      const own = best.fell; best.carries = (best.carries ?? 0) + o.boards.length; best.fell = () => { const all = own(); all.add(loose(o, best)); return all; };
+    }
+    return free;
+  };
   return group;
 }

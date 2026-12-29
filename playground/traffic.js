@@ -87,7 +87,7 @@ stage.onClick((ray) => {
 });
 
 // ---------------------------------------------------------------- what is shown
-const lines = new Lines(scene, 60000), WHY = ['circula', 'semáforo', 'cede en un cruce', 'deja pasar a un peatón', 'algo delante', 'cede el paso a la sirena', 'frena antes del cruce', 'fuera del carril'], TONE = [0x58d68d, 0xff4d4d, 0xffd24a, 0xffffff, 0xffa53d, 0x4a86ff, 0x7fe3ff, 0x7fe3ff], tone = (c) => (c.chase ? 0x7fe3ff : c.fear > 0 ? 0xc58cff : TONE[c.why ?? 0]), Y = 0.15, at = ([x, z]) => [x, Y, z];
+const lines = new Lines(scene, 60000), WHY = ['circula', 'semáforo', 'cede en un cruce', 'deja pasar a un peatón', 'algo delante', 'cede el paso a la sirena', 'frena antes del cruce', 'fuera del carril', 'te esquiva'], TONE = [0x58d68d, 0xff4d4d, 0xffd24a, 0xffffff, 0xffa53d, 0x4a86ff, 0x7fe3ff, 0x7fe3ff, 0xff5fd2], tone = (c) => (c.chase ? 0x7fe3ff : c.fear > 0 ? 0xc58cff : TONE[c.why ?? 0]), Y = 0.15, at = ([x, z]) => [x, Y, z];
 let kept = null, lanes = [];
 function show() {
   lines.begin(); if (kept !== traffic.near) { kept = traffic.near; lanes = kept.flatMap((q) => [[q.line.p.map(at), q.k === 'round' ? 0x8fb7c9 : 0x9aa4ad], ...q.turns.map((t) => [t.line.p.map(at), 0x6d767e])]); }

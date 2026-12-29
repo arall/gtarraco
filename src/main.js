@@ -245,6 +245,7 @@ if (ramp) scene.add(ramp);
 for (const p of paving.userData.walls) p.slice(1).forEach((q, i) => blocks.add(p[i], q, ground.at(...q) + 0.5));
 for (const [x, z] of paving.userData.cubes) for (const e of [0.2, -0.2]) blocks.add([x - 0.2, z - e], [x + 0.2, z + e], ground.at(x, z) + 0.6);
 await Promise.all([trees.userData.grown, buildings.userData.stand, paving.userData.ready]);
+relief?.fronts.fades.prepare(renderer, scene, camera, relief.worn);
 compileAhead(renderer, scene, camera, scene);
 
 const station = await within(zone, [-286, 36, 456, 718], async () => makeStation(railwayPlan, timetable, ground, blocks, await materials(), balco.getObjectByName('shore')));
@@ -274,6 +275,7 @@ const groundContacts = mapOnly ? null : contacts(scene, cars, traffic, crowd);
 // Nothing but the bike and the camera moves: all places are worked out once.
 scene.updateMatrixWorld(true);
 performance.mark('ride:visibility');
+compileAhead(renderer, scene, camera, scene);   // people, cars and the station have come since
 scene.matrixWorldAutoUpdate = false;
 const sight = new Sight();
 sight.wall(city, ground, relief, new Set([...skip, ...city.buildings.filter((b) => buildings.userData.porches.through(b.id)).map((b) => b.id)]));
@@ -389,7 +391,7 @@ if (relief?.cube) trains?.mirror(relief.cube.texture);
 performance.mark('ride:warm');
 if (!(import.meta.env.VITE_RIDE_CHECK === '1' && new URLSearchParams(location.search).has('cold'))) {
   cathedral.userData.warm(renderer);
-  relief?.fronts.fades.warm(renderer, scene, relief.group);
+  relief?.fronts.fades.prepare(renderer, scene, camera, relief.worn);
 }
 if (phone) {
   for (const t of [orto, roofPhoto, mask, farPhoto, yards]) renderer.initTexture(t);

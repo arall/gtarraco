@@ -238,6 +238,9 @@ export class Relief {
     return true;
   }
 
+  /** The materials of all fronts that change from one version to another. */
+  get worn() { const { netShadow, ...own } = this.fronts.materials; return [...Object.values(this.materials).flat(), ...Object.values(own), this.fronts.letters.material]; }
+
   settle(t) { if (t.fade) this.fronts.fades.end(t.fade); }
 
   /** Only what comes throws shadows meanwhile. */

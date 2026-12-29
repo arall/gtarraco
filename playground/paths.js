@@ -5,6 +5,7 @@ import { Blocks } from '../src/engine/blocks.js';
 import { Extras } from '../src/play/extras.js';
 import { Police } from '../src/play/police.js';
 import { plate } from '../src/street/car.js';
+import { tightReady } from '../src/engine/tighten.js';
 import { Cars } from '../src/street/cars.js';
 import { Crowd } from '../src/street/crowd.js';
 import { loadFolk, throng } from '../src/street/folk.js';
@@ -42,6 +43,7 @@ for (const side of [WALK, -WALK]) {
 for (const [a, b] of ends) edges.push([a, b, 14, 1.2]);
 { const [a, b, c] = [node(-7, -20), node(-7, 21), node(3, 21)], d = node(3, -20); edges.push([ends[0][1], a, 9, 1], [a, b, 9, 1.5], [b, ends[1][1], 9, 1], [d, c, 9, 1.5], [d, ends[0][1], 9, 1], [c, ends[1][1], 9, 1]); }
 
+await tightReady;
 const cars = new Cars(ground, blocks, { catalogue, fleet, colours, service, parking: [] }), crowd = new Crowd(ground, blocks, wardrobe, { nodes, edges }), traffic = new Traffic(ground, cars, roads), extras = new Extras(crowd); traffic.meet(crowd); crowd.traffic = traffic;
 PARKED.forEach(([x, z, yaw], i) => { const c = cars.stand({ name: ['seat_ibiza_5', 'renault_clio_4', 'seat_leon_3'][i], year: 2016, colour: new THREE.Color([0xf2f2ee, 0x27466f, 0x8d9196][i]), code: plate(2016, i / 5, i / 7), x, z, yaw }); cars.all.push(c); cars.stop(c); });
 for (const [, p, top] of WALLS) p.slice(1).forEach((b, i) => blocks.add(p[i], b, top));
@@ -77,7 +79,7 @@ function guide(a, to) {
 
 // ---------------------------------------------------------------- the player and the police
 const me = { mode: 'foot', x: 6, z: 20, y: 0, yaw: 0, v: 0, low: false }, keys = new Set(), POINTS = [0, 1, 2.4, 4.2, 6.5, 9.5]; let clock = 0, asked = 0, race = null, said = '';
-const police = new Police({ scene, me, ground, blocks, traffic, crowd, cars, extras, caught: () => { said = 'Te han cogido'; }, changed: () => {} }), looks = police.sees.bind(police), own = police.guide; police.sees = (o) => $('#seen').checked || looks(o);
+const police = new Police({ scene, me, ground, blocks, traffic, crowd, cars, extras, caught: () => { said = 'Te han cogido'; }, changed: () => {} }), looks = police.sees.bind(police), own = police.guide.bind(police); police.sees = (o) => $('#seen').checked || looks(o);
 const agent = (x, z) => { police.alight({ x, z, yaw: 0 }, null); const a = police.agents.at(-1); if (a) Object.assign(a, { x, z }); return a; };
 function wanted() { const n = +$('#stars').value; if (!n) { police.clear(); return; } police.points = Math.max(1.01, POINTS[n] + 0.01); police.last = { x: me.x, z: me.z }; police.hidden = 0; }
 const reset = () => { police.clear(); trails.clear(); said = ''; race = null; };

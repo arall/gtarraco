@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { SHADOW } from '../engine/sight.js';
+import { tightReady } from '../engine/tighten.js';
 import { RIMS, kind, plate, steeringHub, wheel, wheelMaterial } from './car.js';
 
 const REACH = 170, MOST = 110, AGAIN = 12;   // metres that cars are drawn, how many at most, metres to go before looking again
@@ -153,5 +154,6 @@ export class Cars {
 
 export async function loadCars(ground, blocks) {
   const get = async (n) => (await fetch(`${import.meta.env.BASE_URL}cars/${n}.json`)).json(), [catalogue, fleet, colours, parking, service] = await Promise.all(['catalogue', 'fleet', 'colours', 'parking', 'service'].map(get));
+  await tightReady;
   return new Cars(ground, blocks, { catalogue, fleet, colours, parking, service });
 }

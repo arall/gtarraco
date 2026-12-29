@@ -17,12 +17,14 @@ export function lastPlace() {
 }
 
 export class State {
-  constructor() { this.set(anew() ? null : read(KEY)); }
+  constructor() { const kept = anew() ? null : read(KEY); this.begun = !!kept; this.set(kept); }
 
   set(kept) { for (const k of Object.keys(FRESH)) this[k] = structuredClone(kept?.[k] ?? FRESH[k]); this.tired = false; this.unhurt = REST; }
   get kept() { return Object.fromEntries(Object.keys(FRESH).map((k) => [k, this[k]])); }
   save() { return write(KEY, this.kept); }
 
+  /** Is there any copy to load? */
+  get slots() { return SLOTS.some((n) => this.slot(n)); }
   slot(n) { return read(SLOT + n); }
   keep(n, street) { return write(SLOT + n, { ...this.kept, street, saved: Date.now() }); }
 

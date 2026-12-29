@@ -29,7 +29,7 @@ If you hold rights and object to something here, open an issue.
 
 **These terms bind you, not this project.** Read them before you fetch anything. All of it goes into `local/` or `data/`, where `.gitignore` leaves it out.
 Never commit it, put it in an issue, or send it to a service that trains on what it is sent.
-Google (3D tiles, Street View) and Bing are not used on purpose: their terms do not allow taking data out of them. Comparing by eye is all right.
+Google's 3D tiles and Bing are not used on purpose: their terms do not allow taking data out of them. Street View is not a source of data either; it may be looked at to settle a doubt that our own sources leave: rule 6 of `AGENTS.md`.
 
 ## Getting ready to describe houses
 ```sh

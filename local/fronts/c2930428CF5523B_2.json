@@ -1,0 +1,268 @@
+{
+ "wall": "c2930428CF5523B_2",
+ "note": "24: brown panel door and two barred openings against the right party wall. Twin projecting shutters approximated by short shades; projection estimated.",
+ "sections": [
+  {
+   "x0": 0,
+   "x1": 5.12,
+   "top": 5.36,
+   "skin": {
+    "m": "stucco_rough",
+    "t": [
+     232,
+     215,
+     191
+    ]
+   },
+   "trims": [
+    {
+     "x0": 0,
+     "x1": 5.12,
+     "h0": 4.99,
+     "h1": 5.36,
+     "type": "cornice",
+     "skin": {
+      "m": "granite",
+      "t": [
+       209,
+       185,
+       159
+      ]
+     },
+     "out": 0.28,
+     "style": "moulded"
+    },
+    {
+     "x0": 0,
+     "x1": 5.12,
+     "h0": 1.6,
+     "h1": 1.63,
+     "type": "joint",
+     "skin": {
+      "m": "granite",
+      "t": [
+       209,
+       185,
+       159
+      ]
+     },
+     "out": 0.05,
+     "hs": [
+      1.6,
+      3.14
+     ]
+    }
+   ],
+   "ground": [
+    {
+     "x0": 1.86,
+     "x1": 2.77,
+     "h0": 0,
+     "h1": 1.72,
+     "kind": "door",
+     "skin": {
+      "m": "wood_varnished",
+      "t": [
+       115,
+       63,
+       39
+      ]
+     },
+     "style": "old wooden door eight panels brass letter slot",
+     "depth": 0.34,
+     "surround": null
+    }
+   ],
+   "windows": [
+    {
+     "x0": 3.65,
+     "x1": 5.02,
+     "h0": 3.17,
+     "h1": 4.35,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        231,
+        228,
+        218
+       ]
+      },
+      "leaves": 2
+     },
+     "blind": {
+      "type": "roller",
+      "down": 0.26,
+      "skin": {
+       "m": "slats_roller",
+       "t": [
+        219,
+        211,
+        195
+       ]
+      }
+     },
+     "sill": {
+      "out": 0.05,
+      "skin": {
+       "m": "stucco_rough",
+       "t": [
+        222,
+        206,
+        182
+       ]
+      }
+     },
+     "surround": null
+    },
+    {
+     "x0": 3.65,
+     "x1": 5.01,
+     "h0": 0.54,
+     "h1": 1.61,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        54,
+        53,
+        51
+       ]
+      },
+      "leaves": 2
+     },
+     "blind": {
+      "type": "roller",
+      "down": 0.65,
+      "skin": {
+       "m": "slats_roller",
+       "t": [
+        223,
+        216,
+        201
+       ]
+      }
+     },
+     "sill": {
+      "out": 0.05,
+      "skin": {
+       "m": "stucco_rough",
+       "t": [
+        222,
+        206,
+        182
+       ]
+      }
+     },
+     "grille": {
+      "style": "bars",
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        54,
+        53,
+        51
+       ]
+      },
+      "out": 0.025
+     }
+    }
+   ],
+   "extras": [
+    {
+     "x0": 0,
+     "x1": 5.12,
+     "h0": 4.87,
+     "h1": 4.97,
+     "type": "cables"
+    },
+    {
+     "x0": 2.21,
+     "x1": 2.41,
+     "h0": 1.78,
+     "h1": 1.94,
+     "type": "house_number",
+     "text": "24"
+    },
+    {
+     "x0": 0.14,
+     "x1": 0.235,
+     "h0": 0,
+     "h1": 5.04,
+     "type": "downpipe",
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       149,
+       148,
+       143
+      ]
+     }
+    },
+    {
+     "x0": 2.81,
+     "x1": 3.04,
+     "h0": 1.77,
+     "h1": 2.15,
+     "type": "alarm"
+    },
+    {
+     "x0": 3.34,
+     "x1": 3.73,
+     "h0": 0,
+     "h1": 0.2,
+     "type": "vent"
+    },
+    {
+     "x0": 3.65,
+     "x1": 5,
+     "h0": 3.17,
+     "h1": 3.47,
+     "type": "fence",
+     "base": 0,
+     "out": 0.07,
+     "style": "railing",
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       54,
+       53,
+       51
+      ]
+     }
+    },
+    {
+     "type": "awning",
+     "x0": 3.73,
+     "x1": 4.25,
+     "xs": [
+      3.73,
+      4.42
+     ],
+     "h0": 3.52,
+     "h1": 3.79,
+     "out": 0.29,
+     "skin": {
+      "m": "fabric",
+      "t": [
+       153,
+       83,
+       62
+      ]
+     }
+    }
+   ],
+   "base": {
+    "top": 0.26,
+    "skin": {
+     "m": "stucco_rough",
+     "t": [
+      173,
+      133,
+      119
+     ]
+    }
+   }
+  }
+ ]
+}

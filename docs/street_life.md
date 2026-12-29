@@ -48,6 +48,9 @@ kerbs are not those of the map, leaves out places with no room, and then draws e
 leaves out those with no room, and works out the turns. Run both again when streets, paving or parking change. `?notraffic` starts the game without moving cars.
 
 **Traffic lights:** after `roads.py` and `lanes.mjs` run `python3 scripts/city/signals_build.py`: it gives the lanes the lights that stand beside them.
+Cars wait at the line painted before the crossing (surveyed streets) or 2.4 m before the middle of a crossing drawn by rule, not at the post, which often stands behind the crossing. Where neither is found they wait 1 m before the post.
+
+**Traffic signs** belong to the work on a street, with its ground: `docs/signs.md`. Cars do not read them, they go by OpenStreetMap.
 
 **Who waits for whom:** stretches in `walks.json` that cross lanes get `zones` (`Traffic.meet`). On foot one waits at the kerb until `Traffic.free`; cars stop for who waits or crosses.
 At junctions a car holds its turn (`held`) until its rear has left; before that it looks at lights, the rank of the streets, and the right. Cars that wait for each other in a ring let the first of them go. Who has waited 50 s on foot crosses when no car comes, whatever the light.
@@ -65,6 +68,10 @@ number has that height, and between two such nodes people do not ask the ground 
 the ground in tiles of 32 m, the walls of `Blocks`, parked and moving cars, street furniture and trains. All else in the town still goes by `blocks.push`. The numbers of the car are at the head of
 `driving.js` and in `build`: `GRIP`, `SLIDE` (hand brake), `SAG` and `DAMPING` (springs), torque and gears; all cars share them. Weight and power are those of each model, `kg` and `kw` in `fleet.json`: the middle ones of the cars registered in the town. After any change run `node scripts/checks/drive_check.mjs` (seconds, no game needed), then
 `node scripts/checks/drive_game_check.mjs <folder>` (the real game). Steps are always 1/120 s, so that a car drives alike on every screen.
+
+**People who are run over** fall by the physics (`Falls` in `src/street/ragdoll.js`), lie, and get up; six at once at most, all others by the simple fall of `lie` in `crowd.js`, also before the physics are loaded. For the car a person is one dent and harms neither engine nor wheels (`SOFT` in `driving.js`). From 4.5 m/s on people need a moment to see the player's car before they jump aside: `STARTLED` in `crowd.js`, guessed.
+
+**How cars feel** is `FEEL` in `src/street/driving.js`; `playground/driving.html` changes it while one drives.
 
 **Knocks:** a line of `Blocks` with `car` is a parked car, one with `thing` something that may fall. What falls, at what speed and what it costs the car: `FALLS` in `src/city/furniture.js`, `weight` in `signals.js`; its `fell()` takes it
 out of its row and gives a mesh to throw about. A car of the traffic that is hit harder than `GIVES` leaves its lane for good. A hit car gets a skin of its own (`Cars.raise`), which `Cars.dent` presses in; without a dent, or far away, it goes back

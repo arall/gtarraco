@@ -2,12 +2,14 @@ import * as THREE from 'three';
 import { churchFence } from '../yards/church_fence.js';
 import { lotFence } from '../yards/lot_fence.js';
 import { yardWall } from '../yards/yard_wall.js';
+import { trinquetParking } from '../yards/trinquet_parking.js';
 import { underPorch } from './seu.js';
 import { Roofs } from './roofs.js';
 import { restOn } from './relief.js';
 import { Floors, smaller } from './terraces.js';
 import { LAYER, makeShells, quad, rim } from './shells.js';
 import { shapeOf } from './packed.js';
+import { tightReady } from '../engine/tighten.js';
 import { Porches } from '../fronts/floors.js';
 import { Measured } from './measured.js';
 import { RoofColours, albedo } from './roof_colours.js';
@@ -405,7 +407,7 @@ function levelSlivers(city, ground, relief, seen) {
 }
 
 const shellsBeside = (work) => new Promise((done) => {
-  const here = (e) => { console.error('shell worker', e?.message); done(makeShells(work)); };
+  const here = (e) => { console.error('shell worker', e?.message); tightReady.then(() => done(makeShells(work))); };
   try {
     const w = new Worker(new URL('./shells_worker.js', import.meta.url), { type: 'module' });
     w.onmessage = ({ data }) => { w.terminate(); work.photo.close(); done(data); };
@@ -430,6 +432,7 @@ export function makeBuildings(city, ground, orto, blocks, skip, photos, relief) 
   group.userData.measured = seen;
   group.userData.levelled = levelSlivers(city, ground, relief, seen);
 
+  let parking;
   city.buildings.forEach((b, k) => {
     if (b.gone || skip.has(b.id)) return;
     const rnd = random(k + 1);
@@ -464,6 +467,13 @@ export function makeBuildings(city, ground, orto, blocks, skip, photos, relief) 
       const n = ring.length / 2;
       for (let i = 0; i < n; i++) {
         const a = [ring[i * 2], ring[i * 2 + 1]], e = [ring[(i + 1) % n * 2], ring[(i + 1) % n * 2 + 1]];
+        // End the yard partition inside the cupboard backing in trinquetParking.
+        // The recess in front is open all the way to the house return.
+        if (b.yard && b.id === '274282059_20' && ri === 0 && i === 2) {
+          const fraction = 1.79 / Math.hypot(a[0] - e[0], a[1] - e[1]);
+          e[0] += (a[0] - e[0]) * fraction;
+          e[1] += (a[1] - e[1]) * fraction;
+        }
         const len = Math.hypot(e[0] - a[0], e[1] - a[1]);
         if (len < 0.05) continue;
         const flag = b.f[ri][i];
@@ -493,6 +503,10 @@ export function makeBuildings(city, ground, orto, blocks, skip, photos, relief) 
         // This solid front reaches eye level where the measured roof meets the street.
         const stopTop = ri === 0 && b.id === '815932738_1' && i === 6 ? Math.max(high, Math.max(ga, ge) + 1.6) : high;
         for (const q of porches.stops(a, e, `${b.id}_${i}`)) blocks.add(q.a, q.e, stopTop);
+        if (b.yard && b.id === '274282059_20' && ri === 0 && (i === 3 || i === 4)) {
+          parking = b;
+          continue;
+        }
         if (relief?.has(b, k, ri, edge) && !(house && high < low + 1.8 && !relief.fronts.has(`${b.id}_${i}`))) {
           relief.add(b, k, ri, edge, a, e, ground.at((a[0] + e[0]) / 2, (a[1] + e[1]) / 2), (house && high) || known || (b.levelled && b.t), cut);
           continue;
@@ -534,6 +548,7 @@ export function makeBuildings(city, ground, orto, blocks, skip, photos, relief) 
       }
     });
 
+    if (b === parking) return; // Only the service recess has a canopy.
     // Houses of the old kind are tiled; blocks since the forties have terraces.
     const year = b.y || relief?.year(k) || 0;
     if (house) {
@@ -566,7 +581,8 @@ export function makeBuildings(city, ground, orto, blocks, skip, photos, relief) 
   let floors = null;
   const work = { jobs, rooms: porches.plain(), clay: { ...clay }, grid: { x0, z0, nx, nz, step }, photo: smaller(orto), tiles: [...tiles.map.values()].map(({ pos, nor, uv, layer, tint }) => ({ pos, nor, uv, layer, tint })) };
   /** Wait for it before the houses are looked after by others. */
-  group.userData.stand = shellsBeside(work).then((made) => {
+  group.userData.stand = shellsBeside(work).then(async (made) => {
+    if (parking) { await tightReady; group.add(trinquetParking(ground, parking)); }
     if (made.clay.length) group.add(Roofs.raise(made.clay));
     floors = new Floors(made); group.add(floors.group);
     for (const t of made.walls) if (t) { const mesh = new THREE.Mesh(shapeOf(t), walls); mesh.castShadow = mesh.receiveShadow = true; group.add(mesh); }

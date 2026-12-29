@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { tighten, tightReady } from '../engine/tighten.js';
 import { Front, Letters, Yard, assemble, opening, shade as tone, skin } from '../fronts/core.js';
 import { makePlants } from '../city/plants.js';
 import { raisePalms } from './palms.js';
@@ -567,6 +568,32 @@ function posts(k, ground, square) {
 }
 const CONES = [[287.8, -10], [287.5, -8.2], [287.1, -6.3], [285.7, -4], [284.5, -2.2], [282.6, -0.6], [281, 0.7], [279.4, 2.8], [203.9, 24.8], [205.6, 22.9], [207.1, 21], [209, 19.8], [210.9, 18.8]], CUBES = [[308.9, -26.5], [309.9, -28], [311.1, -29.8], [312.3, -31.4], [313.5, -33], [319.2, -32.4]];
 
+/**
+ * The pavement between the fence and the corner of c3733701CF5533D. Its 4 m node (278, 6) also carries the edge of the excavation and stays low, so this
+ * piece has heights of its own: the same triangles with that node at 57.05, which fits the 74 points of the laser there (0.10 m on average).
+ */
+const SHELF = [[278, 2], [282, 2], [282, 5.411], [280.6, 4.4], [278.3, 6.6], [276.15, 6], [276, 4]], SHELF_NODE = [278, 6, 57.05];
+let shelfAt = null, underShelf = null;
+function raiseShelf(ground) {
+  const at = underShelf = ground.at.bind(ground), [x0, z0, y] = SHELF_NODE, rise = y - at(x0, z0);
+  shelfAt = (x, z) => { const u = (x - x0) / ground.step, v = (z - z0) / ground.step; return at(x, z) + rise * Math.max(0, 1 - Math.max(Math.abs(u), Math.abs(v), Math.abs(u + v))); };
+  ground.at = (x, z) => (!ground.plain && x > 276 && x < 282 && z > 2 && z < 6.6 && inside(SHELF, x, z) ? shelfAt(x, z) : at(x, z));
+}
+/** Its floor beyond the square, the face of its edge over the ruins (guessed: rubble), the slabs along the house and the concrete slope up to the garage. */
+function shelf(k, ground) {
+  over(k, { at: shelfAt }, [[278.4, 3.5], [282, 4.32], [282, 5.411], [280.6, 4.4], [278.3, 6.6], [276.15, 6], [277.85, 4.17]], 0.025, S.oak);
+  over(k, ground, [[269.8, -3], [278.4, 3.5], [277.85, 4.17], [269.31, -2.36]], 0.025, S.oak);
+  const rim = SHELF.slice(2, 6);
+  for (let i = 0; i + 1 < rim.length; i++) {
+    const [a, b] = [rim[i], rim[i + 1]], P = (p, y) => [p[0], y, p[1]], top = (p) => shelfAt(...p) + 0.025, foot = (p) => Math.min(underShelf(...p), 56) - 0.3;
+    k.f.quad(P(a, foot(a)), P(b, foot(b)), P(b, top(b)), P(a, top(a)), S.field, [b[1] - a[1], 0, a[0] - b[0]]);
+  }
+  // The described foot of the garage (h 1.32) lies at 56.96, some 7 to 16 cm over the pavement. In the photographs the slope lies inside the reveal; here it lies before the wall.
+  const g = k.front([277.88, 4.13], [267.8, -3.58]), SILL = 56.96, OUT = 0.35, n = 4, low = (x) => { const [a, , b] = g.world(x, 0, OUT); return ground.at(a, b) + 0.027; };
+  for (let i = 0; i < n; i++) { const [a, b] = [i, i + 1].map((j) => 1.67 + 2.23 * j / n); g.quad([a, low(a), OUT], [b, low(b), OUT], [b, SILL, 0], [a, SILL, 0], S.pale, [0, 1, 0.3]); }
+  for (const [x, w] of [[1.67, -1], [3.9, 1]]) g.tri([x, low(x) - 0.3, 0], [x, low(x), OUT], [x, SILL, 0], S.pale, [w, 0, 0]);
+}
+
 /** Where Carrer de la Nau and Carrer de l'Enrajolat meet: floors of slate and travertine, the bed with an edge of rusty steel [x, z, top], its palms, steps beside it. */
 const BED = [[279.2, -13.8, 58.5], [282, -10.7, 58.15], [278.3, -7.3, 57.5], [275.8, -8.7, 57.55]];
 const DWARFS = [[279.4, -10.8, 2.7, 1.5, 0.1, 0.1], [278.7, -10, 1.7, 1.15, -0.25, 0.3], [278.1, -10.8, 1.3, 1, -0.5, -0.1], [277.8, -11.2, 0.9, 0.85, -0.45, -0.4], [279.9, -10.3, 0.35, 0.8, 0.1, 0.1], [277.6, -9.6, 0.9, 0.95, -0.35, 0.3]];
@@ -601,6 +628,19 @@ export function clearCircus(city, ground, data, photos, things = []) {
   // The streets get their true level; the houses stay where they were measured (see Ground.houses).
   ground.earlier ??= new Float32Array(ground.h.length);
   for (const [i, j, h] of data.nodes) { const k = j * ground.nx + i; ground.earlier[k] += ground.h[k] - h; ground.h[k] = h; }
+  // Enrejolat: the 4 m triangles borrow a node from the pit. Replace only its
+  // barycentric contribution on the street side of the two retaining walls.
+  const at = ground.at.bind(ground);
+  ground.at = (x, z) => {
+    const y = at(x, z);
+    if (ground.plain || x <= 206 || x >= 214 || z <= -46 || z > -40.99) return y;
+    // Use the rounded paving vertices from nau.json, including the corner.
+    const rim = -40.995 + Math.min((x - 213.9) * 4.992 / 4.899, (213.9 - x) * 4.401 / 2.901);
+    if (z > rim + 1e-6) return y;
+    const dx = x - 210, dz = z + 42;
+    const weight = Math.max(0, 1 - Math.max(Math.abs(dx), Math.abs(dz), Math.abs(dx + dz)) / 4);
+    return y + weight * (57.24 - 51.22);
+  };
 }
 
 /** Opens the terrain over the excavation. */
@@ -622,10 +662,11 @@ export function digCircus(terrain, ground, data) {
   // The terrace over the stands of Trinquet Vell lies under the street beside it: wheels stand on it, not on the terrain.
   const at = ground.at.bind(ground);
   ground.at = (x, z) => (!ground.plain && x > 210 && x < 259 && z < -10 && z > -48 && inside(RAMP, x, z) ? RAMP_LEVEL : at(x, z));
+  raiseShelf(ground);
 }
 
 /** [middle, how far from it the full version is shown, what is built]: apart, so that each is hidden when houses or walls cover it. */
-const PARTS = [[[302, -3], 95, [pretori]], [[320, -8], 70, [court]], [[297, 9], 70, [ramp]], [[276, 26], 80, [along]], [[221, 80], 90, [monges]], [[222, 74], 85, [lawn]], [[228, 46], 80, [cavea]], [[208, 42], 80, [pit]], [[208, 22], 60, [(k, g) => posts(k, g, 0)]], [[312, -30], 75, [(k, g) => posts(k, g, 1)]], [[281, -7], 65, [corner]], [[346, -12], 110, [museum]], [[241, 16], 80, [mural]],
+const PARTS = [[[302, -3], 95, [pretori]], [[320, -8], 70, [court]], [[297, 9], 70, [ramp]], [[276, 26], 80, [along]], [[221, 80], 90, [monges]], [[222, 74], 85, [lawn]], [[228, 46], 80, [cavea]], [[208, 42], 80, [pit]], [[208, 22], 60, [(k, g) => posts(k, g, 0)]], [[312, -30], 75, [(k, g) => posts(k, g, 1)]], [[281, -7], 65, [corner, shelf]], [[346, -12], 110, [museum]], [[241, 16], 80, [mural]],
   [[230, -27], 75, [trinquet]], [[236, -28], 70, [terrace]], [[234, -4], 70, [trinquetGarden]], [[114, -107], 75, [sedassos]], [[84, -130], 70, [yards]]];
 // Only pieces independent of the street height overrides can be built from the survey alone.
 const detail = { cavea, vaults, pretori, ramp, monges, mural };
@@ -646,7 +687,11 @@ export function circusHead(ground, blocks, materials, startWorker) {
       const k = new Site(fine);
       for (const m of make) if (!fine || !worker || m !== detail[name]) m(k, ground);
       if (make[0] === along && (!fine || !worker)) vaults(k);
-      const g = k.build(materials, letters); group.add(g); return g;
+      const g = k.build(materials, letters);
+      if (make.includes(shelf)) tightReady.then(() => {
+        for (const m of g.children) if (m.material === materials.solid) tighten(m.geometry);
+      });
+      group.add(g); return g;
     });
     near.visible = false;
     const site = { at, reach, near, far, ready: !worker || !name };

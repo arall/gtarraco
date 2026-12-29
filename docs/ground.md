@@ -10,6 +10,8 @@ Run `scripts/ground/claustre_lane_ground.py` after `scripts/ground/claustre_grou
 
 Register new standalone surveys in `src/city/pavings.json`. The game, parking fitter and street map use this list. Balcó, Ferrers and Prim have their own loaders.
 
+Run `cols_gap_ground.py` after `part_alta_ground.py` for the west end of Plaça de les Cols. The grid repeats and the slab margin continue the pattern visible on the square.
+
 | file | does |
 |---|---|
 | `scripts/panos/ground_views.py` | top views for reading: `ortho` (ICGC, 5 cm a pixel), `mosaic` (panoramas on the ground plane, 0.5-2 cm), `ruled` |
@@ -125,6 +127,8 @@ Steps of the town hall, axis `AJUNT`: landing 48.76, square 48.05 to 48.5, five 
 Measured: levels (LiDAR), edges and feet from the panoramas where the car drove (s 0-45, s 128-150, all the streets). From the orthophoto only: awnings and benches between s 45 and 128 (0.3 to 0.5 m).
 
 ## Cavallers, Nau and the lanes between
+At Enrejolat (213.67, -45.73), `clearCircus` in `circus_head.js` substitutes the adjacent street level (57.24 m, LiDAR 57.28 m) for the pit node (210, -42) in the interpolation above the retaining walls. Paving and wheels share the correction. The base grid still shows the dip in `street_bumps.py`.
+
 `scripts/ground/nau_ground.py` writes `public/city/ground/nau.json`: sandy slabs with panels of pebbles in Cavallers and Destral, dark slabs in Nau, Comte, Mediona and Natzaret, travertine in Enrajolat, sandy slabs in Ferrers,
 asphalt in the Pallol. It joins `part_alta.json` without a seam and stops at the pits of the circus. Guessed: the panels of Cavallers at s 54-62 and 84-96 (burnt out in the pictures).
 
@@ -219,6 +223,39 @@ Run `scripts/ground/figueres_patch_ground.py` after Cristina for the López Pel�
 
 The surveys now include the mouths of Maliol, Vivaldi and the side street at s=226 on Companys, Port up to Reial, Smith towards Nou de Sant Pau, Reial towards Comerç and Cartagena to its T junction. Near Rovira, Salut, Torroja and Via Augusta the surveys stop at the terrain or imagery limits. Kerb locations in shadow and widths at the ends are estimates; see the individual survey scripts.
 
+Run `mendez_pons_ground.py` after `pons_ground.py` for Méndez Núñez between Armanyà and Pons d'Icart. Panel spacing, tile sizes and bollard offsets are estimates.
+
+Run `destral_ground.py` after Nau and Part Alta. The frame widths, widening and shaded transverse rows are estimated from nearby panels.
+
+Run `mendez_nord_ground.py` after Rambla and Pons. The shaded panel widths and spacing are estimates based on the Armanyà entrance and the orthophoto.
+
+Run `fortuny_gas_ground.py` after Gasòmetre, `reding_fortuny_ground.py` after Fortuny, and `fortuny_mid_ground.py` after both Fortuny and Fortuny Gas. Kerb returns, tile sizes and the parking edge in shade are estimates. `cervantes_unio_ground.py` runs after Unió and `cervantes_soler_ground.py` after it; Fortuny Mid shares its crossing with the latter, in either order.
+
+Run `governador_corsini_ground.py` after Corsini, then `governador_colom_ground.py`. The pedestrian paving follows the existing terrain. Tile sizes, the drain width and the ends of the dark courses near Colom are estimates.
+
+### Carrer d'Ixart
+
+Run `ixart_ground.py` after `rambla_west_ground.py` and `august_ground.py`.
+The connector uses both pairs of kerb endpoints. Kerb positions behind parked cars,
+the slab repeat and the worn parking dashes are estimates.
+
+At the foot of c3733701CF5533D the nodes are fitted to the LiDAR. Node (278, 6) keeps its old height, since raising it would lift the edge of the circus excavation by up to 2.4 m:
+`SHELF` in `src/landmarks/circus_head.js` therefore gives the pavement between the fence and the corner heights of its own (that node at 57.05, 0.10 m from the 74 laser points on average), stopping at the edge of the excavation.
+The same place lays the slabs along the house and the concrete slope to its garage. Guessed: the rubble face under the edge, and the reach of the slope, 0.35 m before the wall where the real one lies inside the reveal.
+
+Run `nau_east_ground.py` after Nau for the approach to the Pretori. The grey slab sizes and free edges near the planting are estimates.
+
+## Access and surface checks
+
+List both ends of the street, side entrances, changes of level and the edges shared with landmarks. For each connection:
+
+Run `python3 scripts/ground/street_bumps.py Enrejolat --top 10` with the street name. Omit the name for a citywide ranking. This screens the base grid only: verify peaks in the game, where terraces and excavations may override that grid.
+
+1. Save eye-level views looking both ways and down at the join. Include both landings and the first and last step. Repeat at a distance to check the simpler mesh. Look for daylight under the floor, exposed terrain and seams behind kerbs.
+2. Walk from several metres before the entrance to several metres past the exit and back using normal controls. Check the middle and both margins of the usable width. A camera moved along a path bypasses collision. Check that rails stop at the opening, their collision segments agree, and the player cannot fall through the protected edge.
+3. Sample `ground.top` along and across the path at 25 cm intervals. Compare consecutive slopes and the departure from a straight grade over 2 and 4 m. Inspect sudden reversals, isolated peaks and dips against camera levels and LiDAR. Separate stair risers, kerbs, drains and real changes of grade. Keep the measured fall; adjust only unsupported deviations through `street_levels.py`. Check nearby thresholds, crossings and excavations again.
+4. Record path endpoints, directions, failed positions and remaining uncertainties in the PR. A blocked entrance or open seam needs repair and a repeat walk before delivery. For example, at Enrejolat walk the western stairs as well as the eastern landing.
+
 ## Another street
 1. `Axis(a, b)` in `ground_views.py`, then `mosaic`: where two roadways lie at different heights read each with its `row` of cameras; with a `lift` for pavements, with `slope=True` on a hill (it takes the fall from the camera of the car).
    The panoramas are turned by `TURN` (`views.py`); the Rambla was read before that was known, up to 10 cm off at 5 m.
@@ -226,6 +263,6 @@ The surveys now include the mouths of Maliol, Vivaldi and the side street at s=2
    A survey script on `ground_plan.py`; `part_alta_ground.py` is the example. The outline is the free space between the houses of `local/city.json`, 0.7 m into them.
 3. Check that it says `missing 0.0`, draw the areas over the house plan, and look for lanes that end too early.
 4. Add its name to `src/city/pavings.json`.
-5. New surface: a name in `KINDS` and a branch in the shader of `paving.js`. New kerb: a cross-section in `STONES`.
+5. New surface: a name in `KINDS`, the same name in one of `FAMILIES` (the one it mostly lies beside) and a branch in the shader of `paving.js`, always written `vKind == K_NAME`: every family has a shader of its own, from which the branches of the others are taken out. New kerb: a cross-section in `STONES`.
 6. Compare with `house_check.mjs`; judge colours in the sun and in the shade. The shader warms the light in the shade (by `aomap_fragment`), measured against
    26 spots in the panoramas; do not make a stone warmer to mend a blue shade.

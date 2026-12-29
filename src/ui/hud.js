@@ -1,12 +1,13 @@
 import { atlas } from './atlas.js';
 import { onLanguage, t as words } from './i18n.js';
+import { makeHints } from './keys.js';
 import { PLACES } from '../player/places.js';
 
 const $ = (s) => document.querySelector(s);
 
-/** What is written over the picture: speed, street, state of the car, the buttons of the places; and the map. */
+/** What is written over the picture: speed, street, state of the car, the keys of what one is doing; and the map with its places. */
 export function setupHud(my) {
-  const { city, ground, me, keys, fly, go, swap, teleport, condition } = my;
+  const { city, ground, me, keys, fly, go, teleport, condition } = my;
 
   const dash = document.createElement('div'); dash.id = 'dash'; dash.className = 'pill'; dash.hidden = true; dash.innerHTML = '<span></span><b></b><div class="gauge"><i></i></div>'; document.body.append(dash);
   /** Name, gear and condition of the driven car. */
@@ -17,8 +18,10 @@ export function setupHud(my) {
     gauge.title = words('carState'); gauge.classList.toggle('bad', left < 0.35); gauge.firstChild.style.transform = `scaleX(${left})`;
   }
   const navigation = atlas(city, ground, me, keys, teleport, my.play);
+  const hints = makeHints();
   function hud() {
     if (my.tick++ % 6) return;
+    const mode = document.body.dataset.mode = fly.on ? 'fly' : me.mode; if (my.intro >= 1 && !my.waiting && $('#loading').classList.contains('gone')) hints(mode);
     $('#speed span').textContent = Math.round(fly.on ? fly.y - me.y : Math.abs(me.v) * 3.6);
     $('#speed small').textContent = fly.on ? words('high') : 'km/h';
     dashboard();
@@ -33,12 +36,11 @@ export function setupHud(my) {
     navigation.update(name);
   }
 
-  if (matchMedia('(pointer: coarse)').matches) { const b = document.createElement('button'); b.id = 'swap'; b.className = 'pill'; b.textContent = '🚲'; b.onclick = swap; document.body.append(b); }
   PLACES.forEach((p, i) => {
     const b = document.createElement('button');
     const label = () => { b.textContent = `${i + 1} ${p.key ? words(p.key) : p.name}`; };
     label(); onLanguage(label);
-    b.onclick = () => { go(p); my.intro = 1; b.blur(); };
+    b.onclick = () => { $('#atlas').close(); go(p); my.intro = 1; };
     $('#places').append(b);
   });
 

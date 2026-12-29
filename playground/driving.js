@@ -11,9 +11,11 @@ import { setupPlacing } from '../src/player/placing.js';
 import { playerState } from '../src/player/state.js';
 import { Bike } from '../src/street/bike.js';
 import { plate } from '../src/street/car.js';
+import { tightReady } from '../src/engine/tighten.js';
 import { Cars } from '../src/street/cars.js';
 import { contacts } from '../src/street/contact.js';
 import { Crowd } from '../src/street/crowd.js';
+import { FEEL } from '../src/street/driving.js';
 import { loadFolk, throng } from '../src/street/folk.js';
 import { human } from '../src/street/human.js';
 import { Signals } from '../src/street/signals.js';
@@ -37,6 +39,7 @@ const get = async (n) => (await fetch(`${base}cars/${n}.json`)).json();
 const [catalogue, fleet, colours, service, wardrobe, walker, asphalt] = await Promise.all([get('catalogue'), get('fleet'), get('colours'), get('service'), loadPeople(false), human('player', { rhythm: 0.5 }, false), new THREE.TextureLoader().loadAsync(`${base}tex/asphalt_c.jpg`), loadFolk(renderer)]);
 asphalt.wrapS = asphalt.wrapT = THREE.RepeatWrapping; asphalt.anisotropy = 8; asphalt.colorSpace = THREE.SRGBColorSpace;
 
+await tightReady;
 const blocks = new Blocks(), { roads, walks, lights } = ways(), cars = new Cars(ground, blocks, { catalogue, fleet, colours, service, parking: [] });
 const crowd = new Crowd(ground, blocks, wardrobe, walks), traffic = new Traffic(ground, cars, roads), bike = new Bike(); traffic.meet(crowd); crowd.traffic = traffic; bike.group.visible = false;
 const actors = new THREE.Group(), mine = new THREE.Group(); mine.add(bike.group, walker.group); actors.add(mine, cars.loose, crowd.group, throng(), traffic.group); scene.add(actors, cars.group);
@@ -101,6 +104,18 @@ $('#people').onchange = (e) => { if (!e.target.checked) for (const o of [...crow
 $('#traffic').onchange = (e) => { if (!e.target.checked) { for (const c of traffic.all) if (c.lane) traffic.gone(c); traffic.draw(); } else traffic.fresh = true; };
 for (const el of document.querySelectorAll('#panel select, #panel input, #panel button')) for (const event of ['change', 'click']) el.addEventListener(event, () => { if (el.tagName !== 'SELECT' || event === 'change') el.blur(); });
 function mend() { const c = my.car ?? my.other; if (c?.skin) cars.mend(c); last.blow = last.most = 0; }
+
+/** What src/street/driving.js knows as FEEL, to be moved while one drives: [name, what it is, least, most, step]. The page keeps it; the game does not. */
+const KNOBS = [['power', 'Potencia', 0.4, 2.5, 0.05], ['brakes', 'Frenos', 0.4, 2, 0.05], ['grip', 'Agarre', 0.4, 1.4, 0.02], ['slide', 'Agarre con freno de mano', 0.1, 1, 0.05], ['nose', 'Peso delante', 0.4, 0.7, 0.01], ['tall', 'Altura del peso', 0.2, 0.5, 0.005], ['sag', 'Blandura del muelle', 0.04, 0.2, 0.01], ['damping', 'Amortiguador', 0.1, 1, 0.02], ['lock', 'Giro máximo', 0.3, 0.9, 0.02], ['hands', 'Rapidez del volante', 0.6, 5, 0.1]];
+const GAME = { ...FEEL }, KEPT = 'gtarraco.playground.feel'; try { const kept = JSON.parse(localStorage.getItem(KEPT)) ?? {}; for (const [n, , a, b] of KNOBS) if (kept[n] >= a && kept[n] <= b) FEEL[n] = kept[n]; } catch { /* nothing kept */ }
+/** The car is built anew where it is, as fast as it was. */
+function feel(n, v) { FEEL[n] = v; try { localStorage.setItem(KEPT, JSON.stringify(FEEL)); } catch { /* not kept */ } if (my.driving?.body) { launch = Math.max(0, me.v); my.driving.remove(); } }
+const knobs = KNOBS.map(([n, name, min, max, step]) => {
+  const label = document.createElement('label'), says = document.createElement('b'), input = Object.assign(document.createElement('input'), { type: 'range', min, max, step, value: FEEL[n] }), tell = () => { says.textContent = `${FEEL[n]}${FEEL[n] === GAME[n] ? '' : ` (juego: ${GAME[n]})`}`; input.value = FEEL[n]; };
+  input.dataset.feel = n; input.oninput = () => { feel(n, +input.value); tell(); }; label.append(`${name} `, says, input); $('#knobs').append(label); tell(); return tell;
+});
+$('#asGame').onclick = () => { for (const [n] of KNOBS) feel(n, GAME[n]); knobs.forEach((f) => f()); };
+$('#copy').onclick = () => navigator.clipboard.writeText(JSON.stringify(FEEL)).then(() => { $('#copy').textContent = 'Copiado'; setTimeout(() => { $('#copy').textContent = 'Copiar'; }, 1200); }, () => {});
 
 addEventListener('keydown', (e) => {
   if (e.metaKey || e.ctrlKey || e.altKey || e.target.tagName === 'SELECT') return; if (/^(Arrow|Space)/.test(e.code)) e.preventDefault(); if (e.repeat) return; keys.add(e.code);

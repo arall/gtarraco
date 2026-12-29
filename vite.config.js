@@ -1,6 +1,7 @@
 import { execFile } from 'node:child_process';
 import { cpSync, mkdirSync, writeFileSync } from 'node:fs';
 import { defineConfig } from 'vite';
+import { packModels } from './scripts/engine/pack_models.mjs';
 
 /** Keeps the notes made with the key N in local/notes/, each with a picture of the game (src/ui/review.js). */
 const notes = {
@@ -36,9 +37,18 @@ const houses = (open) => ({
   },
 });
 
+let out;
+/** No build goes out with its models unpacked; one that is not known stops it. */
+const models = {
+  name: 'models',
+  apply: 'build',
+  configResolved(config) { out = config.build.outDir; },
+  async closeBundle() { await packModels(out); },
+};
+
 export default defineConfig(({ mode }) => ({
   base: process.env.BASE_PATH || '/', // GitHub Pages serves the open copy from /<name of the repository>/
-  plugins: [notes, ['private', 'open'].includes(mode) && houses(mode === 'open')],
+  plugins: [notes, models, ['private', 'open'].includes(mode) && houses(mode === 'open')],
   build: { outDir: mode === 'private' ? 'dist-private' : 'dist', rolldownOptions: { input: ['private', 'open'].includes(mode) ? ['index.html', 'mapa.html'] : 'index.html' } },
   worker: { format: 'es' },
   server: { watch: { ignored: ['**/local/**', '**/data/**', '**/dist-private/**'] } },

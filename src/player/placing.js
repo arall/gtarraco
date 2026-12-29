@@ -24,13 +24,18 @@ export function setupPlacing(my) {
     my.car = cars.take(c); reflectStreet(my.car.material); mine.add(my.car.group); put(c.x, c.z, c.yaw); me.mode = 'car'; doors(c.x, c.z);
     if (!c.taken) { c.taken = true; my.play.wrong('steal'); }
   }
+  /** What one on foot would get on here: { bike } or { car }, or null. */
+  function offer() {
+    if (mapOnly || me.low || me.mode !== 'foot') return null;
+    const c = cars.nearest(me.x, me.z), b = bike.group.position;
+    if (bike.group.visible && Math.hypot(b.x - me.x, b.z - me.z) < 2 && (!c || Math.hypot(c.x - me.x, c.z - me.z) > 2.4)) return { bike };
+    return c ? { car: c } : null;
+  }
   function change() {
     if (mapOnly || me.low) return;
     if (me.mode === 'foot') {
-      const c = cars.nearest(me.x, me.z), b = bike.group.position;
-      if (bike.group.visible && Math.hypot(b.x - me.x, b.z - me.z) < 2 && (!c || Math.hypot(c.x - me.x, c.z - me.z) > 2.4)) { put(b.x, b.z, bike.group.rotation.y); me.mode = 'bike'; } else if (c) {
-        board(c);
-      } else return;
+      const to = offer(), b = bike.group.position;
+      if (to?.bike) { put(b.x, b.z, bike.group.rotation.y); me.mode = 'bike'; } else if (to) board(to.car); else return;
     } else {
       if (Math.abs(me.v) > 2.5) return;
       const wide = me.mode === 'car' ? my.car.kind.W / 2 + 0.45 : 0.6, yaw = me.yaw, s = Math.sin(yaw), c = Math.cos(yaw);
@@ -136,5 +141,5 @@ export function setupPlacing(my) {
     return true;
   }
 
-  Object.assign(my, { push, put, go, change, settle, garage, reach, run, callBike, swap, rescue, takeOff, land, teleport });
+  Object.assign(my, { push, put, go, offer, change, settle, garage, reach, run, callBike, swap, rescue, takeOff, land, teleport });
 }

@@ -106,9 +106,12 @@ def main():
     houses += late + small + [infill[key] for key in append]
     covered = unary_union([s for *_, s in houses])
 
+    # Preserve the uncovered part of a surveyed block even when more than
+    # half was replaced. It still goes through the normal clipping below.
+    keep_rest = set(corrections.get('keep_rest', []))
     gone = 0
     for b, s in zip(old, shapes):
-        if b['id'] not in KEEP and s.area > 0 and s.intersection(covered).area > 0.5 * s.area:
+        if b['id'] not in KEEP and b['id'] not in keep_rest and s.area > 0 and s.intersection(covered).area > 0.5 * s.area:
             b['gone'] = 1
             gone += 1
 

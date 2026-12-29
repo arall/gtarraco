@@ -1,9 +1,9 @@
 /** How the player moves, a step at a time: riding, walking, driving, flying; `pose` puts bike, body or car in its place. */
 export function setupMoving(my) {
-  const { scene, ground, blocks, cars, traffic, trains, under, bike, walker, mine, shade, me, look, touch, fly, down, push, run } = my;
+  const { scene, ground, blocks, cars, traffic, trains, under, bike, walker, mine, shade, me, look, touch, fly, down, ahead, back, push, run } = my;
 
   function ride(dt) {
-    const pedalling = down('KeyW', 'ArrowUp') || touch.on, braking = down('KeyS', 'ArrowDown');
+    const pedalling = ahead(), braking = back();
     const want = (down('KeyA', 'ArrowLeft') ? 1 : 0) - (down('KeyD', 'ArrowRight') ? 1 : 0) - (touch.on ? touch.x : 0);
     const fx = -Math.sin(me.yaw), fz = -Math.cos(me.yaw);
     const slope = (ground.at(me.x + fx * 0.8, me.z + fz * 0.8) - ground.at(me.x - fx * 0.8, me.z - fz * 0.8)) / 1.6;
@@ -42,7 +42,7 @@ export function setupMoving(my) {
 
   function walk(dt) {
     if (!drivingAsked && cars?.nearest(me.x, me.z, 20)) askDriving();
-    const on = (down('KeyW', 'ArrowUp') || touch.on ? 1 : 0) - (down('KeyS', 'ArrowDown') ? 1 : 0), side = (down('KeyD', 'ArrowRight') ? 1 : 0) - (down('KeyA', 'ArrowLeft') ? 1 : 0) + (touch.on ? touch.x : 0);
+    const on = (down('KeyW', 'ArrowUp') ? 1 : 0) - (down('KeyS', 'ArrowDown') ? 1 : 0) + touch.y, side = (down('KeyD', 'ArrowRight') ? 1 : 0) - (down('KeyA', 'ArrowLeft') ? 1 : 0) + touch.x;
     const goes = on || side, want = my.play.sprint(goes && down('ShiftLeft', 'ShiftRight'), dt) ? 5.2 : goes ? 1.55 : 0;
     me.v += (want - me.v) * Math.min(1, dt * 8);
     if (!goes && me.v < 0.05) me.v = 0;
@@ -58,8 +58,8 @@ export function setupMoving(my) {
   /** Springs, tyres and knocks: src/street/driving.js. It comes when the player first walks near a car; the car stands still until it is there. */
   let drivingAsked = null;
   function askDriving() {
-    drivingAsked ??= Promise.all([import('../street/jolt.js'), import('../street/knocks.js')]).then(async ([{ loadDriving }, { Knocks }]) => {
-      my.knocks = new Knocks({ ground, blocks, cars, traffic, trains, under, changed: () => shade.soon(), heard: (...q) => my.sound.knock(...q), struck: (c, speed) => { if (c === my.car) { my.play.hurt((speed - 6) * 0.03); my.play.crash(speed); } }, fell: () => my.play.wrong('thing'), rammed: (c) => my.play.rammed(c) }); scene.add(my.knocks.smoke.points); my.driving = await loadDriving(my.knocks);
+    drivingAsked ??= Promise.all([import('../street/jolt.js'), import('../street/knocks.js'), import('../street/ragdoll.js')]).then(async ([{ loadDriving }, { Knocks }, { Falls }]) => {
+      my.knocks = new Knocks({ ground, blocks, cars, traffic, trains, under, changed: () => shade.soon(), heard: (...q) => my.sound.knock(...q), struck: (c, speed) => { if (c === my.car) { my.play.hurt((speed - 6) * 0.03); my.play.crash(speed); } }, fell: () => my.play.wrong('thing'), rammed: (c) => my.play.rammed(c) }); scene.add(my.knocks.smoke.points); my.driving = await loadDriving(my.knocks); if (my.crowd) my.crowd.falls = new Falls(my.driving, ground);
     }).catch((e) => { console.error('no driving', e); drivingAsked = null; });
   }
   /** What is left of a car, 1 to 0: `hurt` adds up the m/s of its knocks. */
@@ -68,7 +68,7 @@ export function setupMoving(my) {
     if (!my.driving) { askDriving(); return; }
     const goes = condition(my.car) > 0;   // a dead engine still lets one brake
     my.driving.skill = my.play.skill.wheel;
-    my.driving.update(me, my.car, { dead: !goes, gas: goes && (down('KeyW', 'ArrowUp') || touch.on), back: down('KeyS', 'ArrowDown') && (goes || me.v > 0.5), hand: down('Space'), want: (down('KeyA', 'ArrowLeft') ? 1 : 0) - (down('KeyD', 'ArrowRight') ? 1 : 0) - (touch.on ? touch.x : 0) }, dt);
+    my.driving.update(me, my.car, { dead: !goes, gas: goes && ahead(), back: back() && (goes || me.v > 0.5), hand: down('Space'), want: (down('KeyA', 'ArrowLeft') ? 1 : 0) - (down('KeyD', 'ArrowRight') ? 1 : 0) - (touch.on ? touch.x : 0) }, dt);
   }
 
   /** Puts what the player moves in its place. */
@@ -95,7 +95,7 @@ export function setupMoving(my) {
 
   function soar(dt) {
     me.yaw += ((down('ArrowLeft') ? 1 : 0) - (down('ArrowRight') ? 1 : 0)) * 1.6 * dt;
-    const on = (down('KeyW', 'ArrowUp') ? 1 : 0) - (down('KeyS', 'ArrowDown') ? 1 : 0), side = (down('KeyD') ? 1 : 0) - (down('KeyA') ? 1 : 0), up = (down('Space') ? 1 : 0) - (down('ControlLeft', 'ControlRight') ? 1 : 0);
+    const on = (down('KeyW', 'ArrowUp') ? 1 : 0) - (down('KeyS', 'ArrowDown') ? 1 : 0) + touch.y, side = (down('KeyD') ? 1 : 0) - (down('KeyA') ? 1 : 0) + touch.x, up = (down('Space') ? 1 : 0) - (down('ControlLeft', 'ControlRight') ? 1 : 0);
     if (up) fly.rise = 0;
     // The higher, the faster: slow beside a roof, quick over the town.
     const speed = Math.min(160, 7 + 0.55 * (fly.y - me.y)) / Math.max(1, Math.hypot(on, side)), s = Math.sin(me.yaw), c = Math.cos(me.yaw), k = Math.min(1, dt * 6);

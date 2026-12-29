@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { Letters, MATERIALS, Yard } from '../fronts/core.js';
 import { random } from '../city/buildings.js';
 import { stack } from '../city/surfaces.js';
+import { fetchModel } from '../engine/packed_model.js';
 
 /** The plan calls the monument by this name; its pieces are not built as houses. */
 export const ARENA = '274282056_';
@@ -18,7 +19,7 @@ const lin = Object.fromEntries(Object.entries(TINT).map(([k, t]) => [k, new THRE
 /** What scripts/landmarks/amphitheatre.py measured: the ground, its kinds, the seats, the tops of the walls. */
 export async function loadAmphitheatre(base) {
   const get = (end, kind) => fetch(`${base}amphitheatre.${end}`).then((r) => { if (!r.ok) throw new Error(`amphitheatre.${end}`); return r[kind](); });
-  const FINE = ['grain', 'pebble', 'grass', 'soil'].map((n) => `ground/${n}`), [data, buffer, blob, scans, bumps] = await Promise.all([get('json', 'json'), get('bin', 'arrayBuffer'), get('png', 'blob'), stack(FINE, 'c'), stack(FINE, 'n')]);
+  const FINE = ['grain', 'pebble', 'grass', 'soil'].map((n) => `ground/${n}`), [data, buffer, blob, scans, bumps] = await Promise.all([get('json', 'json'), fetchModel(`${base}amphitheatre.bin`), get('png', 'blob'), stack(FINE, 'c'), stack(FINE, 'n')]);
   data.scans = scans; data.bumps = bumps;
   const image = await createImageBitmap(blob, { colorSpaceConversion: 'none' }), c = document.createElement('canvas');
   c.width = data.w; c.height = data.h;

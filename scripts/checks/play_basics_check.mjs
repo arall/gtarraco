@@ -3,7 +3,7 @@
 import { mkdirSync } from 'node:fs';
 import puppeteer from 'puppeteer-core';
 
-const out = process.argv[2], browser = await puppeteer.launch({ protocolTimeout: 600000, executablePath: process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: true, args: ['--mute-audio', ...(process.platform === 'darwin' ? ['--use-angle=metal'] : [])] });
+const out = process.argv[2], browser = await puppeteer.launch({ protocolTimeout: 600000, executablePath: process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: true, args: ['--mute-audio', ...({ darwin: ['--use-angle=metal'], win32: ['--use-angle=d3d11', '--ignore-gpu-blocklist', '--enable-gpu'] }[process.platform] ?? [])] });
 let bad = 0; const check = (name, ok, more = '') => { if (!ok) bad++; console.log(ok ? 'ok  ' : 'BAD ', name, more); };
 mkdirSync(out, { recursive: true });
 try {
@@ -29,7 +29,7 @@ try {
   await press('KeyJ'); await wait(0.3); check('list of missions', (await text('#pause')).includes('La mida')); await shot('5_missions');
   await click('Partides'); await click('Desa'); await shot('6_saves'); check('slot kept', await page.evaluate(() => JSON.parse(localStorage['gtarraco.slot.1']).cash === 58.6));
   await page.evaluate(() => { game.play.state.cash = 1; }); await click('Carrega'); await click('Segur?'); await wait(0.5); s = await state(); check('slot loaded', s.cash === 58.6, s.cash);
-  await press('Escape'); await wait(0.3); await click('Opcions'); await shot('7_options'); await press('Escape'); await wait(0.3); check('Escape opens and shuts', !(await page.evaluate(() => game.play.paused)));
+  await press('Escape'); await wait(0.3); check('Escape opens the menu', await page.evaluate(() => game.play.paused)); await click('Opcions'); await shot('7_options'); await press('Escape'); await wait(0.3); check('Escape opens and shuts', !(await page.evaluate(() => game.play.paused)));
 
   await press('KeyM'); await wait(0.5); await shot('8_map'); await page.mouse.click(760, 420); await wait(0.3); check('a spot has a name', (await text('#atlas section strong')).length > 2, await text('#atlas section strong')); await shot('9_spot');
   await page.evaluate(() => { document.querySelectorAll('#atlas section button')[0].click(); }); await press('Escape'); await wait(0.6); check('destination marked', (await text('#goal')).includes('📍'), await text('#goal'));

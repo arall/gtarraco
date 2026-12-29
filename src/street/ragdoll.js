@@ -38,10 +38,10 @@ export class Ragdoll {
       s.mOverrideMassProperties = Jolt.EOverrideMassProperties_CalculateInertia; s.mMassPropertiesOverride.mMass = KG * share * scale ** 3; s.mFriction = 0.7; s.mRestitution = 0.05; s.mLinearDamping = 0.05; s.mAngularDamping = 0.35; s.mMotionQuality = Jolt.EMotionQuality_LinearCast;
       s.mCollisionGroup.SetGroupFilter(filter); s.mCollisionGroup.SetGroupID(own); s.mCollisionGroup.SetSubGroupID(i);
       const body = bodies.CreateBody(s); Jolt.destroy(s); bodies.AddBody(body.GetID(), Jolt.EActivation_Activate); bodies.SetLinearVelocity(body.GetID(), driving.vec(...v));
-      this.parts[name] = Object.assign(driving.know({ body, mass: KG * share }), { p, q });
+      this.parts[name] = Object.assign(driving.know({ body, mass: KG * share, doll: this }), { p, q });
     });
     for (const [name, on, , , , share, joint] of PARTS) if (on) this.join(on, name, joint, share * stiff);
-    for (const c of this.joints) system.AddConstraint(c);
+    for (const c of this.joints) system.AddConstraint(c); driving.dolls.add(this);
   }
 
   /** At ease all bones are turned alike, so an axis of one is that of the other. */
@@ -82,7 +82,7 @@ export class Ragdoll {
   }
 
   /** Takes the parts out of the world; he stays as he lies. */
-  end() { const { driving } = this; for (const c of this.joints) driving.system.RemoveConstraint(c); this.joints = []; for (const e of Object.values(this.parts)) driving.forget(e); this.parts = {}; }
+  end() { const { driving } = this; driving.dolls.delete(this); for (const c of this.joints) driving.system.RemoveConstraint(c); this.joints = []; for (const e of Object.values(this.parts)) driving.forget(e); this.parts = {}; }
 }
 
 /** From where he lies back onto his feet, once the ragdoll has ended: call the function it gives every frame, until it says true. */
@@ -93,4 +93,27 @@ export function rise(person, ground, seconds = 1.1) {
     t = Math.min(1, t + dt / seconds); const k = t * t * (3 - 2 * t); person.move(0, dt);
     for (const [n, q] of from) bones[n].quaternion.copy(q.clone().slerp(bones[n].quaternion, k)); bones.pelvis.position.lerpVectors(low, bones.pelvis.position.clone(), k); return t === 1;
   };
+}
+
+const DOLLS = 6, STILL = 1.5, LONGEST = 12, SINKS = 1.5;   // who fall by the physics at once; seconds he lies still, or falls at most, until the physics let go of him; metres under the ground
+/** People of the street who are run over: they fall by the physics, lie as they came to rest, and get up. `Crowd` asks it and has its own simple fall for all others. */
+export class Falls {
+  constructor(driving, ground) { Object.assign(this, { driving, ground }); }
+
+  /** Can he fall by the physics? Then he does. */
+  take(o) {
+    const { driving } = this; if (driving.dolls.size >= DOLLS || !driving.body || o.e?.high || !driving.holds(o.x, o.z)) return false;
+    o.doll = new Ragdoll(driving, o.walker, { v: [-Math.sin(o.yaw) * o.v, 0, -Math.cos(o.yaw) * o.v] }); o.lies = true; return true;
+  }
+  /** `o.fallen` is the time until he gets up. */
+  move(o, dt) {
+    o.time += dt; o.fallen -= dt;
+    if (o.doll) {
+      o.doll.update(dt); const { x, y, z } = o.doll.parts.pelvis.p; o.x = x; o.z = z; o.y = this.ground.top(x, z);
+      if (o.doll.calm > STILL || o.time > LONGEST || !this.driving.holds(x, z) || y < o.y - SINKS) this.free(o); o.fallen = Math.max(o.fallen, 0.5); return;
+    }
+    if (!o.up) { if (o.fallen > 0) return; o.up = rise(o.walker, this.ground); }
+    o.fallen = 0.01; if (o.up(dt)) { o.up = null; o.lies = false; o.fallen = o.v = 0; }
+  }
+  free(o) { o.doll?.end(); o.doll = null; }
 }

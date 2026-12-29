@@ -1,6 +1,7 @@
 import { NAMES, choose as speak, language, onLanguage, t } from '../ui/i18n.js';
 import { CHOICES, choose, options } from './options.js';
 import { SLOTS } from './state.js';
+import { sheet } from '../ui/keys.js';
 
 /** The menu and the counters of shops and banks: one window, before which the town stands still. */
 const TABS = ['missions', 'work', 'bag', 'saves', 'options', 'controls'];
@@ -11,7 +12,7 @@ export function h(tag, props = {}, ...inside) { const e = Object.assign(document
 /** `game`: what the pages show and what their buttons do, from index.js. */
 export function makeMenu(game) {
   const { state, items, say, euro } = game, title = h('h2'), tabs = h('nav'), page = h('section'), foot = h('footer'), box = h('dialog', { id: 'pause' }, h('header', {}, title, h('button', { className: 'close', textContent: '×', onclick: () => box.close() })), tabs, page, foot);
-  let tab = 'missions', counter = null, sure = null;
+  let tab = 'missions', counter = null, alone = false, sure = null;
   document.body.append(box);
 
   const effects = (i) => Object.entries(items[i].effects ?? {}).filter(([bar]) => typeof state[bar] === 'number').map(([bar, v]) => `${t(bar)} ${v === 'full' ? '100 %' : `+${Math.round(v * 100)} %`}`).join(' · ');
@@ -48,9 +49,9 @@ export function makeMenu(game) {
         const s = state.slot(n), when = s && new Date(s.saved).toLocaleString({ ca: 'ca-ES', es: 'es-ES', en: 'en-GB' }[language()], { dateStyle: 'short', timeStyle: 'short' });
         const save = () => { game.keep(n); draw(); };
         page.append(h('div', { className: 'row' }, h('div', {}, h('strong', {}, `${t('slot')} ${n}`), h('small', {}, s ? `${when} · ${t('day')} ${s.day} · ${s.street || 'Tarragona'} · ${euro(s.cash + s.bank)}` : t('free'))),
-          s ? careful(`save${n}`, t('save'), save) : h('button', { onclick: save }, t('save')), s && careful(`load${n}`, t('load'), () => { game.load(s); box.close(); })));
+          alone ? null : s ? careful(`save${n}`, t('save'), save) : h('button', { onclick: save }, t('save')), s && careful(`load${n}`, t('load'), () => { game.load(s); box.close(); })));
       }
-      page.append(careful('new', t('newGame'), () => { game.load(null); box.close(); }));
+      if (!alone) page.append(careful('new', t('newGame'), () => { game.load(null); box.close(); }));
     },
     options() {
       const line = (name, control) => page.append(h('label', { className: 'row' }, h('strong', {}, name), control));
@@ -64,26 +65,31 @@ export function makeMenu(game) {
       line(t('lookSpeed'), slide(options.look, CHOICES.look, (v) => choose('look', v)));
       line(t('invert'), tick('invert')); line(t('showHelp'), tick('help'));
     },
-    controls() { page.append(h('p', { className: 'keys' }, t('help'))); },
+    controls() { page.append(h('div', { className: 'keys' }, ...sheet())); },
+    credits() { page.append(h('p', {}, t('tribute')), h('p', { className: 'sources' }, ...[...document.querySelector('#credit').childNodes].map((n) => n.cloneNode(true))), h('p', {}, 'Cinzel: Natanael Gama, ', h('a', { href: `${import.meta.env.BASE_URL}fonts/OFL.txt`, target: '_blank' }, 'SIL OFL 1.1'))); },
   };
 
   function draw() {
     game.drawn();
-    page.replaceChildren(); tabs.replaceChildren(); foot.replaceChildren(); tabs.hidden = !!counter;
+    page.replaceChildren(); tabs.replaceChildren(); foot.replaceChildren(); tabs.hidden = !!counter || alone; box.classList.toggle('whole', !counter);
     if (counter) { title.textContent = counter.title; counter.draw(page, draw); foot.append(h('button', { onclick: () => box.close() }, t('leave'))); return; }
+    if (alone) { title.textContent = t(`tab_${tab}`); pages[tab](); foot.append(h('button', { onclick: () => box.close() }, t('back'))); return; }
     title.textContent = t('menu');
     for (const name of TABS) { const b = h('button', { onclick: () => { tab = name; sure = null; draw(); } }, t(`tab_${name}`)); b.setAttribute('aria-pressed', name === tab); tabs.append(b); }
     pages[tab]();
-    foot.append(h('button', { onclick: () => box.close() }, t('goOn')), h('button', { onclick: () => { box.close(); game.map(); } }, t('map')));
+    foot.append(h('button', { onclick: () => box.close() }, t('goOn')), h('button', { onclick: () => { box.close(); game.map(); } }, t('map')), h('button', { onclick: () => { box.close(); game.title(); } }, t('mainMenu')));
   }
   function show() { sure = null; draw(); if (!box.open) { box.showModal(); game.opened(); } }
 
-  box.addEventListener('keydown', (e) => { e.stopPropagation(); if (!counter && !e.repeat && ((e.code === 'KeyI' && tab === 'bag') || (e.code === 'KeyJ' && tab === 'missions') || (e.code === 'KeyT' && tab === 'work'))) box.close(); });
-  box.addEventListener('close', () => { counter = null; document.activeElement?.blur(); game.closed(); });
+  // Heard by the window: a button that was pressed is drawn anew, and the focus is then no longer in here.
+  addEventListener('keydown', (e) => { if (!box.open) return; e.stopPropagation(); if (!counter && !alone && !e.repeat && ((e.code === 'KeyI' && tab === 'bag') || (e.code === 'KeyJ' && tab === 'missions') || (e.code === 'KeyT' && tab === 'work'))) box.close(); }, true);
+  box.addEventListener('close', () => { counter = null; if (alone) { alone = false; tab = 'missions'; } if (!document.body.classList.contains('titled')) document.activeElement?.blur(); game.closed(); });
   onLanguage(() => { if (box.open) draw(); });
   return {
     get on() { return box.open; }, shut() { box.close(); },
     open(name = tab) { counter = null; tab = name; show(); },
+    /** One page by itself, for the main menu. */
+    page(name) { counter = null; alone = true; tab = name; show(); },
     /** Something to buy or to do at a counter: `draw(page, again)` fills the window. */
     counter(name, fill) { counter = { title: name, draw: fill }; show(); },
   };

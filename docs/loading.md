@@ -5,9 +5,21 @@
 - `ground`, `step` and `yards_ground` in `public/city/` are masks: they are kept as lossless WebP, never lossy. `scripts/city/build_city.py` and `scripts/ground/yards.py` write them.
 - Compare loading times with a server that compresses, as GitHub Pages does, on a quiet machine, and take turns between the two versions: times drift by several seconds as the machine warms up.
 - The loading screen shows `public/cover.webp`, the first picture of the opening flight. `scripts/checks/cover.mjs` makes it again when the town has changed much.
+- The main menu (`src/ui/title.js`) comes after it, over the same view. `#skip`, `?at`, `?bike`, `?plaza` and `?play` go straight to the town.
 - `src/city/paving.js` lays the plainer version of a stretch when the eye comes within 700 m, a few milliseconds a frame. Within 295 m it is finished at once, for the old terrain has a hole there.
 - The cathedral (`src/landmarks/cathedral_worker.js`) and the surveyed trees (`src/city/trees_worker.js`) are made in workers. A part that asks for heights of the ground stays in the main thread: landmarks change `ground.at` and `ground.top` by wrapping them, and functions cannot be sent to a worker.
-- `src/engine/shaders.js` has the shaders compiled while the town is built.
+- `src/engine/shaders.js` has the shaders compiled while the town is built: once when the streets stand, once more when people, cars and the station have come.
+- Fronts that change from one version to another wear copies of their materials (`src/fronts/fade.js`). `prepare` asks for their shaders without waiting; until they are ready a front changes at once, without its fade. What comes and what goes share one shader, told apart by the uniform `leaving`.
+- The paving has one shader for each of its `FAMILIES` (`src/city/paving.js`), asked for as soon as the paving is made. One for all kinds took a card some 9 s, and held up the ride when it was first needed.
 - Buildings: `src/city/buildings.js` decides in the main thread (ground, fronts, blocks, porches) and writes a list of jobs; `src/city/shells.js` makes walls, roofs and terraces of it in a worker. What is added there must be plain data: no functions, no `ground`.
 - `src/city/clearing_worker.js` draws the picture of where the old ground goes, in pages of 51 m; only places with a surveyed street have one. Sixteen pages make a layer: a graphics card need not take more than 256 layers, and the town has some 700 pages. `paving.userData.ready` tells when it is there, and nothing may be shown before.
 - `ground.top` looks only at the stretches near a place. Ask for it by the ten thousand only where it is needed (`plan` in `src/ui/atlas.js` does so near the sea).
+
+## Models and meshopt
+
+- `vite build` packs the baked models (`.bin`, `.glb`) in its output with meshopt: `scripts/engine/pack_models.mjs`. The files in `public/` stay as their scripts write them, and the dev server gives them out unpacked.
+- Read a model with `fetchModel` of `src/engine/packed_model.js`. It opens both kinds and gives back the layout of the file in `public/`.
+- A new `.bin` or `.glb` must be named in `MODELS` (with where its meshes lie) or in `GRIDS` (heights in rows) of that script. The build stops at one it does not know, and at one that does not come back whole.
+- `node scripts/engine/pack_models.mjs` tells the sizes without writing anything.
+- Triangles and points of figures and of the crowd are put in another order; nothing is lost. Numbers of the `.glb` are rounded: places to 1/65536 m, directions to 1/4096, places in pictures to 1/32768.
+- Geometry made in the game: `tighten` of `src/engine/tighten.js` keeps equal points once and orders the triangles. Wait for `tightReady` first. Paving, walls, roofs, terraces and cars use it. Do not use it for what is seen through, nor where code counts on the place of a point.

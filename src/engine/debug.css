@@ -1,5 +1,5 @@
 #debug { position:fixed; top:58px; right:16px; width:430px; max-width:calc(100% - 32px); max-height:calc(100% - 150px); box-sizing:border-box; overflow:auto; background:#10161ce0; border-radius:12px; padding:10px 12px; font:12px/1.45 ui-monospace, Menlo, Consolas, monospace; font-variant-numeric:tabular-nums; touch-action:pan-y; }
-#debug[hidden], #debug button[hidden], .debugging #help { display:none; }
+#debug[hidden], #debug button[hidden], .debugging #hints { display:none; }
 #debug .top b { font-size:22px; }
 #debug canvas { display:block; width:100%; height:40px; margin:4px 0; background:#ffffff10; }
 #debug > b { display:block; }

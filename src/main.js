@@ -3,6 +3,7 @@ import { Ground, makeFar, makeKerbs, makeLines, makeSea, makeSky, makeTerrain } 
 import { makeBuildings, makeWalls } from './city/buildings.js';
 import { claustreWall } from './yards/claustre_wall.js';
 import { latticeGate } from './yards/lattice_gate.js';
+import { palmaGate } from './yards/palma_gate.js';
 import { ruinFence } from './yards/ruin_fence.js';
 import { schoolLotFence } from './yards/school_lot_fence.js';
 import { stoneEnclosure } from './yards/stone_enclosure.js';
@@ -39,8 +40,9 @@ import { failed, loaded, loading } from './ui/progress.js';
 import { ALL, Sight } from './engine/sight.js';
 import { zoneOf } from './engine/zone.js';
 import { Shade } from './engine/shade.js';
-import { compileAhead } from './engine/shaders.js';
+import { askFor, canWait, compileAhead } from './engine/shaders.js';
 import { phone, shed } from './engine/lean.js';
+import { fetchModel } from './engine/packed_model.js';
 import { loadCars } from './street/cars.js';
 import { Crowd, loadWalks } from './street/crowd.js';
 import { Traffic, loadRoads } from './street/traffic.js';
@@ -60,6 +62,7 @@ import { PLACES } from './player/places.js';
 import { setupPlacing } from './player/placing.js';
 import { playerState } from './player/state.js';
 import { setupHud } from './ui/hud.js';
+import { makeTitle } from './ui/title.js';
 import { setupPlay } from './play/index.js';
 import { onOption, options } from './play/options.js';
 import { lastPlace } from './play/state.js';
@@ -67,8 +70,8 @@ import { lastPlace } from './play/state.js';
 const $ = (s) => document.querySelector(s);
 const quick = location.hash.includes('skip') || new URLSearchParams(location.search).has('at');
 
-const legacyAA = new URLSearchParams(location.search).get('aa') === 'msaa';
-const renderer = new THREE.WebGLRenderer({ canvas: $('#view'), antialias: legacyAA, powerPreference: 'high-performance' });
+const temporal = new URLSearchParams(location.search).get('aa') === 'taa';   // cheaper, but what stands still trembles a little
+const renderer = new THREE.WebGLRenderer({ canvas: $('#view'), antialias: false, powerPreference: 'high-performance' });
 renderer.setPixelRatio(Math.min(devicePixelRatio, phone ? 1.25 : 1.75));
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFShadowMap;
@@ -121,7 +124,7 @@ const [city, heights, houseHeights, farHeights, mask, orto, farPhoto, street, st
   Promise.all(pavingNames.map(n => file(`ground/${n}.json`, 'json'))),
   location.search.includes('nowalls') ? [] : import('./landmarks/walls.js').then(async m => [m, await m.loadWalls()]).catch(e => (console.error('no Roman walls', e), [])),
   // Start the large static downloads before geometry construction occupies the main thread.
-  file('cathedral.bin','arrayBuffer'), file('monuments.bin','arrayBuffer'), mapOnly ? null : loadPeople(false), mapOnly ? null : loadWalks(), mapOnly ? null : loadRoads(), loadSignals(), loadRailway(), loadTimes(),
+  fetchModel(base + 'cathedral.bin'), fetchModel(base + 'monuments.bin'), mapOnly ? null : loadPeople(false), mapOnly ? null : loadWalks(), mapOnly ? null : loadRoads(), loadSignals(), loadRailway(), loadTimes(),
 ]).catch((e) => { failed('failed'); throw e; });
 fetchScans();
 // ?at= builds only what is near one spot: src/engine/zone.js
@@ -158,6 +161,7 @@ levelSteps(ground, surveys, things, city);
 const laid = zone ? surveys.filter((d) => { const rim = d.outline.flatMap((p) => p[0]), [xs, zs] = [0, 1].map((i) => rim.map((p) => p[i])); return zone.meets(Math.min(...xs), Math.max(...xs), Math.min(...zs), Math.max(...zs)); }) : surveys;
 const nearRamp = !zone || zone.meets(-500, -476, 133, 154);
 const paving = await makePaving(laid, ground, [...(porchFloors(photos?.relief?.fronts, city, ground) ?? []), ...palmeresPlan.site.cuts, ...(nearRamp ? [marketCut] : [])]);
+if (canWait(renderer)) askFor(renderer, scene, camera, paving.userData.materials);
 // Two tree detections fall on the west steps of Sant Pere.
 city.trees = paving.userData.plant(city.trees).filter(([x, z]) =>
   (!zone || zone.holds(x, z)) && !(x === -1195.5 && (z === 772.5 || z === 777.5)));
@@ -201,6 +205,7 @@ performance.mark('ride:landmarks');
 const yardWalls = makeWalls(city, ground, blocks, buildings.userData.walls);
 if (!zone || zone.meets(69, 75, -229, -223)) yardWalls.add(ruinFence(ground, blocks));
 if (!zone || zone.meets(-541, -538, 317, 324)) yardWalls.add(latticeGate(ground, blocks));
+if (!zone || zone.meets(90, 92, -80, -76)) yardWalls.add(await palmaGate(ground, blocks));
 if (!zone || zone.meets(-503, -496, -59, -56)) yardWalls.add(schoolLotFence(ground, blocks));
 if (!zone || zone.meets(-425, -375, 400, 450)) yardWalls.add(stoneEnclosure(ground, blocks));
 if (!zone || zone.meets(-474, -445, -163, -143)) yardWalls.add(residenceRear(ground));
@@ -241,6 +246,7 @@ if (ramp) scene.add(ramp);
 for (const p of paving.userData.walls) p.slice(1).forEach((q, i) => blocks.add(p[i], q, ground.at(...q) + 0.5));
 for (const [x, z] of paving.userData.cubes) for (const e of [0.2, -0.2]) blocks.add([x - 0.2, z - e], [x + 0.2, z + e], ground.at(x, z) + 0.6);
 await Promise.all([trees.userData.grown, buildings.userData.stand, paving.userData.ready]);
+relief?.fronts.fades.prepare(renderer, scene, camera, relief.worn);
 compileAhead(renderer, scene, camera, scene);
 
 const station = await within(zone, [-286, 36, 456, 718], async () => makeStation(railwayPlan, timetable, ground, blocks, await materials(), balco.getObjectByName('shore')));
@@ -270,6 +276,7 @@ const groundContacts = mapOnly ? null : contacts(scene, cars, traffic, crowd);
 // Nothing but the bike and the camera moves: all places are worked out once.
 scene.updateMatrixWorld(true);
 performance.mark('ride:visibility');
+compileAhead(renderer, scene, camera, scene);   // people, cars and the station have come since
 scene.matrixWorldAutoUpdate = false;
 const sight = new Sight();
 sight.wall(city, ground, relief, new Set([...skip, ...city.buildings.filter((b) => buildings.userData.porches.through(b.id)).map((b) => b.id)]));
@@ -289,12 +296,12 @@ if (relief) relief.changed = relief.fronts.changed = (come, gone, distant) => { 
 // ---------------------------------------------------------------- the player: src/player/
 const my = playerState({ scene, camera, renderer, city, ground, blocks, zone, roads, mapOnly, cars, traffic, trains, crowd, under, bike, walker, mine, shade, reflectStreet, debugging }, quick);
 setupPlacing(my); setupMoving(my); setupCamera(my);
-const { me, keys, look, touch, fly, down, put, go, change, settle, reach, garage, ride, walk, drive, soar, pose, film } = my;
+const { me, keys, look, touch, fly, ahead, back, put, go, offer, change, settle, reach, garage, ride, walk, drive, soar, pose, film } = my;
 const clock = { get minute() { return timetable.minute(trains?.time ?? previewTime); }, set minute(m) { if (trains) trains.time = Math.max(0, Math.min(timetable.day, timetable.second(m))); } };
-const play = my.play = await setupPlay({ renderer, scene, city, ground, blocks, me, keys, clock, settle, reach, zone, traffic, crowd, cars, garage, street: () => $('#street').textContent, map: () => $('#map').click() });
+const play = my.play = await setupPlay({ renderer, scene, city, ground, blocks, me, keys, clock, settle, reach, offer, change, zone, traffic, crowd, cars, garage, street: () => $('#street').textContent, map: () => $('#map').click() });
 setupHud(my);
 const { hud, navigation } = my;
-const finisher = my.finisher = new Finisher(renderer, scene, camera, !legacyAA);
+const finisher = my.finisher = new Finisher(renderer, scene, camera, temporal, temporal ? 1.25 : 1.5);
 function resize() {
   renderer.setSize(innerWidth, innerHeight, false);
   finisher.quality = options.picture;
@@ -304,7 +311,11 @@ function resize() {
   camera.updateProjectionMatrix();
 }
 setupControls(my);
-addEventListener('resize', resize);
+// Whoever asks for something in the address wants the town, not the main menu.
+const calm = matchMedia('(prefers-reduced-motion: reduce)'), title = quick || mapOnly || ['bike', 'plaza', 'play'].some((k) => new URLSearchParams(location.search).has(k)) ? null
+  : makeTitle(play, (flight) => { my.waiting = false; if (flight) my.intro = calm.matches ? 1 : 0; });
+if (title) { my.waiting = true; my.intro = 0; }
+addEventListener('resize', () => { resize(); if (play.paused || title?.still) finisher.render(); });
 resize();
 go(START);
 onOption(() => { document.body.classList.toggle('nohelp', !options.help); if (play.paused) { resize(); finisher.render(); } });
@@ -315,7 +326,7 @@ play.volume = updateAudio.volume;
 const heading = new THREE.Vector3();
 finisher.before = (fresh) => { sight.update(camera); shade.update(me, heading, fresh); };
 function frame(dt) {
-  if (!my.arriving && (touch.on || down('KeyW','ArrowUp'))) my.intro = 1;
+  if (!my.arriving && (touch.on || ahead())) my.intro = 1;
   if (fly.on) soar(dt); else if (my.intro >= 1) ({ bike: ride, foot: walk, car: drive })[me.mode](dt);
   if (my.driving && me.mode !== 'car') my.driving.rest(dt);
   pose(dt);
@@ -342,10 +353,10 @@ function frame(dt) {
   paving.userData.update(camera);
   if (placed.update(camera)) shade.soon();
   camera.getWorldDirection(heading);
-  updateAudio.alarm = play.siren;
-  if (!mapOnly) updateAudio(me, fly, heading, down('KeyW', 'ArrowUp') || touch.on, down('KeyS', 'ArrowDown'), trains, my.driving, traffic?.all, blocks);
+  updateAudio.alarm = play.siren; updateAudio.rotor = play.rotor;
+  if (!mapOnly) updateAudio(me, fly, heading, ahead(), back(), trains, my.driving, traffic?.all, blocks);
   if (relief && !relief.update(me.x, me.z)) relief.reflect(renderer, scene, me.x, me.y, me.z);
-  play.update(dt, fly.on);
+  if (!my.waiting) play.update(dt, fly.on);
   finisher.render(false);
   hud();
 }
@@ -381,7 +392,7 @@ if (relief?.cube) trains?.mirror(relief.cube.texture);
 performance.mark('ride:warm');
 if (!(import.meta.env.VITE_RIDE_CHECK === '1' && new URLSearchParams(location.search).has('cold'))) {
   cathedral.userData.warm(renderer);
-  relief?.fronts.fades.warm(renderer, scene, relief.group);
+  relief?.fronts.fades.prepare(renderer, scene, camera, relief.worn);
 }
 if (phone) {
   for (const t of [orto, roofPhoto, mask, farPhoto, yards]) renderer.initTexture(t);
@@ -395,12 +406,13 @@ let last = performance.now();
 renderer.setAnimationLoop((now) => {
   const dt = Math.min(0.05, (now - last) / 1000);
   last = now;
-  if (navigation.open || play.paused) return;
+  if (navigation.open || play.paused || title?.still) return;
   if (play.inside) { play.draw(dt); return; }
   debug?.begin(now); frame(dt); debug?.end();
 });
 loaded(!zone);
 performance.mark('ride:loaded');
 $('#loading').classList.add('gone');
+title?.open();
 if (new URLSearchParams(location.search).has('debug')) debugging('toggle');
 if (import.meta.env.DEV || import.meta.env.VITE_RIDE_CHECK === '1') window.game = { get driving() { return my.driving; }, get car() { return my.car; }, get knocks() { return my.knocks; }, updateAudio, folk: folkStats, play, signals, sight, shade, relief, paving, finisher, scene, city, settle, places: PLACES, cars, crowd, traffic, trains, station, railwayPlan, zone, change, me, fly, look, keys, go: (i) => go(PLACES[i]), put, blocks, ground, camera, renderer, third: (on) => { my.third = on; } };

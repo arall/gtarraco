@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { assemble, faces } from '../fronts/core.js';
+import { tighten } from '../engine/tighten.js';
 
 /** For workers: measures what a yard has packed, so that nobody has to go through its points again. */
 export function measure(packed) {
@@ -25,17 +26,21 @@ export function raise(packed, materials, letters) {
   return g;
 }
 
-/** Lists of points {name: [array, size]} with their measures, for a geometry without an index. */
+/** Lists of points {name: [array, size]}, three a triangle, with their measures; equal points are kept once. Wait for `tightReady` before. */
 export function measured(points) {
   const box = new THREE.Box3().setFromArray(points.position[0]), c = box.getCenter(new THREE.Vector3()), p = points.position[0];
   let far = 0;
   for (let i = 0; i < p.length; i += 3) far = Math.max(far, (p[i] - c.x) ** 2 + (p[i + 1] - c.y) ** 2 + (p[i + 2] - c.z) ** 2);
-  return { points, box: [box.min.toArray(), box.max.toArray(), c.toArray(), Math.sqrt(far)] };
-}
-export function shapeOf({ points, box }) {
   const g = new THREE.BufferGeometry();
   for (const [k, [list, size]] of Object.entries(points)) g.setAttribute(k, new THREE.BufferAttribute(list, size));
+  tighten(g);
+  return { points: Object.fromEntries(Object.entries(g.attributes).map(([k, a]) => [k, [a.array, a.itemSize]])), index: g.index?.array, box: [box.min.toArray(), box.max.toArray(), c.toArray(), Math.sqrt(far)] };
+}
+export function shapeOf({ points, index, box }) {
+  const g = new THREE.BufferGeometry();
+  for (const [k, [list, size]] of Object.entries(points)) g.setAttribute(k, new THREE.BufferAttribute(list, size));
+  if (index) g.setIndex(new THREE.BufferAttribute(index, 1));
   g.boundingBox = new THREE.Box3(new THREE.Vector3(...box[0]), new THREE.Vector3(...box[1])); g.boundingSphere = new THREE.Sphere(new THREE.Vector3(...box[2]), box[3]);
   return g;
 }
-export const listsOf = (tiles) => tiles.flatMap(({ points }) => Object.values(points).map(([list]) => list.buffer));
+export const listsOf = (tiles) => tiles.flatMap(({ points, index }) => [...Object.values(points).map(([list]) => list.buffer), ...(index ? [index.buffer] : [])]);

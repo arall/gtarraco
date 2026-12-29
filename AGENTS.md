@@ -13,8 +13,10 @@ default), Spanish and English: add every text to `src/ui/i18n.js`, or `src/ui/jo
 3. **What the photographs show counts.** Do not make up what can be seen; say in the `note` what was guessed.
 4. **Do not rerun `scripts/houses/split_blocks.py`.** Everything outside the zones is named by its place in the list it writes.
 5. **Out of scope for now:** better light, hands and bike. Walking, cars and people are being built: `docs/street_life.md`.
-6. **No Google or Bing imagery as a source.** Their terms forbid making content from it. People may compare by eye (key `G`) and leave notes
-   (key `N`, `local/notes/`); what a note says is then read and measured in our own photographs.
+6. **Google Street View only to settle a doubt.** First our own photographs: other panoramas, Catastro, orthophoto, LiDAR. If they are missing, blocked or leave a doubt, look at that wall in
+   Street View (key `G`) to tell what is there: openings, colours, signs. Look only: no downloads, no copies in the repository, no textures, no whole streets described from it. Measure in our own sources
+   wherever they show the wall; what could not be measured there is a guess, and the `note` says so. Mind the date of the picture. Google's terms restrict making content from its imagery: keep this rare.
+   Bing and Google's 3D tiles are not used. Notes (key `N`, `local/notes/`) are read and then checked in our own photographs.
 7. Building must be deterministic: `f.dice(...)` or `random(seed)`, never `Math.random`.
 8. Do not delete or overwrite work you did not make; several agents and people work at once.
 9. Commit messages carry no "Co-Authored-By" or "Generated with" lines for AI tools.
@@ -24,15 +26,16 @@ default), Spanish and English: add every text to `src/ui/i18n.js`, or `src/ui/jo
 | | |
 |---|---|
 | `src/main.js` | puts the scene together, in an order that matters, and draws each frame |
-| `src/player/` | the player: `state.js` (what its modules share, `my`), `placing.js` (on and off things, flying, jumps), `moving.js`, `camera.js`, `controls.js`, `places.js`; the screen is `src/ui/hud.js` |
+| `src/player/` | the player: `state.js` (what its modules share, `my`), `placing.js` (on and off things, flying, jumps), `moving.js`, `camera.js`, `controls.js` (keys, mouse), `touch.js` (fingers), `places.js`; the screen is `src/ui/hud.js`, the main menu `src/ui/title.js`, what each key does `src/ui/keys.js` |
 | `src/city/`, `src/engine/`, `src/ui/` | the town by rule and its ground; speed, picture and tools; words, map, loading and notes |
 | `src/yards/` | fences, gates and walls of single yards, one a file |
 | `src/landmarks/index.js`, `src/landmarks/placed.js` | the lists of the landmarks: those that need nothing but the plan and the ground; those with plans, materials or terrain of their own |
 | `public/city/ground/` | the surveyed pavings, one a street, listed in `src/city/pavings.json`; those of `balco`, `ferrers`, `palmeres` and `prim` lie in `public/city/` with the rest of their landmark |
-| `playground/` | pages to try one part of the game by hand, without the town, made of its own modules: `driving.html`, a course for the cars; `ragdoll.html`, people who fall (`src/street/ragdoll.js`, not in the game yet); `paths.html`, where people and police go; the police find their way round walls by `src/street/ways.js`, there also beside Recast, which the game does not use; `sounds.html`. Only with `npm run dev`; not published |
+| `playground/` | pages to try one part of the game by hand, without the town, made of its own modules: `driving.html`, a course for the cars; `ragdoll.html`, people who fall (`src/street/ragdoll.js`; in the game those who are run over); `paths.html`, where people and police go; the police find their way round walls by `src/street/ways.js` and along the pavements to places far from the road by `src/street/afoot.js`; the first is there also beside Recast, which the game does not use; `sounds.html`. Only with `npm run dev`; not published |
 | `src/ui/i18n.js`, `src/ui/jokes.js` | the words of the screen and of the loading, in three languages |
 | `src/city/buildings.js`, `src/city/roofs.js`, `src/city/terraces.js` | bodies, tiled roofs and flat roofs of the houses |
 | `src/engine/lean.js` | less memory on telephones: smaller pictures, nothing kept twice once the card has it |
+| `scripts/engine/pack_models.mjs`, `src/engine/packed_model.js`, `src/engine/tighten.js` | meshopt: every build packs the baked models, the game opens them; geometry made in the game keeps equal points once: `docs/loading.md` |
 | `src/engine/zone.js` | `?at=`: only what is near one spot, for work on it |
 | `src/engine/sight.js`, `src/engine/shade.js`, `src/fronts/worker.js` | speed: skips what houses hide, redraws shadows only when needed, builds near fronts in a worker |
 | `src/engine/debug.js` | keys `P` and `X`, `?debug`: frames, memory, load by kind of thing, mesh and X-ray views; a new root of the scene is given its kind in `debugging()` of `main.js` |
@@ -42,8 +45,9 @@ default), Spanish and English: add every text to `src/ui/i18n.js`, or `src/ui/jo
 | `src/city/paving.js` | real paving of the surveyed stretches; `src/city/ground.js` is the terrain elsewhere |
 | `src/street/`, `public/cars/`, `public/people/` | the player on foot, cars, people, and how often each is seen: `docs/street_life.md` |
 | `src/street/human.js`, `src/street/folk.js`, `scripts/street/humans.py`, `scripts/street/folk.py`, `public/people/humans/`, `public/people/folk/` | people with real bodies: those with a name and the player; the crowd in one draw: `docs/humans.md` |
-| `src/play/`, `public/missions/`, `public/characters/`, `scripts/street/voices.py` | missions, characters with a name, shops, money, health, work, police, home, menu, saved games, insides: `docs/missions.md` |
+| `src/play/`, `public/missions/`, `public/characters/`, `scripts/street/voices.py` | missions, characters with a name, shops, money, health, work, police, home, menu, saved games, insides: `docs/missions.md`; the police, what brings them and who comes: `docs/police.md` |
 | `src/city/railway.js`, `src/city/catenary.js`, `src/landmarks/station.js`, `src/street/trains.js`, `rolling.js`, `timetable.js`, `scripts/street/railway.py`, `scripts/street/timetable.mjs` | tracks, bridges, masts and wires, the station, the trains, their shapes, their timetable: `docs/street_life.md` |
+| `public/city/signs.json`, `scripts/city/signs_*.py`, `src/city/stands.js`, `src/city/sheets.js` | the traffic signs, read street by street: `docs/signs.md` |
 | `src/city/trees.js`, `src/city/furniture.js`, `src/city/pieces.js`, `src/city/seu.js` | trees, street furniture, its models and which stands where, the porch of Pla de la Seu |
 | `src/landmarks/cathedral*.js`, `scripts/landmarks/cathedral_figures.mjs` | the cathedral (kit, front, body), its great steps and trees; bakes its statues into `public/city/cathedral.bin` |
 | `src/landmarks/circus_head.js`, `circus_stands.js`, `museum.js`, `scripts/ground/circus_ground.py` | head of the Roman circus, Torre de les Monges, Torre del Pretori, the museum and the mural (`museum.js`), the north stands in Trinquet Vell and Sedassos (`circus_stands.js`), and the ground cut open for them |
@@ -87,7 +91,7 @@ then someone else reviews into `local/reviews/`. Solve heights with `true_at.py`
    Then `python3 scripts/houses/unseen_walls.py` for fronts it did not count, and corrections in `local/plan_fixes.json` (see the head of `parcels.py`).
 3. `python3 scripts/houses/house_plates.py <zone>`: downloads the panoramas and makes the plates (about half an hour for the first 114 walls).
 4. Share out the houses in `local/batches.json`, 15 to 18 walls an agent, neighbours together.
-5. Describe, review, correct; then the paving of the street (`docs/ground.md`).
+5. Describe, review, correct; then the paving of the street (`docs/ground.md`) and its traffic signs (`docs/signs.md`).
 
 Plates and originals stay on your disk: commit only the zone, `local/plates/houses.json`, the descriptions and the reviews.
 
@@ -112,7 +116,11 @@ node scripts/houses/front_shot.mjs <wall>            # one wall alone
 python3 scripts/houses/hidden_doors.py [house ...]   # do bodies of a house cover its own doors and windows?
 node scripts/houses/missing_letters.mjs              # goes past every described wall in the whole game: does every sign have its letters?
 node scripts/checks/play_basics_check.mjs OUTDIR     # bars, clock, bank, shops, bag, map, saved games, hospital
+node scripts/checks/title_check.mjs OUTDIR          # main menu, flight down, Escape, new game
+node scripts/checks/screen_check.mjs OUTDIR         # what is on the screen, hints, touch controls, on a telephone too
 node scripts/checks/play_systems_check.mjs OUTDIR    # work, police, workshop, home, skills
+node scripts/checks/forces_check.mjs OUTDIR          # which police comes at how many stars, closed street, helicopter
+node scripts/checks/signs_check.mjs OUTDIR x z radius # traffic signs round a place: a picture each, and which are hidden
 node scripts/checks/drive_check.mjs                  # how the driven car behaves, without the game: seconds
 node scripts/checks/car_sound.mjs OUT.wav            # how a drive sounds, as a file to listen to
 node scripts/checks/ride_check.mjs                   # rides the main streets: fps, worst frames with their place, draws and triangles; quiet machine for the fps
@@ -134,6 +142,4 @@ Aim for 60 fps; a house 10 m wide and 20 m high may take about 25,000 triangles 
 - Roofs come from the aerial LiDAR (`src/city/measured.js`); glass roofs, plants on terraces and very broken roofs come out rough, and houses with `bodies` do not use it.
 - Wanted by several reviews and not built yet: curved fins, slanting walls.
 - Some 30 buildings can be ridden into through gaps; one blank dark wall stands in Carrer d'en Ventallols.
-- Riding still has one to three frames of 50-70 ms a street, probably old facade photographs being uploaded.
-- Before the whole centre is described: merge far fronts by block, load them and their descriptions by distance, and split roofs into tiles
-  of about 50 m so that they can be hidden.
+- Riding still has frames of 60-100 ms: paving laid all at once when one comes near it, and the collector of the browser clearing memory. The published game has no facade photographs, so these are not the cause there.

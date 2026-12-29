@@ -1,0 +1,130 @@
+{
+ "wall": "c3129802CF5532G_0",
+ "note": "Exposed party wall with small arched light and metal flue. Lower storey hidden by adjacent shed; extent of render estimated.",
+ "sections": [
+  {
+   "x0": 0,
+   "x1": 23.27,
+   "top": 10.37,
+   "skin": {
+    "m": "rubble",
+    "shape": "flat",
+    "size": "small",
+    "t": [
+     199,
+     165,
+     132
+    ]
+   },
+   "trims": [],
+   "ground": [],
+   "extras": [
+    {
+     "x0": 9,
+     "x1": 12,
+     "h0": 7.7,
+     "h1": 10.3,
+     "type": "patch",
+     "skin": {
+      "m": "brick_red",
+      "t": [
+       181,
+       113,
+       81
+      ]
+     }
+    },
+    {
+     "x0": 18,
+     "x1": 21,
+     "h0": 7,
+     "h1": 9,
+     "type": "patch",
+     "skin": {
+      "m": "stucco_rough",
+      "t": [
+       205,
+       186,
+       165
+      ]
+     }
+    },
+    {
+     "x0": 13.5,
+     "x1": 14,
+     "h0": 6,
+     "h1": 10.3,
+     "type": "cables"
+    },
+    {
+     "x0": 15.35,
+     "x1": 15.96,
+     "h0": 5.45,
+     "h1": 10.98,
+     "type": "downpipe",
+     "skin": {
+      "m": "metal_brushed",
+      "t": [
+       149,
+       154,
+       157
+      ]
+     }
+    }
+   ],
+   "windows": [
+    {
+     "x0": 13.8,
+     "x1": 14.92,
+     "h0": 8.55,
+     "h1": 9.5,
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        47,
+        46,
+        47
+       ]
+      },
+      "leaves": 2
+     },
+     "blind": {
+      "type": "roller",
+      "down": 0,
+      "skin": {
+       "m": "metal_brushed",
+       "t": [
+        149,
+        154,
+        157
+       ]
+      }
+     },
+     "glass": "dark",
+     "head": "segment",
+     "depth": 0.27
+    }
+   ],
+   "balconies": [],
+   "bands": [
+    {
+     "x0": 0,
+     "x1": 13,
+     "h0": 5.25,
+     "h1": 10.36,
+     "skin": {
+      "m": "stucco_rough",
+      "t": [
+       205,
+       186,
+       165
+      ],
+      "wear": 0.36
+     },
+     "out": 0.01
+    }
+   ]
+  }
+ ]
+}

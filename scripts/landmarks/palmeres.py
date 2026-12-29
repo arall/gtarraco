@@ -142,7 +142,7 @@ r3 = lambda l: [[round(float(x), 3), round(float(z), 3)] for x, z in l]
 cuts = []
 for a, b in zip(LOW1, LOW1[1:]): u = np.subtract(b, a) / math.dist(a, b); n = np.array([-u[1], u[0]]) * 2; cuts.append(r3([a, b, np.add(b, n), np.add(a, n)]))
 data = {'note': 'made by scripts/landmarks/palmeres.py from LiDAR v3 of the ICGC (CC BY 4.0)', 'axis': [204, 119, 257, 147], 'angle': 0, 'ends': [], 'blend': 0, 'outline': [ring(p) for p in parts], 'clear': [ring(p.buffer(-0.02)) for p in parts], 'areas': areas, 'kerbs': [], 'dips': [], 'pits': [], 'cubes': [], 'sunk': 0, 'grain': 4,
-        'site': {'x0': X0, 'z0': Z0, 'step': S, 'nx': W, 'nz': H, 'px': 0.5, 'cells': cells, 'low': [r3(LOW1), r3(LOW2)], 'up': [r3(UP1), r3(UP2)], 'terrace': r3(TERRACE), 'ledge': r3(LEDGE), 'cuts': cuts, 'beside': [ring(g)[0] for g in getattr(vella & box(X0, Z0, X1, 150), 'geoms', [vella & box(X0, Z0, X1, 150)])], 'stairs': r3(STAIRS), 'long': r3(LONG), 'long2': r3(LONG2), 'island': r3(ISLAND)}}
+        'site': {'x0': X0, 'z0': Z0, 'step': S, 'nx': W, 'nz': H, 'px': 0.5, 'cells': cells, 'low': [r3(LOW1), r3(LOW2)], 'up': [r3(UP1), r3(UP2)], 'terrace': r3(TERRACE), 'ledge': r3(LEDGE), 'cuts': cuts, 'hotel': ring(hotel)[0], 'beside': [ring(g)[0] for g in getattr(vella & box(X0, Z0, X1, 150), 'geoms', [vella & box(X0, Z0, X1, 150)])], 'stairs': r3(STAIRS), 'long': r3(LONG), 'long2': r3(LONG2), 'island': r3(ISLAND)}}
 json.dump(data, open(OUT + '.json', 'w'), separators=(',', ':'))
 (h * 100).round().astype('<i2').tofile(OUT + '.bin')
 at = lambda x, z: round(float(h[int(round((z - Z0) / S)), int(round((x - X0) / S))]), 2)

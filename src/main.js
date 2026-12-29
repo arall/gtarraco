@@ -350,7 +350,7 @@ function frame(dt) {
   paving.userData.update(camera);
   if (placed.update(camera)) shade.soon();
   camera.getWorldDirection(heading);
-  updateAudio.alarm = play.siren;
+  updateAudio.alarm = play.siren; updateAudio.rotor = play.rotor;
   if (!mapOnly) updateAudio(me, fly, heading, ahead(), back(), trains, my.driving, traffic?.all, blocks);
   if (relief && !relief.update(me.x, me.z)) relief.reflect(renderer, scene, me.x, me.y, me.z);
   if (!my.waiting) play.update(dt, fly.on);

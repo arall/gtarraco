@@ -313,9 +313,9 @@ function resize() {
 }
 setupControls(my);
 // Whoever asks for something in the address wants the town, not the main menu.
-const calm = matchMedia('(prefers-reduced-motion: reduce)'), title = quick || mapOnly || ['bike', 'plaza', 'play'].some((k) => new URLSearchParams(location.search).has(k)) ? null
-  : makeTitle(play, (flight) => { my.waiting = false; if (flight) my.intro = calm.matches ? 1 : 0; });
-if (title) { my.waiting = true; my.intro = 0; }
+const title = quick || mapOnly || ['bike', 'plaza', 'play'].some((k) => new URLSearchParams(location.search).has(k)) ? null
+  : makeTitle(play, () => { my.waiting = false; my.arriving = false; my.intro = 1; });
+if (title) { my.waiting = true; my.intro = 1; }
 addEventListener('resize', () => { resize(); if (play.paused || title?.still) finisher.render(); });
 resize();
 go(START);
@@ -329,7 +329,7 @@ const heading = new THREE.Vector3();
 finisher.before = (fresh) => { sight.update(camera); shade.update(me, heading, fresh); };
 function frame(dt) {
   if (!my.arriving && (touch.on || ahead())) my.intro = 1;
-  if (fly.on) soar(dt); else if (my.intro >= 1) ({ bike: ride, foot: walk, car: drive })[me.mode](dt);
+  if (fly.on) soar(dt); else if (!my.waiting && my.intro >= 1) ({ bike: ride, foot: walk, car: drive })[me.mode](dt);
   if (my.driving && me.mode !== 'car') my.driving.rest(dt);
   pose(dt);
   my.knocks?.update(dt, me.mode === 'car' && !fly.on ? my.car : null, my.driving, camera);

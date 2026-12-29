@@ -32,3 +32,4 @@ main.wide { max-width: 1300px; margin: 20px auto; }
 #results { width: 100%; margin-top: 8px; border-collapse: collapse; font-size: 12px; }
 #results td { padding: 2px 4px; border-top: 1px solid #454e56; }
 .bad { color: #ff8f8f; }
+#spoken { position: fixed; left: 50%; bottom: 40px; max-width: 46vw; transform: translateX(-50%); font-size: 20px; text-align: center; text-shadow: 0 0 3px #000, 0 0 6px #000; pointer-events: none; }

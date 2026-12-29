@@ -13,7 +13,7 @@ What the control room, the patrols, the helicopter and the agents in the street 
 | `playground/radio.html` | to listen to all of it |
 | `src/play/dispatch.js` | in the game: what is said, and when |
 | `src/audio/radio.js` | in the game: how it sounds |
-| `scripts/checks/radio_check.mjs` | brings about every situation in the game and writes down what was said |
+| `scripts/checks/radio_check.mjs`, `radio_rare_check.mjs` | bring about every situation in the game and write down what was said; the second those on wheels, and the subtitles |
 
 ## Helping
 **Listening** needs no key and no knowledge of the code, only somebody who speaks Catalan. The machine finds wrong words; an accent, a dull voice or a cut it does not.
@@ -23,8 +23,9 @@ What the control room, the patrols, the helicopter and the agents in the street 
 
 **Writing** a sentence needs no key either. Add it to `say` of its line in `public/radio/lines.json`:
 ```json
-{ "text": "Rebut, central. Hi anem.", "tone": "busy", "by": "pol" }
+{ "text": "Rebut, central. Hi anem.", "es": "Recibido, central. Vamos para allá.", "en": "Received, control. On our way.", "tone": "busy", "by": "pol" }
 ```
+- `text` is spoken, in Catalan; `es` and `en` are only read, as subtitles. The build stops when one is missing.
 - `tone`: a key of `tones`; `by`: a key of `voices`, one of those `cast` names for that part. Lines of the control room have no `by`: both its voices say them all.
 - Put new ones **last** in `say`: the recordings are named by their place in it.
 - Short, as one would say it on a radio, and in our own words, not those of another game.
@@ -48,6 +49,7 @@ A sentence, voice or tone that is changed in `lines.json` is recorded again by i
 - Who is lost for less than 2.5 s was not lost. "Seen", "lost" and the street that were not said in time are dropped, so that nothing contradicts itself.
 - The same is not said again for a while (`AGAIN`), nor the same sentence twice in a row.
 - Shouts and the loudspeaker come from where the agent or the car is, up to 70 m, and do not wait for the radio. Each agent keeps his voice.
+- **Subtitles** (`#spoken`) say who speaks and what, in the language of the game: that of the radio, and under it that of the street. They stay as long as the voice; with the sound off, as long as it takes to read. Options, "Subtitles", turns them off, also those of the missions, unless a scene has no voice.
 - A new `id` in `lines.json` is recorded by the scripts, but only said once `dispatch.js` calls it with `add('id')`.
 - Sounds are fetched when they are first needed. `game.play.radio.said` in the console lists what was said.
 
@@ -65,7 +67,7 @@ python3 scripts/street/radio_pieces.py roger 7400    # another reading by one vo
 ```
 - Whole sentences are read, each with other values, and every piece is cut from the place where it will stand, so that it has the right tune. What does not change stays in one piece, however long.
 - **Before a place there must be a pause**, so write a full stop: "robatori de vehicle. {place}" (a comma is mostly read over). Without it the words run into each other ("vehicle a la") and the cut is heard. The script repeats a reading without a pause.
-- Another street or car: add it to `pieces` and run the script. `parts` and `rest` in `recordings.json` say how a line is put together: files or `{piece}`, and the seconds of silence after each.
+- Another street or car: add it to `pieces`, with its subtitles in `pieces.texts`, and run the script. `parts` and `rest` in `recordings.json` say how a line is put together: files or `{piece}`, and the seconds of silence after each.
 
 ## Tried and dropped
 - Single words recorded alone and joined: the tune breaks at every joint.
@@ -75,5 +77,4 @@ python3 scripts/street/radio_pieces.py roger 7400    # another reading by one vo
 
 ## To do
 - [ ] How loud it is beside the rest was set without hearing it: `LOUD`, `SHOUT` in `src/audio/radio.js`.
-- [ ] No subtitles yet for who plays without sound.
 - [ ] More streets and cars. Later: clothes and sex of the player, who is always "el sospitós" now.

@@ -1,4 +1,4 @@
-"""Checks the missions: every name leads somewhere, every text is there in three languages, every sound says how it was made. npm run build stops when it fails.
+"""Checks the missions: every name leads somewhere, every text is there in three languages (those of the police radio too), every sound says how it was made. npm run build stops when it fails.
 
 python3 scripts/checks/check_missions.py
 """
@@ -45,6 +45,13 @@ for m in names:
                 bad.append(f"{w}: {l['who']} has no body")
         if os.path.exists(sheet) and [(l['id'], l['who'], l['text'], l.get('say')) for l in load(sheet)['lines']] != [(l['id'], l['who'], l['text']['ca'], l.get('say')) for l in s['lines']]:
             bad.append(f'{w}: the lines have changed since they were spoken; run scripts/street/voices.py {m} {name}')
+radio = load('public/radio/lines.json')
+for l in radio['lines']:
+    for n, q in enumerate(l['say']):
+        texts(f"radio {l['id']} {n}", {'ca': q['text'], 'es': q.get('es'), 'en': q.get('en')})
+kinds = radio['pieces']
+for v in {v for k in (kinds['place']['streets'], kinds['place']['near'], kinds['place']['zones'], kinds['car']['models'], kinds['car']['bodies'], kinds['colour'], {0: kinds['place']['else'], 1: kinds['car']['else']}) for v in k.values()}:
+    texts(f'radio piece {v}', {'ca': v, **kinds['texts'].get(v, {})})
 for f in glob.glob('public/missions/*/*.mp3'):
     sheet = f[:-3] + 'ai.json'
     if not os.path.exists(sheet):

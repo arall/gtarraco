@@ -299,7 +299,7 @@ const my = playerState({ scene, camera, renderer, city, ground, blocks, zone, ro
 setupPlacing(my); setupMoving(my); setupCamera(my);
 const { me, keys, look, touch, fly, ahead, back, put, go, offer, change, settle, reach, garage, ride, walk, drive, soar, pose, film } = my;
 const clock = { get minute() { return timetable.minute(trains?.time ?? previewTime); }, set minute(m) { if (trains) trains.time = Math.max(0, Math.min(timetable.day, timetable.second(m))); } };
-const play = my.play = await setupPlay({ renderer, scene, city, ground, blocks, me, keys, clock, settle, reach, offer, change, zone, traffic, crowd, cars, garage, street: () => $('#street').textContent, map: () => $('#map').click() });
+const play = my.play = await setupPlay({ renderer, scene, city, ground, blocks, me, keys, clock, settle, reach, offer, change, zone, traffic, crowd, cars, garage, street: () => $('#street').textContent });
 setupHud(my);
 const { hud, navigation } = my;
 const finisher = my.finisher = new Finisher(renderer, scene, camera, temporal, temporal ? 1.25 : 1.5);
@@ -313,22 +313,23 @@ function resize() {
 }
 setupControls(my);
 // Whoever asks for something in the address wants the town, not the main menu.
-const calm = matchMedia('(prefers-reduced-motion: reduce)'), title = quick || mapOnly || ['bike', 'plaza', 'play'].some((k) => new URLSearchParams(location.search).has(k)) ? null
-  : makeTitle(play, (flight) => { my.waiting = false; if (flight) my.intro = calm.matches ? 1 : 0; });
-if (title) { my.waiting = true; my.intro = 0; }
+const title = quick || mapOnly || ['bike', 'plaza', 'play'].some((k) => new URLSearchParams(location.search).has(k)) ? null
+  : makeTitle(play, () => { my.waiting = false; my.arriving = false; my.intro = 1; });
+if (title) { my.waiting = true; my.intro = 1; }
 addEventListener('resize', () => { resize(); if (play.paused || title?.still) finisher.render(); });
 resize();
 go(START);
 onOption(() => { document.body.classList.toggle('tools', tools()); if (play.paused) { resize(); finisher.render(); } });
 
 const updateAudio = my.sound = setupAudio();
-play.volume = updateAudio.volume; play.speaker = updateAudio.radio;
+if (traffic) traffic.warns = (c, kind, how) => { updateAudio.horn(c, how); play.cries?.driver(c, kind); };
+play.volume = updateAudio.volume; play.speaker = updateAudio.radio; play.cry = updateAudio.cry;
 { const b = document.createElement('button'), label = () => b.setAttribute('aria-label', b.title = words('menu')); b.id = 'pages'; b.textContent = '☰'; b.onclick = () => { b.blur(); play.menu(); }; label(); onLanguage(label); $('#menu').append(b); }
 const heading = new THREE.Vector3();
 finisher.before = (fresh) => { sight.update(camera); shade.update(me, heading, fresh); };
 function frame(dt) {
   if (!my.arriving && (touch.on || ahead())) my.intro = 1;
-  if (fly.on) soar(dt); else if (my.intro >= 1) ({ bike: ride, foot: walk, car: drive })[me.mode](dt);
+  if (fly.on) soar(dt); else if (!my.waiting && my.intro >= 1) ({ bike: ride, foot: walk, car: drive })[me.mode](dt);
   if (my.driving && me.mode !== 'car') my.driving.rest(dt);
   pose(dt);
   my.knocks?.update(dt, me.mode === 'car' && !fly.on ? my.car : null, my.driving, camera);
@@ -405,9 +406,9 @@ if (phone) {
 if (quick) await scansReady(); else calmScans();
 let last = performance.now();
 renderer.setAnimationLoop((now) => {
-  const dt = Math.min(0.05, (now - last) / 1000);
+  const dt = Math.min(0.05, Math.max(0, (now - last) / 1000));   // the first picture may bear a time before `last`
   last = now;
-  if (navigation.open || play.paused || title?.still) return;
+  if (play.paused || title?.still) return;
   if (play.inside) { play.draw(dt); return; }
   debug?.begin(now); frame(dt); debug?.end();
 });

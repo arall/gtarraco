@@ -22,16 +22,24 @@ default), Spanish and English: add every text to `src/ui/i18n.js`, or `src/ui/jo
 9. Commit messages carry no "Co-Authored-By" or "Generated with" lines for AI tools.
 10. If `local/dev.md` exists, read it: what only this developer has (machines, tools, accounts). It is not in git; name nothing of it in what is committed.
 
+## Concurrent work
+Use `python3 scripts/agents.py` from the root with these commands. Worktrees share the registry on this machine.
+Use a distinct session per agent. If the tool cannot detect your session, prefix every command (including job scripts) with the same unique `AGENT_ID`.
+1. Run `status`, then `start "short task"`. Check existing changes with `git status`.
+2. Before editing, `claim path ...` including generated outputs you will change. For a house or batch also claim `house:ID` or `batch:NAME` (separate labels). On conflict, stop and `send ID "message"` or work elsewhere. Claims are advisory.
+3. Check `status` every 20 minutes and after long jobs. It shows messages and renews claims; `inbox` clears messages after reading. After an hour idle, register and claim again if missing. Use `broadcast "message"` for everyone and `resources` for the job queue.
+4. `release path ...` as you go and `done` before handing back control.
+
 ## Where things are
 | | |
 |---|---|
 | `src/main.js` | puts the scene together, in an order that matters, and draws each frame |
-| `src/player/` | the player: `state.js` (what its modules share, `my`), `placing.js` (on and off things, flying, jumps), `moving.js`, `camera.js`, `controls.js` (keys, mouse), `touch.js` (fingers), `places.js`; the screen is `src/ui/hud.js`, the main menu `src/ui/title.js`, what each key does `src/ui/keys.js`; how it looks `src/ui/screen.css`, what comes and goes `brief.js`, the small map `radar.js`, the way to a place `route.js`, signs `icons.js` |
+| `src/player/` | the player: `state.js` (what its modules share, `my`), `placing.js` (on and off things, flying, jumps), `moving.js`, `camera.js`, `controls.js` (keys, mouse), `touch.js` (fingers), `places.js`; the screen is `src/ui/hud.js`, the main menu `src/ui/title.js`, what each key does `src/ui/keys.js`; how it looks `src/ui/screen.css`, what comes and goes `brief.js`, the menu `menu.css` with the town as a map behind it `atlas.js`, the small map `radar.js`, the way to a place `route.js`, signs `icons.js` |
 | `src/city/`, `src/engine/`, `src/ui/` | the town by rule and its ground; speed, picture and tools; words, map, loading and notes |
 | `src/yards/` | fences, gates and walls of single yards, one a file |
 | `src/landmarks/index.js`, `src/landmarks/placed.js` | the lists of the landmarks: those that need nothing but the plan and the ground; those with plans, materials or terrain of their own |
 | `public/city/ground/` | the surveyed pavings, one a street, listed in `src/city/pavings.json`; those of `balco`, `ferrers`, `palmeres` and `prim` lie in `public/city/` with the rest of their landmark |
-| `playground/` | pages to try one part of the game by hand, without the town, made of its own modules: `driving.html`, a course for the cars; `ragdoll.html`, people who fall (`src/street/ragdoll.js`; in the game those who are run over); `paths.html`, where people and police go; the police find their way round walls by `src/street/ways.js` and along the pavements to places far from the road by `src/street/afoot.js`; the first is there also beside Recast, which the game does not use; `sounds.html`. Only with `npm run dev`; not published |
+| `playground/` | pages to try one part of the game by hand, without the town, made of its own modules: `driving.html`, a course for the cars; `garage.html`, each model with its data, its horn and what it does by the physics; `ragdoll.html`, people who fall (`src/street/ragdoll.js`; in the game those who are run over); `traffic.html`, the traffic of the town from above, with sirens, chases and what each driver thinks; `wanted.html`, how one comes to be wanted and is forgotten, with the times and distances to change (`town.js` is the town of both); `paths.html`, where people and police go; the police find their way round walls by `src/street/ways.js` and along the pavements to places far from the road by `src/street/afoot.js`; the first is there also beside Recast, which the game does not use; `sounds.html`. Only with `npm run dev`; not published |
 | `src/ui/i18n.js`, `src/ui/jokes.js` | the words of the screen and of the loading, in three languages |
 | `src/city/buildings.js`, `src/city/roofs.js`, `src/city/terraces.js` | bodies, tiled roofs and flat roofs of the houses |
 | `src/engine/lean.js` | less memory on telephones: smaller pictures, nothing kept twice once the card has it |
@@ -43,6 +51,7 @@ default), Spanish and English: add every text to `src/ui/i18n.js`, or `src/ui/jo
 | `src/city/relief.js` | fronts made by rule for the rest of the centre |
 | `src/city/facades.js` | the oldest system, photographs on walls; also loads the data of `local/` |
 | `src/city/paving.js` | real paving of the surveyed stretches; `src/city/ground.js` is the terrain elsewhere |
+| `src/street/traffic.js`, `src/street/roam.js`, `scripts/checks/traffic_check.mjs` | cars on the lanes: overtaking, right of way, sirens, fear; cars that leave the lanes, over the pavement or in a chase; a check of all of it without the game |
 | `src/street/`, `public/cars/`, `public/people/` | the player on foot, cars, people, and how often each is seen: `docs/street_life.md` |
 | `src/street/human.js`, `src/street/folk.js`, `scripts/street/humans.py`, `scripts/street/folk.py`, `public/people/humans/`, `public/people/folk/` | people with real bodies: those with a name and the player; the crowd in one draw: `docs/humans.md` |
 | `src/play/`, `public/missions/`, `public/characters/`, `scripts/street/voices.py` | missions, characters with a name, shops, money, health, work, police, home, menu, saved games, insides: `docs/missions.md`; the police, what brings them and who comes: `docs/police.md` |
@@ -121,9 +130,12 @@ node scripts/checks/play_basics_check.mjs OUTDIR     # bars, clock, bank, shops,
 node scripts/checks/title_check.mjs OUTDIR          # main menu, flight down, Escape, new game
 node scripts/checks/screen_check.mjs OUTDIR         # what is on the screen, hints, touch controls, on a telephone too
 node scripts/checks/play_systems_check.mjs OUTDIR    # work, police, workshop, home, skills
+node scripts/checks/wanted_check.mjs OUTDIR         # the call of a witness, what the police know of him, the place that stays watched
+node scripts/checks/cards_check.mjs [OUTDIR]        # the cards of the neighbours
 node scripts/checks/forces_check.mjs OUTDIR          # which police comes at how many stars, closed street, helicopter
 node scripts/checks/signs_check.mjs OUTDIR x z radius # traffic signs round a place: a picture each, and which are hidden
 node scripts/checks/radio_check.mjs                  # what the police radio says in every situation of a chase
+node scripts/checks/radio_rare_check.mjs OUTDIR      # the same on wheels, with a closed street and the helicopter; the subtitles
 node scripts/checks/drive_check.mjs                  # how the driven car behaves, without the game: seconds
 node scripts/checks/car_sound.mjs OUT.wav            # how a drive sounds, as a file to listen to
 node scripts/checks/ride_check.mjs                   # rides the main streets: fps, worst frames with their place, draws and triangles; quiet machine for the fps

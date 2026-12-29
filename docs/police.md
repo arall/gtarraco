@@ -17,13 +17,20 @@ Every deed gives points (`WRONG`), up to 12 (`MOST`).
 
 | Deed | Points | When |
 |---|---|---|
-| `steal` | 1 | getting into a car not yet taken, with somebody within 15 m |
-| `person` | 1.2 | somebody is run over; needs no witness |
-| `crash` | 0.07 for every m/s | the driven car strikes something at 5 m/s or more, once in 0.7 s at most, with somebody within 35 m |
-| `thing` | 0.4 | a lamp, a signal or the like is knocked down, with somebody within 35 m |
+| `steal` | 1 | getting into a car not yet taken, seen from within 15 m |
+| `person` | 1.2 | somebody is run over; if nobody else saw it he calls himself, once he is up |
+| `crash` | 0.07 for every m/s | the driven car strikes something at 5 m/s or more, once in 0.7 s at most, seen from within 35 m |
+| `thing` | 0.4 | a lamp, a signal or the like is knocked down, seen from within 35 m |
 | `police` | 2 | an agent is run over or one of their cars is pushed out of its lane; needs no witness |
 
-A witness is somebody on foot who is not lying, or a car of the traffic. Who has a star already needs none: everything counts. Nothing counts while flying, inside a building or during an arrest.
+A witness is somebody on foot who is not lying, or a car of the traffic, with no wall between. Without one a deed does not count, also when one has stars already. Nothing counts while flying, inside a building or during an arrest.
+
+**The call** (`CALL`): the police know nothing until somebody has told them. The nearest witness takes 1.5 to 3 s to get his telephone out and talks for 4 to 7 s; only then come points, stars and radio. Who walks stops and holds the telephone to his ear; who runs from what he saw calls as he runs.
+Knocked down before he is through, he tells nobody, but another who sees the place may begin anew. What adds up to less than a star is not worth a call and fades. When the police see it themselves, or one of them is struck, it counts at once.
+
+**What they know** (`known`): the car or the bike, and the person. A witness always tells the first; the person only when he saw him on foot from within 20 m, in a car from within 6 m, or getting into it. Whoever of the police sees him learns the rest.
+They know him from afar by either. In a car they were not told of they know him from within 12 m (`RULES.CLOSE`), and only if the person is known. Whom they have before their eyes they do not lose by his changing cars.
+While he does not fit what they know he is forgotten twice as fast, and those he passes do not report him.
 Points below the first star fade, 0.02 a second. With a star they do not: only hiding takes them away.
 
 ## Who comes
@@ -58,10 +65,19 @@ It goes when the stars fall below three, when he is more than 260 m away, or aft
 **Siren**: of the nearest car with somebody still in it, heard within 65 m; it yelps instead of wailing within some 28 m.
 
 ## Being seen, hiding, being caught
-- Cars, agents and a closed street see 75 m (`SIGHT`) where no wall is between. Nobody sees who is under the ground or flies.
+- Cars, agents and a closed street see 75 m (`RULES.SIGHT`) where no wall is between. Nobody sees who is under the ground or flies.
 - They go to where one was last seen, not to where one is, and search about it wider and wider.
-- **A star goes** after 11 s and 2 more for every star unseen: 13 s at one star, 21 s at five (`HIDE`). This counts in full only once they are at that place; before, at a quarter, and not at all while an agent is on his way there. One star goes at a time.
-- **All stars go** with a new colour at a workshop while nobody sees one, with an arrest, in hospital, and when a game is loaded. They are not saved.
+- **A star goes** after 11 s and 2 more for every star unseen: 13 s at one star, 21 s at five (`RULES.HIDE`). This counts in full only once they are at that place; before, at a quarter, and not at all while an agent is on his way there. One star goes at a time.
+- **When the last star goes** the place stays watched (`HOT`): 90 m and 30 more for every star there had been, for 45 s and 25 more for every star. One or two cars drive about there without a siren. Seen there by them, and known, one has all the stars again. Outside of it nothing happens.
+- **All is forgotten** with an arrest, in hospital, after sleeping at home and when a game is loaded. A new colour at a workshop while nobody sees one does it only if they do not know the person. Nothing of it is saved.
+
+| On the screen | |
+|---|---|
+| yellow telephone | somebody is calling |
+| hollow stars | they know of it but have not seen one yet |
+| white stars | they see one; flashing: they have lost one |
+| red stars | over, but one is in the place they still watch |
+| red car, bike or person | they know it; a car or bike is grey while one is not in or on it |
 - **Caught**: an agent within 1.5 m (2.7 m of a car) while one is slower than 6 m/s on foot, or 2.5 m/s in a car or on the bike, for about half a second on foot and 1.1 s otherwise (`HOLDS`). It costs 40 € a star (`FINE` in `index.js`), and one comes out of the police station at 8 the next morning.
 
 ## What it was read from
@@ -72,12 +88,14 @@ It goes when the stars fall below three, when he is more than 260 m away, or aft
 
 ## Checking
 ```sh
+node scripts/checks/wanted_check.mjs OUTDIR          # the call, what they know, the watched place
 node scripts/checks/forces_check.mjs OUTDIR          # every star, closed street, helicopter
 node scripts/checks/play_systems_check.mjs OUTDIR    # struck, chased, caught, fined, forgotten
 ```
-`cars.html?cars=mossos_ateca,arro_sprinter`, `cars.html?cars=none&heli=0` and `people.html?police=gut,mossos,arro,gei` show them alone; `playground/paths.html` how they find their way.
+`cars.html?cars=mossos_ateca,arro_sprinter`, `cars.html?cars=none&heli=0` and `people.html?police=gut,mossos,arro,gei` show them alone; `playground/paths.html` how they find their way. `playground/wanted.html` shows the call, what they know and the watched place from above, with sliders for `CALL`, `RULES` and `HOT`; what is found good there has to be written into `police.js`.
 
 ## Open
-- The police do not ram, and nobody shoots. Their station (Carrer de l'Arquebisbe Josep Pont i Gol) lies some 300 m beyond the edge of the map, so one comes out of that of the Policia Nacional.
+- Clothes cannot be changed yet, so only time, an arrest, the hospital or a night at home make them forget the person. Cameras, alarms and masks do not exist. Times and distances of the call and of the watched place are guessed.
+- Who flees on wheels is hunted off the lanes (`HUNTS`, `hunt` in `police.js`): from two stars on the nearest car pushes from behind and the next one tries to get before him. A push does not count against who is pushed. While he races, cars join in near him where he does not see them come (`CLOSE`), and one that falls far behind is replaced (`LAGS`). Who races through the town is reported every few seconds by those he passes (`CALLS`), so the cars know where to go though none sees him; that does not count as seen. Nobody shoots. Their station (Carrer de l'Arquebisbe Josep Pont i Gol) lies some 300 m beyond the edge of the map, so one comes out of that of the Policia Nacional.
 - The siren of the Guàrdia Urbana is made from the tones of the maker of their light bars; somebody who knows the real one found it the same by ear (December 2026). When it wails and when it yelps is guessed. There is no recording of it with a free licence.
 - The closed street was tried by placing it, not yet in a chase by car. The sound of the helicopter was not yet judged by ear.

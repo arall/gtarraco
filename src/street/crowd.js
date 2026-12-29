@@ -1,7 +1,9 @@
 import * as THREE from 'three';
 import { chance } from './cars.js';
-import { someone } from './walker.js';
+import { card, neighbour } from './card.js';
+import { quarter } from '../city/quarters.js';
 import { Person as Walker } from './folk.js';
+import { afraid, flee, mown, pace, scare, shocked } from './fright.js';
 
 const MOST = 40, REACH = 85, NEAR = 16, SHADOWS = 32, PER = 75;   // people at once, metres they are kept, drawn finely, throw shadows; busy metres for one of them
 const SITTING = 14, CHAIRS = 0.22, BENCHES = 0.2;   // people who sit, at most; share of the seats that are taken (guessed)
@@ -11,11 +13,17 @@ const TALK = 0.16, REST = 25;   // how often two who meet stop to talk, seconds 
 /** People on the pavements about the player, along public/people/walks.json. Who leaves the reach comes back as somebody else elsewhere. */
 export class Crowd {
   constructor(ground, blocks, wardrobe, { nodes, edges }) {
-    Object.assign(this, { ground, blocks, wardrobe, nodes, group: new THREE.Group(), all: [], near: [], at: { x: 1e9, z: 0 }, want: 0, seed: 43148, on: true, seats: [], sitting: [], traffic: null, falls: null, marked: new Set() });
+    Object.assign(this, { ground, blocks, wardrobe, nodes, group: new THREE.Group(), all: [], near: [], at: { x: 1e9, z: 0 }, want: 0, seed: 43148, on: true, seats: [], sitting: [], traffic: null, falls: null, marked: new Set(), apart: new Set() });
     this.ways = nodes.map(() => []);
     /** `high`: on a bridge or below the ground, where the nodes say how high; nothing there is asked of the ground. */
     this.edges = edges.map(([a, b, busy, half]) => { const e = { a, b, busy, half, high: nodes[a].length > 2 && nodes[b].length > 2, l: Math.hypot(nodes[a][0] - nodes[b][0], nodes[a][1] - nodes[b][1]) || 0.01 }; this.ways[a].push(e); this.ways[b].push(e); return e; });
     this.dice = () => { this.seed = (this.seed + 0x6d2b79f5) | 0; let t = Math.imul(this.seed ^ (this.seed >>> 15), 1 | this.seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  }
+
+  /** The card of a neighbour of that quarter whom one does not see already; `apart` are those with a part of their own (src/play/extras.js). */
+  meet(x, z, v) {
+    const about = new Set(this.apart); for (const o of this.all) if (o.walker.group.visible) about.add(o.card.id); for (const o of this.sitting) if (o.seat) about.add(o.card.id);
+    return card(this.wardrobe, neighbour(quarter(x, z), v, about));
   }
 
   look(x, z) {
@@ -27,12 +35,12 @@ export class Crowd {
 
   /** Who sits near by: the same seats are always taken. */
   settle(x, z) {
-    const d = (s) => Math.hypot(s.x - x, s.z - z), want = new Set(this.seats.filter((s) => d(s) < 60 && chance(s.x, s.z, 7) < (s.table ? CHAIRS : BENCHES)).sort((a, b) => d(a) - d(b)).slice(0, SITTING)), free = [];
+    const d = (s) => Math.hypot(s.x - x, s.z - z), want = new Set(this.seats.filter((s) => d(s) < 60 && !this.fled?.has(s) && chance(s.x, s.z, 7) < (s.table ? CHAIRS : BENCHES)).sort((a, b) => d(a) - d(b)).slice(0, SITTING)), free = [];
     for (const o of this.sitting) if (want.has(o.seat)) want.delete(o.seat); else { o.seat = null; o.walker.group.visible = false; free.push(o); }
     for (const s of want) {
-      let i = 0; const look = someone(this.wardrobe, () => chance(s.x, s.z, 11 + i++)); look.bag = '';
+      const who = this.meet(s.x, s.z, chance(s.x, s.z, 11)), look = { ...who.look, bag: '' };
       let o = free.pop(); if (o) o.walker.dress(look); else { o = { walker: new Walker(look) }; this.sitting.push(o); this.group.add(o.walker.group); }
-      Object.assign(o, { seat: s, x: s.x, z: s.z, way: chance(s.x, s.z, 9) }); o.walker.time = o.way * 30;
+      Object.assign(o, { card: who, seat: s, x: s.x, z: s.z, way: chance(s.x, s.z, 9) }); o.walker.time = o.way * 30;
       o.walker.group.position.set(s.x, s.y, s.z); o.walker.group.rotation.y = s.yaw; o.walker.group.visible = true;
     }
   }
@@ -45,18 +53,23 @@ export class Crowd {
       const back = this.dice() < 0.5, from = back ? e.b : e.a, to = back ? e.a : e.b, t = this.dice(), [p, q] = [this.nodes[from], this.nodes[to]], x = p[0] + (q[0] - p[0]) * t, z = p[1] + (q[1] - p[1]) * t, d = Math.hypot(x - this.at.x, z - this.at.z);
       const way = camera.getWorldDirection(new THREE.Vector3()), ahead = ((x - camera.position.x) * way.x + (z - camera.position.z) * way.z) / (Math.hypot(x - camera.position.x, z - camera.position.z) || 1);
       if (d > REACH || d < 3 || (!first && d < 55 && ahead > 0.35)) continue;
-      const look = someone(this.wardrobe, this.dice), one = old || { walker: new Walker(look) };
+      const who = this.meet(x, z, this.dice()), { look } = who, one = old || { walker: new Walker(look) };
       if (old) old.walker.dress(look); else { this.group.add(one.walker.group); this.all.push(one); }
-      Object.assign(one, { e, from, to, x, z, side: (this.dice() * 1.4 - 0.4) * e.half, yaw: Math.atan2(p[0] - q[0], p[1] - q[1]), v: look.pace, pace: look.pace, stuck: 0, plan: null, zone: null, mate: null, fallen: 0, lies: false, up: null, alarm: 0, nerve: STARTLED[0] + this.dice() * (STARTLED[1] - STARTLED[0]), rest: this.dice() * REST, held: 0, y: e.high ? p[2] + (q[2] - p[2]) * t : this.ground.top(x, z) });
+      Object.assign(one, { card: who, e, from, to, x, z, side: (this.dice() * 1.4 - 0.4) * e.half, yaw: Math.atan2(p[0] - q[0], p[1] - q[1]), v: look.pace, ...this.fresh(look), y: e.high ? p[2] + (q[2] - p[2]) * t : this.ground.top(x, z) });
       one.walker.phase = this.dice() * 6; one.walker.group.rotation.x = 0; one.walker.group.visible = true;
-      one.pause = 0; one.stroll = 18 + 48 * look.rhythm;
-      return true;
+            return true;
     }
     return false;
   }
 
+  /** How somebody is who has just come. */
+  fresh(look) { return { pace: look.pace, stuck: 0, plan: null, zone: null, mate: null, fallen: 0, lies: false, up: null, phones: false, dread: null, alarm: 0, nerve: STARTLED[0] + this.dice() * (STARTLED[1] - STARTLED[0]), rest: this.dice() * REST, held: 0, pause: 0, stroll: 18 + 48 * (look.rhythm ?? 0.5) }; }
+  /** Something terrible happens there, a shot: src/street/fright.js. */
+  scare(x, z, most) { return scare(this, x, z, most); }
+
   /** Where to at the end of the stretch: [stretch, node]. */
   plan(o) {
+    if (o.dread?.turned) return flee(this, o);
     const [px, pz] = this.nodes[o.from], [x, z] = this.nodes[o.to], dx = x - px, dz = z - pz, l = Math.hypot(dx, dz) || 1;
     const all = this.ways[o.to].filter((e) => e !== o.e).map((e) => { const n = e.a === o.to ? e.b : e.a, [qx, qz] = this.nodes[n], c = ((qx - x) * dx + (qz - z) * dz) / l / e.l; return [e, n, e.busy * (0.06 + Math.max(0, c + 0.3) ** 2)]; });
     let at = this.dice() * all.reduce((s, a) => s + a[2], 0), pick = null;
@@ -77,7 +90,7 @@ export class Crowd {
       for (const z of e.zones) {
         const [t0, t1] = from === e.a ? [z.t0, z.t1] : [e.l - z.t1, e.l - z.t0], a = off + t0, b = off + t1;
         if (o.zone === z) { if (b < 0) o.zone = null; else { z.on++; this.marked.add(z); return false; } } else if (a > -0.9 && a < 0.45) {
-          if (o.zone) { o.zone = z; z.on++; this.marked.add(z); return false; }   // nobody stops between two lanes
+          if (o.zone || o.dread?.turned) { o.zone = z; z.on++; this.marked.add(z); return false; }   // nobody stops between two lanes
           if (o.held < 0.4 ? this.traffic.free(z, (b - a) / o.pace, o.held) && (o.held += dt) > 0.3 : this.traffic.free(z, (b - a) / o.pace, o.held)) { o.zone = z; o.held = 0; z.on++; this.marked.add(z); return false; }
           o.held += dt; z.wait++; this.marked.add(z); return true;
         }
@@ -104,7 +117,7 @@ export class Crowd {
     if (!p.strikes || Math.abs(p.v) < 4.5 || Math.abs(o.y - p.y) > 1.5) return;
     const rx = o.x - p.x, rz = o.z - p.z, s = Math.sin(p.yaw), c = Math.cos(p.yaw), ahead = -(rx * s + rz * c) * Math.sign(p.v), soon = this.falls ? 0.25 + Math.abs(p.v) * 0.03 : 0.3;   // the physics need him before the car is in him
     if (Math.abs(rx * c - rz * s) > p.wide + 0.15 || ahead > p.long + soon || ahead < -p.long - 0.3) return;
-    o.fallen = 9 + this.dice() * 5; o.time = 0; o.v = Math.min(7, Math.abs(p.v) * 0.45); o.way = p.yaw + (p.v < 0 ? Math.PI : 0); this.part(o); const own = o.v; o.v = Math.min(own, 1.5); if (!this.falls?.take(o)) o.v = own; this.hit?.(o, Math.abs(p.v));
+    o.fallen = 9 + this.dice() * 5; o.time = 0; o.v = Math.min(7, Math.abs(p.v) * 0.45); o.way = p.yaw + (p.v < 0 ? Math.PI : 0); this.part(o); const own = o.v; o.v = Math.min(own, 1.5); if (!this.falls?.take(o)) o.v = own; o.dread = null; this.hit?.(o, Math.abs(p.v)); shocked(this, o);
   }
 
   /** He is thrown a little, lies, and gets up again. */
@@ -129,12 +142,12 @@ export class Crowd {
     if (this.jumped) this.jumped--;
     const movers = [player, ...(this.traffic?.movers() || [])];
     for (const z of this.marked) z.on = z.wait = 0;
-    this.marked.clear();
+    this.marked.clear(); mown(this, player, dt);
     for (const { seat, walker, way, x, z } of this.sitting) if (seat) { const d = Math.hypot(x - camera.position.x, z - camera.position.z); walker.detail(d > NEAR, d < SHADOWS, d); walker.sit(seat.high, way, dt); }
     for (const o of this.all) {
       if (!o.walker.group.visible) continue;
       if (!o.fallen) this.struck(o, player); if (o.fallen) { this.lie(o, dt); continue; }
-      const [ax, az] = this.nodes[o.from], [bx, bz] = this.nodes[o.to], l = o.e.l, dx = (bx - ax) / l, dz = (bz - az) / l, along = (o.x - ax) * dx + (o.z - az) * dz;
+      const runs = afraid(this, o, dt), [ax, az] = this.nodes[o.from], [bx, bz] = this.nodes[o.to], l = o.e.l, dx = (bx - ax) / l, dz = (bz - az) / l, along = (o.x - ax) * dx + (o.z - az) * dz;
       if (along > l - 0.5 && !o.mate) { this.next(o); continue; }
       const wait = !o.mate && this.waits(o, along, dt); o.rest -= dt;
       // a little ahead on the line, kept to one's side of it
@@ -144,7 +157,7 @@ export class Crowd {
       for (const p of this.all) {
         if (p === o || p.fallen || !p.walker.group.visible) continue;
         const ox = p.x - o.x, oz = p.z - o.z, d = Math.hypot(ox, oz);
-        if (d < 1.5 && o.rest < 0 && p.rest < 0 && !o.mate && !p.mate && !wait && !o.zone && !p.zone && Math.cos(o.yaw - p.yaw) < 0) this.greet(o, p);
+        if (d < 1.5 && o.rest < 0 && p.rest < 0 && !o.dread && !p.dread && !o.mate && !p.mate && !wait && !o.zone && !p.zone && Math.cos(o.yaw - p.yaw) < 0) this.greet(o, p);
         if (d < 1.3 && ox * gx + oz * gz > 0) { gx += gz * 0.7 * (1.3 - d); gz -= gx * 0.7 * (1.3 - d); if (d < 0.6) slow = 0.5; }
       }
       // out of the way of the player and of cars, and quickly if they come with speed
@@ -157,7 +170,7 @@ export class Crowd {
         if (Math.abs(side) < c.wide + 0.25 && Math.abs(ahead) < c.long + 0.25) { const d = q * (c.wide + 0.27 - Math.abs(side)); pushed[0] += d * cc; pushed[1] -= d * cs; }
       }
       o.alarm = danger ? o.alarm + dt : Math.max(0, o.alarm - dt);
-      if (hurry || wait || o.mate || o.zone) o.pause = 0;
+      if (runs || hurry || wait || o.mate || o.zone) o.pause = 0;
       else if ((o.stroll -= dt) <= 0 && o.e.half > 1 && along > 4 && along < l - 5) {
         o.pause = 1.4 + this.dice() * 3; o.stroll = 35 + this.dice() * 55;
       }
@@ -167,9 +180,10 @@ export class Crowd {
         const p = o.mate, dx = p.x - o.x, dz = p.z - o.z, d = Math.hypot(dx, dz) || 1; gx = dx / d; gz = dz / d; slow = d > 1.15 ? 0.5 : 0;
         if ((o.chat -= dt) < 0 || d > 4 || !p.walker.group.visible) this.part(o); else if (Math.floor(o.chat / 4.3) % 2 !== Math.floor((o.chat + dt) / 4.3) % 2) o.says = !(p.says = o.says);
       } else if (o.zone) slow = Math.max(slow, 1.12);
+      if (o.phones && !hurry) { slow = 0; this.part(o); }   // he calls the police (src/play/police.js)
       hurry ||= 1;
-      const turn = Math.atan2(-gx, -gz) - o.yaw; o.yaw += Math.atan2(Math.sin(turn), Math.cos(turn)) * Math.min(1, dt * (hurry > 2 ? 14 : 5));
-      o.v += (o.pace * slow * hurry - o.v) * Math.min(1, dt * 6);
+      const turn = Math.atan2(-gx, -gz) - o.yaw; o.yaw += Math.atan2(Math.sin(turn), Math.cos(turn)) * Math.min(1, dt * (hurry > 2 ? 14 : runs ? 9 : 5));
+      o.v += ((runs ? Math.max(pace(o) * (slow < 1 ? 0.7 : 1), o.pace * hurry) : o.pace * slow * hurry) - o.v) * Math.min(1, dt * 6);
       const p = { x: o.x - Math.sin(o.yaw) * o.v * dt, z: o.z - Math.cos(o.yaw) * o.v * dt };
       p.x += pushed[0]; p.z += pushed[1];
       if (!o.e.high) this.blocks.push(p, 0.24, this.ground.at(p.x, p.z));
@@ -177,7 +191,7 @@ export class Crowd {
       if ((o.stuck = o.v > 0.2 && step < o.v * dt * 0.35 ? o.stuck + dt : Math.max(0, o.stuck - dt)) > 1.2) { [o.from, o.to] = [o.to, o.from]; o.side = -o.side; o.stuck = 0; if ((o.tries = (o.tries || 0) + 1) > 3) { o.tries = 0; o.x = 1e6; this.part(o); continue; } o.plan = o.zone = null; }
       const [ya, yb] = [this.nodes[o.from][2], this.nodes[o.to][2]], t = Math.min(1, Math.max(0, along / l)); o.y += ((o.e.high ? ya + (yb - ya) * t : this.ground.top(o.x, o.z)) - o.y) * Math.min(1, dt * 14);
       const far = Math.hypot(o.x - camera.position.x, o.z - camera.position.z), w = o.walker;
-      w.group.position.set(o.x, o.y, o.z); w.group.rotation.y = o.yaw; w.detail(far > NEAR, far < SHADOWS, far); w.move(step > 1e-5 ? o.v : 0, dt); if (o.mate && o.v < 0.3) w.talk(o.says);
+      w.group.position.set(o.x, o.y, o.z); w.group.rotation.y = o.yaw; w.detail(far > NEAR, far < SHADOWS, far); w.move(step > 1e-5 ? o.v : 0, dt); if (o.phones) { const { rArm, rFore } = w.bones; rArm.rotation.set(-0.75, 0, -0.35); rFore.rotation.set(-2.25, 0, 0); } else if (o.mate && o.v < 0.3) w.talk(o.says);
     }
     this.group.updateMatrixWorld(true);
     Walker.write();

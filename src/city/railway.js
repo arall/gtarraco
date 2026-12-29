@@ -130,6 +130,8 @@ export function makeRailway(plan, ground, blocks) {
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); if (col.length) g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.computeVertexNormals(); g.computeBoundingSphere();
     const mesh = new THREE.Mesh(g, materials[kind]); mesh.receiveShadow = true; mesh.castShadow = kind === 'stone' || kind === 'mast'; group.add(mesh); if (kind === 'near' || kind === 'far') { swap.push([mesh, kind === 'near', g.boundingSphere]); mesh.visible = kind === 'far'; }
   }
+  // The frame callback keeps this scope alive. The attributes now own copies of the coordinates and colours.
+  tiles.clear();
   // close by rails and sleepers are bodies, from afar two stripes and flat boards
   group.userData.update = ({ position }) => { for (const [m, near, { center, radius }] of swap) m.visible = (Math.hypot(center.x - position.x, center.y - position.y, center.z - position.z) - radius < FINE - 60) === near; };
   return group;

@@ -38,7 +38,7 @@ export class Cars {
       return this.stand({ name, year, colour: colour(colours, year, chance(x, z, 3), chance(x, z, 4)), code: plate(year, chance(x, z, 5), chance(x, z, 6)), x: x + nearer * Math.cos(yaw), z: z - nearer * Math.sin(yaw), yaw });
     });
     for (const [name, entry] of Object.entries({ ...catalogue, ...service })) {
-      const k = this.kinds[name] = Object.assign(kind(entry), { title: entry.name, shape: entry.body, kg: (fleet.cars[name] ?? entry).kg, kw: (fleet.cars[name] ?? entry).kw }), m = k.mesh = new THREE.InstancedMesh(k.body, k.material, 24);
+      const k = this.kinds[name] = Object.assign(kind(entry), { title: entry.name, shape: entry.body, horn: entry.horn, kg: (fleet.cars[name] ?? entry).kg, kw: (fleet.cars[name] ?? entry).kw }), m = k.mesh = new THREE.InstancedMesh(k.body, k.material, 24);
       m.setColorAt(0, new THREE.Color()); k.codes = new THREE.InstancedBufferAttribute(new Float32Array(48), 2); k.body.setAttribute('code', k.codes); this.show(m);
       k.farBody = k.distant().setAttribute('code', k.codes);
     }
@@ -51,7 +51,7 @@ export class Cars {
 
   /** Sets a car on the ground under its four wheels. */
   stand(c) {
-    const s = Math.sin(c.yaw), k = Math.cos(c.yaw), at = (x, z) => this.ground.top(c.x + x * k + z * s, c.z - x * s + z * k), b = 1.27, w = 0.75;
+    const s = Math.sin(c.yaw), k = Math.cos(c.yaw), at = (x, z) => this.ground.top(c.x + x * k + z * s, c.z - x * s + z * k), b = c.bus ? 3 : 1.27, w = c.bus ? 1.1 : 0.75;
     const fl = at(-w, -b), fr = at(w, -b), rl = at(-w, b), rr = at(w, b);
     c.y = (fl + fr + rl + rr) / 4; c.pitch = Math.atan((fl + fr - rl - rr) / 4 / b); c.roll = Math.atan((fr + rr - fl - rl) / 4 / w);
     return c;

@@ -21,11 +21,12 @@ The aim: a game in the real town. What moves in it follows figures of Tarragona 
 | `src/landmarks/station.js` | the station: building, hall, platforms, roofs, boards |
 | `src/street/walker.js` | a person put together from pieces and hung on bones; `someone()` makes people as they are met in the town |
 | `src/street/crowd.js` | who is about near the player, where they go, how they step aside |
+| `src/street/card.js` | who somebody is: number, language, voice, temper, money; all from the number |
 | `public/people/wardrobe.json` | who lives here by age and sex, what they wear and how often, colours |
 | `public/people/pieces.bin` | bodies, heads, garments, bags; baked by `scripts/street/people.mjs` |
 | `public/people/walks.json` | where people walk; made by `scripts/street/walks.py` from OpenStreetMap |
 
-**A new car:** an entry in the catalogue with its `size` [length, width, height, wheelbase], then
+**A new car:** an entry in the catalogue with its `size` [length, width, height, wheelbase] and its `horn`, one of `HORNS` in `src/audio/horn.js` (nine kinds, guessed by make and size; `playground/sounds.html` lets one hear them), then
 `python3 scripts/street/fleet.py <zip of the DGT>`; the script also lists the models most wanted next. Look at it with
 `cars.html?cars=<name>` or `node scripts/checks/car_shot.mjs out.png "cars=<name>&yaw=35"`.
 
@@ -69,7 +70,22 @@ the ground in tiles of 32 m, the walls of `Blocks`, parked and moving cars, stre
 `driving.js` and in `build`: `GRIP`, `SLIDE` (hand brake), `SAG` and `DAMPING` (springs), torque and gears; all cars share them. Weight and power are those of each model, `kg` and `kw` in `fleet.json`: the middle ones of the cars registered in the town. After any change run `node scripts/checks/drive_check.mjs` (seconds, no game needed), then
 `node scripts/checks/drive_game_check.mjs <folder>` (the real game). Steps are always 1/120 s, so that a car drives alike on every screen.
 
+**Everybody has a card** (`src/street/card.js`): `id`, `quarter`, `sex`, `age`, `look`, `language`, `voice`, `temper`, `group` (none yet), `cash`, `items`. All follows from the number, so nobody is stored:
+a quarter has `LIVE` neighbours, numbered from its own number times 1000, and one meets the same ones again. The shares are in `card` of `wardrobe.json`. Looks decide nothing but looks: language, money, temper and
+group have dice of their own; never tie them to the skin. A new trait gets a new number of dice at the end of the list, so that nobody changes. `card(wardrobe, 1042)` is always the same person, `crowd.all[0].card` the one in the street.
+What the player did to somebody is in the saved game, `state.recall(id)`: `{ id, struck: 1 }`, the latest 200. Nothing uses temper, money, items or that memory yet.
+See them all in `playground/cards.html`; check with `node scripts/checks/cards_check.mjs`.
+
+**How the traffic drives** (`src/street/traffic.js`): cars keep to the lanes, change lanes (`change`), get round what stands in theirs (`round`) and enter a junction only when they can leave it (`enter`). Each driver has a `temper` from 0 to 1: speed, distance, amber, patience. `scare(x, z)` makes those near a place flee; nothing in the game calls it yet.
+A car whose `chase` has a siren (`wails`) passes red lights and takes junctions before it is there. The others go to the right (`pull`); where there is no room they drive on, past a red light too (`hear`). When it still stands, it leaves the lane (`freely`, with `src/street/roam.js`): over the pavement or against the traffic, and back when the lane is free. `chase.hunt` is somebody who flees: from then on no lane and no direction binds it.
+Cars foresee the way of the player's car three seconds ahead (`foresee`); who would be struck brakes, hurries on or goes aside, whichever avoids it (`dodge`), once he has seen him and had time to react. He flashes his headlights and sounds his horn (`warn`, `src/audio/horn.js`), also when the player stands in his way. `traffic.warns(car, kind, how)` is called once for each: voices of drivers belong there.
+All of these numbers are guessed. `node scripts/checks/traffic_check.mjs` checks the flow in a minute, `playground/traffic.html` shows it.
+
 **People who are run over** fall by the physics (`Falls` in `src/street/ragdoll.js`), lie, and get up; six at once at most, all others by the simple fall of `lie` in `crowd.js`, also before the physics are loaded. For the car a person is one dent and harms neither engine nor wheels (`SOFT` in `driving.js`). From 4.5 m/s on people need a moment to see the player's car before they jump aside: `STARTLED` in `crowd.js`, guessed.
+
+**People who are afraid** (`src/street/fright.js`): `crowd.scare(x, z)` makes those near a place run from it along the pavements, without waiting at the kerb; who sits gets up. They also run when somebody is run over near them, and before the player's car when it drives over a pavement or a square. A shot would call `crowd.scare` and `traffic.scare`; nothing in the game shoots yet.
+
+**What people shout** (`src/play/cries.js`, heard through `src/audio/voices.js`): who is nearly run over, is run over, gets up again or runs away, and drivers who have to dodge the player. Sentences and recordings are in `public/street/`, a first trial of 14 in two voices that nobody has approved yet; drivers borrow those of the people on foot. `voices` in the options turns them and the police radio off, in the game and in `playground/`.
 
 **How cars feel** is `FEEL` in `src/street/driving.js`; `playground/driving.html` changes it while one drives.
 
@@ -109,7 +125,8 @@ CC0 recordings, cut by `scripts/street/sounds.py`, 200 kB, fetched with the phys
 - Trains: nobody gets on or off, one cannot ride along. The lifts of the station do not go. Intercity trains of long distance are missing: which of them still call here was not clear.
 - The road over the line at (914, 44) has no bridge: it dives into the cutting. Most of the port lies outside the map; its trains only turn round on the dead end by the yacht harbour.
 - Ten of 31 cars have a face of their own; the other 21 share that of their kind of body.
-- No vans, motorcycles, taxis or buses yet, though `fleet.json` has their numbers. Parking is known for 37 sides of streets only.
+- No vans, motorcycles or taxis yet, though `fleet.json` has their numbers. Parking is known for 37 sides of streets only.
+- `src/street/emt.js`: one experimental line 21 bus from Estació. Lane numbers and stop distances are hand fitted; run `node scripts/checks/emt_check.mjs` after rebuilding lanes. The cemetery spur is missing, stops are in lane and dwell times are estimates. No boarding or timetable yet. Try `playground/buses.html` and `playground/emt.html`.
 - Traffic lights: some 31 posts stand on the road as it is drawn outside the surveyed streets; the posts are measured, the kerbs there are not. No light has a phase of its own for turning.
 - Driving: no glass flies, no wheel or bumper comes off, a car cannot be mended (one left some 170 m behind is whole again). A driver knocked out of the traffic does not get out. The arms of large traffic lights stop nobody. Grip, springs, gears and the height of the centre of gravity are guessed, the same rule for every model; the power of hybrids (both motors) is from memory.
 - Cars do not change lanes or overtake, and moving ones cannot be taken. Now and then two brush each other in a turn. The driven car knocks people down from 16 km/h; they lie a while and get up. The other cars push them aside.

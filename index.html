@@ -7,33 +7,34 @@
 <meta name="description" content="GTArraco: recorre la Tarragona real en 3D, amb bici, a peu o amb cotxe, des del navegador.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='85' font-size='85'>🚲</text></svg>">
 <link rel="preload" as="image" href="/cover.webp" type="image/webp" fetchpriority="high">
-<link rel="preload" as="font" href="/fonts/cinzel.woff2" type="font/woff2" crossorigin>
+<link rel="preload" as="font" href="/fonts/barlow-700.woff2" type="font/woff2" crossorigin>
 <style>
-@font-face { font-family: Cinzel; src: url(/fonts/cinzel.woff2) format('woff2'); font-weight: 700; font-display: swap; }
-:root { --glass: #0c1a24c4; --deep: #0c1a24f5; --raised: #1d3646; --lit: #2b5468; --stone: #f6efe2; --gold: #efbd4e; --roman: Cinzel, Georgia, serif; }
-html, body { margin: 0; height: 100%; overflow: hidden; background: #a9c3d6; touch-action: none; }
+@font-face { font-family: Barlow; src: url(/fonts/barlow-600.woff2) format('woff2'); font-weight: 600; font-display: swap; }
+@font-face { font-family: Barlow; src: url(/fonts/barlow-700.woff2) format('woff2'); font-weight: 700; font-display: swap; }
+:root { --glass: #101419c4; --raised: #2a2f37; --lit: #3f4753; --stone: #fff; --gold: #ffd34d; --pink: #ff4f8b; --teal: #35d6c0; --narrow: Barlow, 'Arial Narrow', system-ui, sans-serif; --edge: 0 0 2px #000c, 0 1px 5px #000a; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #14181d; touch-action: none; }
 body { font: 500 15px/1.4 system-ui, sans-serif; color: var(--stone); user-select: none; -webkit-user-select: none; }
 canvas#view { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
 .pill { position: fixed; background: var(--glass); border-radius: 6px; padding: 8px 14px; }
 #note:empty { display: none; }
 #note { left: 50%; top: 110px; transform: translateX(-50%); }
-#menu a, #menu button { font: inherit; font-size: 13px; color: var(--stone); background: var(--glass); border: 0; border-radius: 5px; padding: 7px 11px; cursor: pointer; }
+#menu a, #menu button { font: 600 16px/1.3 var(--narrow); color: var(--stone); background: var(--glass); border: 0; border-radius: 5px; padding: 7px 11px; cursor: pointer; }
 #menu a:hover, #menu button:hover { background: var(--raised); }
 #menu { position: fixed; top: 16px; right: 16px; z-index: 1; display: flex; gap: 6px; }
 #menu a { display: flex; align-items: center; gap: 6px; text-decoration: none; }
 #menu svg { width: 15px; height: 15px; }
 #language { display: flex; gap: 2px; }
-#menu button[aria-pressed=true] { background: var(--gold); color: #10161c; }
+#menu button[aria-pressed=true] { background: #fff; color: #14181d; }
 #credit { position: fixed; right: 6px; bottom: 3px; font-size: 10px; opacity: .8; text-shadow: 0 0 3px #000; }
 #credit a { color: inherit; }
 body:not(.titled):has(#loading.gone) :is(#credit, #menu > :not(#pages)) { display: none; }
-#loading { position: fixed; inset: 0; box-sizing: border-box; padding: 24vh 24px 0 max(24px, 7vw); background: linear-gradient(90deg, #0c1a24d9, #0c1a2466 38%, #0c1a2400 65%), url(/cover.webp) center / auto 100%, linear-gradient(#5d97c4, #dfe6e2); font-size: 20px; text-shadow: 0 1px 3px #000a, 0 0 18px #0008; transition: opacity .6s; }
+#loading { position: fixed; inset: 0; box-sizing: border-box; padding: 22vh 24px 0 max(24px, 6vw); background: linear-gradient(90deg, #0d1014f2, #0d1014a6 38%, #0d101400 70%), url(/cover.webp) center / auto 100%, #20242b; font: 600 21px/1.4 var(--narrow); text-shadow: 0 1px 3px #000a, 0 0 18px #0008; transition: opacity .6s; }
 @media (max-aspect-ratio: 1/1) { #loading { background-size: cover; } }
-#loading b { display: block; font: 700 clamp(38px, 7vw, 84px)/1.1 var(--roman); text-shadow: 0 2px 14px #0009; }
+#loading b { display: block; font: 700 clamp(52px, 8vw, 104px)/1 var(--narrow); }
 @media (max-width: 700px), (max-height: 560px) { #loading { padding-top: 84px; } }
 #loading.gone { opacity: 0; pointer-events: none; }
 #bar { width: min(420px, 70vw); height: 6px; margin: 26px 0 10px; border-radius: 3px; background: #ffffff55; overflow: hidden; }
-#bar i { display: block; height: 100%; border-radius: 3px; background: var(--gold); transform: scaleX(0); transform-origin: left; }
+#bar i { display: block; height: 100%; border-radius: 3px; background: var(--pink); transform: scaleX(0); transform-origin: left; }
 </style>
 </head>
 <body>
@@ -44,7 +45,7 @@ body:not(.titled):has(#loading.gone) :is(#credit, #menu > :not(#pages)) { displa
 <div id="side"></div>
 <div id="tray"></div>
 <div id="corner"><div id="nearby"></div><div id="location" class="brief"><strong id="district"></strong><div id="street"></div></div><div id="speed"><span>0</span> <small>km/h</small></div></div>
-<dialog id="atlas"><canvas></canvas><nav><button data-t="closeMap"></button><button data-t="centerMap"></button><button>+</button><button>−</button></nav><aside data-t="atlasHelp"></aside><div id="tops"><div id="places"></div></div><small>© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></small></dialog>
+<div id="atlas" hidden><canvas id="land"></canvas><canvas id="marks"></canvas><div id="layers"></div><div id="places"></div><div id="zoom"><button data-t="centerMap"></button><button>+</button><button>−</button></div><aside data-t="atlasHelp"></aside><small>© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></small></div>
 <div id="credit">© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · <span data-t="terrain"></span>: CC BY 4.0 <a href="https://www.scne.es/">scne.es</a> · LiDAR Territorial: CC BY 4.0 <a href="https://www.icgc.cat/">ICGC</a> · <span data-t="vehicles"></span>: <a href="https://www.dgt.es/">DGT</a>, CC BY 4.0 · <span data-t="population"></span>: <a href="https://www.idescat.cat/">Idescat</a></div>
 <div id="loading"><b>GTArraco</b><div id="bar"><i></i></div><span data-t="loading">Carregant…</span></div>
 <div id="menu"><div id="language" role="group"></div><a href="https://github.com/arall/gtarraco" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></div>

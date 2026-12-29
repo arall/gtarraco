@@ -1,5 +1,5 @@
 /** What the player has chosen in the menu, kept in this browser. Whoever needs to hear of a change calls onOption. */
-const KEY = 'gtarraco.options', FRESH = { look: 1, invert: false, fov: 68, picture: 1, tools: false, hidden: [] };
+const KEY = 'gtarraco.options', FRESH = { look: 1, invert: false, fov: 68, picture: 1, tools: false, subtitles: true, voices: true, hidden: [] };
 export const CHOICES = { look: [0.4, 2.5, 0.1], fov: [55, 90, 1], picture: [0.65, 0.85, 1] };
 const listeners = [];
 

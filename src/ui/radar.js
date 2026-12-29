@@ -25,7 +25,7 @@ export function makeRadar(sheet, { x0, z0 }, me, look, play) {
     if (!middle) return;
     const c = about(line), { hunt } = play;
     if (hunt && !hunt.seen) { c.beginPath(); c.arc(hunt.x, hunt.z, hunt.r, 0, 7); c.fillStyle = '#e8243c55'; c.fill(); c.lineWidth = 3; c.strokeStyle = '#ff7d8c'; c.stroke(); }
-    if (route) { c.beginPath(); for (const p of route.points) c.lineTo(...p); c.lineWidth = 9 / scale; c.strokeStyle = '#ffffffd0'; c.stroke(); c.lineWidth = 6 / scale; c.strokeStyle = '#ff3d9a'; c.stroke(); }
+    if (route) { c.beginPath(); for (const p of route.points) c.lineTo(...p); c.lineWidth = 9 / scale; c.strokeStyle = '#14181dc0'; c.stroke(); c.lineWidth = 6 / scale; c.strokeStyle = '#ff4f8b'; c.stroke(); }
     pane.classList.toggle('chase', !!hunt?.seen);
   }
 
@@ -39,7 +39,7 @@ export function makeRadar(sheet, { x0, z0 }, me, look, play) {
     follow() {
       if (!w) return;
       if (!middle || Math.hypot(me.x - middle.x, me.z - middle.z) > ROOM) {
-        middle = { x: me.x, z: me.z }; const c = about(patch); c.fillStyle = '#b9d3da'; c.fillRect(me.x - wide / 2, me.z - wide / 2, wide, wide);
+        middle = { x: me.x, z: me.z }; const c = about(patch); c.fillStyle = '#20242b'; c.fillRect(me.x - wide / 2, me.z - wide / 2, wide, wide);
         const l = Math.max(x0, me.x - wide / 2), t = Math.max(z0, me.z - wide / 2), W = Math.min(x0 + sheet.width, me.x + wide / 2) - l, H = Math.min(z0 + sheet.height, me.z + wide / 2) - t;
         if (W > 0 && H > 0) c.drawImage(sheet, l - x0, t - z0, W, H, l, t, W, H); lines();
       }

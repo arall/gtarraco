@@ -6,11 +6,12 @@ import { CLERK, room } from './rooms.js';
 import { h, makeMenu } from './menu.js';
 import { brief } from '../ui/brief.js';
 import { sign, stamp } from '../ui/icons.js';
-import { choose, options } from './options.js';
+import { choose, onOption, options } from './options.js';
 import { State } from './state.js';
 import { Extras } from './extras.js';
 import { Jobs, WORK } from './jobs.js';
 import { Police } from './police.js';
+import { Cries } from './cries.js';
 import { Dispatch } from './dispatch.js';
 import { Finisher } from '../engine/finish.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
@@ -28,20 +29,20 @@ const DRIVE_IN = 14, ROOM = 3, MEND = 15, DENT = 1.2, PAINT = 45;   // metres fr
 const PAINTS = { white: '#f3f3ef', grey: '#7d8185', black: '#16181b', blue: '#2a4a78', red: '#a81e1f', green: '#2d4637', beige: '#9b8b73', yellow: '#d9a514' };
 const euro = (v) => new Intl.NumberFormat({ ca: 'ca-ES', es: 'es-ES', en: 'en-IE' }[language()], { style: 'currency', currency: 'EUR' }).format(v);
 const el = (html) => { const d = document.createElement('div'); d.innerHTML = html; const e = d.firstElementChild; document.body.append(e); return e; };
-const OFF = { heading: null, hunt: null, inside: false, paused: false, agents: [], siren: null, rotor: null, skill: { legs: 0, wheel: 0 }, use: () => false, serve() {}, wrong() {}, crash() {}, rammed() {}, before() {}, sprint: (want) => want, hurt() {}, menu() {}, update() {}, draw() {}, paint() {}, pick: () => null, mark() {}, follow() {}, layers: [] };
+const OFF = { heading: null, hunt: null, inside: false, paused: false, agents: [], siren: null, rotor: null, skill: { legs: 0, wheel: 0 }, use: () => false, serve() {}, wrong() {}, crash() {}, rammed() {}, before() {}, sprint: (want) => want, hurt() {}, menu() {}, shut() {}, redraw() {}, update() {}, draw() {}, paint() {}, pick: () => null, mark() {}, follow() {}, layers: [] };
 
 export async function setupPlay(game) {
   try { return await begin(game); } catch (e) { console.error('no missions', e); return OFF; }
 }
 
-/** From main.js: `clock` { minute }, `settle(x, z, yaw)` puts the player there on foot, `reach()` metres to what one could get on, `offer()` what that is and `change()` gets on it, `street()`, `map()`; `zone` when only a part is built; `garage` { car, mend(), paint(colour), keep(x, z, yaw), out(kept, x, z) } is about the driven car. */
-async function begin({ renderer, scene, city, ground, blocks, me, keys, clock, settle, reach, offer, change, street, map, zone, traffic, crowd, cars, garage }) {
+/** From main.js: `clock` { minute }, `settle(x, z, yaw)` puts the player there on foot, `reach()` metres to what one could get on, `offer()` what that is and `change()` gets on it, `street()`; `zone` when only a part is built; `garage` { car, mend(), paint(colour), keep(x, z, yaw), out(kept, x, z) } is about the driven car. */
+async function begin({ renderer, scene, city, ground, blocks, me, keys, clock, settle, reach, offer, change, street, zone, traffic, crowd, cars, garage }) {
   const [listed, own, items, names] = await Promise.all([get('city/places.json'), get('city/places_own.json'), get('items.json'), get('missions/index.json')]);
   const places = new Map([...listed, ...own].filter((p) => !p.gone).map((p) => [p.id, p])), missions = await Promise.all(names.map(async (id) => ({ id, ...await get(`missions/${id}/mission.json`) })));
   const cast = {}, state = new State(), say = (texts) => texts[language()] ?? texts.ca;
-  const [side, tray, corner] = ['#side', '#tray', '#corner'].map((q) => document.querySelector(q)), wallet = el('<div id="wallet" class="brief"><time></time><b></b><span></span></div>'), vitals = el('<div id="vitals" class="brief"><div id="health"><span><i></i></span></div><div id="stamina"><span><i></i></span></div></div>'), stars = el('<div id="stars" role="img"></div>');
-  const task = el('<div id="job"></div>'), goal = el('<div id="goal" class="brief"></div>'), button = el('<button id="use"></button>'), told = el('<div id="told" role="status"></div>');
-  for (const [n, e] of [['heart', vitals.children[0]], ['bolt', vitals.children[1]]]) e.prepend(sign(n)); side.prepend(vitals, goal, task); tray.append(stars, wallet, told); corner.insertBefore(button, corner.querySelector('#speed'));
+  const [side, tray, corner] = ['#side', '#tray', '#corner'].map((q) => document.querySelector(q)), wallet = el('<div id="wallet" class="brief"><time></time><b></b><span></span></div>'), vitals = el('<div id="vitals" class="brief"><div id="health"><span><i></i></span></div><div id="stamina"><span><i></i></span></div></div>'), stars = el('<div id="stars" role="img"></div>'), heat = el('<div id="heat"></div>');
+  const task = el('<div id="job"></div>'), goal = el('<div id="goal" class="brief"></div>'), button = el('<button id="use"></button>'), told = el('<div id="told" role="status"></div>'), spoken = el('<div id="spoken"></div>');
+  for (const [n, e] of [['heart', vitals.children[0]], ['bolt', vitals.children[1]]]) e.prepend(sign(n)); side.prepend(vitals, goal, task); tray.append(stars, heat, wallet, told); corner.prepend(spoken); corner.insertBefore(button, corner.querySelector('#speed'));
   const stage = el('<div id="stage"><div class="bar"></div><div class="bar low"></div><div id="words"></div><div id="shelf"></div><button id="skip"></button></div>'), curtain = el('<div id="curtain"></div>'), pain = el('<div id="pain"></div>'), [words, shelf, skip] = ['#words', '#shelf', '#skip'].map((s) => stage.querySelector(s));
   const camera = new THREE.PerspectiveCamera(40, 1, 0.05, 40), from = new THREE.Vector3(), to = new THREE.Vector3();
 
@@ -98,21 +99,24 @@ async function begin({ renderer, scene, city, ground, blocks, me, keys, clock, s
   // ---------------------------------------------------------------- screen
   let telling = 0;
   /** `big`: 'good' or 'bad', right across the picture; else at the edge. */
-  function tell(text, s = 4, big = '') { told.textContent = text; told.className = big && `big ${big}`; clearTimeout(telling); telling = setTimeout(() => { told.textContent = ''; }, s * 1000); }
+  function tell(text, s = 4, big = '') { told.textContent = text; told.className = big && `big ${big}`; if (menu.on) menu.tell(text, s); clearTimeout(telling); telling = setTimeout(() => { told.textContent = ''; }, s * 1000); }
   let money = '', body = [1, 1];
   function purse() {
-    const [time, cash, bank] = wallet.children, m = Math.floor(clock.minute), now = `${state.cash} ${state.bank}`;
+    const [time, cash, bank] = wallet.children, now = `${state.cash} ${state.bank}`;
     if (now !== money) { cash.replaceChildren(euro(state.cash), sign('wallet')); bank.replaceChildren(euro(state.bank), sign('card')); if (money) brief(wallet, 6); money = now; }
-    time.textContent = `${t('day')} ${state.day} · ${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+    time.textContent = hour();
     const has = [state.health, state.stamina]; has.forEach((v, i) => { const e = vitals.children[i]; e.querySelector('i').style.transform = `scaleX(${v})`; e.classList.toggle('short', v < 0.25); });
     if (police?.stars || has.some((v, i) => v < 0.25 || Math.abs(v - body[i]) > 0.004)) brief(vitals, 4); body = has;
     wanted();
   }
   let sky = '';
-  /** White while they see one, flashing once they do not, red while they search about the place. */
+  /** Hollow while they only know of it, white while they see one, flashing once they do not, red where they still look about after giving up. Below, what they know, and who is telephoning. */
   function wanted() {
-    const n = police?.stars ?? 0, look = !n || police.seen ? '' : police.there ? 'search' : 'lost'; if (sky === n + look) return; sky = n + look;
+    const hot = !!police?.within, n = police?.stars || (hot ? police.hot.stars : 0), look = !n ? '' : hot ? 'hot' : !police.eyed ? 'told' : police.seen ? '' : 'lost', k = n ? police.heat : null, calls = !!police?.call;
+    const now = [n, look, calls, k?.look, k?.person, k?.bike].join(); if (sky === now) return; if (calls && !n && !sky.split(',')[2]?.startsWith('t')) tell(t('calling'), 4); sky = now;
     stars.replaceChildren(...(n ? [1, 2, 3, 4, 5].map((i) => { const e = sign('star'); e.classList.toggle('lit', i <= n); return e; }) : [])); stars.className = look; stars.setAttribute('aria-label', n ? t('wanted') : '');
+    const known = (name, on, text) => { const e = sign(name), box = h('span', { className: on === true ? '' : on === false ? 'off' : on, title: t(text) }, e); box.setAttribute('aria-label', t(text)); return box; };
+    heat.replaceChildren(...[calls && known('phone', 'rings', 'calling'), k?.look != null && known(k.bike ? 'bike' : 'taxi', k.look, k.bike ? 'heat_bike' : 'heat_car'), k?.person && known('person', true, 'heat_person')].filter(Boolean));
   }
   /** The work that is being done: what to do, how far, how long, for how much. */
   function duty(far) {
@@ -120,9 +124,11 @@ async function begin({ renderer, scene, city, ground, blocks, me, keys, clock, s
     const s = Math.max(0, Math.ceil(j.left ?? j.limit));
     task.append(h('strong', {}, sign(j.kind), t(`work_${j.kind}`)), j.wrong ? t(WORK[j.kind].wheels ? 'needCar' : 'noCar') : t(`${j.kind}_${j.stage}`, { name: jobs.goal.name }), h('small', {}, `${far(jobs.goal.x, jobs.goal.z)} · ${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')} · ${euro(jobs.pay)}`));
   }
+  const far = (x, z) => { const d = Math.hypot(x - me.x, z - me.z); return d < 1000 ? `${Math.round(d / 5) * 5} m` : `${(d / 1000).toFixed(1)} km`; };
+  function hour() { const m = Math.floor(clock.minute); return `${t('day')} ${state.day} · ${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`; }
   /** How far it still is to the mission and to the place marked on the map. */
   function distances() {
-    const far = (x, z) => { const d = Math.hypot(x - me.x, z - me.z); return d < 1000 ? `${Math.round(d / 5) * 5} m` : `${(d / 1000).toFixed(1)} km`; }, [a, b] = [goal.querySelector('small:not(.mark)'), goal.querySelector('.mark')];
+    const [a, b] = [goal.querySelector('small:not(.mark)'), goal.querySelector('.mark')];
     if (a) a.textContent = target ? far(...door(target)) : ''; if (b && state.mark) b.textContent = far(state.mark.x, state.mark.z);
     duty(far);
     if (state.mark && Math.hypot(state.mark.x - me.x, state.mark.z - me.z) < 12) { tell(`${t('arrived')}\n${state.mark.name}`); mark(null); }
@@ -169,7 +175,7 @@ async function begin({ renderer, scene, city, ground, blocks, me, keys, clock, s
         const i = lines.findLastIndex((l) => clock >= l.at - (l.fade ? 0.7 : 0.15)), l = lines[i], says = l && clock >= l.at && clock <= l.end;
         if (i !== line) { line = i; show.shot = l.shot; show.begun = show.time; for (let k = 0; k <= i; k++) { const o = show.room.things[lines[k].act]; if (o) o.visible = true; } if (show.room.things.serve?.visible) show.room.things.bread.visible = false; }
         const dark = lines.reduce((v, q) => (q.fade ? Math.max(v, 1 - Math.abs(clock - q.at + 0.8) / 0.55) : v), 0); curtain.style.transition = 'none'; curtain.style.opacity = Math.max(0, Math.min(1, dark * 1.8, 1), show.time < FADE ? 1 - show.time / FADE : 0);
-        show.says = says ? l.who : null; show.letter = says && l.mouth ? l.mouth.findLast(([m]) => m <= clock + 0.04)?.[1] ?? '' : null; const text = l && clock <= l.end + 0.35 ? say(l.text) : '';
+        show.says = says ? l.who : null; show.letter = says && l.mouth ? l.mouth.findLast(([m]) => m <= clock + 0.04)?.[1] ?? '' : null; const text = l && clock <= l.end + 0.35 && (options.subtitles || silent) ? say(l.text) : '';
         const key = text && l.who + text; if (show.key !== key) { show.key = key; words.replaceChildren(); if (text) { const e = document.createElement('em'), n = cast[l.who].sheet.name; e.textContent = `${typeof n === 'string' ? n : say(n)}: `; words.append(e, text); } }
         if (clock > lines.at(-1).end + 0.6) done();
       };
@@ -200,10 +206,9 @@ async function begin({ renderer, scene, city, ground, blocks, me, keys, clock, s
   /** A counter without a room of its own yet: a window with what is sold. */
   function sells(p) {
     menu.counter(p.name, (page, again) => {
-      page.append(h('p', {}, t('balance', { bank: euro(state.bank), cash: euro(state.cash) })));
       for (const i of sold(p)) {
         const b = h('button', { onclick: () => { if (!state.pay(items[i].price)) return; if (items[i].here) state.feel(items[i].effects); else state.take(i); again(); } }, t(items[i].here ? 'eat' : 'buy')); b.dataset.item = i;
-        b.disabled = Math.max(state.cash, state.bank) < items[i].price; page.append(row(say(items[i].name), `${euro(items[i].price)}${state.bag[i] ? ` · × ${state.bag[i]}` : ''}`, b));
+        b.disabled = Math.max(state.cash, state.bank) < items[i].price; const e = row(say(items[i].name), [step()?.items?.includes(i) && t('neededNow'), menu.effects(i), state.bag[i] && `× ${state.bag[i]}`].filter(Boolean).join(' · '), h('span', { className: 'price' }, euro(items[i].price)), b); e.prepend(menu.icon(i)); page.append(e);
       }
     });
   }
@@ -231,7 +236,7 @@ async function begin({ renderer, scene, city, ground, blocks, me, keys, clock, s
       const price = Math.round(MEND + (car.hurt ?? 0) * DENT), afford = Math.max(state.cash, state.bank);
       if (car.hurt) { const b = h('button', { onclick: () => { if (state.pay(price)) garage.mend(); again(); } }, t('mend')); b.dataset.do = 'mend'; b.disabled = afford < price; page.append(row(t('mend'), euro(price), b)); } else page.append(h('p', {}, t('sound_car')));
       page.append(row(t('paint'), euro(PAINT), ...Object.entries(PAINTS).map(([name, colour]) => {
-        const b = h('button', { className: 'paint', title: t(`paint_${name}`), onclick: () => { if (!state.pay(PAINT)) return; garage.paint(colour); if (police.stars && !police.seen) { police.clear(); radio.tell('clear'); tell(t('unknown')); } again(); } }); b.style.background = colour; b.dataset.do = name; b.setAttribute('aria-label', b.title); b.disabled = afford < PAINT; return b;
+        const b = h('button', { className: 'paint', title: t(`paint_${name}`), onclick: () => { if (!state.pay(PAINT)) return; garage.paint(colour); if (police.stars && !police.seen) { if (police.known?.person) tell(t('unknown_car')); else { police.clear(); radio.tell('clear'); tell(t('unknown')); } } again(); } }); b.style.background = colour; b.dataset.do = name; b.setAttribute('aria-label', b.title); b.disabled = afford < PAINT; return b;
       })));
     });
   }
@@ -248,7 +253,7 @@ async function begin({ renderer, scene, city, ground, blocks, me, keys, clock, s
   }
   /** `minutes` of rest, or until the next morning. */
   async function sleep(minutes) {
-    busy = true; jobs.stop(); await dim(1, 0.8); const m = clock.minute + minutes, over = !minutes || m > LATE;
+    busy = true; jobs.stop(); police.clear(); await dim(1, 0.8); const m = clock.minute + minutes, over = !minutes || m > LATE;
     if (over) state.day++; last = clock.minute = over ? MORNING : m; state.stamina = 1; state.health = Math.min(1, state.health + (over ? 1 : 0.5)); record(); purse(); await wait(0.5); busy = false; tell(t('saved_night')); await dim(0, 0.8);
   }
 
@@ -269,14 +274,19 @@ async function begin({ renderer, scene, city, ground, blocks, me, keys, clock, s
   }
 
   // ---------------------------------------------------------------- police and work
-  const extras = crowd && new Extras(crowd), police = new Police({ scene, me, ground, blocks, traffic, crowd, cars, extras, changed: () => wanted(), arrives: (force) => tell(t(`force_${force}`)), tells: (...q) => radio.tell(...q), caught: (n) => arrest(n).catch((e) => { console.error('police', e); busy = false; curtain.style.opacity = 0; }) });
+  const extras = crowd && new Extras(crowd), police = new Police({ scene, me, ground, blocks, traffic, crowd, cars, extras, changed: () => wanted(), arrives: (force) => tell(t(`force_${force}`)), tells: (...q) => radio.tell(...q), car: () => garage.car, jots: () => radio.jot(), caught: (n) => arrest(n).catch((e) => { console.error('police', e); busy = false; curtain.style.opacity = 0; }) });
   /** The name of the paint that is most like that of a car. */
   const dyes = Object.entries({ ...cars?.paints, yellow: [PAINTS.yellow] }).flatMap(([name, list]) => list.map((v) => [name, new THREE.Color(v)])), dyed = ({ colour: c }) => dyes.map(([name, d]) => [(c.r - d.r) ** 2 + (c.g - d.g) ** 2 + (c.b - d.b) ** 2, name]).sort((a, b) => a[0] - b[0])[0][1];
-  const radio = new Dispatch({ police, me, street, car: () => garage.car, shape: (c) => cars.kinds[c.name]?.shape, colour: dyed, speaker: () => play.speaker });
-  const jobs = new Jobs({ me, city, ground, blocks, places, traffic, extras, wardrobe: crowd?.wardrobe, zone, door,
+  const radio = new Dispatch({ police, me, street, car: () => garage.car, shape: (c) => cars.kinds[c.name]?.shape, colour: dyed, speaker: () => play.speaker, drawn: (list) => { hears = list; subtitles(); } });
+  const cries = crowd && new Cries({ crowd, agents: () => police.agents, speaker: () => play.cry, drawn: (list) => { cried = list; subtitles(); } });
+  /** What the police say, and who of them; what is shouted in the street. */
+  let hears = [], cried = []; const CORPS = { gut: 'Guàrdia Urbana', mossos: 'Mossos', arro: 'ARRO', gei: 'GEI' };
+  function subtitles() { spoken.replaceChildren(...(options.subtitles ? [...hears, ...cried] : []).map((m) => h('div', {}, h('strong', {}, `${t(`says_${m.who}`, { n: m.n, corps: CORPS[m.force] ?? '' })}: `), say(m.texts)))); }
+  onOption(subtitles); onLanguage(subtitles);
+  const jobs = new Jobs({ me, city, ground, blocks, places, traffic, extras, zone, door,
     asks: (aboard) => { aim(); if (!aboard) return; tell(t('goTo', { name: jobs.goal.name })); }, ends: (why) => { aim(); tell(t(why), 5); },
     paid: (kind, sum) => { state.earn(sum); state.worked[kind] = (state.worked[kind] ?? 0) + 1; state.save(); purse(); tell(`+ ${euro(sum)}\n${t(`work_${kind}`)}`); } });
-  if (crowd) crowd.hit = (o) => police.wrong(police.agents.includes(o) ? 'police' : 'person');
+  if (crowd) crowd.hit = (o) => { if (o.card) state.remember(o.card.id, 'struck'); if (police.agents.includes(o)) police.wrong('police'); else police.wrong('person', 1, o); };
   let shaken = 0, offered = '', few = [], drawn = 0;
 
   // ---------------------------------------------------------------- the clock, what is kept, the menu
@@ -287,8 +297,8 @@ async function begin({ renderer, scene, city, ground, blocks, me, keys, clock, s
   /** A kept game, or a new one. */
   function load(kept) { jobs.stop(); police.clear(); state.set(kept); last = clock.minute = state.minute ?? MORNING; if (state.at) settle(state.at.x, state.at.z, state.at.yaw); else settle(); state.save(); play.loaded?.(); }
   const menu = makeMenu({
-    state, items, say, euro, follow, map, get volume() { return play.volume; },
-    missions: () => missions.map((m) => { const s = step(m), over = state.done.includes(m.id) && !s; return { id: m.id, title: say(m.title), done: state.done.includes(m.id), followed: mission() === m, goal: over ? '' : say(s.goal), step: state.step[m.id] || 0, steps: m.steps.length, locked: opened(m) ? '' : m.after.filter((id) => !state.done.includes(id)).map((id) => say(missions.find((q) => q.id === id).title)).join(', ') }; }),
+    state, items, say, euro, follow, now: hour, chart: (mode) => play?.chart?.(mode), get volume() { return play.volume; },
+    missions: () => missions.map((m) => { const s = step(m), over = state.done.includes(m.id) && !s; return { id: m.id, title: say(m.title), done: state.done.includes(m.id), followed: mission() === m, far: s && opened(m) && where(s) ? far(...door(where(s))) : '', goal: over ? '' : say(s.goal), step: state.step[m.id] || 0, steps: m.steps.length, locked: opened(m) ? '' : m.after.filter((id) => !state.done.includes(id)).map((id) => say(missions.find((q) => q.id === id).title)).join(', ') }; }),
     work: () => Object.keys(WORK).filter((k) => jobs.can(k)).map((k) => ({ kind: k, done: state.worked[k] ?? 0, on: jobs.now?.kind === k })), startWork: (k) => jobs.start(k), stopWork: () => { jobs.stop(); aim(); },
     needed: (i) => { const s = step(); return s?.item === i; },
     eat(i) { if (!state.bag[i]) return; state.take(i, -1); state.feel(items[i].effects); },
@@ -328,11 +338,11 @@ async function begin({ renderer, scene, city, ground, blocks, me, keys, clock, s
   }
 
   play = {
-    inside: false, flying: false, began: false, volume: null, speaker: null, state, places, mark, follow,
+    inside: false, flying: false, began: false, volume: null, speaker: null, cry: null, cries, state, places, mark, follow,
     get paused() { return menu.on; }, get agents() { return police.agents; }, get siren() { return police.siren; }, get rotor() { return police.air.on ? police.air : null; }, get skill() { return state.skill; }, police, radio, jobs,
     /** For the map: where the line leads, work first, then what the player marked; where the police look for one. */
     get heading() { return jobs.goal ?? state.mark ?? (target && { x: door(target)[0], z: door(target)[1] }); },
-    get hunt() { return police.stars && police.last ? { ...police.last, seen: police.seen, r: 75 } : null; },
+    get hunt() { const { hot } = police; return hot ? { x: hot.x, z: hot.z, r: hot.r, seen: false } : police.stars && police.last ? { ...police.last, seen: police.seen, r: 75 } : null; },
     /** Something was done that is not allowed: src/play/police.js. */
     wrong(kind, much) { if (!busy && !play.inside && !play.flying) police.wrong(kind, much); },
     /** The driven car struck something with so many m/s. */
@@ -340,14 +350,17 @@ async function begin({ renderer, scene, city, ground, blocks, me, keys, clock, s
     rammed(car) { police.rammed(car); },
     /** Before the crowd moves: those of it who have a part here. */
     before(dt, player, camera, flying) {
-      shaken -= dt; if (busy) return; police.update(dt, player, camera, flying); jobs.update(dt, camera, flying);
+      shaken -= dt; if (busy) return; police.update(dt, player, camera, flying); cries?.update(dt, player); jobs.update(dt, camera, flying);
       if (flying) return; const v = Math.abs(me.v); if (me.mode === 'bike') state.learn('legs', v * dt); else if (me.mode === 'car') state.learn('wheel', v * dt); else if (v > 3) state.learn('breath', dt);
     },
     /** From within a car: the workshop, the place at home. */
     serve() { if (!busy && near && me.mode === 'car' && drivesIn(near) && Math.abs(me.v) < 1) visit(near); },
     /** For the main menu (src/ui/title.js), which sets `toTitle` and `loaded`: a page by itself, a kept or a new game, the game that goes on in a line. */
     page: (name) => menu.page(name), load, toTitle: null, loaded: null,
-    brief() { const m = Math.floor(clock.minute); return `${t('day')} ${state.day} · ${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')} · ${euro(state.cash + state.bank)}`; },
+    brief: () => `${hour()} · ${euro(state.cash + state.bank)}`,
+    shut: () => menu.shut(), redraw: () => menu.redraw(),
+    /** Set by src/ui/atlas.js: how the large map is seen behind the menu. */
+    chart: null,
     /** Opens a page of the menu. */
     menu(tab) { if (!busy && !play.inside) menu.open(tab); },
     /** `harm`: share of one's health that a blow costs. */

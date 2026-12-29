@@ -3,20 +3,23 @@ import { random } from '../city/buildings.js';
 import { createBike } from './bike.js';
 import { blows, createCar } from './car.js';
 import { createCity } from './city.js';
+import { createHorn } from './horn.js';
 import { createTraffic } from './traffic.js';
 import { createSiren } from './siren.js';
 import { createRotor } from './rotor.js';
 import { createRadio } from './radio.js';
+import { createVoices } from './voices.js';
+import { onOption, options } from '../play/options.js';
 
 export function setupAudio() {
-  if (!window.AudioContext) return Object.assign(() => {}, { knock() {} });
+  if (!window.AudioContext) return Object.assign(() => {}, { horn() {}, knock() {} });
   const levels = [0, 25, 50, 75, 100];
   let volume = 100;
   try {
     const saved = localStorage.getItem('gtarraco.volume');
     if (saved !== null && levels.includes(Number(saved))) volume = Number(saved);
   } catch { /* Storage is optional. */ }
-  let previous = volume || 50, ctx, master, city, bike, car, traffic, siren, rotor, radio, side = null, next = 0;
+  let previous = volume || 50, ctx, master, city, bike, car, traffic, horn, siren, rotor, radio, voices, talk, side = null, next = 0;
   const button = document.createElement('button');
   document.querySelector('#menu').prepend(button);
   const credits = document.createElement('a');
@@ -49,8 +52,8 @@ export function setupAudio() {
         bike = createBike(ctx, master, noise);
         const chance = random(4127), beats = blows(ctx, chance);
         car = createCar(ctx, master, noise, chance, import.meta.env.BASE_URL, beats);
-        traffic = createTraffic(ctx, master, noise, beats);
-        siren = createSiren(ctx, master); rotor = createRotor(ctx, master, noise); radio = createRadio(ctx, master, noise, import.meta.env.BASE_URL);
+        traffic = createTraffic(ctx, master, noise, beats); horn = createHorn(ctx, master);
+        siren = createSiren(ctx, master); rotor = createRotor(ctx, master, noise); talk = ctx.createGain(); talk.gain.value = options.voices ? 1 : 0; talk.connect(master); radio = createRadio(ctx, talk, noise, import.meta.env.BASE_URL); voices = createVoices(ctx, talk, import.meta.env.BASE_URL);
         master.gain.setTargetAtTime(volume / 100, ctx.currentTime, 0.12);
       } catch (error) {
         console.warn('Audio unavailable', error);
@@ -94,18 +97,26 @@ export function setupAudio() {
     side = { x, z, rightX: -heading.z / length, rightZ: heading.x / length };
     if (others) update.others = traffic({ ...side, up: fly.on ? fly.y - me.y : 0, inside: !fly.on && me.mode === 'car' }, others, (c) => fly.on || blocks.free(x, z, c.x, c.z, me.y + 1.7) === 1);
     siren(update.alarm ?? null, side); rotor(update.rotor ? { ...update.rotor, up: update.rotor.y - (fly.on ? fly.y : me.y) } : null, side);
-    radio.move(side);
+    radio.move(side); voices.move(side);
     if (driving) car.load();
     const drives = !fly.on && me.mode === 'car' && driving?.body; car.update(drives ? { rpm: driving.rpm, load: driving.load, speed: driving.speed, skid: driving.skid, dead: driving.dead } : null);
   };
+  /** Only voices and horns, nothing of the town, for playground/: where the ear is, and where it looks. */
+  update.only = ({ x, z }, heading) => { if (!ctx || ctx.state !== 'running' || !volume) return; const l = Math.hypot(heading.x, heading.z) || 1; side = { x, z, rightX: -heading.z / l, rightZ: heading.x / l }; radio.move(side); voices.move(side); };
+  /** A car of the traffic sounds its horn: `how` as in horn.js. */
+  update.horn = (c, how) => { if (ctx && ctx.state === 'running' && volume && side) horn(c, side, how); };
   /** A blow at a place: `kind` of KNOCKS in car.js, `strength` 0 to 1, `wait` in seconds. */
   update.knock = (kind, strength, x, z, wait = 0) => {
     if (!ctx || ctx.state !== 'running' || !volume || !side) return;
     const dx = x - side.x, dz = z - side.z, d = Math.hypot(dx, dz);
     car.knock(kind, strength / (1 + (d / 18) ** 2), 0.8 * (dx * side.rightX + dz * side.rightZ) / Math.hypot(d, 5), wait);
   };
+  onOption(() => { if (talk) talk.gain.setTargetAtTime(options.voices ? 1 : 0, ctx.currentTime, 0.03); });
+  const talks = () => ctx && ctx.state === 'running' && volume && options.voices;
   /** For src/play/dispatch.js: `say` is false when nobody would hear it. */
-  update.radio = { say: (message) => { if (!ctx || ctx.state !== 'running' || !volume) return false; radio.say(message); return true; }, busy: (line) => !!ctx && !!radio?.busy(line) };
+  update.radio = { say: (message) => { if (!talks()) return false; radio.say(message); return true; }, busy: (line) => !!ctx && !!radio?.busy(line) };
+  /** For src/play/cries.js. */
+  update.cry = { say: (message) => !!talks() && voices.say(message), load: (file) => { if (ctx) voices.load(file).catch(() => {}); } };
   /** Per cent; sets it when given a number. */
   update.volume = (value) => { if (value !== undefined) change(value); return volume; };
   return update;

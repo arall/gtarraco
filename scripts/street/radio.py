@@ -4,10 +4,12 @@ python3 scripts/street/radio.py                      what is done and what is mi
 python3 scripts/street/radio.py ok NAME ...          somebody listened to these recordings and they are good; NAME as in the list, or the id of a line for all of it
 python3 scripts/street/radio.py redo NAME "why"      ... and this one is not: it is spoken again next time, another way
 python3 scripts/street/radio.py speak [ID ...]       records what is missing, was changed or is to be done again. Needs ffmpeg and a key of ElevenLabs (see voices.py), and costs credits
+SET=street before any of these works on public/street/, what people in the street shout, instead of public/radio/.
 """
 import datetime
 import difflib
 import json
+import os
 import re
 import subprocess
 import sys
@@ -20,7 +22,8 @@ from pathlib import Path
 import voices
 from voices_key import key
 
-HOME = Path('public/radio')
+SET = os.environ.get('SET', 'radio')
+HOME = Path('public') / SET
 DATA = json.loads((HOME / 'lines.json').read_text())
 SPEECH = DATA['speech']
 QUIET = 'silenceremove=start_periods=1:start_threshold=-48dB:start_silence=0.04'
@@ -63,7 +66,7 @@ def made(tone, by, seed):
 
 def wanted():
     """Every recording there should be: { name: { line, who, by, tone, text } }. Those of the control room by each of its voices."""
-    return {f"{l['id']}_{n}_{by}": {'line': l, 'who': l['who'], 'by': by, 'tone': q['tone'], 'text': q['text']}
+    return {f"{l['id']}_{n}_{by}": {'line': l, 'who': l['who'], 'by': by, 'tone': q['tone'], 'text': q['text'], 'sound': q.get('sound', False)}
             for l in DATA['lines'] for n, q in enumerate(l['say']) for by in ([q['by']] if 'by' in q else DATA['cast'][l['who']])}
 
 
@@ -95,6 +98,9 @@ def speak(name, want, have):
         subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', raw, '-af', f'{QUIET},areverse,{QUIET},areverse,loudnorm=I=-18:TP=-2', '-ar', '44100', '-ac', '1', wav], check=True)
         heard = written(wav)
         like = difflib.SequenceMatcher(None, ''.join(bare(want['text'])), ''.join(bare(heard))).ratio()
+        if want['sound']:   # a scream has no words to compare: only its length tells whether it is one
+            long = float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', wav]))
+            like = 1 if 0.4 < long < 3.5 else 0
         if like > best[0]:
             best = (like, seed, wav.read_bytes(), heard)
         if like == 1:
@@ -113,7 +119,7 @@ def report(found):
     want, count = wanted(), {}
     for n, w in want.items():
         count[state(w, found['lines'].get(n))] = count.get(state(w, found['lines'].get(n)), 0) + 1
-    text = ['# Police radio: the list', '', 'Written by `python3 scripts/street/radio.py`; do not edit it by hand. How to help: [`radio.md`](radio.md).', '', '| Recordings | |', '|---|---|', *(f'| {WORDS[k]} | {count[k]} |' for k in WORDS if k in count), f'| **all** | **{len(want)}** |']
+    text = [{'radio': '# Police radio: the list', 'street': '# What people in the street shout: the list'}[SET], '', 'Written by `python3 scripts/street/radio.py`; do not edit it by hand. How to help: [`radio.md`](radio.md).', '', '| Recordings | |', '|---|---|', *(f'| {WORDS[k]} | {count[k]} |' for k in WORDS if k in count), f'| **all** | **{len(want)}** |']
     group = None
     for l in DATA['lines']:
         if l['group'] != group:
@@ -126,16 +132,16 @@ def report(found):
                 have = found['lines'].get(n)
                 s = state(w, have)
                 label = DATA['voices'][w['by']]['name']
-                cells.append((f"[{label}](../public/radio/{have['file']})" if 'file' in (have or {}) and s in ('good', 'to hear', 'redo') else label) + f': {WORDS[s]}' + (f" ({have['redo']})" if s == 'redo' else ''))
+                cells.append((f"[{label}](../{HOME}/{have['file']})" if 'file' in (have or {}) and s in ('good', 'to hear', 'redo') else label) + f': {WORDS[s]}' + (f" ({have['redo']})" if s == 'redo' else ''))
             text.append(f"| `{l['id']}_{i}` | {l['when'] if not i else ''} | {l['who'] if not i else ''} | {q['text']} | {'<br>'.join(cells)} |")
-    p = DATA['pieces']
-    text += ['', '## Pieces', '', f"Named so far: {len(set(p['place']['streets'].values()))} streets, {len(set(p['place']['zones'].values()) | set(p['place']['near'].values()))} quarters for all others, {len(p['car']['models'])} makes of cars, {len(p['car']['bodies'])} kinds for all others, {len(p['colour'])} colours.",
+    p = DATA.get('pieces')
+    text += [] if not p else ['', '## Pieces', '', f"Named so far: {len(set(p['place']['streets'].values()))} streets, {len(set(p['place']['zones'].values()) | set(p['place']['near'].values()))} quarters for all others, {len(p['car']['models'])} makes of cars, {len(p['car']['bodies'])} kinds for all others, {len(p['colour'])} colours.",
              *(f"- {DATA['voices'][by]['name']}: {', '.join(f'{len(v)} {k}' for k, v in q.items())} recorded" for by, q in found['pieces'].items())]
-    Path('docs/radio_list.md').write_text('\n'.join(text) + '\n')
+    Path(f'docs/{SET}_list.md').write_text('\n'.join(text) + '\n')
     for k in WORDS:
         if k in count:
             print(f'{count[k]:4} {WORDS[k]}')
-    print('the whole list: docs/radio_list.md')
+    print(f'the whole list: docs/{SET}_list.md')
 
 
 def pick(found, names):

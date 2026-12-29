@@ -29,7 +29,7 @@ try {
   await run(() => { game.go(1); }); await wait(2); if (await run(() => game.me.mode) === 'car') await press('KeyE'); await wait(1);
   await until('game.crowd.all.some((q) => q.walker.group.visible && Math.hypot(q.x - game.me.x, q.z - game.me.z) < 60)');
   const fell = await run(() => { const { crowd, me } = game, o = crowd.all.find((q) => q.walker.group.visible && Math.hypot(q.x - me.x, q.z - me.z) < 60); if (!o) return false; crowd.struck(o, { x: o.x, z: o.z, y: o.y, yaw: 0, v: 9, long: 2, wide: 0.9, strikes: true }); game.lying = o; return o.fallen > 0; });
-  await wait(1); await run(() => { const o = game.lying; game.put(o.x + 2.5, o.z + 2.5, Math.PI / 4); }); await wait(1); await shot('5_struck'); check('who is struck lies', fell); check('that is a star', await run(() => game.play.police.stars === 1)); check('he gets up again', await until('!game.lying.fallen', 25));
+  await wait(1); await run(() => { const o = game.lying; game.put(o.x + 2.5, o.z + 2.5, Math.PI / 4); }); await wait(1); await shot('5_struck'); check('who is struck lies', fell); check('that is a star once somebody has called', await until('game.play.police.stars === 1', 45)); check('he gets up again', await until('!game.lying.fallen', 25));
   // The page itself notes what happens: they may have one before a check from out here gets to look
   await run(() => { game.play.police.clear(); game.go(1); }); await wait(1.5); const had = await state();
   await run(() => { const { police } = game.play, { me } = game, own = police.caught, saw = game.saw = {}; police.caught = (n) => { saw.caught = n; police.caught = own; own(n); }; police.points = 4.5; police.last = { x: me.x, z: me.z };

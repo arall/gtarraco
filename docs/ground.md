@@ -145,6 +145,10 @@ The fine grid continues along the lower lane from x 170 to 205. Its estimated gr
 `scripts/ground/rambla_vella_ground.py` writes `public/city/ground/rambla_vella.json`, on four axes (`VELLA`, `VELLA_MID`, `VELLA_LOW`, `VELLA_END`); it joins `font.json` in Sant Fructuós and Portalet. Dark pressed tiles, a pale band
 that steps back round every tree, kerbs of limestone, elms. Guessed: kerbs behind parked cars and containers, Sant Agustí and Comte de Rius beyond 12 m, tree heights.
 
+## Via de l'Imperi Romà
+
+Run `scripts/ground/via_imperi_ground.py` after `rambla_vella_ground.py` and `catalunya_ground.py`. Both neighbours retain their outlines and fade only outside the shared approaches. Asphalt and paint meet their respective 13 and 14 cm drops. Run 1687 supplied the crossings and parking layout. Shaded kerbs, the fountain return, paint offsets, lamp spacing and cypress positions and sizes are estimates. The pebble motifs and school pavement bands are simplified.
+
 ## The four streets between the two Ramblas
 `scripts/ground/side_streets_ground.py` writes `public/city/ground/side_streets.json`: Sant Francesc, Assalt, Comte de Rius and Girona (axes `FRANCESC_S`, `ASSALT`, `RIUS_S`, `GIRONA_S`), without an end where they meet
 `rambla.json`, `rambla_east.json` and `rambla_vella.json`; a `vale` of 1 cm takes up the different `sunk` of the last. Run the three first. Guessed: kerbs behind parked cars, the spacing of the posts in Girona, and
@@ -176,6 +180,9 @@ the church lies up to 3 m over Rebolledo: as at Ferrers its cells have heights o
 `prim.bin` has the steps, for feet and wheels, and is what `views.World(real=True)` reads. `src/landmarks/prim.js` builds steps, ramp, walls, beds, signs, panels, separators, fountain and umbrellas from the same numbers.
 `prim_plot.bin` does the same south of Carrer dels Caputxins, where the plot of the Roman theatre lies 4 to 11 m under the street: the leap is inside the wall between them.
 What was guessed is told at the heads of both. Not built: the remains of the theatre.
+
+## Mallorca south
+Run `scripts/ground/mallorca_sud_ground.py` after `mallorca_ground.py`. The south pavement falls short along 7.85 m of `c2831103CF5523B_4` in `local/city.json`. Continue Mallorca’s estimated panot and level to the wall with the usual 0.7 m allowance under the house.
 
 ## Gasòmetre
 Run `scripts/ground/gasometre_ground.py` after Prim, Soler, Prim Sud and Unió. At the west end of `c3130107CF5533A` (−371.64, 307.10), `SHOP_CORNER` carries the flower tiles up to the two adjoining walls. The former footprint `253328393_47` left a wedge of exposed terrain here. The overlap under the walls is estimated.

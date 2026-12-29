@@ -1,0 +1,49 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EMT · Taller</title>
+<style>body{margin:0;background:#172532;color:white;font:15px system-ui}canvas{display:block}footer{display:flex;gap:12px;padding:15px;align-items:center;flex-wrap:wrap}button,a{background:#fff;color:#173846;border:0;border-radius:5px;padding:9px;cursor:pointer}input{flex:1}</style>
+<canvas></canvas><footer><a href="buses.html">Mapa</a><button id="run">▶ Ensayo</button><button id="sound">Activar sonido</button><input aria-label="Tiempo" type="range" min="0" max="23" step=".01" value="0"><output></output></footer>
+<script type="module">
+import * as T from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { coach } from '../src/street/emt.js';
+import { createTraffic } from '../src/audio/traffic.js';
+import { blows } from '../src/audio/car.js';
+import { random } from '../src/city/buildings.js';
+const $=s=>document.querySelector(s), canvas=$('canvas'), slider=$('input');
+const scene=new T.Scene(),camera=new T.PerspectiveCamera(36,2,.1,100);
+const renderer=new T.WebGLRenderer({canvas,antialias:true});
+const controls=new OrbitControls(camera,canvas);controls.target.y=1.5;camera.position.set(13,4,-12);controls.update();
+const angle=new URLSearchParams(location.search).get('view');
+if(angle){camera.fov=14;camera.position.set(angle==='349'?-15:20,1.72,-29);controls.update();}
+renderer.setClearColor(0xdfe8ed);
+function resize(){const h=innerHeight*.8;renderer.setSize(innerWidth,h);camera.aspect=innerWidth/h;camera.updateProjectionMatrix();}
+resize();window.onresize=resize;
+const light=new T.DirectionalLight(0xfff6ed,2.1);light.position.set(4,8,-4);scene.add(light,new T.HemisphereLight(0xffffff,0x93999d,2));
+const model=coach(); scene.add(model.root);
+const floor=new T.Mesh(new T.PlaneGeometry(120,120),new T.MeshStandardMaterial({color:0x747d85}));floor.rotation.x=-Math.PI/2;scene.add(floor);
+const shadow=new T.Mesh(new T.PlaneGeometry(2.55,12),new T.MeshBasicMaterial({color:0x30373b}));shadow.rotation.x=-Math.PI/2;shadow.position.y=.01;scene.add(shadow);
+const marks=new T.Group();scene.add(marks);
+for(let i=-10;i<=10;i++){
+  const mark=new T.Mesh(new T.PlaneGeometry(.13,2.6),new T.MeshBasicMaterial({color:0xf5efde}));mark.rotation.x=-Math.PI/2;mark.position.set(-2,.012,i*6);marks.add(mark);
+}
+const c={name:'emt',lane:true,x:0,y:0,z:0,yaw:0,pitch:0,roll:0,steer:0,bus:{stop:1}};
+let ctx,audio,playing=false,last=performance.now();
+$('#sound').onclick=async()=>{
+  if(!ctx){ctx=new AudioContext();const noise=ctx.createBuffer(1,ctx.sampleRate*3,ctx.sampleRate),dice=random(7231);noise.getChannelData(0).forEach((_,i,a)=>a[i]=dice()*2-1);audio=createTraffic(ctx,ctx.destination,noise,blows(ctx,random(4127)));await ctx.resume();}
+  else if(ctx.state==='running')await ctx.suspend();else await ctx.resume();
+  $('#sound').textContent=ctx.state==='running'?'Silenciar':'Activar sonido';
+};
+$('#run').onclick=()=>{playing=!playing;$('#run').textContent=playing?'Pausa':'▶ Ensayo';};
+function draw(now){
+  const dt=Math.min(.1,(now-last)/1000);last=now;
+  if(playing)slider.value=(+slider.value+dt)%23;
+  const t=+slider.value, phase=t<8?t-8:Math.max(0,t-15);
+  c.v=Math.abs(phase)*1.1;c.rolled=36+.55*phase*Math.abs(phase);c.acceleration=Math.sign(phase)*1.1;
+  c.bus.wait=t>=8&&t<15?15-t:0;
+  model.draw(c);marks.position.z=c.rolled%6;
+  if(audio)audio({x:camera.position.x,z:camera.position.z,up:camera.position.y,rightX:camera.matrix.elements[0],rightZ:camera.matrix.elements[2]},[c],()=>true);
+  $('output').value=`${Math.round(c.v*3.6)} km/h · ${t<8?'Frenada':t<15?'Parada':'Salida'}`;
+  renderer.render(scene,camera);requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+</script></html>

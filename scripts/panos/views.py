@@ -118,7 +118,7 @@ class World:
                     m = (p + q) / 2
                     # The west end of Mallorca lies inside the existing camera margin.
                     # Keep AREA unchanged so the numbered cameras retain their indices.
-                    mallorca = -720 < m[0] <= AREA[0] and 155 < m[1] < 172 and b['id'].startswith('c')
+                    mallorca = -720 < m[0] <= AREA[0] and 155 < m[1] < 205 and b['id'].startswith('c')
                     if length < 0.6 or not (mallorca or (AREA[0] < m[0] < AREA[2] and AREA[1] < m[1] < AREA[3])):
                         continue
                     low = float(min(self.height([p[0], q[0]], [p[1], q[1]])))

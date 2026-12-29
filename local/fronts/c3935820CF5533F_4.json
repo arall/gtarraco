@@ -1,0 +1,790 @@
+{
+ "wall": "c3935820CF5533F_4",
+ "note": "Middle bay of the wide red house (with wall 19_4 and the end of 03_6, one single facade): cream cornice, one balcony a floor, rubble ground floor with a segmental stone door, Tabularium. The face stands about 0.15 m behind the plan. Worn edges of the stone frames simplified to straight ones. Not checked in the game.",
+ "sections": [
+  {
+   "x0": 0,
+   "x1": 5.07,
+   "top": 14.03,
+   "skin": {
+    "m": "stucco_smooth",
+    "t": [
+     172,
+     70,
+     64
+    ],
+    "wear": 0.25
+   },
+   "bands": [
+    {
+     "x0": 4.5,
+     "x1": 5.07,
+     "h0": 0,
+     "h1": 2.55,
+     "skin": {
+      "m": "ashlar",
+      "t": [
+       206,
+       176,
+       130
+      ],
+      "wear": 0.25
+     },
+     "out": 0.01
+    }
+   ],
+   "trims": [
+    {
+     "type": "cornice",
+     "x0": 0,
+     "x1": 5.07,
+     "h0": 12.8,
+     "h1": 13.33,
+     "out": 0.22,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       226,
+       214,
+       192
+      ],
+      "wear": 0.3
+     },
+     "style": "moulded"
+    },
+    {
+     "type": "string",
+     "x0": 0,
+     "x1": 5.07,
+     "h0": 9.98,
+     "h1": 10.12,
+     "out": 0.02,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       232,
+       226,
+       210
+      ],
+      "wear": 0.15
+     }
+    },
+    {
+     "type": "string",
+     "x0": 0,
+     "x1": 5.07,
+     "h0": 6.7,
+     "h1": 6.86,
+     "out": 0.02,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       232,
+       226,
+       210
+      ],
+      "wear": 0.15
+     }
+    },
+    {
+     "type": "string",
+     "x0": 0,
+     "x1": 5.07,
+     "h0": 2.76,
+     "h1": 2.98,
+     "out": 0.03,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       232,
+       226,
+       210
+      ],
+      "wear": 0.15
+     }
+    },
+    {
+     "type": "voussoirs",
+     "x0": 1.75,
+     "x1": 3.35,
+     "h0": 2.2,
+     "h1": 2.5,
+     "out": 0.01,
+     "skin": {
+      "m": "brick_thin",
+      "t": [
+       188,
+       156,
+       122
+      ],
+      "wear": 0.3
+     },
+     "head": "segment",
+     "rise": 0.22,
+     "w": 0.2,
+     "n": 25
+    }
+   ],
+   "windows": [
+    {
+     "x0": 2.05,
+     "x1": 3.1,
+     "h0": 10.2,
+     "h1": 12.42,
+     "head": "flat",
+     "depth": 0.2,
+     "frame": {
+      "skin": {
+       "m": "wood_painted",
+       "t": [
+        88,
+        58,
+        44
+       ],
+       "wear": 0.2
+      },
+      "leaves": 2,
+      "transom": 0,
+      "bars": 0
+     },
+     "surround": {
+      "style": "flat",
+      "w": 0.15,
+      "out": 0.02,
+      "skin": {
+       "m": "stucco_smooth",
+       "t": [
+        232,
+        226,
+        210
+       ],
+       "wear": 0.15
+      }
+     },
+     "sill": null,
+     "blind": {
+      "type": "cord",
+      "down": 0.15,
+      "skin": {
+       "m": "slats_wood",
+       "t": [
+        166,
+        170,
+        176
+       ],
+       "wear": 0.2
+      },
+      "overRail": false
+     },
+     "glass": "home"
+    },
+    {
+     "x0": 2.03,
+     "x1": 3.12,
+     "h0": 6.88,
+     "h1": 9.25,
+     "head": "flat",
+     "depth": 0.2,
+     "frame": {
+      "skin": {
+       "m": "wood_painted",
+       "t": [
+        88,
+        58,
+        44
+       ],
+       "wear": 0.2
+      },
+      "leaves": 2,
+      "transom": 0,
+      "bars": 0
+     },
+     "surround": {
+      "style": "flat",
+      "w": 0.25,
+      "out": 0.02,
+      "skin": {
+       "m": "ashlar",
+       "t": [
+        224,
+        206,
+        166
+       ],
+       "wear": 0.2
+      }
+     },
+     "sill": null,
+     "blind": {
+      "type": "cord",
+      "down": 0.18,
+      "skin": {
+       "m": "slats_wood",
+       "t": [
+        166,
+        170,
+        176
+       ],
+       "wear": 0.2
+      },
+      "overRail": false
+     },
+     "glass": "home"
+    },
+    {
+     "x0": 2.0,
+     "x1": 3.18,
+     "h0": 2.98,
+     "h1": 5.55,
+     "head": "flat",
+     "depth": 0.2,
+     "frame": {
+      "skin": {
+       "m": "wood_painted",
+       "t": [
+        88,
+        58,
+        44
+       ],
+       "wear": 0.2
+      },
+      "leaves": 2,
+      "transom": 0,
+      "bars": 0
+     },
+     "surround": {
+      "style": "flat",
+      "w": 0.24,
+      "out": 0.02,
+      "skin": {
+       "m": "ashlar",
+       "t": [
+        224,
+        206,
+        166
+       ],
+       "wear": 0.2
+      }
+     },
+     "sill": null,
+     "blind": {
+      "type": "cord",
+      "down": 0.36,
+      "skin": {
+       "m": "slats_wood",
+       "t": [
+        166,
+        170,
+        176
+       ],
+       "wear": 0.2
+      },
+      "overRail": false
+     },
+     "glass": "home"
+    }
+   ],
+   "balconies": [
+    {
+     "x0": 1.7,
+     "x1": 3.48,
+     "h": 10.2,
+     "out": 0.2,
+     "shape": "straight",
+     "slab": {
+      "thick": 0.16,
+      "style": "moulded",
+      "skin": {
+       "m": "travertine",
+       "t": [
+        200,
+        186,
+        162
+       ],
+       "wear": 0.3
+      }
+     },
+     "brackets": {
+      "style": "none"
+     },
+     "rail": {
+      "type": "iron",
+      "style": "plain",
+      "h": 0.98,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        46,
+        46,
+        48
+       ],
+       "wear": 0.2
+      }
+     }
+    },
+    {
+     "x0": 1.56,
+     "x1": 3.62,
+     "h": 6.88,
+     "out": 0.38,
+     "shape": "straight",
+     "slab": {
+      "thick": 0.16,
+      "style": "moulded",
+      "skin": {
+       "m": "travertine",
+       "t": [
+        200,
+        186,
+        162
+       ],
+       "wear": 0.3
+      }
+     },
+     "brackets": {
+      "style": "block",
+      "n": 2,
+      "skin": {
+       "m": "travertine",
+       "t": [
+        200,
+        186,
+        162
+       ],
+       "wear": 0.3
+      },
+      "w": 0.16,
+      "h": 0.32
+     },
+     "rail": {
+      "type": "iron",
+      "style": "plain",
+      "h": 0.98,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        46,
+        46,
+        48
+       ],
+       "wear": 0.2
+      }
+     }
+    },
+    {
+     "x0": 1.4,
+     "x1": 3.68,
+     "h": 3.0,
+     "out": 0.3,
+     "shape": "straight",
+     "slab": {
+      "thick": 0.16,
+      "style": "moulded",
+      "skin": {
+       "m": "travertine",
+       "t": [
+        200,
+        186,
+        162
+       ],
+       "wear": 0.3
+      }
+     },
+     "brackets": {
+      "style": "none"
+     },
+     "rail": {
+      "type": "iron",
+      "style": "lozenge",
+      "h": 0.95,
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        46,
+        46,
+        48
+       ],
+       "wear": 0.2
+      }
+     }
+    }
+   ],
+   "ground": [
+    {
+     "kind": "door",
+     "x0": 1.92,
+     "x1": 3.15,
+     "h0": 0,
+     "h1": 2.05,
+     "head": "segment",
+     "depth": 0.2,
+     "skin": {
+      "m": "wood_old",
+      "t": [
+       62,
+       48,
+       42
+      ],
+      "wear": 0.2
+     },
+     "style": "old wooden double door, plank",
+     "surround": {
+      "style": "stone",
+      "w": 0.32,
+      "out": 0.02,
+      "skin": {
+       "m": "ashlar",
+       "t": [
+        206,
+        176,
+        130
+       ],
+       "wear": 0.25
+      }
+     },
+     "leaves": 2,
+     "rise": 0.18
+    }
+   ],
+   "extras": [
+    {
+     "type": "sign",
+     "x0": 1.95,
+     "x1": 3.2,
+     "h0": 2.2,
+     "h1": 2.36,
+     "out": 0.04,
+     "from": 0.045,
+     "text": "TABULARIUM",
+     "ink": [
+      84,
+      58,
+      48
+     ],
+     "board": null,
+     "font": "bold"
+    },
+    {
+     "type": "ac",
+     "x0": 2.05,
+     "x1": 2.75,
+     "h0": 10.22,
+     "h1": 10.85,
+     "out": 0.18,
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       224,
+       222,
+       216
+      ],
+      "wear": 0.2
+     }
+    },
+    {
+     "type": "flag",
+     "style": "banner",
+     "x0": 2.0,
+     "x1": 2.95,
+     "h0": 3.25,
+     "h1": 3.95,
+     "out": 0.34,
+     "skin": {
+      "m": "fabric",
+      "t": [
+       214,
+       190,
+       96
+      ],
+      "wear": 0.2
+     },
+     "text": "CUIDEM | LA PART | ALTA",
+     "ink": [
+      40,
+      38,
+      34
+     ]
+    },
+    {
+     "type": "flag",
+     "style": "banner",
+     "x0": 2.12,
+     "x1": 3.02,
+     "h0": 7.33,
+     "h1": 7.9,
+     "out": 0.42,
+     "skin": {
+      "m": "fabric",
+      "t": [
+       214,
+       190,
+       96
+      ],
+      "wear": 0.2
+     },
+     "text": "CUIDEM | LA PART | ALTA",
+     "ink": [
+      40,
+      38,
+      34
+     ]
+    },
+    {
+     "type": "ac",
+     "x0": 4.15,
+     "x1": 4.5,
+     "h0": 3.05,
+     "h1": 3.45,
+     "out": 0.12,
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       206,
+       196,
+       190
+      ],
+      "wear": 0.2
+     },
+     "style": "plain"
+    },
+    {
+     "type": "ac",
+     "x0": 4.07,
+     "x1": 4.6,
+     "h0": 0.55,
+     "h1": 1.05,
+     "out": 0.04,
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       212,
+       208,
+       200
+      ],
+      "wear": 0.2
+     },
+     "style": "plain"
+    },
+    {
+     "type": "patch",
+     "x0": 0,
+     "x1": 0.14,
+     "h0": 11.95,
+     "h1": 12.25,
+     "out": 0,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       178,
+       172,
+       170
+      ],
+      "wear": 0.2
+     }
+    },
+    {
+     "type": "bar",
+     "line": [
+      [
+       0,
+       14.15,
+       -0.08
+      ],
+      [
+       5.07,
+       14.15,
+       -0.08
+      ]
+     ],
+     "w": 0.03,
+     "d": 0.03,
+     "style": "round",
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       46,
+       46,
+       48
+      ],
+      "wear": 0.2
+     }
+    },
+    {
+     "type": "bar",
+     "line": [
+      [
+       0,
+       14.3,
+       -0.08
+      ],
+      [
+       5.07,
+       14.3,
+       -0.08
+      ]
+     ],
+     "w": 0.03,
+     "d": 0.03,
+     "style": "round",
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       46,
+       46,
+       48
+      ],
+      "wear": 0.2
+     }
+    },
+    {
+     "type": "bar",
+     "line": [
+      [
+       0,
+       14.45,
+       -0.08
+      ],
+      [
+       5.07,
+       14.45,
+       -0.08
+      ]
+     ],
+     "w": 0.03,
+     "d": 0.03,
+     "style": "round",
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       46,
+       46,
+       48
+      ],
+      "wear": 0.2
+     }
+    },
+    {
+     "type": "bar",
+     "line": [
+      [
+       0.45,
+       14.0,
+       -0.08
+      ],
+      [
+       0.45,
+       14.46,
+       -0.08
+      ]
+     ],
+     "w": 0.035,
+     "d": 0.035,
+     "style": "square",
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       46,
+       46,
+       48
+      ],
+      "wear": 0.2
+     }
+    },
+    {
+     "type": "bar",
+     "line": [
+      [
+       1.95,
+       14.0,
+       -0.08
+      ],
+      [
+       1.95,
+       14.46,
+       -0.08
+      ]
+     ],
+     "w": 0.035,
+     "d": 0.035,
+     "style": "square",
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       46,
+       46,
+       48
+      ],
+      "wear": 0.2
+     }
+    },
+    {
+     "type": "bar",
+     "line": [
+      [
+       3.45,
+       14.0,
+       -0.08
+      ],
+      [
+       3.45,
+       14.46,
+       -0.08
+      ]
+     ],
+     "w": 0.035,
+     "d": 0.035,
+     "style": "square",
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       46,
+       46,
+       48
+      ],
+      "wear": 0.2
+     }
+    },
+    {
+     "type": "bar",
+     "line": [
+      [
+       4.95,
+       14.0,
+       -0.08
+      ],
+      [
+       4.95,
+       14.46,
+       -0.08
+      ]
+     ],
+     "w": 0.035,
+     "d": 0.035,
+     "style": "square",
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       46,
+       46,
+       48
+      ],
+      "wear": 0.2
+     }
+    }
+   ],
+   "base": {
+    "top": 2.76,
+    "skin": {
+     "m": "rubble",
+     "t": [
+      196,
+      172,
+      140
+     ],
+     "wear": 0.3,
+     "size": "medium",
+     "shape": "rough"
+    }
+   }
+  }
+ ]
+}

@@ -28,14 +28,14 @@ const DRIVE_IN = 14, ROOM = 3, MEND = 15, DENT = 1.2, PAINT = 45;   // metres fr
 const PAINTS = { white: '#f3f3ef', grey: '#7d8185', black: '#16181b', blue: '#2a4a78', red: '#a81e1f', green: '#2d4637', beige: '#9b8b73', yellow: '#d9a514' };
 const euro = (v) => new Intl.NumberFormat({ ca: 'ca-ES', es: 'es-ES', en: 'en-IE' }[language()], { style: 'currency', currency: 'EUR' }).format(v);
 const el = (html) => { const d = document.createElement('div'); d.innerHTML = html; const e = d.firstElementChild; document.body.append(e); return e; };
-const OFF = { heading: null, hunt: null, inside: false, paused: false, agents: [], siren: null, rotor: null, skill: { legs: 0, wheel: 0 }, use: () => false, serve() {}, wrong() {}, crash() {}, rammed() {}, before() {}, sprint: (want) => want, hurt() {}, menu() {}, update() {}, draw() {}, paint() {}, pick: () => null, mark() {}, follow() {}, layers: [] };
+const OFF = { heading: null, hunt: null, inside: false, paused: false, agents: [], siren: null, rotor: null, skill: { legs: 0, wheel: 0 }, use: () => false, serve() {}, wrong() {}, crash() {}, rammed() {}, before() {}, sprint: (want) => want, hurt() {}, menu() {}, shut() {}, redraw() {}, update() {}, draw() {}, paint() {}, pick: () => null, mark() {}, follow() {}, layers: [] };
 
 export async function setupPlay(game) {
   try { return await begin(game); } catch (e) { console.error('no missions', e); return OFF; }
 }
 
-/** From main.js: `clock` { minute }, `settle(x, z, yaw)` puts the player there on foot, `reach()` metres to what one could get on, `offer()` what that is and `change()` gets on it, `street()`, `map()`; `zone` when only a part is built; `garage` { car, mend(), paint(colour), keep(x, z, yaw), out(kept, x, z) } is about the driven car. */
-async function begin({ renderer, scene, city, ground, blocks, me, keys, clock, settle, reach, offer, change, street, map, zone, traffic, crowd, cars, garage }) {
+/** From main.js: `clock` { minute }, `settle(x, z, yaw)` puts the player there on foot, `reach()` metres to what one could get on, `offer()` what that is and `change()` gets on it, `street()`; `zone` when only a part is built; `garage` { car, mend(), paint(colour), keep(x, z, yaw), out(kept, x, z) } is about the driven car. */
+async function begin({ renderer, scene, city, ground, blocks, me, keys, clock, settle, reach, offer, change, street, zone, traffic, crowd, cars, garage }) {
   const [listed, own, items, names] = await Promise.all([get('city/places.json'), get('city/places_own.json'), get('items.json'), get('missions/index.json')]);
   const places = new Map([...listed, ...own].filter((p) => !p.gone).map((p) => [p.id, p])), missions = await Promise.all(names.map(async (id) => ({ id, ...await get(`missions/${id}/mission.json`) })));
   const cast = {}, state = new State(), say = (texts) => texts[language()] ?? texts.ca;
@@ -98,12 +98,12 @@ async function begin({ renderer, scene, city, ground, blocks, me, keys, clock, s
   // ---------------------------------------------------------------- screen
   let telling = 0;
   /** `big`: 'good' or 'bad', right across the picture; else at the edge. */
-  function tell(text, s = 4, big = '') { told.textContent = text; told.className = big && `big ${big}`; clearTimeout(telling); telling = setTimeout(() => { told.textContent = ''; }, s * 1000); }
+  function tell(text, s = 4, big = '') { told.textContent = text; told.className = big && `big ${big}`; if (menu.on) menu.tell(text, s); clearTimeout(telling); telling = setTimeout(() => { told.textContent = ''; }, s * 1000); }
   let money = '', body = [1, 1];
   function purse() {
-    const [time, cash, bank] = wallet.children, m = Math.floor(clock.minute), now = `${state.cash} ${state.bank}`;
+    const [time, cash, bank] = wallet.children, now = `${state.cash} ${state.bank}`;
     if (now !== money) { cash.replaceChildren(euro(state.cash), sign('wallet')); bank.replaceChildren(euro(state.bank), sign('card')); if (money) brief(wallet, 6); money = now; }
-    time.textContent = `${t('day')} ${state.day} · ${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+    time.textContent = hour();
     const has = [state.health, state.stamina]; has.forEach((v, i) => { const e = vitals.children[i]; e.querySelector('i').style.transform = `scaleX(${v})`; e.classList.toggle('short', v < 0.25); });
     if (police?.stars || has.some((v, i) => v < 0.25 || Math.abs(v - body[i]) > 0.004)) brief(vitals, 4); body = has;
     wanted();
@@ -120,9 +120,11 @@ async function begin({ renderer, scene, city, ground, blocks, me, keys, clock, s
     const s = Math.max(0, Math.ceil(j.left ?? j.limit));
     task.append(h('strong', {}, sign(j.kind), t(`work_${j.kind}`)), j.wrong ? t(WORK[j.kind].wheels ? 'needCar' : 'noCar') : t(`${j.kind}_${j.stage}`, { name: jobs.goal.name }), h('small', {}, `${far(jobs.goal.x, jobs.goal.z)} · ${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')} · ${euro(jobs.pay)}`));
   }
+  const far = (x, z) => { const d = Math.hypot(x - me.x, z - me.z); return d < 1000 ? `${Math.round(d / 5) * 5} m` : `${(d / 1000).toFixed(1)} km`; };
+  function hour() { const m = Math.floor(clock.minute); return `${t('day')} ${state.day} · ${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`; }
   /** How far it still is to the mission and to the place marked on the map. */
   function distances() {
-    const far = (x, z) => { const d = Math.hypot(x - me.x, z - me.z); return d < 1000 ? `${Math.round(d / 5) * 5} m` : `${(d / 1000).toFixed(1)} km`; }, [a, b] = [goal.querySelector('small:not(.mark)'), goal.querySelector('.mark')];
+    const [a, b] = [goal.querySelector('small:not(.mark)'), goal.querySelector('.mark')];
     if (a) a.textContent = target ? far(...door(target)) : ''; if (b && state.mark) b.textContent = far(state.mark.x, state.mark.z);
     duty(far);
     if (state.mark && Math.hypot(state.mark.x - me.x, state.mark.z - me.z) < 12) { tell(`${t('arrived')}\n${state.mark.name}`); mark(null); }
@@ -200,10 +202,9 @@ async function begin({ renderer, scene, city, ground, blocks, me, keys, clock, s
   /** A counter without a room of its own yet: a window with what is sold. */
   function sells(p) {
     menu.counter(p.name, (page, again) => {
-      page.append(h('p', {}, t('balance', { bank: euro(state.bank), cash: euro(state.cash) })));
       for (const i of sold(p)) {
         const b = h('button', { onclick: () => { if (!state.pay(items[i].price)) return; if (items[i].here) state.feel(items[i].effects); else state.take(i); again(); } }, t(items[i].here ? 'eat' : 'buy')); b.dataset.item = i;
-        b.disabled = Math.max(state.cash, state.bank) < items[i].price; page.append(row(say(items[i].name), `${euro(items[i].price)}${state.bag[i] ? ` · × ${state.bag[i]}` : ''}`, b));
+        b.disabled = Math.max(state.cash, state.bank) < items[i].price; const e = row(say(items[i].name), [step()?.items?.includes(i) && t('neededNow'), menu.effects(i), state.bag[i] && `× ${state.bag[i]}`].filter(Boolean).join(' · '), h('span', { className: 'price' }, euro(items[i].price)), b); e.prepend(menu.icon(i)); page.append(e);
       }
     });
   }
@@ -287,8 +288,8 @@ async function begin({ renderer, scene, city, ground, blocks, me, keys, clock, s
   /** A kept game, or a new one. */
   function load(kept) { jobs.stop(); police.clear(); state.set(kept); last = clock.minute = state.minute ?? MORNING; if (state.at) settle(state.at.x, state.at.z, state.at.yaw); else settle(); state.save(); play.loaded?.(); }
   const menu = makeMenu({
-    state, items, say, euro, follow, map, get volume() { return play.volume; },
-    missions: () => missions.map((m) => { const s = step(m), over = state.done.includes(m.id) && !s; return { id: m.id, title: say(m.title), done: state.done.includes(m.id), followed: mission() === m, goal: over ? '' : say(s.goal), step: state.step[m.id] || 0, steps: m.steps.length, locked: opened(m) ? '' : m.after.filter((id) => !state.done.includes(id)).map((id) => say(missions.find((q) => q.id === id).title)).join(', ') }; }),
+    state, items, say, euro, follow, now: hour, chart: (mode) => play?.chart?.(mode), get volume() { return play.volume; },
+    missions: () => missions.map((m) => { const s = step(m), over = state.done.includes(m.id) && !s; return { id: m.id, title: say(m.title), done: state.done.includes(m.id), followed: mission() === m, far: s && opened(m) && where(s) ? far(...door(where(s))) : '', goal: over ? '' : say(s.goal), step: state.step[m.id] || 0, steps: m.steps.length, locked: opened(m) ? '' : m.after.filter((id) => !state.done.includes(id)).map((id) => say(missions.find((q) => q.id === id).title)).join(', ') }; }),
     work: () => Object.keys(WORK).filter((k) => jobs.can(k)).map((k) => ({ kind: k, done: state.worked[k] ?? 0, on: jobs.now?.kind === k })), startWork: (k) => jobs.start(k), stopWork: () => { jobs.stop(); aim(); },
     needed: (i) => { const s = step(); return s?.item === i; },
     eat(i) { if (!state.bag[i]) return; state.take(i, -1); state.feel(items[i].effects); },
@@ -347,7 +348,10 @@ async function begin({ renderer, scene, city, ground, blocks, me, keys, clock, s
     serve() { if (!busy && near && me.mode === 'car' && drivesIn(near) && Math.abs(me.v) < 1) visit(near); },
     /** For the main menu (src/ui/title.js), which sets `toTitle` and `loaded`: a page by itself, a kept or a new game, the game that goes on in a line. */
     page: (name) => menu.page(name), load, toTitle: null, loaded: null,
-    brief() { const m = Math.floor(clock.minute); return `${t('day')} ${state.day} · ${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')} · ${euro(state.cash + state.bank)}`; },
+    brief: () => `${hour()} · ${euro(state.cash + state.bank)}`,
+    shut: () => menu.shut(), redraw: () => menu.redraw(),
+    /** Set by src/ui/atlas.js: how the large map is seen behind the menu. */
+    chart: null,
     /** Opens a page of the menu. */
     menu(tab) { if (!busy && !play.inside) menu.open(tab); },
     /** `harm`: share of one's health that a blow costs. */

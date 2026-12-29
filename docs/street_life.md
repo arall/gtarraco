@@ -48,6 +48,11 @@ kerbs are not those of the map, leaves out places with no room, and then draws e
 leaves out those with no room, and works out the turns. Run both again when streets, paving or parking change. `?notraffic` starts the game without moving cars.
 
 **Traffic lights:** after `roads.py` and `lanes.mjs` run `python3 scripts/city/signals_build.py`: it gives the lanes the lights that stand beside them.
+Cars wait at the line painted before the crossing (surveyed streets) or 2.4 m before the middle of a crossing drawn by rule, not at the post, which often stands behind the crossing. Where neither is found they wait 1 m before the post.
+
+**Traffic signs:** `public/city/signs.json`, built by `src/city/stands.js` with the sheets of `src/city/sheets.js`. For a new street: `scripts/city/signs_find.py x z radius` looks at the panoramas on this disk,
+`python3 scripts/city/signals_place.py ../signs/seen.json ../signs/heads.json` works out the places, `python3 scripts/city/signs_views.py heads.json NAME` draws each from up to three sides. Read kind and side by eye (about half are lamps, shop signs and traffic lights),
+write them into `SIGNS` of `scripts/city/signs_build.py` and run it. It moves posts a little that would stand in a wall or in a lane of the game, and says which it could not free. Done: every street whose full panoramas were on the disk on 28-12-2026 (2,603 of some 14,100 in the map). Cars do not read the signs: they go by OpenStreetMap.
 
 **Who waits for whom:** stretches in `walks.json` that cross lanes get `zones` (`Traffic.meet`). On foot one waits at the kerb until `Traffic.free`; cars stop for who waits or crosses.
 At junctions a car holds its turn (`held`) until its rear has left; before that it looks at lights, the rank of the streets, and the right. Cars that wait for each other in a ring let the first of them go. Who has waited 50 s on foot crosses when no car comes, whatever the light.

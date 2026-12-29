@@ -1,5 +1,5 @@
 {
- "note": "What people in the street shout at the player. The same form as public/radio/lines.json; recorded with SET=street python3 scripts/street/radio.py. A trial, not in the game yet. Rude, as people are in the street, but nothing against where somebody comes from, sex or whom he loves.",
+ "note": "Street voices. text is Catalan; language selects the spoken translation, default ca.",
  "speech": {
   "provider": "elevenlabs",
   "model": "eleven_v4",
@@ -17,22 +17,85 @@
   "rage": "[startled, furious, shouting]",
   "scream": "[screams in pain]",
   "groan": "[groaning in pain, out of breath]",
-  "hurt": "[in pain, furious, shouting]"
+  "hurt": "[in pain, furious, shouting]",
+  "wait": "[impatient, calling out]",
+  "panic": "[scared, breathless, shouting]"
  },
  "voices": {
   "roger": {
    "name": "Roger (Pleasant)",
-   "id": "v3BBYDYanVCwHfSwi9YJ"
+   "id": "v3BBYDYanVCwHfSwi9YJ",
+   "sex": "man"
   },
   "mariona": {
    "name": "Mariona",
-   "id": "S9ubO6rXrW3Lt3YOGl3u"
+   "id": "S9ubO6rXrW3Lt3YOGl3u",
+   "sex": "woman"
+  },
+  "marc": {
+   "name": "Marc",
+   "id": "ydw9D3WdoSqI3pKACdWC",
+   "sex": "man"
+  },
+  "jordi": {
+   "name": "Jordi",
+   "id": "MkMWwxXseqAw2DV4TVex",
+   "sex": "man"
+  },
+  "montserrat": {
+   "name": "Montserrat",
+   "id": "RX8mZNc4GFknROLlNmXp",
+   "sex": "woman"
+  },
+  "nuria": {
+   "name": "Nuria",
+   "id": "22wGiua3VrViwSfoX1vU",
+   "sex": "woman"
+  },
+  "carolina": {
+   "name": "Carolina",
+   "id": "BkOojM1ZhtSAHgsAkMx2",
+   "sex": "woman"
+  },
+  "paloma": {
+   "name": "Paloma",
+   "id": "CS57JcynCr2pHsVpogbW",
+   "sex": "woman"
+  },
+  "carmelo": {
+   "name": "Carmelo",
+   "id": "5egO01tkUjEzu7xSSE8M",
+   "sex": "man"
+  },
+  "juan": {
+   "name": "Juan",
+   "id": "EAt3u6VYgPo7ic9mWIyI",
+   "sex": "man"
   }
  },
  "cast": {
   "walker": [
-   "roger",
-   "mariona"
+   "carmelo",
+   "carolina",
+   "jordi",
+   "juan",
+   "marc",
+   "mariona",
+   "montserrat",
+   "nuria",
+   "paloma",
+   "roger"
+  ],
+  "driver": [
+   "carmelo",
+   "carolina",
+   "jordi",
+   "juan",
+   "marc",
+   "mariona",
+   "montserrat",
+   "nuria",
+   "paloma"
   ]
  },
  "lines": [
@@ -48,42 +111,167 @@
      "es": "¡Animal! ¡Que me matas, cojones!",
      "en": "You animal! You nearly killed me, for fuck's sake!",
      "tone": "rage",
-     "by": "roger"
+     "by": "roger",
+     "rude": true
     },
     {
      "text": "Hòstia puta! Que vas cec o què?",
      "es": "¡Hostia puta! ¿Vas ciego o qué?",
      "en": "Holy shit! Are you blind or what?",
      "tone": "rage",
-     "by": "mariona"
+     "by": "mariona",
+     "rude": true
     },
     {
      "text": "Mira per on vas, fill de puta!",
      "es": "¡Mira por dónde vas, hijo de puta!",
      "en": "Watch where you're going, you son of a bitch!",
      "tone": "rage",
-     "by": "roger"
+     "by": "roger",
+     "rude": true
     },
     {
      "text": "Frena, desgraciat! Frena!",
      "es": "¡Frena, desgraciado! ¡Frena!",
      "en": "Brake, you bastard! Brake!",
      "tone": "rage",
-     "by": "mariona"
+     "by": "mariona",
+     "rude": true
     },
     {
      "text": "Però què fots, imbècil?",
      "es": "¿Pero qué coño haces, imbécil?",
      "en": "What the fuck are you doing, you idiot?",
      "tone": "rage",
-     "by": "roger"
+     "by": "roger",
+     "rude": true
     },
     {
      "text": "Qui t'ha donat el carnet, inútil? Ves a cagar!",
      "es": "¿Quién te ha dado el carné, inútil? ¡Vete a cagar!",
      "en": "Who gave you a licence, you useless prick? Piss off!",
      "tone": "rage",
-     "by": "mariona"
+     "by": "mariona",
+     "rude": true
+    },
+    {
+     "text": "Ep! Els peus!",
+     "es": "¡Eh! ¡Los pies!",
+     "en": "Hey! Watch my feet!",
+     "tone": "panic",
+     "by": "carmelo",
+     "language": "es"
+    },
+    {
+     "text": "Ai, mare! Quin ensurt!",
+     "es": "¡Ay, madre! ¡Qué susto!",
+     "en": "Oh God! You scared me!",
+     "tone": "panic",
+     "by": "nuria",
+     "language": "ca"
+    },
+    {
+     "text": "Que tens pressa per matar algú?",
+     "es": "¿Tienes prisa por matar a alguien?",
+     "en": "In a hurry to kill someone?",
+     "tone": "rage",
+     "by": "jordi",
+     "language": "ca",
+     "rude": true
+    },
+    {
+     "text": "Una mica més i em passes per sobre!",
+     "es": "¡Un poco más y me pasas por encima!",
+     "en": "You nearly ran me over!",
+     "tone": "rage",
+     "by": "paloma",
+     "language": "es"
+    },
+    {
+     "text": "Ep, que soc aquí!",
+     "es": "¡Eh, que estoy aquí!",
+     "en": "Hey, I'm right here!",
+     "by": "marc",
+     "tone": "rage",
+     "language": "ca"
+    },
+    {
+     "text": "Per poc no em fas caure!",
+     "es": "¡Casi me tiras al suelo!",
+     "en": "You nearly knocked me over!",
+     "by": "montserrat",
+     "tone": "rage",
+     "language": "ca"
+    },
+    {
+     "text": "Afluixa una mica, coi!",
+     "es": "¡Levanta el pie, coño!",
+     "en": "Ease off the gas, damn it!",
+     "by": "juan",
+     "tone": "rage",
+     "language": "es"
+    },
+    {
+     "text": "M'has passat a dos dits!",
+     "es": "¡Me has pasado rozando!",
+     "en": "You missed me by inches!",
+     "by": "carolina",
+     "tone": "rage",
+     "language": "es"
+    },
+    {
+     "text": "Però tu ets gilipolles o què?",
+     "es": "¿Pero tú eres gilipollas o qué?",
+     "en": "Are you a fucking idiot or what?",
+     "by": "marc",
+     "tone": "rage",
+     "language": "ca",
+     "rude": true
+    },
+    {
+     "text": "La puta mare que et va parir!",
+     "es": "¡La puta madre que te parió!",
+     "en": "You fucking bastard!",
+     "by": "nuria",
+     "tone": "rage",
+     "language": "ca",
+     "rude": true
+    },
+    {
+     "text": "Si tens pressa, lleva't abans, collons!",
+     "es": "¡Si tienes prisa, madruga, cojones!",
+     "en": "Get up earlier if you're in such a damn hurry!",
+     "by": "jordi",
+     "tone": "rage",
+     "language": "ca",
+     "rude": true
+    },
+    {
+     "text": "Gairebé em mates, tros de cabró!",
+     "es": "¡Casi me matas, pedazo de cabrón!",
+     "en": "You nearly killed me, you bastard!",
+     "by": "carolina",
+     "tone": "rage",
+     "language": "es",
+     "rude": true
+    },
+    {
+     "text": "Fill de puta! Que vaig a peu!",
+     "es": "¡Hijo de puta! ¡Que voy andando!",
+     "en": "Asshole! I'm walking here!",
+     "by": "juan",
+     "tone": "rage",
+     "language": "es",
+     "rude": true
+    },
+    {
+     "text": "A veure si aprens a frenar, inútil!",
+     "es": "¡Aprende a frenar, puto inútil!",
+     "en": "Learn to brake, you useless prick!",
+     "by": "paloma",
+     "tone": "rage",
+     "language": "es",
+     "rude": true
     }
    ]
   },
@@ -125,6 +313,71 @@
      "tone": "groan",
      "by": "mariona",
      "sound": true
+    },
+    {
+     "text": "Uf... ai, ai, ai...",
+     "es": "Uf... ay, ay, ay...",
+     "en": "Oof... ow, ow, ow...",
+     "tone": "groan",
+     "by": "juan",
+     "sound": true,
+     "language": "es"
+    },
+    {
+     "text": "Ai, la cama!",
+     "es": "¡Ay, la pierna!",
+     "en": "Ow, my leg!",
+     "by": "marc",
+     "tone": "hurt",
+     "language": "ca"
+    },
+    {
+     "text": "Hòstia, quin cop!",
+     "es": "¡Hostia, qué golpe!",
+     "en": "Christ, that hurt!",
+     "by": "jordi",
+     "tone": "hurt",
+     "language": "ca"
+    },
+    {
+     "text": "Merda, el braç!",
+     "es": "¡Joder, el brazo!",
+     "en": "Shit, my arm!",
+     "by": "carmelo",
+     "tone": "hurt",
+     "language": "es"
+    },
+    {
+     "text": "Ai! El peu!",
+     "es": "¡Ay! ¡El pie!",
+     "en": "Ow! My foot!",
+     "by": "nuria",
+     "tone": "hurt",
+     "language": "ca"
+    },
+    {
+     "text": "Pareu! Que m'han fet mal!",
+     "es": "¡Parad! ¡Que me han hecho daño!",
+     "en": "Stop! I'm hurt!",
+     "by": "montserrat",
+     "tone": "hurt",
+     "language": "ca"
+    },
+    {
+     "text": "Ai, l'esquena!",
+     "es": "¡Ay, mi espalda!",
+     "en": "Ow, my back!",
+     "by": "carolina",
+     "tone": "hurt",
+     "language": "es"
+    },
+    {
+     "text": "M'ha enxampat!",
+     "es": "¡Me ha pillado!",
+     "en": "I've been hit!",
+     "by": "paloma",
+     "tone": "hurt",
+     "language": "es"
     }
    ]
   },
@@ -140,28 +393,549 @@
      "es": "¡La madre que te parió! ¡Me has roto la espalda!",
      "en": "You motherfucker! You broke my back!",
      "tone": "hurt",
-     "by": "roger"
+     "by": "roger",
+     "rude": true
     },
     {
      "text": "T'he vist la cara, malparit! Et denunciaré!",
      "es": "¡Te he visto la cara, malnacido! ¡Te voy a denunciar!",
      "en": "I saw your face, you bastard! I'm reporting you!",
      "tone": "hurt",
-     "by": "mariona"
+     "by": "mariona",
+     "rude": true
     },
     {
      "text": "Torna aquí si tens collons, fill de puta!",
      "es": "¡Vuelve aquí si tienes cojones, hijo de puta!",
      "en": "Come back here if you've got the balls, you son of a bitch!",
      "tone": "hurt",
-     "by": "roger"
+     "by": "roger",
+     "rude": true
     },
     {
      "text": "Quin mal, hòstia! Ets un puto perill!",
      "es": "¡Qué daño, hostia! ¡Eres un puto peligro!",
      "en": "That hurts, damn it! You're a fucking menace!",
      "tone": "hurt",
-     "by": "mariona"
+     "by": "mariona",
+     "rude": true
+    },
+    {
+     "text": "Ai, el genoll... Me cago en tot!",
+     "es": "Ay, la rodilla... ¡Me cago en todo!",
+     "en": "Ow, my knee... Goddammit!",
+     "tone": "hurt",
+     "by": "marc",
+     "language": "ca"
+    },
+    {
+     "text": "I ni tan sols em preguntes com estic?",
+     "es": "¿Y ni siquiera me preguntas cómo estoy?",
+     "en": "You're not even gonna ask if I'm OK?",
+     "tone": "hurt",
+     "by": "carolina",
+     "language": "es"
+    },
+    {
+     "text": "On són les ulleres? Merda!",
+     "es": "¿Dónde están las gafas? ¡Mierda!",
+     "en": "Where are my glasses? Shit!",
+     "tone": "groan",
+     "by": "carmelo",
+     "language": "es"
+    },
+    {
+     "text": "Algú ha vist la matrícula?",
+     "es": "¿Alguien ha visto la matrícula?",
+     "en": "Did anyone get the plate?",
+     "tone": "hurt",
+     "by": "montserrat",
+     "language": "ca"
+    },
+    {
+     "text": "Mira com m'has deixat!",
+     "es": "¡Mira cómo me has dejado!",
+     "en": "Look what you've done to me!",
+     "by": "jordi",
+     "tone": "hurt",
+     "language": "ca"
+    },
+    {
+     "text": "M'has rebentat el mòbil!",
+     "es": "¡Me has reventado el móvil!",
+     "en": "You've smashed my phone!",
+     "by": "juan",
+     "tone": "hurt",
+     "language": "es"
+    },
+    {
+     "text": "Em tremolen les cames!",
+     "es": "¡Me tiemblan las piernas!",
+     "en": "My legs are shaking!",
+     "by": "nuria",
+     "tone": "hurt",
+     "language": "ca"
+    },
+    {
+     "text": "Però com se t'acut anar així?",
+     "es": "¿Pero cómo se te ocurre ir así?",
+     "en": "What the hell were you thinking?",
+     "by": "paloma",
+     "tone": "hurt",
+     "language": "es"
+    },
+    {
+     "text": "Ves-te'n a prendre pel cul, malparit!",
+     "es": "¡Vete a tomar por culo, malnacido!",
+     "en": "Go fuck yourself, you bastard!",
+     "by": "montserrat",
+     "tone": "hurt",
+     "language": "ca",
+     "rude": true
+    },
+    {
+     "text": "M'has fotut a terra, tros de merda!",
+     "es": "¡Me has tirado al suelo, pedazo de mierda!",
+     "en": "You knocked me down, you piece of shit!",
+     "by": "marc",
+     "tone": "hurt",
+     "language": "ca",
+     "rude": true
+    },
+    {
+     "text": "Vine aquí, que et fotré una hòstia!",
+     "es": "¡Ven aquí, que te voy a dar una hostia!",
+     "en": "Come here and I'll smack you!",
+     "by": "nuria",
+     "tone": "hurt",
+     "language": "ca",
+     "rude": true
+    },
+    {
+     "text": "Baixa del cotxe si tens collons!",
+     "es": "¡Bájate del coche si tienes huevos!",
+     "en": "Get out of the car if you've got the balls!",
+     "by": "carmelo",
+     "tone": "hurt",
+     "language": "es",
+     "rude": true
+    },
+    {
+     "text": "Em cago en tot! Mira el genoll, cabró!",
+     "es": "¡Me cago en todo! ¡Mira mi rodilla, cabrón!",
+     "en": "Goddammit! Look at my knee, asshole!",
+     "by": "carolina",
+     "tone": "hurt",
+     "language": "es",
+     "rude": true
+    },
+    {
+     "text": "M'has ben fotut, desgraciat!",
+     "es": "¡Me has hecho polvo, hijo de puta!",
+     "en": "You've fucked me up, you son of a bitch!",
+     "by": "juan",
+     "tone": "hurt",
+     "language": "es",
+     "rude": true
+    }
+   ]
+  },
+  {
+   "id": "crash",
+   "group": "Conductores en peligro",
+   "when": "A driver has to dodge you",
+   "when_es": "Un conductor tiene que esquivarte",
+   "who": "driver",
+   "say": [
+    {
+     "text": "Hòstia! Que me'l menjo!",
+     "es": "¡Hostia! ¡Que me lo como!",
+     "en": "Shit! I'm gonna hit him!",
+     "tone": "panic",
+     "by": "marc",
+     "language": "ca"
+    },
+    {
+     "text": "Que no em veus, o què?",
+     "es": "¿Es que no me ves o qué?",
+     "en": "Can't you see me?",
+     "tone": "rage",
+     "by": "carolina",
+     "language": "es"
+    },
+    {
+     "text": "De poc que no ens matem, collons!",
+     "es": "¡Casi nos matamos, cojones!",
+     "en": "You nearly got us both killed!",
+     "tone": "rage",
+     "by": "juan",
+     "language": "es"
+    },
+    {
+     "text": "Sort que he frenat, animal!",
+     "es": "¡Menos mal que he frenado, animal!",
+     "en": "Good thing I hit the brakes, you idiot!",
+     "tone": "rage",
+     "by": "nuria",
+     "language": "ca"
+    },
+    {
+     "text": "Però d'on surts, tu?",
+     "es": "¿Pero tú de dónde sales?",
+     "en": "Where the hell did you come from?",
+     "tone": "rage",
+     "by": "jordi",
+     "language": "ca"
+    },
+    {
+     "text": "Ai, el cotxe! Hòstia!",
+     "es": "¡Ay, el coche! ¡Hostia!",
+     "en": "Oh shit! My car!",
+     "tone": "panic",
+     "by": "paloma",
+     "language": "es"
+    },
+    {
+     "text": "De poc que no et foto un cop!",
+     "es": "¡Por poco te doy!",
+     "en": "I nearly hit you!",
+     "by": "mariona",
+     "tone": "panic",
+     "language": "ca"
+    },
+    {
+     "text": "Quina frenada, mare de Déu!",
+     "es": "¡Vaya frenazo, madre mía!",
+     "en": "God, I had to slam on the brakes!",
+     "by": "montserrat",
+     "tone": "panic",
+     "language": "ca"
+    },
+    {
+     "text": "Que ens la fotem!",
+     "es": "¡Que nos la pegamos!",
+     "en": "We're gonna crash!",
+     "by": "carmelo",
+     "tone": "panic",
+     "language": "es"
+    },
+    {
+     "text": "On collons vas, tros de merda!",
+     "es": "¡Adónde coño vas, pedazo de mierda!",
+     "en": "Where the fuck are you going, you piece of shit?",
+     "by": "marc",
+     "tone": "rage",
+     "language": "ca",
+     "rude": true
+    },
+    {
+     "text": "Però qui t'ha ensenyat a conduir, cap de suro?",
+     "es": "¿Quién te ha enseñado a conducir, zoquete?",
+     "en": "Who taught you to drive, you dumbass?",
+     "by": "jordi",
+     "tone": "rage",
+     "language": "ca",
+     "rude": true
+    },
+    {
+     "text": "Que em destrosses el cotxe, fill de puta!",
+     "es": "¡Que me destrozas el coche, hijo de puta!",
+     "en": "You're gonna wreck my car, asshole!",
+     "by": "nuria",
+     "tone": "rage",
+     "language": "ca",
+     "rude": true
+    },
+    {
+     "text": "Fes servir els ulls, tros d'ase!",
+     "es": "¡Usa los ojos, pedazo de burro!",
+     "en": "Use your eyes, jackass!",
+     "by": "mariona",
+     "tone": "rage",
+     "language": "ca",
+     "rude": true
+    },
+    {
+     "text": "Coi de boig! Ens fotrem una hòstia!",
+     "es": "¡Estás loco! ¡Nos vamos a dar una hostia!",
+     "en": "Are you nuts? We're gonna crash!",
+     "by": "montserrat",
+     "tone": "rage",
+     "language": "ca",
+     "rude": true
+    },
+    {
+     "text": "Et van regalar el carnet, imbècil!",
+     "es": "¡El carné te lo han regalado, subnormal!",
+     "en": "Did you win your licence in a raffle, you idiot?",
+     "by": "juan",
+     "tone": "rage",
+     "language": "es",
+     "rude": true
+    },
+    {
+     "text": "Frena, cabró, que te m'emportes!",
+     "es": "¡Frena, cabrón, que me llevas por delante!",
+     "en": "Brake, asshole! You're gonna hit me!",
+     "by": "paloma",
+     "tone": "rage",
+     "language": "es",
+     "rude": true
+    },
+    {
+     "text": "Em cago en els teus morts!",
+     "es": "¡Me cago en tus putos muertos!",
+     "en": "Fuck you and your whole damn family!",
+     "by": "carmelo",
+     "tone": "rage",
+     "language": "es",
+     "rude": true
+    },
+    {
+     "text": "Però a quina merda jugues?",
+     "es": "¿Pero a qué coño estás jugando?",
+     "en": "What the fuck are you playing at?",
+     "by": "carolina",
+     "tone": "rage",
+     "language": "es",
+     "rude": true
+    }
+   ]
+  },
+  {
+   "id": "wait",
+   "group": "Conductores bloqueados",
+   "when": "You block a driver",
+   "when_es": "No dejas pasar a un conductor",
+   "who": "driver",
+   "say": [
+    {
+     "text": "Que hi hem de passar, eh!",
+     "es": "¡Que tenemos que pasar, eh!",
+     "en": "Hey, we're trying to get through!",
+     "tone": "wait",
+     "by": "montserrat",
+     "language": "ca"
+    },
+    {
+     "text": "Au, va, que faig tard!",
+     "es": "¡Venga, que llego tarde!",
+     "en": "Come on, I'm late!",
+     "tone": "wait",
+     "by": "carmelo",
+     "language": "es"
+    },
+    {
+     "text": "T'hi quedes a dinar o què?",
+     "es": "¿Te quedas ahí a comer o qué?",
+     "en": "You having lunch there or what?",
+     "tone": "wait",
+     "by": "mariona",
+     "language": "ca"
+    },
+    {
+     "text": "Aparta't del mig, collons!",
+     "es": "¡Quítate de en medio, cojones!",
+     "en": "Get the hell out of the way!",
+     "tone": "rage",
+     "by": "juan",
+     "language": "es",
+     "rude": true
+    },
+    {
+     "text": "I ara per on passo, jo?",
+     "es": "¿Y ahora por dónde paso yo?",
+     "en": "How am I supposed to get past?",
+     "tone": "wait",
+     "by": "carolina",
+     "language": "es"
+    },
+    {
+     "text": "Va, que no tinc tot el dia!",
+     "es": "¡Venga, que no tengo todo el día!",
+     "en": "Come on, I haven't got all day!",
+     "tone": "wait",
+     "by": "marc",
+     "language": "ca"
+    },
+    {
+     "text": "Què, arrenquem o què?",
+     "es": "¿Qué, arrancamos o qué?",
+     "en": "Are we moving anytime soon?",
+     "by": "jordi",
+     "tone": "wait",
+     "language": "ca"
+    },
+    {
+     "text": "Em deixes passar, si us plau?",
+     "es": "¿Me dejas pasar, por favor?",
+     "en": "Can I get through, please?",
+     "by": "nuria",
+     "tone": "wait",
+     "language": "ca"
+    },
+    {
+     "text": "Au, mou-te una mica!",
+     "es": "¡Venga, mueve el culo!",
+     "en": "Come on, move your ass!",
+     "by": "paloma",
+     "tone": "wait",
+     "language": "es",
+     "rude": true
+    },
+    {
+     "text": "Aparta't, fill de la gran puta!",
+     "es": "¡Aparta, hijo de la gran puta!",
+     "en": "Move, you son of a bitch!",
+     "by": "marc",
+     "tone": "rage",
+     "language": "ca",
+     "rude": true
+    },
+    {
+     "text": "Carda el camp, imbècil!",
+     "es": "¡Lárgate, imbécil!",
+     "en": "Piss off, you idiot!",
+     "by": "jordi",
+     "tone": "rage",
+     "language": "ca",
+     "rude": true
+    },
+    {
+     "text": "Que t'has adormit, collons?",
+     "es": "¿Te has dormido, coño?",
+     "en": "Did you fall asleep, for fuck's sake?",
+     "by": "nuria",
+     "tone": "rage",
+     "language": "ca",
+     "rude": true
+    },
+    {
+     "text": "Au, fot el camp, que fas nosa!",
+     "es": "¡Lárgate de una puta vez, que estorbas!",
+     "en": "Get the hell out of the way!",
+     "by": "mariona",
+     "tone": "rage",
+     "language": "ca",
+     "rude": true
+    },
+    {
+     "text": "Fot-te'l al cul, el cotxe!",
+     "es": "¡Métete el coche por el culo!",
+     "en": "Shove that car up your ass!",
+     "by": "montserrat",
+     "tone": "rage",
+     "language": "ca",
+     "rude": true
+    },
+    {
+     "text": "Mou el puto cotxe, carallot!",
+     "es": "¡Mueve el puto coche, gilipollas!",
+     "en": "Move your fucking car, asshole!",
+     "by": "juan",
+     "tone": "rage",
+     "language": "es",
+     "rude": true
+    },
+    {
+     "text": "Que et penses que el carrer és teu, imbècil?",
+     "es": "¿Te crees que la calle es tuya, imbécil?",
+     "en": "Think you own the road, idiot?",
+     "by": "paloma",
+     "tone": "rage",
+     "language": "es",
+     "rude": true
+    },
+    {
+     "text": "Treu aquesta merda del mig!",
+     "es": "¡Quita esa mierda de en medio!",
+     "en": "Get that piece of shit out of the way!",
+     "by": "carmelo",
+     "tone": "rage",
+     "language": "es",
+     "rude": true
+    },
+    {
+     "text": "Va, tira, pesat de merda!",
+     "es": "¡Tira ya, puto brasas!",
+     "en": "Get moving, you pain in the ass!",
+     "by": "carolina",
+     "tone": "rage",
+     "language": "es",
+     "rude": true
+    }
+   ]
+  },
+  {
+   "id": "fright",
+   "group": "Peatones que huyen",
+   "when": "People flee danger",
+   "when_es": "Los peatones huyen del peligro",
+   "who": "walker",
+   "say": [
+    {
+     "text": "Correu! Correu!",
+     "es": "¡Corred! ¡Corred!",
+     "en": "Run! Run!",
+     "tone": "panic",
+     "by": "paloma",
+     "language": "es"
+    },
+    {
+     "text": "Fora d'aquí! De pressa!",
+     "es": "¡Fuera de aquí! ¡Rápido!",
+     "en": "Get out of here! Quick!",
+     "tone": "panic",
+     "by": "jordi",
+     "language": "ca"
+    },
+    {
+     "text": "Per aquí! Vine!",
+     "es": "¡Por aquí! ¡Ven!",
+     "en": "This way! Come on!",
+     "tone": "panic",
+     "by": "nuria",
+     "language": "ca"
+    },
+    {
+     "text": "Compte, compte!",
+     "es": "¡Cuidado, cuidado!",
+     "en": "Watch out! Watch out!",
+     "tone": "panic",
+     "by": "juan",
+     "language": "es"
+    },
+    {
+     "text": "Enrere! Tothom enrere!",
+     "es": "¡Atrás! ¡Todos atrás!",
+     "en": "Back up! Everybody back up!",
+     "by": "marc",
+     "tone": "panic",
+     "language": "ca"
+    },
+    {
+     "text": "Que algú demani ajuda!",
+     "es": "¡Que alguien pida ayuda!",
+     "en": "Somebody get help!",
+     "by": "montserrat",
+     "tone": "panic",
+     "language": "ca"
+    },
+    {
+     "text": "No hi vagis!",
+     "es": "¡Por ahí no!",
+     "en": "Don't go that way!",
+     "by": "carolina",
+     "tone": "panic",
+     "language": "es"
+    },
+    {
+     "text": "Marxem! Ara!",
+     "es": "¡Vámonos! ¡Ya!",
+     "en": "Let's go! Now!",
+     "by": "carmelo",
+     "tone": "panic",
+     "language": "es"
     }
    ]
   }

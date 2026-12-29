@@ -48,6 +48,9 @@ kerbs are not those of the map, leaves out places with no room, and then draws e
 leaves out those with no room, and works out the turns. Run both again when streets, paving or parking change. `?notraffic` starts the game without moving cars.
 
 **Traffic lights:** after `roads.py` and `lanes.mjs` run `python3 scripts/city/signals_build.py`: it gives the lanes the lights that stand beside them.
+Cars wait at the line painted before the crossing (surveyed streets) or 2.4 m before the middle of a crossing drawn by rule, not at the post, which often stands behind the crossing. Where neither is found they wait 1 m before the post.
+
+**Traffic signs** belong to the work on a street, with its ground: `docs/signs.md`. Cars do not read them, they go by OpenStreetMap.
 
 **Who waits for whom:** stretches in `walks.json` that cross lanes get `zones` (`Traffic.meet`). On foot one waits at the kerb until `Traffic.free`; cars stop for who waits or crosses.
 At junctions a car holds its turn (`held`) until its rear has left; before that it looks at lights, the rank of the streets, and the right. Cars that wait for each other in a ring let the first of them go. Who has waited 50 s on foot crosses when no car comes, whatever the light.

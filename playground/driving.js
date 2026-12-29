@@ -51,7 +51,7 @@ const none = () => {}, last = { blow: 0, most: 0 };
 const my = playerState({ scene, camera, renderer, ground, blocks, roads, cars, traffic, crowd, bike, walker, mine, shade, zone: null, trains: null, mapOnly: false, city: { roads: [], streets: [], buildings: [] }, under: { well: () => false }, reflectStreet: none }, true);
 my.play = { skill: { wheel: 0, legs: 0 }, sprint: (on) => on, hurt: none, wrong: none, rammed: none, crash(speed) { last.blow = speed; last.most = Math.max(last.most, speed); } };
 setupPlacing(my); setupMoving(my); setupCamera(my); my.third = true;
-const { me, keys, look, down } = my, sound = my.sound = setupAudio();
+const { me, keys, look, down } = my, sound = my.sound = setupAudio(); traffic.warns = (c, kind, how) => sound.horn(c, how);
 
 // ---------------------------------------------------------------- the course, whole again whenever one wants
 let props = [], signals, furniture;

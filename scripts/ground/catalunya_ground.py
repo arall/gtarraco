@@ -8,7 +8,7 @@ against panoramas 7360352 and 7393096. Dimensions below in street metres.
 from shapely.geometry import LineString, Point, Polygon
 from shapely.ops import unary_union
 
-from ground_plan import Marks, Plan, Street, smooth
+from ground_plan import Marks, Plan, Street, cleared, polygons, rings, smooth
 
 A = Street((-230, -497), (-70, -341))
 TOP = .14
@@ -70,7 +70,8 @@ right = (at(C, (-30,13), (1,13), (28,3), (60,-1), (76,-6), (100,-5), (130,-6),
          at(A, (-130,10), (-95,10), (-78,17), (-78,25), (-71,25), (-71,16), (-62,10),
             (-30,10), (-18,12), (0,24), (6,24), (1,12), (3,7), (7,5), *south,
             (222,7.45), (228,14), (227,25), (236,25), (238,12), (249,6), (255,11),
-            (330,11), (335,6.6), (346,7), (356,12), (369,19)))
+            (330,11), (335,6.6), (346,7), (356,12),
+            *smooth([(356,12), (359,14), (358.088,17.957)]), (357,23), (369,25)))
 side = outline.difference(strip(left, right))
 median = unary_union([A.shape(LineString([(a, -1.32), (b, -1.32)]).buffer(.74, quad_segs=5))
                       for a, b in [(16, 70.7), (76.1, 134), (140.6, 152), (164.6, 180)]]).intersection(outline)
@@ -158,6 +159,11 @@ ends = [C.end(-26, -8.5, 1, 0, 26), C.end(-20,-34,0,1,6.1), C.end(-12,17,0,-1,14
         B.end(16,22,0,-1,10.1), B.end(157,21,0,-1,9.1),
         A.end(-24.5,-23,0,1,9.6), A.end(3,22,0,-1,6.1),
         A.end(82, -22, 0, 1, 7.1), A.end(161, -22, 0, 1, 6.1),
-        A.end(366,5.5,-1,0,16)]
+        A.end(366, -5.57, -1, 0, 4.93)]
+# Keep the clearance local to the Via Imperi approach beyond t=-0.64.
+beside = [A.poly([(365.9,-.64), (367.5,-.64), (367.5,22), (354.65,17.06),
+                  (354.65,16.52), (365.9,20.85)])]
+clear = cleared(unary_union([outline, *beside]), ends)
 plan.write('public/city/ground/catalunya.json', A, ends, sunk=TOP, dips=dips, fine=.8,
+           beside=beside, clear=[rings(p) for p in polygons(clear)],
            note='Extensions from 10 cm ICGC orthophotos. Kerbs under trees and cars, heights, pavement type, bus and lane paint spacing estimated. Garage ramps flat; hedge shown as ground cover. Speed symbols and hidden paint omitted.')

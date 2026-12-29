@@ -145,6 +145,10 @@ The fine grid continues along the lower lane from x 170 to 205. Its estimated gr
 `scripts/ground/rambla_vella_ground.py` writes `public/city/ground/rambla_vella.json`, on four axes (`VELLA`, `VELLA_MID`, `VELLA_LOW`, `VELLA_END`); it joins `font.json` in Sant Fructuós and Portalet. Dark pressed tiles, a pale band
 that steps back round every tree, kerbs of limestone, elms. Guessed: kerbs behind parked cars and containers, Sant Agustí and Comte de Rius beyond 12 m, tree heights.
 
+## Via de l'Imperi Romà
+
+Run `scripts/ground/via_imperi_ground.py` after `rambla_vella_ground.py` and `catalunya_ground.py`. Both neighbours retain their outlines and fade only outside the shared approaches. Asphalt and paint meet their respective 13 and 14 cm drops. Run 1687 supplied the crossings and parking layout. Shaded kerbs, the fountain return, paint offsets, lamp spacing and cypress positions and sizes are estimates. The pebble motifs and school pavement bands are simplified.
+
 ## The four streets between the two Ramblas
 `scripts/ground/side_streets_ground.py` writes `public/city/ground/side_streets.json`: Sant Francesc, Assalt, Comte de Rius and Girona (axes `FRANCESC_S`, `ASSALT`, `RIUS_S`, `GIRONA_S`), without an end where they meet
 `rambla.json`, `rambla_east.json` and `rambla_vella.json`; a `vale` of 1 cm takes up the different `sunk` of the last. Run the three first. Guessed: kerbs behind parked cars, the spacing of the posts in Girona, and

@@ -76,6 +76,11 @@ group have dice of their own; never tie them to the skin. A new trait gets a new
 What the player did to somebody is in the saved game, `state.recall(id)`: `{ id, struck: 1 }`, the latest 200. Nothing uses temper, money, items or that memory yet.
 See them all in `playground/cards.html`; check with `node scripts/checks/cards_check.mjs`.
 
+**How the traffic drives** (`src/street/traffic.js`): cars keep to the lanes, change lanes (`change`), get round what stands in theirs (`round`) and enter a junction only when they can leave it (`enter`). Each driver has a `temper` from 0 to 1: speed, distance, amber, patience. `scare(x, z)` makes those near a place flee; nothing in the game calls it yet.
+A car whose `chase` has a siren (`wails`) passes red lights and takes junctions before it is there. The others go to the right (`pull`); where there is no room they drive on, past a red light too (`hear`). When it still stands, it leaves the lane (`freely`, with `src/street/roam.js`): over the pavement or against the traffic, and back when the lane is free. `chase.hunt` is somebody who flees: from then on no lane and no direction binds it.
+Cars foresee the way of the player's car three seconds ahead (`foresee`); who would be struck brakes, hurries on or goes aside, whichever avoids it (`dodge`), once he has seen him and had time to react. He flashes his headlights and sounds his horn (`warn`, `src/audio/horn.js`), also when the player stands in his way. `traffic.warns(car, kind, how)` is called once for each: voices of drivers belong there.
+All of these numbers are guessed. `node scripts/checks/traffic_check.mjs` checks the flow in a minute, `playground/traffic.html` shows it.
+
 **People who are run over** fall by the physics (`Falls` in `src/street/ragdoll.js`), lie, and get up; six at once at most, all others by the simple fall of `lie` in `crowd.js`, also before the physics are loaded. For the car a person is one dent and harms neither engine nor wheels (`SOFT` in `driving.js`). From 4.5 m/s on people need a moment to see the player's car before they jump aside: `STARTLED` in `crowd.js`, guessed.
 
 **How cars feel** is `FEEL` in `src/street/driving.js`; `playground/driving.html` changes it while one drives.

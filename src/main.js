@@ -40,7 +40,7 @@ import { failed, loaded, loading } from './ui/progress.js';
 import { ALL, Sight } from './engine/sight.js';
 import { zoneOf } from './engine/zone.js';
 import { Shade } from './engine/shade.js';
-import { compileAhead } from './engine/shaders.js';
+import { askFor, canWait, compileAhead } from './engine/shaders.js';
 import { phone, shed } from './engine/lean.js';
 import { fetchModel } from './engine/packed_model.js';
 import { loadCars } from './street/cars.js';
@@ -161,6 +161,7 @@ levelSteps(ground, surveys, things, city);
 const laid = zone ? surveys.filter((d) => { const rim = d.outline.flatMap((p) => p[0]), [xs, zs] = [0, 1].map((i) => rim.map((p) => p[i])); return zone.meets(Math.min(...xs), Math.max(...xs), Math.min(...zs), Math.max(...zs)); }) : surveys;
 const nearRamp = !zone || zone.meets(-500, -476, 133, 154);
 const paving = await makePaving(laid, ground, [...(porchFloors(photos?.relief?.fronts, city, ground) ?? []), ...palmeresPlan.site.cuts, ...(nearRamp ? [marketCut] : [])]);
+if (canWait(renderer)) askFor(renderer, scene, camera, paving.userData.materials);
 // Two tree detections fall on the west steps of Sant Pere.
 city.trees = paving.userData.plant(city.trees).filter(([x, z]) =>
   (!zone || zone.holds(x, z)) && !(x === -1195.5 && (z === 772.5 || z === 777.5)));
@@ -245,6 +246,7 @@ if (ramp) scene.add(ramp);
 for (const p of paving.userData.walls) p.slice(1).forEach((q, i) => blocks.add(p[i], q, ground.at(...q) + 0.5));
 for (const [x, z] of paving.userData.cubes) for (const e of [0.2, -0.2]) blocks.add([x - 0.2, z - e], [x + 0.2, z + e], ground.at(x, z) + 0.6);
 await Promise.all([trees.userData.grown, buildings.userData.stand, paving.userData.ready]);
+relief?.fronts.fades.prepare(renderer, scene, camera, relief.worn);
 compileAhead(renderer, scene, camera, scene);
 
 const station = await within(zone, [-286, 36, 456, 718], async () => makeStation(railwayPlan, timetable, ground, blocks, await materials(), balco.getObjectByName('shore')));
@@ -274,6 +276,7 @@ const groundContacts = mapOnly ? null : contacts(scene, cars, traffic, crowd);
 // Nothing but the bike and the camera moves: all places are worked out once.
 scene.updateMatrixWorld(true);
 performance.mark('ride:visibility');
+compileAhead(renderer, scene, camera, scene);   // people, cars and the station have come since
 scene.matrixWorldAutoUpdate = false;
 const sight = new Sight();
 sight.wall(city, ground, relief, new Set([...skip, ...city.buildings.filter((b) => buildings.userData.porches.through(b.id)).map((b) => b.id)]));
@@ -389,7 +392,7 @@ if (relief?.cube) trains?.mirror(relief.cube.texture);
 performance.mark('ride:warm');
 if (!(import.meta.env.VITE_RIDE_CHECK === '1' && new URLSearchParams(location.search).has('cold'))) {
   cathedral.userData.warm(renderer);
-  relief?.fronts.fades.warm(renderer, scene, relief.group);
+  relief?.fronts.fades.prepare(renderer, scene, camera, relief.worn);
 }
 if (phone) {
   for (const t of [orto, roofPhoto, mask, farPhoto, yards]) renderer.initTexture(t);

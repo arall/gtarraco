@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import './play.css';
+import { dress as equip, rack, initial } from './wardrobe.js';
 import { language, onLanguage, t } from '../ui/i18n.js';
 import { Living } from './cast.js';
 import { CLERK, room } from './rooms.js';
@@ -203,26 +204,27 @@ async function begin({ renderer, scene, city, ground, blocks, me, keys, clock, s
   const sold = (p) => Object.keys(items).filter((i) => items[i].at?.includes(p.kind));
   const row = (name, more, ...buttons) => h('div', { className: 'row' }, h('div', {}, h('strong', {}, name), h('small', {}, more)), ...buttons);
 
-  // Linear multipliers for the blue suit and shoes in player.glb.
-  const outfits = { blue: [0, [1, 1, 1], 0xffffff], black: [0, [0.3, 0.14, 0.09], 0x555555], red: [30, [8, 0.22, 0.14], 0xb87958], green: [25, [0.5, 1.7, 0.3], 0x835639] };
-  const clothes = (walker?.meshes ?? []).filter((m) => ['cloth', 'shoes'].includes(m.name)).map((m) => [m, m.material.color.clone()]);
-  function dress() {
-    const [, suit, shoes] = outfits[state.wearing] ?? outfits.blue;
-    for (const [m, base] of clothes) m.material.color.copy(base).multiply(m.name === 'cloth' ? new THREE.Color(...suit) : new THREE.Color(shoes));
-  }
+  const dress = () => { state.wearing = { ...initial, ...state.wearing }; equip(walker, state.wearing); };
   dress();
   function wardrobe(page, again, shop) {
     if (me.mode !== 'foot') return;
     page.append(h('h3', {}, t('wardrobe')));
-    for (const [name, [price]] of Object.entries(outfits)) {
-      const owned = state.outfits.includes(name), wearing = state.wearing === name;
-      if (!owned && !shop) continue;
+    for (const [slot, items] of Object.entries(rack)) {
+      const owns = (name) => !items[name].price || state.outfits.includes(name);
+      const select = h('select', { className: 'garment' }); select.dataset.slot = slot; select.setAttribute('aria-label', t(`slot_${slot}`));
+      for (const [name, { price }] of Object.entries(items)) if (shop || owns(name)) select.add(new Option(t(`item_${name}`) + (owns(name) ? '' : ` · ${euro(price)}`), name));
+      select.value = state.wearing[slot];
       const b = h('button', { onclick: () => {
-        if (!owned) { if (!state.pay(price)) return; state.outfits.push(name); }
-        state.wearing = name; dress(); police.changeClothes(); state.save(); purse(); again();
-      } }, t(wearing ? 'wearingOutfit' : owned ? 'wearOutfit' : 'buyOutfit'));
-      b.dataset.outfit = name; b.disabled = wearing || (!owned && Math.max(state.cash, state.bank) < price);
-      page.append(row(t(`paint_${name}`), owned ? '' : euro(price), b));
+        const name = select.value;
+        if (!owns(name)) { if (!state.pay(items[name].price)) return; state.outfits.push(name); }
+        state.wearing[slot] = name; dress(); if (slot !== 'shoes') police.changeClothes(); state.save(); purse(); again();
+      } });
+      select.onchange = () => {
+        const name = select.value, wearing = state.wearing[slot] === name;
+        b.dataset.outfit = name; b.textContent = t(wearing ? 'wearingOutfit' : owns(name) ? 'wearOutfit' : 'buyOutfit');
+        b.disabled = wearing || (!owns(name) && Math.max(state.cash, state.bank) < items[name].price);
+      };
+      select.onchange(); page.append(row(t(`slot_${slot}`), '', select, b));
     }
   }
   /** A counter without a room of its own yet: a window with what is sold. */

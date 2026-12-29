@@ -17,21 +17,25 @@ try {
     await page.evaluate((kind) => game.put(...[...game.play.places.values()].find((p) => p.kind === kind).door, 0), kind);
     await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
     await page.waitForFunction((kind) => game.me.mode === 'foot' && document.querySelector('#use').textContent.includes([...game.play.places.values()].find((p) => p.kind === kind).name) && game.play.use(), {}, kind);
-    await page.waitForSelector('#pause[open] [data-outfit=blue]');
+    await page.waitForSelector('#pause[open] [data-slot=top]');
     await page.screenshot({ path: `${out}/${kind}.png` });
   };
   await visit('corner_shop');
-  await page.click('[data-outfit=red]');
-  assert.deepEqual(await page.evaluate(() => { const s = JSON.parse(localStorage.getItem('gtarraco.play')); return [s.wearing, s.bank, s.outfits.includes('red')]; }), ['red', 120, true]);
+  await page.select('[data-slot=top]', 'red'); await page.click('[data-outfit=red]');
+  assert.deepEqual(await page.evaluate(() => { const s = JSON.parse(localStorage.getItem('gtarraco.play')); return [s.wearing.top, s.bank, s.outfits.includes('red')]; }), ['red', 120, true]);
+  for (const [slot, item] of Object.entries({ hat: 'cap', eyes: 'shades', low: 'bermuda', shoes: 'sport' })) {
+    await page.select(`[data-slot=${slot}]`, item); await page.click(`[data-outfit=${item}]`);
+  }
   await page.evaluate(() => { document.querySelector('#pause').close(); game.play.police.clear(); });
   await visit('home');
   assert.ok(await page.$('#pause [data-do=night]'));
   assert.deepEqual(await page.evaluate(() => {
     const p = game.play.police; p.known = { person: true, look: 'bike' }; p.seen = true;
-    document.querySelector('[data-outfit=black]').click(); const seen = p.known.person; p.seen = false;
-    document.querySelector('[data-outfit=red]').click(); const vehicle = p.known.look;
-    p.known = { person: true, look: null }; document.querySelector('[data-outfit=blue]').click();
+    const wear = (name) => { const s = document.querySelector('[data-slot=top]'); s.value = name; s.onchange(); document.querySelector(`[data-outfit=${name}]`).click(); };
+    wear('black'); const seen = p.known.person; p.seen = false;
+    wear('red'); const vehicle = p.known.look;
+    p.known = { person: true, look: null }; wear('blue');
     return [seen, vehicle, p.known.person, p.matches(1), game.play.state.bank];
-  }), [true, 'bike', false, false, 120]);
+  }), [true, 'bike', false, false, 70]);
   console.log('ok wardrobe');
 } finally { await browser.close(); }

@@ -20,7 +20,7 @@ export function lastPlace() {
 export class State {
   constructor() { const kept = anew() ? null : read(KEY); this.begun = !!kept; this.set(kept); }
 
-  set(kept) { for (const k of Object.keys(FRESH)) this[k] = structuredClone(kept?.[k] ?? FRESH[k]); this.tired = false; this.unhurt = REST; }
+  set(kept) { for (const k of Object.keys(FRESH)) this[k] = structuredClone(kept?.[k] ?? FRESH[k]); if (typeof this.wearing === 'string') this.wearing = { top: this.wearing }; this.tired = false; this.unhurt = REST; }
   get kept() { return Object.fromEntries(Object.keys(FRESH).map((k) => [k, this[k]])); }
   save() { return write(KEY, this.kept); }
 

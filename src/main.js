@@ -53,7 +53,7 @@ import { BRIDGE } from './landmarks/seafront.js';
 import { contacts } from './street/contact.js';
 import { Signals, loadSignals } from './street/signals.js';
 import { loadPeople } from './street/walker.js';
-import { human } from './street/human.js';
+import { makePlayer } from './play/wardrobe.js';
 import { folkStats, loadFolk, throng } from './street/folk.js';
 import { setupCamera } from './player/camera.js';
 import { setupControls } from './player/controls.js';
@@ -262,7 +262,7 @@ const signals = new Signals(lights, ground, blocks);
 scene.add(signals.group);
 furniture.userData.hang();
 if (crowd) crowd.seats = [...furniture.userData.seats, ...station.userData.seats];
-const walker = mapOnly ? null : await human('player', { rhythm: 0.5 }, false);
+const walker = mapOnly ? null : makePlayer();
 // All that moves: its shadows are drawn every frame. `mine` is what the player moves.
 bike.group.visible = false;
 const actors = new THREE.Group(), mine = new THREE.Group();
@@ -332,6 +332,7 @@ function frame(dt) {
   if (fly.on) soar(dt); else if (!my.waiting && my.intro >= 1) ({ bike: ride, foot: walk, car: drive })[me.mode](dt);
   if (my.driving && me.mode !== 'car') my.driving.rest(dt);
   pose(dt);
+  walker?.group.updateMatrixWorld(true);
   my.knocks?.update(dt, me.mode === 'car' && !fly.on ? my.car : null, my.driving, camera);
   const player = { x: me.x, z: me.z, y: me.y, yaw: me.yaw, v: fly.on ? 0 : me.v, ...{ bike: { long: 0.9, wide: 0.35 }, foot: { long: 0.25, wide: 0.3 }, car: { long: (my.car?.kind.L ?? 4) / 2, wide: (my.car?.kind.W ?? 2) / 2, strikes: !fly.on } }[me.mode] };
   play.before(dt, player, camera, fly.on);

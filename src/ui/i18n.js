@@ -5,6 +5,10 @@ export const NAMES = { ca: 'Català', es: 'Español', en: 'English' };
 
 const TEXTS = {
   ca: {
+    slot_hat: 'Cap', slot_eyes: 'Ulleres', slot_top: 'Part de dalt', slot_low: 'Pantalons', slot_shoes: 'Calçat',
+    item_bare: 'Sense barret', item_cap: 'Gorra', item_fedora: 'Barret', item_flat: 'Gorra plana', item_none: 'Sense ulleres', item_shades: 'De sol', item_glasses: 'Graduades',
+    item_blue: 'Samarreta blava', item_black: 'Samarreta negra', item_red: 'Samarreta vermella', item_green: 'Samarreta verda', item_polo: 'Polo', item_long: 'Màniga llarga', item_knit: 'Jersei', item_jacket: 'Americana', item_stripes: 'Samarreta de ratlles',
+    item_denim: 'Texans', item_dark: 'Texans foscos', item_wool: 'De llana', item_suit: 'De vestir', item_bermuda: 'Bermudes', item_shorts: 'Curts', item_cutoffs: 'Texans curts', item_trainers: 'Vambes blanques', item_leather: 'Sabates de pell', item_sport: 'Esportives',
     wardrobe: 'Roba', wearOutfit: 'Posa-t’ho', wearingOutfit: 'Ho portes posat', buyOutfit: 'Compra i posa-t’ho',
     tools: 'Eines per treballar en la ciutat',
     peek: 'Mostra-ho tot', touchPeek: 'L\'ull mostra la salut, els diners i la missió',
@@ -44,6 +48,10 @@ const TEXTS = {
     kind_ground: 'Terreny', kind_houses: 'Cases', kind_fronts: 'Façanes', kind_landmarks: 'Monuments', kind_trees: 'Arbres', kind_furniture: 'Mobiliari', kind_people: 'Vianants', kind_cars: 'Cotxes', kind_rail: 'Tren i estació', kind_player: 'Jugador',
   },
   es: {
+    slot_hat: 'Cabeza', slot_eyes: 'Gafas', slot_top: 'Parte de arriba', slot_low: 'Pantalones', slot_shoes: 'Calzado',
+    item_bare: 'Sin sombrero', item_cap: 'Gorra', item_fedora: 'Sombrero', item_flat: 'Boina', item_none: 'Sin gafas', item_shades: 'De sol', item_glasses: 'Graduadas',
+    item_blue: 'Camiseta azul', item_black: 'Camiseta negra', item_red: 'Camiseta roja', item_green: 'Camiseta verde', item_polo: 'Polo', item_long: 'Manga larga', item_knit: 'Jersey', item_jacket: 'Americana', item_stripes: 'Camiseta de rayas',
+    item_denim: 'Vaqueros', item_dark: 'Vaqueros oscuros', item_wool: 'De lana', item_suit: 'De vestir', item_bermuda: 'Bermudas', item_shorts: 'Cortos', item_cutoffs: 'Vaqueros cortos', item_trainers: 'Zapatillas blancas', item_leather: 'Zapatos de piel', item_sport: 'Deportivas',
     wardrobe: 'Ropa', wearOutfit: 'Ponértelo', wearingOutfit: 'Lo llevas puesto', buyOutfit: 'Comprar y ponértelo',
     tools: 'Herramientas para trabajar en la ciudad',
     peek: 'Mostrar todo', touchPeek: 'El ojo muestra la salud, el dinero y la misión',
@@ -83,6 +91,10 @@ const TEXTS = {
     kind_ground: 'Terreno', kind_houses: 'Casas', kind_fronts: 'Fachadas', kind_landmarks: 'Monumentos', kind_trees: 'Árboles', kind_furniture: 'Mobiliario', kind_people: 'Peatones', kind_cars: 'Coches', kind_rail: 'Tren y estación', kind_player: 'Jugador',
   },
   en: {
+    slot_hat: 'Headwear', slot_eyes: 'Eyewear', slot_top: 'Top', slot_low: 'Trousers', slot_shoes: 'Footwear',
+    item_bare: 'Bareheaded', item_cap: 'Cap', item_fedora: 'Fedora', item_flat: 'Flat cap', item_none: 'No glasses', item_shades: 'Sunglasses', item_glasses: 'Glasses',
+    item_blue: 'Blue T-shirt', item_black: 'Black T-shirt', item_red: 'Red T-shirt', item_green: 'Green T-shirt', item_polo: 'Polo', item_long: 'Long sleeves', item_knit: 'Sweater', item_jacket: 'Blazer', item_stripes: 'Striped T-shirt',
+    item_denim: 'Jeans', item_dark: 'Dark jeans', item_wool: 'Wool trousers', item_suit: 'Suit trousers', item_bermuda: 'Bermuda shorts', item_shorts: 'Shorts', item_cutoffs: 'Cutoffs', item_trainers: 'White trainers', item_leather: 'Leather shoes', item_sport: 'Running shoes',
     wardrobe: 'Clothes', wearOutfit: 'Wear', wearingOutfit: 'Wearing', buyOutfit: 'Buy and wear',
     tools: 'Tools for working on the town',
     peek: 'Show everything', touchPeek: 'The eye shows health, money and the mission',
@@ -128,6 +140,7 @@ try { const kept = localStorage.getItem(KEY); if (Object.hasOwn(TEXTS, kept)) ch
 const listeners = [], box = document.querySelector('#language');
 
 export const language = () => chosen;
+export const labelIn = (lang, key) => TEXTS[lang][key];
 export const t = (key, values = {}) => TEXTS[chosen][key].replace(/\{(\w+)\}/g, (_, name) => values[name]);
 export const onLanguage = (f) => { listeners.push(f); };
 

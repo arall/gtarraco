@@ -19,6 +19,16 @@ export function createTraffic(ctx, output, noise, blows) {
     return { engine, motor, tyres, level, pipe, hum, wall, pan, car: null, free: 0 };
   });
   let last = null;
+  function air(v, opening) {
+    const source = ctx.createBufferSource(), envelope = silent(), filter = node('bandpass', opening ? 2100 : 1250, .7);
+    const now = ctx.currentTime;
+    source.buffer = noise;
+    source.connect(filter).connect(envelope).connect(v.level);
+    envelope.gain.setValueAtTime(0, now);
+    envelope.gain.linearRampToValueAtTime(.38, now + .04);
+    envelope.gain.exponentialRampToValueAtTime(.001, now + .76);
+    source.start(now, opening ? 0 : 1, .8);
+  }
 
   function leave(v) { v.car = null; v.free = ctx.currentTime + 0.4; set(v.level.gain, 0, 0.1); }
 
@@ -33,7 +43,7 @@ export function createTraffic(ctx, output, noise, blows) {
     for (const c of near) {
       if (voices.some((v) => v.car === c)) continue;
       const v = voices.find((o) => !o.car && o.free <= now); if (!v) continue;
-      Object.assign(v, { car: c, x: c.x, z: c.z, d: far(c), was: c.v, push: 0, gear: 0, own: own(c), look: 0, open: 1 });
+      Object.assign(v, { car: c, x: c.x, z: c.z, d: far(c), was: c.v, push: 0, gear: 0, own: own(c), look: 0, open: 1, doors: c.bus?.wait > .85 });
     }
     for (const v of voices) {
       const c = v.car; if (!c) continue;
@@ -43,7 +53,15 @@ export function createTraffic(ctx, output, noise, blows) {
       // up a gear at once, down only when well below it
       while (c.v > GEARS[v.gear][0]) v.gear++; while (v.gear && c.v < GEARS[v.gear - 1][0] * 0.8) v.gear--;
       const rpm = Math.max(820 + 90 * v.own, c.v * GEARS[v.gear][1] * (0.93 + 0.14 * v.own)), closing = dt > 0 ? Math.max(-40, Math.min(40, (v.d - d) / dt)) : 0, bent = 343 / (343 - closing), fast = Math.min(1, c.v / 14);
-      set(v.engine.playbackRate, rpm / REF * bent * (0.92 + 0.16 * v.own)); set(v.pipe.frequency, 210 + 90 * v.own + 260 * v.push + 120 * fast); set(v.motor.gain, 0.14 + 0.08 * v.push);
+      if (c.bus) {
+        const doors = c.bus.wait > .85;
+        if (doors !== v.doors) air(v, doors);
+        v.doors = doors;
+        set(v.engine.playbackRate, (620 + 300*v.push + 65*c.v) / REF * bent, .16);
+        set(v.pipe.frequency, 190 + 180*v.push); set(v.motor.gain, .24 + .16*v.push);
+      } else {
+        set(v.engine.playbackRate, rpm / REF * bent * (0.92 + 0.16 * v.own)); set(v.pipe.frequency, 210 + 90 * v.own + 260 * v.push + 120 * fast); set(v.motor.gain, 0.14 + 0.08 * v.push);
+      }
       set(v.hum.frequency, (480 + 520 * fast) * bent); set(v.tyres.gain, 0.3 * fast ** 1.4);
       set(v.wall.frequency, (v.open ? 7000 : 750) / (1 + d / 60), 0.2); set(v.level.gain, (v.open ? 1 : 0.5) * Math.max(0, 1 - d / HEARD) / (1 + (d / 7) ** 1.5), 0.1);
       set(v.pan.pan, 0.85 * (dx * ear.rightX + dz * ear.rightZ) / Math.hypot(d, 4));

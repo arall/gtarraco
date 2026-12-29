@@ -30,8 +30,8 @@ try {
   const known = (k, stars = 1.1) => run((q, p) => { const { police } = game.play, { me } = game; police.clear(); police.sees = () => false; police.points = p; police.last = { x: me.x, z: me.z }; police.known = q; police.eyed = true; police.changed(); }, k, stars);
   await known({ look: 'seat_ibiza ffffff', person: false }); await eyes(40); await wait(1); s = await now(); check('on foot, and they look for a car: not known from afar', !s.seen, JSON.stringify(s.icons)); check('the sign of the car is grey', s.icons.length === 1 && s.icons[0].endsWith('|off')); await shot('3_other');
   await blind(); await known({ look: 'seat_ibiza ffffff', person: false }); await eyes(5); await wait(1); check('nor from near by: nobody told them of him', !(await now()).seen);
-  const other = { look: 'seat_ibiza ffffff', person: true }; await run(() => { game.me.mode = 'car'; }); const from = (d) => run(([k, d]) => { const { police } = game.play; police.known = k; return police.matches(d); }, [other, d]);
-  check('described, in another car: known from near by only', await from(8) && !(await from(30))); await run(() => { game.me.mode = 'foot'; });
+  const other = { look: 'seat_ibiza ffffff', person: true }; const from = (d) => run(([k, d]) => { const { police } = game.play; const { me } = game, was = me.mode; police.known = k; me.mode = 'car'; const knows = police.matches(d); me.mode = was; return knows; }, [other, d]);   // within one picture: there is no car
+  check('described, in another car: known from near by only', await from(8) && !(await from(30)));
   await blind(); await known({ look: null, person: true }); await eyes(40); check('who is described is known from afar', await until('game.play.police.seen', 5)); await wait(0.4); await shot('4_seen');
 
   // ---- forgotten, but the place stays hot

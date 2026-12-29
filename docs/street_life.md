@@ -121,7 +121,8 @@ CC0 recordings, cut by `scripts/street/sounds.py`, 200 kB, fetched with the phys
 - Trains: nobody gets on or off, one cannot ride along. The lifts of the station do not go. Intercity trains of long distance are missing: which of them still call here was not clear.
 - The road over the line at (914, 44) has no bridge: it dives into the cutting. Most of the port lies outside the map; its trains only turn round on the dead end by the yacht harbour.
 - Ten of 31 cars have a face of their own; the other 21 share that of their kind of body.
-- No vans, motorcycles, taxis or buses yet, though `fleet.json` has their numbers. Parking is known for 37 sides of streets only.
+- No vans, motorcycles or taxis yet, though `fleet.json` has their numbers. Parking is known for 37 sides of streets only.
+- `src/street/emt.js`: one experimental line 21 bus from Estació. Lane numbers and stop distances are hand fitted; run `node scripts/checks/emt_check.mjs` after rebuilding lanes. The cemetery spur is missing, stops are in lane and dwell times are estimates. No boarding or timetable yet. Try `playground/buses.html` and `playground/emt.html`.
 - Traffic lights: some 31 posts stand on the road as it is drawn outside the surveyed streets; the posts are measured, the kerbs there are not. No light has a phase of its own for turning.
 - Driving: no glass flies, no wheel or bumper comes off, a car cannot be mended (one left some 170 m behind is whole again). A driver knocked out of the traffic does not get out. The arms of large traffic lights stop nobody. Grip, springs, gears and the height of the centre of gravity are guessed, the same rule for every model; the power of hybrids (both motors) is from memory.
 - Cars do not change lanes or overtake, and moving ones cannot be taken. Now and then two brush each other in a turn. The driven car knocks people down from 16 km/h; they lie a while and get up. The other cars push them aside.

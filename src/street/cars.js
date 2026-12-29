@@ -51,7 +51,7 @@ export class Cars {
 
   /** Sets a car on the ground under its four wheels. */
   stand(c) {
-    const s = Math.sin(c.yaw), k = Math.cos(c.yaw), at = (x, z) => this.ground.top(c.x + x * k + z * s, c.z - x * s + z * k), b = 1.27, w = 0.75;
+    const s = Math.sin(c.yaw), k = Math.cos(c.yaw), at = (x, z) => this.ground.top(c.x + x * k + z * s, c.z - x * s + z * k), b = c.bus ? 3 : 1.27, w = c.bus ? 1.1 : 0.75;
     const fl = at(-w, -b), fr = at(w, -b), rl = at(-w, b), rr = at(w, b);
     c.y = (fl + fr + rl + rr) / 4; c.pitch = Math.atan((fl + fr - rl - rr) / 4 / b); c.roll = Math.atan((fr + rr - fl - rl) / 4 / w);
     return c;

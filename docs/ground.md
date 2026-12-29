@@ -181,6 +181,9 @@ the church lies up to 3 m over Rebolledo: as at Ferrers its cells have heights o
 `prim_plot.bin` does the same south of Carrer dels Caputxins, where the plot of the Roman theatre lies 4 to 11 m under the street: the leap is inside the wall between them.
 What was guessed is told at the heads of both. Not built: the remains of the theatre.
 
+## Mallorca south
+Run `scripts/ground/mallorca_sud_ground.py` after `mallorca_ground.py`. The south pavement falls short along 7.85 m of `c2831103CF5523B_4` in `local/city.json`. Continue Mallorca’s estimated panot and level to the wall with the usual 0.7 m allowance under the house.
+
 ## Gasòmetre
 Run `scripts/ground/gasometre_ground.py` after Prim, Soler, Prim Sud and Unió. At the west end of `c3130107CF5533A` (−371.64, 307.10), `SHOP_CORNER` carries the flower tiles up to the two adjoining walls. The former footprint `253328393_47` left a wedge of exposed terrain here. The overlap under the walls is estimated.
 

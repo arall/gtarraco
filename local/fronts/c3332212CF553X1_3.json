@@ -10,7 +10,7 @@
    {"type":"string","x0":0,"x1":5.31,"h0":14.47,"h1":14.55,"out":0.04,"skin":{"m":"concrete","t":[220,214,201]}}
   ],
   "windows":[
-   {"x0":2.12,"x1":3.49,"h0":3.16,"h1":6,"frame":{"skin":{"m":"metal_painted","t":[77,73,66]},"leaves":2},"blind":{"type":"roller","down":1,"skin":{"m":"slats_roller","t":[177,161,146]}}},
+   {"x0":2.12,"x1":3.49,"h0":3.16,"h1":6,"frame":{"skin":{"m":"metal_painted","t":[77,73,66]},"leaves":2},"blind":{"type":"roller","down":1,"skin":{"m":"slats_roller","t":[236,222,189]}}},
    {"x0":2.25,"x1":3.39,"h0":6.71,"h1":9.39,"frame":{"skin":{"m":"metal_painted","t":[71,68,64]},"leaves":2},"blind":{"type":"roller","down":0.29,"skin":{"m":"slats_roller","t":[194,188,177]}}},
    {"x0":2.24,"x1":3.39,"h0":10.01,"h1":12.68,"frame":{"skin":{"m":"metal_painted","t":[226,226,219]},"leaves":2},"blind":{"type":"roller","down":1,"skin":{"m":"slats_roller","t":[238,238,234]}}}
   ],
@@ -19,7 +19,7 @@
    {"x0":1.8,"x1":3.87,"h":6.71,"hs":[6.71,10.01],"out":0.47,"shape":"rounded","slab":{"thick":0.21,"style":"moulded","skin":{"m":"concrete","t":[214,206,191]}},"rail":{"type":"iron","style":"plain","foot":"scrolls","foot_h":0.24,"head":"rings","head_h":0.08,"h":1,"skin":{"m":"metal_painted","t":[47,46,45]}}}
   ],
   "ground":[{"kind":"porch","x0":0.63,"x1":4.45,"h0":0.04,"h1":2.42,"thick":0.19,"deep":0.57,"wall":{"m":"marble","t":[220,211,201]},"back":{"ground":[
-   {"kind":"door","x0":0.67,"x1":1.89,"h0":0.04,"h1":2.41,"style":"dark glass horizontal bars","leaves":1,"fanlight":0.48,"skin":{"m":"metal_painted","t":[122,131,143]}},
+   {"kind":"glazing","x0":0.67,"x1":1.89,"h0":0.04,"h1":2.41,"grid":{"cols":1,"rows":5},"door":{"x0":0.72,"x1":1.84,"h1":1.86},"bar":0.09,"skin":{"m":"metal_brushed","t":[191,195,198]}},
    {"kind":"glazing","x0":2.02,"x1":4.44,"h0":0.04,"h1":2.41,"grid":{"cols":1,"rows":1},"door":{"x0":3.46,"x1":4.44,"h1":1.99},"skin":{"m":"metal_painted","t":[36,36,40]},"inside":"hairdresser"}
   ]},"right":{"extras":[{"type":"plaque","x0":0.1,"x1":0.45,"h0":0.95,"h1":1.52,"skin":{"m":"metal_brushed","t":[91,83,80]}}]}}],
   "extras":[

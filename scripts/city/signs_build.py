@@ -25,6 +25,7 @@ SIZE = {'p_load': (.62, .86), 'p_motos_online': (.62, .86), 'p_permit': (.62, .8
         'twoway': (.7, .62), 'warnwalk': (.7, .62), 'warnhump': (.7, .62)}
 # x, z, then for each board: sheet, where it looks, its middle over the pavement
 SIGNS = [
+    (-151.53, 212.79, ('deadend', -170, 2.45)),
     # Fortuny / Cardenal Cervantes: octagon and road marking; upper disc unseen from the front.
     (-360.17, 235.88, ('stop', -121, 2.26)),
     (-288.02, 21.27, ('p_load', C, 2.88)), (-291.96, 128.26, ('residential', B, 2.5)), (-281.21, 128.52, ('noleft', B, 3.03), ('stop', B, 2.4), ('closed', D, 3.03)),

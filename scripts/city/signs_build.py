@@ -25,6 +25,10 @@ SIZE = {'p_load': (.62, .86), 'p_motos_online': (.62, .86), 'p_permit': (.62, .8
         'twoway': (.7, .62), 'warnwalk': (.7, .62), 'warnhump': (.7, .62)}
 # x, z, then for each board: sheet, where it looks, its middle over the pavement
 SIGNS = [
+    # Claret: Codelearn corner from four panoramas, Rivisa from three. Heights and bearings estimated.
+    (-580.49, -354.86, ('stop', C, 2.62)),
+    (-576.38, -354.72, ('walk', C, 3.03), ('noleft', C, 2.41)),
+    (-572.39, -341.47, ('closed', A, 2.53)),
     (-151.53, 212.79, ('deadend', -170, 2.45)),
     # Fortuny / Cardenal Cervantes: octagon and road marking; upper disc unseen from the front.
     (-360.17, 235.88, ('stop', -121, 2.26)),

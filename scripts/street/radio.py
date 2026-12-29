@@ -24,7 +24,7 @@ HOME = Path('public/radio')
 DATA = json.loads((HOME / 'lines.json').read_text())
 SPEECH = DATA['speech']
 QUIET = 'silenceremove=start_periods=1:start_threshold=-48dB:start_silence=0.04'
-ALIKE = {'juliett': 'juliet', 'beige': 'beix', 'totterreny': 'tot terreny'}   # the same word, written otherwise by the machine
+ALIKE = {'juliett': 'juliet', 'beige': 'beix', 'totterreny': 'tot terreny', 'el': 'al'}   # the same word written otherwise by the machine, or two that sound the same in central Catalan
 
 
 def bare(text):
@@ -78,10 +78,9 @@ def save(found):
 
 
 def state(want, have):
-    if '{' in want['text']:
-        return 'pieces'   # cannot be spoken in one go: docs/radio.md
-    if not have or not (HOME / have['file']).exists():
-        return 'missing'
+    pieces = '{' in want['text']   # those are recorded by radio_pieces.py
+    if not have or not all((HOME / f).exists() for f in have.get('parts', [have.get('file')]) if not f.startswith('{')):
+        return 'pieces' if pieces else 'missing'
     if (have['text'], have['voice_id'], have['direction']) != (want['text'], DATA['voices'][want['by']]['id'], DATA['tones'][want['tone']]):
         return 'changed'
     return 'redo' if have.get('redo') else 'good' if have.get('good') else 'to hear'
@@ -107,7 +106,7 @@ def speak(name, want, have):
     return name, {'file': f'audio/{name}.mp3', 'who': want['who'], 'text': want['text'], **made(want['tone'], want['by'], best[1]), 'heard': best[3], 'heard_right': best[0] == 1, 'good': False, **({'refused': sorted(past)} if past else {})}
 
 
-WORDS = {'good': 'good', 'to hear': 'recorded, to be listened to', 'redo': 'to be done again', 'changed': 'changed since it was recorded', 'missing': 'not recorded', 'pieces': 'waits for its pieces'}
+WORDS = {'good': 'good', 'to hear': 'recorded, to be listened to', 'redo': 'to be done again', 'changed': 'changed since it was recorded', 'missing': 'not recorded', 'pieces': 'not recorded, needs radio_pieces.py'}
 
 
 def report(found):
@@ -127,11 +126,11 @@ def report(found):
                 have = found['lines'].get(n)
                 s = state(w, have)
                 label = DATA['voices'][w['by']]['name']
-                cells.append((f"[{label}](../public/radio/{have['file']})" if s in ('good', 'to hear', 'redo') else label) + f': {WORDS[s]}' + (f" ({have['redo']})" if s == 'redo' else ''))
+                cells.append((f"[{label}](../public/radio/{have['file']})" if 'file' in (have or {}) and s in ('good', 'to hear', 'redo') else label) + f': {WORDS[s]}' + (f" ({have['redo']})" if s == 'redo' else ''))
             text.append(f"| `{l['id']}_{i}` | {l['when'] if not i else ''} | {l['who'] if not i else ''} | {q['text']} | {'<br>'.join(cells)} |")
     p = DATA['pieces']
     text += ['', '## Pieces', '', f"Named so far: {len(set(p['place']['streets'].values()))} streets, {len(set(p['place']['zones'].values()) | set(p['place']['near'].values()))} quarters for all others, {len(p['car']['models'])} makes of cars, {len(p['car']['bodies'])} kinds for all others, {len(p['colour'])} colours.",
-             f"Recorded as a trial: {len(found['pieces'].get('parts', {}))} pieces out of {len(found['pieces'].get('whole', {}))} whole sentences."]
+             *(f"- {DATA['voices'][by]['name']}: {', '.join(f'{len(v)} {k}' for k, v in q.items())} recorded" for by, q in found['pieces'].items())]
     Path('docs/radio_list.md').write_text('\n'.join(text) + '\n')
     for k in WORDS:
         if k in count:
@@ -151,7 +150,7 @@ def main():
         Path('local/radio').mkdir(parents=True, exist_ok=True)
         if unknown := set(rest) - {l['id'] for l in DATA['lines']}:
             sys.exit(f'no such line: {unknown}')
-        todo = [(n, w, found['lines'].get(n)) for n, w in wanted().items() if (not rest or w['line']['id'] in rest) and state(w, found['lines'].get(n)) in ('missing', 'changed', 'redo')]
+        todo = [(n, w, found['lines'].get(n)) for n, w in wanted().items() if '{' not in w['text'] and (not rest or w['line']['id'] in rest) and state(w, found['lines'].get(n)) in ('missing', 'changed', 'redo')]
         with ThreadPoolExecutor(2) as pool:   # the plan allows three requests at once
             for name, one in pool.map(lambda job: speak(*job), todo):
                 found['lines'][name] = one

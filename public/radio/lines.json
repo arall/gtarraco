@@ -90,11 +90,11 @@
    "who": "central",
    "say": [
     {
-     "text": "Atenció a totes les unitats, robatori de vehicle {place}.",
+     "text": "Atenció a totes les unitats, robatori de vehicle. {place}.",
      "tone": "calm"
     },
     {
-     "text": "Central a patrulles, s'acaben d'endur un cotxe {place}.",
+     "text": "Central a patrulles, s'acaben d'endur un cotxe. {place}.",
      "tone": "calm"
     }
    ]
@@ -107,11 +107,11 @@
    "who": "central",
    "say": [
     {
-     "text": "Atenció, atropellament amb fugida {place}. Hi ha una persona ferida.",
+     "text": "Atenció, atropellament amb fugida. {place}. Hi ha una persona ferida.",
      "tone": "calm"
     },
     {
-     "text": "Central a patrulles, han atropellat un vianant {place}. L'ambulància ja hi va.",
+     "text": "Central a patrulles, han atropellat un vianant. {place}. L'ambulància ja hi va.",
      "tone": "calm"
     }
    ]
@@ -124,11 +124,11 @@
    "who": "central",
    "say": [
     {
-     "text": "Central a patrulles, conductor perillós {place}.",
+     "text": "Central a patrulles, conductor perillós. {place}.",
      "tone": "calm"
     },
     {
-     "text": "Ens truquen per un cotxe que va donant cops {place}.",
+     "text": "Ens truquen per un cotxe que va donant cops. {place}.",
      "tone": "calm"
     }
    ]
@@ -141,7 +141,7 @@
    "who": "central",
    "say": [
     {
-     "text": "Central a patrulles, danys a la via pública {place}.",
+     "text": "Central a patrulles, danys a la via pública. {place}.",
      "tone": "calm"
     }
    ]
@@ -190,7 +190,7 @@
      "tone": "calm"
     },
     {
-     "text": "Ara el tenim {place}.",
+     "text": "El tenim localitzat. {place}.",
      "tone": "calm"
     }
    ]
@@ -203,7 +203,7 @@
    "who": "central",
    "say": [
     {
-     "text": "Condueix {car} {colour}.",
+     "text": "{car} {colour}.",
      "tone": "calm"
     }
    ]
@@ -216,7 +216,7 @@
    "who": "central",
    "say": [
     {
-     "text": "Atenció, ha canviat de vehicle. Ara condueix {car} {colour}.",
+     "text": "Atenció, ha canviat de vehicle. {car} {colour}.",
      "tone": "calm"
     }
    ]
@@ -684,23 +684,23 @@
   },
   "car": {
    "models": {
-    "seat_ibiza": "un SEAT Ibiza",
-    "seat_leon": "un SEAT León",
-    "seat_arona": "un SEAT Arona",
-    "dacia_sandero": "un Dacia Sandero",
-    "volkswagen_golf": "un Volkswagen Golf",
-    "renault_clio": "un Renault Clio",
-    "toyota_yaris_3": "un Toyota Yaris",
-    "nissan_qashqai": "un Nissan Qashqai",
-    "ford_focus": "un Ford Focus",
-    "ford_fiesta": "un Ford Fiesta"
+    "seat_ibiza": "Condueix un SEAT Ibiza",
+    "seat_leon": "Condueix un SEAT León",
+    "seat_arona": "Condueix un SEAT Arona",
+    "dacia_sandero": "Condueix un Dacia Sandero",
+    "volkswagen_golf": "Condueix un Volkswagen Golf",
+    "renault_clio": "Condueix un Renault Clio",
+    "toyota_yaris_3": "Condueix un Toyota Yaris",
+    "nissan_qashqai": "Condueix un Nissan Qashqai",
+    "ford_focus": "Condueix un Ford Focus",
+    "ford_fiesta": "Condueix un Ford Fiesta"
    },
    "bodies": {
-    "hatch": "un turisme",
-    "suv": "un tot terreny",
-    "mpv": "un monovolum"
+    "hatch": "Condueix un turisme",
+    "suv": "Condueix un tot terreny",
+    "mpv": "Condueix un monovolum"
    },
-   "else": "un vehicle"
+   "else": "Condueix un vehicle"
   },
   "colour": {
    "white": "de color blanc",

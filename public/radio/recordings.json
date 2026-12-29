@@ -1,6 +1,336 @@
 {
  "note": "Written by scripts/street/radio.py; do not edit by hand.",
  "lines": {
+  "steal_0_montserrat": {
+   "parts": [
+    "pieces/montserrat_steal_0_0.flac",
+    "{place}"
+   ],
+   "rest": [
+    0.2,
+    0.0
+   ],
+   "who": "central",
+   "text": "Atenció a totes les unitats, robatori de vehicle. {place}.",
+   "by": "montserrat",
+   "voice_id": "RX8mZNc4GFknROLlNmXp",
+   "model": "eleven_v4",
+   "language": "ca",
+   "settings": {
+    "stability": 0.5
+   },
+   "direction": "[matter-of-fact, quick, used to it]",
+   "seed": 7341,
+   "date": "2026-12-29",
+   "good": false
+  },
+  "steal_0_roger": {
+   "parts": [
+    "pieces/roger_steal_0_0.flac",
+    "{place}"
+   ],
+   "rest": [
+    0.214,
+    0.0
+   ],
+   "who": "central",
+   "text": "Atenció a totes les unitats, robatori de vehicle. {place}.",
+   "by": "roger",
+   "voice_id": "jJXybUn5IrBneAMGBRxv",
+   "model": "eleven_v4",
+   "language": "ca",
+   "settings": {
+    "stability": 0.5
+   },
+   "direction": "[matter-of-fact, quick, used to it]",
+   "seed": 7341,
+   "date": "2026-12-29",
+   "good": false
+  },
+  "steal_1_montserrat": {
+   "parts": [
+    "pieces/montserrat_steal_1_0.flac",
+    "{place}"
+   ],
+   "rest": [
+    0.209,
+    0.0
+   ],
+   "who": "central",
+   "text": "Central a patrulles, s'acaben d'endur un cotxe. {place}.",
+   "by": "montserrat",
+   "voice_id": "RX8mZNc4GFknROLlNmXp",
+   "model": "eleven_v4",
+   "language": "ca",
+   "settings": {
+    "stability": 0.5
+   },
+   "direction": "[matter-of-fact, quick, used to it]",
+   "seed": 7341,
+   "date": "2026-12-29",
+   "good": false
+  },
+  "steal_1_roger": {
+   "parts": [
+    "pieces/roger_steal_1_0.flac",
+    "{place}"
+   ],
+   "rest": [
+    0.267,
+    0.0
+   ],
+   "who": "central",
+   "text": "Central a patrulles, s'acaben d'endur un cotxe. {place}.",
+   "by": "roger",
+   "voice_id": "jJXybUn5IrBneAMGBRxv",
+   "model": "eleven_v4",
+   "language": "ca",
+   "settings": {
+    "stability": 0.5
+   },
+   "direction": "[matter-of-fact, quick, used to it]",
+   "seed": 7341,
+   "date": "2026-12-29",
+   "good": false
+  },
+  "person_0_montserrat": {
+   "parts": [
+    "pieces/montserrat_person_0_0.flac",
+    "{place}",
+    "pieces/montserrat_person_0_2.flac"
+   ],
+   "rest": [
+    0.237,
+    0.289,
+    0.0
+   ],
+   "who": "central",
+   "text": "Atenció, atropellament amb fugida. {place}. Hi ha una persona ferida.",
+   "by": "montserrat",
+   "voice_id": "RX8mZNc4GFknROLlNmXp",
+   "model": "eleven_v4",
+   "language": "ca",
+   "settings": {
+    "stability": 0.5
+   },
+   "direction": "[matter-of-fact, quick, used to it]",
+   "seed": 7341,
+   "date": "2026-12-29",
+   "good": false
+  },
+  "person_0_roger": {
+   "parts": [
+    "pieces/roger_person_0_0.flac",
+    "{place}",
+    "pieces/roger_person_0_2.flac"
+   ],
+   "rest": [
+    0.24,
+    0.222,
+    0.0
+   ],
+   "who": "central",
+   "text": "Atenció, atropellament amb fugida. {place}. Hi ha una persona ferida.",
+   "by": "roger",
+   "voice_id": "jJXybUn5IrBneAMGBRxv",
+   "model": "eleven_v4",
+   "language": "ca",
+   "settings": {
+    "stability": 0.5
+   },
+   "direction": "[matter-of-fact, quick, used to it]",
+   "seed": 7341,
+   "date": "2026-12-29",
+   "good": false
+  },
+  "person_1_montserrat": {
+   "parts": [
+    "pieces/montserrat_person_1_0.flac",
+    "{place}",
+    "pieces/montserrat_person_1_2.flac"
+   ],
+   "rest": [
+    0.186,
+    0.259,
+    0.0
+   ],
+   "who": "central",
+   "text": "Central a patrulles, han atropellat un vianant. {place}. L'ambulància ja hi va.",
+   "by": "montserrat",
+   "voice_id": "RX8mZNc4GFknROLlNmXp",
+   "model": "eleven_v4",
+   "language": "ca",
+   "settings": {
+    "stability": 0.5
+   },
+   "direction": "[matter-of-fact, quick, used to it]",
+   "seed": 7341,
+   "date": "2026-12-29",
+   "good": false
+  },
+  "person_1_roger": {
+   "parts": [
+    "pieces/roger_person_1_0.flac",
+    "{place}",
+    "pieces/roger_person_1_2.flac"
+   ],
+   "rest": [
+    0.245,
+    0.287,
+    0.0
+   ],
+   "who": "central",
+   "text": "Central a patrulles, han atropellat un vianant. {place}. L'ambulància ja hi va.",
+   "by": "roger",
+   "voice_id": "jJXybUn5IrBneAMGBRxv",
+   "model": "eleven_v4",
+   "language": "ca",
+   "settings": {
+    "stability": 0.5
+   },
+   "direction": "[matter-of-fact, quick, used to it]",
+   "seed": 7341,
+   "date": "2026-12-29",
+   "good": false
+  },
+  "crash_0_montserrat": {
+   "parts": [
+    "pieces/montserrat_crash_0_0.flac",
+    "{place}"
+   ],
+   "rest": [
+    0.274,
+    0.0
+   ],
+   "who": "central",
+   "text": "Central a patrulles, conductor perillós. {place}.",
+   "by": "montserrat",
+   "voice_id": "RX8mZNc4GFknROLlNmXp",
+   "model": "eleven_v4",
+   "language": "ca",
+   "settings": {
+    "stability": 0.5
+   },
+   "direction": "[matter-of-fact, quick, used to it]",
+   "seed": 7341,
+   "date": "2026-12-29",
+   "good": false
+  },
+  "crash_0_roger": {
+   "parts": [
+    "pieces/roger_crash_0_0.flac",
+    "{place}"
+   ],
+   "rest": [
+    0.298,
+    0.0
+   ],
+   "who": "central",
+   "text": "Central a patrulles, conductor perillós. {place}.",
+   "by": "roger",
+   "voice_id": "jJXybUn5IrBneAMGBRxv",
+   "model": "eleven_v4",
+   "language": "ca",
+   "settings": {
+    "stability": 0.5
+   },
+   "direction": "[matter-of-fact, quick, used to it]",
+   "seed": 7341,
+   "date": "2026-12-29",
+   "good": false
+  },
+  "crash_1_montserrat": {
+   "parts": [
+    "pieces/montserrat_crash_1_0.flac",
+    "{place}"
+   ],
+   "rest": [
+    0.176,
+    0.0
+   ],
+   "who": "central",
+   "text": "Ens truquen per un cotxe que va donant cops. {place}.",
+   "by": "montserrat",
+   "voice_id": "RX8mZNc4GFknROLlNmXp",
+   "model": "eleven_v4",
+   "language": "ca",
+   "settings": {
+    "stability": 0.5
+   },
+   "direction": "[matter-of-fact, quick, used to it]",
+   "seed": 7341,
+   "date": "2026-12-29",
+   "good": false
+  },
+  "crash_1_roger": {
+   "parts": [
+    "pieces/roger_crash_1_0.flac",
+    "{place}"
+   ],
+   "rest": [
+    0.19,
+    0.0
+   ],
+   "who": "central",
+   "text": "Ens truquen per un cotxe que va donant cops. {place}.",
+   "by": "roger",
+   "voice_id": "jJXybUn5IrBneAMGBRxv",
+   "model": "eleven_v4",
+   "language": "ca",
+   "settings": {
+    "stability": 0.5
+   },
+   "direction": "[matter-of-fact, quick, used to it]",
+   "seed": 7341,
+   "date": "2026-12-29",
+   "good": false
+  },
+  "thing_0_montserrat": {
+   "parts": [
+    "pieces/montserrat_thing_0_0.flac",
+    "{place}"
+   ],
+   "rest": [
+    0.254,
+    0.0
+   ],
+   "who": "central",
+   "text": "Central a patrulles, danys a la via pública. {place}.",
+   "by": "montserrat",
+   "voice_id": "RX8mZNc4GFknROLlNmXp",
+   "model": "eleven_v4",
+   "language": "ca",
+   "settings": {
+    "stability": 0.5
+   },
+   "direction": "[matter-of-fact, quick, used to it]",
+   "seed": 7341,
+   "date": "2026-12-29",
+   "good": false
+  },
+  "thing_0_roger": {
+   "parts": [
+    "pieces/roger_thing_0_0.flac",
+    "{place}"
+   ],
+   "rest": [
+    0.277,
+    0.0
+   ],
+   "who": "central",
+   "text": "Central a patrulles, danys a la via pública. {place}.",
+   "by": "roger",
+   "voice_id": "jJXybUn5IrBneAMGBRxv",
+   "model": "eleven_v4",
+   "language": "ca",
+   "settings": {
+    "stability": 0.5
+   },
+   "direction": "[matter-of-fact, quick, used to it]",
+   "seed": 7341,
+   "date": "2026-12-29",
+   "good": false
+  },
   "police_0_marc": {
    "file": "audio/police_0_marc.mp3",
    "who": "patrol",
@@ -17,7 +347,7 @@
    "date": "2026-12-29",
    "heard": "Central, han envestit una patrulla. Necessitem ajuda.",
    "heard_right": true,
-   "good": false
+   "good": true
   },
   "police_1_gabriel": {
    "file": "audio/police_1_gabriel.mp3",
@@ -35,7 +365,7 @@
    "date": "2026-12-29",
    "heard": "Agent ferit. Envieu una ambulància.",
    "heard_right": true,
-   "good": false
+   "good": true
   },
   "police_back_0_montserrat": {
    "file": "audio/police_back_0_montserrat.mp3",
@@ -53,7 +383,7 @@
    "date": "2026-12-29",
    "heard": "Rebut. L'ambulància surt ara. Totes les unitats, doneu suport.",
    "heard_right": true,
-   "good": false
+   "good": true
   },
   "police_back_0_roger": {
    "file": "audio/police_back_0_roger.mp3",
@@ -71,6 +401,194 @@
    "date": "2026-12-29",
    "heard": "Rebut. L'ambulància surt ara. Totes les unitats, doneu suport.",
    "heard_right": true,
+   "good": true
+  },
+  "where_0_montserrat": {
+   "parts": [
+    "pieces/montserrat_where_0_0.flac",
+    "{place}"
+   ],
+   "rest": [
+    0.173,
+    0.0
+   ],
+   "who": "central",
+   "text": "Última posició, {place}.",
+   "by": "montserrat",
+   "voice_id": "RX8mZNc4GFknROLlNmXp",
+   "model": "eleven_v4",
+   "language": "ca",
+   "settings": {
+    "stability": 0.5
+   },
+   "direction": "[matter-of-fact, quick, used to it]",
+   "seed": 7341,
+   "date": "2026-12-29",
+   "good": false
+  },
+  "where_0_roger": {
+   "parts": [
+    "pieces/roger_where_0_0.flac",
+    "{place}"
+   ],
+   "rest": [
+    0.19,
+    0.0
+   ],
+   "who": "central",
+   "text": "Última posició, {place}.",
+   "by": "roger",
+   "voice_id": "jJXybUn5IrBneAMGBRxv",
+   "model": "eleven_v4",
+   "language": "ca",
+   "settings": {
+    "stability": 0.5
+   },
+   "direction": "[matter-of-fact, quick, used to it]",
+   "seed": 7341,
+   "date": "2026-12-29",
+   "good": false
+  },
+  "where_1_montserrat": {
+   "parts": [
+    "pieces/montserrat_where_1_0.flac",
+    "{place}"
+   ],
+   "rest": [
+    0.172,
+    0
+   ],
+   "who": "central",
+   "text": "El tenim localitzat. {place}.",
+   "by": "montserrat",
+   "voice_id": "RX8mZNc4GFknROLlNmXp",
+   "model": "eleven_v4",
+   "language": "ca",
+   "settings": {
+    "stability": 0.5
+   },
+   "direction": "[matter-of-fact, quick, used to it]",
+   "seed": 7341,
+   "date": "2026-12-29",
+   "good": false
+  },
+  "where_1_roger": {
+   "parts": [
+    "pieces/roger_where_1_0.flac",
+    "{place}"
+   ],
+   "rest": [
+    0.256,
+    0
+   ],
+   "who": "central",
+   "text": "El tenim localitzat. {place}.",
+   "by": "roger",
+   "voice_id": "jJXybUn5IrBneAMGBRxv",
+   "model": "eleven_v4",
+   "language": "ca",
+   "settings": {
+    "stability": 0.5
+   },
+   "direction": "[matter-of-fact, quick, used to it]",
+   "seed": 7341,
+   "date": "2026-12-29",
+   "good": false
+  },
+  "car_0_montserrat": {
+   "parts": [
+    "{car}",
+    "{colour}"
+   ],
+   "rest": [
+    0.0,
+    0
+   ],
+   "who": "central",
+   "text": "{car} {colour}.",
+   "by": "montserrat",
+   "voice_id": "RX8mZNc4GFknROLlNmXp",
+   "model": "eleven_v4",
+   "language": "ca",
+   "settings": {
+    "stability": 0.5
+   },
+   "direction": "[matter-of-fact, quick, used to it]",
+   "seed": 7341,
+   "date": "2026-12-29",
+   "good": false
+  },
+  "car_0_roger": {
+   "parts": [
+    "{car}",
+    "{colour}"
+   ],
+   "rest": [
+    0.0,
+    0
+   ],
+   "who": "central",
+   "text": "{car} {colour}.",
+   "by": "roger",
+   "voice_id": "jJXybUn5IrBneAMGBRxv",
+   "model": "eleven_v4",
+   "language": "ca",
+   "settings": {
+    "stability": 0.5
+   },
+   "direction": "[matter-of-fact, quick, used to it]",
+   "seed": 7341,
+   "date": "2026-12-29",
+   "good": false
+  },
+  "changed_0_montserrat": {
+   "parts": [
+    "pieces/montserrat_changed_0_0.flac",
+    "{car}",
+    "{colour}"
+   ],
+   "rest": [
+    0.227,
+    0.0,
+    0
+   ],
+   "who": "central",
+   "text": "Atenció, ha canviat de vehicle. {car} {colour}.",
+   "by": "montserrat",
+   "voice_id": "RX8mZNc4GFknROLlNmXp",
+   "model": "eleven_v4",
+   "language": "ca",
+   "settings": {
+    "stability": 0.5
+   },
+   "direction": "[matter-of-fact, quick, used to it]",
+   "seed": 7341,
+   "date": "2026-12-29",
+   "good": false
+  },
+  "changed_0_roger": {
+   "parts": [
+    "pieces/roger_changed_0_0.flac",
+    "{car}",
+    "{colour}"
+   ],
+   "rest": [
+    0.222,
+    0.0,
+    0
+   ],
+   "who": "central",
+   "text": "Atenció, ha canviat de vehicle. {car} {colour}.",
+   "by": "roger",
+   "voice_id": "jJXybUn5IrBneAMGBRxv",
+   "model": "eleven_v4",
+   "language": "ca",
+   "settings": {
+    "stability": 0.5
+   },
+   "direction": "[matter-of-fact, quick, used to it]",
+   "seed": 7341,
+   "date": "2026-12-29",
    "good": false
   },
   "cruiser_0_montserrat": {
@@ -89,7 +607,7 @@
    "date": "2026-12-29",
    "heard": "Atenció, s'ha endut un cotxe patrulla. Repeteixo, va amb un cotxe nostre.",
    "heard_right": true,
-   "good": false
+   "good": true
   },
   "cruiser_0_roger": {
    "file": "audio/cruiser_0_roger.mp3",
@@ -107,7 +625,7 @@
    "date": "2026-12-29",
    "heard": "Atenció, s'ha endut un cotxe patrulla. Repeteixo, va amb un cotxe nostre.",
    "heard_right": true,
-   "good": false
+   "good": true
   },
   "foot_0_pol": {
    "file": "audio/foot_0_pol.mp3",
@@ -125,7 +643,7 @@
    "date": "2026-12-29",
    "heard": "Ha deixat el cotxe. Va a peu.",
    "heard_right": true,
-   "good": false
+   "good": true
   },
   "foot_1_marc": {
    "file": "audio/foot_1_marc.mp3",
@@ -143,7 +661,7 @@
    "date": "2026-12-29",
    "heard": "Surt corrents. El seguim a peu.",
    "heard_right": true,
-   "good": false
+   "good": true
   },
   "bike_0_gabriel": {
    "file": "audio/bike_0_gabriel.mp3",
@@ -161,7 +679,7 @@
    "date": "2026-12-29",
    "heard": "Va en bicicleta. Central. Sí, en bicicleta.",
    "heard_right": true,
-   "good": false
+   "good": true
   },
   "sent_0_pol": {
    "file": "audio/sent_0_pol.mp3",
@@ -179,7 +697,7 @@
    "date": "2026-12-29",
    "heard": "Rebut, central. Hi anem.",
    "heard_right": true,
-   "good": false
+   "good": true
   },
   "sent_1_marc": {
    "file": "audio/sent_1_marc.mp3",
@@ -197,7 +715,7 @@
    "date": "2026-12-29",
    "heard": "Som a prop. Ens n'encarreguem.",
    "heard_right": true,
-   "good": false
+   "good": true
   },
   "sent_2_gabriel": {
    "file": "audio/sent_2_gabriel.mp3",
@@ -215,7 +733,7 @@
    "date": "2026-12-29",
    "heard": "Rebut. Sortim cap allà.",
    "heard_right": true,
-   "good": false
+   "good": true
   },
   "seen_0_pol": {
    "file": "audio/seen_0_pol.mp3",
@@ -233,7 +751,7 @@
    "date": "2026-12-29",
    "heard": "El tenim davant, central.",
    "heard_right": true,
-   "good": false
+   "good": true
   },
   "seen_1_marc": {
    "file": "audio/seen_1_marc.mp3",
@@ -251,7 +769,7 @@
    "date": "2026-12-29",
    "heard": "Ja el veig. Anem a per ell.",
    "heard_right": true,
-   "good": false
+   "good": true
   },
   "again_0_gabriel": {
    "file": "audio/again_0_gabriel.mp3",
@@ -269,7 +787,7 @@
    "date": "2026-12-29",
    "heard": "El tornem a veure.",
    "heard_right": true,
-   "good": false
+   "good": true
   },
   "again_1_pol": {
    "file": "audio/again_1_pol.mp3",
@@ -287,7 +805,7 @@
    "date": "2026-12-29",
    "heard": "Aquí el tens. Ja el tenim.",
    "heard_right": true,
-   "good": false
+   "good": true
   },
   "fast_0_marc": {
    "file": "audio/fast_0_marc.mp3",
@@ -305,7 +823,7 @@
    "date": "2026-12-29",
    "heard": "Va molt ràpid. Ens costa seguir-lo.",
    "heard_right": true,
-   "good": false
+   "good": true
   },
   "fast_1_gabriel": {
    "file": "audio/fast_1_gabriel.mp3",
@@ -323,7 +841,7 @@
    "date": "2026-12-29",
    "heard": "Aquest es matarà. Compte als encreuaments.",
    "heard_right": true,
-   "good": false
+   "good": true
   },
   "stuck_0_pol": {
    "file": "audio/stuck_0_pol.mp3",
@@ -341,7 +859,7 @@
    "date": "2026-12-29",
    "heard": "Estem encallats al trànsit. Continuem a peu.",
    "heard_right": true,
-   "good": false
+   "good": true
   },
   "lost_0_marc": {
    "file": "audio/lost_0_marc.mp3",
@@ -359,7 +877,7 @@
    "date": "2026-12-29",
    "heard": "L'hem perdut, central.",
    "heard_right": true,
-   "good": false
+   "good": true
   },
   "lost_1_gabriel": {
    "file": "audio/lost_1_gabriel.mp3",
@@ -377,7 +895,7 @@
    "date": "2026-12-29",
    "heard": "Ha girat i ja no el veiem.",
    "heard_right": true,
-   "good": false
+   "good": true
   },
   "lost_back_0_montserrat": {
    "file": "audio/lost_back_0_montserrat.mp3",
@@ -395,7 +913,7 @@
    "date": "2026-12-29",
    "heard": "Rebut. Continueu buscant per la zona.",
    "heard_right": true,
-   "good": false
+   "good": true
   },
   "lost_back_0_roger": {
    "file": "audio/lost_back_0_roger.mp3",
@@ -413,7 +931,7 @@
    "date": "2026-12-29",
    "heard": "Rebut. Continueu buscant per la zona.",
    "heard_right": true,
-   "good": false
+   "good": true
   },
   "lost_back_1_montserrat": {
    "file": "audio/lost_back_1_montserrat.mp3",
@@ -431,7 +949,7 @@
    "date": "2026-12-29",
    "heard": "Rebut. No pot ser gaire lluny.",
    "heard_right": true,
-   "good": false
+   "good": true
   },
   "lost_back_1_roger": {
    "file": "audio/lost_back_1_roger.mp3",
@@ -449,7 +967,7 @@
    "date": "2026-12-29",
    "heard": "Rebut. No pot ser gaire lluny.",
    "heard_right": true,
-   "good": false
+   "good": true
   },
   "search_0_pol": {
    "file": "audio/search_0_pol.mp3",
@@ -467,7 +985,7 @@
    "date": "2026-12-29",
    "heard": "Aquí no hi és. Mirem al carrer del costat.",
    "heard_right": true,
-   "good": false
+   "good": true
   },
   "search_1_marc": {
    "file": "audio/search_1_marc.mp3",
@@ -485,7 +1003,7 @@
    "date": "2026-12-29",
    "heard": "Res, central. Seguim buscant.",
    "heard_right": true,
-   "good": false
+   "good": true
   },
   "mossos_0_montserrat": {
    "file": "audio/mossos_0_montserrat.mp3",
@@ -503,7 +1021,7 @@
    "date": "2026-12-29",
    "heard": "Demanem suport als Mossos d'Esquadra.",
    "heard_right": true,
-   "good": false
+   "good": true
   },
   "mossos_0_roger": {
    "file": "audio/mossos_0_roger.mp3",
@@ -521,7 +1039,7 @@
    "date": "2026-12-29",
    "heard": "Demanem suport als Mossos d'Esquadra.",
    "heard_right": true,
-   "good": false
+   "good": true
   },
   "block_0_gabriel": {
    "file": "audio/block_0_gabriel.mp3",
@@ -539,7 +1057,7 @@
    "date": "2026-12-29",
    "heard": "Control muntat. L'esperem aquí.",
    "heard_right": true,
-   "good": false
+   "good": true
   },
   "block_1_pol": {
    "file": "audio/block_1_pol.mp3",
@@ -557,7 +1075,7 @@
    "date": "2026-12-29",
    "heard": "Carrer tallat, central. Que vingui.",
    "heard_right": true,
-   "good": false
+   "good": true
   },
   "through_0_marc": {
    "file": "audio/through_0_marc.mp3",
@@ -575,7 +1093,7 @@
    "date": "2026-12-29",
    "heard": "S'ha saltat el control. Continua en marxa.",
    "heard_right": true,
-   "good": false
+   "good": true
   },
   "arro_0_montserrat": {
    "file": "audio/arro_0_montserrat.mp3",
@@ -593,7 +1111,7 @@
    "date": "2026-12-29",
    "heard": "Això se'ns escapa de les mans. L'ARRO va cap allà.",
    "heard_right": true,
-   "good": false
+   "good": true
   },
   "arro_0_roger": {
    "file": "audio/arro_0_roger.mp3",
@@ -611,7 +1129,7 @@
    "date": "2026-12-29",
    "heard": "Això se'ns escapa de les mans. L'Arro va cap allà.",
    "heard_right": true,
-   "good": false
+   "good": true
   },
   "gei_0_montserrat": {
    "file": "audio/gei_0_montserrat.mp3",
@@ -629,7 +1147,7 @@
    "date": "2026-12-29",
    "heard": "Activem el GEI. Demanem també l'helicòpter.",
    "heard_right": true,
-   "good": false
+   "good": true
   },
   "gei_0_roger": {
    "file": "audio/gei_0_roger.mp3",
@@ -647,7 +1165,7 @@
    "date": "2026-12-29",
    "heard": "Activem el GEI. Demanem també l'helicòpter.",
    "heard_right": true,
-   "good": false
+   "good": true
   },
   "air_comes_0_jordi": {
    "file": "audio/air_comes_0_jordi.mp3",
@@ -665,7 +1183,7 @@
    "date": "2026-12-29",
    "heard": "Central, helicòpter en vol. Arribem de seguida.",
    "heard_right": true,
-   "good": false
+   "good": true
   },
   "air_seen_0_jordi": {
    "file": "audio/air_seen_0_jordi.mp3",
@@ -683,7 +1201,7 @@
    "date": "2026-12-29",
    "heard": "El tenim a la vista des de dalt.",
    "heard_right": true,
-   "good": false
+   "good": true
   },
   "air_seen_1_jordi": {
    "file": "audio/air_seen_1_jordi.mp3",
@@ -701,7 +1219,7 @@
    "date": "2026-12-29",
    "heard": "El veig perfectament. Us el vaig cantant.",
    "heard_right": true,
-   "good": false
+   "good": true
   },
   "air_lost_0_jordi": {
    "file": "audio/air_lost_0_jordi.mp3",
@@ -719,7 +1237,7 @@
    "date": "2026-12-29",
    "heard": "Des d'aquí dalt no el veiem. S'ha posat a cobert.",
    "heard_right": true,
-   "good": false
+   "good": true
   },
   "cool_0_montserrat": {
    "file": "audio/cool_0_montserrat.mp3",
@@ -737,7 +1255,7 @@
    "date": "2026-12-29",
    "heard": "Retirem unitats. La resta, continueu buscant.",
    "heard_right": true,
-   "good": false
+   "good": true
   },
   "cool_0_roger": {
    "file": "audio/cool_0_roger.mp3",
@@ -755,7 +1273,7 @@
    "date": "2026-12-29",
    "heard": "Retirem unitats. La resta, continueu buscant.",
    "heard_right": true,
-   "good": false
+   "good": true
   },
   "clear_0_montserrat": {
    "file": "audio/clear_0_montserrat.mp3",
@@ -773,7 +1291,7 @@
    "date": "2026-12-29",
    "heard": "Finalitzem la recerca. Torneu tots a la patrulla.",
    "heard_right": true,
-   "good": false
+   "good": true
   },
   "clear_0_roger": {
    "file": "audio/clear_0_roger.mp3",
@@ -791,7 +1309,7 @@
    "date": "2026-12-29",
    "heard": "Finalitzem la recerca. Torneu tots a la patrulla.",
    "heard_right": true,
-   "good": false
+   "good": true
   },
   "caught_0_gabriel": {
    "file": "audio/caught_0_gabriel.mp3",
@@ -809,7 +1327,7 @@
    "date": "2026-12-29",
    "heard": "Central, detingut. Ja el tenim.",
    "heard_right": true,
-   "good": false
+   "good": true
   },
   "caught_1_pol": {
    "file": "audio/caught_1_pol.mp3",
@@ -827,7 +1345,7 @@
    "date": "2026-12-29",
    "heard": "El tenim emmanillat. Cap a comissaria.",
    "heard_right": true,
-   "good": false
+   "good": true
   },
   "caught_back_0_montserrat": {
    "file": "audio/caught_back_0_montserrat.mp3",
@@ -845,7 +1363,7 @@
    "date": "2026-12-29",
    "heard": "Rebut. Bona feina a tots.",
    "heard_right": true,
-   "good": false
+   "good": true
   },
   "caught_back_0_roger": {
    "file": "audio/caught_back_0_roger.mp3",
@@ -863,7 +1381,7 @@
    "date": "2026-12-29",
    "heard": "Rebut. Bona feina a tots.",
    "heard_right": true,
-   "good": false
+   "good": true
   },
   "halt_car_0_joan": {
    "file": "audio/halt_car_0_joan.mp3",
@@ -881,7 +1399,7 @@
    "date": "2026-12-29",
    "heard": "Policia! Pari el vehicle!",
    "heard_right": true,
-   "good": false
+   "good": true
   },
   "halt_car_1_artur": {
    "file": "audio/halt_car_1_artur.mp3",
@@ -899,7 +1417,7 @@
    "date": "2026-12-29",
    "heard": "Aturis a la dreta, ara mateix!",
    "heard_right": true,
-   "good": false
+   "good": true
   },
   "halt_foot_0_artur": {
    "file": "audio/halt_foot_0_artur.mp3",
@@ -917,7 +1435,7 @@
    "date": "2026-12-29",
    "heard": "Policia! Quiet!",
    "heard_right": true,
-   "good": false
+   "good": true
   },
   "halt_foot_1_joan": {
    "file": "audio/halt_foot_1_joan.mp3",
@@ -935,7 +1453,7 @@
    "date": "2026-12-29",
    "heard": "Atura't! No corris!",
    "heard_right": true,
-   "good": false
+   "good": true
   },
   "halt_foot_2_alex": {
    "file": "audio/halt_foot_2_alex.mp3",
@@ -953,7 +1471,7 @@
    "date": "2026-12-29",
    "heard": "Para! No tens sortida!",
    "heard_right": true,
-   "good": false
+   "good": true
   },
   "halt_foot_3_artur": {
    "file": "audio/halt_foot_3_artur.mp3",
@@ -971,7 +1489,7 @@
    "date": "2026-12-29",
    "heard": "Eh, tu! Atura't ara mateix!",
    "heard_right": true,
-   "good": false
+   "good": true
   },
   "halt_foot_4_joan": {
    "file": "audio/halt_foot_4_joan.mp3",
@@ -989,7 +1507,7 @@
    "date": "2026-12-29",
    "heard": "No et moguis!",
    "heard_right": true,
-   "good": false
+   "good": true
   },
   "halt_foot_5_alex": {
    "file": "audio/halt_foot_5_alex.mp3",
@@ -1007,534 +1525,1116 @@
    "date": "2026-12-29",
    "heard": "A terra! Ensenya'm les mans!",
    "heard_right": true,
-   "good": false
+   "good": true
   }
  },
  "pieces": {
-  "state": "trial",
-  "order": [
-   "open",
-   "deed",
-   "street",
-   "car",
-   "colour",
-   "way"
-  ],
-  "rest": {
-   "open": 0.018,
-   "deed": 0.0,
-   "street": 0.334,
-   "car": 0.0,
-   "colour": 0.053
-  },
-  "whole": {
-   "whole_0": {
-    "text": "Atenció a totes les unitats, robatori de vehicle a la Rambla Nova. Condueix un SEAT Ibiza de color blanc, direcció nord.",
-    "file": "pieces/whole_0.flac",
-    "by": "montserrat",
-    "voice_id": "RX8mZNc4GFknROLlNmXp",
-    "model": "eleven_v4",
-    "language": "ca",
-    "settings": {
-     "stability": 0.5
+  "montserrat": {
+   "place": {
+    "a la Rambla Nova": {
+     "file": "pieces/montserrat_place_a_la_rambla_nova.flac",
+     "by": "montserrat",
+     "voice_id": "RX8mZNc4GFknROLlNmXp",
+     "model": "eleven_v4",
+     "language": "ca",
+     "settings": {
+      "stability": 0.5
+     },
+     "direction": "[matter-of-fact, quick, used to it]",
+     "seed": 7341,
+     "date": "2026-12-29",
+     "cut_from": "Atenció a totes les unitats, robatori de vehicle. A la Rambla Nova."
     },
-    "direction": "[matter-of-fact, quick, used to it]",
-    "seed": 7341,
-    "date": "2026-12-29"
+    "a la Rambla Vella": {
+     "file": "pieces/montserrat_place_a_la_rambla_vella.flac",
+     "by": "montserrat",
+     "voice_id": "RX8mZNc4GFknROLlNmXp",
+     "model": "eleven_v4",
+     "language": "ca",
+     "settings": {
+      "stability": 0.5
+     },
+     "direction": "[matter-of-fact, quick, used to it]",
+     "seed": 7341,
+     "date": "2026-12-29",
+     "cut_from": "Central a patrulles, s'acaben d'endur un cotxe. A la Rambla Vella."
+    },
+    "al carrer Vidal i Barraquer": {
+     "file": "pieces/montserrat_place_al_carrer_vidal_i_barraquer.flac",
+     "by": "montserrat",
+     "voice_id": "RX8mZNc4GFknROLlNmXp",
+     "model": "eleven_v4",
+     "language": "ca",
+     "settings": {
+      "stability": 0.5
+     },
+     "direction": "[matter-of-fact, quick, used to it]",
+     "seed": 7341,
+     "date": "2026-12-29",
+     "cut_from": "Atenció, atropellament amb fugida. Al carrer Vidal i Barraquer. Hi ha una persona ferida."
+    },
+    "al passeig Marítim": {
+     "file": "pieces/montserrat_place_al_passeig_maritim.flac",
+     "by": "montserrat",
+     "voice_id": "RX8mZNc4GFknROLlNmXp",
+     "model": "eleven_v4",
+     "language": "ca",
+     "settings": {
+      "stability": 0.5
+     },
+     "direction": "[matter-of-fact, quick, used to it]",
+     "seed": 7341,
+     "date": "2026-12-29",
+     "cut_from": "Central a patrulles, han atropellat un vianant. Al passeig Marítim. L'ambulància ja hi va."
+    },
+    "a l'avinguda Catalunya": {
+     "file": "pieces/montserrat_place_a_l_avinguda_catalunya.flac",
+     "by": "montserrat",
+     "voice_id": "RX8mZNc4GFknROLlNmXp",
+     "model": "eleven_v4",
+     "language": "ca",
+     "settings": {
+      "stability": 0.5
+     },
+     "direction": "[matter-of-fact, quick, used to it]",
+     "seed": 7341,
+     "date": "2026-12-29",
+     "cut_from": "Central a patrulles, conductor perillós. A l'avinguda Catalunya."
+    },
+    "a l'avinguda Roma": {
+     "file": "pieces/montserrat_place_a_l_avinguda_roma.flac",
+     "by": "montserrat",
+     "voice_id": "RX8mZNc4GFknROLlNmXp",
+     "model": "eleven_v4",
+     "language": "ca",
+     "settings": {
+      "stability": 0.5
+     },
+     "direction": "[matter-of-fact, quick, used to it]",
+     "seed": 7341,
+     "date": "2026-12-29",
+     "cut_from": "Ens truquen per un cotxe que va donant cops. A l'avinguda Roma."
+    },
+    "a la Via Augusta": {
+     "file": "pieces/montserrat_place_a_la_via_augusta.flac",
+     "by": "montserrat",
+     "voice_id": "RX8mZNc4GFknROLlNmXp",
+     "model": "eleven_v4",
+     "language": "ca",
+     "settings": {
+      "stability": 0.5
+     },
+     "direction": "[matter-of-fact, quick, used to it]",
+     "seed": 7341,
+     "date": "2026-12-29",
+     "cut_from": "Central a patrulles, danys a la via pública. A la Via Augusta."
+    },
+    "al carrer Rovira i Virgili": {
+     "file": "pieces/montserrat_place_al_carrer_rovira_i_virgili.flac",
+     "by": "montserrat",
+     "voice_id": "RX8mZNc4GFknROLlNmXp",
+     "model": "eleven_v4",
+     "language": "ca",
+     "settings": {
+      "stability": 0.5
+     },
+     "direction": "[matter-of-fact, quick, used to it]",
+     "seed": 7341,
+     "date": "2026-12-29",
+     "cut_from": "Última posició, al carrer Rovira i Virgili."
+    },
+    "al carrer Pere Martell": {
+     "file": "pieces/montserrat_place_al_carrer_pere_martell.flac",
+     "by": "montserrat",
+     "voice_id": "RX8mZNc4GFknROLlNmXp",
+     "model": "eleven_v4",
+     "language": "ca",
+     "settings": {
+      "stability": 0.5
+     },
+     "direction": "[matter-of-fact, quick, used to it]",
+     "seed": 7346,
+     "date": "2026-12-29",
+     "cut_from": "El tenim localitzat. Al carrer Pere Martell."
+    },
+    "a la plaça Imperial Tàrraco": {
+     "file": "pieces/montserrat_place_a_la_placa_imperial_tarraco.flac",
+     "by": "montserrat",
+     "voice_id": "RX8mZNc4GFknROLlNmXp",
+     "model": "eleven_v4",
+     "language": "ca",
+     "settings": {
+      "stability": 0.5
+     },
+     "direction": "[matter-of-fact, quick, used to it]",
+     "seed": 7341,
+     "date": "2026-12-29",
+     "cut_from": "Atenció a totes les unitats, robatori de vehicle. A la plaça Imperial Tàrraco."
+    },
+    "al Serrallo": {
+     "file": "pieces/montserrat_place_al_serrallo.flac",
+     "by": "montserrat",
+     "voice_id": "RX8mZNc4GFknROLlNmXp",
+     "model": "eleven_v4",
+     "language": "ca",
+     "settings": {
+      "stability": 0.5
+     },
+     "direction": "[matter-of-fact, quick, used to it]",
+     "seed": 7341,
+     "date": "2026-12-29",
+     "cut_from": "Central a patrulles, s'acaben d'endur un cotxe. Al Serrallo."
+    },
+    "a la Part Alta": {
+     "file": "pieces/montserrat_place_a_la_part_alta.flac",
+     "by": "montserrat",
+     "voice_id": "RX8mZNc4GFknROLlNmXp",
+     "model": "eleven_v4",
+     "language": "ca",
+     "settings": {
+      "stability": 0.5
+     },
+     "direction": "[matter-of-fact, quick, used to it]",
+     "seed": 7341,
+     "date": "2026-12-29",
+     "cut_from": "Atenció, atropellament amb fugida. A la Part Alta. Hi ha una persona ferida."
+    },
+    "a l'Eixample": {
+     "file": "pieces/montserrat_place_a_l_eixample.flac",
+     "by": "montserrat",
+     "voice_id": "RX8mZNc4GFknROLlNmXp",
+     "model": "eleven_v4",
+     "language": "ca",
+     "settings": {
+      "stability": 0.5
+     },
+     "direction": "[matter-of-fact, quick, used to it]",
+     "seed": 7341,
+     "date": "2026-12-29",
+     "cut_from": "Central a patrulles, han atropellat un vianant. A l'Eixample. L'ambulància ja hi va."
+    },
+    "als barris marítims": {
+     "file": "pieces/montserrat_place_als_barris_maritims.flac",
+     "by": "montserrat",
+     "voice_id": "RX8mZNc4GFknROLlNmXp",
+     "model": "eleven_v4",
+     "language": "ca",
+     "settings": {
+      "stability": 0.5
+     },
+     "direction": "[matter-of-fact, quick, used to it]",
+     "seed": 7341,
+     "date": "2026-12-29",
+     "cut_from": "Central a patrulles, conductor perillós. Als barris marítims."
+    },
+    "al Nou Eixample": {
+     "file": "pieces/montserrat_place_al_nou_eixample.flac",
+     "by": "montserrat",
+     "voice_id": "RX8mZNc4GFknROLlNmXp",
+     "model": "eleven_v4",
+     "language": "ca",
+     "settings": {
+      "stability": 0.5
+     },
+     "direction": "[matter-of-fact, quick, used to it]",
+     "seed": 7341,
+     "date": "2026-12-29",
+     "cut_from": "Ens truquen per un cotxe que va donant cops. Al Nou Eixample."
+    },
+    "als barris de Llevant": {
+     "file": "pieces/montserrat_place_als_barris_de_llevant.flac",
+     "by": "montserrat",
+     "voice_id": "RX8mZNc4GFknROLlNmXp",
+     "model": "eleven_v4",
+     "language": "ca",
+     "settings": {
+      "stability": 0.5
+     },
+     "direction": "[matter-of-fact, quick, used to it]",
+     "seed": 7341,
+     "date": "2026-12-29",
+     "cut_from": "Central a patrulles, danys a la via pública. Als barris de Llevant."
+    },
+    "a la ciutat": {
+     "file": "pieces/montserrat_place_a_la_ciutat.flac",
+     "by": "montserrat",
+     "voice_id": "RX8mZNc4GFknROLlNmXp",
+     "model": "eleven_v4",
+     "language": "ca",
+     "settings": {
+      "stability": 0.5
+     },
+     "direction": "[matter-of-fact, quick, used to it]",
+     "seed": 7341,
+     "date": "2026-12-29",
+     "cut_from": "Última posició, a la ciutat."
+    }
    },
-   "whole_1": {
-    "text": "Central a patrulles, atropellament amb fugida a la Rambla Vella. Condueix un SEAT León de color gris, direcció sud.",
-    "file": "pieces/whole_1.flac",
-    "by": "montserrat",
-    "voice_id": "RX8mZNc4GFknROLlNmXp",
-    "model": "eleven_v4",
-    "language": "ca",
-    "settings": {
-     "stability": 0.5
+   "car": {
+    "Condueix un SEAT Ibiza": {
+     "file": "pieces/montserrat_car_condueix_un_seat_ibiza.flac",
+     "by": "montserrat",
+     "voice_id": "RX8mZNc4GFknROLlNmXp",
+     "model": "eleven_v4",
+     "language": "ca",
+     "settings": {
+      "stability": 0.5
+     },
+     "direction": "[matter-of-fact, quick, used to it]",
+     "seed": 7341,
+     "date": "2026-12-29",
+     "cut_from": "Condueix un SEAT Ibiza de color blanc."
     },
-    "direction": "[matter-of-fact, quick, used to it]",
-    "seed": 7341,
-    "date": "2026-12-29"
+    "Condueix un SEAT León": {
+     "file": "pieces/montserrat_car_condueix_un_seat_leon.flac",
+     "by": "montserrat",
+     "voice_id": "RX8mZNc4GFknROLlNmXp",
+     "model": "eleven_v4",
+     "language": "ca",
+     "settings": {
+      "stability": 0.5
+     },
+     "direction": "[matter-of-fact, quick, used to it]",
+     "seed": 7341,
+     "date": "2026-12-29",
+     "cut_from": "Atenció, ha canviat de vehicle. Condueix un SEAT León de color gris."
+    },
+    "Condueix un SEAT Arona": {
+     "file": "pieces/montserrat_car_condueix_un_seat_arona.flac",
+     "by": "montserrat",
+     "voice_id": "RX8mZNc4GFknROLlNmXp",
+     "model": "eleven_v4",
+     "language": "ca",
+     "settings": {
+      "stability": 0.5
+     },
+     "direction": "[matter-of-fact, quick, used to it]",
+     "seed": 7341,
+     "date": "2026-12-29",
+     "cut_from": "Condueix un SEAT Arona de color negre."
+    },
+    "Condueix un Dacia Sandero": {
+     "file": "pieces/montserrat_car_condueix_un_dacia_sandero.flac",
+     "by": "montserrat",
+     "voice_id": "RX8mZNc4GFknROLlNmXp",
+     "model": "eleven_v4",
+     "language": "ca",
+     "settings": {
+      "stability": 0.5
+     },
+     "direction": "[matter-of-fact, quick, used to it]",
+     "seed": 7341,
+     "date": "2026-12-29",
+     "cut_from": "Atenció, ha canviat de vehicle. Condueix un Dacia Sandero de color blau."
+    },
+    "Condueix un Volkswagen Golf": {
+     "file": "pieces/montserrat_car_condueix_un_volkswagen_golf.flac",
+     "by": "montserrat",
+     "voice_id": "RX8mZNc4GFknROLlNmXp",
+     "model": "eleven_v4",
+     "language": "ca",
+     "settings": {
+      "stability": 0.5
+     },
+     "direction": "[matter-of-fact, quick, used to it]",
+     "seed": 7341,
+     "date": "2026-12-29",
+     "cut_from": "Condueix un Volkswagen Golf de color vermell."
+    },
+    "Condueix un Renault Clio": {
+     "file": "pieces/montserrat_car_condueix_un_renault_clio.flac",
+     "by": "montserrat",
+     "voice_id": "RX8mZNc4GFknROLlNmXp",
+     "model": "eleven_v4",
+     "language": "ca",
+     "settings": {
+      "stability": 0.5
+     },
+     "direction": "[matter-of-fact, quick, used to it]",
+     "seed": 7341,
+     "date": "2026-12-29",
+     "cut_from": "Atenció, ha canviat de vehicle. Condueix un Renault Clio de color verd."
+    },
+    "Condueix un Toyota Yaris": {
+     "file": "pieces/montserrat_car_condueix_un_toyota_yaris.flac",
+     "by": "montserrat",
+     "voice_id": "RX8mZNc4GFknROLlNmXp",
+     "model": "eleven_v4",
+     "language": "ca",
+     "settings": {
+      "stability": 0.5
+     },
+     "direction": "[matter-of-fact, quick, used to it]",
+     "seed": 7341,
+     "date": "2026-12-29",
+     "cut_from": "Condueix un Toyota Yaris de color beix."
+    },
+    "Condueix un Nissan Qashqai": {
+     "file": "pieces/montserrat_car_condueix_un_nissan_qashqai.flac",
+     "by": "montserrat",
+     "voice_id": "RX8mZNc4GFknROLlNmXp",
+     "model": "eleven_v4",
+     "language": "ca",
+     "settings": {
+      "stability": 0.5
+     },
+     "direction": "[matter-of-fact, quick, used to it]",
+     "seed": 7341,
+     "date": "2026-12-29",
+     "cut_from": "Atenció, ha canviat de vehicle. Condueix un Nissan Qashqai de color groc."
+    },
+    "Condueix un Ford Focus": {
+     "file": "pieces/montserrat_car_condueix_un_ford_focus.flac",
+     "by": "montserrat",
+     "voice_id": "RX8mZNc4GFknROLlNmXp",
+     "model": "eleven_v4",
+     "language": "ca",
+     "settings": {
+      "stability": 0.5
+     },
+     "direction": "[matter-of-fact, quick, used to it]",
+     "seed": 7343,
+     "date": "2026-12-29",
+     "cut_from": "Condueix un Ford Focus de color blanc."
+    },
+    "Condueix un Ford Fiesta": {
+     "file": "pieces/montserrat_car_condueix_un_ford_fiesta.flac",
+     "by": "montserrat",
+     "voice_id": "RX8mZNc4GFknROLlNmXp",
+     "model": "eleven_v4",
+     "language": "ca",
+     "settings": {
+      "stability": 0.5
+     },
+     "direction": "[matter-of-fact, quick, used to it]",
+     "seed": 7341,
+     "date": "2026-12-29",
+     "cut_from": "Atenció, ha canviat de vehicle. Condueix un Ford Fiesta de color gris."
+    },
+    "Condueix un turisme": {
+     "file": "pieces/montserrat_car_condueix_un_turisme.flac",
+     "by": "montserrat",
+     "voice_id": "RX8mZNc4GFknROLlNmXp",
+     "model": "eleven_v4",
+     "language": "ca",
+     "settings": {
+      "stability": 0.5
+     },
+     "direction": "[matter-of-fact, quick, used to it]",
+     "seed": 7341,
+     "date": "2026-12-29",
+     "cut_from": "Condueix un turisme de color negre."
+    },
+    "Condueix un tot terreny": {
+     "file": "pieces/montserrat_car_condueix_un_tot_terreny.flac",
+     "by": "montserrat",
+     "voice_id": "RX8mZNc4GFknROLlNmXp",
+     "model": "eleven_v4",
+     "language": "ca",
+     "settings": {
+      "stability": 0.5
+     },
+     "direction": "[matter-of-fact, quick, used to it]",
+     "seed": 7341,
+     "date": "2026-12-29",
+     "cut_from": "Atenció, ha canviat de vehicle. Condueix un tot terreny de color blau."
+    },
+    "Condueix un monovolum": {
+     "file": "pieces/montserrat_car_condueix_un_monovolum.flac",
+     "by": "montserrat",
+     "voice_id": "RX8mZNc4GFknROLlNmXp",
+     "model": "eleven_v4",
+     "language": "ca",
+     "settings": {
+      "stability": 0.5
+     },
+     "direction": "[matter-of-fact, quick, used to it]",
+     "seed": 7341,
+     "date": "2026-12-29",
+     "cut_from": "Condueix un monovolum de color vermell."
+    },
+    "Condueix un vehicle": {
+     "file": "pieces/montserrat_car_condueix_un_vehicle.flac",
+     "by": "montserrat",
+     "voice_id": "RX8mZNc4GFknROLlNmXp",
+     "model": "eleven_v4",
+     "language": "ca",
+     "settings": {
+      "stability": 0.5
+     },
+     "direction": "[matter-of-fact, quick, used to it]",
+     "seed": 7341,
+     "date": "2026-12-29",
+     "cut_from": "Atenció, ha canviat de vehicle. Condueix un vehicle de color verd."
+    }
    },
-   "whole_2": {
-    "text": "Atenció, patrulles de la zona, conductor perillós al carrer Vidal i Barraquer. Condueix un SEAT Arona de color negre, direcció est.",
-    "file": "pieces/whole_2.flac",
-    "by": "montserrat",
-    "voice_id": "RX8mZNc4GFknROLlNmXp",
-    "model": "eleven_v4",
-    "language": "ca",
-    "settings": {
-     "stability": 0.5
+   "colour": {
+    "de color blanc": {
+     "file": "pieces/montserrat_colour_de_color_blanc.flac",
+     "by": "montserrat",
+     "voice_id": "RX8mZNc4GFknROLlNmXp",
+     "model": "eleven_v4",
+     "language": "ca",
+     "settings": {
+      "stability": 0.5
+     },
+     "direction": "[matter-of-fact, quick, used to it]",
+     "seed": 7341,
+     "date": "2026-12-29",
+     "cut_from": "Condueix un SEAT Ibiza de color blanc."
     },
-    "direction": "[matter-of-fact, quick, used to it]",
-    "seed": 7341,
-    "date": "2026-12-29"
-   },
-   "whole_3": {
-    "text": "A totes les unitats, danys a la via pública al passeig Marítim. Condueix un Dacia Sandero de color blau, direcció oest.",
-    "file": "pieces/whole_3.flac",
-    "by": "montserrat",
-    "voice_id": "RX8mZNc4GFknROLlNmXp",
-    "model": "eleven_v4",
-    "language": "ca",
-    "settings": {
-     "stability": 0.5
+    "de color gris": {
+     "file": "pieces/montserrat_colour_de_color_gris.flac",
+     "by": "montserrat",
+     "voice_id": "RX8mZNc4GFknROLlNmXp",
+     "model": "eleven_v4",
+     "language": "ca",
+     "settings": {
+      "stability": 0.5
+     },
+     "direction": "[matter-of-fact, quick, used to it]",
+     "seed": 7341,
+     "date": "2026-12-29",
+     "cut_from": "Atenció, ha canviat de vehicle. Condueix un SEAT León de color gris."
     },
-    "direction": "[matter-of-fact, quick, used to it]",
-    "seed": 7341,
-    "date": "2026-12-29"
-   },
-   "whole_4": {
-    "text": "Atenció a totes les unitats, agressió a un agent a l'avinguda Catalunya. Condueix un Volkswagen Golf de color vermell, direcció al port.",
-    "file": "pieces/whole_4.flac",
-    "by": "montserrat",
-    "voice_id": "RX8mZNc4GFknROLlNmXp",
-    "model": "eleven_v4",
-    "language": "ca",
-    "settings": {
-     "stability": 0.5
+    "de color negre": {
+     "file": "pieces/montserrat_colour_de_color_negre.flac",
+     "by": "montserrat",
+     "voice_id": "RX8mZNc4GFknROLlNmXp",
+     "model": "eleven_v4",
+     "language": "ca",
+     "settings": {
+      "stability": 0.5
+     },
+     "direction": "[matter-of-fact, quick, used to it]",
+     "seed": 7341,
+     "date": "2026-12-29",
+     "cut_from": "Condueix un SEAT Arona de color negre."
     },
-    "direction": "[matter-of-fact, quick, used to it]",
-    "seed": 7341,
-    "date": "2026-12-29"
-   },
-   "whole_5": {
-    "text": "Central a patrulles, persecució en curs a l'avinguda Roma. Condueix un Renault Clio de color verd, direcció a la platja.",
-    "file": "pieces/whole_5.flac",
-    "by": "montserrat",
-    "voice_id": "RX8mZNc4GFknROLlNmXp",
-    "model": "eleven_v4",
-    "language": "ca",
-    "settings": {
-     "stability": 0.5
+    "de color blau": {
+     "file": "pieces/montserrat_colour_de_color_blau.flac",
+     "by": "montserrat",
+     "voice_id": "RX8mZNc4GFknROLlNmXp",
+     "model": "eleven_v4",
+     "language": "ca",
+     "settings": {
+      "stability": 0.5
+     },
+     "direction": "[matter-of-fact, quick, used to it]",
+     "seed": 7341,
+     "date": "2026-12-29",
+     "cut_from": "Atenció, ha canviat de vehicle. Condueix un Dacia Sandero de color blau."
     },
-    "direction": "[matter-of-fact, quick, used to it]",
-    "seed": 7341,
-    "date": "2026-12-29"
-   },
-   "whole_6": {
-    "text": "Atenció, patrulles de la zona, xoc amb fugida a la Via Augusta. Condueix un Toyota Yaris de color beix, direcció a la Part Alta.",
-    "file": "pieces/whole_6.flac",
-    "by": "montserrat",
-    "voice_id": "RX8mZNc4GFknROLlNmXp",
-    "model": "eleven_v4",
-    "language": "ca",
-    "settings": {
-     "stability": 0.5
+    "de color vermell": {
+     "file": "pieces/montserrat_colour_de_color_vermell.flac",
+     "by": "montserrat",
+     "voice_id": "RX8mZNc4GFknROLlNmXp",
+     "model": "eleven_v4",
+     "language": "ca",
+     "settings": {
+      "stability": 0.5
+     },
+     "direction": "[matter-of-fact, quick, used to it]",
+     "seed": 7341,
+     "date": "2026-12-29",
+     "cut_from": "Condueix un Volkswagen Golf de color vermell."
     },
-    "direction": "[matter-of-fact, quick, used to it]",
-    "seed": 7341,
-    "date": "2026-12-29"
-   },
-   "whole_7": {
-    "text": "A totes les unitats, vehicle sospitós al carrer Rovira i Virgili. Condueix un Nissan Qashqai de color groc, direcció a l'estació.",
-    "file": "pieces/whole_7.flac",
-    "by": "montserrat",
-    "voice_id": "RX8mZNc4GFknROLlNmXp",
-    "model": "eleven_v4",
-    "language": "ca",
-    "settings": {
-     "stability": 0.5
+    "de color verd": {
+     "file": "pieces/montserrat_colour_de_color_verd.flac",
+     "by": "montserrat",
+     "voice_id": "RX8mZNc4GFknROLlNmXp",
+     "model": "eleven_v4",
+     "language": "ca",
+     "settings": {
+      "stability": 0.5
+     },
+     "direction": "[matter-of-fact, quick, used to it]",
+     "seed": 7341,
+     "date": "2026-12-29",
+     "cut_from": "Atenció, ha canviat de vehicle. Condueix un Renault Clio de color verd."
     },
-    "direction": "[matter-of-fact, quick, used to it]",
-    "seed": 7341,
-    "date": "2026-12-29"
-   },
-   "whole_8": {
-    "text": "Atenció a totes les unitats, robatori de vehicle al carrer Pere Martell. Condueix un Ford Focus de color blanc, direcció nord.",
-    "file": "pieces/whole_8.flac",
-    "by": "montserrat",
-    "voice_id": "RX8mZNc4GFknROLlNmXp",
-    "model": "eleven_v4",
-    "language": "ca",
-    "settings": {
-     "stability": 0.5
+    "de color beix": {
+     "file": "pieces/montserrat_colour_de_color_beix.flac",
+     "by": "montserrat",
+     "voice_id": "RX8mZNc4GFknROLlNmXp",
+     "model": "eleven_v4",
+     "language": "ca",
+     "settings": {
+      "stability": 0.5
+     },
+     "direction": "[matter-of-fact, quick, used to it]",
+     "seed": 7341,
+     "date": "2026-12-29",
+     "cut_from": "Condueix un Toyota Yaris de color beix."
     },
-    "direction": "[matter-of-fact, quick, used to it]",
-    "seed": 7341,
-    "date": "2026-12-29"
-   },
-   "whole_9": {
-    "text": "Central a patrulles, atropellament amb fugida a la plaça Imperial Tàrraco. Condueix un Ford Fiesta de color gris, direcció sud.",
-    "file": "pieces/whole_9.flac",
-    "by": "montserrat",
-    "voice_id": "RX8mZNc4GFknROLlNmXp",
-    "model": "eleven_v4",
-    "language": "ca",
-    "settings": {
-     "stability": 0.5
-    },
-    "direction": "[matter-of-fact, quick, used to it]",
-    "seed": 7341,
-    "date": "2026-12-29"
-   },
-   "whole_10": {
-    "text": "Atenció, patrulles de la zona, conductor perillós a la Part Alta. Condueix un turisme de color negre, direcció est.",
-    "file": "pieces/whole_10.flac",
-    "by": "montserrat",
-    "voice_id": "RX8mZNc4GFknROLlNmXp",
-    "model": "eleven_v4",
-    "language": "ca",
-    "settings": {
-     "stability": 0.5
-    },
-    "direction": "[matter-of-fact, quick, used to it]",
-    "seed": 7341,
-    "date": "2026-12-29"
-   },
-   "whole_11": {
-    "text": "A totes les unitats, danys a la via pública a l'Eixample. Condueix un tot terreny de color blau, direcció oest.",
-    "file": "pieces/whole_11.flac",
-    "by": "montserrat",
-    "voice_id": "RX8mZNc4GFknROLlNmXp",
-    "model": "eleven_v4",
-    "language": "ca",
-    "settings": {
-     "stability": 0.5
-    },
-    "direction": "[matter-of-fact, quick, used to it]",
-    "seed": 7341,
-    "date": "2026-12-29"
-   },
-   "whole_12": {
-    "text": "Atenció a totes les unitats, agressió a un agent a la zona del port. Condueix un monovolum de color vermell, direcció al port.",
-    "file": "pieces/whole_12.flac",
-    "by": "montserrat",
-    "voice_id": "RX8mZNc4GFknROLlNmXp",
-    "model": "eleven_v4",
-    "language": "ca",
-    "settings": {
-     "stability": 0.5
-    },
-    "direction": "[matter-of-fact, quick, used to it]",
-    "seed": 7341,
-    "date": "2026-12-29"
+    "de color groc": {
+     "file": "pieces/montserrat_colour_de_color_groc.flac",
+     "by": "montserrat",
+     "voice_id": "RX8mZNc4GFknROLlNmXp",
+     "model": "eleven_v4",
+     "language": "ca",
+     "settings": {
+      "stability": 0.5
+     },
+     "direction": "[matter-of-fact, quick, used to it]",
+     "seed": 7341,
+     "date": "2026-12-29",
+     "cut_from": "Atenció, ha canviat de vehicle. Condueix un Nissan Qashqai de color groc."
+    }
    }
   },
-  "parts": {
-   "open_0": {
-    "place": "open",
-    "text": "Atenció a totes les unitats,",
-    "file": "pieces/open_0.flac",
-    "cut_from": "whole_0"
+  "roger": {
+   "place": {
+    "a la Rambla Nova": {
+     "file": "pieces/roger_place_a_la_rambla_nova.flac",
+     "by": "roger",
+     "voice_id": "jJXybUn5IrBneAMGBRxv",
+     "model": "eleven_v4",
+     "language": "ca",
+     "settings": {
+      "stability": 0.5
+     },
+     "direction": "[matter-of-fact, quick, used to it]",
+     "seed": 7341,
+     "date": "2026-12-29",
+     "cut_from": "Atenció a totes les unitats, robatori de vehicle. A la Rambla Nova."
+    },
+    "a la Rambla Vella": {
+     "file": "pieces/roger_place_a_la_rambla_vella.flac",
+     "by": "roger",
+     "voice_id": "jJXybUn5IrBneAMGBRxv",
+     "model": "eleven_v4",
+     "language": "ca",
+     "settings": {
+      "stability": 0.5
+     },
+     "direction": "[matter-of-fact, quick, used to it]",
+     "seed": 7341,
+     "date": "2026-12-29",
+     "cut_from": "Central a patrulles, s'acaben d'endur un cotxe. A la Rambla Vella."
+    },
+    "al carrer Vidal i Barraquer": {
+     "file": "pieces/roger_place_al_carrer_vidal_i_barraquer.flac",
+     "by": "roger",
+     "voice_id": "jJXybUn5IrBneAMGBRxv",
+     "model": "eleven_v4",
+     "language": "ca",
+     "settings": {
+      "stability": 0.5
+     },
+     "direction": "[matter-of-fact, quick, used to it]",
+     "seed": 7341,
+     "date": "2026-12-29",
+     "cut_from": "Atenció, atropellament amb fugida. Al carrer Vidal i Barraquer. Hi ha una persona ferida."
+    },
+    "al passeig Marítim": {
+     "file": "pieces/roger_place_al_passeig_maritim.flac",
+     "by": "roger",
+     "voice_id": "jJXybUn5IrBneAMGBRxv",
+     "model": "eleven_v4",
+     "language": "ca",
+     "settings": {
+      "stability": 0.5
+     },
+     "direction": "[matter-of-fact, quick, used to it]",
+     "seed": 7341,
+     "date": "2026-12-29",
+     "cut_from": "Central a patrulles, han atropellat un vianant. Al passeig Marítim. L'ambulància ja hi va."
+    },
+    "a l'avinguda Catalunya": {
+     "file": "pieces/roger_place_a_l_avinguda_catalunya.flac",
+     "by": "roger",
+     "voice_id": "jJXybUn5IrBneAMGBRxv",
+     "model": "eleven_v4",
+     "language": "ca",
+     "settings": {
+      "stability": 0.5
+     },
+     "direction": "[matter-of-fact, quick, used to it]",
+     "seed": 7341,
+     "date": "2026-12-29",
+     "cut_from": "Central a patrulles, conductor perillós. A l'avinguda Catalunya."
+    },
+    "a l'avinguda Roma": {
+     "file": "pieces/roger_place_a_l_avinguda_roma.flac",
+     "by": "roger",
+     "voice_id": "jJXybUn5IrBneAMGBRxv",
+     "model": "eleven_v4",
+     "language": "ca",
+     "settings": {
+      "stability": 0.5
+     },
+     "direction": "[matter-of-fact, quick, used to it]",
+     "seed": 7341,
+     "date": "2026-12-29",
+     "cut_from": "Ens truquen per un cotxe que va donant cops. A l'avinguda Roma."
+    },
+    "a la Via Augusta": {
+     "file": "pieces/roger_place_a_la_via_augusta.flac",
+     "by": "roger",
+     "voice_id": "jJXybUn5IrBneAMGBRxv",
+     "model": "eleven_v4",
+     "language": "ca",
+     "settings": {
+      "stability": 0.5
+     },
+     "direction": "[matter-of-fact, quick, used to it]",
+     "seed": 7341,
+     "date": "2026-12-29",
+     "cut_from": "Central a patrulles, danys a la via pública. A la Via Augusta."
+    },
+    "al carrer Rovira i Virgili": {
+     "file": "pieces/roger_place_al_carrer_rovira_i_virgili.flac",
+     "by": "roger",
+     "voice_id": "jJXybUn5IrBneAMGBRxv",
+     "model": "eleven_v4",
+     "language": "ca",
+     "settings": {
+      "stability": 0.5
+     },
+     "direction": "[matter-of-fact, quick, used to it]",
+     "seed": 7342,
+     "date": "2026-12-29",
+     "cut_from": "Última posició, al carrer Rovira i Virgili."
+    },
+    "al carrer Pere Martell": {
+     "file": "pieces/roger_place_al_carrer_pere_martell.flac",
+     "by": "roger",
+     "voice_id": "jJXybUn5IrBneAMGBRxv",
+     "model": "eleven_v4",
+     "language": "ca",
+     "settings": {
+      "stability": 0.5
+     },
+     "direction": "[matter-of-fact, quick, used to it]",
+     "seed": 7342,
+     "date": "2026-12-29",
+     "cut_from": "El tenim localitzat. Al carrer Pere Martell."
+    },
+    "a la plaça Imperial Tàrraco": {
+     "file": "pieces/roger_place_a_la_placa_imperial_tarraco.flac",
+     "by": "roger",
+     "voice_id": "jJXybUn5IrBneAMGBRxv",
+     "model": "eleven_v4",
+     "language": "ca",
+     "settings": {
+      "stability": 0.5
+     },
+     "direction": "[matter-of-fact, quick, used to it]",
+     "seed": 7341,
+     "date": "2026-12-29",
+     "cut_from": "Atenció a totes les unitats, robatori de vehicle. A la plaça Imperial Tàrraco."
+    },
+    "al Serrallo": {
+     "file": "pieces/roger_place_al_serrallo.flac",
+     "by": "roger",
+     "voice_id": "jJXybUn5IrBneAMGBRxv",
+     "model": "eleven_v4",
+     "language": "ca",
+     "settings": {
+      "stability": 0.5
+     },
+     "direction": "[matter-of-fact, quick, used to it]",
+     "seed": 7341,
+     "date": "2026-12-29",
+     "cut_from": "Central a patrulles, s'acaben d'endur un cotxe. Al Serrallo."
+    },
+    "a la Part Alta": {
+     "file": "pieces/roger_place_a_la_part_alta.flac",
+     "by": "roger",
+     "voice_id": "jJXybUn5IrBneAMGBRxv",
+     "model": "eleven_v4",
+     "language": "ca",
+     "settings": {
+      "stability": 0.5
+     },
+     "direction": "[matter-of-fact, quick, used to it]",
+     "seed": 7341,
+     "date": "2026-12-29",
+     "cut_from": "Atenció, atropellament amb fugida. A la Part Alta. Hi ha una persona ferida."
+    },
+    "a l'Eixample": {
+     "file": "pieces/roger_place_a_l_eixample.flac",
+     "by": "roger",
+     "voice_id": "jJXybUn5IrBneAMGBRxv",
+     "model": "eleven_v4",
+     "language": "ca",
+     "settings": {
+      "stability": 0.5
+     },
+     "direction": "[matter-of-fact, quick, used to it]",
+     "seed": 7341,
+     "date": "2026-12-29",
+     "cut_from": "Central a patrulles, han atropellat un vianant. A l'Eixample. L'ambulància ja hi va."
+    },
+    "als barris marítims": {
+     "file": "pieces/roger_place_als_barris_maritims.flac",
+     "by": "roger",
+     "voice_id": "jJXybUn5IrBneAMGBRxv",
+     "model": "eleven_v4",
+     "language": "ca",
+     "settings": {
+      "stability": 0.5
+     },
+     "direction": "[matter-of-fact, quick, used to it]",
+     "seed": 7341,
+     "date": "2026-12-29",
+     "cut_from": "Central a patrulles, conductor perillós. Als barris marítims."
+    },
+    "al Nou Eixample": {
+     "file": "pieces/roger_place_al_nou_eixample.flac",
+     "by": "roger",
+     "voice_id": "jJXybUn5IrBneAMGBRxv",
+     "model": "eleven_v4",
+     "language": "ca",
+     "settings": {
+      "stability": 0.5
+     },
+     "direction": "[matter-of-fact, quick, used to it]",
+     "seed": 7341,
+     "date": "2026-12-29",
+     "cut_from": "Ens truquen per un cotxe que va donant cops. Al Nou Eixample."
+    },
+    "als barris de Llevant": {
+     "file": "pieces/roger_place_als_barris_de_llevant.flac",
+     "by": "roger",
+     "voice_id": "jJXybUn5IrBneAMGBRxv",
+     "model": "eleven_v4",
+     "language": "ca",
+     "settings": {
+      "stability": 0.5
+     },
+     "direction": "[matter-of-fact, quick, used to it]",
+     "seed": 7341,
+     "date": "2026-12-29",
+     "cut_from": "Central a patrulles, danys a la via pública. Als barris de Llevant."
+    },
+    "a la ciutat": {
+     "file": "pieces/roger_place_a_la_ciutat.flac",
+     "by": "roger",
+     "voice_id": "jJXybUn5IrBneAMGBRxv",
+     "model": "eleven_v4",
+     "language": "ca",
+     "settings": {
+      "stability": 0.5
+     },
+     "direction": "[matter-of-fact, quick, used to it]",
+     "seed": 7341,
+     "date": "2026-12-29",
+     "cut_from": "Última posició, a la ciutat."
+    }
    },
-   "open_1": {
-    "place": "open",
-    "text": "Central a patrulles,",
-    "file": "pieces/open_1.flac",
-    "cut_from": "whole_1"
+   "car": {
+    "Condueix un SEAT Ibiza": {
+     "file": "pieces/roger_car_condueix_un_seat_ibiza.flac",
+     "by": "roger",
+     "voice_id": "jJXybUn5IrBneAMGBRxv",
+     "model": "eleven_v4",
+     "language": "ca",
+     "settings": {
+      "stability": 0.5
+     },
+     "direction": "[matter-of-fact, quick, used to it]",
+     "seed": 7341,
+     "date": "2026-12-29",
+     "cut_from": "Condueix un SEAT Ibiza de color blanc."
+    },
+    "Condueix un SEAT León": {
+     "file": "pieces/roger_car_condueix_un_seat_leon.flac",
+     "by": "roger",
+     "voice_id": "jJXybUn5IrBneAMGBRxv",
+     "model": "eleven_v4",
+     "language": "ca",
+     "settings": {
+      "stability": 0.5
+     },
+     "direction": "[matter-of-fact, quick, used to it]",
+     "seed": 7341,
+     "date": "2026-12-29",
+     "cut_from": "Atenció, ha canviat de vehicle. Condueix un SEAT León de color gris."
+    },
+    "Condueix un SEAT Arona": {
+     "file": "pieces/roger_car_condueix_un_seat_arona.flac",
+     "by": "roger",
+     "voice_id": "jJXybUn5IrBneAMGBRxv",
+     "model": "eleven_v4",
+     "language": "ca",
+     "settings": {
+      "stability": 0.5
+     },
+     "direction": "[matter-of-fact, quick, used to it]",
+     "seed": 7341,
+     "date": "2026-12-29",
+     "cut_from": "Condueix un SEAT Arona de color negre."
+    },
+    "Condueix un Dacia Sandero": {
+     "file": "pieces/roger_car_condueix_un_dacia_sandero.flac",
+     "by": "roger",
+     "voice_id": "jJXybUn5IrBneAMGBRxv",
+     "model": "eleven_v4",
+     "language": "ca",
+     "settings": {
+      "stability": 0.5
+     },
+     "direction": "[matter-of-fact, quick, used to it]",
+     "seed": 7341,
+     "date": "2026-12-29",
+     "cut_from": "Atenció, ha canviat de vehicle. Condueix un Dacia Sandero de color blau."
+    },
+    "Condueix un Volkswagen Golf": {
+     "file": "pieces/roger_car_condueix_un_volkswagen_golf.flac",
+     "by": "roger",
+     "voice_id": "jJXybUn5IrBneAMGBRxv",
+     "model": "eleven_v4",
+     "language": "ca",
+     "settings": {
+      "stability": 0.5
+     },
+     "direction": "[matter-of-fact, quick, used to it]",
+     "seed": 7341,
+     "date": "2026-12-29",
+     "cut_from": "Condueix un Volkswagen Golf de color vermell."
+    },
+    "Condueix un Renault Clio": {
+     "file": "pieces/roger_car_condueix_un_renault_clio.flac",
+     "by": "roger",
+     "voice_id": "jJXybUn5IrBneAMGBRxv",
+     "model": "eleven_v4",
+     "language": "ca",
+     "settings": {
+      "stability": 0.5
+     },
+     "direction": "[matter-of-fact, quick, used to it]",
+     "seed": 7341,
+     "date": "2026-12-29",
+     "cut_from": "Atenció, ha canviat de vehicle. Condueix un Renault Clio de color verd."
+    },
+    "Condueix un Toyota Yaris": {
+     "file": "pieces/roger_car_condueix_un_toyota_yaris.flac",
+     "by": "roger",
+     "voice_id": "jJXybUn5IrBneAMGBRxv",
+     "model": "eleven_v4",
+     "language": "ca",
+     "settings": {
+      "stability": 0.5
+     },
+     "direction": "[matter-of-fact, quick, used to it]",
+     "seed": 7341,
+     "date": "2026-12-29",
+     "cut_from": "Condueix un Toyota Yaris de color beix."
+    },
+    "Condueix un Nissan Qashqai": {
+     "file": "pieces/roger_car_condueix_un_nissan_qashqai.flac",
+     "by": "roger",
+     "voice_id": "jJXybUn5IrBneAMGBRxv",
+     "model": "eleven_v4",
+     "language": "ca",
+     "settings": {
+      "stability": 0.5
+     },
+     "direction": "[matter-of-fact, quick, used to it]",
+     "seed": 7341,
+     "date": "2026-12-29",
+     "cut_from": "Atenció, ha canviat de vehicle. Condueix un Nissan Qashqai de color groc."
+    },
+    "Condueix un Ford Focus": {
+     "file": "pieces/roger_car_condueix_un_ford_focus.flac",
+     "by": "roger",
+     "voice_id": "jJXybUn5IrBneAMGBRxv",
+     "model": "eleven_v4",
+     "language": "ca",
+     "settings": {
+      "stability": 0.5
+     },
+     "direction": "[matter-of-fact, quick, used to it]",
+     "seed": 7341,
+     "date": "2026-12-29",
+     "cut_from": "Condueix un Ford Focus de color blanc."
+    },
+    "Condueix un Ford Fiesta": {
+     "file": "pieces/roger_car_condueix_un_ford_fiesta.flac",
+     "by": "roger",
+     "voice_id": "jJXybUn5IrBneAMGBRxv",
+     "model": "eleven_v4",
+     "language": "ca",
+     "settings": {
+      "stability": 0.5
+     },
+     "direction": "[matter-of-fact, quick, used to it]",
+     "seed": 7341,
+     "date": "2026-12-29",
+     "cut_from": "Atenció, ha canviat de vehicle. Condueix un Ford Fiesta de color gris."
+    },
+    "Condueix un turisme": {
+     "file": "pieces/roger_car_condueix_un_turisme.flac",
+     "by": "roger",
+     "voice_id": "jJXybUn5IrBneAMGBRxv",
+     "model": "eleven_v4",
+     "language": "ca",
+     "settings": {
+      "stability": 0.5
+     },
+     "direction": "[matter-of-fact, quick, used to it]",
+     "seed": 7341,
+     "date": "2026-12-29",
+     "cut_from": "Condueix un turisme de color negre."
+    },
+    "Condueix un tot terreny": {
+     "file": "pieces/roger_car_condueix_un_tot_terreny.flac",
+     "by": "roger",
+     "voice_id": "jJXybUn5IrBneAMGBRxv",
+     "model": "eleven_v4",
+     "language": "ca",
+     "settings": {
+      "stability": 0.5
+     },
+     "direction": "[matter-of-fact, quick, used to it]",
+     "seed": 7341,
+     "date": "2026-12-29",
+     "cut_from": "Atenció, ha canviat de vehicle. Condueix un tot terreny de color blau."
+    },
+    "Condueix un monovolum": {
+     "file": "pieces/roger_car_condueix_un_monovolum.flac",
+     "by": "roger",
+     "voice_id": "jJXybUn5IrBneAMGBRxv",
+     "model": "eleven_v4",
+     "language": "ca",
+     "settings": {
+      "stability": 0.5
+     },
+     "direction": "[matter-of-fact, quick, used to it]",
+     "seed": 7341,
+     "date": "2026-12-29",
+     "cut_from": "Condueix un monovolum de color vermell."
+    },
+    "Condueix un vehicle": {
+     "file": "pieces/roger_car_condueix_un_vehicle.flac",
+     "by": "roger",
+     "voice_id": "jJXybUn5IrBneAMGBRxv",
+     "model": "eleven_v4",
+     "language": "ca",
+     "settings": {
+      "stability": 0.5
+     },
+     "direction": "[matter-of-fact, quick, used to it]",
+     "seed": 7341,
+     "date": "2026-12-29",
+     "cut_from": "Atenció, ha canviat de vehicle. Condueix un vehicle de color verd."
+    }
    },
-   "open_2": {
-    "place": "open",
-    "text": "Atenció, patrulles de la zona,",
-    "file": "pieces/open_2.flac",
-    "cut_from": "whole_2"
-   },
-   "open_3": {
-    "place": "open",
-    "text": "A totes les unitats,",
-    "file": "pieces/open_3.flac",
-    "cut_from": "whole_3"
-   },
-   "deed_0": {
-    "place": "deed",
-    "text": "robatori de vehicle",
-    "file": "pieces/deed_0.flac",
-    "cut_from": "whole_0"
-   },
-   "deed_1": {
-    "place": "deed",
-    "text": "atropellament amb fugida",
-    "file": "pieces/deed_1.flac",
-    "cut_from": "whole_1"
-   },
-   "deed_2": {
-    "place": "deed",
-    "text": "conductor perillós",
-    "file": "pieces/deed_2.flac",
-    "cut_from": "whole_2"
-   },
-   "deed_3": {
-    "place": "deed",
-    "text": "danys a la via pública",
-    "file": "pieces/deed_3.flac",
-    "cut_from": "whole_3"
-   },
-   "deed_4": {
-    "place": "deed",
-    "text": "agressió a un agent",
-    "file": "pieces/deed_4.flac",
-    "cut_from": "whole_4"
-   },
-   "deed_5": {
-    "place": "deed",
-    "text": "persecució en curs",
-    "file": "pieces/deed_5.flac",
-    "cut_from": "whole_5"
-   },
-   "deed_6": {
-    "place": "deed",
-    "text": "xoc amb fugida",
-    "file": "pieces/deed_6.flac",
-    "cut_from": "whole_6"
-   },
-   "deed_7": {
-    "place": "deed",
-    "text": "vehicle sospitós",
-    "file": "pieces/deed_7.flac",
-    "cut_from": "whole_7"
-   },
-   "street_0": {
-    "place": "street",
-    "text": "a la Rambla Nova.",
-    "file": "pieces/street_0.flac",
-    "cut_from": "whole_0"
-   },
-   "street_1": {
-    "place": "street",
-    "text": "a la Rambla Vella.",
-    "file": "pieces/street_1.flac",
-    "cut_from": "whole_1"
-   },
-   "street_2": {
-    "place": "street",
-    "text": "al carrer Vidal i Barraquer.",
-    "file": "pieces/street_2.flac",
-    "cut_from": "whole_2"
-   },
-   "street_3": {
-    "place": "street",
-    "text": "al passeig Marítim.",
-    "file": "pieces/street_3.flac",
-    "cut_from": "whole_3"
-   },
-   "street_4": {
-    "place": "street",
-    "text": "a l'avinguda Catalunya.",
-    "file": "pieces/street_4.flac",
-    "cut_from": "whole_4"
-   },
-   "street_5": {
-    "place": "street",
-    "text": "a l'avinguda Roma.",
-    "file": "pieces/street_5.flac",
-    "cut_from": "whole_5"
-   },
-   "street_6": {
-    "place": "street",
-    "text": "a la Via Augusta.",
-    "file": "pieces/street_6.flac",
-    "cut_from": "whole_6"
-   },
-   "street_7": {
-    "place": "street",
-    "text": "al carrer Rovira i Virgili.",
-    "file": "pieces/street_7.flac",
-    "cut_from": "whole_7"
-   },
-   "street_8": {
-    "place": "street",
-    "text": "al carrer Pere Martell.",
-    "file": "pieces/street_8.flac",
-    "cut_from": "whole_8"
-   },
-   "street_9": {
-    "place": "street",
-    "text": "a la plaça Imperial Tàrraco.",
-    "file": "pieces/street_9.flac",
-    "cut_from": "whole_9"
-   },
-   "street_10": {
-    "place": "street",
-    "text": "a la Part Alta.",
-    "file": "pieces/street_10.flac",
-    "cut_from": "whole_10"
-   },
-   "street_11": {
-    "place": "street",
-    "text": "a l'Eixample.",
-    "file": "pieces/street_11.flac",
-    "cut_from": "whole_11"
-   },
-   "street_12": {
-    "place": "street",
-    "text": "a la zona del port.",
-    "file": "pieces/street_12.flac",
-    "cut_from": "whole_12"
-   },
-   "car_0": {
-    "place": "car",
-    "text": "Condueix un SEAT Ibiza",
-    "file": "pieces/car_0.flac",
-    "cut_from": "whole_0"
-   },
-   "car_1": {
-    "place": "car",
-    "text": "Condueix un SEAT León",
-    "file": "pieces/car_1.flac",
-    "cut_from": "whole_1"
-   },
-   "car_2": {
-    "place": "car",
-    "text": "Condueix un SEAT Arona",
-    "file": "pieces/car_2.flac",
-    "cut_from": "whole_2"
-   },
-   "car_3": {
-    "place": "car",
-    "text": "Condueix un Dacia Sandero",
-    "file": "pieces/car_3.flac",
-    "cut_from": "whole_3"
-   },
-   "car_4": {
-    "place": "car",
-    "text": "Condueix un Volkswagen Golf",
-    "file": "pieces/car_4.flac",
-    "cut_from": "whole_4"
-   },
-   "car_5": {
-    "place": "car",
-    "text": "Condueix un Renault Clio",
-    "file": "pieces/car_5.flac",
-    "cut_from": "whole_5"
-   },
-   "car_6": {
-    "place": "car",
-    "text": "Condueix un Toyota Yaris",
-    "file": "pieces/car_6.flac",
-    "cut_from": "whole_6"
-   },
-   "car_7": {
-    "place": "car",
-    "text": "Condueix un Nissan Qashqai",
-    "file": "pieces/car_7.flac",
-    "cut_from": "whole_7"
-   },
-   "car_8": {
-    "place": "car",
-    "text": "Condueix un Ford Focus",
-    "file": "pieces/car_8.flac",
-    "cut_from": "whole_8"
-   },
-   "car_9": {
-    "place": "car",
-    "text": "Condueix un Ford Fiesta",
-    "file": "pieces/car_9.flac",
-    "cut_from": "whole_9"
-   },
-   "car_10": {
-    "place": "car",
-    "text": "Condueix un turisme",
-    "file": "pieces/car_10.flac",
-    "cut_from": "whole_10"
-   },
-   "car_11": {
-    "place": "car",
-    "text": "Condueix un tot terreny",
-    "file": "pieces/car_11.flac",
-    "cut_from": "whole_11"
-   },
-   "car_12": {
-    "place": "car",
-    "text": "Condueix un monovolum",
-    "file": "pieces/car_12.flac",
-    "cut_from": "whole_12"
-   },
-   "colour_0": {
-    "place": "colour",
-    "text": "de color blanc,",
-    "file": "pieces/colour_0.flac",
-    "cut_from": "whole_0"
-   },
-   "colour_1": {
-    "place": "colour",
-    "text": "de color gris,",
-    "file": "pieces/colour_1.flac",
-    "cut_from": "whole_1"
-   },
-   "colour_2": {
-    "place": "colour",
-    "text": "de color negre,",
-    "file": "pieces/colour_2.flac",
-    "cut_from": "whole_2"
-   },
-   "colour_3": {
-    "place": "colour",
-    "text": "de color blau,",
-    "file": "pieces/colour_3.flac",
-    "cut_from": "whole_3"
-   },
-   "colour_4": {
-    "place": "colour",
-    "text": "de color vermell,",
-    "file": "pieces/colour_4.flac",
-    "cut_from": "whole_4"
-   },
-   "colour_5": {
-    "place": "colour",
-    "text": "de color verd,",
-    "file": "pieces/colour_5.flac",
-    "cut_from": "whole_5"
-   },
-   "colour_6": {
-    "place": "colour",
-    "text": "de color beix,",
-    "file": "pieces/colour_6.flac",
-    "cut_from": "whole_6"
-   },
-   "colour_7": {
-    "place": "colour",
-    "text": "de color groc,",
-    "file": "pieces/colour_7.flac",
-    "cut_from": "whole_7"
-   },
-   "way_0": {
-    "place": "way",
-    "text": "direcció nord.",
-    "file": "pieces/way_0.flac",
-    "cut_from": "whole_0"
-   },
-   "way_1": {
-    "place": "way",
-    "text": "direcció sud.",
-    "file": "pieces/way_1.flac",
-    "cut_from": "whole_1"
-   },
-   "way_2": {
-    "place": "way",
-    "text": "direcció est.",
-    "file": "pieces/way_2.flac",
-    "cut_from": "whole_2"
-   },
-   "way_3": {
-    "place": "way",
-    "text": "direcció oest.",
-    "file": "pieces/way_3.flac",
-    "cut_from": "whole_3"
-   },
-   "way_4": {
-    "place": "way",
-    "text": "direcció al port.",
-    "file": "pieces/way_4.flac",
-    "cut_from": "whole_4"
-   },
-   "way_5": {
-    "place": "way",
-    "text": "direcció a la platja.",
-    "file": "pieces/way_5.flac",
-    "cut_from": "whole_5"
-   },
-   "way_6": {
-    "place": "way",
-    "text": "direcció a la Part Alta.",
-    "file": "pieces/way_6.flac",
-    "cut_from": "whole_6"
-   },
-   "way_7": {
-    "place": "way",
-    "text": "direcció a l'estació.",
-    "file": "pieces/way_7.flac",
-    "cut_from": "whole_7"
+   "colour": {
+    "de color blanc": {
+     "file": "pieces/roger_colour_de_color_blanc.flac",
+     "by": "roger",
+     "voice_id": "jJXybUn5IrBneAMGBRxv",
+     "model": "eleven_v4",
+     "language": "ca",
+     "settings": {
+      "stability": 0.5
+     },
+     "direction": "[matter-of-fact, quick, used to it]",
+     "seed": 7341,
+     "date": "2026-12-29",
+     "cut_from": "Condueix un SEAT Ibiza de color blanc."
+    },
+    "de color gris": {
+     "file": "pieces/roger_colour_de_color_gris.flac",
+     "by": "roger",
+     "voice_id": "jJXybUn5IrBneAMGBRxv",
+     "model": "eleven_v4",
+     "language": "ca",
+     "settings": {
+      "stability": 0.5
+     },
+     "direction": "[matter-of-fact, quick, used to it]",
+     "seed": 7341,
+     "date": "2026-12-29",
+     "cut_from": "Atenció, ha canviat de vehicle. Condueix un SEAT León de color gris."
+    },
+    "de color negre": {
+     "file": "pieces/roger_colour_de_color_negre.flac",
+     "by": "roger",
+     "voice_id": "jJXybUn5IrBneAMGBRxv",
+     "model": "eleven_v4",
+     "language": "ca",
+     "settings": {
+      "stability": 0.5
+     },
+     "direction": "[matter-of-fact, quick, used to it]",
+     "seed": 7341,
+     "date": "2026-12-29",
+     "cut_from": "Condueix un SEAT Arona de color negre."
+    },
+    "de color blau": {
+     "file": "pieces/roger_colour_de_color_blau.flac",
+     "by": "roger",
+     "voice_id": "jJXybUn5IrBneAMGBRxv",
+     "model": "eleven_v4",
+     "language": "ca",
+     "settings": {
+      "stability": 0.5
+     },
+     "direction": "[matter-of-fact, quick, used to it]",
+     "seed": 7341,
+     "date": "2026-12-29",
+     "cut_from": "Atenció, ha canviat de vehicle. Condueix un Dacia Sandero de color blau."
+    },
+    "de color vermell": {
+     "file": "pieces/roger_colour_de_color_vermell.flac",
+     "by": "roger",
+     "voice_id": "jJXybUn5IrBneAMGBRxv",
+     "model": "eleven_v4",
+     "language": "ca",
+     "settings": {
+      "stability": 0.5
+     },
+     "direction": "[matter-of-fact, quick, used to it]",
+     "seed": 7341,
+     "date": "2026-12-29",
+     "cut_from": "Condueix un Volkswagen Golf de color vermell."
+    },
+    "de color verd": {
+     "file": "pieces/roger_colour_de_color_verd.flac",
+     "by": "roger",
+     "voice_id": "jJXybUn5IrBneAMGBRxv",
+     "model": "eleven_v4",
+     "language": "ca",
+     "settings": {
+      "stability": 0.5
+     },
+     "direction": "[matter-of-fact, quick, used to it]",
+     "seed": 7341,
+     "date": "2026-12-29",
+     "cut_from": "Atenció, ha canviat de vehicle. Condueix un Renault Clio de color verd."
+    },
+    "de color beix": {
+     "file": "pieces/roger_colour_de_color_beix.flac",
+     "by": "roger",
+     "voice_id": "jJXybUn5IrBneAMGBRxv",
+     "model": "eleven_v4",
+     "language": "ca",
+     "settings": {
+      "stability": 0.5
+     },
+     "direction": "[matter-of-fact, quick, used to it]",
+     "seed": 7341,
+     "date": "2026-12-29",
+     "cut_from": "Condueix un Toyota Yaris de color beix."
+    },
+    "de color groc": {
+     "file": "pieces/roger_colour_de_color_groc.flac",
+     "by": "roger",
+     "voice_id": "jJXybUn5IrBneAMGBRxv",
+     "model": "eleven_v4",
+     "language": "ca",
+     "settings": {
+      "stability": 0.5
+     },
+     "direction": "[matter-of-fact, quick, used to it]",
+     "seed": 7341,
+     "date": "2026-12-29",
+     "cut_from": "Atenció, ha canviat de vehicle. Condueix un Nissan Qashqai de color groc."
+    }
    }
   }
  }

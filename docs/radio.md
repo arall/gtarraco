@@ -9,7 +9,7 @@ What the control room, the patrols, the helicopter and the agents in the street 
 | `public/radio/recordings.json` | the card of every recording: voice, model, language, settings, direction, seed, date, what a machine heard, whether a person found it good. Written by the script |
 | `public/radio/audio/`, `public/radio/pieces/` | the recordings, clean: the sound of a radio is added when they are played |
 | `scripts/street/radio.py` | the list, and new recordings |
-| `scripts/street/radio_pieces.py` | the trial with pieces, see below |
+| `scripts/street/radio_pieces.py` | records the sentences with a street, a car or a colour, see below |
 | `playground/radio.html` | to listen to all of it |
 
 ## Helping
@@ -45,7 +45,13 @@ A sentence, voice or tone that is changed in `lines.json` is recorded again by i
 
 ## Sentences with pieces
 Those with `{place}`, `{car}` or `{colour}` cannot be recorded in one go: the game puts them together. `pieces` in `lines.json` says what is named; all other streets are told by their quarter, all other cars by their kind.
-Whole sentences are read, each with other values, and every piece is cut from the place where it will stand, so that it has the right tune. The trial has 54 pieces out of 13 sentences, with one voice and sentences of its own.
+```sh
+python3 scripts/street/radio_pieces.py               # all of them, both voices of the control room; what did not change costs nothing
+python3 scripts/street/radio_pieces.py roger 7400    # another reading by one voice: a higher number is another one
+```
+- Whole sentences are read, each with other values, and every piece is cut from the place where it will stand, so that it has the right tune. What does not change stays in one piece, however long.
+- **Before a place there must be a pause**, so write a full stop: "robatori de vehicle. {place}" (a comma is mostly read over). Without it the words run into each other ("vehicle a la") and the cut is heard. The script repeats a reading without a pause.
+- Another street or car: add it to `pieces` and run the script. `parts` and `rest` in `recordings.json` say how a line is put together: files or `{piece}`, and the seconds of silence after each.
 
 ## Tried and dropped
 - Single words recorded alone and joined: the tune breaks at every joint.
@@ -54,7 +60,6 @@ Whole sentences are read, each with other values, and every piece is cut from th
 - Codes such as "codi tres": they are of the police of Los Angeles. Plain words instead.
 
 ## To do
-- [ ] Listen to every recording, and decide by ear whether the cuts between pieces are heard.
-- [ ] Record the sentences with pieces, by both voices of the control room.
+- [ ] Listen to the sentences with pieces.
 - [ ] Put it into the game: say each line when its `when` happens (`src/play/police.js`), one at a time, with the effects of the playground.
 - [ ] More streets and cars. Later: clothes and sex of the player, who is always "el sospitós" now.

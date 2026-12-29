@@ -55,6 +55,9 @@ free = unary_union([p for p in getattr(free, 'geoms', [free]) if p.intersects(wa
 # It runs on under the fronts, whose doors stand back; not into the pits of the circus, nor over what is surveyed already.
 outline = free.buffer(.7, join_style='mitre').intersection(reach).difference(old).difference(pits).buffer(0)
 outline = unary_union([p for p in getattr(outline, 'geoms', [outline]) if p.intersects(walk)])
+# The excavation cut follows the lower wall. Carry the walk to the actual
+# upper railing and overlap its coping by a few centimetres.
+outline = outline.union(Polygon([(207.89,-45.31),(208.54,-46.6),(214.05,-41.4),(213.96,-41.02)]))
 plan = Plan(outline)
 # Ferrers and Enrejolat continue in their own surveys.
 ends = [PALLOL.end(9.5, 0, -1, 0, 12), COMTE.end(14, 0, -1, 0, 5), MEDIONA.end(22, 0, -1, 0, 5), NATZARET.end(19, 0, -1, 0, 5)]

@@ -260,6 +260,7 @@ const traffic = mapOnly || location.search.includes('notraffic') ? null : new Tr
 if (traffic) { traffic.meet(crowd); crowd.traffic = traffic; }
 const signals = new Signals(lights, ground, blocks);
 scene.add(signals.group);
+furniture.userData.hang();
 if (crowd) crowd.seats = [...furniture.userData.seats, ...station.userData.seats];
 const walker = mapOnly ? null : await human('player', { rhythm: 0.5 }, false);
 // All that moves: its shadows are drawn every frame. `mine` is what the player moves.
@@ -321,7 +322,7 @@ go(START);
 onOption(() => { document.body.classList.toggle('nohelp', !options.help); if (play.paused) { resize(); finisher.render(); } });
 
 const updateAudio = my.sound = setupAudio();
-play.volume = updateAudio.volume;
+play.volume = updateAudio.volume; play.speaker = updateAudio.radio;
 { const b = document.createElement('button'), label = () => b.setAttribute('aria-label', b.title = words('menu')); b.id = 'pages'; b.textContent = '☰'; b.onclick = () => { b.blur(); play.menu(); }; label(); onLanguage(label); $('#menu').append(b); }
 const heading = new THREE.Vector3();
 finisher.before = (fresh) => { sight.update(camera); shade.update(me, heading, fresh); };

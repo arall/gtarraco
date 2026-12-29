@@ -1,0 +1,78 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Radio · Tarragona</title>
+<style>select{max-width:100%}
+body{background:#10171e;color:#eef3fb;font:17px system-ui;margin:8vh auto;padding:20px;max-width:650px}small,output{color:#7fe8cb;font:14px monospace}section{display:flex;flex-wrap:wrap;gap:16px}label{display:grid;gap:8px;flex:auto;color:#adbed0}select,button{font:inherit;padding:12px;background:#203040;color:white;border:1px solid #425365;border-radius:7px}input[type=range]{padding:0}button{cursor:pointer}#play{background:#7fe8cb;color:#10202b}p{padding:22px;background:#182630;line-height:1.6;border-left:3px solid #7fe8cb}footer{margin-top:24px;color:#91a7bb;font-size:14px}output{display:block;margin:22px 0}
+table{width:100%;border-collapse:collapse;font-size:15px}td{padding:8px 6px;border-top:1px solid #2a3a48;vertical-align:top;line-height:1.5}td:first-child{color:#adbed0;width:34%}h3{color:#7fe8cb;margin:28px 0 6px}i{color:#7fe8cb;font-style:normal}
+.say{padding:2px 8px;font-size:13px;margin:2px 4px 2px 0}output{position:sticky;top:0;background:#10171e;padding:10px 0}
+.say.on{background:#7fe8cb;color:#10202b}pre{background:#182630;padding:14px;white-space:pre-wrap;font-size:13px}
+</style>
+<small>TARRAGONA / CANAL 01</small><h1>Emisora policial</h1>
+<section><label>Sonido<select id="mode"><option value="radio">Emisora<option value="clean">Voz limpia</select></label><label>Estática<input type="range" id="hiss" min="0" max="40" value="12"></label><button id="stop">■ Parar</button></section>
+<output aria-live="polite">En espera</output><p id="talk" lang="ca">…</p>
+<h2>Frases con calle, coche y color</h2><section id="picks"></section><br><section id="mix"></section>
+<h2>Conversaciones de prueba</h2><section id="scenes"></section>
+<h2>Lista de frases</h2><footer>▶ escuchar · ✓ está bien · ✗ hay que repetirla. Cómo ayudar: docs/radio.md</footer><pre id="told"></pre><div id="lines"></div>
+<footer>Voces de ElevenLabs · Tonos recreados · Frases propias</footer>
+<script type="module">
+const $ = s => document.querySelector(s), status = $('output'), get = (u) => fetch(u).then(r => r.ok ? r.json() : null).catch(() => null);
+let ctx;
+function stop(){ ctx?.close(); ctx = null; status.textContent = 'En espera'; }
+$('#stop').onclick = stop;
+const button = (where, title, run) => { const b = document.createElement('button'); b.textContent = title; b.onclick = run; $(where).append(b); return b; };
+/** lines: { who, by, text, parts: [[file, seconds of rest], ...] }. Who is on the radio is heard through it; an agent on foot is not, a car speaks through its loudspeaker. */
+const WHO = { central: 'Central', patrol: 'Patrulla', alfa: 'Alfa 1', bravo: 'Bravo 2', aire: 'Helicóptero', air: 'Helicóptero', foot: 'Agente a pie', megaphone: 'Megáfono' };
+async function talk(lines){
+  stop(); const c = ctx = new AudioContext(), fx = $('#mode').value === 'radio'; status.textContent = 'Cargando…'; $('#talk').replaceChildren();
+  const clips = await Promise.all(lines.map((l) => Promise.all(l.parts.map(async ([q]) => c.decodeAudioData(await (await fetch(`/radio/${q}`)).arrayBuffer()))))); if (ctx !== c) return;
+  const noise = c.createBuffer(1, c.sampleRate * 2, c.sampleRate), d = noise.getChannelData(0); let seed = 731; for (let i = 0; i < d.length; i++) { seed = seed * 16807 % 2147483647; d[i] = seed / 1073741824 - 1; }
+  const chain = (low, high, drive) => { const bus = c.createGain(), hi = c.createBiquadFilter(), lo = c.createBiquadFilter(), dirt = c.createWaveShaper(), press = c.createDynamicsCompressor(); bus.gain.value = .85; hi.type = 'highpass'; hi.frequency.value = low; hi.Q.value = .8; lo.frequency.value = high; dirt.curve = Float32Array.from({ length: 513 }, (_, i) => Math.tanh((i - 256) / 256 * drive) / Math.tanh(drive)); press.threshold.value = -26; press.ratio.value = 7; bus.connect(hi).connect(dirt).connect(lo).connect(press).connect(c.destination); return { bus, press }; };
+  const plain = c.createGain(); plain.gain.value = .85; plain.connect(c.destination);
+  const bus = fx ? chain(380, 2900, 2.2).bus : plain, horn = fx ? chain(480, 4200, 3) : null; if (horn) { const late = c.createDelay(), less = c.createGain(); late.delayTime.value = .09; less.gain.value = .3; horn.press.connect(late).connect(less).connect(c.destination); }   // the street answers
+  const tone = (f, at, long) => { const o = c.createOscillator(), g = c.createGain(); o.frequency.value = f; g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(.05, at + .004); g.gain.setValueAtTime(.05, at + long - .006); g.gain.linearRampToValueAtTime(0, at + long); o.connect(g).connect(bus); o.start(at); o.stop(at + long); };
+  const hiss = (from, to, level, chop) => { const n = c.createBufferSource(), g = c.createGain(); n.buffer = noise; n.loop = true; g.gain.setValueAtTime(level * 4, from); g.gain.linearRampToValueAtTime(level, from + .05); g.gain.setValueAtTime(level, to - .05); g.gain.linearRampToValueAtTime(level * 6, to - .02); g.gain.linearRampToValueAtTime(0, to); n.connect(g).connect(bus);
+    if (chop) { const o = c.createOscillator(), a = c.createGain(), b = c.createGain(), m = c.createBufferSource(); o.type = 'sawtooth'; o.frequency.value = 26; a.gain.value = b.gain.value = .05; m.buffer = noise; m.loop = true; o.connect(a).connect(b.gain); m.connect(b).connect(bus); for (const q of [o, m]) { q.start(from); q.stop(to); } } n.start(from); n.stop(to); };
+  let at = c.currentTime + .1; const level = Number($('#hiss').value) / 1000, rows = [];
+  lines.forEach((l, i) => {
+    const from = at, air = fx && !['foot', 'megaphone'].includes(l.who), into = l.who === 'foot' ? plain : l.who === 'megaphone' ? horn?.bus ?? plain : bus;
+    if (air) { for (let k = 0; k < 3; k++) tone(1040, at + .03 + k * .055, .034); at += .24; }
+    l.parts.forEach(([, rest], n) => { const s = c.createBufferSource(); s.buffer = clips[i][n]; s.connect(into); s.start(at); at += clips[i][n].duration + rest; });
+    if (air) { hiss(from, at + .12, level, l.who === 'aire' || l.who === 'air'); at += .12; } rows.push([from, at, l]); at += .35;
+  });
+  status.textContent = 'EN EMISIÓN';
+  const show = () => { if (ctx !== c) return; const now = c.currentTime; $('#talk').replaceChildren(...rows.filter(([f]) => f <= now).map(([, t, l]) => { const e = document.createElement('div'), b = document.createElement('b'); b.textContent = WHO[l.who] + ': '; e.append(b, l.text); e.style.opacity = now > t ? .55 : 1; return e; })); if (now > at) status.textContent = 'En espera'; else requestAnimationFrame(show); }; show();
+}
+const list = await get('/radio/lines.json'), done = await get('/radio/recordings.json') ?? { lines: {}, pieces: {} }, say = (r) => ({ ...r, parts: [[r.file, 0]] });
+// ---- sentences with pieces, put together as the game will
+const NAMES = { place: 'Dónde', car: 'Coche', colour: 'Color' }, any = (l) => l[Math.floor(Math.random() * l.length)], sets = done.pieces, split = Object.entries(done.lines).filter(([, r]) => r.parts);
+/** One of them with these values: { place, car, colour }, as they are written in lines.json. */
+const built = (r, v) => { const of = (f) => f.startsWith('{') ? sets[r.by][f.slice(1, -1)][v[f.slice(1, -1)]].file : f; return { who: r.who, by: r.by, text: r.text.replace(/\{(\w+)\}/g, (_, k) => v[k]).replace(/(\. )(\p{L})/gu, (_, a, b) => a + b.toUpperCase()), parts: r.parts.map((f, i) => [of(f), Math.max(0, r.rest[i])]) }; };
+const chance = (by) => Object.fromEntries(Object.keys(NAMES).map((k) => [k, any(Object.keys(sets[by][k]))]));
+if (split.length) {
+  const field = (title, id, options) => { const l = document.createElement('label'), s = document.createElement('select'); s.id = id; l.append(title, s); for (const [text, value] of options) s.append(new Option(text, value)); $('#picks').append(l); };
+  field('Frase', 'p_line', split.map(([n, r]) => [`${list.voices[r.by].name}: ${r.text.replace('{place}', '[on]').replace('{car}', '[cotxe]').replace('{colour}', '[color]')}`, n]));
+  for (const k of Object.keys(NAMES)) field(NAMES[k], 'p_' + k, Object.keys(sets[split[0][1].by][k]).map((v) => [v, v]));
+  button('#mix', '▶ Lo elegido', () => talk([built(done.lines[$('#p_line').value], Object.fromEntries(Object.keys(NAMES).map((k) => [k, $('#p_' + k).value])))]));
+  button('#mix', '▶ Una al azar', () => { const [, r] = any(split); talk([built(r, chance(r.by))]); });
+  button('#mix', '▶ Seis al azar', () => talk(Array.from({ length: 6 }, () => { const [, r] = any(split); return built(r, chance(r.by)); })));
+}
+// ---- trial talks, of the recordings there are
+const TALKS = { 'Persecución': ['sent_0_pol', 'seen_1_marc', 'fast_1_gabriel', 'lost_0_marc', 'lost_back_0_montserrat', 'search_0_pol', 'again_0_gabriel', 'halt_foot_1_joan', 'halt_foot_5_alex', 'caught_0_gabriel', 'caught_back_0_montserrat'],
+  'Agente herido': ['police_1_gabriel', 'police_back_0_roger', 'sent_1_marc'], 'Control de carretera': ['block_0_gabriel', 'halt_car_1_artur', 'through_0_marc', 'arro_0_roger'], 'Helicóptero': ['gei_0_montserrat', 'air_comes_0_jordi', 'air_seen_1_jordi', 'air_lost_0_jordi', 'clear_0_montserrat'] };
+for (const [title, names] of Object.entries(TALKS)) { const l = names.map((n) => done.lines[n]).filter(Boolean).map(say); if (l.length) button('#scenes', '▶ ' + title, () => talk(l)); }
+// ---- the list, and what one thinks of each
+const NOTE = { central: 'Central', patrol: 'Patrulla', air: 'Helicóptero', foot: 'Agente a pie', megaphone: 'Megáfono' }, marks = {}; let group, table;
+const told = () => { $('#told').textContent = Object.entries(marks).map(([n, m]) => m === true ? `python3 scripts/street/radio.py ok ${n}` : `python3 scripts/street/radio.py redo ${n} "${m}"`).join('\n') || 'Marca frases en la lista y aquí saldrán los comandos.'; }; told();
+for (const l of list.lines) {
+  if (l.group !== group) { group = l.group; const h = document.createElement('h3'); h.textContent = group; table = document.createElement('table'); $('#lines').append(h, table); }
+  const row = table.insertRow(), a = row.insertCell(), b = row.insertCell(), who = document.createElement('i'); a.textContent = l.when_es; who.textContent = NOTE[l.who]; b.lang = 'ca'; b.append(who);
+  l.say.forEach((q, n) => {
+    const d = document.createElement('div'); d.textContent = q.text.replace('{place}', '[on]').replace('{car}', '[cotxe]').replace('{colour}', '[color]') + ' '; b.append(d);
+    for (const by of q.by ? [q.by] : list.cast[l.who]) {
+      const name = `${l.id}_${n}_${by}`, r = done.lines[name], line = document.createElement('div'); d.append(line); if (!r) { line.textContent = `${list.voices[by].name}: sin grabar`; continue; }
+      const small = (text, title, run) => { const e = document.createElement('button'); e.className = 'say'; e.textContent = text; e.title = title; e.onclick = run; line.append(e); return e; };
+      small('▶ ' + list.voices[by].name, name, () => talk([r.parts ? built(r, chance(r.by)) : say(r)]));
+      const yes = small('✓', 'Está bien', () => { marks[name] = true; show(); }), no = small('✗', 'Repetir', () => { const why = prompt('¿Qué le pasa?', ''); if (why) { marks[name] = why.replace(/["`$\\]/g, "'"); show(); } });
+      const show = () => { const m = marks[name] ?? (r.good || r.redo || null); yes.classList.toggle('on', m === true); no.classList.toggle('on', typeof m === 'string'); told(); }; show();
+    }
+  });
+}
+</script></html>

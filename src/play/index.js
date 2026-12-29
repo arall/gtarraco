@@ -9,6 +9,7 @@ import { State } from './state.js';
 import { Extras } from './extras.js';
 import { Jobs, WORK } from './jobs.js';
 import { Police } from './police.js';
+import { Dispatch } from './dispatch.js';
 import { Finisher } from '../engine/finish.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
@@ -216,7 +217,7 @@ async function begin({ renderer, scene, city, ground, blocks, me, keys, clock, s
       const price = Math.round(MEND + (car.hurt ?? 0) * DENT), afford = Math.max(state.cash, state.bank);
       if (car.hurt) { const b = h('button', { onclick: () => { if (state.pay(price)) garage.mend(); again(); } }, t('mend')); b.dataset.do = 'mend'; b.disabled = afford < price; page.append(row(t('mend'), euro(price), b)); } else page.append(h('p', {}, t('sound_car')));
       page.append(row(t('paint'), euro(PAINT), ...Object.entries(PAINTS).map(([name, colour]) => {
-        const b = h('button', { className: 'paint', title: t(`paint_${name}`), onclick: () => { if (!state.pay(PAINT)) return; garage.paint(colour); if (police.stars && !police.seen) { police.clear(); tell(t('unknown')); } again(); } }); b.style.background = colour; b.dataset.do = name; b.setAttribute('aria-label', b.title); b.disabled = afford < PAINT; return b;
+        const b = h('button', { className: 'paint', title: t(`paint_${name}`), onclick: () => { if (!state.pay(PAINT)) return; garage.paint(colour); if (police.stars && !police.seen) { police.clear(); radio.tell('clear'); tell(t('unknown')); } again(); } }); b.style.background = colour; b.dataset.do = name; b.setAttribute('aria-label', b.title); b.disabled = afford < PAINT; return b;
       })));
     });
   }
@@ -239,7 +240,7 @@ async function begin({ renderer, scene, city, ground, blocks, me, keys, clock, s
 
   /** They have one: a fine, and out of the police station the next morning. */
   async function arrest(n) {
-    if (busy) return; busy = true; keys.clear(); me.v = 0; button.textContent = ''; jobs.stop(); tell(t('caught'), 3); await dim(1, 1.2);
+    if (busy) return; busy = true; keys.clear(); me.v = 0; button.textContent = ''; jobs.stop(); radio.tell('caught'); tell(t('caught'), 3); await dim(1, 1.2);
     const p = nearest('police'), paid = state.charge(FINE * n); police.clear(); state.day++; last = clock.minute = MORNING; if (p) { const [x, z] = door(p); settle(x, z, Math.atan2(p.x - x, p.z - z)); }
     keys.clear(); record(); aim(); purse(); await wait(0.6); tell(`${p?.name ?? ''}\n${t('fine', { sum: euro(paid) })}`, 6); busy = false; await dim(0, 1);
   }
@@ -254,7 +255,10 @@ async function begin({ renderer, scene, city, ground, blocks, me, keys, clock, s
   }
 
   // ---------------------------------------------------------------- police and work
-  const extras = crowd && new Extras(crowd), police = new Police({ scene, me, ground, blocks, traffic, crowd, cars, extras, changed: () => wanted(), arrives: (force) => tell(t(`force_${force}`)), caught: (n) => arrest(n).catch((e) => { console.error('police', e); busy = false; curtain.style.opacity = 0; }) });
+  const extras = crowd && new Extras(crowd), police = new Police({ scene, me, ground, blocks, traffic, crowd, cars, extras, changed: () => wanted(), arrives: (force) => tell(t(`force_${force}`)), tells: (...q) => radio.tell(...q), caught: (n) => arrest(n).catch((e) => { console.error('police', e); busy = false; curtain.style.opacity = 0; }) });
+  /** The name of the paint that is most like that of a car. */
+  const dyes = Object.entries({ ...cars?.paints, yellow: [PAINTS.yellow] }).flatMap(([name, list]) => list.map((v) => [name, new THREE.Color(v)])), dyed = ({ colour: c }) => dyes.map(([name, d]) => [(c.r - d.r) ** 2 + (c.g - d.g) ** 2 + (c.b - d.b) ** 2, name]).sort((a, b) => a[0] - b[0])[0][1];
+  const radio = new Dispatch({ police, me, street, car: () => garage.car, shape: (c) => cars.kinds[c.name]?.shape, colour: dyed, speaker: () => play.speaker });
   const jobs = new Jobs({ me, city, ground, blocks, places, traffic, extras, wardrobe: crowd?.wardrobe, zone, door,
     asks: (aboard) => { aim(); if (!aboard) return; tell(t('goTo', { name: jobs.goal.name })); }, ends: (why) => { aim(); tell(t(why), 5); },
     paid: (kind, sum) => { state.earn(sum); state.worked[kind] = (state.worked[kind] ?? 0) + 1; state.save(); purse(); tell(`+ ${euro(sum)}\n${t(`work_${kind}`)}`); } });
@@ -310,8 +314,8 @@ async function begin({ renderer, scene, city, ground, blocks, me, keys, clock, s
   }
 
   const play = {
-    inside: false, flying: false, began: false, volume: null, state, places, mark, follow,
-    get paused() { return menu.on; }, get agents() { return police.agents; }, get siren() { return police.siren; }, get rotor() { return police.air.on ? police.air : null; }, get skill() { return state.skill; }, police, jobs,
+    inside: false, flying: false, began: false, volume: null, speaker: null, state, places, mark, follow,
+    get paused() { return menu.on; }, get agents() { return police.agents; }, get siren() { return police.siren; }, get rotor() { return police.air.on ? police.air : null; }, get skill() { return state.skill; }, police, radio, jobs,
     /** Something was done that is not allowed: src/play/police.js. */
     wrong(kind, much) { if (!busy && !play.inside && !play.flying) police.wrong(kind, much); },
     /** The driven car struck something with so many m/s. */
@@ -340,7 +344,7 @@ async function begin({ renderer, scene, city, ground, blocks, me, keys, clock, s
     sprint: (want, dt) => state.sprint(want, dt),
     update(dt, flying) {
       play.flying = flying; play.began = true; state.heal(dt); since += dt; if (since > 10 && !busy) { since = 0; record(flying); }
-      police.draw(performance.now() / 1000);
+      police.draw(performance.now() / 1000); radio.update(dt, flying);
       if (beam.visible) { const d = Math.hypot(beam.position.x - me.x, beam.position.z - me.z); for (const m of beam.children) m.material.uniforms.o.value = m.userData.o * Math.min(1, Math.max(0, (d - 1.5) / 3)); }
       beam.scale.y = 1 + 0.06 * Math.sin(performance.now() / 400); beam.updateMatrixWorld(true);
       if (count++ % 12) return;

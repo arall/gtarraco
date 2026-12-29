@@ -1,0 +1,718 @@
+{
+ "note": "What is said on the police radio, and when. This is the file to edit: docs/radio.md says how. What was recorded, with which voice and settings, is in recordings.json, which scripts/street/radio.py writes.",
+ "speech": {
+  "provider": "elevenlabs",
+  "model": "eleven_v4",
+  "language": "ca",
+  "settings": {
+   "stability": 0.5
+  },
+  "seeds": [
+   7341,
+   7342,
+   7343
+  ]
+ },
+ "tones": {
+  "calm": "[matter-of-fact, quick, used to it]",
+  "busy": "[focused, quick]",
+  "tense": "[urgent, out of breath]",
+  "shout": "[shouting, running]",
+  "command": "[loud, firm, commanding]"
+ },
+ "voices": {
+  "montserrat": {
+   "name": "Montserrat",
+   "id": "RX8mZNc4GFknROLlNmXp"
+  },
+  "roger": {
+   "name": "Roger",
+   "id": "jJXybUn5IrBneAMGBRxv"
+  },
+  "marc": {
+   "name": "Marc",
+   "id": "ydw9D3WdoSqI3pKACdWC"
+  },
+  "gabriel": {
+   "name": "Gabriel",
+   "id": "gVPrsdPwbJWr1d81hITr"
+  },
+  "pol": {
+   "name": "Pol",
+   "id": "Nb3HJGCSWNwK3GLE9GZW"
+  },
+  "jordi": {
+   "name": "Jordi",
+   "id": "MkMWwxXseqAw2DV4TVex"
+  },
+  "artur": {
+   "name": "Artur",
+   "id": "wbmsWCrRorQfV2e8Pva9"
+  },
+  "joan": {
+   "name": "Joan Ferrer",
+   "id": "W7tMyslkhD9s24SbbJiM"
+  },
+  "alex": {
+   "name": "Àlex",
+   "id": "q4qwq5jNxjDi8UoNUCsM"
+  }
+ },
+ "cast": {
+  "central": [
+   "montserrat",
+   "roger"
+  ],
+  "patrol": [
+   "marc",
+   "gabriel",
+   "pol"
+  ],
+  "air": [
+   "jordi"
+  ],
+  "foot": [
+   "artur",
+   "joan",
+   "alex"
+  ],
+  "megaphone": [
+   "joan",
+   "artur"
+  ]
+ },
+ "lines": [
+  {
+   "id": "steal",
+   "group": "Avisos",
+   "when": "One steals a car and somebody sees it",
+   "when_es": "Robas un coche y alguien lo ve",
+   "who": "central",
+   "say": [
+    {
+     "text": "Atenció a totes les unitats, robatori de vehicle. {place}.",
+     "tone": "calm"
+    },
+    {
+     "text": "Central a patrulles, s'acaben d'endur un cotxe. {place}.",
+     "tone": "calm"
+    }
+   ]
+  },
+  {
+   "id": "person",
+   "group": "Avisos",
+   "when": "One runs somebody over",
+   "when_es": "Atropellas a alguien",
+   "who": "central",
+   "say": [
+    {
+     "text": "Atenció, atropellament amb fugida. {place}. Hi ha una persona ferida.",
+     "tone": "calm"
+    },
+    {
+     "text": "Central a patrulles, han atropellat un vianant. {place}. L'ambulància ja hi va.",
+     "tone": "calm"
+    }
+   ]
+  },
+  {
+   "id": "crash",
+   "group": "Avisos",
+   "when": "One crashes, and that brings the first star",
+   "when_es": "Chocas y te dan la primera estrella",
+   "who": "central",
+   "say": [
+    {
+     "text": "Central a patrulles, conductor perillós. {place}.",
+     "tone": "calm"
+    },
+    {
+     "text": "Ens truquen per un cotxe que va donant cops. {place}.",
+     "tone": "calm"
+    }
+   ]
+  },
+  {
+   "id": "thing",
+   "group": "Avisos",
+   "when": "One knocks down a lamp or the like, and that brings the first star",
+   "when_es": "Tiras mobiliario y te dan la primera estrella",
+   "who": "central",
+   "say": [
+    {
+     "text": "Central a patrulles, danys a la via pública. {place}.",
+     "tone": "calm"
+    }
+   ]
+  },
+  {
+   "id": "police",
+   "group": "Avisos",
+   "when": "An agent is run over or a patrol car is rammed",
+   "when_es": "Atropellas a un agente o embistes una patrulla",
+   "who": "patrol",
+   "say": [
+    {
+     "text": "Central, han envestit una patrulla! Necessitem ajuda!",
+     "tone": "tense",
+     "by": "marc"
+    },
+    {
+     "text": "Agent ferit! Envieu una ambulància!",
+     "tone": "tense",
+     "by": "gabriel"
+    }
+   ]
+  },
+  {
+   "id": "police_back",
+   "group": "Avisos",
+   "when": "Answer to `police`",
+   "when_es": "Respuesta a lo anterior",
+   "who": "central",
+   "say": [
+    {
+     "text": "Rebut, l'ambulància surt ara. Totes les unitats, doneu suport.",
+     "tone": "calm"
+    }
+   ]
+  },
+  {
+   "id": "where",
+   "group": "Posición",
+   "when": "He is seen in another street than before; every 20 s at most",
+   "when_es": "Te ven y has cambiado de calle; como mucho cada 20 s",
+   "who": "central",
+   "say": [
+    {
+     "text": "Última posició, {place}.",
+     "tone": "calm"
+    },
+    {
+     "text": "El tenim localitzat. {place}.",
+     "tone": "calm"
+    }
+   ]
+  },
+  {
+   "id": "car",
+   "group": "Descripción",
+   "when": "He is seen in a car they did not know of",
+   "when_es": "Te ven en un coche que no conocían",
+   "who": "central",
+   "say": [
+    {
+     "text": "{car} {colour}.",
+     "tone": "calm"
+    }
+   ]
+  },
+  {
+   "id": "changed",
+   "group": "Descripción",
+   "when": "He is seen in another car than before",
+   "when_es": "Te ven con otro coche",
+   "who": "central",
+   "say": [
+    {
+     "text": "Atenció, ha canviat de vehicle. {car} {colour}.",
+     "tone": "calm"
+    }
+   ]
+  },
+  {
+   "id": "cruiser",
+   "group": "Descripción",
+   "when": "He is seen in a police car",
+   "when_es": "Te ven con un coche de policía",
+   "who": "central",
+   "say": [
+    {
+     "text": "Atenció, s'ha endut un cotxe patrulla. Repeteixo, va amb un cotxe nostre.",
+     "tone": "calm"
+    }
+   ]
+  },
+  {
+   "id": "foot",
+   "group": "Descripción",
+   "when": "He is seen on foot after having been in a car",
+   "when_es": "Te ven a pie después de ir en coche",
+   "who": "patrol",
+   "say": [
+    {
+     "text": "Ha deixat el cotxe! Va a peu!",
+     "tone": "tense",
+     "by": "pol"
+    },
+    {
+     "text": "Surt corrents! El seguim a peu!",
+     "tone": "tense",
+     "by": "marc"
+    }
+   ]
+  },
+  {
+   "id": "bike",
+   "group": "Descripción",
+   "when": "He is seen on the bike",
+   "when_es": "Te ven en bici",
+   "who": "patrol",
+   "say": [
+    {
+     "text": "Va en bicicleta, central. Sí, en bicicleta.",
+     "tone": "busy",
+     "by": "gabriel"
+    }
+   ]
+  },
+  {
+   "id": "sent",
+   "group": "Patrullas",
+   "when": "A patrol sets out",
+   "when_es": "Sale una patrulla hacia ti",
+   "who": "patrol",
+   "say": [
+    {
+     "text": "Rebut, central. Hi anem.",
+     "tone": "busy",
+     "by": "pol"
+    },
+    {
+     "text": "Som a prop, ens n'encarreguem.",
+     "tone": "busy",
+     "by": "marc"
+    },
+    {
+     "text": "Rebut, sortim cap allà.",
+     "tone": "busy",
+     "by": "gabriel"
+    }
+   ]
+  },
+  {
+   "id": "seen",
+   "group": "Patrullas",
+   "when": "He is seen for the first time",
+   "when_es": "Te ven por primera vez",
+   "who": "patrol",
+   "say": [
+    {
+     "text": "El tenim davant, central.",
+     "tone": "busy",
+     "by": "pol"
+    },
+    {
+     "text": "Ja el veig! Anem a per ell!",
+     "tone": "tense",
+     "by": "marc"
+    }
+   ]
+  },
+  {
+   "id": "again",
+   "group": "Patrullas",
+   "when": "He is seen again after they lost him",
+   "when_es": "Te vuelven a ver después de perderte",
+   "who": "patrol",
+   "say": [
+    {
+     "text": "El tornem a veure!",
+     "tone": "tense",
+     "by": "gabriel"
+    },
+    {
+     "text": "Aquí el tens! Ja el tenim!",
+     "tone": "tense",
+     "by": "pol"
+    }
+   ]
+  },
+  {
+   "id": "fast",
+   "group": "Patrullas",
+   "when": "They follow him at more than 60 km/h",
+   "when_es": "Te siguen y vas a más de 60 km/h",
+   "who": "patrol",
+   "say": [
+    {
+     "text": "Va molt ràpid! Ens costa seguir-lo!",
+     "tone": "tense",
+     "by": "marc"
+    },
+    {
+     "text": "Aquest es matarà! Compte als encreuaments!",
+     "tone": "tense",
+     "by": "gabriel"
+    }
+   ]
+  },
+  {
+   "id": "stuck",
+   "group": "Patrullas",
+   "when": "A queue stops them and they go on on foot",
+   "when_es": "Un atasco los para y siguen a pie",
+   "who": "patrol",
+   "say": [
+    {
+     "text": "Estem encallats al trànsit. Continuem a peu.",
+     "tone": "busy",
+     "by": "pol"
+    }
+   ]
+  },
+  {
+   "id": "lost",
+   "group": "Patrullas",
+   "when": "They do not see him any more",
+   "when_es": "Dejan de verte",
+   "who": "patrol",
+   "say": [
+    {
+     "text": "L'hem perdut, central.",
+     "tone": "busy",
+     "by": "marc"
+    },
+    {
+     "text": "Ha girat i ja no el veiem.",
+     "tone": "busy",
+     "by": "gabriel"
+    }
+   ]
+  },
+  {
+   "id": "lost_back",
+   "group": "Patrullas",
+   "when": "Answer to `lost`",
+   "when_es": "Respuesta a lo anterior",
+   "who": "central",
+   "say": [
+    {
+     "text": "Rebut. Continueu buscant per la zona.",
+     "tone": "calm"
+    },
+    {
+     "text": "Rebut. No pot ser gaire lluny.",
+     "tone": "calm"
+    }
+   ]
+  },
+  {
+   "id": "search",
+   "group": "Patrullas",
+   "when": "They have been searching for a while",
+   "when_es": "Llevan un rato buscando",
+   "who": "patrol",
+   "say": [
+    {
+     "text": "Aquí no hi és. Mirem al carrer del costat.",
+     "tone": "busy",
+     "by": "pol"
+    },
+    {
+     "text": "Res, central. Seguim buscant.",
+     "tone": "busy",
+     "by": "marc"
+    }
+   ]
+  },
+  {
+   "id": "mossos",
+   "group": "Refuerzos",
+   "when": "Two stars: the Mossos come",
+   "when_es": "2 estrellas: salen los Mossos",
+   "who": "central",
+   "say": [
+    {
+     "text": "Demanem suport als Mossos d'Esquadra.",
+     "tone": "calm"
+    }
+   ]
+  },
+  {
+   "id": "block",
+   "group": "Refuerzos",
+   "when": "Three stars: a street is closed",
+   "when_es": "3 estrellas: cortan una calle",
+   "who": "patrol",
+   "say": [
+    {
+     "text": "Control muntat. L'esperem aquí.",
+     "tone": "busy",
+     "by": "gabriel"
+    },
+    {
+     "text": "Carrer tallat, central. Que vingui.",
+     "tone": "busy",
+     "by": "pol"
+    }
+   ]
+  },
+  {
+   "id": "through",
+   "group": "Refuerzos",
+   "when": "He gets past the closed street",
+   "when_es": "Pasas el control sin parar",
+   "who": "patrol",
+   "say": [
+    {
+     "text": "S'ha saltat el control! Continua en marxa!",
+     "tone": "tense",
+     "by": "marc"
+    }
+   ]
+  },
+  {
+   "id": "arro",
+   "group": "Refuerzos",
+   "when": "Four stars: the ARRO comes",
+   "when_es": "4 estrellas: sale la ARRO",
+   "who": "central",
+   "say": [
+    {
+     "text": "Això se'ns escapa de les mans. L'ARRO va cap allà.",
+     "tone": "calm"
+    }
+   ]
+  },
+  {
+   "id": "gei",
+   "group": "Refuerzos",
+   "when": "Five stars: the GEI comes",
+   "when_es": "5 estrellas: sale el GEI",
+   "who": "central",
+   "say": [
+    {
+     "text": "Activem el GEI. Demanem també l'helicòpter.",
+     "tone": "calm"
+    }
+   ]
+  },
+  {
+   "id": "air_comes",
+   "group": "Helicóptero",
+   "when": "The helicopter comes",
+   "when_es": "El helicóptero llega",
+   "who": "air",
+   "say": [
+    {
+     "text": "Central, helicòpter en vol. Arribem de seguida.",
+     "tone": "busy",
+     "by": "jordi"
+    }
+   ]
+  },
+  {
+   "id": "air_seen",
+   "group": "Helicóptero",
+   "when": "The helicopter sees him",
+   "when_es": "Te ve el helicóptero",
+   "who": "air",
+   "say": [
+    {
+     "text": "El tenim a la vista des de dalt.",
+     "tone": "busy",
+     "by": "jordi"
+    },
+    {
+     "text": "El veig perfectament. Us el vaig cantant.",
+     "tone": "busy",
+     "by": "jordi"
+    }
+   ]
+  },
+  {
+   "id": "air_lost",
+   "group": "Helicóptero",
+   "when": "The helicopter loses him",
+   "when_es": "El helicóptero te pierde",
+   "who": "air",
+   "say": [
+    {
+     "text": "Des d'aquí dalt no el veiem. S'ha posat a cobert.",
+     "tone": "busy",
+     "by": "jordi"
+    }
+   ]
+  },
+  {
+   "id": "cool",
+   "group": "Final",
+   "when": "A star goes",
+   "when_es": "Pierdes una estrella",
+   "who": "central",
+   "say": [
+    {
+     "text": "Retirem unitats. La resta, continueu buscant.",
+     "tone": "calm"
+    }
+   ]
+  },
+  {
+   "id": "clear",
+   "group": "Final",
+   "when": "All stars are gone",
+   "when_es": "Se olvidan de ti",
+   "who": "central",
+   "say": [
+    {
+     "text": "Finalitzem la recerca. Torneu tots a la patrulla.",
+     "tone": "calm"
+    }
+   ]
+  },
+  {
+   "id": "caught",
+   "group": "Final",
+   "when": "He is caught",
+   "when_es": "Te detienen",
+   "who": "patrol",
+   "say": [
+    {
+     "text": "Central, detingut. Ja el tenim.",
+     "tone": "busy",
+     "by": "gabriel"
+    },
+    {
+     "text": "El tenim emmanillat. Cap a comissaria.",
+     "tone": "busy",
+     "by": "pol"
+    }
+   ]
+  },
+  {
+   "id": "caught_back",
+   "group": "Final",
+   "when": "Answer to `caught`",
+   "when_es": "Respuesta a lo anterior",
+   "who": "central",
+   "say": [
+    {
+     "text": "Rebut. Bona feina a tots.",
+     "tone": "calm"
+    }
+   ]
+  },
+  {
+   "id": "halt_car",
+   "group": "En la calle",
+   "when": "A police car is close behind him",
+   "when_es": "Un coche de policía te sigue de cerca",
+   "who": "megaphone",
+   "say": [
+    {
+     "text": "Policia! Pari el vehicle!",
+     "tone": "command",
+     "by": "joan"
+    },
+    {
+     "text": "Aturi's a la dreta! Ara mateix!",
+     "tone": "command",
+     "by": "artur"
+    }
+   ]
+  },
+  {
+   "id": "halt_foot",
+   "group": "En la calle",
+   "when": "An agent runs after him",
+   "when_es": "Un agente corre detrás de ti",
+   "who": "foot",
+   "say": [
+    {
+     "text": "Policia! Quiet!",
+     "tone": "shout",
+     "by": "artur"
+    },
+    {
+     "text": "Atura't! No corris!",
+     "tone": "shout",
+     "by": "joan"
+    },
+    {
+     "text": "Para! No tens sortida!",
+     "tone": "shout",
+     "by": "alex"
+    },
+    {
+     "text": "Eh, tu! Atura't ara mateix!",
+     "tone": "shout",
+     "by": "artur"
+    },
+    {
+     "text": "No et moguis!",
+     "tone": "shout",
+     "by": "joan",
+     "near": true
+    },
+    {
+     "text": "A terra! Ensenya'm les mans!",
+     "tone": "shout",
+     "by": "alex",
+     "near": true
+    }
+   ]
+  }
+ ],
+ "pieces": {
+  "place": {
+   "streets": {
+    "Rambla Nova": "a la Rambla Nova",
+    "Rambla Vella": "a la Rambla Vella",
+    "Carrer Cardenal Vidal i Barraquer": "al carrer Vidal i Barraquer",
+    "Passeig Marítim de Rafael Casanova": "al passeig Marítim",
+    "Avinguda de Catalunya": "a l'avinguda Catalunya",
+    "Avinguda de Roma": "a l'avinguda Roma",
+    "Via Augusta": "a la Via Augusta",
+    "Carrer Rovira i Virgili": "al carrer Rovira i Virgili",
+    "Carrer Pere Martell": "al carrer Pere Martell",
+    "Carrer de Pere Martell": "al carrer Pere Martell",
+    "Plaça Imperial Tarraco": "a la plaça Imperial Tàrraco",
+    "Plaça de la Imperial Tarraco": "a la plaça Imperial Tàrraco"
+   },
+   "near": {
+    "Sant Pere del Serrallo": "al Serrallo"
+   },
+   "zones": {
+    "Part Alta": "a la Part Alta",
+    "Eixample": "a l'Eixample",
+    "Barris Marítims": "als barris marítims",
+    "Nou Eixample Nord": "al Nou Eixample",
+    "Nou Eixample Sud": "al Nou Eixample",
+    "Barris de Llevant": "als barris de Llevant"
+   },
+   "else": "a la ciutat"
+  },
+  "car": {
+   "models": {
+    "seat_ibiza": "Condueix un SEAT Ibiza",
+    "seat_leon": "Condueix un SEAT León",
+    "seat_arona": "Condueix un SEAT Arona",
+    "dacia_sandero": "Condueix un Dacia Sandero",
+    "volkswagen_golf": "Condueix un Volkswagen Golf",
+    "renault_clio": "Condueix un Renault Clio",
+    "toyota_yaris_3": "Condueix un Toyota Yaris",
+    "nissan_qashqai": "Condueix un Nissan Qashqai",
+    "ford_focus": "Condueix un Ford Focus",
+    "ford_fiesta": "Condueix un Ford Fiesta"
+   },
+   "bodies": {
+    "hatch": "Condueix un turisme",
+    "suv": "Condueix un tot terreny",
+    "mpv": "Condueix un monovolum"
+   },
+   "else": "Condueix un vehicle"
+  },
+  "colour": {
+   "white": "de color blanc",
+   "grey": "de color gris",
+   "black": "de color negre",
+   "blue": "de color blau",
+   "red": "de color vermell",
+   "green": "de color verd",
+   "beige": "de color beix",
+   "yellow": "de color groc"
+  }
+ }
+}

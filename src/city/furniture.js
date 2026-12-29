@@ -245,7 +245,7 @@ export function makeFurniture(list, ground, blocks) {
     }
   };
   group.userData.seats = seats;
-  group.add(makeStands([...promenade.stands, ...signs], ground, blocks));
+  const stands = makeStands([...promenade.stands, ...signs], ground, blocks); group.add(stands); group.userData.hang = stands.userData.hang;
   const plants = makePlants(promenade.plants, promenade.soil, ground);
   group.add(plants);
   group.userData.update = (camera) => { plants.userData.update(camera); for (const i of all) i.visible = i.boundingSphere.center.distanceTo(camera.position) - i.boundingSphere.radius < SEEN; share(camera.position); };

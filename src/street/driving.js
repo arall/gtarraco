@@ -168,7 +168,13 @@ export class Driving {
 
   upright(t) {
     const { Jolt } = this, r = Math.max(0.05, t.r * 0.8), box = new Jolt.BoxShapeSettings(this.vec(r, t.high / 2 - 0.02, r), 0.02); this.turned(0);
-    const shape = new Jolt.RotatedTranslatedShapeSettings(this.vec(0, t.high / 2 + 0.02, 0), this.q, box).Create().Get(); this.at(t.x, t.y, t.z); this.turned(t.turn);
+    let shape;
+    if (t.plates) {      // the boards of a sign too, or they would lie half in the road
+      const all = new Jolt.StaticCompoundShapeSettings(); all.AddShapeShapeSettings(this.vec(0, t.high / 2 + 0.02, 0), this.q, box, 0);
+      for (const [way, y, wide, tall] of t.plates) { const plate = new Jolt.BoxShapeSettings(this.vec(wide / 2, tall / 2, 0.025), 0.01); this.turned(way); all.AddShapeShapeSettings(this.vec(Math.sin(way) * 0.12, y, Math.cos(way) * 0.12), this.q, plate, 0); }
+      shape = all.Create().Get();
+    } else shape = new Jolt.RotatedTranslatedShapeSettings(this.vec(0, t.high / 2 + 0.02, 0), this.q, box).Create().Get();
+    this.at(t.x, t.y, t.z); this.turned(t.turn);
     this.loose.set(t, this.know({ body: this.free(shape, t.weight[0], true), thing: t, mass: t.weight[0], held: true, needs: t.weight[1], home: [t.x, t.y, t.z, t.turn], x: t.x, z: t.z }));
   }
 

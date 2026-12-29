@@ -24,10 +24,10 @@ const STAYS = 45;                                                      // metres
 const HOLDS = 1.1;                                                    // seconds beside one who stands until he is caught
 const BLOCK = { from: 3, near: 80, far: 190, hidden: 125, every: 22, lasts: 75, crew: 45 };   // stars, metres ahead, metres from which it may appear in sight, seconds between two and that one stands, metres at which its crew runs
 
-/** `caught(stars)` is called when they have one; `changed()` when the stars change, `arrives(force)` when one comes for the first time (or 'block'). */
+/** `caught(stars)` is called when they have one; `changed()` when the stars change, `arrives(force)` when one comes for the first time (or 'block'), `tells(what, kind)` for the radio (dispatch.js). */
 export class Police {
-  constructor({ scene, me, ground, blocks, traffic, crowd, cars, extras, caught, changed, arrives = () => {} }) {
-    Object.assign(this, { me, ground, blocks, traffic, crowd, cars, extras, caught, changed, arrives, points: 0, units: [], agents: [], hidden: 0, seen: false, last: null, look: 0, wait: 0, held: 0, plan: 0, dice: random(9107), met: new Set(), block: null, close: 0 });
+  constructor({ scene, me, ground, blocks, traffic, crowd, cars, extras, caught, changed, arrives = () => {}, tells = () => {} }) {
+    Object.assign(this, { me, ground, blocks, traffic, crowd, cars, extras, caught, changed, arrives, tells, points: 0, units: [], agents: [], hidden: 0, seen: false, last: null, look: 0, wait: 0, held: 0, plan: 0, dice: random(9107), met: new Set(), block: null, close: 0 });
     this.air = new Helicopter({ scene, ground, blocks }); this.helmets = new Helmets(scene);
     this.ways = new Ways(blocks, ground); this.field = null;
     // the blue lights on the roof, one after the other
@@ -43,6 +43,7 @@ export class Police {
     if (!['person', 'police'].includes(kind) && !this.stars && !this.crowd?.all.some((o) => o.walker.group.visible && !o.fallen && near(o)) && !this.traffic.all.some((c) => c.lane && near(c))) return;
     const had = this.stars; this.points = Math.min(MOST, this.points + WRONG[kind] * much);
     if (this.stars > had) { this.last = { x: me.x, z: me.z }; this.hidden = 0; this.there = false; if (!had) this.wait = 2; this.changed(); }
+    this.tells('deed', kind);
   }
 
   /** All is forgotten. */
@@ -53,7 +54,7 @@ export class Police {
   }
 
   /** A star less: down to where the one before begins. */
-  cool() { const n = this.stars; this.points = n > 1 ? STARS[n - 2] : 0; this.hidden = 0; if (n > 1) this.changed(); else this.clear(); }
+  cool() { const n = this.stars; this.points = n > 1 ? STARS[n - 2] : 0; this.hidden = 0; if (n > 1) { this.tells('cool'); this.changed(); } else { this.tells('clear'); this.clear(); } }
 
   /** One of their cars was knocked out of its lane: the crew goes on on foot. */
   rammed(car) { const u = this.units.find((q) => q.car.chase !== q); this.wrong('police'); if (u) for (; u.crew > 0 && this.agents.length < AGENTS; u.crew--) this.alight(car, null, u.force); }
@@ -110,7 +111,7 @@ export class Police {
   shut({ x, z, yaw }) {
     const { cars, blocks } = this, y = this.ground.top(x, z) + 0.6, u = Math.cos(yaw), v = -Math.sin(yaw), room = (q) => blocks.free(x, z, x + u * q * 7.2, z + v * q * 7.2, y) * 7.2, side = room(1) > room(-1) ? 1 : -1, two = room(side) > 6.6;
     const list = (two ? [0, 4.7 * side] : [0]).map((o, i) => { const c = cars.stand({ name: 'mossos_ateca', year: 2020, colour: new THREE.Color(0xffffff), code: plate(2020, this.dice(), this.dice()), x: x + u * o, z: z + v * o, yaw: yaw + (i ? -1 : 1) * side * 1.15, left: true, edges: [] }); cars.stop(c); cars.all.push(c); return c; });
-    cars.eye.x = 1e9; this.block = { x, z, cars: list, crew: 2 * list.length, time: 0 }; this.met.add('block'); this.arrives('block');
+    cars.eye.x = 1e9; this.block = { x, z, yaw, cars: list, crew: 2 * list.length, time: 0 }; this.met.add('block'); this.arrives('block'); this.tells('block');
   }
   /** The street is free again; a car he has taken or that was pushed away stays. */
   open() {
@@ -158,7 +159,7 @@ export class Police {
     }
     if ((this.wait -= dt) < 0 && this.units.length < COME[stars].length + 1 && this.way && this.missing(stars)) {
       const force = this.missing(stars), own = FORCES[force]; this.wait = EVERY; const u = { ...this.way, force, crew: own.crew, halt: false, wants: false }, c = traffic.summon({ name: pick(own.cars, this.dice()), year: own.year, colour: new THREE.Color(own.colour), code: plate(own.year, this.dice(), this.dice()), chase: u, eager: 1, within: this.wide ?? WAY }, camera);
-      if (c) { u.car = c; this.wide = WAY; this.units.push(u); if (!this.met.has(force)) { this.met.add(force); if (force !== 'gut') this.arrives(force); } } else { this.wait = 0.5; this.wide = Math.min(900, (this.wide ?? WAY) + 80); }
+      if (c) { u.car = c; this.wide = WAY; this.units.push(u); this.tells('sent'); if (!this.met.has(force)) { this.met.add(force); if (force !== 'gut') this.arrives(force); } } else { this.wait = 0.5; this.wide = Math.min(900, (this.wide ?? WAY) + 80); }
     }
     for (const u of this.units) if (u.crew === FORCES[u.force].crew && !u.car.turn && !((u.far.get(u.car.lane) ?? Infinity) < ASTRAY) && Math.hypot(u.car.x - me.x, u.car.z - me.z) > 60 && !traffic.seen(u.car, camera)) { traffic.gone(u.car); this.wait = Math.min(this.wait, 0.5); }
     this.units = this.units.filter((u) => u.car.chase === u);
@@ -172,7 +173,7 @@ export class Police {
       u.wants = slow && (this.seen || (foot && !this.there && u.goal.foot > 0)); u.halt = this.seen && slow && (d < (u.halt ? STAYS : NEAR * 0.6) || (foot && there)) || walks || this.agents.some((a) => a.unit === u && (d < 60 || a.comes > 0 || a.lost > 5));
       if (u.halt && c.v < 0.6 && u.crew > 0 && this.agents.length < AGENTS && slow && (walks || (this.seen && (d < STAYS || (foot && there))))) { u.crew--; this.alight(c, u); }
       // Nothing moves before them: on foot from here
-      else if (foot && slow && this.last && !c.turn && c.stuck > STUCK && d < LEAVES) { for (; u.crew > 0 && this.agents.length < AGENTS; u.crew--) this.alight(c, u); this.plan = 0; }
+      else if (foot && slow && this.last && !c.turn && c.stuck > STUCK && d < LEAVES) { if (u.crew > 0 && this.agents.length < AGENTS) this.tells('stuck'); for (; u.crew > 0 && this.agents.length < AGENTS; u.crew--) this.alight(c, u); this.plan = 0; }
     }
 
     let hold = false; this.ways.tick(dt);

@@ -6,6 +6,7 @@ import { createCity } from './city.js';
 import { createTraffic } from './traffic.js';
 import { createSiren } from './siren.js';
 import { createRotor } from './rotor.js';
+import { createRadio } from './radio.js';
 
 export function setupAudio() {
   if (!window.AudioContext) return Object.assign(() => {}, { knock() {} });
@@ -15,7 +16,7 @@ export function setupAudio() {
     const saved = localStorage.getItem('gtarraco.volume');
     if (saved !== null && levels.includes(Number(saved))) volume = Number(saved);
   } catch { /* Storage is optional. */ }
-  let previous = volume || 50, ctx, master, city, bike, car, traffic, siren, rotor, side = null, next = 0;
+  let previous = volume || 50, ctx, master, city, bike, car, traffic, siren, rotor, radio, side = null, next = 0;
   const button = document.createElement('button');
   document.querySelector('#menu').prepend(button);
   const credits = document.createElement('a');
@@ -49,7 +50,7 @@ export function setupAudio() {
         const chance = random(4127), beats = blows(ctx, chance);
         car = createCar(ctx, master, noise, chance, import.meta.env.BASE_URL, beats);
         traffic = createTraffic(ctx, master, noise, beats);
-        siren = createSiren(ctx, master); rotor = createRotor(ctx, master, noise);
+        siren = createSiren(ctx, master); rotor = createRotor(ctx, master, noise); radio = createRadio(ctx, master, noise, import.meta.env.BASE_URL);
         master.gain.setTargetAtTime(volume / 100, ctx.currentTime, 0.12);
       } catch (error) {
         console.warn('Audio unavailable', error);
@@ -93,6 +94,7 @@ export function setupAudio() {
     side = { x, z, rightX: -heading.z / length, rightZ: heading.x / length };
     if (others) update.others = traffic({ ...side, up: fly.on ? fly.y - me.y : 0, inside: !fly.on && me.mode === 'car' }, others, (c) => fly.on || blocks.free(x, z, c.x, c.z, me.y + 1.7) === 1);
     siren(update.alarm ?? null, side); rotor(update.rotor ? { ...update.rotor, up: update.rotor.y - (fly.on ? fly.y : me.y) } : null, side);
+    radio.move(side);
     if (driving) car.load();
     const drives = !fly.on && me.mode === 'car' && driving?.body; car.update(drives ? { rpm: driving.rpm, load: driving.load, speed: driving.speed, skid: driving.skid, dead: driving.dead } : null);
   };
@@ -102,6 +104,8 @@ export function setupAudio() {
     const dx = x - side.x, dz = z - side.z, d = Math.hypot(dx, dz);
     car.knock(kind, strength / (1 + (d / 18) ** 2), 0.8 * (dx * side.rightX + dz * side.rightZ) / Math.hypot(d, 5), wait);
   };
+  /** For src/play/dispatch.js: `say` is false when nobody would hear it. */
+  update.radio = { say: (message) => { if (!ctx || ctx.state !== 'running' || !volume) return false; radio.say(message); return true; }, busy: (line) => !!ctx && !!radio?.busy(line) };
   /** Per cent; sets it when given a number. */
   update.volume = (value) => { if (value !== undefined) change(value); return volume; };
   return update;

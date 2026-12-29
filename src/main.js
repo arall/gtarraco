@@ -64,7 +64,7 @@ import { playerState } from './player/state.js';
 import { setupHud } from './ui/hud.js';
 import { makeTitle } from './ui/title.js';
 import { setupPlay } from './play/index.js';
-import { onOption, options } from './play/options.js';
+import { onOption, options, tools } from './play/options.js';
 import { lastPlace } from './play/state.js';
 
 const $ = (s) => document.querySelector(s);
@@ -260,6 +260,7 @@ const traffic = mapOnly || location.search.includes('notraffic') ? null : new Tr
 if (traffic) { traffic.meet(crowd); crowd.traffic = traffic; }
 const signals = new Signals(lights, ground, blocks);
 scene.add(signals.group);
+furniture.userData.hang();
 if (crowd) crowd.seats = [...furniture.userData.seats, ...station.userData.seats];
 const walker = mapOnly ? null : await human('player', { rhythm: 0.5 }, false);
 // All that moves: its shadows are drawn every frame. `mine` is what the player moves.
@@ -318,10 +319,10 @@ if (title) { my.waiting = true; my.intro = 0; }
 addEventListener('resize', () => { resize(); if (play.paused || title?.still) finisher.render(); });
 resize();
 go(START);
-onOption(() => { document.body.classList.toggle('nohelp', !options.help); if (play.paused) { resize(); finisher.render(); } });
+onOption(() => { document.body.classList.toggle('tools', tools()); if (play.paused) { resize(); finisher.render(); } });
 
 const updateAudio = my.sound = setupAudio();
-play.volume = updateAudio.volume;
+play.volume = updateAudio.volume; play.speaker = updateAudio.radio;
 { const b = document.createElement('button'), label = () => b.setAttribute('aria-label', b.title = words('menu')); b.id = 'pages'; b.textContent = '☰'; b.onclick = () => { b.blur(); play.menu(); }; label(); onLanguage(label); $('#menu').append(b); }
 const heading = new THREE.Vector3();
 finisher.before = (fresh) => { sight.update(camera); shade.update(me, heading, fresh); };
@@ -415,4 +416,4 @@ performance.mark('ride:loaded');
 $('#loading').classList.add('gone');
 title?.open();
 if (new URLSearchParams(location.search).has('debug')) debugging('toggle');
-if (import.meta.env.DEV || import.meta.env.VITE_RIDE_CHECK === '1') window.game = { get driving() { return my.driving; }, get car() { return my.car; }, get knocks() { return my.knocks; }, updateAudio, folk: folkStats, play, signals, sight, shade, relief, paving, finisher, scene, city, settle, places: PLACES, cars, crowd, traffic, trains, station, railwayPlan, zone, change, me, fly, look, keys, go: (i) => go(PLACES[i]), put, blocks, ground, camera, renderer, third: (on) => { my.third = on; } };
+if (import.meta.env.DEV || import.meta.env.VITE_RIDE_CHECK === '1') window.game = { radar: () => navigation.follow(), get driving() { return my.driving; }, get car() { return my.car; }, get knocks() { return my.knocks; }, updateAudio, folk: folkStats, play, signals, sight, shade, relief, paving, finisher, scene, city, settle, places: PLACES, cars, crowd, traffic, trains, station, railwayPlan, zone, change, me, fly, look, keys, go: (i) => go(PLACES[i]), put, blocks, ground, camera, renderer, third: (on) => { my.third = on; } };

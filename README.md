@@ -9,7 +9,7 @@ its people and its trains. In Catalan, Spanish and English.
   The cathedral, the Roman circus, the Balcó, the station and other landmarks have models of their own.
 - **A town that lives.** Cars are met as often as they are registered here, and keep to lanes, traffic lights and rights of way. People walk the pavements, trains keep a timetable.
 - **Driving with real physics.** Springs, tyres that slip, a hand brake; knocks dent the car and bring down lamps and traffic lights.
-- **Missions.** Characters with a voice, health, money, banks and shops, saved games. The first is a tribute to Eduard Boada and his sandwiches; more are wanted, and they are data, not code.
+- **Missions.** Characters with a voice, health, money, banks and shops, saved games. There is one so far; more are wanted, and they are data, not code.
 
 Made with three.js and Jolt Physics, inspired by [bikenyc](https://bikenyc.netlify.app).
 
@@ -29,8 +29,10 @@ Open **http://localhost:5199**.
 - `W A S D` or arrows: pedal, brake and turn. `Shift`: sprint.
 - `C`: camera. `R`: back to the street. Drag: look round.
 - `E`: get off the bike or on it, into a car or out of it, into a shop. `Space`: hand brake of the car. `B`: call the bike.
+- Only with the tools on (`Esc`, options, or `?tools` in the address), for who works on the town: `F`, `G`, `N`, `P`, `X`, `1` to `8` and jumps over the map.
 - `F`: fly or land. `WASD` moves (the higher, the faster), `Space` goes up and `Ctrl` down.
 - `Esc`: menu and saved games. `I`: bag. `J`: missions.
+- `Z`: shows health, money, mission and street, which else come only when they change.
 - `M`: toggle the map. `V`: mute or restore sound.
 - `G`: opens Street View at the same place, to compare by eye. `N`: tells of a fault: on the public page it opens an issue on GitHub, on your own machine it writes to `local/notes/`.
 - `P`: performance (frames, memory, what each kind of thing costs; click one to hide it). `X`: mesh, X-ray, density and overdraw views. `?debug` begins with it.
@@ -52,6 +54,7 @@ Green streets were made house by house. Elsewhere the fronts follow rules and ar
 | **Describe houses** | [AGENTS.md](AGENTS.md), then [docs/houses.md](docs/houses.md) and [docs/fronts.md](docs/fronts.md) | The photographs, on your own disk |
 | **Survey the ground of a street** | [docs/ground.md](docs/ground.md) | The same |
 | **Write a mission** | [docs/missions.md](docs/missions.md) | A story of the town; it plays with subtitles, voices can come later |
+| **Listen to the police radio** | [docs/radio.md](docs/radio.md): play the sentences, mark the good ones and those to repeat | To speak Catalan |
 | **Cars, people, traffic, trains** | [docs/street_life.md](docs/street_life.md) and [docs/humans.md](docs/humans.md) | It depends: a new car is an entry in a catalogue |
 | **Code** | "Known faults" in [AGENTS.md](AGENTS.md) | three.js |
 

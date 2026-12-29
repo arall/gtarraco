@@ -1,6 +1,8 @@
 import { t, onLanguage } from './i18n.js';
 import './atlas.css';
-import { options } from '../play/options.js';
+import { options, tools } from '../play/options.js';
+import { makeRadar } from './radar.js';
+import { makeRoute } from './route.js';
 
 export const sites = [
   [-754,-308,'Plaça Imperial Tàrraco'], [-848,-216,'Estació d’Autobusos'], [-771,211,'Tàrraco Arena Plaça'],
@@ -24,7 +26,7 @@ export const sites = [
 // Rows: zone number, label x/z, closed boundary in game metres.
 import areas from './barris.json';
 const names = {1:'Part Alta',2:'Eixample',3:'Barris Marítims',4:'Nou Eixample Nord',5:'Nou Eixample Sud',12:'Barris de Llevant'};
-function district(x,z) {
+export function district(x,z) {
   for (const [id,,,ring] of areas) {
     let inside = false;
     for (let i=2;i<ring.length;i+=2) {
@@ -67,9 +69,10 @@ function plan(city, ground) {
   return sheet;
 }
 
-export function atlas(city, ground, me, keys, teleport, play) {
+export function atlas(city, ground, me, look, keys, teleport, play) {
   const $ = s => document.querySelector(s), mini = $('#map'), dialog = $('#atlas'), canvas = $('#atlas canvas');
-  const sheet = plan(city,ground), {x0,z0} = city.grid;
+  const sheet = plan(city,ground), {x0,z0} = city.grid, radar = makeRadar(sheet, city.grid, me, look, play), find = makeRoute(city);
+  let route = null, turns = 0;
   let x, z, zoom, chosen = null;
   const layers = document.createElement('div'), card = document.createElement('section'); layers.id = 'layers'; card.hidden = true; dialog.append(card); $('#tops').prepend(layers);
   const button = (text, act) => { const b = document.createElement('button'); b.textContent = text; b.onclick = act; return b; };
@@ -79,14 +82,15 @@ export function atlas(city, ground, me, keys, teleport, play) {
       b.setAttribute('aria-pressed', !options.hidden.includes(l)); return b;
     }));
   }
+  const trace = () => { route = find(me, play.heading, me.mode === 'car'); };
   /** The spot or place that was tapped, and what can be done with it. */
   function choose(spot) {
-    chosen = spot; card.hidden = !spot; draw(true); if (!spot) return;
+    chosen = spot; card.hidden = !spot; draw(); if (!spot) return;
     const name = document.createElement('strong'); name.textContent = spot.name;
     card.replaceChildren(name,
-      ...(spot.mission && !spot.on ? [button(t('follow'), () => { play.follow(spot.mission); choose(null); })] : []),
-      spot.marked ? button(t('unmark'), () => { play.mark(null); choose(null); }) : button(t('mark'), () => { play.mark(spot); choose(null); }),
-      button(t('travel'), () => travel(spot)));
+      ...(spot.mission && !spot.on ? [button(t('follow'), () => { play.follow(spot.mission); trace(); choose(null); })] : []),
+      spot.marked ? button(t('unmark'), () => { play.mark(null); trace(); choose(null); }) : button(t('mark'), () => { play.mark(spot); trace(); choose(null); }),
+      ...(tools() ? [button(t('travel'), () => travel(spot))] : []));
   }
   function travel(spot) {
     if (teleport(spot.x,spot.z)) {
@@ -104,17 +108,18 @@ export function atlas(city, ground, me, keys, teleport, play) {
     }
     return name || district(a,b);
   }
-  function draw(full) {
-    const target = full ? canvas : mini, c = target.getContext('2d');
+  function draw() {
+    const target = canvas, c = target.getContext('2d');
     const w = target.clientWidth, h = target.clientHeight, ratio = Math.min(2,devicePixelRatio);
     if (target.width !== Math.round(w*ratio) || target.height !== Math.round(h*ratio)) {
       target.width = Math.round(w*ratio); target.height = Math.round(h*ratio);
     }
-    const scale = full ? zoom : w/285, cx = full ? x : me.x, cz = full ? z : me.z;
+    const scale = zoom, cx = x, cz = z;
     c.setTransform(ratio,0,0,ratio,w*ratio/2,h*ratio/2);
     c.fillStyle = '#b7c8ca'; c.fillRect(-w/2,-h/2,w,h);
-    c.save(); if (!full) c.rotate(me.yaw);
-    c.scale(scale,scale); c.drawImage(sheet,x0-cx,z0-cz); c.restore();
+    c.save(); c.scale(scale,scale); c.drawImage(sheet,x0-cx,z0-cz); c.translate(-cx,-cz); c.lineCap = c.lineJoin = 'round';
+    if (route) { c.beginPath(); for (const p of route.points) c.lineTo(...p); c.lineWidth = 6/scale; c.strokeStyle = '#ff3d9a'; c.stroke(); }
+    c.restore();
     const px = (me.x-cx)*scale, py = (me.z-cz)*scale;
     const boxes = [[px,py,16]];
     c.textAlign = 'center'; c.lineJoin = 'round'; c.strokeStyle = 'white'; c.lineWidth = 3;
@@ -124,16 +129,15 @@ export function atlas(city, ground, me, keys, teleport, play) {
       if (Math.abs(u)+r>w/2 || Math.abs(v)>h/2-16 || boxes.some(([a,b,d])=>Math.abs(u-a)<r+d && Math.abs(v-b)<23)) return;
       boxes.push([u,v,r]); c.fillStyle = color; c.strokeText(name,u,v+4); c.fillText(name,u,v+4);
     }
-    if (full && scale<1.4) for (const [id,a,b] of areas) {
+    if (scale<1.4) for (const [id,a,b] of areas) {
       label(names[id].toUpperCase(),(a-x)*scale,(b-z)*scale,'#435865',16);
     }
-    const angle = full ? 0 : me.yaw, cos = Math.cos(angle), sin = Math.sin(angle);
     for (const [a,b,n] of sites) {
-      const u = ((a-cx)*cos-(b-cz)*sin)*scale, v = ((b-cz)*cos+(a-cx)*sin)*scale;
-      c.fillStyle = '#ab472b'; c.beginPath(); c.arc(u,v,full?5:3,0,7); c.stroke(); c.fill();
-      if (full && scale>.45) label(n,u,v-17,'#82391f',14);
+      const u = (a-cx)*scale, v = (b-cz)*scale;
+      c.fillStyle = '#ab472b'; c.beginPath(); c.arc(u,v,5,0,7); c.stroke(); c.fill();
+      if (scale>.45) label(n,u,v-17,'#82391f',14);
     }
-    if (full && scale>1.3) {
+    if (scale>1.3) {
       const seen = new Set();
       for (const s of city.streets) {
         if (!s.n || seen.has(s.n)) continue;
@@ -142,13 +146,13 @@ export function atlas(city, ground, me, keys, teleport, play) {
         seen.add(s.n); label(s.n,(a-x)*scale,(b-z)*scale,'#506066',11);
       }
     }
-    play.paint(c, (a,b) => [((a-cx)*cos-(b-cz)*sin)*scale, ((b-cz)*cos+(a-cx)*sin)*scale], full, scale, w, h);
-    if (full && chosen) { c.beginPath(); c.arc((chosen.x-cx)*scale,(chosen.z-cz)*scale,17,0,7); c.strokeStyle = '#1261d6'; c.lineWidth = 3; c.stroke(); c.strokeStyle = 'white'; }
-    c.translate(px,py); if (full) c.rotate(-me.yaw);
+    play.paint(c, (a,b) => [(a-cx)*scale, (b-cz)*scale], true, scale, w, h);
+    if (chosen) { c.beginPath(); c.arc((chosen.x-cx)*scale,(chosen.z-cz)*scale,17,0,7); c.strokeStyle = '#1261d6'; c.lineWidth = 3; c.stroke(); c.strokeStyle = 'white'; }
+    c.translate(px,py); c.rotate(-me.yaw);
     c.fillStyle = '#1261d6'; c.beginPath(); c.moveTo(0,-12); c.lineTo(9,10); c.lineTo(0,6); c.lineTo(-9,10); c.closePath(); c.stroke(); c.fill();
   }
   function update(street) {
-    draw(false);
+    if (!(turns++ % 3)) { trace(); radar.trace(route); }
     const dist = ([a,b]) => Math.hypot(me.x-a,me.z-b);
     const nearest = list => list.reduce((a,b)=>dist(a)<dist(b)?a:b);
     const area = district(me.x,me.z);
@@ -156,7 +160,7 @@ export function atlas(city, ground, me, keys, teleport, play) {
     const site = nearest(sites.filter(([, ,name])=>name!==area && name!==street && !name.startsWith('Plaça ')));
     $('#nearby').textContent = dist(site)<=30 ? `${site[2]} · ${Math.round(dist(site))} m` : '';
   }
-  function center() { x=me.x; z=me.z; draw(true); }
+  function center() { x=me.x; z=me.z; draw(); }
   mini.onclick = () => { keys.clear(); dialog.showModal(); zoom=.85; sheets(); center(); };
   mini.onkeydown = e => { if (['Enter',' '].includes(e.key)) { e.preventDefault(); mini.click(); } };
   const title = () => mini.setAttribute('aria-label',mini.title=t('map'));
@@ -169,7 +173,7 @@ export function atlas(city, ground, me, keys, teleport, play) {
     const next = Math.max(.25,Math.min(5,zoom*factor));
     x = Math.max(x0,Math.min(x0+sheet.width,x+(u-dx)/zoom-u/next));
     z = Math.max(z0,Math.min(z0+sheet.height,z+(v-dz)/zoom-v/next));
-    zoom=next; draw(true);
+    zoom=next; draw();
   }
   const [close,home,plus,minus] = dialog.querySelectorAll('button');
   close.onclick = () => dialog.close(); home.onclick = center;
@@ -200,6 +204,6 @@ export function atlas(city, ground, me, keys, teleport, play) {
   };
   canvas.onlostpointercapture = e => fingers.delete(e.pointerId);
   dialog.onclose = () => { fingers.clear(); tap=chosen=null; card.hidden=true; $('#atlas aside').textContent=t('atlasHelp'); };
-  addEventListener('resize',()=>{ if (dialog.open) draw(true); });
-  return { update, get open() { return dialog.open; } };
+  addEventListener('resize',()=>{ if (dialog.open) draw(); });
+  return { update, follow: radar.follow, get open() { return dialog.open; } };
 }

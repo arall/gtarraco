@@ -97,6 +97,8 @@ Read off the panoramas; round place and islands also from the orthophoto. Guesse
 Not built: the fountain in the round place (a plain floor stands for it); the ramps and stairs of the car park are walls round a floor at street level.
 
 ## The upper town
+Run `scripts/ground/ripoll_sud_ground.py` after `riudecols_ground.py`. The southern approaches to Plaça d'en Ripoll retain the existing grade. The eastern approach shares 4.90 m with Riudecols, whose western fade remains in place. Flag sizes, shaded courses, the lid position and the edges at the central widening are estimates. The widening and raised masonry are outside the survey.
+
 | street | what |
 |---|---|
 | Major, from its foot | blue sawn setts of 12.5 cm in frames 3.85 m long; pale stone 40 cm wide down the middle and across; ochre slabs 43 cm wide along the houses; a drain across at s 50.6 |
@@ -127,7 +129,7 @@ Steps of the town hall, axis `AJUNT`: landing 48.76, square 48.05 to 48.5, five 
 Measured: levels (LiDAR), edges and feet from the panoramas where the car drove (s 0-45, s 128-150, all the streets). From the orthophoto only: awnings and benches between s 45 and 128 (0.3 to 0.5 m).
 
 ## Cavallers, Nau and the lanes between
-At Enrejolat (213.67, -45.73), `clearCircus` in `circus_head.js` substitutes the adjacent street level (57.24 m, LiDAR 57.28 m) for the pit node (210, -42) in the interpolation above the retaining walls. Paving and wheels share the correction. The base grid still shows the dip in `street_bumps.py`.
+At Enrejolat 11, `nau_ground.py` extends the walk to the upper railing. On the street side only, `clearCircus` substitutes estimated street heights for the pit nodes (210, −42), (206, −42) and (202, −46). Paving and wheels share the correction. The base grid still shows the dip in `street_bumps.py`.
 
 `scripts/ground/nau_ground.py` writes `public/city/ground/nau.json`: sandy slabs with panels of pebbles in Cavallers and Destral, dark slabs in Nau, Comte, Mediona and Natzaret, travertine in Enrajolat, sandy slabs in Ferrers,
 asphalt in the Pallol. It joins `part_alta.json` without a seam and stops at the pits of the circus. Guessed: the panels of Cavallers at s 54-62 and 84-96 (burnt out in the pictures).

@@ -1,13 +1,14 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { kind, plate, steeringHub, wheel, wheelMaterial } from './car.js';
+import { buildHelicopter } from '../play/helicopter.js';
 import { tightReady } from '../engine/tighten.js';
 
 await tightReady;
 
-// cars.html : the cars of the catalogue side by side, to look at them while describing. ?cars=a,b picks some, ?yaw=30&up=1.4&away=8 sets the eye.
+// cars.html : the cars of the catalogue side by side, to look at them while describing. ?cars=a,b picks some, ?yaw=30&up=1.4&away=8 sets the eye. ?cars=none&heli=0 shows the helicopter so high.
 const ask = new URLSearchParams(location.search), catalogue = Object.assign(...await Promise.all(['catalogue', 'service'].map(async (n) => (await fetch(`/cars/${n}.json`)).json())));
-const names = (ask.get('cars') || Object.keys(catalogue).join()).split(','), across = +(ask.get('row') || Math.ceil(Math.sqrt(names.length)));
+const names = (ask.get('cars') || Object.keys(catalogue).join()).split(',').filter((n) => catalogue[n]), across = +(ask.get('row') || Math.ceil(Math.sqrt(names.length)));
 const renderer = new THREE.WebGLRenderer({ canvas: document.querySelector('#view'), antialias: true, preserveDrawingBuffer: true }), scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(30, 1, 0.1, 500);
 renderer.shadowMap.enabled = true; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
 scene.background = new THREE.Color(0xb9cad6);
@@ -31,6 +32,7 @@ names.forEach((n, i) => {
   g.position.set((i % across - (Math.min(across, names.length) - 1) / 2) * 3.2, 0, (Math.floor(i / across) - (Math.ceil(names.length / across) - 1) / 2) * 6.5);
   scene.add(g);
 });
+if (ask.has('heli')) { const h = buildHelicopter(); h.position.y = +ask.get('heli'); scene.add(h); }
 const yaw = +(ask.get('yaw') ?? 35) * Math.PI / 180, away = +(ask.get('away') || 9), controls = new OrbitControls(camera, renderer.domElement);
 controls.target.set(0, 0.7, 0); camera.position.set(Math.sin(yaw) * away, +(ask.get('up') || 1.7), -Math.cos(yaw) * away); controls.update();
 const size = () => { renderer.setSize(innerWidth, innerHeight); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); }; addEventListener('resize', size); size();

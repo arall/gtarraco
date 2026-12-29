@@ -1,0 +1,225 @@
+{
+ "wall": "c3129802CF5532G_2",
+ "note": "SCENA wrap with printed Roman temple, brown masonry, Latin lettering and white folding gate. Printed details simplified. Dark backing behind the lattice estimated.",
+ "sections": [
+  {
+   "x0": 0,
+   "x1": 12.88,
+   "top": 5.47,
+   "skin": {
+    "m": "brick_brown",
+    "t": [
+     157,
+     127,
+     105
+    ]
+   },
+   "trims": [],
+   "windows": [],
+   "ground": [
+    {
+     "x0": 2.84,
+     "x1": 6.28,
+     "h0": 0.14,
+     "h1": 1.96,
+     "kind": "gate",
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       232,
+       229,
+       219
+      ]
+     },
+     "style": "folding scissor grille",
+     "depth": 0.24
+    }
+   ],
+   "extras": [
+    {
+     "x0": 2.56,
+     "x1": 6.56,
+     "h0": 2,
+     "h1": 4.99,
+     "type": "painting",
+     "skin": {
+      "m": "plain",
+      "t": [
+       98,
+       76,
+       63
+      ]
+     },
+     "shapes": [
+      {
+       "t": [
+        221,
+        204,
+        164
+       ],
+       "points": [
+        [
+         0,
+         0.71
+        ],
+        [
+         0.48,
+         1
+        ],
+        [
+         1,
+         0.71
+        ],
+        [
+         0.51,
+         0.9
+        ]
+       ]
+      },
+      {
+       "t": [
+        181,
+        158,
+        134
+       ],
+       "box": [
+        0.08,
+        0.14,
+        0.13,
+        0.73
+       ]
+      },
+      {
+       "t": [
+        181,
+        158,
+        134
+       ],
+       "box": [
+        0.87,
+        0.94,
+        0.13,
+        0.73
+       ]
+      },
+      {
+       "t": [
+        44,
+        38,
+        39
+       ],
+       "circle": [
+        0.51,
+        0.45,
+        0.34
+       ]
+      },
+      {
+       "t": [
+        221,
+        204,
+        164
+       ],
+       "text": "SCENA",
+       "box": [
+        0.23,
+        0.79,
+        0.31,
+        0.48
+       ],
+       "font": "serif"
+      }
+     ]
+    },
+    {
+     "x0": 6.94,
+     "x1": 8.93,
+     "h0": 2.45,
+     "h1": 4.49,
+     "type": "sign",
+     "board": [
+      44,
+      38,
+      39
+     ],
+     "ink": [
+      221,
+      204,
+      164
+     ],
+     "font": "serif",
+     "text": "OPERANTES | IN NOVUM | SPATIUM | IN VICINIA"
+    },
+    {
+     "x0": 7,
+     "x1": 8.94,
+     "h0": 1.51,
+     "h1": 2.44,
+     "type": "sign",
+     "board": [
+      191,
+      161,
+      134
+     ],
+     "ink": [
+      44,
+      38,
+      39
+     ],
+     "text": "TREBALLANT EN | UN NOU ESPAI | PER AL BARRI"
+    },
+    {
+     "x0": 0.12,
+     "x1": 2.51,
+     "h0": 2.5,
+     "h1": 4.61,
+     "type": "graffiti",
+     "ink": [
+      80,
+      50,
+      45
+     ],
+     "xs": [
+      0.12,
+      9.13
+     ]
+    },
+    {
+     "x0": 11,
+     "x1": 11.4,
+     "h0": 3.78,
+     "h1": 4.38,
+     "type": "lamp",
+     "style": "flood",
+     "out": 0.45
+    },
+    {
+     "type": "bar",
+     "line": [
+      [
+       4.56,
+       0.14,
+       -0.224
+      ],
+      [
+       4.56,
+       1.96,
+       -0.224
+      ]
+     ],
+     "w": 3.44,
+     "d": 0.012,
+     "skin": {
+      "m": "panel",
+      "t": [
+       36,
+       32,
+       30
+      ]
+     }
+    }
+   ],
+   "balconies": []
+  }
+ ]
+}

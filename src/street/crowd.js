@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { chance } from './cars.js';
-import { someone } from './walker.js';
+import { card, neighbour } from './card.js';
+import { quarter } from '../city/quarters.js';
 import { Person as Walker } from './folk.js';
 
 const MOST = 40, REACH = 85, NEAR = 16, SHADOWS = 32, PER = 75;   // people at once, metres they are kept, drawn finely, throw shadows; busy metres for one of them
@@ -11,11 +12,17 @@ const TALK = 0.16, REST = 25;   // how often two who meet stop to talk, seconds 
 /** People on the pavements about the player, along public/people/walks.json. Who leaves the reach comes back as somebody else elsewhere. */
 export class Crowd {
   constructor(ground, blocks, wardrobe, { nodes, edges }) {
-    Object.assign(this, { ground, blocks, wardrobe, nodes, group: new THREE.Group(), all: [], near: [], at: { x: 1e9, z: 0 }, want: 0, seed: 43148, on: true, seats: [], sitting: [], traffic: null, falls: null, marked: new Set() });
+    Object.assign(this, { ground, blocks, wardrobe, nodes, group: new THREE.Group(), all: [], near: [], at: { x: 1e9, z: 0 }, want: 0, seed: 43148, on: true, seats: [], sitting: [], traffic: null, falls: null, marked: new Set(), apart: new Set() });
     this.ways = nodes.map(() => []);
     /** `high`: on a bridge or below the ground, where the nodes say how high; nothing there is asked of the ground. */
     this.edges = edges.map(([a, b, busy, half]) => { const e = { a, b, busy, half, high: nodes[a].length > 2 && nodes[b].length > 2, l: Math.hypot(nodes[a][0] - nodes[b][0], nodes[a][1] - nodes[b][1]) || 0.01 }; this.ways[a].push(e); this.ways[b].push(e); return e; });
     this.dice = () => { this.seed = (this.seed + 0x6d2b79f5) | 0; let t = Math.imul(this.seed ^ (this.seed >>> 15), 1 | this.seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  }
+
+  /** The card of a neighbour of that quarter whom one does not see already; `apart` are those with a part of their own (src/play/extras.js). */
+  meet(x, z, v) {
+    const about = new Set(this.apart); for (const o of this.all) if (o.walker.group.visible) about.add(o.card.id); for (const o of this.sitting) if (o.seat) about.add(o.card.id);
+    return card(this.wardrobe, neighbour(quarter(x, z), v, about));
   }
 
   look(x, z) {
@@ -30,9 +37,9 @@ export class Crowd {
     const d = (s) => Math.hypot(s.x - x, s.z - z), want = new Set(this.seats.filter((s) => d(s) < 60 && chance(s.x, s.z, 7) < (s.table ? CHAIRS : BENCHES)).sort((a, b) => d(a) - d(b)).slice(0, SITTING)), free = [];
     for (const o of this.sitting) if (want.has(o.seat)) want.delete(o.seat); else { o.seat = null; o.walker.group.visible = false; free.push(o); }
     for (const s of want) {
-      let i = 0; const look = someone(this.wardrobe, () => chance(s.x, s.z, 11 + i++)); look.bag = '';
+      const who = this.meet(s.x, s.z, chance(s.x, s.z, 11)), look = { ...who.look, bag: '' };
       let o = free.pop(); if (o) o.walker.dress(look); else { o = { walker: new Walker(look) }; this.sitting.push(o); this.group.add(o.walker.group); }
-      Object.assign(o, { seat: s, x: s.x, z: s.z, way: chance(s.x, s.z, 9) }); o.walker.time = o.way * 30;
+      Object.assign(o, { card: who, seat: s, x: s.x, z: s.z, way: chance(s.x, s.z, 9) }); o.walker.time = o.way * 30;
       o.walker.group.position.set(s.x, s.y, s.z); o.walker.group.rotation.y = s.yaw; o.walker.group.visible = true;
     }
   }
@@ -45,9 +52,9 @@ export class Crowd {
       const back = this.dice() < 0.5, from = back ? e.b : e.a, to = back ? e.a : e.b, t = this.dice(), [p, q] = [this.nodes[from], this.nodes[to]], x = p[0] + (q[0] - p[0]) * t, z = p[1] + (q[1] - p[1]) * t, d = Math.hypot(x - this.at.x, z - this.at.z);
       const way = camera.getWorldDirection(new THREE.Vector3()), ahead = ((x - camera.position.x) * way.x + (z - camera.position.z) * way.z) / (Math.hypot(x - camera.position.x, z - camera.position.z) || 1);
       if (d > REACH || d < 3 || (!first && d < 55 && ahead > 0.35)) continue;
-      const look = someone(this.wardrobe, this.dice), one = old || { walker: new Walker(look) };
+      const who = this.meet(x, z, this.dice()), { look } = who, one = old || { walker: new Walker(look) };
       if (old) old.walker.dress(look); else { this.group.add(one.walker.group); this.all.push(one); }
-      Object.assign(one, { e, from, to, x, z, side: (this.dice() * 1.4 - 0.4) * e.half, yaw: Math.atan2(p[0] - q[0], p[1] - q[1]), v: look.pace, pace: look.pace, stuck: 0, plan: null, zone: null, mate: null, fallen: 0, lies: false, up: null, alarm: 0, nerve: STARTLED[0] + this.dice() * (STARTLED[1] - STARTLED[0]), rest: this.dice() * REST, held: 0, y: e.high ? p[2] + (q[2] - p[2]) * t : this.ground.top(x, z) });
+      Object.assign(one, { card: who, e, from, to, x, z, side: (this.dice() * 1.4 - 0.4) * e.half, yaw: Math.atan2(p[0] - q[0], p[1] - q[1]), v: look.pace, pace: look.pace, stuck: 0, plan: null, zone: null, mate: null, fallen: 0, lies: false, up: null, alarm: 0, nerve: STARTLED[0] + this.dice() * (STARTLED[1] - STARTLED[0]), rest: this.dice() * REST, held: 0, y: e.high ? p[2] + (q[2] - p[2]) * t : this.ground.top(x, z) });
       one.walker.phase = this.dice() * 6; one.walker.group.rotation.x = 0; one.walker.group.visible = true;
       one.pause = 0; one.stroll = 18 + 48 * look.rhythm;
       return true;

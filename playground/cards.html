@@ -1,0 +1,17 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fichas de los vecinos · Tarragona</title>
+<style>body{background:#10171e;color:#eef3fb;font:15px system-ui;margin:4vh auto;padding:20px;max-width:1100px}select{font:inherit;padding:8px;background:#203040;color:white;border:1px solid #425365;border-radius:7px}table{width:100%;border-collapse:collapse;margin-top:20px}th{text-align:left;color:#7fe8cb}td,th{padding:7px 10px;border-top:1px solid #2a3a48}i{display:inline-block;width:16px;height:16px;border-radius:50%;margin-right:5px;vertical-align:-3px}</style>
+<h1>Fichas de los vecinos</h1><p>Cada número da siempre la misma persona. Colores del aspecto: piel, pelo, ropa de arriba y de abajo.</p><select></select><p id="sum"></p><table></table>
+<script type="module">
+import { card, LIVE } from '../src/street/card.js';
+const W = await (await fetch('/people/wardrobe.json')).json(), names = { 1: 'Part Alta', 2: 'Eixample', 3: 'Barris Marítims', 4: 'Nou Eixample Nord', 5: 'Nou Eixample Sud', 12: 'Barris de Llevant', 0: 'Resto' }, choose = document.querySelector('select'), table = document.querySelector('table');
+const row = (cells, kind = 'td') => { const r = table.insertRow(); for (const c of cells) { const e = document.createElement(kind); e.append(...[c].flat()); r.append(e); } }, dot = (c) => { const e = document.createElement('i'); e.style.background = '#' + (typeof c === 'number' ? c.toString(16).padStart(6, '0') : `${c}`.replace('#', '')); return e; };
+const words = { man: 'hombre', woman: 'mujer', ca: 'catalán', es: 'castellano', timid: 'miedoso', normal: 'normal', hot: 'cabreado', phone: 'móvil', keys: 'llaves', cards: 'tarjetas', cigarettes: 'tabaco', aigua: 'agua' };
+for (const [id, name] of Object.entries(names).sort((a, b) => (+a[0] || 99) - (+b[0] || 99))) choose.add(new Option(name, id));
+function show() {
+  const all = Array.from({ length: LIVE }, (_, n) => card(W, choose.value * 1000 + n)), share = (f) => Math.round(all.filter(f).length / LIVE * 100); table.replaceChildren();
+  document.querySelector('#sum').textContent = `${LIVE} vecinos: ${share((c) => c.sex === 'woman')} % mujeres, ${share((c) => c.language === 'ca')} % en catalán, ${share((c) => c.voice)} % con voz grabada, ${(all.reduce((s, c) => s + c.cash, 0) / LIVE).toFixed(0)} € de media`;
+  row(['ID', 'Sexo', 'Edad', 'Aspecto', 'Idioma', 'Voz', 'Carácter', 'Grupo', 'Dinero', 'Objetos'], 'th');
+  for (const c of all) row([`${c.id}`, words[c.sex], `${c.age}`, [c.look.skin, c.look.hairs, c.look.tops, c.look.lows].map(dot), words[c.language], c.voice ?? '—', words[c.temper], c.group ?? '—', `${c.cash.toFixed(2)} €`, c.items.map((i) => words[i]).join(', ') || '—']);
+}
+choose.onchange = show; show();
+</script></html>

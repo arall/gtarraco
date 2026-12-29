@@ -278,10 +278,10 @@ async function begin({ renderer, scene, city, ground, blocks, me, keys, clock, s
   let hears = []; const CORPS = { gut: 'Guàrdia Urbana', mossos: 'Mossos', arro: 'ARRO', gei: 'GEI' };
   function subtitles() { spoken.replaceChildren(...(options.subtitles ? hears : []).map((m) => h('div', {}, h('strong', {}, `${t(`says_${m.who}`, { n: m.n, corps: CORPS[m.force] ?? '' })}: `), say(m.texts)))); }
   onOption(subtitles); onLanguage(subtitles);
-  const jobs = new Jobs({ me, city, ground, blocks, places, traffic, extras, wardrobe: crowd?.wardrobe, zone, door,
+  const jobs = new Jobs({ me, city, ground, blocks, places, traffic, extras, zone, door,
     asks: (aboard) => { aim(); if (!aboard) return; tell(t('goTo', { name: jobs.goal.name })); }, ends: (why) => { aim(); tell(t(why), 5); },
     paid: (kind, sum) => { state.earn(sum); state.worked[kind] = (state.worked[kind] ?? 0) + 1; state.save(); purse(); tell(`+ ${euro(sum)}\n${t(`work_${kind}`)}`); } });
-  if (crowd) crowd.hit = (o) => police.wrong(police.agents.includes(o) ? 'police' : 'person');
+  if (crowd) crowd.hit = (o) => { if (o.card) state.remember(o.card.id, 'struck'); police.wrong(police.agents.includes(o) ? 'police' : 'person'); };
   let shaken = 0, offered = '', few = [], drawn = 0;
 
   // ---------------------------------------------------------------- the clock, what is kept, the menu

@@ -1,0 +1,10 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Peatones · Tarragona</title>
+<style>body{background:#10171e;color:#eef3fb;font:17px system-ui;margin:8vh auto;padding:20px;max-width:650px}h2{color:#7fe8cb;margin:32px 0 8px}div{display:flex;gap:12px;align-items:center;padding:8px 0;border-top:1px solid #2a3a48}small{color:#adbed0;margin-left:auto;white-space:nowrap}button{font:inherit;padding:8px 14px;background:#203040;color:white;border:1px solid #425365;border-radius:7px;cursor:pointer}</style>
+<h1>Lo que te gritan los peatones</h1><p>Prueba de tono con dos voces. Sin efecto de radio, como si los tuvieras al lado.</p><main></main>
+<script type="module">
+const get = (n) => fetch(`/street/${n}.json`).then((r) => r.json()), [data, done] = await Promise.all([get('lines'), get('recordings')]), main = document.querySelector('main'); let now;
+const add = (e, text, where = main) => { const o = document.createElement(e); o.textContent = text; where.append(o); return o; };
+const play = async (names) => { const mine = now = {}; for (const n of names) { window.sound?.pause(); const a = window.sound = new Audio(`/street/${done.lines[n].file}`); await new Promise((r) => { a.onended = a.onerror = r; a.play(); }); if (now !== mine) return; } };
+for (const by of Object.keys(data.voices)) add('button', `▶ ${data.voices[by].name}: todo seguido`).onclick = () => play(Object.keys(done.lines).filter((n) => n.endsWith('_' + by)));
+for (const l of data.lines) { add('h2', l.group); l.say.forEach((q, n) => { const name = `${l.id}_${n}_${q.by}`, row = add('div', ''); add('button', '▶', row).onclick = () => play([name]); add('span', q.text, row).lang = 'ca'; add('small', data.voices[q.by].name, row); }); }
+</script></html>

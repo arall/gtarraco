@@ -21,6 +21,7 @@ The aim: a game in the real town. What moves in it follows figures of Tarragona 
 | `src/landmarks/station.js` | the station: building, hall, platforms, roofs, boards |
 | `src/street/walker.js` | a person put together from pieces and hung on bones; `someone()` makes people as they are met in the town |
 | `src/street/crowd.js` | who is about near the player, where they go, how they step aside |
+| `src/street/card.js` | who somebody is: number, language, voice, temper, money; all from the number |
 | `public/people/wardrobe.json` | who lives here by age and sex, what they wear and how often, colours |
 | `public/people/pieces.bin` | bodies, heads, garments, bags; baked by `scripts/street/people.mjs` |
 | `public/people/walks.json` | where people walk; made by `scripts/street/walks.py` from OpenStreetMap |
@@ -68,6 +69,12 @@ number has that height, and between two such nodes people do not ask the ground 
 the ground in tiles of 32 m, the walls of `Blocks`, parked and moving cars, street furniture and trains. All else in the town still goes by `blocks.push`. The numbers of the car are at the head of
 `driving.js` and in `build`: `GRIP`, `SLIDE` (hand brake), `SAG` and `DAMPING` (springs), torque and gears; all cars share them. Weight and power are those of each model, `kg` and `kw` in `fleet.json`: the middle ones of the cars registered in the town. After any change run `node scripts/checks/drive_check.mjs` (seconds, no game needed), then
 `node scripts/checks/drive_game_check.mjs <folder>` (the real game). Steps are always 1/120 s, so that a car drives alike on every screen.
+
+**Everybody has a card** (`src/street/card.js`): `id`, `quarter`, `sex`, `age`, `look`, `language`, `voice`, `temper`, `group` (none yet), `cash`, `items`. All follows from the number, so nobody is stored:
+a quarter has `LIVE` neighbours, numbered from its own number times 1000, and one meets the same ones again. The shares are in `card` of `wardrobe.json`. Looks decide nothing but looks: language, money, temper and
+group have dice of their own; never tie them to the skin. A new trait gets a new number of dice at the end of the list, so that nobody changes. `card(wardrobe, 1042)` is always the same person, `crowd.all[0].card` the one in the street.
+What the player did to somebody is in the saved game, `state.recall(id)`: `{ id, struck: 1 }`, the latest 200. Nothing uses temper, money, items or that memory yet.
+See them all in `playground/cards.html`; check with `node scripts/checks/cards_check.mjs`.
 
 **People who are run over** fall by the physics (`Falls` in `src/street/ragdoll.js`), lie, and get up; six at once at most, all others by the simple fall of `lie` in `crowd.js`, also before the physics are loaded. For the car a person is one dent and harms neither engine nor wheels (`SOFT` in `driving.js`). From 4.5 m/s on people need a moment to see the player's car before they jump aside: `STARTLED` in `crowd.js`, guessed.
 

@@ -1,5 +1,4 @@
 import { random } from '../city/buildings.js';
-import { someone } from '../street/walker.js';
 
 /**
  * Work that can be done again and again: food by bike, passengers, people who need a hospital. One goes to `from`, then to `to`, against the clock; then comes the next.
@@ -14,8 +13,8 @@ const NEAR = [120, 520], FAR = [260, 1100], ROUGH = 0.03;   // metres to who ask
 
 export class Jobs {
   /** `door(p)` gives where one stands before a place; `ends(text key, values)` and `paid(sum, share)` tell the player. */
-  constructor({ me, city, ground, blocks, places, traffic, extras, wardrobe, zone, door, asks, paid, ends }) {
-    Object.assign(this, { me, city, ground, blocks, places, traffic, extras, wardrobe, zone, door, asks, paid, ends, now: null, dice: random((Date.now() % 1e6) + 1), done: 0 });
+  constructor({ me, city, ground, blocks, places, traffic, extras, zone, door, asks, paid, ends }) {
+    Object.assign(this, { me, city, ground, blocks, places, traffic, extras, zone, door, asks, paid, ends, now: null, dice: random((Date.now() % 1e6) + 1), done: 0 });
   }
 
   can(kind) { return !WORK[kind].wheels || !!(this.traffic && this.extras); }
@@ -54,7 +53,7 @@ export class Jobs {
     const to = j.kind === 'delivery' ? find(long, (r) => this.house(from, r)) : j.kind === 'taxi' ? find(long, (r) => this.kerb(from, r)) : this.hospital(from); if (!to) return false;
     const far = Math.hypot(to.x - from.x, to.z - from.z);
     Object.assign(j, { from, to, far, stage: 0, rough: 0, limit: WORK[j.kind].spare + far * 1.4 / WORK[j.kind].pace, left: null, still: 0 });
-    if (WORK[j.kind].wheels) { j.guest = this.extras.get(someone(this.wardrobe, this.dice)); if (j.guest) { const { group } = j.guest.walker; group.position.set(from.x, this.ground.top(from.x, from.z), from.z); group.rotation.set(0, from.yaw, 0, 'YXZ'); } }
+    if (WORK[j.kind].wheels) { const who = this.extras.crowd.meet(from.x, from.z, this.dice()); j.guest = this.extras.get(who.look, who); if (j.guest) { const { group } = j.guest.walker; group.position.set(from.x, this.ground.top(from.x, from.z), from.z); group.rotation.set(0, from.yaw, 0, 'YXZ'); } }
     this.asks(); return true;
   }
   hospital(from) { const p = [...this.places.values()].filter((q) => q.kind === 'hospital').sort((a, b) => Math.hypot(a.x - from.x, a.z - from.z) - Math.hypot(b.x - from.x, b.z - from.z))[0]; if (!p) return null; const [x, z] = this.door(p); return { x, z, name: p.name }; }

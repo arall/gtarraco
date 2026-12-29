@@ -26,18 +26,9 @@ export const sites = [
 // https://www.tarragona.cat/la-ciutat/poblacio/fitxers/altres/plano-zones-empadronament
 // Rows: zone number, label x/z, closed boundary in game metres.
 import areas from './barris.json';
+import { quarter } from '../city/quarters.js';
 const names = {1:'Part Alta',2:'Eixample',3:'Barris Marítims',4:'Nou Eixample Nord',5:'Nou Eixample Sud',12:'Barris de Llevant'};
-export function district(x,z) {
-  for (const [id,,,ring] of areas) {
-    let inside = false;
-    for (let i=2;i<ring.length;i+=2) {
-      const a=ring[i-1], b=ring[i+1];
-      if ((a>z)!==(b>z) && x<ring[i-2]+(ring[i]-ring[i-2])*(z-a)/(b-a)) inside=!inside;
-    }
-    if (inside) return names[id];
-  }
-  return 'Tarragona';
-}
+export const district = (x, z) => names[quarter(x, z)] ?? 'Tarragona';
 
 /** The town drawn from above, a pixel for a metre. `sea`: the cells under water. */
 const LIGHT = { land: '#ede9d9', sea: '#87c7dc', house: '#c9c4ba', road: '#fffefa', tree: '#97c58c' }, DARK = { land: '#20242b', sea: '#16303d', house: '#323843', road: '#59616e', tree: '#3d5a4a' };

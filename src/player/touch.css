@@ -19,4 +19,5 @@ body[data-mode=foot] #touch [data-on~=foot], body[data-mode=bike] #touch [data-o
 .touch[data-mode=fly] #speed { bottom: calc(max(16px, env(safe-area-inset-bottom)) + 150px); }
 .touch #use { bottom: calc(max(16px, env(safe-area-inset-bottom)) + 160px); max-width: 80vw; padding: 12px 18px; }
 .touch.indoors #wallet { top: 11vh; }
-@media (max-height: 560px) { .touch #use { bottom: 74px; max-width: 40vw; } .touch #job { left: 50%; top: 12px; transform: translateX(-50%); } .touch #dash { top: 12px; right: 170px; } }
+.touch #spoken { bottom: calc(max(16px, env(safe-area-inset-bottom)) + 246px); max-width: 90vw; padding: 6px 10px; font-size: 15px; }
+@media (max-height: 560px) { .touch #spoken { bottom: 128px; max-width: 38vw; font-size: 13px; } .touch #use { bottom: 74px; max-width: 40vw; } .touch #job { left: 50%; top: 12px; transform: translateX(-50%); } .touch #dash { top: 12px; right: 170px; } }

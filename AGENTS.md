@@ -123,6 +123,7 @@ node scripts/checks/play_systems_check.mjs OUTDIR    # work, police, workshop, h
 node scripts/checks/forces_check.mjs OUTDIR          # which police comes at how many stars, closed street, helicopter
 node scripts/checks/signs_check.mjs OUTDIR x z radius # traffic signs round a place: a picture each, and which are hidden
 node scripts/checks/radio_check.mjs                  # what the police radio says in every situation of a chase
+node scripts/checks/radio_rare_check.mjs OUTDIR      # the same on wheels, with a closed street and the helicopter; the subtitles
 node scripts/checks/drive_check.mjs                  # how the driven car behaves, without the game: seconds
 node scripts/checks/car_sound.mjs OUT.wav            # how a drive sounds, as a file to listen to
 node scripts/checks/ride_check.mjs                   # rides the main streets: fps, worst frames with their place, draws and triangles; quiet machine for the fps

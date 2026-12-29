@@ -18,9 +18,11 @@ async function begin(view, query) {
 const seen = (page, s) => page.evaluate((s) => [...document.querySelectorAll(s)].some((e) => e.checkVisibility({ visibilityProperty: true, opacityProperty: true })), s), text = (page, s) => page.$eval(s, (e) => e.textContent);
 /** Pairs of things on the screen that lie over each other. */
 const clash = (page) => page.evaluate(() => {
-  const all = [...document.querySelectorAll('#map, #location, #goal, #job, #wallet, #speed, #dash, #use, #hints, #pages, #touch button, #stick')].filter((e) => e.checkVisibility({ visibilityProperty: true, opacityProperty: true })).map((e) => [e.id || e.dataset.do, e.getBoundingClientRect()]).filter(([, r]) => r.width && r.height), pairs = [];
+  // with the longest that is said on the police radio and in the street at once
+  const spoken = document.querySelector('#spoken'), had = spoken.innerHTML; spoken.innerHTML = "<div><em>Central: </em>Central a patrulles, han atropellat un vianant. A la plaça Imperial Tàrraco. L'ambulància ja hi va.</div><div><em>Megàfon · Guàrdia Urbana: </em>Aturi's a la dreta! Ara mateix!</div>";
+  const all = [...document.querySelectorAll('#map, #location, #goal, #job, #wallet, #speed, #dash, #use, #hints, #pages, #touch button, #stick, #spoken')].filter((e) => e.checkVisibility({ visibilityProperty: true, opacityProperty: true })).map((e) => [e.id || e.dataset.do, e.getBoundingClientRect()]).filter(([, r]) => r.width && r.height), pairs = [];
   for (const [i, [a, p]] of all.entries()) { if (p.left < 0 || p.top < 0 || p.right > innerWidth + 1 || p.bottom > innerHeight + 1) pairs.push(`${a} out of the picture`); for (const [b, q] of all.slice(i + 1)) if (p.left < q.right - 1 && q.left < p.right - 1 && p.top < q.bottom - 1 && q.top < p.bottom - 1) pairs.push(`${a}/${b}`); }
-  return pairs.join(' ');
+  spoken.innerHTML = had; return pairs.join(' ');
 });
 const byCar = (page) => page.evaluate(() => { const { me, cars } = game, c = cars.all.toSorted((a, b) => Math.hypot(a.x - me.x, a.z - me.z) - Math.hypot(b.x - me.x, b.z - me.z))[0]; game.put(c.x + 1.8 * Math.cos(c.yaw), c.z - 1.8 * Math.sin(c.yaw), c.yaw); });
 const SPOT = '?at=-309,-283,-303,-279&r=260&play=new';

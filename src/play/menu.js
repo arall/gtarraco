@@ -63,7 +63,7 @@ export function makeMenu(game) {
       line(t('picture'), pick(CHOICES.picture.map((v, i) => [v, t(['low', 'middle', 'best'][i])]), options.picture, (v) => choose('picture', Number(v))));
       line(t('fov'), slide(options.fov, CHOICES.fov, (v) => choose('fov', v)));
       line(t('lookSpeed'), slide(options.look, CHOICES.look, (v) => choose('look', v)));
-      line(t('invert'), tick('invert')); line(t('showHelp'), tick('help'));
+      line(t('invert'), tick('invert')); line(t('showHelp'), tick('help')); line(t('subtitles'), tick('subtitles'));
     },
     controls() { page.append(h('div', { className: 'keys' }, ...sheet())); },
     credits() { page.append(h('p', {}, t('tribute')), h('p', { className: 'sources' }, ...[...document.querySelector('#credit').childNodes].map((n) => n.cloneNode(true))), h('p', {}, 'Cinzel: Natanael Gama, ', h('a', { href: `${import.meta.env.BASE_URL}fonts/OFL.txt`, target: '_blank' }, 'SIL OFL 1.1'))); },

@@ -1,4 +1,5 @@
-import { options } from '../play/options.js';
+import { options, tools } from '../play/options.js';
+import { peek } from '../ui/brief.js';
 import { note, streetView } from '../ui/review.js';
 import { PLACES } from './places.js';
 import { setupTouch } from './touch.js';
@@ -11,6 +12,8 @@ export function setupControls(my) {
 
   const view = $('#view');
   addEventListener('keydown', (e) => {
+    // A window that is open but has lost the focus: the keys are still its own, and Escape shuts it
+    if (document.querySelector('dialog[open]')) { if (e.code === 'KeyM' && !e.repeat) $('#atlas').close(); return; }
     // Control goes down while flying, so what it does in the browser together with the keys that steer is held back
     if (fly.on && e.ctrlKey && !e.metaKey && !e.altKey && /^(Control|Arrow|Key[WASD]$)/.test(e.code)) { e.preventDefault(); keys.add(e.code); return; }
     if (e.metaKey || e.ctrlKey || e.altKey) return;
@@ -21,14 +24,17 @@ export function setupControls(my) {
     // Held back, for the browser would shut with the same Escape the window that it opens
     const page = { Escape: undefined, KeyI: 'bag', KeyJ: 'missions', KeyT: 'work' };
     if (e.code in page) { e.preventDefault(); my.play.menu(page[e.code]); return; }
+    if (e.code === 'KeyZ') peek();
     if (e.code === 'KeyC') my.third = !my.third;
     if (e.code === 'KeyE' && !fly.on && my.intro >= 1 && !my.play.use()) { if (me.mode === 'bike') my.third = true; change(); }
     if (e.code === 'KeyQ' && !fly.on) my.play.serve();
     if (e.code === 'KeyB' && !fly.on) callBike();
     if (e.code === 'KeyR') rescue();
+    if (e.code === 'KeyF' && fly.on) { land(); return; }
+    if (!tools()) return;
     if (e.code === 'KeyP') debugging('toggle');
     if (e.code === 'KeyX') debugging('next');
-    if (e.code === 'KeyF') { if (fly.on) land(); else takeOff(); }
+    if (e.code === 'KeyF') takeOff();
     const seen = { x: me.x, z: me.z, yaw: me.yaw + look.yaw, pitch: look.pitch, ...(fly.on && { height: fly.y - me.y }) };
     if (e.code === 'KeyG') open(streetView(seen), 'streetview');
     if (e.code === 'KeyN' && (import.meta.env.DEV || import.meta.env.VITE_REPO)) {

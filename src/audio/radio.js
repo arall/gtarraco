@@ -30,16 +30,16 @@ export function createRadio(ctx, output, noise, base) {
     beat.connect(deep).connect(chop.gain); m.connect(chop).connect(set.into); for (const s of [m, beat]) { s.start(at); s.stop(end); } return n;
   }
 
-  /** `who` of public/radio/lines.json, `parts` [[file, seconds of rest after it]]; `at` { x, z } moves on with whoever speaks in the street. */
-  function say({ who, parts, at }) {
+  /** `who` of public/radio/lines.json, `parts` [[file, seconds of rest after it]]; `at` { x, z } moves on with whoever speaks in the street; `begun(true)` is called when it is heard, `begun(false)` when it cannot be. */
+  function say({ who, parts, at, begun }) {
     const street = who === 'foot' || who === 'megaphone', line = street ? 'street' : 'radio'; busy[line] = true;
     return Promise.all(parts.map(([file]) => load(file))).then((sounds) => {
       let t = ctx.currentTime + 0.05, last; const begin = t, into = street ? (who === 'foot' ? place : speaker.into) : set.into; if (street) from = at;
       if (!street) { for (let k = 0; k < 3; k++) tone(1040, t + 0.03 + k * 0.055, 0.034); t += 0.24; }
       sounds.forEach((b, i) => { last = ctx.createBufferSource(); last.buffer = b; last.connect(into); last.start(t); t += b.duration + parts[i][1]; });
       if (!street) last = hiss(begin, t + 0.12, who === 'air');
-      last.onended = () => { busy[line] = false; };
-    }).catch((e) => { console.warn('no voice', parts, e); busy[line] = false; });
+      last.onended = () => { busy[line] = false; }; begun?.(true);
+    }).catch((e) => { console.warn('no voice', parts, e); busy[line] = false; begun?.(false); });
   }
   /** Where the ear is: { x, z, rightX, rightZ }. */
   function move(ear) {

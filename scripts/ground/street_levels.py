@@ -176,6 +176,12 @@ NODES = [
     (-318, 390, [15.83, 15.97, 15.88, 15.88]),
     (-378, 394, [6.08, 6.12, 6.16, 13.65, 13.65, 13.94, 14.02, 14.19]),
     (-366, 398, [13.03, 13.12, 13.33]),
+    # Foot of c3733701CF5533D by the ruins of the circus, fitted to the ground of the LiDAR in front of it. The last node lies under the house:
+    # estimated, it only holds the slope up to the garage. (278, 6) stays low on purpose, for it carries the edge of the excavation.
+    (266, -6, [55.92, 56.26]),
+    (262, -2, [55.41, 55.82, 56.30, 56.66]),
+    (270, 2, [56.24, 56.77]),
+    (274, 6, [56.76]),
 ]
 
 def levels(world):

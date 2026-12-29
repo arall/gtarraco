@@ -984,6 +984,39 @@
        "wear": 0.17
       }
      }
+    },
+    {
+     "x0": 7.08,
+     "x1": 8.1,
+     "h0": 2.94,
+     "h1": 4.96,
+     "frame": {
+      "skin": {
+       "m": "wood_painted",
+       "t": [
+        122,
+        55,
+        43
+       ]
+      },
+      "leaves": 2,
+      "bars": 2
+     },
+     "depth": 0.58,
+     "sill": null,
+     "surround": {
+      "style": "none"
+     },
+     "head": "round",
+     "reveal": {
+      "m": "stucco_smooth",
+      "t": [
+       225,
+       200,
+       168
+      ],
+      "wear": 0.17
+     }
     }
    ],
    "ground": [
@@ -1032,62 +1065,6 @@
      "kind": "roller",
      "style": "closed sheet",
      "depth": 0.48
-    },
-    {
-     "kind": "porch",
-     "x0": 6.58,
-     "x1": 8.6,
-     "h0": 2.94,
-     "h1": 5.26,
-     "head": "round",
-     "thick": 0.27,
-     "deep": 0.62,
-     "wall": {
-      "m": "stucco_smooth",
-      "t": [
-       225,
-       200,
-       168
-      ],
-      "wear": 0.17
-     },
-     "back": {
-      "skin": {
-       "m": "stucco_smooth",
-       "t": [
-        225,
-        200,
-        168
-       ],
-       "wear": 0.17
-      },
-      "windows": [
-       {
-        "x0": 7.08,
-        "x1": 8.1,
-        "h0": 2.94,
-        "h1": 4.96,
-        "frame": {
-         "skin": {
-          "m": "wood_painted",
-          "t": [
-           122,
-           55,
-           43
-          ]
-         },
-         "leaves": 2,
-         "bars": 2
-        },
-        "depth": 0.12,
-        "sill": null,
-        "surround": {
-         "style": "none"
-        },
-        "head": "round"
-       }
-      ]
-     }
     }
    ],
    "balconies": [

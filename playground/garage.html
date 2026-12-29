@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Fichas de los coches</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="playground.css">
+<style>
+  #meters { max-height: calc(100vh - 24px); overflow: auto; pointer-events: auto; } #meters h1 { margin: 0 0 6px; font-size: 20px; } #meters button { margin-top: 10px; }
+  #compare { position: fixed; inset: auto 314px 12px 288px; max-height: 38vh; overflow: auto; border-radius: 10px; background: rgb(24 28 32 / .88); } #compare[hidden] { display: none; }
+  #compare table { width: 100%; border-collapse: collapse; font-size: 12px; font-variant-numeric: tabular-nums; } #compare th { position: sticky; top: 0; background: #2d343a; cursor: pointer; } #compare th, #compare td { padding: 4px 8px; text-align: right; white-space: nowrap; }
+  #compare :is(th, td):first-child { text-align: left; } #compare tbody tr { cursor: pointer; } #compare tbody tr:hover, #compare tr.on { background: #b5512f; }
+</style>
+<canvas id="view"></canvas>
+<p id="wait">Cargando…</p>
+<aside id="panel">
+  <a href="./">← Pruebas</a>
+  <label>Coche <select id="car"></select></label>
+  <div class="row"><button id="before">← Anterior</button><button id="after">Siguiente →</button></div>
+  <label>Color <select id="paint"></select></label>
+  <label>Dirección <input type="range" id="steer" min="-35" max="35" value="0"></label>
+  <label><input type="checkbox" id="turn" checked> Girar solo</label>
+  <label><input type="checkbox" id="table" checked> Comparar todos</label>
+  <label>Volumen <input type="range" id="volume" min="0" max="100" value="80"></label>
+  <p class="help">Flechas: cambiar de coche · C: claxon · Arrastrar: girar · Rueda: acercarse · Clic en una columna: ordenar</p>
+</aside>
+<section id="meters"><h1 id="name"></h1><dl id="data"></dl>
+  <div class="row"><button id="short">Claxon: toque</button><button id="long">Largo</button></div>
+  <p class="help" id="same"></p>
+  <p class="help">Peso, potencia y matriculados: registro de la DGT, 31-12-2025. Medidas: de memoria. Claxon: inventado. Aceleración, frenada y punta: medidas ahora con la física del juego.</p>
+</section>
+<section id="compare"></section>
+<script type="module" src="garage.js"></script>
+</html>

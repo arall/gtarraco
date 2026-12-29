@@ -61,7 +61,10 @@ function sound(how) { if (!ctx) { ctx = new AudioContext(); master = ctx.createG
 $('#short').onclick = () => sound({ long: 0.14, times: 2 }); $('#long').onclick = () => sound({ long: 0.9 });
 
 fill($('#car'), Object.values(MODELS).sort((a, b) => a.name.localeCompare(b.name)).map((m) => [m.id, m.name])); ids.sort((a, b) => MODELS[a].name.localeCompare(MODELS[b].name)); fill($('#paint'), Object.entries(PAINTS).map(([n, c]) => [c, n])); $('#paint').value = PAINTS.Rojo;
-$('#car').onchange = (e) => { show(e.target.value); e.target.blur(); }; $('#paint').onchange = (e) => { cars.paint(car, +e.target.value); e.target.blur(); }; $('#steer').oninput = steer; $('#before').onclick = () => step(-1); $('#after').onclick = () => step(1); $('#table').onchange = (e) => { $('#compare').hidden = !e.target.checked; };
+$('#car').onchange = (e) => { show(e.target.value); e.target.blur(); }; $('#paint').onchange = (e) => { cars.paint(car, +e.target.value); e.target.blur(); }; $('#steer').oninput = steer; $('#before').onclick = () => step(-1); $('#after').onclick = () => step(1); $('#table').onchange = (e) => { $('#compare').hidden = !e.target.checked; lift(); };
+/** The car stands in the middle of what the table leaves free. */
+function lift() { const { camera } = stage; if ($('#compare').hidden) camera.clearViewOffset(); else camera.setViewOffset(innerWidth, innerHeight, 0, innerHeight * 0.17, innerWidth, innerHeight); }
+addEventListener('resize', lift); lift();
 addEventListener('keydown', (e) => { if (e.metaKey || e.ctrlKey || ['SELECT', 'INPUT'].includes(e.target.tagName)) return; if (e.code === 'ArrowRight') step(1); if (e.code === 'ArrowLeft') step(-1); if (e.code === 'KeyC' && !e.repeat) sound({ long: 0.6 }); });
 show(MODELS[ask] ? ask : 'seat_ibiza_5'); $('#wait').remove(); stage.run(() => { orbit.autoRotate = $('#turn').checked; });
 window.playground = { MODELS, show, sound, cars, get shown() { return shown; } };

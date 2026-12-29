@@ -76,6 +76,8 @@ All of these numbers are guessed. `node scripts/checks/traffic_check.mjs` checks
 
 **People who are run over** fall by the physics (`Falls` in `src/street/ragdoll.js`), lie, and get up; six at once at most, all others by the simple fall of `lie` in `crowd.js`, also before the physics are loaded. For the car a person is one dent and harms neither engine nor wheels (`SOFT` in `driving.js`). From 4.5 m/s on people need a moment to see the player's car before they jump aside: `STARTLED` in `crowd.js`, guessed.
 
+**People who are afraid** (`src/street/fright.js`): `crowd.scare(x, z)` makes those near a place run from it along the pavements, without waiting at the kerb; who sits gets up. They also run when somebody is run over near them, and before the player's car when it drives over a pavement or a square. A shot would call `crowd.scare` and `traffic.scare`; nothing in the game shoots yet.
+
 **How cars feel** is `FEEL` in `src/street/driving.js`; `playground/driving.html` changes it while one drives.
 
 **Knocks:** a line of `Blocks` with `car` is a parked car, one with `thing` something that may fall. What falls, at what speed and what it costs the car: `FALLS` in `src/city/furniture.js`, `weight` in `signals.js`, `SIGN` in `src/city/stands.js` (a sign falls with its post, or with the lamp or traffic light it hangs on: `userData.hang`); its `fell()` takes it

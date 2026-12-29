@@ -53,7 +53,7 @@ function aim(u, at) {
   if (!at) { const list = traffic.near.filter((q) => q.line.l > 30 && q.k !== 'service' && q.k !== 'round' && (!u.car?.lane || Math.hypot(q.p[0][0] - u.car.x, q.p[0][1] - u.car.z) > 90)), q = list[Math.floor(traffic.dice() * list.length)] ?? traffic.near[0]; at = { lane: q, s: q.line.l * 0.6 }; }
   u.goal = { lane: at.lane, s: at.s }; u.far = traffic.toward(at.lane); const c = u.car; if (c?.lane && !c.turn && !c.holds.size) { c.next = traffic.choose(c.lane, c); c.more = []; }
 }
-function shoot(x, z) { const n = traffic.scare(x, z); shots.push({ x, z, t: 0 }); say(n ? `${n} coches huyen` : 'No había nadie cerca'); }
+function shoot(x, z) { const n = traffic.scare(x, z), m = $('#people').checked ? crowd.scare(x, z) : 0; shots.push({ x, z, t: 0 }); say(n + m ? `Huyen ${n} coches y ${m} peatones` : 'No había nadie cerca'); }
 /** Somebody who flees along the streets as fast as he can, and three patrol cars after him. He is no car of the traffic, as the player is none. */
 let thief = null;
 function flee() {

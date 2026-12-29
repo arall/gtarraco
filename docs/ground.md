@@ -263,6 +263,6 @@ Run `python3 scripts/ground/street_bumps.py Enrejolat --top 10` with the street 
    A survey script on `ground_plan.py`; `part_alta_ground.py` is the example. The outline is the free space between the houses of `local/city.json`, 0.7 m into them.
 3. Check that it says `missing 0.0`, draw the areas over the house plan, and look for lanes that end too early.
 4. Add its name to `src/city/pavings.json`.
-5. New surface: a name in `KINDS` and a branch in the shader of `paving.js`. New kerb: a cross-section in `STONES`.
+5. New surface: a name in `KINDS`, the same name in one of `FAMILIES` (the one it mostly lies beside) and a branch in the shader of `paving.js`, always written `vKind == K_NAME`: every family has a shader of its own, from which the branches of the others are taken out. New kerb: a cross-section in `STONES`.
 6. Compare with `house_check.mjs`; judge colours in the sun and in the shade. The shader warms the light in the shade (by `aomap_fragment`), measured against
    26 spots in the panoramas; do not make a stone warmer to mend a blue shade.

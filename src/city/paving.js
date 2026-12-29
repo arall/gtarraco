@@ -12,6 +12,15 @@ const KINDS = ['road', 'patch', 'gutter', 'promenade', 'white', 'yellow', 'slab'
   'lawn', 'ivy', 'earth', 'gravel', 'pit', 'drain', 'cover', 'lid', 'hatch', 'sheet',
   'setts', 'band', 'flag', 'cobble', 'cobbles', 'strip', 'pale', 'row', 'block', 'slate', 'marble', 'yard', 'paver', 'veined', 'travertine', 'octo', 'blue', 'brick', 'rosy', 'lilac', 'sandy', 'red', 'ashen', 'matdark', 'matsky', 'matred', 'matwhite', 'even', 'evenpale', 'porphyry', 'cream', 'worn', 'ring', 'sage', 'flower', 'granite', 'lime', 'coping', 'redstone', 'bench'];
 const K = Object.fromEntries(KINDS.map((k, i) => [k, i]));
+/** One shader for all kinds takes a card many seconds to compile, so each family has its own; what is in none goes with the first. Kinds that lie side by side belong together: every family is a mesh more a tile. */
+const FAMILIES = [
+  ['road', 'patch', 'white', 'yellow', 'blue', 'red', 'gutter', 'concrete', 'mortar', 'drain', 'cover', 'lid', 'hatch', 'granite', 'lime', 'coping', 'redstone', 'bench'],
+  ['panot', 'slab', 'border', 'grid', 'grooved', 'promenade', 'redtile', 'plate', 'brick', 'flower', 'ring', 'octo'],
+  ['setts', 'band', 'flag', 'cobble', 'cobbles', 'strip', 'pale', 'row', 'rosy', 'lilac', 'sandy', 'even', 'evenpale', 'porphyry'],
+  ['block', 'paver', 'ashen', 'slate', 'veined', 'marble', 'travertine', 'cream'],
+  ['lawn', 'ivy', 'earth', 'pit', 'gravel', 'yard', 'worn', 'sage', 'sheet', 'matdark', 'matsky', 'matred', 'matwhite'],
+];
+const FAMILY = KINDS.map((k) => Math.max(0, FAMILIES.findIndex((f) => f.includes(k))));
 const SCANS = ['tar', 'grain', 'pebble', 'grass', 'soil'].map((n) => `ground/${n}`);
 /** The road lies this much under the old terrain, so that the pavements meet the doors; FADE: how fast it gets there; LIFT: how much the new ground
  *  stands over the old one where the two dissolve into each other. */
@@ -108,12 +117,16 @@ class Mould {
   /** `only`: the one tile that is wanted; faces of others are let go. */
   constructor(only = null) { this.tiles = new Map(); this.only = only; }
   open(x, z, fading = false) {
-    const place = placeOf(x, z), key = `${place},${fading ? 'f' : ''}`;
-    if (this.only && place !== this.only) { this.now = null; return; }
-    if (!this.tiles.has(key)) this.tiles.set(key, Object.fromEntries(SHAPE.map(([k]) => [k, []])));
-    this.now = this.tiles.get(key);
+    const place = placeOf(x, z);
+    this.now = this.only && place !== this.only ? null : `${place},${fading ? 'f' : ''}`; this.of = -1;
   }
-  point(p, n, at, half, kind, tone, turn = 0, fade = 9) { const t = this.now; if (!t) return; t.position.push(p[0], p[1], p[2]); t.normal.push(n[0], n[1], n[2]); t.at.push(at[0], at[1]); t.extent.push(half[0], half[1]); t.sort.push(kind, tone, fade, turn); }
+  /** Where faces of this kind go: every family has a mesh of its own. */
+  heap(kind) {
+    const family = FAMILY[kind];
+    if (family !== this.of) { const key = this.now + family; if (!this.tiles.has(key)) this.tiles.set(key, Object.fromEntries(SHAPE.map(([k]) => [k, []]))); this.of = family; this.list = this.tiles.get(key); }
+    return this.list;
+  }
+  point(p, n, at, half, kind, tone, turn = 0, fade = 9) { if (!this.now) return; const t = this.heap(kind); t.position.push(p[0], p[1], p[2]); t.normal.push(n[0], n[1], n[2]); t.at.push(at[0], at[1]); t.extent.push(half[0], half[1]); t.sort.push(kind, tone, fade, turn); }
   /** Every face looks where its normal points. */
   turn() {
     for (const t of this.tiles.values()) for (let i = 0, { position: p, normal: n } = t; i < p.length; i += 9) {
@@ -306,7 +319,12 @@ function layCubes(mould, { data, ground, level }) {
 
 async function pavingMaterials() {
   const [scans, bumps] = await Promise.all([stack(SCANS, 'c'), stack(SCANS, 'n')]);
+  return FAMILIES.map((_, family) => familyMaterials(family, scans, bumps));
+}
+
+function familyMaterials(family, scans, bumps) {
   const m = new THREE.MeshStandardMaterial({ roughness: 0.9 }), fading = new THREE.MeshStandardMaterial({ roughness: 0.9, alphaToCoverage: true });
+  for (const q of [m, fading]) q.defines.FAMILY = family;   // tells three the shaders apart
   fading.defines.FADING = '';
   const rim = m.clone(), fadingRim = fading.clone();
   for (const q of [rim, fadingRim]) q.defines.RIM = '';
@@ -624,7 +642,9 @@ async function pavingMaterials() {
         float close = 1. - smoothstep(10., 45., length(vW - cameraPosition));
         vec2 d = vWay, lean = -(d * tilt.x + vec2(-d.y, d.x) * tilt.y) * .5;
         normal = normalize(normal + (viewMatrix * vec4(lean.x + rub.x * .55 * close, 0., lean.y - rub.y * .55 * close, 0.)).xyz);
-      }`);
+      }`)
+      // The compiler leaves out the patterns of all other families.
+      .replace(/vKind == K_(\w+)/g, (all, k) => (FAMILY[K[k.toLowerCase()]] === family ? all : 'false'));
   };
   return [m, fading, rim, fadingRim];
 }
@@ -741,10 +761,10 @@ export async function makePaving(list, ground, cuts = []) {
   await tightReady;
   // Porches have floors of their own.
   list = list.map((d) => ({ ...d, cuts }));
-  const group = new THREE.Group(), [solid, fading, rim, fadingRim] = await pavingMaterials(), tiles = new Map(), top = ground.top.bind(ground);
+  const group = new THREE.Group(), materials = await pavingMaterials(), tiles = new Map(), top = ground.top.bind(ground);
   const tileAt = (place) => { if (!tiles.has(place)) { const [i, j] = place.split(','); tiles.set(place, { place, x: (+i + 0.5) * TILE, z: (+j + 0.5) * TILE, near: null, far: [], parts: new Map() }); } return tiles.get(place); };
   const raise = (mould, visible) => [...mould.turn().tiles].map(([key, t]) => {
-    const g = new THREE.BufferGeometry(), fades = key.endsWith('f');
+    const g = new THREE.BufferGeometry(), fades = key.includes('f'), [solid, fading, rim, fadingRim] = materials[+key.at(-1)];
     for (const [k, size] of SHAPE) g.setAttribute(k, new THREE.Float32BufferAttribute(t[k], size));
     tighten(g);
     const m = new THREE.Mesh(g, fades ? fading : solid);
@@ -868,6 +888,6 @@ export async function makePaving(list, ground, cuts = []) {
     if (work && Math.max(Math.abs(work.t.x-camera.position.x),Math.abs(work.t.z-camera.position.z)) > TILE/2+SEEN+AHEAD) work = null;
     build(next, performance.now() + (next.wide < 8 ? HURRY : next.wide < SEEN ? LATE : SLICE));
   };
-  Object.assign(group.userData, clearing([...list, ...cuts.map((r) => ({ outline: [[r]], clear: [[r]] }))]), { inside: (x, z) => !!at(x, z), plant, shift, update, walls: copings, cubes: list.flatMap((d) => d.cubes) });
+  Object.assign(group.userData, clearing([...list, ...cuts.map((r) => ({ outline: [[r]], clear: [[r]] }))]), { materials: materials.flat(), inside: (x, z) => !!at(x, z), plant, shift, update, walls: copings, cubes: list.flatMap((d) => d.cubes) });
   return group;
 }

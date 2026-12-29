@@ -20,6 +20,7 @@ const WAY = 260, ASTRAY = 650;                                         // metres
 const COMES = 100, WALK = 420;                                         // seconds an agent takes at most to where one was seen last; metres he may be away meanwhile
 const STUCK = 6, LEAVES = 140;                                         // seconds a car stands in a queue before its crew goes on on foot, if it is no more metres than this
 const HUNTS = [150, 210], HARD = 2;                                    // metres from which a car drives after one who flees in a car or on the bike without heeding any rule, and until which it goes on; stars from which it rams
+const CLOSE = [110, 170], LAGS = 190, AFTER = 1.5;                       // who flees on wheels: metres from him at which a car may join in, at first and at most; metres behind at which another one takes over, when nobody looks; seconds between two that come
 const CALLS = 2.5, FRESH = 6;                                          // seconds between two calls of those who see one flee on wheels; for so long the cars go by the last of them
 const TALL = 1.6;                                                      // metres up at which one who is not in a car is looked for: over a parked car, which stops looks up to 1.4
 const STAYS = 45;                                                      // metres within which a car that began to stop does stop, though it rolls past
@@ -161,10 +162,12 @@ export class Police {
       this.way = { far, goal }; if (!wide) this.field = field;
     }
     if ((this.wait -= dt) < 0 && this.units.length < COME[stars].length + 1 && this.way && this.missing(stars)) {
-      const force = this.missing(stars), own = FORCES[force]; this.wait = EVERY; const u = { ...this.way, force, crew: own.crew, halt: false, wants: false }, c = traffic.summon({ name: pick(own.cars, this.dice()), year: own.year, colour: new THREE.Color(own.colour), code: plate(own.year, this.dice(), this.dice()), chase: u, eager: 1, within: this.wide ?? WAY }, camera);
+      const force = this.missing(stars), own = FORCES[force], races = !foot && !flying && Math.abs(me.v) > 6 && (this.seen || this.heard < FRESH); this.wait = races ? AFTER : EVERY; const u = { ...this.way, force, crew: own.crew, halt: false, wants: false }, c = traffic.summon({ name: pick(own.cars, this.dice()), year: own.year, colour: new THREE.Color(own.colour), code: plate(own.year, this.dice(), this.dice()), chase: u, eager: 1, within: this.wide ?? WAY, close: races ? this.nigh ?? CLOSE[0] : undefined }, camera);
+      if (races) this.nigh = c ? CLOSE[0] : Math.min(CLOSE[1], (this.nigh ?? CLOSE[0]) + 20);
       if (c) { u.car = c; this.wide = WAY; this.units.push(u); this.tells('sent'); if (!this.met.has(force)) { this.met.add(force); if (force !== 'gut') this.arrives(force); } } else { this.wait = 0.5; this.wide = Math.min(900, (this.wide ?? WAY) + 80); }
     }
     for (const u of this.units) if (u.crew === FORCES[u.force].crew && !u.car.turn && !((u.far.get(u.car.lane) ?? Infinity) < ASTRAY) && Math.hypot(u.car.x - me.x, u.car.z - me.z) > 60 && !traffic.seen(u.car, camera)) { traffic.gone(u.car); this.wait = Math.min(this.wait, 0.5); }
+    if (!foot && !flying && Math.abs(me.v) > 6 && (this.seen || this.heard < FRESH)) for (const u of this.units) if (u.crew === FORCES[u.force].crew && Math.hypot(u.car.x - me.x, u.car.z - me.z) > LAGS && !traffic.seen(u.car, camera)) { traffic.gone(u.car); this.wait = Math.min(this.wait, 0.5); }
     this.units = this.units.filter((u) => u.car.chase === u);
     if (this.block) {
       const b = this.block, d = Math.hypot(b.x - me.x, b.z - me.z); b.time += dt;

@@ -57,7 +57,9 @@ export function roam(c, size, to, town, boxes, dt) {
   if (best) go = best.way < 0 ? -REVERSE : Math.min(to.v, Math.sqrt(ASIDE * base / Math.max(0.02, Math.tan(Math.abs(best.steer)))), best.whole ? 99 : Math.sqrt(2 * BRAKES * Math.max(0, best.free - 1)) + 0.8, to.keep ? Math.max(0, (to.along ?? 0) + left * 1.2) : 99);
   c.v += clamp(go - c.v, -BRAKES * dt, PULLS * (1 - Math.max(0, c.v) / 32) * dt); if (Math.abs(c.v) < 0.05 && !go) c.v = 0;
   c.steer += clamp((f.steer ?? 0) - c.steer, -2.6 * dt, 2.6 * dt); const p = along(c, c.steer, c.v * dt, base);
-  // what it cannot go through stops it, whatever it wanted
+  // what it cannot go through stops it, whatever it wanted; of two cars that touch, only the one that goes on into the other
+  const into = boxes.some(([x, z, yaw, , long, wide, soft]) => { if (soft) return false; const deep = (q) => { const s = Math.sin(q.yaw), k = Math.cos(q.yaw), dx = x - q.x, dz = z - q.z, t = Math.abs(Math.cos(yaw - q.yaw)), n = Math.abs(Math.sin(yaw - q.yaw)); return Math.min(size.L / 2 + long * t + wide * n - Math.abs(dx * s + dz * k), size.W / 2 + long * n + wide * t - Math.abs(dx * k - dz * s)); }, now = deep(p); return now > 0.05 && now > deep(c) + 1e-4; });
+  if (into) { c.v *= 0.3; f.look = Math.min(f.look, 0.03); f.still = (f.still ?? 0) + dt; return; }
   if (strikes(p, { ...size, W: size.W - 0.3, L: size.L - 0.3 }, town, [], c.y ?? 0, 0) && !strikes(c, { ...size, W: size.W - 0.3, L: size.L - 0.3 }, town, [], c.y ?? 0, 0)) { c.v = 0; f.look = 0; } else { c.x = p.x; c.z = p.z; c.yaw = p.yaw; c.rolled += c.v * dt; }
   f.still = Math.abs(c.v) < 0.4 && left > 2 ? (f.still ?? 0) + dt : 0;
 }

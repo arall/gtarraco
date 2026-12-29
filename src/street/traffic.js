@@ -63,6 +63,7 @@ export class Traffic {
       const others = (into.get(q.b) || []).filter((t) => t.from !== q && t.from.b === q.b).flatMap((t) => [t.line, t.to.line].flatMap((l, k) => Array.from({ length: Math.ceil(Math.min(l.l, k ? 8 : 99)) + 1 }, (_, i) => l.at(Math.min(i, l.l), {})))), p = {}; q.hold = 0;
       for (let d = 0; d < Math.min(9, q.line.l - 5); d += 0.5) { q.line.at(q.line.l - d, p); if (others.some((o) => Math.hypot(o.x - p.x, o.z - p.z) < 2.1)) q.hold = d + 0.5; }
     }
+    this.into = this.lanes.map(() => []); for (const q of this.lanes) for (const o of new Set(q.turns.map((t) => t.to))) this.into[o.n].push(q);
     this.neighbours();
     this.kinds = {};
     for (const [name, k] of Object.entries(cars.kinds)) {
@@ -153,7 +154,7 @@ export class Traffic {
 
   /** How far every lane is from one by driving, up to `most` metres: Map lane -> metres. */
   toward(lane, most = 1500) {
-    this.into ??= this.lanes.map((q) => this.lanes.filter((o) => o.turns.some((t) => t.to === q))); const far = new Map([[lane, 0]]), open = [lane];
+    const far = new Map([[lane, 0]]), open = [lane];
     while (open.length) { let i = 0; for (let j = 1; j < open.length; j++) if (far.get(open[j]) < far.get(open[i])) i = j; const [q] = open.splice(i, 1), d = far.get(q) + q.line.l; if (d > most) continue; for (const o of this.into[q.n]) if (d < (far.get(o) ?? Infinity)) { if (!far.has(o)) open.push(o); far.set(o, d); } }
     return far;
   }
@@ -192,17 +193,19 @@ export class Traffic {
   /** Puts a car on a lane in reach, where nobody sees it appear. */
   come(c, camera, first, own) {
     // who chases comes from where the way is short, not from a street that leads away
-    const from = own?.chase ? [this.near, this.lanes].map((l) => l.filter((q) => own.chase.far.get(q) < own.within)).find((l, i) => i || (l.length && own.within < FURTHER)) : this.near, sum = own?.chase ? from.reduce((s, q) => s + q.line.l * (1 + q.rank * 0.35), 0) : this.sum; if (!from.length) return false;
+    // `own.close`: after one who flees they need no lane that leads to him, only a place near him where he does not see them come
+    const near = own?.close, from = near ? this.near.filter((q) => q.k !== 'service' && q.p.some(([a, b]) => Math.hypot(a - this.where.x, b - this.where.z) < near + 40)) : own?.chase ? [this.near, this.lanes].map((l) => l.filter((q) => own.chase.far.get(q) < own.within)).find((l, i) => i || (l.length && own.within < FURTHER)) : this.near, sum = own?.chase ? from.reduce((s, q) => s + q.line.l * (1 + q.rank * 0.35), 0) : this.sum; if (!from.length) return false;
     for (let turn = 0; turn < (own ? 40 : 10); turn++) {
       let at = this.dice() * sum, q = from[0]; for (q of from) if ((at -= q.line.l * (1 + q.rank * 0.35)) < 0) break;
       if (q.line.l < 9) continue;
       const s = 4 + this.dice() * (q.line.l - 8), { x, z } = q.line.at(s, {}), d = Math.hypot(x - this.where.x, z - this.where.z);
       const way = camera.getWorldDirection(new THREE.Vector3()), ahead = ((x - camera.position.x) * way.x + (z - camera.position.z) * way.z) / (Math.hypot(x - camera.position.x, z - camera.position.z) || 1);
-      if (d > (own?.chase ? CHASE - 30 : REACH) || d < 14 || (!first && d < HIDDEN && (ahead > 0.2 || d < 40)) || this.all.some((o) => o !== c && o.lane && Math.hypot(o.x - x, o.z - z) < 13)) continue;
+      const hides = near && d > 45 && this.cars.blocks?.free(x, z, camera.position.x, camera.position.z, camera.position.y) < 0.97;
+      if (d > (near ?? (own?.chase ? CHASE - 30 : REACH)) || d < 14 || (!first && !hides && d < HIDDEN && (ahead > 0.2 || d < 40)) || this.all.some((o) => o !== c && o.lane && Math.hypot(o.x - x, o.z - z) < 13)) continue;
       if (q.cross.some((k) => Math.abs(k.s - s) < 5) || (q.stop && s < q.stop[0] + 4 && s > q.stop[0] - 5 - (q.v * 0.7) ** 2 / (2 * BRAKE))) continue;   // with room to stop at a red light
       // temper: 0 for who drives with care, 1 for who is always in a hurry
       const some = this.cars.some(this.dice), temper = own?.temper ?? (own?.chase ? 1 : Math.max(0, Math.min(1, this.dice() + this.mood)));
-      Object.assign(c, some, { chase: null, rush: 0, fear: 0, from: null, gives: null, temper }, own, { lane: q, turn: null, before: null, s, next: this.choose(q, own), v: q.v * 0.7, eager: own?.eager ?? 0.84 + temper * 0.28, rolled: 0, steer: 0, stuck: 0, waits: 0, yields: new Set(), holds: new Set(), by: null, dare: 0, past: new Set(), y: undefined, more: [], way: 0, path: null, front: null, calm: 0, free: null, dodges: 0, dodge: undefined, warned: 0, flashes: 0, behind: 0, alarm: 0, noside: 0, presses: 0 });
+      Object.assign(c, some, { chase: null, rush: 0, fear: 0, from: null, gives: null, temper }, own, { lane: q, turn: null, before: null, s, next: this.choose(q, own), v: near ? Math.max(q.v, 11) : q.v * 0.7, eager: own?.eager ?? 0.84 + temper * 0.28, rolled: 0, steer: 0, stuck: 0, waits: 0, yields: new Set(), holds: new Set(), by: null, dare: 0, past: new Set(), y: undefined, more: [], way: 0, path: null, front: null, calm: 0, free: null, dodges: 0, dodge: undefined, warned: 0, flashes: 0, behind: 0, alarm: 0, noside: 0, presses: 0 });
       this.pose(c, 1);
       return true;
     }

@@ -8,15 +8,16 @@ import { bushLeaf, bushShape, leafy, painted, raisePalms } from './palms.js';
  * The edges of the Passeig de les Palmeres: its steps to the roundabout, the two walls with their beds under the Hotel Imperial Tarraco, the forecourt
  * and its stair, the two long steps beside the rail and the stairs from the sundial down to the gardens. The ground is made by scripts/landmarks/palmeres.py.
  * Measured: heights and lines (laser), lamps and planting (orthophoto), the piers of the steps (panoramas 1550, 1553, 1559).
- * Guessed: the coping of the terrace of the hotel, the parapets of the lower stairs, the drawing of the painted wall.
+ * The fence and the low walls of the square of the palms: place and height from the laser, looks from photographs of Wikimedia Commons.
+ * Guessed: the coping and height of the wall of the terrace of the hotel and its west end (plants hide it from the laser, no photograph shows it), the parapets of the lower stairs, the drawing of the painted wall, the width of the slats, what the plaques of the northern walls say (left blank).
  */
 const base = import.meta.env.BASE_URL + 'city/', TAU = Math.PI * 2, UP = new THREE.Vector3(0, 1, 0);
 const S = { wall: { m: 'rubble', t: [178, 156, 130] }, coping: { m: 'ashlar', t: [186, 172, 152] }, step: { m: 'travertine', t: [190, 168, 150] }, brick: { m: 'ashlar', t: [186, 160, 144], size: 0.16 }, dark: { m: 'plain', t: [38, 42, 46] }, steel: { m: 'metal_painted', t: [104, 92, 84] }, block: { m: 'ashlar', t: [190, 176, 150] },
-  green: { m: 'stucco_rough', t: [38, 52, 26] }, wood: { m: 'wood_painted', t: [112, 66, 48] }, white: { m: 'stucco_smooth', t: [222, 218, 222] }, orange: { m: 'plain', t: [214, 104, 46] }, lilac: { m: 'plain', t: [150, 146, 196] }, yellow: { m: 'plain', t: [226, 206, 96] } };
+  green: { m: 'stucco_rough', t: [38, 52, 26] }, soil: { m: 'stucco_rough', t: [92, 76, 58] }, rail: { m: 'metal_painted', t: [142, 136, 124] }, wood: { m: 'wood_painted', t: [112, 66, 48] }, white: { m: 'stucco_smooth', t: [222, 218, 222] }, orange: { m: 'plain', t: [214, 104, 46] }, lilac: { m: 'plain', t: [150, 146, 196] }, yellow: { m: 'plain', t: [226, 206, 96] } };
 const A = [247.3, 142.1], D = [-0.156567, 0.987667], st = (s, t) => [A[0] + s * D[0] - t * D[1], A[1] + s * D[1] + t * D[0]];
 const LAMPS = [[243.9, 149], [242.5, 157.8], [241.3, 167], [240.1, 174.2], [238.9, 183], [237.4, 192.6], [236, 199.8], [234.7, 209], [233.1, 217.9], [250.9, 149.6], [249.7, 158.2], [248.7, 167.7], [247.9, 175.1], [247, 183.9], [245.8, 193.4], [244.8, 201.5], [243.9, 209.8], [242.6, 218], [224.4, 246.6], [230, 249.4], [223.9, 257], [212.6, 257.8], [228.6, 261.2]];
 /** Bins and taps for src/city/furniture.js: those by the steps from the panoramas, those on the walk beside a lamp as the photographs show. */
-const THINGS = [['litter', 250.1, 139.2, 0.16], ['litter', 244.5, 138.4, 0.16], ['litter', 211.6, 258.6, 1], ['litter', 223.4, 255.9, 1], ['litter', 237.9, 192.0, 1.4], ['litter', 247.4, 174.5, 1.4], ['tap', 240, 244.4, 1.88], ['tap', 224.2, 267.1, 0.5], ['lamp', 231.9, 151.8, -1.4], ['lamp', 231.4, 160.3, -1.4]];
+const THINGS = [['litter', 250.1, 139.2, 0.16], ['litter', 244.5, 138.4, 0.16], ['litter', 211.6, 258.6, 1], ['litter', 223.4, 255.9, 1], ['litter', 215.4, 274.8, 0.52], ['litter', 237.9, 192.0, 1.4], ['litter', 247.4, 174.5, 1.4], ['tap', 240, 244.4, 1.88], ['tap', 224.2, 267.1, 0.5], ['lamp', 231.9, 151.8, -1.4], ['lamp', 231.4, 160.3, -1.4]];
 const TREES = [['carob', 227.6, 163.4, 7.6, 6.2, 0.2], ['olive', 221.7, 146, 4.4, 3.4, 0.15]];
 
 export async function loadPalmeres() {
@@ -45,10 +46,10 @@ export const palmeresThings = () => THINGS;
 const at = (a, b, f) => [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f];
 
 /** Rubble that holds the ground on its right hand: `over` metres over it, capped. */
-function wall(k, line, y, over, blocks, skin = S.wall) {
+function wall(k, line, y, over, blocks, skin = S.wall, least = -Infinity) {
   for (let i = 0; i + 1 < line.length; i++) {
     const [a, b] = [line[i], line[i + 1]], g = k.front(a, b), n = Math.max(1, Math.ceil(g.len / (k.fine ? 2 : 5)));
-    const spot = (f) => { const x = Math.min(g.len - 0.1, Math.max(0.1, g.len * f)), h = (o) => { const p = g.world(x, 0, o); return y(p[0], p[2]); }; return [Math.min(h(-0.7), h(0)) - 0.5, Math.max(h(0.8), h(1.3)) + over]; };
+    const spot = (f) => { const x = Math.min(g.len - 0.1, Math.max(0.1, g.len * f)), h = (o) => { const p = g.world(x, 0, o); return y(p[0], p[2]); }; return [Math.min(h(-0.7), h(0)) - 0.5, Math.max(h(0.8), h(1.3), least) + over]; };
     for (let j = 0; j < n; j++) {
       const [l0, t0] = spot(j / n), [l1, t1] = spot((j + 1) / n), x0 = g.len * j / n, x1 = g.len * (j + 1) / n;
       for (const o of [-0.2, 0.2]) g.quad([x0, l0, o], [x1, l1, o], [x1, t1, o], [x0, t0, o], skin, [0, 0, o]);
@@ -87,7 +88,46 @@ function longSteps(k, s, y) {
   for (let i = 0; i + 1 < row.length; i++) { const [p, q] = [row[i], row[i + 1]], Q = (x, h, u, v, hint) => f.quad([x(p), h(p), p[0]], [x(q), h(q), q[0]], [v(q)[0], v(q)[1], q[0]], [v(p)[0], v(p)[1], p[0]], S.step, hint), mid = (r) => (r[3] + r[4]) / 2;
     Q((r) => r[1] - 0.9, (r) => r[3], 0, (r) => [r[1], r[3]], [0, 1, 0]); Q((r) => r[1], mid, 0, (r) => [r[1], r[3]], [1, 0, 0]); Q((r) => r[1], mid, 0, (r) => [Math.max(r[2], r[1] + 0.35), mid(r)], [0, 1, 0]); Q((r) => Math.max(r[2], r[1] + 0.35), (r) => r[4] - 0.2, 0, (r) => [Math.max(r[2], r[1] + 0.35), mid(r)], [1, 0, 0]); }
   // benches of planks stand on the upper level with their backs to the rail
-  for (const [a, b] of [[[244.0, 236.0], [243.6, 240.2]], [[244.2, 224.2], [243.9, 229.0]]]) { const g = k.front(b, a), n = Math.max(1, Math.round(g.len / 2.5)); for (let i = 0; i < n; i++) { const p = g.world(g.len * (i + 0.5) / n, 0, 0.4), h = y(p[0] - 1.2, p[2]) + 0.03; bench(k, g, g.len * (i + 0.5) / n, h, -1); } }
+  for (const [a, b] of [[[244.0, 236.0], [243.6, 240.2]], [[244.85, 225.1], [244.55, 229.6]], [[242.7, 229.0], [242.9, 225.3]]]) { const g = k.front(b, a), n = Math.max(1, Math.round(g.len / 2.5)); for (let i = 0; i < n; i++) { const p = g.world(g.len * (i + 0.5) / n, 0, 0.4), h = y(p[0] - 1.2, p[2]) + 0.03; bench(k, g, g.len * (i + 0.5) / n, h, -1); } }
+}
+
+/** Closed on all sides but below, from `foot` to `top`, both functions of x. */
+function solid(g, x0, x1, o0, o1, foot, top, skin, long = 1) {
+  const m = Math.max(1, Math.ceil((x1 - x0) / long));
+  for (let i = 0; i < m; i++) { const a = x0 + (x1 - x0) * i / m, b = x0 + (x1 - x0) * (i + 1) / m; g.quad([a, top(a), o0], [b, top(b), o0], [b, top(b), o1], [a, top(a), o1], skin, [0, 1, 0]); for (const o of [o0, o1]) g.quad([a, foot(a), o], [b, foot(b), o], [b, top(b), o], [a, top(a), o], skin, [0, 0, o === o1 ? 1 : -1]); }
+  for (const x of [x0, x1]) g.quad([x, foot(x), o0], [x, foot(x), o1], [x, top(x), o1], [x, top(x), o0], skin, [x === x0 ? -1 : 1, 0, 0]);
+}
+/** Flat slats under one straight handrail. */
+function slats(k, g, x0, x1, ground, posts = []) {
+  const h0 = ground(x0), h1 = ground(x1), h = (x) => h0 + (h1 - h0) * (x - x0) / (x1 - x0), n = Math.round((x1 - x0) / (k.fine ? 0.125 : 0.5)), w = k.fine ? 0.036 : 0.14;
+  for (let i = 0; i <= n; i++) { const x = x0 + w + (x1 - x0 - 2 * w) * i / n; g.box(x - w, x + w, h(x), h(x) + 1.0, -0.02, 0.01, S.rail, 'b'); g.quad([x - w, h(x), -0.02], [x + w, h(x), -0.02], [x + w, h(x) + 1, -0.02], [x - w, h(x) + 1, -0.02], S.rail, [0, 0, -1]); }
+  solid(g, x0 - 0.05, x1 + 0.05, -0.09, 0.07, (x) => h(x) + 1.0, (x) => h(x) + 1.07, S.wood, 99);
+  for (const x of posts) solid(g, x - 0.09, x + 0.09, -0.06, 0.05, () => h(x), () => h(x) + 1.12, S.rail);
+}
+/** A round kerb about a palm. */
+function ring(k, [px, pz, r], foot, top, thick) {
+  const m = k.fine ? 16 : 8, q = (i, e) => [px + Math.cos(i / m * TAU) * e, pz + Math.sin(i / m * TAU) * e];
+  for (let i = 0; i < m; i++) { const [a, b, c, d] = [q(i, r), q(i + 1, r), q(i + 1, r - thick), q(i, r - thick)]; k.f.quad([a[0], foot, a[1]], [b[0], foot, b[1]], [b[0], top, b[1]], [a[0], top, a[1]], S.brick, [a[0] - px, 0, a[1] - pz]); k.f.quad([a[0], top, a[1]], [b[0], top, b[1]], [c[0], top, c[1]], [d[0], top, d[1]], S.brick, [0, 1, 0]); k.f.tri([d[0], top - 0.03, d[1]], [c[0], top - 0.03, c[1]], [px, top - 0.03, pz], S.soil, [0, 1, 0]); }
+}
+/** What stands on the edges of the square of the palms: a step of up to half a metre over the walk by the rail, a fence on it, the planter of a palm, low walls that end it. */
+const EDGE = [[219.8, 272.25], [234.3, 263.9]], PLANTER = [229.6, 266.7, 0.95], FENCE = [[240.85, 248.5], [241.5, 242.2]], LOW = [[239.55, 256.0], [240.8, 249.6]];
+/** Beside the gap in the north, from west to east: ends, tops of three stretches going down, the side of the plaques. */
+const GATES = [[[242.65, 219.15], [246.65, 219.78], [46.35, 46.06, 45.86], 1], [[242.1, 224.3], [245.75, 224.92], [46.37, 46.12, 45.88], -1]];
+function edge(k, y, blocks) {
+  const levels = (g) => { const Y = (o) => (x) => { const p = g.world(x, 0, o); return y(p[0], p[2]); }; return [Y(-0.85), Y(0.85)]; }, stop = (g, x0, x1, h) => { const [p, q] = [g.world(x0, 0, 0), g.world(x1, 0, 0)]; blocks?.add([p[0], p[2]], [q[0], q[2]], h); };
+  { const g = k.front(...EDGE), [high, low] = levels(g), foot = (x) => low(x) - 0.3, [px, pz, r] = PLANTER, s = (px - EDGE[0][0]) * g.X[0] + (pz - EDGE[0][1]) * g.X[1];
+    solid(g, 0, g.len, -0.45, 0.42, foot, (x) => Math.max(high(x), low(x)) + 0.04, S.brick);
+    solid(g, s + r - 0.06, g.len, -0.25, 0.25, foot, (x) => high(x) + 0.68, S.brick);
+    slats(k, g, 2, s - r - 0.05, (x) => high(x) + 0.04); ring(k, PLANTER, low(s) - 0.3, high(s) + 0.1, 0.2);
+    stop(g, 2, s - r, high(s) + 1.1); stop(g, s + r, g.len, high(s) + 0.7); }
+  { const g = k.front(...FENCE), [high] = levels(g); slats(k, g, 0, g.len, (x) => high(x) + 0.04, [g.len / 2]); stop(g, 0, g.len, high(0) + 1.1); }
+  { const g = k.front(...LOW), [, low] = levels(g); solid(g, 0, g.len, -0.2, 0.2, (x) => low(x) - 0.3, () => 45.76, S.brick); stop(g, 0, g.len, 45.8); }
+  ring(k, [221, 272.7, 0.8], y(221, 272.7) - 0.4, y(221, 272.7) + 0.14, 0.18);
+  for (const [a, b, tops, side] of GATES) {
+    const g = k.front(a, b), at = (x) => { const p = g.world(x, 0, 0); return y(p[0], p[2]); }, x = [0, g.len * 0.42, g.len * 0.72, g.len], slope = (t, i) => (v) => t - (i < 2 ? 0 : 0.3 * Math.max(0, (v - x[2] - 0.45) / (x[3] - x[2] - 0.45)));
+    tops.forEach((t, i) => { const top = slope(t, i); solid(g, x[i], x[i + 1], -0.23, 0.23, (v) => at(v) - 0.4, top, S.brick, 0.5); if (k.fine) for (let j = 0; j < 3 - i; j++) { const u = x[i] + 0.3 + j * 0.36, o = side * 0.236; g.quad([u, t - 0.34, o], [u + 0.3, t - 0.34, o], [u + 0.3, t - 0.18, o], [u, t - 0.18, o], S.dark, [0, 0, side]); } });
+    stop(g, 0, g.len, tops[0]);
+  }
 }
 
 /** Three flights with landings from the sundial to the path of the gardens. Heights from the laser: 42.4, 40.6, 38.9, 37.45. */
@@ -113,16 +153,16 @@ const along = (line, step, out) => line.slice(1).flatMap((b, i) => { const a = l
 
 export function makePalmeres(data, ground, blocks, terrain, materials) {
   const s = data.site, group = new THREE.Group(), pairs = new Pairs(group), y = (x, z) => ground.at(x, z); group.name = 'palmeres';
-  const paved = [...data.outline.map((p) => p[0]), data.balco.paved, ...s.beside], known = new Map(), dry = (i, j) => { const key = j * s.nx + i; if (!known.has(key)) known.set(key, [[-1, -1], [1, -1], [1, 1], [-1, 1]].every(([u, v]) => paved.some((r) => inside(r, s.x0 + (i + u) * s.step, s.z0 + (j + v) * s.step)))); return known.get(key); };
+  const paved = [...data.outline.map((p) => p[0]), data.balco.paved, ...s.beside, s.hotel], open = data.outline.flatMap((p) => p.slice(1)), known = new Map(), dry = (i, j) => { const key = j * s.nx + i; if (!known.has(key)) known.set(key, !open.some((r) => inside(r, s.x0 + i * s.step, s.z0 + j * s.step)) && [[-1, -1], [1, -1], [1, 1], [-1, 1]].every(([u, v]) => paved.some((r) => inside(r, s.x0 + (i + u) * s.step, s.z0 + (j + v) * s.step)))); return known.get(key); };
   group.add(gridMesh(s, ground, [s.h], (i, j) => ([[0, 0], [1, 0], [0, 1], [1, 1]].every(([a, b]) => dry(i + a, j + b)) ? null : 0), coverMaterial(terrain, s.kinds, s)));
   const site = (make, reach) => pairs.add(...[true, false].map((fine) => { const k = new Site(fine); make(k, fine ? blocks : null); return k.yard.build(materials, null); }), reach);
   site((k, b) => steps(k, y, b), 24);
   site((k, b) => { wall(k, s.low[0], y, 0.12, b); wall(k, s.up[0], y, 0.3, b); wall(k, s.low[1].slice(0, 6), y, 0.12, b); wall(k, s.up[1].slice(0, 3), y, 0.3, b); }, 24);
   site((k, b) => { wall(k, s.low[1].slice(5), y, 0.12, b); wall(k, s.up[1].slice(2), y, 0.3, b); }, 24);
-  site((k, b) => { wall(k, s.terrace.slice(0, 16), y, 0.35, b); }, 24);
+  site((k, b) => { wall(k, [[201.3, 165.5], [207.5, 165.5], ...s.terrace.slice(1, 6)], y, 0.35, b, S.wall, 50.9); wall(k, s.terrace.slice(5, 16), y, 0.35, b); }, 24);
   site((k, b) => { wall(k, s.terrace.slice(15), y, 0.35, b); wall(k, s.ledge, y, 0.12, b); }, 24);
   site((k) => { const [a, b, c, d] = s.stairs, l = Math.hypot(...[0, 1].map((i) => (c[i] + d[i] - a[i] - b[i]) / 2)), hi = y(...at(a, [226, 141], 0.35)), lo = y(...at(d, [234, 126], 0.2)); flight(k, b, a, hi, lo, 13, l / 13, lo - 0.4, 0.45); s.island.forEach((p, i) => { const g = k.front(p, s.island[(i + 1) % 12]); g.box(0, g.len, y(...p) - 0.2, y(...p) + 0.16, -0.16, 0, S.coping, 'b'); g.quad([0, y(...p) - 0.2, -0.16], [g.len, y(...p) - 0.2, -0.16], [g.len, y(...p) + 0.16, -0.16], [0, y(...p) + 0.16, -0.16], S.coping, [0, 0, -1]); }); }, 20);
-  site((k) => longSteps(k, s, y), 24); site((k) => down(k), 24); site((k, b) => painting(k, y, b), 22);
+  site((k) => longSteps(k, s, y), 24); site((k, b) => edge(k, y, b), 24); site((k) => down(k), 24); site((k, b) => painting(k, y, b), 22);
   // a dark heart, so that no light comes through the hedge
   const hedge = s.up[1].slice(1, 6), heart = (k) => { for (let i = 0; i + 1 < hedge.length; i++) { const g = k.front(hedge[i], hedge[i + 1]), n = Math.ceil(g.len / 4); for (let j = 0; j < n; j++) { const p = g.world(g.len * (j + 0.5) / n, 0, 1.2), h = y(p[0], p[2]); g.box(g.len * j / n, g.len * (j + 1) / n, h - 0.3, h + 1.55, 0.55, 1.75, S.green, 'b'); g.quad([g.len * j / n, h - 0.3, 0.55], [g.len * (j + 1) / n, h - 0.3, 0.55], [g.len * (j + 1) / n, h + 1.55, 0.55], [g.len * j / n, h + 1.55, 0.55], S.green, [0, 0, -1]); } } };
   site(heart, 24);

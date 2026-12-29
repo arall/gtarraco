@@ -100,7 +100,7 @@ export function setupAudio() {
     const drives = !fly.on && me.mode === 'car' && driving?.body; car.update(drives ? { rpm: driving.rpm, load: driving.load, speed: driving.speed, skid: driving.skid, dead: driving.dead } : null);
   };
   /** A car of the traffic sounds its horn: `how` as in horn.js. */
-  update.horn = (c, how) => { if (ctx && ctx.state === 'running' && volume && side) horn(c, side, { own: ((c.code?.x ?? 0) * 0.37 + (c.code?.y ?? 0) * 0.61) % 1, ...how }); };
+  update.horn = (c, how) => { if (ctx && ctx.state === 'running' && volume && side) horn(c, side, how); };
   /** A blow at a place: `kind` of KNOCKS in car.js, `strength` 0 to 1, `wait` in seconds. */
   update.knock = (kind, strength, x, z, wait = 0) => {
     if (!ctx || ctx.state !== 'running' || !volume || !side) return;

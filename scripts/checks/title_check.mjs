@@ -17,15 +17,15 @@ try {
   /** The flight lasts longer where frames are slow. */
   const down = () => page.waitForFunction('game.camera.position.y - game.me.y < 5', { timeout: 60000 }).then(() => wait(0.5), () => {});
   await load(); let s = await now(); await shot('1_title');
-  check('first visit', s.title && s.lines[0] === 'Juga' && s.lines.length === 4 && s.height > 300, `${s.lines} ${s.height}`); check('the first line has the focus', s.focus === 'Juga', s.focus);
+  check('first visit', s.title && s.lines[0] === 'Juga' && s.lines.length === 4 && s.height > 300, `${s.lines} ${s.height}`); check('the map is behind it', await page.evaluate(() => document.querySelector('body > #atlas')?.hidden === false && document.querySelector('#land').width > 600)); check('the first line has the focus', s.focus === 'Juga', s.focus);
   await press('KeyW'); await press('KeyM'); await press('Escape'); await wait(1); const later = await now(); check('the town lives, the player waits', later.title && !later.paused && !later.began && later.time > s.time && later.height > 300);
   await press('ArrowDown'); check('arrows', (await now()).focus === 'Opcions'); await press('Enter'); await shot('2_options'); check('options', (await now()).paused); await press('Escape'); s = await now(); check('back in the main menu', s.title && !s.paused && s.focus === 'Opcions', s.focus);
   await click('Crèdits'); await shot('3_credits'); await press('Escape');
   await click('Juga'); s = await now(); check('the flight begins', !s.title && s.height > 20); await down(); s = await now(); await shot('4_street'); check('down in the street', s.height < 5 && s.began, s.height);
 
-  await press('Escape'); await shot('5_pause'); check('Escape opens the menu', (await now()).paused); await press('Escape'); check('Escape shuts it', !(await now()).paused);
+  await press('Escape'); await shot('5_pause'); check('Escape opens the menu', (await now()).paused); check('the map went along', await page.evaluate(() => !!document.querySelector('#pause > #atlas:not([hidden])'))); await press('Escape'); check('Escape shuts it', !(await now()).paused);
   await press('Escape'); await page.click('#pause [data-tab=options]'); await press('Escape'); check('Escape shuts it after a click too', !(await now()).paused);
-  await page.evaluate(() => { game.play.state.cash = 77; game.go(0); }); await wait(1); await press('Escape'); await click('Menú principal', '#pause'); s = await now(); await shot('6_title_again');
+  await page.evaluate(() => { game.play.state.cash = 77; game.go(0); }); await wait(1); await press('Escape'); await click('Menú principal', '#pause'); s = await now(); await shot('6_title_again'); check('with its map', await page.evaluate(() => document.querySelector('body > #atlas')?.hidden === false));
   check('back to the main menu', s.title && !s.paused && s.lines[0].startsWith('Continua') && s.focus.startsWith('Continua'), s.focus); await wait(1); check('the town stands still', (await now()).time === s.time);
   await press('Enter'); s = await now(); check('goes on at once', !s.title && s.height < 5 && s.cash === 77); await wait(1);
 

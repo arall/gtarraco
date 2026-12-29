@@ -38,7 +38,7 @@ export class Cars {
       return this.stand({ name, year, colour: colour(colours, year, chance(x, z, 3), chance(x, z, 4)), code: plate(year, chance(x, z, 5), chance(x, z, 6)), x: x + nearer * Math.cos(yaw), z: z - nearer * Math.sin(yaw), yaw });
     });
     for (const [name, entry] of Object.entries({ ...catalogue, ...service })) {
-      const k = this.kinds[name] = Object.assign(kind(entry), { title: entry.name, shape: entry.body, kg: (fleet.cars[name] ?? entry).kg, kw: (fleet.cars[name] ?? entry).kw }), m = k.mesh = new THREE.InstancedMesh(k.body, k.material, 24);
+      const k = this.kinds[name] = Object.assign(kind(entry), { title: entry.name, shape: entry.body, horn: entry.horn, kg: (fleet.cars[name] ?? entry).kg, kw: (fleet.cars[name] ?? entry).kw }), m = k.mesh = new THREE.InstancedMesh(k.body, k.material, 24);
       m.setColorAt(0, new THREE.Color()); k.codes = new THREE.InstancedBufferAttribute(new Float32Array(48), 2); k.body.setAttribute('code', k.codes); this.show(m);
       k.farBody = k.distant().setAttribute('code', k.codes);
     }

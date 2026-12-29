@@ -72,7 +72,7 @@ export function makeMenu(game) {
       line(t('invert'), tick('invert')); line(t('subtitles'), tick('subtitles')); line(t('tools'), tick('tools'));
     },
     controls() { page.append(h('div', { className: 'keys' }, ...sheet())); },
-    credits() { page.append(h('p', { className: 'sources' }, ...[...document.querySelector('#credit').childNodes].map((n) => n.cloneNode(true))), h('p', {}, 'Cinzel: Natanael Gama, ', h('a', { href: `${import.meta.env.BASE_URL}fonts/OFL.txt`, target: '_blank' }, 'SIL OFL 1.1'), ' · Barlow Condensed: Jeremy Tribby, ', h('a', { href: `${import.meta.env.BASE_URL}fonts/OFL-Barlow.txt`, target: '_blank' }, 'SIL OFL 1.1'))); },
+    credits() { page.append(h('p', { className: 'sources' }, ...[...document.querySelector('#credit').childNodes].map((n) => n.cloneNode(true))), h('p', {}, 'Barlow Condensed: Jeremy Tribby, ', h('a', { href: `${import.meta.env.BASE_URL}fonts/OFL-Barlow.txt`, target: '_blank' }, 'SIL OFL 1.1'))); },
   };
 
   function draw() {
@@ -89,12 +89,12 @@ export function makeMenu(game) {
     }
     // Options change the picture: there one sees the town itself
     const charted = !alone && (counter || tab !== 'options'); box.className = [charted && 'charted', counter ? 'counter' : tab].filter(Boolean).join(' ');
-    game.chart(charted ? !counter && tab === 'map' ? 'map' : 'beside' : null);
+    if (!alone) game.chart(charted ? !counter && tab === 'map' ? 'map' : 'beside' : null);   // behind the main menu the map is there already
     if (had >= 0) all()[had]?.focus({ preventScroll: true });
     tabs.querySelector('[aria-pressed=true]')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
   }
   function turn(name) { tab = name; sure = null; draw(); page.scrollTop = 0; }
-  function show() { sure = null; news.textContent = ''; if (!box.open) { box.showModal(); game.opened(); } draw(); page.scrollTop = 0; }
+  function show() { sure = null; news.textContent = ''; if (!box.open) { box.showModal(); box.focus({ preventScroll: true }); game.opened(); } draw(); page.scrollTop = 0; }
 
   // Heard by the window: the focus may have gone from here, and the keys of the town must sleep all the same.
   addEventListener('keydown', (e) => {
@@ -103,7 +103,7 @@ export function makeMenu(game) {
     if (tab === name) box.close(); else turn(name);
   }, true);
   // The browser tells of it a little later: by then the window may be open again
-  box.addEventListener('close', () => { if (box.open) return; counter = null; if (alone) { alone = false; tab = 'missions'; } game.chart(null); if (!document.body.classList.contains('titled')) document.activeElement?.blur(); game.closed(); });
+  box.addEventListener('close', () => { if (box.open) return; counter = null; if (alone) { alone = false; tab = 'missions'; } if (!document.body.classList.contains('titled')) { game.chart(null); document.activeElement?.blur(); } game.closed(); });
   onLanguage(() => { if (box.open) draw(); });
   return {
     get on() { return box.open; }, shut() { box.close(); }, redraw() { if (box.open) draw(); }, effects, icon,

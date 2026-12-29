@@ -31,16 +31,16 @@ const names = {1:'Part Alta',2:'Eixample',3:'Barris Marítims',4:'Nou Eixample N
 export const district = (x, z) => names[quarter(x, z)] ?? 'Tarragona';
 
 /** The town drawn from above, a pixel for a metre. `sea`: the cells under water. */
-const LIGHT = { land: '#ede9d9', sea: '#87c7dc', house: '#c9c4ba', road: '#fffefa', tree: '#97c58c' }, DARK = { land: '#20242b', sea: '#16303d', house: '#323843', road: '#59616e', tree: '#3d5a4a' };
-function plan(city, sea, ink) {
+const INK = { land: '#20242b', sea: '#16303d', house: '#323843', road: '#59616e', tree: '#3d5a4a' };
+function plan(city, sea) {
   const sheet = document.createElement('canvas'), c = sheet.getContext('2d');
   const { nx, nz, step, x0, z0 } = city.grid;
   sheet.width = (nx-1)*step; sheet.height = (nz-1)*step;
-  c.fillStyle = ink.land; c.fillRect(0,0,sheet.width,sheet.height);
+  c.fillStyle = INK.land; c.fillRect(0,0,sheet.width,sheet.height);
   c.translate(-x0,-z0);
-  c.fillStyle = ink.sea;
+  c.fillStyle = INK.sea;
   for (const [x,z] of sea) c.fillRect(x,z,step,step);
-  c.fillStyle = ink.house;
+  c.fillStyle = INK.house;
   for (const b of city.buildings) {
     c.beginPath();
     for (const ring of b.r) {
@@ -50,13 +50,13 @@ function plan(city, sea, ink) {
     }
     c.fill('evenodd');
   }
-  c.lineCap = c.lineJoin = 'round'; c.strokeStyle = ink.road;
+  c.lineCap = c.lineJoin = 'round'; c.strokeStyle = INK.road;
   for (const road of [...city.streets,...city.roads]) {
     c.lineWidth = road.w || 3; c.beginPath();
     for (const [x,z] of road.p) c.lineTo(x,z);
     c.stroke();
   }
-  c.fillStyle = ink.tree;
+  c.fillStyle = INK.tree;
   for (const [x,z] of city.trees) { c.beginPath(); c.arc(x,z,3,0,Math.PI*2); c.fill(); }
   return sheet;
 }
@@ -77,8 +77,8 @@ const LAYER = { missions: 'missions', garage: 'garage', banks: 'bank', care: 'ho
  */
 export function atlas(city, ground, me, look, keys, teleport, play) {
   const $ = s => document.querySelector(s), mini = $('#map'), host = $('#atlas'), land = $('#land'), canvas = $('#marks'), layers = $('#layers');
-  const sea = water(city,ground), sheet = plan(city,sea,LIGHT), {x0,z0} = city.grid, radar = makeRadar(sheet, city.grid, me, look, play), find = makeRoute(city);
-  let route = null, turns = 0, dark = null, mode = null, aimed = '', asked = 0;
+  const sea = water(city,ground), sheet = plan(city,sea), {x0,z0} = city.grid, radar = makeRadar(sheet, city.grid, me, look, play), find = makeRoute(city);
+  let route = null, turns = 0, mode = null, aimed = '', asked = 0;
   let x = 0, z = 0, zoom = .85, chosen = null, w = 1, h = 1, px = 0, py = 0, deep = 1;   // px, py: where on the screen x, z lies
   const card = document.createElement('section'); card.hidden = true; host.append(card);
   const button = (text, act) => { const b = document.createElement('button'); b.textContent = text; b.onclick = act; return b; };
@@ -128,25 +128,25 @@ export function atlas(city, ground, me, look, keys, teleport, play) {
   /** Soon: many a finger may move before the next picture. */
   function draw() { asked ||= requestAnimationFrame(() => { asked = 0; if (mode) paint(); }); }
   function paint() {
-    dark ??= plan(city,sea,DARK);
     const up = py*deep/(deep*COS-py*SIN), down = (h-py)*deep/(deep*COS+(h-py)*SIN), side = Math.max(px,w-px)*(deep+up*SIN)/deep, W = side*2, H = up+down;
     const k = Math.min(1.5,devicePixelRatio,Math.sqrt(MOST/(W*H))), c = fresh(land,W,H,k);
     Object.assign(land.style, { width:`${W}px`, height:`${H}px`, left:`${px-side}px`, top:`${py-up}px`, transformOrigin:`${side}px ${up}px`, transform:`perspective(${deep}px) rotateX(${TILT}rad)` });
-    c.fillStyle = DARK.land; c.fillRect(0,0,W,H); c.translate(side,up); c.scale(zoom,zoom); c.drawImage(dark,x0-x,z0-z); c.translate(-x,-z); c.lineCap = c.lineJoin = 'round';
-    if (route) { c.beginPath(); for (const p of route.points) c.lineTo(...p); c.lineWidth = 11/zoom; c.strokeStyle = '#14181dc0'; c.stroke(); c.lineWidth = 6/zoom; c.strokeStyle = '#ff4f8b'; c.stroke(); }
+    c.fillStyle = INK.land; c.fillRect(0,0,W,H); c.translate(side,up); c.scale(zoom,zoom); c.drawImage(sheet,x0-x,z0-z); c.translate(-x,-z); c.lineCap = c.lineJoin = 'round';
+    if (route && mode !== 'title') { c.beginPath(); for (const p of route.points) c.lineTo(...p); c.lineWidth = 11/zoom; c.strokeStyle = '#14181dc0'; c.stroke(); c.lineWidth = 6/zoom; c.strokeStyle = '#ff4f8b'; c.stroke(); }
 
     const o = fresh(canvas,w,h,Math.min(2,devicePixelRatio)); o.clearRect(0,0,w,h); o.translate(w/2,h/2);
     const at = (a,b) => { const [u,v,k] = over(a,b); return [u-w/2,v-h/2,k]; }, [mx,my] = at(me.x,me.z), boxes = [[mx,my,16]];
     o.textAlign = 'center'; o.lineJoin = 'round';
+    const clear = mode === 'title' ? Math.min(520,w)-w/2 : -Infinity;   // nothing is written under the lines of the main menu
     function label(name,u,v,color,size) {
       o.font = `700 ${size}px Barlow, system-ui`;
       const r = o.measureText(name).width/2+5;
-      if (Math.abs(u)+r>w/2 || v<74-h/2 || v>h/2-16 || boxes.some(([a,b,d])=>Math.abs(u-a)<r+d && Math.abs(v-b)<23)) return;
+      if (u-r<clear || Math.abs(u)+r>w/2 || v<74-h/2 || v>h/2-16 || boxes.some(([a,b,d])=>Math.abs(u-a)<r+d && Math.abs(v-b)<23)) return;
       boxes.push([u,v,r]); o.lineWidth = 4; o.strokeStyle = '#14181dd0'; o.fillStyle = color; o.strokeText(name,u,v+4); o.fillText(name,u,v+4);
     }
     if (zoom<1.4) for (const [id,a,b] of areas) label(names[id].toUpperCase(),...at(a,b).slice(0,2),'#8f9aab',19);
     for (const [a,b,n] of sites) {
-      const [u,v] = at(a,b);
+      const [u,v] = at(a,b); if (u<clear) continue;
       o.fillStyle = '#d9b48f'; o.beginPath(); o.arc(u,v,4,0,7); o.fill();
       if (zoom>.45) label(n,u,v-15,'#f0dcc4',16);
     }
@@ -159,6 +159,7 @@ export function atlas(city, ground, me, look, keys, teleport, play) {
         seen.add(s.n); label(s.n,u,v,'#c3cad4',14);
       }
     }
+    if (mode === 'title') return;
     play.paint(o, at, true, zoom, w, h);
     if (chosen) { const [u,v] = at(chosen.x,chosen.z); o.beginPath(); o.arc(u,v,17,0,7); o.strokeStyle = '#ff4f8b'; o.lineWidth = 3; o.stroke(); }
     o.translate(mx,my); o.beginPath(); o.arc(0,0,14,0,7); o.fillStyle = '#14191d'; o.fill(); o.lineWidth = 2; o.strokeStyle = '#fff'; o.stroke();
@@ -190,9 +191,13 @@ export function atlas(city, ground, me, look, keys, teleport, play) {
     const [u,v] = under(a,b); zoom = Math.max(.25,Math.min(5,zoom*factor)); const [m,n] = under(c,d);
     x += u-m; z += v-n; keep();
   }
-  /** `next`: 'map' when it is what one looks at, 'beside' with cards on its left, null when it is not seen. Called whenever the menu is drawn. */
+  /** Behind the main menu always the same, whatever the size of the screen: public/cover.webp is a picture of it (scripts/checks/cover.mjs). */
+  function still() { x = -40; z = 40; zoom = 1.1*h/900; aimed = ''; draw(); }
+  /** `next`: 'map' when it is what one looks at, 'beside' with cards on its left, 'title' behind the main menu, null when it is not seen. Called whenever the menu is drawn. */
   play.chart = next => {
     mode = next; host.hidden = !next;
+    if (next === 'title') { $('#title').before(host); measure(); still(); return; }
+    if (next && host.parentElement.id !== 'pause') $('#pause').prepend(host);
     if (!next) { fingers.clear(); tap = chosen = null; card.hidden = true; $('#atlas aside').textContent = t('atlasHelp'); if (!play.paused) aimed = ''; return; }
     measure(); trace(); sheets();
     const to = play.heading, key = `${to?.x},${to?.z}`; if (aimed !== key) { aimed = key; fit(); } else draw();
@@ -227,6 +232,6 @@ export function atlas(city, ground, me, look, keys, teleport, play) {
     const [c,f,r] = gesture(); move(r/d,a,b,c,f);
   };
   canvas.onlostpointercapture = e => fingers.delete(e.pointerId);
-  addEventListener('resize',()=>{ if (mode) { measure(); draw(); } });
+  addEventListener('resize',()=>{ if (mode) { measure(); if (mode === 'title') still(); else draw(); } });
   return { update, follow: radar.follow };
 }

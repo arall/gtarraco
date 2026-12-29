@@ -274,7 +274,7 @@ export class Traffic {
   /** He tells the player off: `kind` 'crash' when he would be struck, 'wait' when the player stands in his way. `warns(car, kind, how)` is for the ear, and for whoever wants to shout. */
   warn(c, kind, near = false) {
     if (c.warned > this.time) return; c.warned = this.time + WARNS[0] + (WARNS[1] - WARNS[0]) * this.dice();
-    if (kind === 'crash') c.flashes = this.time + FLASH * 6; this.warns?.(c, kind, kind === 'crash' ? { long: near ? 1.1 : 0.55 + 0.4 * c.temper } : c.temper > 0.6 ? { long: 0.7 } : { long: 0.14, times: 2 });
+    if (kind === 'crash') c.flashes = this.time + FLASH * 6; this.warns?.(c, kind, { horn: this.kinds[c.name].k.horn, ...(kind === 'crash' ? { long: near ? 1.1 : 0.55 + 0.4 * c.temper } : c.temper > 0.6 ? { long: 0.7 } : { long: 0.14, times: 2 }) });
   }
 
   /** The first moment at which this car and the player would meet if it went on along `path` at `speed(t)` metres after t seconds: { t, x, z, yaw, v }, or null. */

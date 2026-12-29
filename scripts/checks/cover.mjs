@@ -1,24 +1,15 @@
-// node scripts/checks/cover.mjs : makes public/cover.webp, the town as the opening flight first sees it, for the loading screen (index.html).
-// Needs a game with window.game: `npm run dev`, or URL with another server. Run it again when the town seen from above has changed much. Needs cwebp.
-import { execFileSync } from 'node:child_process';
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+// node scripts/checks/cover.mjs : makes public/cover.webp, the map behind the main menu without its names, for the loading screen (index.html).
+// Needs a running game: `npm run dev`, or URL with another server. Run it again when the plan of the town or the colours of the map have changed.
 import puppeteer from 'puppeteer-core';
 
-const browser = await puppeteer.launch({ protocolTimeout: 300000, executablePath: process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: true, args: process.platform === 'darwin' ? ['--use-angle=metal'] : [] });
+const browser = await puppeteer.launch({ protocolTimeout: 300000, executablePath: process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: true, args: { darwin: ['--use-angle=metal'], win32: ['--use-angle=d3d11', '--ignore-gpu-blocklist', '--enable-gpu'] }[process.platform] ?? [] });
 try {
   const page = await browser.newPage();
-  // Wider than any screen: index.html shows it at full height and cuts the sides, as the camera does.
+  // Wider than any screen: index.html shows it at full height and cuts the sides, as the map does.
   await page.setViewport({ width: 1980, height: 900 });
-  // Without frames the flight does not begin.
-  await page.evaluateOnNewDocument(() => { window.requestAnimationFrame = () => 0; });
-  await page.goto(process.env.URL || 'http://localhost:5199/?bike&notraffic');
+  await page.goto(process.env.URL || 'http://localhost:5199/');
   await page.waitForSelector('#loading.gone', { timeout: 240000 });
-  await new Promise((done) => setTimeout(done, 12000));
-  const url = await page.evaluate(() => { game.finisher.render(true); return game.renderer.domElement.toDataURL('image/png'); });
-  const folder = mkdtempSync(join(tmpdir(), 'cover-')), png = join(folder, 'cover.png');
-  writeFileSync(png, Buffer.from(url.split(',')[1], 'base64'));
-  execFileSync('cwebp', ['-quiet', '-q', '62', '-m', '6', '-resize', '1980', '900', png, '-o', 'public/cover.webp']);
-  rmSync(folder, { recursive: true });
+  await page.addStyleTag({ content: 'body > :not(#atlas), #marks { visibility: hidden !important; } body > :not(#atlas) * { visibility: hidden !important; } body > #atlas { animation: none !important; }' });
+  await new Promise((done) => setTimeout(done, 2000));
+  await page.screenshot({ path: 'public/cover.webp', type: 'webp', quality: 72 });
 } finally { await browser.close(); }

@@ -254,6 +254,8 @@ The same place lays the slabs along the house and the concrete slope to its gara
 
 Run `nau_east_ground.py` after Nau for the approach to the Pretori. The grey slab sizes and free edges near the planting are estimates.
 
+Run `claret_corner_ground.py` after Claret. The panot continues along parcel 3038203; the kerb alignment behind parked cars and the width of the parking strip are estimates.
+
 ## Access and surface checks
 
 List both ends of the street, side entrances, changes of level and the edges shared with landmarks. For each connection:

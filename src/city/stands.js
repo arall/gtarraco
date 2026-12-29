@@ -23,6 +23,13 @@ class Kit {
   }
   sheet(name, way, a, b, y0, y1, at, u0, u1) { this.side(way, a, b, y0, y1, at, WHITE, this.sheets.at(name, u0, u1)); }
 
+  /** Four corners with the parts of a sheet that lie there, from -1 to 1 across it. */
+  piece(corners, name, parts) {
+    const [u0, v0, u1, v1] = this.sheets.at(name), from = this.uv.length;
+    this.quad(...corners, WHITE);
+    [0, 1, 2, 0, 2, 3].forEach((n, i) => { this.uv[from + i * 2] = u0 + (u1 - u0) * (parts[n][0] + 1) / 2; this.uv[from + i * 2 + 1] = v0 + (v1 - v0) * (parts[n][1] + 1) / 2; });
+  }
+
   box(x0, x1, y0, y1, z0, z1, tint) {
     this.side('s', x0, x1, y0, y1, z1, tint); this.side('n', x0, x1, y0, y1, z0, tint); this.side('w', z0, z1, y0, y1, x0, tint); this.side('e', z0, z1, y0, y1, x1, tint);
     this.quad([x0, y1, z1], [x1, y1, z1], [x1, y1, z0], [x0, y1, z0], tint); this.quad([x0, y0, z0], [x1, y0, z0], [x1, y0, z1], [x0, y0, z1], tint);
@@ -263,16 +270,18 @@ function cross(k) {
   k.box(-1.1, 1.1, -0.3, 0.35, -1.1, 1.1, S); k.box(-0.75, 0.75, 0.35, 1.2, -0.75, 0.75, S); taper(k, 0.62, 0.42, 1.2, 1.7, S); taper(k, 0.4, 0.27, 1.7, 5.6, S); k.box(-0.8, 0.8, 4.35, 4.85, -0.25, 0.25, S);
   k.wall(-1.1, 1.1, -1.1, 1.1, 2);
 }
+/** Signs that are not square, by slices from left to right: [x, foot, top], all from -1 to 1. */
+const ROUND = Array.from({ length: 21 }, (_, i) => { const a = i / 20 * Math.PI; return [-Math.cos(a), -Math.sin(a), Math.sin(a)]; }), EIGHT = [[-1, -0.414, 0.414], [-0.414, -1, 1], [0.414, -1, 1], [1, -0.414, 0.414]], DOWN = [[-1, 0.94, 1], [0, -1, 1], [1, 0.94, 1]], UP = [[-1, -1, -0.94], [0, -1, 1], [1, -1, -0.94]];
+const cutOf = (name) => (name === 'sign_stop' ? EIGHT : name === 'sign_give' ? DOWN : /_(twoway|warnwalk|warnhump)$/.test(name) ? UP : /_(closed|noright|noleft|nopark|nopark_load|nopark_wheel|nostop|ahead|oncoming|novehicles|novehicles_motos|notrucks|left|right|leftturn|rightturn|leftright|keepright|round)$/.test(name) ? ROUND : null);
 /** A sign on a lamp post, or on a post of its own. */
 function hung(k, name, y, w, h) {
   k.box(-0.09, 0.09, y - 0.03, y + 0.03, 0, 0.11, IRON);
-  if (!/closed|noright|noleft|nopark/.test(name)) { k.box(-w / 2, w / 2, y - h / 2, y + h / 2, 0.11, 0.13, [150, 152, 152]); k.sheet(name, 's', -w / 2, w / 2, y - h / 2, y + h / 2, 0.137); return; }
-  // a disc: slices of its sheet
-  const n = 20, [u0, v0, u1, v1] = k.sheets.at(name), p = (i) => Math.cos(i / n * Math.PI), q = (i) => Math.sin(i / n * Math.PI);
-  for (let i = 0; i < n; i++) {
-    const [a, b] = [-p(i), -p(i + 1)], [c, d] = [q(i), q(i + 1)], at = (x, y1) => [x * w / 2, y + y1 * h / 2, 0.13], U = (x) => u0 + (u1 - u0) * (x + 1) / 2, m = Math.min(c, d);
-    k.quad(at(a, -m), at(b, -m), at(b, m), at(a, m), WHITE, [U(a), v0 + (v1 - v0) * (1 - m) / 2, U(b), v0 + (v1 - v0) * (1 + m) / 2]);
-    k.quad([b * w / 2, y - m * h / 2, 0.12], [a * w / 2, y - m * h / 2, 0.12], [a * w / 2, y + m * h / 2, 0.12], [b * w / 2, y + m * h / 2, 0.12], [150, 152, 152]);
+  const cut = cutOf(name);
+  if (!cut) { k.box(-w / 2, w / 2, y - h / 2, y + h / 2, 0.11, 0.13, [150, 152, 152]); k.sheet(name, 's', -w / 2, w / 2, y - h / 2, y + h / 2, 0.137); return; }
+  const at = ([x, v], z) => [x * w / 2, y + v * h / 2, z];
+  for (let i = 1; i < cut.length; i++) {
+    const [a, b] = [cut[i - 1], cut[i]], ring = [[a[0], a[1]], [b[0], b[1]], [b[0], b[2]], [a[0], a[2]]];
+    k.piece(ring.map((p) => at(p, 0.13)), name, ring); k.quad(...[1, 0, 3, 2].map((n) => at(ring[n], 0.12)), [150, 152, 152]);
   }
 }
 function post(k, name, y, w, h) { k.bar([0, 0, 0], [0, y + h / 2, 0], 0.035, [146, 146, 140], 8); hung(k, name, y, w, h); k.wall(-0.05, 0.05, -0.05, 0.05, 2); }

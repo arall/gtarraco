@@ -79,7 +79,7 @@ function guide(a, to) {
 
 // ---------------------------------------------------------------- the player and the police
 const me = { mode: 'foot', x: 6, z: 20, y: 0, yaw: 0, v: 0, low: false }, keys = new Set(), POINTS = [0, 1, 2.4, 4.2, 6.5, 9.5]; let clock = 0, asked = 0, race = null, said = '';
-const police = new Police({ scene, me, ground, blocks, traffic, crowd, cars, extras, caught: () => { said = 'Te han cogido'; }, changed: () => {} }), looks = police.sees.bind(police), own = police.guide; police.sees = (o) => $('#seen').checked || looks(o);
+const police = new Police({ scene, me, ground, blocks, traffic, crowd, cars, extras, caught: () => { said = 'Te han cogido'; }, changed: () => {} }), looks = police.sees.bind(police), own = police.guide.bind(police); police.sees = (o) => $('#seen').checked || looks(o);
 const agent = (x, z) => { police.alight({ x, z, yaw: 0 }, null); const a = police.agents.at(-1); if (a) Object.assign(a, { x, z }); return a; };
 function wanted() { const n = +$('#stars').value; if (!n) { police.clear(); return; } police.points = Math.max(1.01, POINTS[n] + 0.01); police.last = { x: me.x, z: me.z }; police.hidden = 0; }
 const reset = () => { police.clear(); trails.clear(); said = ''; race = null; };

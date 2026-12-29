@@ -10,6 +10,7 @@ import json
 from shapely.geometry import Polygon
 from shapely.ops import unary_union
 
+from fortuny_gas_ground import FORTUNY
 from ground_plan import Marks, Plan, Street, houses, laid_at, polygons
 
 F = Street((-248.58, 73.46), (-343, 218))
@@ -57,11 +58,14 @@ for centre, half in [(66.45, 8.3), (129, 5)]:
             if shape.intersects(strip):
                 plan.pieces.append((kind, shape.intersection(strip), (i + 1) * .01, origin, angle))
 
-ends = [F.end(182, .5, -1, 0, 7), F.end(129, -4, 0, 1, 6)]
+continuation = FORTUNY.rect(49, -5.75, 52, 4.7)
+# Use the mouth directly: reding_fortuny_ground runs after Fortuny.
+east = Street((-315.6, 183.8), (-305.1, 191.4))
+mouth = east.rect(-1, -3.5, 3, 4.6).difference(houses().buffer(-.7, join_style='mitre'))
 assert outline.is_valid and outline.intersection(done).area < .001
 for g in neighbours:
     seam = outline.boundary.intersection(g.boundary.buffer(.002)).length
     print('Join', round(seam, 2))
     assert seam > 4
 print('Area', round(outline.area, 2))
-plan.write('public/city/ground/fortuny.json', F, ends, beside=[done.intersection(outline.buffer(5))], sunk=.12)
+plan.write('public/city/ground/fortuny.json', F, [], beside=[done.intersection(outline.buffer(5)), mouth, continuation], sunk=.12)

@@ -20,7 +20,8 @@ import { PAINTS, READ, inks, letters, onGlass, patches } from './livery.js';
  *   marks     anything else: [view, kind, points, options] with view 'face', 'back' or 'side' and a kind of KINDS.
  *             Options: bars (how many), mesh, rim (a kind, drawn round it), line (a stroke so many metres thick).
  *             Also [view, 'badge', [x, y], { form, r }], [view, 'text', [x, y], { say, high }]
- *   livery    painted as those of the Guàrdia Urbana (livery.js); such a car must be white. bar: a light bar on the roof
+ *   livery    painted as those of a police (livery.js, `of`: gut, mossos or arro); such a car must be white. bar: a light bar on the roof, barAt: where along it
+ *   span      metres its picture is wide, for what is longer than a car; head: share of the height at which side windows end; blind: wire before the panes, two small ones in the rear doors; guard: a ram bar
  *   plate     its height at the nose and at the tail; rim: a key of RIMS; mirrors, handles: a kind
  */
 const HATCH = {
@@ -40,6 +41,9 @@ export const BODIES = {
     profile: { nose: 0.6, cowl: [0.245, 0.69], top: [0.44, 0.965], peak: 0.55, end: [0.9, 0.93], glass: [0.96, 0.7] } },
   mpv: { ...HATCH, belt: [[0, 0.55], [0.25, 0.575], [0.9, 0.62]], panes: [[0.25, 0.49, 0.49], [0.505, 0.71, 0.71], [0.725, 0.87, 0.85]], doors: [0.24, 0.498, 0.715],
     profile: { nose: 0.52, cowl: [0.2, 0.63], top: [0.42, 0.965], peak: 0.55, end: [0.91, 0.93], glass: [0.965, 0.64] } },
+  van: { ...HATCH, span: 7.1, floor: 0.12, wheel: 0.345, nose: 0.88, tail: 0.965, lean: 0.2, rim: 'dark', mirrors: 'trim', handles: 'trim', post: 'paint', head: 0.8,
+    belt: [[0, 0.38], [0.15, 0.47], [0.9, 0.49]], panes: [[0.19, 0.335, 0.335], [0.385, 0.575, 0.575], [0.605, 0.775, 0.775]], doors: [0.185, 0.355, 0.59],
+    profile: { nose: 0.41, cowl: [0.145, 0.5], top: [0.3, 0.945], peak: 0.5, end: [0.965, 0.965], glass: [0.988, 0.6] } },
 };
 /** The outline from the side: short straight pieces for the panes, soft ones between. */
 function outline({ nose, cowl: [c, cy], top: [t, ty], peak, end: [e, ey], glass: [g, gy] }) {
@@ -59,6 +63,7 @@ const dies = {
   'Citroën C3 I': [6,8,16,25,.42], 'Citroën Xsara Picasso': [6,10,8,0,.29], 'Citroën C4 I': [9,14,21,35,.4],
   'Nissan Qashqai (J11)': [24,22,22,117,.35], 'Toyota Yaris (XP130)': [16,18,14,65,.32], 'Toyota C-HR': [22,35,33,145,.48],
   'Toyota Yaris Cross': [20,27,27,111,.34], 'Kia Sportage (QL)': [25,21,23,120,.34], 'Hyundai Tucson (TL)': [21,26,25,118,.33], 'MG ZS': [17,18,20,104,.3],
+  'SEAT Ateca · Mossos d\'Esquadra': [22,24,24,92,.34], 'Mercedes-Benz Sprinter · ARRO': [0,7,4,0,.2],
   'Toyota Corolla · Guàrdia Urbana': [18,24,22,70,.36], 'Ford Kuga · Guàrdia Urbana': [22,24,22,95,.35],
 };
 export const describe = (entry) => {
@@ -85,14 +90,14 @@ function line(points) {
 /** The light bar: a dark foot, a clear middle, blue ends. `BAR`: metres of it, and where along the roof it stands. */
 export const BAR = { wide: 1.14, long: 0.3, high: 0.1, at: 0.5 };
 function lightBar(f) {
-  const y = f.top(BAR.at) + 0.05, box = (w, h, l, x, up, shade) => { const g = new THREE.BoxGeometry(w, h, l).translate(x, y + up, (BAR.at - 0.5) * f.L); g.deleteAttribute('uv'); g.setAttribute('dark', new THREE.Float32BufferAttribute(new Float32Array(g.attributes.position.count).fill(shade), 1)); return g; }, end = BAR.wide * 0.27;
+  const y = f.top(f.bar) + 0.05, box = (w, h, l, x, up, shade) => { const g = new THREE.BoxGeometry(w, h, l).translate(x, y + up, (f.bar - 0.5) * f.L); g.deleteAttribute('uv'); g.setAttribute('dark', new THREE.Float32BufferAttribute(new Float32Array(g.attributes.position.count).fill(shade), 1)); return g; }, end = BAR.wide * 0.27;
   return [box(BAR.wide * 0.96, 0.035, BAR.long * 0.9, 0, 0, 1), box(0.04, 0.07, 0.1, -0.42, -0.04, 1), box(0.04, 0.07, 0.1, 0.42, -0.04, 1), box(BAR.wide - 2 * end, BAR.high * 0.85, BAR.long * 0.92, 0, 0.06, 2), ...[-1, 1].map((q) => box(end, BAR.high, BAR.long, q * (BAR.wide - end) / 2, 0.062, 4))];
 }
 
 /** Measures of a car that the skin, the picture and whoever drives it share; metres. */
 export function frame(d) {
   const [L, W, H, base] = d.size, roof = line(d.roof), belt = line(d.belt), first = (L - base) * d.front;
-  return { L, W, H, base, axles: [first, first + base], arch: d.wheel + 0.036, track: W / 2 - 0.112, top: (s) => roof(s) * H, belt: (s) => belt(s) * H };
+  return { L, W, H, base, bar: d.barAt ?? BAR.at, axles: [first, first + base], arch: d.wheel + 0.036, track: W / 2 - 0.112, top: (s) => roof(s) * H, belt: (s) => belt(s) * H };
 }
 
 function skin(d, far = false) {
@@ -209,6 +214,12 @@ function skin(d, far = false) {
     }
     trim(new THREE.BoxGeometry(.37,.017,.024).translate(0,y-.029,z+reach+.046),3);
   }
+  if (d.guard) {
+    const tube = (w, h, l, x, y, z) => trim(new THREE.BoxGeometry(w, h, l).translate(x, y, z - L / 2), 1);
+    for (const y of [0.42, 0.98]) tube(1.42, 0.05, 0.05, 0, y, -0.16);
+    for (const x of [-0.68, -0.34, 0, 0.34, 0.68]) tube(0.045, 0.6, 0.045, x, 0.7, -0.16);
+    for (const q of [-1, 1]) { tube(0.05, 0.05, 0.4, q * 0.5, 0.45, 0.03); tube(0.34, 0.045, 0.045, q * 0.82, 0.5, -0.06); tube(0.34, 0.045, 0.045, q * 0.82, 0.86, -0.06); tube(0.045, 0.4, 0.045, q * 0.97, 0.68, 0); }
+  }
   for (const q of [-1,1]) for (const door of d.doors.slice(1)) {
     const x = door*L-.138, y = f.belt(door)-.097;
     const swell = Math.max(...axles.map(a=>soft(arch+.29,.15,Math.abs(x-a))));
@@ -218,7 +229,7 @@ function skin(d, far = false) {
 }
 
 // ---------------------------------------------------------------- the picture
-export const SPAN = 4.7;   // metres that the picture is wide
+export const SPAN = 4.7;   // metres that the picture is wide, unless a body says more
 const ROWS = { side: 0, top: 0.375, end: 0.585 }, GLYPHS = { at: 0.96, high: 0.04 }, SIGNS = '0123456789BCDFGHJKLMNPRSTVWXYZA';
 
 /** The last plate of every year from 2000 on, from memory: right to some weeks. Before September 2000 plates named the province. */
@@ -232,11 +243,11 @@ export function plate(year, a, b) {
   return Object.assign(new THREE.Vector2(((c[0] * many + c[1]) * many + c[2]) * many + c[3], (c[4] * many + c[5]) * many + c[6]), { say });
 }
 /** Kinds of surface: colour, and in the alpha what it is: 255 paint (its colour comes from the car; kept here is how much is taken from it, so that no pale line shows beside dark things), 90 smooth as glass, 0 dull. */
-const KINDS = { paint: ['#000000', 255], joint: ['#fbfbfb', 255], glass: ['#0b0f12', 90], frame: ['#08090a', 0], trim: ['#17181a', 0], mesh: ['#3b3e41', 0], hole: ['#050506', 0], lamp: ['#c9d2d8', 90], bulb: ['#f7fafc', 90], red: ['#8e0d10', 90], amber: ['#b4560c', 90], chrome: ['#b9bdc1', 90], crease: ['#383838', 255], badge: ['#1d4f9e', 90], plate: ['#f1f1ec', 0], blue: ['#123a92', 0] };
+const KINDS = { paint: ['#000000', 255], joint: ['#fbfbfb', 255], glass: ['#0b0f12', 90], frame: ['#08090a', 0], trim: ['#17181a', 0], mesh: ['#3b3e41', 0], wired: ['#31363c', 90], hole: ['#050506', 0], lamp: ['#c9d2d8', 90], bulb: ['#f7fafc', 90], red: ['#8e0d10', 90], amber: ['#b4560c', 90], chrome: ['#b9bdc1', 90], crease: ['#383838', 255], badge: ['#1d4f9e', 90], plate: ['#f1f1ec', 0], blue: ['#123a92', 0] };
 
 Object.assign(KINDS, PAINTS, { ruby: ['#ff3124',90], lens: ['#536779',90] });
 function picture(d, wide) {
-  const f = frame(d), { L, W, H, axles } = f, k = wide / SPAN, sheets = [0, 1].map(() => { const c = document.createElement('canvas'); c.width = c.height = wide; return c.getContext('2d', { willReadFrequently: true }); });
+  const f = frame(d), { L, W, H, axles } = f, span = d.span ?? SPAN, u = span / SPAN, k = wide / span, sheets = [0, 1].map(() => { const c = document.createElement('canvas'); c.width = c.height = wide; return c.getContext('2d', { willReadFrequently: true }); });
   sheets.forEach((c) => { c.lineJoin = c.lineCap = 'round'; });
   const both = (kind, run) => sheets.forEach((c, i) => { const [colour, what] = KINDS[kind], v = i ? `rgb(${what},${what},${what})` : colour; c.fillStyle = c.strokeStyle = v; run(c); });
   both('paint', (c) => c.fillRect(0, 0, wide, wide));
@@ -247,23 +258,24 @@ function picture(d, wide) {
     inside: (points, draw) => { sheets.forEach((c) => { c.save(); c.beginPath(); points.forEach((p, i) => c[i ? 'lineTo' : 'moveTo'](...put(...p))); c.clip(); }); draw(); sheets.forEach((c) => c.restore()); },
   });
   const box = (x0, y0, x1, y1) => [[x0, y0], [x1, y0], [x1, y1], [x0, y1]], row = (n) => n * wide;
-  const side = view((s, y) => [s * k, row(ROWS.side) + (1.75 - y) * k]), top = view((s, x) => [s * k, row(ROWS.top) + x * k]);
-  const ends = [0, 1].map((i) => view((x, y) => [((i ? x : -x) + 1 + i * 2.1) * k, row(ROWS.end) + (1.75 - y) * k]));
+  const side = view((s, y) => [s * k, row(ROWS.side) + (1.75 * u - y) * k]), top = view((s, x) => [s * k, row(ROWS.top) + x * k]);
+  const ends = [0, 1].map((i) => view((x, y) => [((i ? x : -x) + (1 + i * 2.1) * u) * k, row(ROWS.end) + (1.75 * u - y) * k]));
 
   if (d.livery) patches(d, f, { side, top, ends });
 
   // side: the panes, in one dark band or each in its own frame
-  const under = (s) => f.belt(s) + 0.022, over = (s) => Math.max(under(s) + 0.012, f.top(s) - 0.08), walk = (a, b, fn, n = 24) => Array.from({ length: n + 1 }, (_, i) => { const s = mix(a, b, i / n); return [s * L, fn(s)]; });
+  const under = (s) => f.belt(s) + 0.022, over = (s) => Math.max(under(s) + 0.012, Math.min(f.top(s) - 0.08, (d.head ?? 2) * H)), walk = (a, b, fn, n = 24) => Array.from({ length: n + 1 }, (_, i) => { const s = mix(a, b, i / n); return [s * L, fn(s)]; });
   const pane = ([a, b, t], out) => {
     const lift = b > .78 ? .065 : 0, right = b + out/L, left = a - out/L;
     return [...walk(left, right, s => under(s) + .008 - out + lift * soft(Math.max(left, right-.095),right,s)),
       ...walk(t + out/L, left, s => over(s) - .01 + out*.8 - .025 * soft(t-.045,t,s))];
   }, last = d.panes.at(-1);
   if (d.post === 'frame') side.fill('frame', pane([d.panes[0][0] - 0.012, last[1], last[2]], 0.02), 0.006); else for (const p of d.panes) side.fill('frame', pane(p, 0.02), 0.005);
-  for (const p of d.panes) side.fill('glass', pane(p, 0), 0.005);
+  const pale = d.blind ? 'wired' : 'glass', wire = (v, x0, x1, y0, y1) => { for (let x = x0 - (y1 - y0); x < x1; x += 0.05) for (const w of [0, 1]) v.stroke('frame', [[x + (w ? y1 - y0 : 0), y0], [x + (w ? 0 : y1 - y0), y1]], 0.007); };
+  for (const p of d.panes) { side.fill(pale, pane(p, 0), 0.005); if (d.blind) side.inside(pane(p, 0), () => wire(side, p[0] * L, p[1] * L, 0.4 * H, H)); }
   const kick = last[1] > .78 ? .065 : 0;
-  side.stroke('chrome', walk(d.panes[0][0],last[1],s=>under(s)-.013+kick*soft(last[1]-.095,last[1],s)), .011);
-  side.stroke('frame', walk(d.panes[0][0],last[1],s=>under(s)-.022+kick*soft(last[1]-.095,last[1],s)), .006);
+  if (!d.blind) side.stroke('chrome', walk(d.panes[0][0],last[1],s=>under(s)-.013+kick*soft(last[1]-.095,last[1],s)), .011);
+  if (!d.blind) side.stroke('frame', walk(d.panes[0][0],last[1],s=>under(s)-.022+kick*soft(last[1]-.095,last[1],s)), .006);
   const sill = d.floor * H + 0.07;
   if (d.cladding) {
     side.fill('trim', box(0, 0, L, sill + d.cladding));
@@ -291,7 +303,7 @@ function picture(d, wide) {
 
   // from above: the windscreen with its black edge, the joint of the bonnet, wipers
   const w0 = d.profile.cowl[0], w1 = d.profile.top[0], screen = inset => [[w0*L+inset,0],[w0*L+inset+.025,W*.23],[w0*L+inset+.09,W*.39-inset],[w1*L-inset-.04,W*.342-inset],[w1*L-inset,W*.305-inset],[w1*L-inset+.035,0]];
-  top.fill('frame', screen(-0.012), 0.012); top.fill('glass', screen(0.035), 0.01);
+  top.fill('frame', screen(-0.012), 0.012); top.fill(pale, screen(0.035), 0.01); if (d.blind) top.inside(screen(0.035), () => wire(top, w0 * L, w1 * L, 0, W / 2));
   top.stroke('trim', [[w0*L+.06,.02],[w0*L+.09,W*.23],[w0*L+.14,W*.35]],.018);
   top.stroke('frame', [[w0*L+.018,W*.35],[w0*L+.09,W*.2]],.022);
   top.fill('frame',box(w1*L-.14,0,w1*L,.056),.018);
@@ -303,8 +315,9 @@ function picture(d, wide) {
     const half = W / 2;
     if (back) {
       const y0 = (d.profile.glass[1] + 0.012) * H, y1 = (d.profile.end[1] - 0.035) * H;
-      e.fill('frame', [[-half * 0.76, y0], [half * 0.76, y0], [half * 0.64, y1], [-half * 0.64, y1]], 0.02); e.fill('glass', [[-half * 0.73, y0 + 0.02], [half * 0.73, y0 + 0.02], [half * 0.61, y1 - 0.02], [-half * 0.61, y1 - 0.02]], 0.015);
-      e.stroke('trim', [[-0.02, y0 + 0.02], [half * 0.42, y0 + 0.05]], 0.014); e.fill('red', box(-0.16, y1 + 0.014, 0.16, y1 + 0.03));
+      if (d.blind) { for (const q of [-1, 1]) { const at = box(q * half * 0.2, y0 + 0.06, q * half * 0.68, y0 + 0.6); e.fill('frame', at, 0.04); e.fill('wired', at, 0.01); } e.stroke('joint', [[0, 0.2 * H], [0, y1]], 0.01); }
+      else { e.fill('frame', [[-half * 0.76, y0], [half * 0.76, y0], [half * 0.64, y1], [-half * 0.64, y1]], 0.02); e.fill('glass', [[-half * 0.73, y0 + 0.02], [half * 0.73, y0 + 0.02], [half * 0.61, y1 - 0.02], [-half * 0.61, y1 - 0.02]], 0.015); }
+      if (!d.blind) e.stroke('trim', [[-0.02, y0 + 0.02], [half * 0.42, y0 + 0.05]], 0.014); e.fill('red', box(-0.16, y1 + 0.014, 0.16, y1 + 0.03));
       const low = (d.plate[1] > 0.44 ? 0.4 : 0.455) * H;
       e.stroke('joint', [[-half * 0.7, y0], [-half * 0.72, low], [half * 0.72, low], [half * 0.7, y0]], 0.006);
       e.fill('trim', box(-half * 0.95, 0, half * 0.95, H * (0.2 + d.cladding)), 0.01);
@@ -374,9 +387,9 @@ function coat(d, map, code, reflection = { value: null }, words = null) {
   const f = frame(d), m = new THREE.MeshStandardMaterial({ roughness: 0.35, metalness: 0 });
   m.userData.cityReflection = reflection;
   m.onBeforeCompile = (s) => {
-    s.uniforms.cityReflection = reflection; if (words) Object.assign(s.uniforms, { words: { value: words }, ink: { value: inks() } });
+    s.uniforms.cityReflection = reflection; if (words) Object.assign(s.uniforms, { words: { value: words }, ink: { value: inks(d.livery) } });
     s.uniforms.arch = { value: new THREE.Vector4(...f.axles, d.wheel, f.arch) };
-    Object.assign(s.uniforms, { sheet: { value: map }, size: { value: new THREE.Vector3(f.L, f.W, SPAN) }, screen: { value: new THREE.Vector2(d.profile.cowl[0] * f.L, d.profile.top[0] * f.L) }, plates: { value: new THREE.Vector3(d.plate[0] * f.H, d.plate[1] * f.H, f.H * 0.52) }, own: { value: code || new THREE.Vector2() } });
+    Object.assign(s.uniforms, { sheet: { value: map }, size: { value: new THREE.Vector3(f.L, f.W, d.span ?? SPAN) }, screen: { value: new THREE.Vector2(d.profile.cowl[0] * f.L, d.profile.top[0] * f.L) }, plates: { value: new THREE.Vector3(d.plate[0] * f.H, d.plate[1] * f.H, f.H * 0.52) }, own: { value: code || new THREE.Vector2() } });
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute float dark; varying float vDark; varying vec3 vOn, vOut; flat varying vec2 vCode; uniform vec2 own;\n#ifdef DENTED\nattribute vec3 rest, out3; attribute float hurt; varying float vHurt;\n#endif\n#ifdef USE_INSTANCING\nattribute vec2 code;\n#endif').replace('#include <begin_vertex>', '#include <begin_vertex>\nvDark = dark; vOn = position; vOut = normal; vCode = own;\n#ifdef USE_INSTANCING\nvCode = code;\n#endif\n#ifdef DENTED\nvOn = rest; vOut = out3; vHurt = hurt;\n#endif');
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vRay;').replace('#include <project_vertex>', `#include <project_vertex>
       mat4 carView = modelViewMatrix;
@@ -426,13 +439,13 @@ function coat(d, map, code, reflection = { value: null }, words = null) {
       vec3 around(vec3 r) { return r.y < 0. ? mix(vec3(.30, .28, .25), vec3(.12, .11, .10), min(1., -r.y * 2.)) : mix(mix(vec3(.42, .37, .31), vec3(.80, .86, .92), smoothstep(.10, .34, r.y)), vec3(.30, .47, .76), smoothstep(.3, 1., r.y)); }`)
       .replace('#include <color_fragment>', `#include <color_fragment>
       {
-        vec3 n = normalize(vOut), a = abs(n); float s = vOn.z + size.x * .5, up = (1.75 - vOn.y) / size.z;
+        vec3 n = normalize(vOut), a = abs(n); float s = vOn.z + size.x * .5, up = 1.75 / ${SPAN} - vOn.y / size.z;
         vec2 u = vec2(s / size.z, up);
         bool pane = s > screen.x - .03 && s < screen.y + .03 && n.y > .3 && a.x < .62;
         float tip = s < size.x * .09 || s > size.x * .8 ? 2.6 : 1.;   // lamps and the rear pane lean far back
         bool low = tip > 2. && vOn.y < plates.z;   // ledges of the bumpers
         if (pane || (!low && a.y > a.z * tip && a.y > a.x)) u = vec2(s / size.z, ${ROWS.top} + abs(vOn.x) / size.z);
-        else if (a.z > a.x * .8 || (low && a.y > a.x)) u = vec2(((n.z < 0. ? -vOn.x : vOn.x + 2.1) + 1.) / size.z, ${ROWS.end} + up);
+        else if (a.z > a.x * .8 || (low && a.y > a.x)) u = vec2((n.z < 0. ? -vOn.x : vOn.x) / size.z + (n.z < 0. ? 1. : 3.1) / ${SPAN}, ${ROWS.end} + up);
         vec2 px = dFdx(vOn.xy) + dFdx(vOn.zz), py = dFdy(vOn.xy) + dFdy(vOn.zz);
         look = textureGrad(sheet, u, px / size.z, py / size.z);
         // the number of this very car
@@ -542,5 +555,5 @@ const tight = (g) => { tighten(g); return g; };
 export function kind(entry, wide = phone ? 512 : 1024) {
   const d = describe(entry), f = frame(d), map = picture(d, wide);
   const words = d.livery ? letters(d, f) : null, material = coat(d, map, undefined, undefined, words);
-  return { ...f, radius: d.wheel, rim: d.rim, body: tight(skin(d)), distant: () => tight(skin(d,true)), map, material, alone: (code) => coat(d, map, code, material.userData.cityReflection, words) };
+  return { ...f, lit: !!d.bar, radius: d.wheel, rim: d.rim, body: tight(skin(d)), distant: () => tight(skin(d,true)), map, material, alone: (code) => coat(d, map, code, material.userData.cityReflection, words) };
 }

@@ -1,6 +1,7 @@
 import { NAMES, choose as speak, language, onLanguage, t } from '../ui/i18n.js';
 import { CHOICES, choose, options } from './options.js';
 import { SLOTS } from './state.js';
+import { sign } from '../ui/icons.js';
 import { sheet } from '../ui/keys.js';
 
 /** The menu and the counters of shops and banks: one window, before which the town stands still. */
@@ -33,7 +34,7 @@ export function makeMenu(game) {
       page.append(h('p', {}, t('workHelp')));
       for (const w of game.work()) {
         const b = h('button', { onclick: () => { if (w.on) { game.stopWork(); draw(); } else { box.close(); game.startWork(w.kind); } } }, t(w.on ? 'stopWork' : 'startWork')); b.dataset.work = w.kind;
-        page.append(h('div', { className: `row${w.on ? ' on' : ''}` }, h('div', {}, h('strong', {}, `${w.icon} ${t(`work_${w.kind}`)}`), h('small', {}, `${t(`${w.kind}_help`)} · ${t('workDone', { n: w.done })}`)), b));
+        page.append(h('div', { className: `row${w.on ? ' on' : ''}` }, h('div', {}, h('strong', {}, sign(w.kind), ` ${t(`work_${w.kind}`)}`), h('small', {}, `${t(`${w.kind}_help`)} · ${t('workDone', { n: w.done })}`)), b));
       }
     },
     bag() {
@@ -63,10 +64,10 @@ export function makeMenu(game) {
       line(t('picture'), pick(CHOICES.picture.map((v, i) => [v, t(['low', 'middle', 'best'][i])]), options.picture, (v) => choose('picture', Number(v))));
       line(t('fov'), slide(options.fov, CHOICES.fov, (v) => choose('fov', v)));
       line(t('lookSpeed'), slide(options.look, CHOICES.look, (v) => choose('look', v)));
-      line(t('invert'), tick('invert')); line(t('showHelp'), tick('help'));
+      line(t('invert'), tick('invert')); line(t('tools'), tick('tools'));
     },
     controls() { page.append(h('div', { className: 'keys' }, ...sheet())); },
-    credits() { page.append(h('p', {}, t('tribute')), h('p', { className: 'sources' }, ...[...document.querySelector('#credit').childNodes].map((n) => n.cloneNode(true))), h('p', {}, 'Cinzel: Natanael Gama, ', h('a', { href: `${import.meta.env.BASE_URL}fonts/OFL.txt`, target: '_blank' }, 'SIL OFL 1.1'))); },
+    credits() { page.append(h('p', { className: 'sources' }, ...[...document.querySelector('#credit').childNodes].map((n) => n.cloneNode(true))), h('p', {}, 'Cinzel: Natanael Gama, ', h('a', { href: `${import.meta.env.BASE_URL}fonts/OFL.txt`, target: '_blank' }, 'SIL OFL 1.1'), ' · Barlow Condensed: Jeremy Tribby, ', h('a', { href: `${import.meta.env.BASE_URL}fonts/OFL-Barlow.txt`, target: '_blank' }, 'SIL OFL 1.1'))); },
   };
 
   function draw() {

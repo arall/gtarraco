@@ -18,6 +18,7 @@ const HEARS = 55, CLAIMS = 2.6, BLIND = 10;              // metres a siren is he
 const PULLS = [1.5, 1.2, 0.9, 0.6];                      // metres one goes to the right to let it by, as many as there is room for
 const LEAVES = 2.5, RAMS = 1.8;                          // seconds a siren stands in a queue until it leaves the lane, over the pavement or against the traffic; m/s with which it pushes the one it hunts
 const FORESEES = 3, WAKES = [0.15, 0.5], SWERVES = [0.8, 1.4, 2, 2.6];   // seconds ahead that one sees the player's car come at him; seconds until he does something, by temper; metres he goes aside, as little as will do
+const FLASH = 0.16, WARNS = [3, 7], WAITS = [2.5, 9];    // seconds between on and off of the headlights; until one warns again; that one stands behind the player before he sounds his horn, by temper
 const FEAR = 18;                                         // seconds that a fright lasts
 const RANK = { service: 0, living_street: 1, residential: 2, unclassified: 2, tertiary: 3, secondary: 4, primary: 5, round: 6 };
 const CELL = 16;
@@ -68,6 +69,7 @@ export class Traffic {
       const body = k.body.clone(), mesh = new THREE.InstancedMesh(body, k.material, 10), codes = new THREE.InstancedBufferAttribute(new Float32Array(20), 2);
       body.setAttribute('code', codes); mesh.setColorAt(0, new THREE.Color()); this.kinds[name] = { mesh, codes, k }; this.show(mesh);
     }
+    this.beams = this.glare();
     this.wheels = Object.fromEntries(Object.keys(cars.wheels).map((rim) => [rim, this.show(new THREE.InstancedMesh(wheel(1, rim), cars.round, (MOST + 6) * 4))]));
   }
 
@@ -88,6 +90,14 @@ export class Traffic {
       for (const o of near) if (o.from !== t.from && !t.cross.includes(o) && t.spots.some((p) => o.spots.some((q) => Math.hypot(p.x - q.x, p.z - q.z) < 1.7))) { t.cross.push(o); if (!o.cross.includes(t)) o.cross.push(t); }
     }
     for (const t of turns) delete t.spots;
+  }
+
+  /** Headlights full on: a glare before each lamp, seen from in front only. */
+  glare() {
+    const m = new THREE.InstancedMesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+      vertexShader: 'varying vec2 at; varying float lit; void main() { at = position.xy; vec4 e = modelViewMatrix * instanceMatrix * vec4(0., 0., 0., 1.); vec3 way = normalize(mat3(modelViewMatrix) * mat3(instanceMatrix) * vec3(0., 0., -1.)); lit = smoothstep(.05, .7, dot(way, normalize(-e.xyz))); float d = length(e.xyz); e.xyz *= 1. - .25 / max(d, 1.); gl_Position = projectionMatrix * (e + vec4(position.xy * (.3 + d * .011), 0., 0.)); }',
+      fragmentShader: 'varying vec2 at; varying float lit; void main() { float r = length(at), a = pow(max(0., 1. - r), 3.) + smoothstep(.24, .1, r); gl_FragColor = vec4(vec3(1., .97, .9) * a * lit * 1.6, a * lit); }' }), 16);
+    m.count = 0; m.visible = m.frustumCulled = false; m.renderOrder = 5; this.group.add(m); return m;
   }
 
   show(m) { m.count = 0; m.visible = false; m.frustumCulled = false; m.castShadow = m.receiveShadow = true; m.layers.enable(SHADOW); this.group.add(m); return m; }
@@ -192,7 +202,7 @@ export class Traffic {
       if (q.cross.some((k) => Math.abs(k.s - s) < 5) || (q.stop && s < q.stop[0] + 4 && s > q.stop[0] - 5 - (q.v * 0.7) ** 2 / (2 * BRAKE))) continue;   // with room to stop at a red light
       // temper: 0 for who drives with care, 1 for who is always in a hurry
       const some = this.cars.some(this.dice), temper = own?.temper ?? (own?.chase ? 1 : Math.max(0, Math.min(1, this.dice() + this.mood)));
-      Object.assign(c, some, { chase: null, rush: 0, fear: 0, from: null, gives: null, temper }, own, { lane: q, turn: null, before: null, s, next: this.choose(q, own), v: q.v * 0.7, eager: own?.eager ?? 0.84 + temper * 0.28, rolled: 0, steer: 0, stuck: 0, waits: 0, yields: new Set(), holds: new Set(), by: null, dare: 0, past: new Set(), y: undefined, more: [], way: 0, path: null, front: null, calm: 0, free: null, dodges: 0, dodge: undefined, alarm: 0, noside: 0, presses: 0 });
+      Object.assign(c, some, { chase: null, rush: 0, fear: 0, from: null, gives: null, temper }, own, { lane: q, turn: null, before: null, s, next: this.choose(q, own), v: q.v * 0.7, eager: own?.eager ?? 0.84 + temper * 0.28, rolled: 0, steer: 0, stuck: 0, waits: 0, yields: new Set(), holds: new Set(), by: null, dare: 0, past: new Set(), y: undefined, more: [], way: 0, path: null, front: null, calm: 0, free: null, dodges: 0, dodge: undefined, warned: 0, flashes: 0, behind: 0, alarm: 0, noside: 0, presses: 0 });
       this.pose(c, 1);
       return true;
     }
@@ -261,6 +271,12 @@ export class Traffic {
     this.comes = { list, long: player.long, wide: player.wide, x: player.x, z: player.z, y: player.y };
   }
 
+  /** He tells the player off: `kind` 'crash' when he would be struck, 'wait' when the player stands in his way. `warns(car, kind, how)` is for the ear, and for whoever wants to shout. */
+  warn(c, kind, near = false) {
+    if (c.warned > this.time) return; c.warned = this.time + WARNS[0] + (WARNS[1] - WARNS[0]) * this.dice();
+    if (kind === 'crash') c.flashes = this.time + FLASH * 6; this.warns?.(c, kind, kind === 'crash' ? { long: near ? 1.1 : 0.55 + 0.4 * c.temper } : c.temper > 0.6 ? { long: 0.7 } : { long: 0.14, times: 2 });
+  }
+
   /** The first moment at which this car and the player would meet if it went on along `path` at `speed(t)` metres after t seconds: { t, x, z, yaw, v }, or null. */
   meets(c, path, way) {
     const { list, long, wide } = this.comes, { L, W } = this.kinds[c.name].k, had = c.path, p = {}, q = {}; c.path = path; let found = null;
@@ -279,6 +295,7 @@ export class Traffic {
     // he must see him: not through a house, nor what comes from behind until it is near
     const rx = comes.x - c.x, rz = comes.z - c.z, f = -(rx * Math.sin(c.yaw) + rz * Math.cos(c.yaw)); if ((f < -4 && hit.t > 1.4) || (this.cars.blocks?.free(c.x, c.z, comes.x, comes.z, (c.y ?? 0) + 1.45) ?? 1) < 0.97) return null;
     if ((c.alarm = (c.alarm ?? 0) + dt) < WAKES[0] + (WAKES[1] - WAKES[0]) * (1 - c.temper)) return null;
+    this.warn(c, 'crash', hit.t < 1.1);
     const { L } = this.kinds[c.name].k, w = c.way, now = c.path ? this.off(c.path, w) : 0, brakes = (t) => (t > v / 7 ? v * v / 14 : v * t - 3.5 * t * t), hurries = (t) => v * t + 1.6 * t * t, does = (speed, path) => { if (path) c.path = path; c.dodge = speed; c.dodges = 0.35; c.alarm = 1; return speed; };
     const against = Math.cos(hit.yaw - c.yaw) * Math.sign(hit.v || 1) < -0.5, still = boxes.filter(([, , , , , , , , mine]) => !mine);
     if (!against && f > -4 && !this.meets(c, c.path, brakes)) return does(0);
@@ -428,6 +445,7 @@ export class Traffic {
     }
     if (chase) for (let o = by, n = 0; o && o !== c && n < 12; o = o.by, n++) if (!o.chase) o.rush = 2;   // who hears the siren behind him gets out of the way, also past a red light: the whole queue
     if (flinch !== null && flinch > go && why !== 4) go = flinch;   // out of his way, before he is there
+    if (c.front?.player && c.front.d < 9 && !c.chase && c.v < 0.5 && c.why !== 1) { if ((c.behind = (c.behind ?? 0) + dt) > WAITS[1] + (WAITS[0] - WAITS[1]) * c.temper) { this.warn(c, 'wait'); c.behind = 0; } } else c.behind = 0;
     const hard = why === 8 || why === 4 || why === 3 || chase ? 7.5 : 4.5; c.why = why; c.by = by; c.dare -= dt;
     if (c.stuck > 8 && c.by && this.ring(c)) { if (c.dare <= 0) c.past.clear(); c.past.add(c.by); c.dare = 5; }
     c.v = Math.max(0, go > c.v ? Math.min(go, c.v + (flinch > c.v ? 2.2 : chase ? 2.8 : afraid ? 1.7 : 0.8 + 0.4 * hot) * PULL * (1 - c.v / 26) * dt) : Math.max(go, c.v - hard * dt));
@@ -551,13 +569,15 @@ export class Traffic {
   draw() {
     const m = new THREE.Matrix4(), one = new THREE.Matrix4(), size = new THREE.Vector3();
     for (const { mesh } of Object.values(this.kinds)) mesh.count = 0;
-    for (const w of Object.values(this.wheels)) w.count = 0;
+    for (const w of Object.values(this.wheels)) w.count = 0; this.beams.count = 0;
     for (const c of this.all) {
       if (!c.lane) continue;
       const { mesh, codes, k } = this.kinds[c.name], i = mesh.count, rims = this.wheels[k.rim]; if (i === mesh.instanceMatrix.count) continue;
       mesh.count++; mesh.setMatrixAt(i, this.cars.place(c, m)); mesh.setColorAt(i, c.colour); codes.setXY(i, c.code.x, c.code.y);
+      if (c.flashes > this.time && Math.floor((c.flashes - this.time) / FLASH) % 2) for (const q of [-1, 1]) if (this.beams.count < 16) this.beams.setMatrixAt(this.beams.count++, one.makeTranslation(q * k.W * 0.37, k.H * 0.46, -k.L / 2 - 0.02).premultiply(m));
       for (const q of [-1, 1]) k.axles.forEach((a, j) => rims.setMatrixAt(rims.count++, one.makeRotationFromEuler(new THREE.Euler((q < 0 ? 1 : -1) * c.rolled / k.radius, (q < 0 ? Math.PI : 0) + (j ? 0 : c.steer), 0, 'YXZ')).scale(size.setScalar(k.radius)).setPosition(q * k.track, k.radius, a - k.L / 2).premultiply(m)));
     }
+    this.beams.visible = this.beams.count > 0; this.beams.instanceMatrix.needsUpdate = true;
     for (const w of Object.values(this.wheels)) { w.visible = w.count > 0; w.instanceMatrix.needsUpdate = true; }
     for (const { mesh, codes } of Object.values(this.kinds)) { mesh.visible = mesh.count > 0; codes.needsUpdate = mesh.instanceMatrix.needsUpdate = mesh.instanceColor.needsUpdate = true; }
   }

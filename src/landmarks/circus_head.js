@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { tighten, tightReady } from '../engine/tighten.js';
 import { Front, Letters, Yard, assemble, opening, shade as tone, skin } from '../fronts/core.js';
 import { makePlants } from '../city/plants.js';
 import { raisePalms } from './palms.js';
@@ -673,7 +674,11 @@ export function circusHead(ground, blocks, materials, startWorker) {
       const k = new Site(fine);
       for (const m of make) if (!fine || !worker || m !== detail[name]) m(k, ground);
       if (make[0] === along && (!fine || !worker)) vaults(k);
-      const g = k.build(materials, letters); group.add(g); return g;
+      const g = k.build(materials, letters);
+      if (make.includes(shelf)) tightReady.then(() => {
+        for (const m of g.children) if (m.material === materials.solid) tighten(m.geometry);
+      });
+      group.add(g); return g;
     });
     near.visible = false;
     const site = { at, reach, near, far, ready: !worker || !name };

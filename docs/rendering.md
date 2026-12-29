@@ -1,5 +1,7 @@
 # Rendering and comparing rides
 
+Paving yields after batches of up to 64 polygons and between meshes. A detailed tile enters the scene only when all its meshes are ready. The coarse version stays visible until then. On jumps, nearby coarse stretches still finish synchronously to cover the holes in the terrain.
+
 Startup requests fronts within 100 m of the starting point. The final loading stage waits up to 350 ms for these requests, including worker initialization. Flat fronts and coarse paving remain visible while detailed geometry arrives. Paving generation yields between batches, with a target of 1.5–4 ms per frame depending on distance. Individual geometry operations can exceed that target.
 
 The renderer switches to 85% resolution after two consecutive 90-frame windows with at least 30 frames slower than 21 ms each. It returns to full resolution after five windows with at least 81 frames at 17.5 ms or faster each. Run `node scripts/checks/frame_budget_check.mjs` and `node scripts/checks/front_start_check.mjs` for lightweight checks without Chrome.

@@ -601,6 +601,19 @@ export function clearCircus(city, ground, data, photos, things = []) {
   // The streets get their true level; the houses stay where they were measured (see Ground.houses).
   ground.earlier ??= new Float32Array(ground.h.length);
   for (const [i, j, h] of data.nodes) { const k = j * ground.nx + i; ground.earlier[k] += ground.h[k] - h; ground.h[k] = h; }
+  // Enrejolat: the 4 m triangles borrow a node from the pit. Replace only its
+  // barycentric contribution on the street side of the two retaining walls.
+  const at = ground.at.bind(ground);
+  ground.at = (x, z) => {
+    const y = at(x, z);
+    if (ground.plain || x <= 206 || x >= 214 || z <= -46 || z > -40.99) return y;
+    // Use the rounded paving vertices from nau.json, including the corner.
+    const rim = -40.995 + Math.min((x - 213.9) * 4.992 / 4.899, (213.9 - x) * 4.401 / 2.901);
+    if (z > rim + 1e-6) return y;
+    const dx = x - 210, dz = z + 42;
+    const weight = Math.max(0, 1 - Math.max(Math.abs(dx), Math.abs(dz), Math.abs(dx + dz)) / 4);
+    return y + weight * (57.24 - 51.22);
+  };
 }
 
 /** Opens the terrain over the excavation. */

@@ -42,7 +42,7 @@ export function setupHud(my) {
     const b = document.createElement('button');
     const label = () => { b.textContent = `${i + 1} ${p.key ? words(p.key) : p.name}`; };
     label(); onLanguage(label);
-    b.onclick = () => { $('#atlas').close(); go(p); my.intro = 1; };
+    b.onclick = () => { my.play.shut(); go(p); my.intro = 1; };
     $('#places').append(b);
   });
 

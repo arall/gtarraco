@@ -189,12 +189,15 @@ class Plan:
 
     def _store_kerb(self, kind, line, h, w):
         # Millimetre rounding can collapse neighbouring vertices. A zero-length
-        # edge has no normal and makes the game discard the whole mesh.
+        # edge has no normal and makes the game discard the whole mesh; one of
+        # a few millimetres may point anywhere and twists the mitre beside it.
         points = []
         for x, z in line.coords:
             p = [round(float(x), 3), round(float(z), 3)]
-            if not points or p != points[-1]:
+            if not points or math.dist(p, points[-1]) > .01:
                 points.append(p)
+            elif len(points) > 1:
+                points[-1] = p
         if len(points) < 2:
             return
         self.kerbs.append({'k': kind, 'h': h, 'w': w, 'p': points})

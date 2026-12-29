@@ -9,5 +9,5 @@ export class Extras {
     if (w.seat < 0) { this.spare.push(w); w.group.visible = false; return null; }
     w.group.visible = true; return { walker: w, fallen: 0 };
   }
-  free(one) { one.walker.group.visible = false; this.spare.push(one.walker); }
+  free(one) { this.crowd.falls?.free(one); one.walker.group.visible = false; this.spare.push(one.walker); }
 }

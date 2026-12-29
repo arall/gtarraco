@@ -8,15 +8,30 @@ walls and a separate height model. The same applies to the market steps.
 """
 import json
 import math
+import sys
 
 from shapely.geometry import LineString, Polygon
 from shapely.ops import unary_union
 
-from ground_plan import Plan, houses
+from ground_plan import Plan, cleared, houses, polygons, rings
+from governador_corsini_ground import REACH as west_approach
 from reding_ground import R
 
 
 def build():
+    path = 'public/city/ground/corsini.json'
+    ends = [R.end(83, -75, 0, 1, 10), R.end(64, -15.5, 0, -1, 28)]
+    if '--keep-outline' in sys.argv:
+        # Update only the seam when the local parcels have moved.
+        with open(path) as f:
+            data = json.load(f)
+        outline = unary_union([Polygon(p[0], p[1:]) for p in data['outline']])
+        beside = west_approach.intersection(outline.buffer(1))
+        data['ends'] = [[round(float(v), 4) for v in e] for e in ends]
+        data['clear'] = [rings(p) for p in polygons(cleared(outline.buffer(.02).union(beside), ends))]
+        with open(path, 'w') as f:
+            json.dump(data, f, separators=(',', ':'))
+        return
     with open('public/city/ground/reding.json') as f:
         reding = unary_union([Polygon(p[0], p[1:]) for p in json.load(f)['outline']])
     bounds = R.poly([(20, -64), (73, -64), (74, -75), (92, -75),
@@ -57,9 +72,9 @@ def build():
 
     # Reding already fades at t=-15.5. Match it without clearing terrain
     # beneath that fade. Remove both facing ends together if joining later.
-    ends = [R.end(20, -55, 1, 0, 9), R.end(83, -75, 0, 1, 10),
-            R.end(64, -15.5, 0, -1, 28)]
-    plan.write('public/city/ground/corsini.json', R, ends, sunk=0,
+    # Use the approach geometry directly: its JSON is built after the square.
+    beside = west_approach.intersection(outline.buffer(1))
+    plan.write('public/city/ground/corsini.json', R, ends, beside=[beside], sunk=0,
                note='Slab sizes and tones approximate. Bands interpolated beneath tables and in shadow. Parking ramp and market steps at grade; only visible runs of drains included.')
 
 

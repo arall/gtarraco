@@ -31,7 +31,7 @@ default), Spanish and English: add every text to `src/ui/i18n.js`, or `src/ui/jo
 | `src/yards/` | fences, gates and walls of single yards, one a file |
 | `src/landmarks/index.js`, `src/landmarks/placed.js` | the lists of the landmarks: those that need nothing but the plan and the ground; those with plans, materials or terrain of their own |
 | `public/city/ground/` | the surveyed pavings, one a street, listed in `src/city/pavings.json`; those of `balco`, `ferrers`, `palmeres` and `prim` lie in `public/city/` with the rest of their landmark |
-| `playground/` | pages to try one part of the game by hand, without the town, made of its own modules: `driving.html`, a course for the cars; `ragdoll.html`, people who fall (`src/street/ragdoll.js`, not in the game yet); `paths.html`, where people and police go; the police find their way round walls by `src/street/ways.js`, there also beside Recast, which the game does not use; `sounds.html`. Only with `npm run dev`; not published |
+| `playground/` | pages to try one part of the game by hand, without the town, made of its own modules: `driving.html`, a course for the cars; `ragdoll.html`, people who fall (`src/street/ragdoll.js`; in the game those who are run over); `paths.html`, where people and police go; the police find their way round walls by `src/street/ways.js` and along the pavements to places far from the road by `src/street/afoot.js`; the first is there also beside Recast, which the game does not use; `sounds.html`. Only with `npm run dev`; not published |
 | `src/ui/i18n.js`, `src/ui/jokes.js` | the words of the screen and of the loading, in three languages |
 | `src/city/buildings.js`, `src/city/roofs.js`, `src/city/terraces.js` | bodies, tiled roofs and flat roofs of the houses |
 | `src/engine/lean.js` | less memory on telephones: smaller pictures, nothing kept twice once the card has it |
@@ -45,7 +45,7 @@ default), Spanish and English: add every text to `src/ui/i18n.js`, or `src/ui/jo
 | `src/city/paving.js` | real paving of the surveyed stretches; `src/city/ground.js` is the terrain elsewhere |
 | `src/street/`, `public/cars/`, `public/people/` | the player on foot, cars, people, and how often each is seen: `docs/street_life.md` |
 | `src/street/human.js`, `src/street/folk.js`, `scripts/street/humans.py`, `scripts/street/folk.py`, `public/people/humans/`, `public/people/folk/` | people with real bodies: those with a name and the player; the crowd in one draw: `docs/humans.md` |
-| `src/play/`, `public/missions/`, `public/characters/`, `scripts/street/voices.py` | missions, characters with a name, shops, money, health, work, police, home, menu, saved games, insides: `docs/missions.md` |
+| `src/play/`, `public/missions/`, `public/characters/`, `scripts/street/voices.py` | missions, characters with a name, shops, money, health, work, police, home, menu, saved games, insides: `docs/missions.md`; the police, what brings them and who comes: `docs/police.md` |
 | `src/city/railway.js`, `src/city/catenary.js`, `src/landmarks/station.js`, `src/street/trains.js`, `rolling.js`, `timetable.js`, `scripts/street/railway.py`, `scripts/street/timetable.mjs` | tracks, bridges, masts and wires, the station, the trains, their shapes, their timetable: `docs/street_life.md` |
 | `src/city/trees.js`, `src/city/furniture.js`, `src/city/pieces.js`, `src/city/seu.js` | trees, street furniture, its models and which stands where, the porch of Pla de la Seu |
 | `src/landmarks/cathedral*.js`, `scripts/landmarks/cathedral_figures.mjs` | the cathedral (kit, front, body), its great steps and trees; bakes its statues into `public/city/cathedral.bin` |
@@ -118,6 +118,7 @@ node scripts/checks/play_basics_check.mjs OUTDIR     # bars, clock, bank, shops,
 node scripts/checks/title_check.mjs OUTDIR          # main menu, flight down, Escape, new game
 node scripts/checks/screen_check.mjs OUTDIR         # what is on the screen, hints, touch controls, on a telephone too
 node scripts/checks/play_systems_check.mjs OUTDIR    # work, police, workshop, home, skills
+node scripts/checks/forces_check.mjs OUTDIR          # which police comes at how many stars, closed street, helicopter
 node scripts/checks/drive_check.mjs                  # how the driven car behaves, without the game: seconds
 node scripts/checks/car_sound.mjs OUT.wav            # how a drive sounds, as a file to listen to
 node scripts/checks/ride_check.mjs                   # rides the main streets: fps, worst frames with their place, draws and triangles; quiet machine for the fps

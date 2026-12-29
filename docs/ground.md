@@ -227,6 +227,10 @@ Run `destral_ground.py` after Nau and Part Alta. The frame widths, widening and 
 
 Run `mendez_nord_ground.py` after Rambla and Pons. The shaded panel widths and spacing are estimates based on the Armanyà entrance and the orthophoto.
 
+Run `fortuny_gas_ground.py` after Gasòmetre, `reding_fortuny_ground.py` after Fortuny, and `fortuny_mid_ground.py` after both Fortuny and Fortuny Gas. Kerb returns, tile sizes and the parking edge in shade are estimates. `cervantes_unio_ground.py` runs after Unió and `cervantes_soler_ground.py` after it; Fortuny Mid shares its crossing with the latter, in either order.
+
+Run `governador_corsini_ground.py` after Corsini, then `governador_colom_ground.py`. The pedestrian paving follows the existing terrain. Tile sizes, the drain width and the ends of the dark courses near Colom are estimates.
+
 ### Carrer d'Ixart
 
 Run `ixart_ground.py` after `rambla_west_ground.py` and `august_ground.py`.

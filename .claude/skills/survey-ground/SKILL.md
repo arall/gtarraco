@@ -1,11 +1,11 @@
 ---
 name: survey-ground
-description: Surveys and builds the real ground of a street or square of the Tarragona model - pavements, kerbs, paving patterns, crossings, road markings and levels. Use it whenever somebody wants the paving, pavement, floor, road, kerbs, zebra crossings or ground of a street done or corrected, or wants to turn a street green on the map when its houses are already approved.
+description: Surveys and builds the real ground of a street or square of the Tarragona model - pavements, kerbs, paving patterns, crossings, road markings, levels and traffic signs. Use it whenever somebody wants the paving, pavement, floor, road, kerbs, zebra crossings, traffic signs or ground of a street done or corrected, or wants to turn a street green on the map when its houses are already approved.
 ---
 
 # Survey the ground of a street
 
-The result is `scripts/ground/<street>_ground.py`, which holds the survey as numbers, and the `public/city/ground/<street>.json` it writes.
+The result is `scripts/ground/<street>_ground.py`, which holds the survey as numbers, and the `public/city/ground/<street>.json` it writes; and the traffic signs of the street in `scripts/city/signs_build.py`.
 Read `docs/ground.md` first: "Files", "True levels of streets", "The data", "Heights" and "Another street" completely, and the parts on the streets that touch yours.
 
 ## Steps
@@ -19,7 +19,8 @@ Read `docs/ground.md` first: "Files", "True levels of streets", "The data", "Hei
 6. **Register** the name in `src/city/pavings.json`: the game, the parking and the map read that list.
 7. **Look.** Draw the areas over the plan of the houses. Then take `view:` and `air:` pictures with `scripts/houses/shots.mjs`: along the street, at every seam with a neighbour, and at the doors.
    Look for strips of old ground, lanes that end too early, pavement through doors, and wrong scale or direction of the pattern. Correct and look again.
-8. **Finish the numbers.** `python3 scripts/houses/street_map.py` must count the street; `npm run build` must pass.
+8. **Traffic signs.** Follow `docs/signs.md` for the street: find, place, read by eye, write, build, look. If only the signs are asked for, do this step alone. After a new stop line at a traffic light run `scripts/city/signals_build.py`, as told there.
+9. **Finish the numbers.** `python3 scripts/houses/street_map.py` must count the street; `npm run build` must pass.
 
 ## Limits
 - Surfaces are procedural. No photograph or orthophoto becomes a texture; pictures stay in `local/`.
@@ -27,4 +28,4 @@ Read `docs/ground.md` first: "Files", "True levels of streets", "The data", "Hei
 - Do not move houses to fit the ground. Doors that end up sunk or hanging are reported by wall name.
 
 ## Finish
-Add the street to `docs/ground.md`: script, neighbours that must run first, what was guessed. Report the same, with the faults you leave. Next: `submit-work`.
+Add the street to `docs/ground.md`: script, neighbours that must run first, what was guessed. Report the same and the number of signs, or why they were not done, with the faults you leave. Next: `submit-work`.

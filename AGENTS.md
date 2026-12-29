@@ -47,6 +47,7 @@ default), Spanish and English: add every text to `src/ui/i18n.js`, or `src/ui/jo
 | `src/street/human.js`, `src/street/folk.js`, `scripts/street/humans.py`, `scripts/street/folk.py`, `public/people/humans/`, `public/people/folk/` | people with real bodies: those with a name and the player; the crowd in one draw: `docs/humans.md` |
 | `src/play/`, `public/missions/`, `public/characters/`, `scripts/street/voices.py` | missions, characters with a name, shops, money, health, work, police, home, menu, saved games, insides: `docs/missions.md`; the police, what brings them and who comes: `docs/police.md` |
 | `src/city/railway.js`, `src/city/catenary.js`, `src/landmarks/station.js`, `src/street/trains.js`, `rolling.js`, `timetable.js`, `scripts/street/railway.py`, `scripts/street/timetable.mjs` | tracks, bridges, masts and wires, the station, the trains, their shapes, their timetable: `docs/street_life.md` |
+| `public/city/signs.json`, `scripts/city/signs_*.py`, `src/city/stands.js`, `src/city/sheets.js` | the traffic signs, read street by street: `docs/signs.md` |
 | `src/city/trees.js`, `src/city/furniture.js`, `src/city/pieces.js`, `src/city/seu.js` | trees, street furniture, its models and which stands where, the porch of Pla de la Seu |
 | `src/landmarks/cathedral*.js`, `scripts/landmarks/cathedral_figures.mjs` | the cathedral (kit, front, body), its great steps and trees; bakes its statues into `public/city/cathedral.bin` |
 | `src/landmarks/circus_head.js`, `circus_stands.js`, `museum.js`, `scripts/ground/circus_ground.py` | head of the Roman circus, Torre de les Monges, Torre del Pretori, the museum and the mural (`museum.js`), the north stands in Trinquet Vell and Sedassos (`circus_stands.js`), and the ground cut open for them |
@@ -90,7 +91,7 @@ then someone else reviews into `local/reviews/`. Solve heights with `true_at.py`
    Then `python3 scripts/houses/unseen_walls.py` for fronts it did not count, and corrections in `local/plan_fixes.json` (see the head of `parcels.py`).
 3. `python3 scripts/houses/house_plates.py <zone>`: downloads the panoramas and makes the plates (about half an hour for the first 114 walls).
 4. Share out the houses in `local/batches.json`, 15 to 18 walls an agent, neighbours together.
-5. Describe, review, correct; then the paving of the street (`docs/ground.md`).
+5. Describe, review, correct; then the paving of the street (`docs/ground.md`) and its traffic signs (`docs/signs.md`).
 
 Plates and originals stay on your disk: commit only the zone, `local/plates/houses.json`, the descriptions and the reviews.
 
@@ -119,6 +120,7 @@ node scripts/checks/title_check.mjs OUTDIR          # main menu, flight down, Es
 node scripts/checks/screen_check.mjs OUTDIR         # what is on the screen, hints, touch controls, on a telephone too
 node scripts/checks/play_systems_check.mjs OUTDIR    # work, police, workshop, home, skills
 node scripts/checks/forces_check.mjs OUTDIR          # which police comes at how many stars, closed street, helicopter
+node scripts/checks/signs_check.mjs OUTDIR x z radius # traffic signs round a place: a picture each, and which are hidden
 node scripts/checks/drive_check.mjs                  # how the driven car behaves, without the game: seconds
 node scripts/checks/car_sound.mjs OUT.wav            # how a drive sounds, as a file to listen to
 node scripts/checks/ride_check.mjs                   # rides the main streets: fps, worst frames with their place, draws and triangles; quiet machine for the fps

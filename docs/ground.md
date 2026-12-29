@@ -127,7 +127,7 @@ Steps of the town hall, axis `AJUNT`: landing 48.76, square 48.05 to 48.5, five 
 Measured: levels (LiDAR), edges and feet from the panoramas where the car drove (s 0-45, s 128-150, all the streets). From the orthophoto only: awnings and benches between s 45 and 128 (0.3 to 0.5 m).
 
 ## Cavallers, Nau and the lanes between
-At Enrejolat (213.67, -45.73), `clearCircus` in `circus_head.js` substitutes the adjacent street level (57.24 m, LiDAR 57.28 m) for the pit node (210, -42) in the interpolation above the retaining walls. Paving and wheels share the correction. The base grid still shows the dip in `street_bumps.py`.
+At Enrejolat 11, `nau_ground.py` extends the walk to the upper railing. On the street side only, `clearCircus` substitutes estimated street heights for the pit nodes (210, −42), (206, −42) and (202, −46). Paving and wheels share the correction. The base grid still shows the dip in `street_bumps.py`.
 
 `scripts/ground/nau_ground.py` writes `public/city/ground/nau.json`: sandy slabs with panels of pebbles in Cavallers and Destral, dark slabs in Nau, Comte, Mediona and Natzaret, travertine in Enrajolat, sandy slabs in Ferrers,
 asphalt in the Pallol. It joins `part_alta.json` without a seam and stops at the pits of the circus. Guessed: the panels of Cavallers at s 54-62 and 84-96 (burnt out in the pictures).

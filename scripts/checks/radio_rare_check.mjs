@@ -10,7 +10,7 @@ try {
   const page = await browser.newPage(), wait = (s) => new Promise((r) => setTimeout(r, s * 1000)), run = (f, ...q) => page.evaluate(f, ...q), until = (f, s = 40) => page.waitForFunction(f, { timeout: s * 1000, polling: 60 }).then(() => true, () => false), shot = (n) => page.screenshot({ path: `${out}/${n}.png` });
   page.on('pageerror', (e) => { bad++; console.log('error', e.message.slice(0, 400)); });
   await page.setViewport({ width: 1280, height: 720 }); await page.goto(`http://localhost:${process.env.PORT || 5199}/?play=new#skip`); await page.waitForFunction('window.game', { timeout: 300000 }); await wait(3); await page.mouse.click(640, 300); await wait(1);
-  await run(() => { window.all = []; const { said } = game.play.radio, push = said.push; said.push = function (q) { window.all.push({ ...q, shown: null }); return push.call(this, q); }; const box = document.querySelector('#spoken'); window.read = []; new MutationObserver(() => { if (box.textContent) window.read.push(box.innerText); }).observe(box, { childList: true, subtree: true }); game.play.police.caught = () => {}; });
+  await run(() => { window.all = []; const { said } = game.play.radio, push = said.push; said.push = function (q) { window.all.push({ ...q, shown: null }); return push.call(this, q); }; const box = document.querySelector('#spoken'); window.read = []; new MutationObserver(() => { if (box.textContent) window.read.push(box.innerText); }).observe(box, { childList: true, subtree: true }); game.play.police.caught = () => {}; window.faints = 0; setInterval(() => { if (game.play.state.health < 0.5) window.faints++; game.play.state.health = 1; }, 50); });   // who is knocked about must not wake up in hospital
   const said = async (id, s) => { const ok = await until(`window.all.some((q) => q.id === '${id}')`, s); return [ok, await run((n) => window.all.findLast((q) => q.id === n)?.text ?? '', id)]; }, tell = async (name, id, s) => { const [ok, text] = await said(id, s); check(name, ok, text); return ok; };
   const fresh = () => run(() => { clearInterval(window.held); clearInterval(window.rolling); const { police, radio } = game.play; police.clear(); radio.reset(); window.all.length = 0; });
   /** Stars that stay, and police who see him or not; without `seen` they look themselves. */
@@ -39,6 +39,7 @@ try {
   // the helicopter: over him, then he is under a roof
   await fresh(); await run(() => { if (game.me.mode === 'car') { game.me.v = 0; game.change(); } game.go(1); }); await hold(9.8, true); await tell('the helicopter sees him', 'air_seen', 60); await run(() => { const { air } = game.play.police; air.sees = () => false; }); await hold(9.8, false); await tell('and loses him', 'air_lost', 30); await run(() => { delete game.play.police.air.sees; }); await shot('5_helicopter');
 
+  console.log('     times health was filled up:', await run(() => window.faints));
   // subtitles: everything that was said was to be read, with who says it
   const read = await run(() => window.read); check('who says it', ['Central: ', 'Patrulla ', 'Helicòpter: ', 'Megàfon · '].every((w) => read.some((r) => r.includes(w))), [...new Set(read.flatMap((r) => r.split('\n').map((l) => l.split(':')[0])))].join(', '));
   check('no piece left open', !read.some((r) => /[{}]|undefined/.test(r)));

@@ -1,4 +1,3 @@
-#touch { --left: max(12px, env(safe-area-inset-left)); --right: max(12px, env(safe-area-inset-right)); --low: max(16px, env(safe-area-inset-bottom)); }
 #stick { position: fixed; left: calc(var(--left) + 66px); bottom: calc(var(--low) + 6px); width: 112px; height: 112px; margin: 0 0 0 -56px; box-sizing: border-box; border: 2px solid #f6efe299; border-radius: 50%; background: #0c1a2455; opacity: .55; pointer-events: none; }
 #stick[style*=top] { margin-top: -56px; }
 #stick i { position: absolute; left: 50%; top: 50%; width: 48px; height: 48px; margin: -24px; border-radius: 50%; background: #f6efe2cc; }
@@ -7,17 +6,4 @@
 #touch .pedals { position: fixed; right: var(--right); bottom: var(--low); display: grid; grid-template-columns: repeat(2, 58px); gap: 12px; justify-items: end; direction: rtl; }
 #touch .top { position: fixed; right: calc(var(--right) + 50px); top: 12px; display: flex; gap: 8px; } #touch .top button { width: 42px; height: 42px; padding: 10px; }
 body[data-mode=foot] #touch [data-on~=foot], body[data-mode=bike] #touch [data-on~=bike], body[data-mode=car] #touch [data-on~=car], body[data-mode=fly] #touch [data-on~=fly] { display: block; }
-.touch #hints, .touch #nearby { display: none; }
 .touch #menu { right: max(12px, env(safe-area-inset-right)); top: 12px; } .touch #pages { width: 42px; height: 42px; border-radius: 50%; }
-.touch #map { left: max(12px, env(safe-area-inset-left)); top: 12px; bottom: auto; width: 92px; height: 92px; }
-.touch #location { left: calc(max(12px, env(safe-area-inset-left)) + 98px); top: 12px; bottom: auto; max-width: calc(100vw - 290px); padding: 6px 9px; font-size: 13px; }
-.touch #goal { left: max(12px, env(safe-area-inset-left)); right: auto; top: 112px; max-width: min(230px, 52vw); font-size: 13px; }
-.touch #job { left: max(12px, env(safe-area-inset-left)); top: 182px; width: auto; max-width: min(230px, 52vw); transform: none; text-align: left; font-size: 13px; }
-.touch #wallet { right: max(12px, env(safe-area-inset-right)); top: 64px; bottom: auto; min-width: 104px; padding: 6px 10px; } .touch #wallet b { font-size: 16px; }
-.touch #dash { right: max(12px, env(safe-area-inset-right)); top: 202px; bottom: auto; font-size: 13px; }
-.touch #speed { left: 50%; right: auto; bottom: max(16px, env(safe-area-inset-bottom)); transform: translateX(-50%); font-size: 20px; }
-.touch[data-mode=fly] #speed { bottom: calc(max(16px, env(safe-area-inset-bottom)) + 150px); }
-.touch #use { bottom: calc(max(16px, env(safe-area-inset-bottom)) + 160px); max-width: 80vw; padding: 12px 18px; }
-.touch.indoors #wallet { top: 11vh; }
-.touch #spoken { bottom: calc(max(16px, env(safe-area-inset-bottom)) + 246px); max-width: 90vw; padding: 6px 10px; font-size: 15px; }
-@media (max-height: 560px) { .touch #spoken { bottom: 128px; max-width: 38vw; font-size: 13px; } .touch #use { bottom: 74px; max-width: 40vw; } .touch #job { left: 50%; top: 12px; transform: translateX(-50%); } .touch #dash { top: 12px; right: 170px; } }

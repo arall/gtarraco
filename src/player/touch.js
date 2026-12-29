@@ -1,10 +1,12 @@
 import './touch.css';
+import { peek } from '../ui/brief.js';
 import { onLanguage, t } from '../ui/i18n.js';
 
 const SVG = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
 const ICONS = {
   up: '<path d="M5 15l7-7 7 7"/>', down: '<path d="M5 9l7 7 7-7"/>', run: '<path d="M4 6l6 6-6 6M12 6l6 6-6 6"/>', hand: '<circle cx="12" cy="12" r="8"/><path d="M12 8v5M12 16v.2"/>',
   bike: '<circle cx="6" cy="16" r="4"/><circle cx="18" cy="16" r="4"/><path d="M6 16l4-7h6l2 7M10 9l3 7h-7M9 6h3M16 9l-1-3h3"/>', off: '<path d="M10 4H5v16h5M10 12h10M16 8l4 4-4 4"/>',
+  peek: '<path d="M1.500 12C5 6.500 8.500 5 12 5s7 1.500 10.500 7C19 17.500 15.500 19 12 19s-7-1.500-10.500-7Z"/><circle cx="12" cy="12" r="3"/>',
   camera: '<path d="M4 8h4l2-3h4l2 3h4v11H4z"/><circle cx="12" cy="13" r="3.4"/>', fly: '<path d="M3 13l18-9-6 17-3-7z"/>', land: '<path d="M12 3v13M6 11l6 6 6-6M4 21h16"/>',
 };
 const REACH = 52, DEAD = 0.16;
@@ -30,7 +32,7 @@ export function setupTouch(my) {
     const right = document.createElement('div'), top = document.createElement('div'); right.className = 'pedals'; top.className = 'top';
     right.append(button('bike', 'callBike', 'foot', null, swap), button('run', 'run', 'foot', 'ShiftLeft'), button('off', 'getDown', 'bike car', null, swap), button('hand', 'handBrake', 'car', 'Space'), button('run', 'sprint', 'bike', 'ShiftLeft'),
       button('up', 'flyUp', 'fly', 'Space'), button('land', 'landHere', 'fly', null, land), button('down', 'flyDown', 'fly', 'ControlLeft'), button('up', 'gas', 'bike car', 'KeyW'), button('down', 'brake', 'bike car', 'KeyS'));
-    top.append(button('camera', 'camera', 'foot bike car', null, () => { my.third = !my.third; }), button('fly', 'flyLand', 'foot bike', null, takeOff));
+    top.append(button('peek', 'peek', 'foot bike car fly', null, peek), button('camera', 'camera', 'foot bike car', null, () => { my.third = !my.third; }), button('fly', 'flyLand', 'foot bike', null, takeOff));
     box.append(right, top); document.body.append(box);
   }
 

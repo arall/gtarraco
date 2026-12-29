@@ -1,15 +1,5 @@
-#wallet { right: 20px; bottom: 92px; text-align: right; font-variant-numeric: tabular-nums; pointer-events: none; }
-#wallet b { font-size: 20px; color: #a9e2a0; } #wallet span { display: block; font-size: 13px; opacity: .85; }
-.gauge { height: 6px; margin-top: 6px; border-radius: 3px; background: #ffffff33; overflow: hidden; } .gauge i { display: block; height: 100%; background: var(--gold); transform-origin: left; } #health i { background: #e2574c; } #health.short { outline: 2px solid #e2574c; }
-#wallet { min-width: 128px; } #wallet time { display: block; font-size: 14px; }
-#goal small { margin-left: 8px; opacity: .8; white-space: nowrap; } #goal em { font-style: normal; } #goal em::before { content: '\A'; white-space: pre; }
-#dash { right: 150px; bottom: 24px; text-align: right; pointer-events: none; } #dash[hidden] { display: none; } #dash b { display: inline-block; min-width: 1.2em; margin-left: 8px; color: var(--gold); font-size: 20px; } #dash .gauge.bad i { background: #e2574c; }
+.gauge { height: 6px; margin-top: 6px; border-radius: 3px; background: #ffffff33; overflow: hidden; } .gauge i { display: block; height: 100%; background: var(--gold); transform-origin: left; }
 #pain { position: fixed; inset: 0; z-index: 4; opacity: 0; pointer-events: none; background: radial-gradient(#0000 35%, #c01818); }
-#hints { right: 16px; top: 60px; display: grid; gap: 5px; font-size: 13px; opacity: 0; transition: opacity .5s; pointer-events: none; } #hints.on { opacity: 1; } .nohelp #hints { display: none; }
-kbd { display: inline-block; box-sizing: border-box; min-width: 24px; margin-right: 8px; padding: 1px 6px; border: 1px solid #f6efe266; border-bottom-width: 2px; border-radius: 4px; background: #ffffff14; font: 600 12px/1.5 system-ui, sans-serif; text-align: center; }
-body[data-mode=foot] #speed { display: none; } body[data-mode=foot]:not(.touch) #wallet { bottom: 24px; }
-#stars { margin-top: 6px; color: var(--gold); font-size: 19px; letter-spacing: 2px; } #stars:empty { display: none; } #stars.lost { animation: lost 1s steps(2, jump-none) infinite; } @keyframes lost { from { opacity: 1; } to { opacity: .3; } } @media (prefers-reduced-motion: reduce) { #stars.lost { animation: none; opacity: .6; } }
-#job { left: 50%; top: 16px; transform: translateX(-50%); max-width: min(420px, 90vw); text-align: center; pointer-events: none; } #job:empty { display: none; } #job strong { display: block; color: #7fe0a3; } #job small { display: block; font-variant-numeric: tabular-nums; }
 #pause .skill { margin: 8px 0; font-size: 14px; } #pause .paint { width: 34px; height: 34px; padding: 0; border: 2px solid #ffffff88; }
 #pause { width: min(720px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); box-sizing: border-box; padding: 18px 20px; border: 0; border-radius: 8px; border-top: 3px solid var(--gold); background: var(--deep); color: var(--stone); overflow: auto; touch-action: pan-y; } #pause::backdrop { background: #0008; }
 #pause header, #pause .row { display: flex; align-items: center; gap: 8px; } #pause h2 { flex: 1; margin: 0; font: 700 26px/1.2 var(--roman); }
@@ -18,10 +8,6 @@ body[data-mode=foot] #speed { display: none; } body[data-mode=foot]:not(.touch) 
 #pause .row { flex-wrap: wrap; padding: 10px 0; border-top: 1px solid #ffffff22; } #pause .row > :first-child { flex: 1; min-width: 150px; } #pause .row.on strong { color: var(--gold); } #pause .row small { display: block; opacity: .75; }
 #pause button, #pause select { border: 0; border-radius: 5px; padding: 9px 13px; background: var(--raised); color: var(--stone); font: 600 14px system-ui; cursor: pointer; } #pause button:hover:not(:disabled) { background: var(--lit); } #pause button:disabled { opacity: .4; cursor: default; }
 #pause button[aria-pressed=true] { background: var(--gold); color: #10161c; } #pause .close { font-size: 20px; padding: 4px 13px; } #pause .keys { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px 28px; } #pause .keys section { min-height: 0; } #pause .keys h3 { margin: 0 0 6px; color: var(--gold); font-size: 15px; } #pause .keys div { padding: 4px 0; font-size: 14px; } #pause input { accent-color: var(--gold); } #pause :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; } #pause input[type=checkbox] { width: 20px; height: 20px; }
-#goal { left: 16px; top: 16px; max-width: 330px; pointer-events: none; } #goal:empty, #use:empty, #told:empty { display: none; } #goal strong { display: block; color: var(--gold); }
-#use { left: 50%; bottom: 96px; transform: translateX(-50%); border: 0; color: #fff; font: 600 16px system-ui; cursor: pointer; }
-#told { left: 50%; top: 24%; transform: translateX(-50%); font-size: 22px; font-weight: 700; text-align: center; white-space: pre-line; pointer-events: none; }
-#spoken { left: 50%; bottom: 150px; transform: translateX(-50%); box-sizing: border-box; width: max-content; max-width: min(600px, calc(100vw - 420px)); font-size: 17px; text-align: center; text-wrap: balance; pointer-events: none; } #spoken:empty { display: none; } #spoken em { font-style: normal; color: var(--gold); } #spoken div + div { margin-top: 4px; padding-top: 4px; border-top: 1px solid #ffffff22; }
 #stage { position: fixed; inset: 0; z-index: 5; display: none; } #stage.on { display: block; }
 #stage .bar { position: absolute; left: 0; right: 0; height: 9vh; background: #000; } #stage .bar.low { bottom: 0; }
 #words { position: absolute; left: 50%; bottom: 11vh; transform: translateX(-50%); width: min(820px, 90vw); text-align: center; font-size: clamp(18px, 2.4vw, 27px); font-weight: 600; text-shadow: 0 0 4px #000, 0 2px 6px #000; } #words em { font-style: normal; color: var(--gold); }
@@ -29,6 +15,3 @@ body[data-mode=foot] #speed { display: none; } body[data-mode=foot]:not(.touch) 
 #shelf { position: absolute; left: 0; right: 0; bottom: 18vh; display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; } #shelf:empty { display: none; }
 #shelf button { border: 0; border-radius: 6px; padding: 12px 18px; min-width: 150px; background: var(--glass); color: var(--stone); font: 600 16px system-ui; cursor: pointer; } #shelf button:hover, #shelf button:focus-visible { background: var(--lit); } #shelf small { display: block; opacity: .8; }
 #curtain { position: fixed; inset: 0; z-index: 6; background: #000; opacity: 0; pointer-events: none; }
-@media (max-width: 700px) { #job { top: 100px; width: 90vw; box-sizing: border-box; } #goal { font-size: 13px; max-width: 60vw; } #use { bottom: 190px; } #spoken { bottom: 330px; max-width: 90vw; font-size: 15px; } #dash { right: 20px; bottom: 270px; } }
-.indoors :is(#touch, #hints, #menu, #map, #location, #nearby, #speed, #dash, #credit, #goal, #use, #note, #job, #spoken) { visibility: hidden; }
-.indoors #wallet { bottom: auto; top: 11vh; }

@@ -20,6 +20,7 @@ const WAY = 260, ASTRAY = 650;                                         // metres
 const COMES = 100, WALK = 420;                                         // seconds an agent takes at most to where one was seen last; metres he may be away meanwhile
 const STUCK = 6, LEAVES = 140;                                         // seconds a car stands in a queue before its crew goes on on foot, if it is no more metres than this
 const HUNTS = [150, 210], HARD = 2;                                    // metres from which a car drives after one who flees in a car or on the bike without heeding any rule, and until which it goes on; stars from which it rams
+const CALLS = 2.5, FRESH = 6;                                          // seconds between two calls of those who see one flee on wheels; for so long the cars go by the last of them
 const TALL = 1.6;                                                      // metres up at which one who is not in a car is looked for: over a parked car, which stops looks up to 1.4
 const STAYS = 45;                                                      // metres within which a car that began to stop does stop, though it rolls past
 const HOLDS = 1.1;                                                    // seconds beside one who stands until he is caught
@@ -146,6 +147,9 @@ export class Police {
       this.look = 0.25; const was = this.seen; this.seen = !flying && !me.low && [...this.units.map((u) => u.car), ...this.agents.filter((a) => !a.fallen), ...(this.block?.crew ? [this.block] : [])].some((o) => this.sees(o)); if (!this.seen && !flying && !me.low) this.seen = this.air.sees(me);
       if (this.seen) { this.last = { x: me.x, z: me.z }; this.hidden = 0; } if (was !== this.seen) this.changed();
     }
+    // Who races through the town is reported by those he passes: the cars know where he is, though none of them sees him. It does not count as seen
+    this.heard = (this.heard ?? 99) + dt;
+    if (!this.seen && !flying && !me.low && !foot && Math.abs(me.v) > 6 && (this.calls = (this.calls ?? 0) - dt) < 0 && [...(this.crowd?.all ?? []).filter((o) => o.walker.group.visible && !o.fallen), ...traffic.all.filter((c) => c.lane && !c.chase)].some((o) => Math.hypot(o.x - me.x, o.z - me.z) < WITNESS)) { this.calls = CALLS; this.heard = 0; this.last = { x: me.x, z: me.z }; this.there = false; this.plan = Math.min(this.plan, 0.2); }
     // They first come to where one was last seen; only then do they search, and does one count as hidden
     if (this.seen) this.there = false; else if (this.last && [...this.units.map((u) => u.car), ...this.agents, ...(this.air.on ? [this.air] : [])].some((o) => Math.hypot(o.x - this.last.x, o.z - this.last.z) < (o === this.air ? 60 : 30))) this.there = true;
     if (!this.seen && (this.hidden += dt * (this.there ? 1 : this.agents.some((a) => a.comes > 0) ? 0 : 0.25)) > HIDE + 2 * stars) { this.cool(); if (!this.stars) return; }
@@ -168,9 +172,9 @@ export class Police {
       if (stars < BLOCK.from || d > 260 || (b.time > BLOCK.lasts && d > 60 && !traffic.seen(b, camera))) this.open();
     } else if (stars >= BLOCK.from && this.seen && me.mode !== 'foot' && Math.abs(me.v) > 5 && (this.close -= dt) < 0) { const at = this.ahead(); if (at) this.shut(at); else this.close = 1.5; }
     // Who flees on wheels is hunted: the nearest pushes from behind from two stars on, the next gets before him, the others stay close
-    const flees = this.seen && !foot && !flying && Math.abs(me.v) > 4, pack = flees || this.units.some((u) => u.hunt) ? this.units.filter((u) => u.car.lane && u.crew === FORCES[u.force].crew).sort((a, b) => Math.hypot(a.car.x - me.x, a.car.z - me.z) - Math.hypot(b.car.x - me.x, b.car.z - me.z)) : [];
+    const known = this.seen || this.heard < FRESH, flees = known && !foot && !flying && Math.abs(me.v) > 4, pack = flees || this.units.some((u) => u.hunt) ? this.units.filter((u) => u.car.lane && u.crew === FORCES[u.force].crew).sort((a, b) => Math.hypot(a.car.x - me.x, a.car.z - me.z) - Math.hypot(b.car.x - me.x, b.car.z - me.z)) : [];
     for (const u of this.units) {
-      const i = pack.indexOf(u), l = Math.hypot(u.car.x - me.x, u.car.z - me.z), on = i >= 0 && !foot && !flying && (this.seen || l < 60) && l < HUNTS[u.hunt ? 1 : 0] && (flees || (u.hunt && Math.abs(me.v) > 1));
+      const i = pack.indexOf(u), l = Math.hypot(u.car.x - me.x, u.car.z - me.z), on = i >= 0 && !foot && !flying && (known || l < 60) && l < HUNTS[u.hunt ? 1 : 0] && (flees || (u.hunt && Math.abs(me.v) > 1));
       u.hunt = on ? { x: me.x, z: me.z, yaw: me.yaw, v: me.v, long: player.long, wide: player.wide, ram: stars >= HARD && i === 0 && me.mode === 'car', cut: stars >= HARD && i === 1 } : null;
     }
     for (const u of this.units) {

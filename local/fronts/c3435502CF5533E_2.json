@@ -1,0 +1,111 @@
+{
+ "wall": "c3435502CF5533E_2",
+ "note": "Blind chamfer with parking sign and returning timber eaves.",
+ "sections": [
+  {
+   "x0": 0,
+   "x1": 1.97,
+   "top": 14.61,
+   "skin": {
+    "m": "stucco_rough",
+    "t": [
+     219,
+     181,
+     133
+    ]
+   },
+   "base": {
+    "top": 4.3,
+    "skin": {
+     "m": "stucco_smooth",
+     "t": [
+      192,
+      181,
+      168
+     ]
+    }
+   },
+   "bands": [
+    {
+     "x0": 0,
+     "x1": 1.97,
+     "h0": -1,
+     "h1": 1.53,
+     "skin": {
+      "m": "panel",
+      "t": [
+       55,
+       56,
+       61
+      ]
+     }
+    },
+    {
+     "x0": 0,
+     "x1": 1.97,
+     "h0": 4.3,
+     "h1": 4.51,
+     "skin": {
+      "m": "stucco_smooth",
+      "t": [
+       190,
+       121,
+       91
+      ]
+     }
+    }
+   ],
+   "windows": [],
+   "ground": [],
+   "trims": [
+    {
+     "x0": 0,
+     "x1": 1.97,
+     "h0": 14.26,
+     "h1": 14.61,
+     "type": "cornice",
+     "out": 0.85,
+     "style": "eaves_wood",
+     "skin": {
+      "m": "wood_varnished",
+      "t": [
+       103,
+       74,
+       56
+      ]
+     },
+     "rafterPitch": 0.58
+    }
+   ],
+   "extras": [
+    {
+     "x0": 0,
+     "x1": 1.97,
+     "h0": 4.81,
+     "h1": 4.96,
+     "type": "cables",
+     "out": 0.11
+    },
+    {
+     "x0": 0.01,
+     "x1": 1.24,
+     "h0": 2.07,
+     "h1": 2.39,
+     "type": "sign",
+     "text": "Aparcament Municipal | Saavedra",
+     "board": [
+      217,
+      214,
+      197
+     ],
+     "ink": [
+      43,
+      48,
+      55
+     ],
+     "out": 0.13
+    }
+   ]
+  }
+ ]
+}

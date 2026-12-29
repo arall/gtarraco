@@ -34,4 +34,4 @@ Add batches to `local/batches.json`, named `<zone>_1`, `<zone>_2` ..., 15 to 18 
 
 ## Finish
 Report the zone, its houses and walls, the walls without views, faults of the plan, and the names of the batches.
-Next: `describe-house` for each batch, `survey-ground` for the street, `submit-work` to share it. Plates and panoramas stay on this disk.
+Next: `describe-house` for each batch, `survey-ground` for the ground and the traffic signs of the street, `submit-work` to share it. Plates and panoramas stay on this disk.

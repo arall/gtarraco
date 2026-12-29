@@ -85,7 +85,7 @@ All of these numbers are guessed. `node scripts/checks/traffic_check.mjs` checks
 
 **People who are afraid** (`src/street/fright.js`): `crowd.scare(x, z)` makes those near a place run from it along the pavements, without waiting at the kerb; who sits gets up. They also run when somebody is run over near them, and before the player's car when it drives over a pavement or a square. A shot would call `crowd.scare` and `traffic.scare`; nothing in the game shoots yet.
 
-**What people shout** (`src/play/cries.js`, heard through `src/audio/voices.js`): who is nearly run over, is run over, gets up again or runs away, and drivers who have to dodge the player. Sentences and recordings are in `public/street/`, a first trial of 14 in two voices that nobody has approved yet; drivers borrow those of the people on foot. `voices` in the options turns them and the police radio off, in the game and in `playground/`.
+**What people shout** (`src/play/cries.js`, heard through `src/audio/voices.js`): each speaker keeps a voice from `public/street/`. When several react together, impacts come first, then getting up, near misses, drivers dodging, people fleeing and drivers waiting. Distance breaks ties. A near miss waits 0.35 seconds in case the person falls. Ordinary reactions leave 0.8 seconds between starts and skip recordings heard in the last 12 seconds. `voices` turns them and the police radio off in the game and in `playground/`. Run `node scripts/checks/cries_check.mjs` to check timing and voice continuity.
 
 **How cars feel** is `FEEL` in `src/street/driving.js`; `playground/driving.html` changes it while one drives.
 

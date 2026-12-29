@@ -111,6 +111,38 @@
       "wear": 0.3
      },
      "out": 0.03
+    },
+    {
+     "x0": 7.2,
+     "x1": 10.15,
+     "h0": -1,
+     "h1": 0.5,
+     "skin": {
+      "m": "concrete",
+      "t": [
+       186,
+       180,
+       170
+      ],
+      "wear": 0.3
+     },
+     "out": 0.05
+    },
+    {
+     "x0": 1.14,
+     "x1": 3.1,
+     "h0": -1,
+     "h1": -0.05,
+     "skin": {
+      "m": "concrete",
+      "t": [
+       186,
+       180,
+       170
+      ],
+      "wear": 0.3
+     },
+     "out": 0.03
     }
    ],
    "trims": [
@@ -1408,7 +1440,8 @@
       ],
       "wear": 0.12
      },
-     "style": "chain grille sheet to 1.2 m"
+     "style": "chain grille sheet to 1.2 m",
+     "inside": "dark"
     }
    ],
    "extras": [

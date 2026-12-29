@@ -1,6 +1,6 @@
 {
  "wall": "c3230303CF5533A_0",
- "note": "Cervantes 6, Hostal Pigal: blue render, pale stone frames, one long balcony between two rows of single ones, pots of greenery on the rails. The Catastro photograph shows it before it was painted. Solved in four views; the real wall stands 0.48 m before the plan, taken off every projection. All good views are from 2.8 m, so the roof edge was read in an oblique one: 15.7 m, good to 0.4 m, and its cornice is simplified. Pots placed roughly. Not yet compared in the game.",
+ "note": "Cervantes 6, Hostal Pigal: blue render, pale stone frames, one long balcony between two rows of single ones, pots of greenery on the rails. The Catastro photograph shows it before it was painted. Solved in four views; the real wall stands 0.48 m before the plan, taken off every projection. All good views are from 2.8 m, so the roof edge was read in an oblique one: 15.7 m, good to 0.4 m, and its cornice is simplified. Pots placed roughly. Not yet compared in the game. Over the left door: a blue-green pane on the right and a brown lattice on the left, split read in three views (x 1.8 m).",
  "sections": [
   {
    "x0": 0,
@@ -79,6 +79,22 @@
       "wear": 0.3
      },
      "out": 0
+    },
+    {
+     "x0": 0.5,
+     "x1": 3.15,
+     "h0": -1,
+     "h1": 3.44,
+     "skin": {
+      "m": "ashlar",
+      "t": [
+       214,
+       200,
+       174
+      ],
+      "wear": 0.25
+     },
+     "out": 0.008
     }
    ],
    "trims": [
@@ -145,11 +161,11 @@
      "reveal": {
       "m": "ashlar",
       "t": [
-       212,
-       190,
-       150
+       214,
+       200,
+       174
       ],
-      "wear": 0.3
+      "wear": 0.25
      },
      "frame": {
       "skin": {
@@ -166,17 +182,17 @@
      },
      "sill": null,
      "surround": {
-      "style": "stone",
-      "w": 0.33,
-      "out": 0.02,
+      "style": "flat",
+      "w": 0.3,
+      "out": 0.012,
       "skin": {
        "m": "ashlar",
        "t": [
-        212,
-        190,
-        150
+        214,
+        200,
+        174
        ],
-       "wear": 0.3
+       "wear": 0.25
       }
      },
      "glass": "curtain"
@@ -190,11 +206,11 @@
      "reveal": {
       "m": "ashlar",
       "t": [
-       212,
-       190,
-       150
+       214,
+       200,
+       174
       ],
-      "wear": 0.3
+      "wear": 0.25
      },
      "frame": {
       "skin": {
@@ -211,17 +227,17 @@
      },
      "sill": null,
      "surround": {
-      "style": "stone",
-      "w": 0.33,
-      "out": 0.02,
+      "style": "flat",
+      "w": 0.3,
+      "out": 0.012,
       "skin": {
        "m": "ashlar",
        "t": [
-        212,
-        190,
-        150
+        214,
+        200,
+        174
        ],
-       "wear": 0.3
+       "wear": 0.25
       }
      },
      "glass": "curtain"
@@ -235,11 +251,11 @@
      "reveal": {
       "m": "ashlar",
       "t": [
-       212,
-       190,
-       150
+       214,
+       200,
+       174
       ],
-      "wear": 0.3
+      "wear": 0.25
      },
      "frame": {
       "skin": {
@@ -256,17 +272,17 @@
      },
      "sill": null,
      "surround": {
-      "style": "stone",
-      "w": 0.33,
-      "out": 0.02,
+      "style": "flat",
+      "w": 0.3,
+      "out": 0.012,
       "skin": {
        "m": "ashlar",
        "t": [
-        212,
-        190,
-        150
+        214,
+        200,
+        174
        ],
-       "wear": 0.3
+       "wear": 0.25
       }
      },
      "glass": "curtain"
@@ -280,11 +296,11 @@
      "reveal": {
       "m": "ashlar",
       "t": [
-       212,
-       190,
-       150
+       214,
+       200,
+       174
       ],
-      "wear": 0.3
+      "wear": 0.25
      },
      "frame": {
       "skin": {
@@ -301,17 +317,17 @@
      },
      "sill": null,
      "surround": {
-      "style": "stone",
-      "w": 0.33,
-      "out": 0.02,
+      "style": "flat",
+      "w": 0.3,
+      "out": 0.012,
       "skin": {
        "m": "ashlar",
        "t": [
-        212,
-        190,
-        150
+        214,
+        200,
+        174
        ],
-       "wear": 0.3
+       "wear": 0.25
       }
      },
      "glass": "curtain"
@@ -325,11 +341,11 @@
      "reveal": {
       "m": "ashlar",
       "t": [
-       212,
-       190,
-       150
+       214,
+       200,
+       174
       ],
-      "wear": 0.3
+      "wear": 0.25
      },
      "frame": {
       "skin": {
@@ -346,17 +362,17 @@
      },
      "sill": null,
      "surround": {
-      "style": "stone",
-      "w": 0.33,
-      "out": 0.02,
+      "style": "flat",
+      "w": 0.3,
+      "out": 0.012,
       "skin": {
        "m": "ashlar",
        "t": [
-        212,
-        190,
-        150
+        214,
+        200,
+        174
        ],
-       "wear": 0.3
+       "wear": 0.25
       }
      },
      "glass": "curtain"
@@ -370,11 +386,11 @@
      "reveal": {
       "m": "ashlar",
       "t": [
-       212,
-       190,
-       150
+       214,
+       200,
+       174
       ],
-      "wear": 0.3
+      "wear": 0.25
      },
      "frame": {
       "skin": {
@@ -391,17 +407,17 @@
      },
      "sill": null,
      "surround": {
-      "style": "stone",
-      "w": 0.33,
-      "out": 0.02,
+      "style": "flat",
+      "w": 0.3,
+      "out": 0.012,
       "skin": {
        "m": "ashlar",
        "t": [
-        212,
-        190,
-        150
+        214,
+        200,
+        174
        ],
-       "wear": 0.3
+       "wear": 0.25
       }
      },
      "glass": "curtain"
@@ -415,11 +431,11 @@
      "reveal": {
       "m": "ashlar",
       "t": [
-       212,
-       190,
-       150
+       214,
+       200,
+       174
       ],
-      "wear": 0.3
+      "wear": 0.25
      },
      "frame": {
       "skin": {
@@ -436,17 +452,17 @@
      },
      "sill": null,
      "surround": {
-      "style": "stone",
-      "w": 0.33,
-      "out": 0.02,
+      "style": "flat",
+      "w": 0.3,
+      "out": 0.012,
       "skin": {
        "m": "ashlar",
        "t": [
-        212,
-        190,
-        150
+        214,
+        200,
+        174
        ],
-       "wear": 0.3
+       "wear": 0.25
       }
      },
      "glass": "curtain"
@@ -460,11 +476,11 @@
      "reveal": {
       "m": "ashlar",
       "t": [
-       212,
-       190,
-       150
+       214,
+       200,
+       174
       ],
-      "wear": 0.3
+      "wear": 0.25
      },
      "frame": {
       "skin": {
@@ -481,17 +497,17 @@
      },
      "sill": null,
      "surround": {
-      "style": "stone",
-      "w": 0.33,
-      "out": 0.02,
+      "style": "flat",
+      "w": 0.3,
+      "out": 0.012,
       "skin": {
        "m": "ashlar",
        "t": [
-        212,
-        190,
-        150
+        214,
+        200,
+        174
        ],
-       "wear": 0.3
+       "wear": 0.25
       }
      },
      "glass": "curtain"
@@ -505,11 +521,11 @@
      "reveal": {
       "m": "ashlar",
       "t": [
-       212,
-       190,
-       150
+       214,
+       200,
+       174
       ],
-      "wear": 0.3
+      "wear": 0.25
      },
      "frame": {
       "skin": {
@@ -526,17 +542,17 @@
      },
      "sill": null,
      "surround": {
-      "style": "stone",
-      "w": 0.33,
-      "out": 0.02,
+      "style": "flat",
+      "w": 0.3,
+      "out": 0.012,
       "skin": {
        "m": "ashlar",
        "t": [
-        212,
-        190,
-        150
+        214,
+        200,
+        174
        ],
-       "wear": 0.3
+       "wear": 0.25
       }
      },
      "glass": "curtain"
@@ -804,7 +820,7 @@
      "x0": 0.8,
      "x1": 2.85,
      "h0": -0.02,
-     "h1": 3.14,
+     "h1": 2.53,
      "depth": 0.06,
      "leaves": 2,
      "skin": {
@@ -815,31 +831,78 @@
        66
       ]
      },
-     "reveal": {
-      "m": "ashlar",
-      "t": [
-       212,
-       190,
-       150
-      ],
-      "wear": 0.3
-     },
-     "surround": {
-      "style": "stone",
-      "w": 0.3,
-      "out": 0.02,
-      "skin": {
-       "m": "ashlar",
-       "t": [
-        212,
-        190,
-        150
-       ],
-       "wear": 0.3
-      }
-     },
-     "style": "flush double door, no knob",
+     "style": "flush double door, no knob, no bell",
      "fanlight": 0
+    },
+    {
+     "kind": "glazing",
+     "x0": 0.8,
+     "x1": 1.8,
+     "h0": 2.53,
+     "h1": 3.14,
+     "depth": 0.06,
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       74,
+       60,
+       56
+      ]
+     },
+     "grid": {
+      "cols": 1,
+      "rows": 1
+     },
+     "bar": 0.04,
+     "leaded": {
+      "cols": 9,
+      "rows": 5,
+      "style": "squares",
+      "colours": [
+       [
+        98,
+        74,
+        62
+       ]
+      ],
+      "share": 1
+     },
+     "inside": "dark"
+    },
+    {
+     "kind": "glazing",
+     "x0": 1.8,
+     "x1": 2.85,
+     "h0": 2.53,
+     "h1": 3.14,
+     "depth": 0.06,
+     "skin": {
+      "m": "metal_painted",
+      "t": [
+       74,
+       60,
+       56
+      ]
+     },
+     "grid": {
+      "cols": 1,
+      "rows": 1
+     },
+     "bar": 0.04,
+     "leaded": {
+      "cols": 1,
+      "rows": 1,
+      "style": "squares",
+      "colours": [
+       [
+        128,
+        176,
+        178
+       ]
+      ],
+      "share": 1
+     },
+     "inside": "dark"
     },
     {
      "kind": "door",
@@ -861,25 +924,26 @@
      "reveal": {
       "m": "ashlar",
       "t": [
-       212,
-       190,
-       150
+       214,
+       200,
+       174
       ],
-      "wear": 0.3
+      "wear": 0.25
      },
      "surround": {
-      "style": "stone",
+      "style": "flat",
       "w": 0.3,
-      "out": 0.02,
+      "out": 0.012,
       "skin": {
        "m": "ashlar",
        "t": [
-        212,
-        190,
-        150
+        214,
+        200,
+        174
        ],
-       "wear": 0.3
-      }
+       "wear": 0.25
+      },
+      "foot": -0.3
      },
      "style": "glass double door, dark glass"
     },
@@ -907,25 +971,26 @@
      "reveal": {
       "m": "ashlar",
       "t": [
-       212,
-       190,
-       150
+       214,
+       200,
+       174
       ],
-      "wear": 0.3
+      "wear": 0.25
      },
      "surround": {
-      "style": "stone",
+      "style": "flat",
       "w": 0.3,
-      "out": 0.02,
+      "out": 0.012,
       "skin": {
        "m": "ashlar",
        "t": [
-        212,
-        190,
-        150
+        214,
+        200,
+        174
        ],
-       "wear": 0.3
-      }
+       "wear": 0.25
+      },
+      "foot": -0.3
      },
      "inside": "bright"
     }

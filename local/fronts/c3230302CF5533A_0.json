@@ -1,6 +1,6 @@
 {
  "wall": "c3230302CF5533A_0",
- "note": "Cervantes 8: salmon render, four bays, two long balconies under three rows of single ones, pink stone piers with corbelled heads. Heights and projections solved in three or four views; the real wall stands 0.5 m before the plan, taken off every projection. Cornice and parapet checked in an oblique view. Guessed: depth of the doors. Not yet compared in the game.",
+ "note": "Cervantes 8: salmon render, four bays, two long balconies under three rows of single ones, pink stone piers with corbelled heads. Heights and projections solved in three or four views; the real wall stands 0.5 m before the plan, taken off every projection. Cornice and parapet checked in an oblique view. The first three double doors stand 0.3 m back (two or three views), solid up to h 1.8 m, with a narrow and a tall curtained pane in each leaf; they are drawn closed as the back of a shallow recess. Guessed: depth of the fourth entrance. Not yet compared in the game.",
  "sections": [
   {
    "x0": 0,
@@ -1592,22 +1592,19 @@
    ],
    "ground": [
     {
-     "kind": "door",
+     "kind": "porch",
      "x0": 0.65,
      "x1": 2.57,
-     "h0": -0.3,
+     "h0": 0.05,
      "h1": 3.35,
-     "depth": 0.6,
-     "skin": {
-      "m": "metal_painted",
-      "t": [
-       48,
-       51,
-       56
-      ]
-     },
-     "leaves": 2,
-     "reveal": {
+     "head": "flat",
+     "thick": 0.28,
+     "deep": 0.03,
+     "inner": [
+      0.65,
+      2.57
+     ],
+     "wall": {
       "m": "ashlar",
       "t": [
        202,
@@ -1616,54 +1613,195 @@
       ],
       "wear": 0.2
      },
-     "fanlight": 0,
-     "style": "glass double door, low panel, dark glass"
+     "floor": {
+      "m": "granite",
+      "t": [
+       92,
+       90,
+       92
+      ]
+     },
+     "light": 0.95,
+     "back": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        50,
+        57,
+        72
+       ]
+      },
+      "windows": [
+       {
+        "x0": 0.77,
+        "x1": 1.5599999999999998,
+        "h0": 1.86,
+        "h1": 2.16,
+        "depth": 0.05,
+        "frame": {
+         "skin": {
+          "m": "metal_painted",
+          "t": [
+           50,
+           57,
+           72
+          ]
+         },
+         "leaves": 1,
+         "transom": 0,
+         "bars": 0
+        },
+        "sill": null,
+        "surround": {
+         "style": "none"
+        },
+        "glass": "curtain"
+       },
+       {
+        "x0": 0.77,
+        "x1": 1.5599999999999998,
+        "h0": 2.26,
+        "h1": 3.24,
+        "depth": 0.05,
+        "frame": {
+         "skin": {
+          "m": "metal_painted",
+          "t": [
+           50,
+           57,
+           72
+          ]
+         },
+         "leaves": 1,
+         "transom": 0,
+         "bars": 0
+        },
+        "sill": null,
+        "surround": {
+         "style": "none"
+        },
+        "glass": "curtain"
+       },
+       {
+        "x0": 1.66,
+        "x1": 2.4499999999999997,
+        "h0": 1.86,
+        "h1": 2.16,
+        "depth": 0.05,
+        "frame": {
+         "skin": {
+          "m": "metal_painted",
+          "t": [
+           50,
+           57,
+           72
+          ]
+         },
+         "leaves": 1,
+         "transom": 0,
+         "bars": 0
+        },
+        "sill": null,
+        "surround": {
+         "style": "none"
+        },
+        "glass": "curtain"
+       },
+       {
+        "x0": 1.66,
+        "x1": 2.4499999999999997,
+        "h0": 2.26,
+        "h1": 3.24,
+        "depth": 0.05,
+        "frame": {
+         "skin": {
+          "m": "metal_painted",
+          "t": [
+           50,
+           57,
+           72
+          ]
+         },
+         "leaves": 1,
+         "transom": 0,
+         "bars": 0
+        },
+        "sill": null,
+        "surround": {
+         "style": "none"
+        },
+        "glass": "curtain"
+       }
+      ],
+      "trims": [
+       {
+        "type": "panel",
+        "style": "sunk",
+        "x0": 0.77,
+        "x1": 1.5599999999999998,
+        "h0": 0.16999999999999998,
+        "h1": 1.72,
+        "out": 0.02,
+        "skin": {
+         "m": "metal_painted",
+         "t": [
+          50,
+          57,
+          72
+         ]
+        }
+       },
+       {
+        "type": "panel",
+        "style": "sunk",
+        "x0": 1.66,
+        "x1": 2.4499999999999997,
+        "h0": 0.16999999999999998,
+        "h1": 0.86,
+        "out": 0.02,
+        "skin": {
+         "m": "metal_painted",
+         "t": [
+          50,
+          57,
+          72
+         ]
+        }
+       },
+       {
+        "type": "panel",
+        "style": "sunk",
+        "x0": 1.66,
+        "x1": 2.4499999999999997,
+        "h0": 0.96,
+        "h1": 1.72,
+        "out": 0.02,
+        "skin": {
+         "m": "metal_painted",
+         "t": [
+          50,
+          57,
+          72
+         ]
+        }
+       }
+      ]
+     }
     },
     {
-     "kind": "door",
+     "kind": "porch",
      "x0": 3.33,
      "x1": 5.32,
-     "h0": -0.05,
-     "h1": 3.35,
-     "depth": 0.6,
-     "skin": {
-      "m": "metal_painted",
-      "t": [
-       48,
-       51,
-       56
-      ]
-     },
-     "leaves": 2,
-     "reveal": {
-      "m": "ashlar",
-      "t": [
-       202,
-       174,
-       156
-      ],
-      "wear": 0.2
-     },
-     "fanlight": 0,
-     "style": "glass double door, low panel, dark glass"
-    },
-    {
-     "kind": "door",
-     "x0": 6.05,
-     "x1": 8.04,
      "h0": 0.15,
      "h1": 3.35,
-     "depth": 0.6,
-     "skin": {
-      "m": "metal_painted",
-      "t": [
-       48,
-       51,
-       56
-      ]
-     },
-     "leaves": 2,
-     "reveal": {
+     "head": "flat",
+     "thick": 0.28,
+     "deep": 0.03,
+     "inner": [
+      3.33,
+      5.32
+     ],
+     "wall": {
       "m": "ashlar",
       "t": [
        202,
@@ -1672,8 +1810,343 @@
       ],
       "wear": 0.2
      },
-     "fanlight": 0,
-     "style": "glass double door, low panel, dark glass"
+     "floor": {
+      "m": "granite",
+      "t": [
+       92,
+       90,
+       92
+      ]
+     },
+     "light": 0.95,
+     "back": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        50,
+        57,
+        72
+       ]
+      },
+      "windows": [
+       {
+        "x0": 3.45,
+        "x1": 4.275,
+        "h0": 1.86,
+        "h1": 2.16,
+        "depth": 0.05,
+        "frame": {
+         "skin": {
+          "m": "metal_painted",
+          "t": [
+           50,
+           57,
+           72
+          ]
+         },
+         "leaves": 1,
+         "transom": 0,
+         "bars": 0
+        },
+        "sill": null,
+        "surround": {
+         "style": "none"
+        },
+        "glass": "curtain"
+       },
+       {
+        "x0": 3.45,
+        "x1": 4.275,
+        "h0": 2.26,
+        "h1": 3.24,
+        "depth": 0.05,
+        "frame": {
+         "skin": {
+          "m": "metal_painted",
+          "t": [
+           50,
+           57,
+           72
+          ]
+         },
+         "leaves": 1,
+         "transom": 0,
+         "bars": 0
+        },
+        "sill": null,
+        "surround": {
+         "style": "none"
+        },
+        "glass": "curtain"
+       },
+       {
+        "x0": 4.375,
+        "x1": 5.2,
+        "h0": 1.86,
+        "h1": 2.16,
+        "depth": 0.05,
+        "frame": {
+         "skin": {
+          "m": "metal_painted",
+          "t": [
+           50,
+           57,
+           72
+          ]
+         },
+         "leaves": 1,
+         "transom": 0,
+         "bars": 0
+        },
+        "sill": null,
+        "surround": {
+         "style": "none"
+        },
+        "glass": "curtain"
+       },
+       {
+        "x0": 4.375,
+        "x1": 5.2,
+        "h0": 2.26,
+        "h1": 3.24,
+        "depth": 0.05,
+        "frame": {
+         "skin": {
+          "m": "metal_painted",
+          "t": [
+           50,
+           57,
+           72
+          ]
+         },
+         "leaves": 1,
+         "transom": 0,
+         "bars": 0
+        },
+        "sill": null,
+        "surround": {
+         "style": "none"
+        },
+        "glass": "curtain"
+       }
+      ],
+      "trims": [
+       {
+        "type": "panel",
+        "style": "sunk",
+        "x0": 3.45,
+        "x1": 4.275,
+        "h0": 0.27,
+        "h1": 1.72,
+        "out": 0.02,
+        "skin": {
+         "m": "metal_painted",
+         "t": [
+          50,
+          57,
+          72
+         ]
+        }
+       },
+       {
+        "type": "panel",
+        "style": "sunk",
+        "x0": 4.375,
+        "x1": 5.2,
+        "h0": 0.27,
+        "h1": 1.72,
+        "out": 0.02,
+        "skin": {
+         "m": "metal_painted",
+         "t": [
+          50,
+          57,
+          72
+         ]
+        }
+       }
+      ]
+     }
+    },
+    {
+     "kind": "porch",
+     "x0": 6.05,
+     "x1": 8.04,
+     "h0": 0.26,
+     "h1": 3.35,
+     "head": "flat",
+     "thick": 0.28,
+     "deep": 0.03,
+     "inner": [
+      6.05,
+      8.04
+     ],
+     "wall": {
+      "m": "ashlar",
+      "t": [
+       202,
+       174,
+       156
+      ],
+      "wear": 0.2
+     },
+     "floor": {
+      "m": "granite",
+      "t": [
+       92,
+       90,
+       92
+      ]
+     },
+     "light": 0.95,
+     "back": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        50,
+        57,
+        72
+       ]
+      },
+      "windows": [
+       {
+        "x0": 6.17,
+        "x1": 6.995,
+        "h0": 1.86,
+        "h1": 2.16,
+        "depth": 0.05,
+        "frame": {
+         "skin": {
+          "m": "metal_painted",
+          "t": [
+           50,
+           57,
+           72
+          ]
+         },
+         "leaves": 1,
+         "transom": 0,
+         "bars": 0
+        },
+        "sill": null,
+        "surround": {
+         "style": "none"
+        },
+        "glass": "curtain"
+       },
+       {
+        "x0": 6.17,
+        "x1": 6.995,
+        "h0": 2.26,
+        "h1": 3.24,
+        "depth": 0.05,
+        "frame": {
+         "skin": {
+          "m": "metal_painted",
+          "t": [
+           50,
+           57,
+           72
+          ]
+         },
+         "leaves": 1,
+         "transom": 0,
+         "bars": 0
+        },
+        "sill": null,
+        "surround": {
+         "style": "none"
+        },
+        "glass": "curtain"
+       },
+       {
+        "x0": 7.095,
+        "x1": 7.919999999999999,
+        "h0": 1.86,
+        "h1": 2.16,
+        "depth": 0.05,
+        "frame": {
+         "skin": {
+          "m": "metal_painted",
+          "t": [
+           50,
+           57,
+           72
+          ]
+         },
+         "leaves": 1,
+         "transom": 0,
+         "bars": 0
+        },
+        "sill": null,
+        "surround": {
+         "style": "none"
+        },
+        "glass": "curtain"
+       },
+       {
+        "x0": 7.095,
+        "x1": 7.919999999999999,
+        "h0": 2.26,
+        "h1": 3.24,
+        "depth": 0.05,
+        "frame": {
+         "skin": {
+          "m": "metal_painted",
+          "t": [
+           50,
+           57,
+           72
+          ]
+         },
+         "leaves": 1,
+         "transom": 0,
+         "bars": 0
+        },
+        "sill": null,
+        "surround": {
+         "style": "none"
+        },
+        "glass": "curtain"
+       }
+      ],
+      "trims": [
+       {
+        "type": "panel",
+        "style": "sunk",
+        "x0": 6.17,
+        "x1": 6.995,
+        "h0": 0.38,
+        "h1": 1.72,
+        "out": 0.02,
+        "skin": {
+         "m": "metal_painted",
+         "t": [
+          50,
+          57,
+          72
+         ]
+        }
+       },
+       {
+        "type": "panel",
+        "style": "sunk",
+        "x0": 7.095,
+        "x1": 7.919999999999999,
+        "h0": 0.38,
+        "h1": 1.72,
+        "out": 0.02,
+        "skin": {
+         "m": "metal_painted",
+         "t": [
+          50,
+          57,
+          72
+         ]
+        }
+       }
+      ]
+     }
     },
     {
      "kind": "door",

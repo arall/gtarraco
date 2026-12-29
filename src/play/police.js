@@ -248,7 +248,9 @@ export class Police {
     }
     for (const u of this.units) {
       const c = u.car, d = Math.hypot(c.x - me.x, c.z - me.z), there = c.lane === u.goal.lane && Math.abs(c.s - u.goal.s) < 7, walks = there && foot && slow && !this.there && u.goal.foot > 0;   // no nearer by car: on foot from here, seen or not
-      u.wants = slow && (this.seen || (foot && !this.there && u.goal.foot > 0)); u.halt = this.seen && slow && (d < (u.halt ? STAYS : NEAR * 0.6) || (foot && there)) || walks || this.agents.some((a) => a.unit === u && (d < 60 || a.comes > 0 || a.lost > 5));
+      // Traffic may count a stationary queue as normal even behind another patrol.
+      u.waiting = foot && slow && this.seen && d < STAYS && !c.turn && Math.abs(c.v) < 0.2 ? (u.waiting ?? 0) + dt : 0;
+      u.wants = slow && (this.seen || (foot && !this.there && u.goal.foot > 0)); u.halt = this.seen && slow && (d < (u.halt ? STAYS : NEAR * 0.6) || (foot && there) || u.waiting >= STUCK) || walks || this.agents.some((a) => a.unit === u && (d < 60 || a.comes > 0 || a.lost > 5));
       if (u.halt && c.v < 0.6 && u.crew > 0 && this.agents.length < AGENTS && slow && (walks || (this.seen && (d < STAYS || (foot && there))))) { u.crew--; this.alight(c, u); }
       // Nothing moves before them: on foot from here
       else if (stars && foot && slow && this.last && !c.turn && c.stuck > STUCK && d < LEAVES) { if (u.crew > 0 && this.agents.length < AGENTS) this.tells('stuck'); for (; u.crew > 0 && this.agents.length < AGENTS; u.crew--) this.alight(c, u); this.plan = 0; }

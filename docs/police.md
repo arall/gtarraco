@@ -53,6 +53,7 @@ Points below the first star fade, 0.02 a second. With a star they do not: only h
 - A normal run is 4.3 m/s and 0.12 more for every star. At most 8 agents are on foot at once (`AGENTS`); cars come 4 s apart or more (`EVERY`).
 - The first time a force comes, and when a street is closed, the screen says so (`force_*` in `src/ui/i18n.js`); for the Guàrdia Urbana it does not.
 - Cars that are there already stay when the stars change; only what is missing is sent.
+- When the player is seen walking slowly or standing, a patrol stopped for 6 s within 45 m outside a turn lets its crew out even in a queue (`STUCK`, `STAYS`).
 - The order is a rule of the game: in truth each force has its own duties. Policia Nacional, Guàrdia Civil and army do not come.
 
 **Closed street** (`BLOCK`): from three stars on, for who is seen and moves faster than 5 m/s in a car or on the bike. One or two Atecas stand across the street 80 to 190 m ahead, where he does not see them appear. Two agents a car get out when he is seen within 45 m.

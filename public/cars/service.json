@@ -10,5 +10,20 @@
  "profile": {"nose": 0.6, "cowl": [0.25, 0.68], "top": [0.445, 0.965], "peak": 0.55, "end": [0.9, 0.92], "glass": [0.965, 0.7]},
  "panes": [[0.3, 0.54, 0.54], [0.558, 0.76, 0.755], [0.775, 0.885, 0.84]], "doors": [0.285, 0.55, 0.765],
  "lamps": {"shape": [[0.56, 0.47], [0.97, 0.47], [0.97, 0.6], [0.7, 0.56]], "wrap": [0.48, 0.61]}, "tails": {"shape": [[0.52, 0.56], [0.99, 0.55], [0.99, 0.66], [0.6, 0.655]], "wrap": [0.3, 0.64]}, "plate": [0.23, 0.5],
- "marks": [["face", "hole", [[0, 0.27], [0.4, 0.27], [0.62, 0.36], [0.55, 0.42], [0, 0.42]], {"mesh": true}], ["face", "trim", [[0.72, 0.24], [0.92, 0.29], [0.9, 0.36], [0.8, 0.33]]], ["face", "badge", [0, 0.475], {"form": "oval", "r": 0.045}], ["back", "badge", [0, 0.655], {"form": "oval", "r": 0.05}]]}}
+ "marks": [["face", "hole", [[0, 0.27], [0.4, 0.27], [0.62, 0.36], [0.55, 0.42], [0, 0.42]], {"mesh": true}], ["face", "trim", [[0.72, 0.24], [0.92, 0.29], [0.9, 0.36], [0.8, 0.33]]], ["face", "badge", [0, 0.475], {"form": "oval", "r": 0.045}], ["back", "badge", [0, 0.655], {"form": "oval", "r": 0.05}]]}},
+"mossos_ateca": {"name": "SEAT Ateca · Mossos d'Esquadra", "years": [2020, 2020], "size": [4.363, 1.841, 1.615, 2.638], "kg": 1500, "kw": 110, "body": "suv", "look": {
+ "note": "Livery read from photographs; measures of the model from memory, profile by eye.", "cladding": 0.02, "livery": {"of": "mossos", "number": "112"}, "bar": true, "barAt": 0.47, "front": 0.5, "rim": "ten", "mirrors": "paint", "handles": "paint",
+ "profile": {"nose": 0.605, "cowl": [0.25, 0.685], "top": [0.445, 0.965], "peak": 0.55, "end": [0.9, 0.93], "glass": [0.962, 0.695]},
+ "panes": [[0.3, 0.535, 0.535], [0.553, 0.745, 0.74], [0.76, 0.86, 0.815]], "doors": [0.285, 0.545, 0.75],
+ "lamps": {"shape": [[0.56, 0.485], [0.98, 0.5], [0.98, 0.605], [0.62, 0.57]], "wrap": [0.42, 0.61]}, "tails": {"shape": [[0.56, 0.55], [0.99, 0.545], [0.99, 0.65], [0.6, 0.645]], "wrap": [0.36, 0.63]}, "plate": [0.26, 0.47],
+ "marks": [["face", "hole", [[0, 0.41], [0.42, 0.42], [0.52, 0.55], [0, 0.55]], {"mesh": true, "rim": "chrome"}], ["face", "hole", [[0, 0.2], [0.55, 0.2], [0.6, 0.31], [0, 0.31]], {"bars": 3}], ["face", "trim", [[0.7, 0.24], [0.9, 0.27], [0.9, 0.36], [0.72, 0.34]]], ["face", "badge", [0, 0.485], {"form": "round", "r": 0.05}], ["back", "badge", [0, 0.615], {"form": "round", "r": 0.05}]]}},
+"arro_sprinter": {"name": "Mercedes-Benz Sprinter · ARRO", "years": [2021, 2021], "size": [5.932, 2.02, 2.62, 3.665], "kg": 3500, "kw": 120, "body": "van", "look": {
+ "note": "Livery read from photographs; measures of the model from memory, weight with its load guessed.", "livery": {"of": "arro", "number": "D-503"}, "bar": true, "barAt": 0.33, "blind": true, "guard": true, "front": 0.44,
+ "lamps": {"shape": [[0.58, 0.33], [0.98, 0.345], [0.98, 0.435], [0.66, 0.405]], "wrap": [0.5, 0.44]}, "tails": {"shape": [[0.88, 0.32], [0.995, 0.32], [0.995, 0.5], [0.88, 0.5]], "wrap": [0.12, 0.49]}, "plate": [0.17, 0.25],
+ "marks": [["face", "trim", [[0, 0.1], [1, 0.1], [1, 0.24], [0, 0.26]]], ["face", "hole", [[0, 0.27], [0.46, 0.28], [0.54, 0.38], [0, 0.39]], {"bars": 4}], ["face", "badge", [0, 0.335], {"form": "round", "r": 0.085}]]}},
+"gei_suv": {"name": "SEAT Ateca · GEI", "years": [2020, 2023], "size": [4.363, 1.841, 1.615, 2.638], "kg": 1600, "kw": 140, "body": "suv", "look": {
+ "note": "Guessed: no source was found for the cars of the GEI. An unmarked dark car.", "front": 0.5, "rim": "dark", "mirrors": "trim", "handles": "trim", "cladding": 0.05,
+ "profile": {"nose": 0.605, "cowl": [0.25, 0.685], "top": [0.445, 0.965], "peak": 0.55, "end": [0.9, 0.93], "glass": [0.962, 0.695]},
+ "panes": [[0.3, 0.535, 0.535], [0.553, 0.745, 0.74], [0.76, 0.86, 0.815]], "doors": [0.285, 0.545, 0.75],
+ "lamps": {"shape": [[0.56, 0.485], [0.98, 0.5], [0.98, 0.605], [0.62, 0.57]], "wrap": [0.42, 0.61]}, "tails": {"shape": [[0.56, 0.55], [0.99, 0.545], [0.99, 0.65], [0.6, 0.645]], "wrap": [0.36, 0.63]}, "plate": [0.26, 0.47]}}
 }

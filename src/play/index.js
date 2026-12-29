@@ -25,7 +25,7 @@ const DRIVE_IN = 14, ROOM = 3, MEND = 15, DENT = 1.2, PAINT = 45;   // metres fr
 const PAINTS = { white: '#f3f3ef', grey: '#7d8185', black: '#16181b', blue: '#2a4a78', red: '#a81e1f', green: '#2d4637', beige: '#9b8b73', yellow: '#d9a514' };
 const euro = (v) => new Intl.NumberFormat({ ca: 'ca-ES', es: 'es-ES', en: 'en-IE' }[language()], { style: 'currency', currency: 'EUR' }).format(v);
 const el = (html) => { const d = document.createElement('div'); d.innerHTML = html; const e = d.firstElementChild; document.body.append(e); return e; };
-const OFF = { inside: false, paused: false, agents: [], siren: null, skill: { legs: 0, wheel: 0 }, use: () => false, serve() {}, wrong() {}, crash() {}, rammed() {}, before() {}, sprint: (want) => want, hurt() {}, menu() {}, update() {}, draw() {}, paint() {}, pick: () => null, mark() {}, follow() {}, layers: [] };
+const OFF = { inside: false, paused: false, agents: [], siren: null, rotor: null, skill: { legs: 0, wheel: 0 }, use: () => false, serve() {}, wrong() {}, crash() {}, rammed() {}, before() {}, sprint: (want) => want, hurt() {}, menu() {}, update() {}, draw() {}, paint() {}, pick: () => null, mark() {}, follow() {}, layers: [] };
 
 export async function setupPlay(game) {
   try { return await begin(game); } catch (e) { console.error('no missions', e); return OFF; }
@@ -254,7 +254,7 @@ async function begin({ renderer, scene, city, ground, blocks, me, keys, clock, s
   }
 
   // ---------------------------------------------------------------- police and work
-  const extras = crowd && new Extras(crowd), police = new Police({ scene, me, ground, blocks, traffic, crowd, cars, extras, changed: () => wanted(), caught: (n) => arrest(n).catch((e) => { console.error('police', e); busy = false; curtain.style.opacity = 0; }) });
+  const extras = crowd && new Extras(crowd), police = new Police({ scene, me, ground, blocks, traffic, crowd, cars, extras, changed: () => wanted(), arrives: (force) => tell(t(`force_${force}`)), caught: (n) => arrest(n).catch((e) => { console.error('police', e); busy = false; curtain.style.opacity = 0; }) });
   const jobs = new Jobs({ me, city, ground, blocks, places, traffic, extras, wardrobe: crowd?.wardrobe, zone, door,
     asks: (aboard) => { aim(); if (!aboard) return; tell(t('goTo', { name: jobs.goal.name })); }, ends: (why) => { aim(); tell(t(why), 5); },
     paid: (kind, sum) => { state.earn(sum); state.worked[kind] = (state.worked[kind] ?? 0) + 1; state.save(); purse(); tell(`+ ${euro(sum)}\n${t(`work_${kind}`)}`); } });
@@ -311,7 +311,7 @@ async function begin({ renderer, scene, city, ground, blocks, me, keys, clock, s
 
   const play = {
     inside: false, flying: false, began: false, volume: null, state, places, mark, follow,
-    get paused() { return menu.on; }, get agents() { return police.agents; }, get siren() { return police.siren; }, get skill() { return state.skill; }, police, jobs,
+    get paused() { return menu.on; }, get agents() { return police.agents; }, get siren() { return police.siren; }, get rotor() { return police.air.on ? police.air : null; }, get skill() { return state.skill; }, police, jobs,
     /** Something was done that is not allowed: src/play/police.js. */
     wrong(kind, much) { if (!busy && !play.inside && !play.flying) police.wrong(kind, much); },
     /** The driven car struck something with so many m/s. */

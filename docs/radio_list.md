@@ -4,21 +4,20 @@ Written by `python3 scripts/street/radio.py`; do not edit it by hand. How to hel
 
 | Recordings | |
 |---|---|
-| good | 56 |
-| recorded, to be listened to | 22 |
+| good | 78 |
 | **all** | **78** |
 
 ## Avisos
 
 | Line | When | Who | Sentence | Voice and state |
 |---|---|---|---|---|
-| `steal_0` | One steals a car and somebody sees it | central | Atenció a totes les unitats, robatori de vehicle. {place}. | Montserrat: recorded, to be listened to<br>Roger: recorded, to be listened to |
-| `steal_1` |  |  | Central a patrulles, s'acaben d'endur un cotxe. {place}. | Montserrat: recorded, to be listened to<br>Roger: recorded, to be listened to |
-| `person_0` | One runs somebody over | central | Atenció, atropellament amb fugida. {place}. Hi ha una persona ferida. | Montserrat: recorded, to be listened to<br>Roger: recorded, to be listened to |
-| `person_1` |  |  | Central a patrulles, han atropellat un vianant. {place}. L'ambulància ja hi va. | Montserrat: recorded, to be listened to<br>Roger: recorded, to be listened to |
-| `crash_0` | One crashes, and that brings the first star | central | Central a patrulles, conductor perillós. {place}. | Montserrat: recorded, to be listened to<br>Roger: recorded, to be listened to |
-| `crash_1` |  |  | Ens truquen per un cotxe que va donant cops. {place}. | Montserrat: recorded, to be listened to<br>Roger: recorded, to be listened to |
-| `thing_0` | One knocks down a lamp or the like, and that brings the first star | central | Central a patrulles, danys a la via pública. {place}. | Montserrat: recorded, to be listened to<br>Roger: recorded, to be listened to |
+| `steal_0` | One steals a car and somebody sees it | central | Atenció a totes les unitats, robatori de vehicle. {place}. | Montserrat: good<br>Roger: good |
+| `steal_1` |  |  | Central a patrulles, s'acaben d'endur un cotxe. {place}. | Montserrat: good<br>Roger: good |
+| `person_0` | One runs somebody over | central | Atenció, atropellament amb fugida. {place}. Hi ha una persona ferida. | Montserrat: good<br>Roger: good |
+| `person_1` |  |  | Central a patrulles, han atropellat un vianant. {place}. L'ambulància ja hi va. | Montserrat: good<br>Roger: good |
+| `crash_0` | One crashes, and that brings the first star | central | Central a patrulles, conductor perillós. {place}. | Montserrat: good<br>Roger: good |
+| `crash_1` |  |  | Ens truquen per un cotxe que va donant cops. {place}. | Montserrat: good<br>Roger: good |
+| `thing_0` | One knocks down a lamp or the like, and that brings the first star | central | Central a patrulles, danys a la via pública. {place}. | Montserrat: good<br>Roger: good |
 | `police_0` | An agent is run over or a patrol car is rammed | patrol | Central, han envestit una patrulla! Necessitem ajuda! | [Marc](../public/radio/audio/police_0_marc.mp3): good |
 | `police_1` |  |  | Agent ferit! Envieu una ambulància! | [Gabriel](../public/radio/audio/police_1_gabriel.mp3): good |
 | `police_back_0` | Answer to `police` | central | Rebut, l'ambulància surt ara. Totes les unitats, doneu suport. | [Montserrat](../public/radio/audio/police_back_0_montserrat.mp3): good<br>[Roger](../public/radio/audio/police_back_0_roger.mp3): good |
@@ -27,15 +26,15 @@ Written by `python3 scripts/street/radio.py`; do not edit it by hand. How to hel
 
 | Line | When | Who | Sentence | Voice and state |
 |---|---|---|---|---|
-| `where_0` | He is seen in another street than before; every 20 s at most | central | Última posició, {place}. | Montserrat: recorded, to be listened to<br>Roger: recorded, to be listened to |
-| `where_1` |  |  | El tenim localitzat. {place}. | Montserrat: recorded, to be listened to<br>Roger: recorded, to be listened to |
+| `where_0` | He is seen in another street than before; every 20 s at most | central | Última posició, {place}. | Montserrat: good<br>Roger: good |
+| `where_1` |  |  | El tenim localitzat. {place}. | Montserrat: good<br>Roger: good |
 
 ## Descripción
 
 | Line | When | Who | Sentence | Voice and state |
 |---|---|---|---|---|
-| `car_0` | He is seen in a car they did not know of | central | {car} {colour}. | Montserrat: recorded, to be listened to<br>Roger: recorded, to be listened to |
-| `changed_0` | He is seen in another car than before | central | Atenció, ha canviat de vehicle. {car} {colour}. | Montserrat: recorded, to be listened to<br>Roger: recorded, to be listened to |
+| `car_0` | He is seen in a car they did not know of | central | {car} {colour}. | Montserrat: good<br>Roger: good |
+| `changed_0` | He is seen in another car than before | central | Atenció, ha canviat de vehicle. {car} {colour}. | Montserrat: good<br>Roger: good |
 | `cruiser_0` | He is seen in a police car | central | Atenció, s'ha endut un cotxe patrulla. Repeteixo, va amb un cotxe nostre. | [Montserrat](../public/radio/audio/cruiser_0_montserrat.mp3): good<br>[Roger](../public/radio/audio/cruiser_0_roger.mp3): good |
 | `foot_0` | He is seen on foot after having been in a car | patrol | Ha deixat el cotxe! Va a peu! | [Pol](../public/radio/audio/foot_0_pol.mp3): good |
 | `foot_1` |  |  | Surt corrents! El seguim a peu! | [Marc](../public/radio/audio/foot_1_marc.mp3): good |

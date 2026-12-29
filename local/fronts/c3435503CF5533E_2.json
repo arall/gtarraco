@@ -1,6 +1,6 @@
 {
  "wall": "c3435503CF5533E_2",
- "note": "Red brick, panelled timber entrance and Alimenta field graphic below white shutters and an open roof gallery.",
+ "note": "Red brick, panelled timber entrance and Alimenta field graphic below white shutters and an open roof gallery. Deep roof gallery with inferred glazing at the back.",
  "sections": [
   {
    "x0": 0,
@@ -104,6 +104,34 @@
        ]
       }
      }
+    },
+    {
+     "x0": 0.07,
+     "x1": 5.63,
+     "h0": 7.79,
+     "h1": 10.16,
+     "depth": 3.59,
+     "reveal": {
+      "m": "metal_painted",
+      "t": [
+       232,
+       230,
+       217
+      ]
+     },
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        232,
+        230,
+        217
+       ]
+      },
+      "leaves": 4
+     },
+     "glass": "dark",
+     "sill": null
     }
    ],
    "ground": [
@@ -142,45 +170,6 @@
      "grid": {
       "cols": 1,
       "rows": 1
-     }
-    },
-    {
-     "x0": 0.07,
-     "x1": 5.63,
-     "h0": 7.79,
-     "h1": 10.16,
-     "kind": "porch",
-     "thick": 0.19,
-     "deep": 3.4,
-     "wall": {
-      "m": "metal_painted",
-      "t": [
-       232,
-       230,
-       217
-      ]
-     },
-     "back": {
-      "skin": {
-       "m": "brick_red",
-       "t": [
-        166,
-        111,
-        91
-       ]
-      }
-     },
-     "ceiling": {
-      "style": "flat",
-      "h": 10.16,
-      "skin": {
-       "m": "metal_painted",
-       "t": [
-        232,
-        230,
-        217
-       ]
-      }
      }
     }
    ],
@@ -282,27 +271,27 @@
        "points": [
         [
          0,
-         0.38
+         0.62
         ],
         [
          0.2,
-         0.32
+         0.68
         ],
         [
          0.6,
-         0.4
+         0.6
         ],
         [
          1,
-         0.29
+         0.71
         ],
         [
          1,
-         1
+         0
         ],
         [
          0,
-         1
+         0
         ]
        ]
       },
@@ -315,8 +304,8 @@
        "box": [
         0,
         1,
-        0.5,
-        1
+        0,
+        0.5
        ]
       },
       {
@@ -328,19 +317,19 @@
        "points": [
         [
          0,
-         0.63
+         0.37
         ],
         [
          1,
-         0.53
+         0.47
         ],
         [
          1,
-         1
+         0
         ],
         [
          0,
-         1
+         0
         ]
        ]
       },
@@ -353,8 +342,8 @@
        "box": [
         0,
         1,
-        0.82,
-        1
+        0,
+        0.18
        ]
       },
       {
@@ -367,8 +356,8 @@
        "box": [
         0.1,
         0.9,
-        0.38,
-        0.47
+        0.53,
+        0.62
        ],
        "font": "sans"
       },
@@ -382,8 +371,8 @@
        "box": [
         0.1,
         0.9,
-        0.47,
-        0.5599999999999999
+        0.44,
+        0.53
        ],
        "font": "sans"
       }

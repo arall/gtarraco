@@ -70,8 +70,8 @@ import { lastPlace } from './play/state.js';
 const $ = (s) => document.querySelector(s);
 const quick = location.hash.includes('skip') || new URLSearchParams(location.search).has('at');
 
-const legacyAA = new URLSearchParams(location.search).get('aa') === 'msaa';
-const renderer = new THREE.WebGLRenderer({ canvas: $('#view'), antialias: legacyAA, powerPreference: 'high-performance' });
+const temporal = new URLSearchParams(location.search).get('aa') === 'taa';   // cheaper, but what stands still trembles a little
+const renderer = new THREE.WebGLRenderer({ canvas: $('#view'), antialias: false, powerPreference: 'high-performance' });
 renderer.setPixelRatio(Math.min(devicePixelRatio, phone ? 1.25 : 1.75));
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFShadowMap;
@@ -298,7 +298,7 @@ const clock = { get minute() { return timetable.minute(trains?.time ?? previewTi
 const play = my.play = await setupPlay({ renderer, scene, city, ground, blocks, me, keys, clock, settle, reach, offer, change, zone, traffic, crowd, cars, garage, street: () => $('#street').textContent, map: () => $('#map').click() });
 setupHud(my);
 const { hud, navigation } = my;
-const finisher = my.finisher = new Finisher(renderer, scene, camera, !legacyAA);
+const finisher = my.finisher = new Finisher(renderer, scene, camera, temporal, temporal ? 1.25 : 1.5);
 function resize() {
   renderer.setSize(innerWidth, innerHeight, false);
   finisher.quality = options.picture;
@@ -350,7 +350,7 @@ function frame(dt) {
   paving.userData.update(camera);
   if (placed.update(camera)) shade.soon();
   camera.getWorldDirection(heading);
-  updateAudio.alarm = play.siren;
+  updateAudio.alarm = play.siren; updateAudio.rotor = play.rotor;
   if (!mapOnly) updateAudio(me, fly, heading, ahead(), back(), trains, my.driving, traffic?.all, blocks);
   if (relief && !relief.update(me.x, me.z)) relief.reflect(renderer, scene, me.x, me.y, me.z);
   if (!my.waiting) play.update(dt, fly.on);

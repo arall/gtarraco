@@ -4,7 +4,8 @@
  */
 const ROOM = 0.42, TIGHT = 0.3;            // metres from the middle of a body to a wall that one likes; that one needs
 const CELL = 0.4, SIDE = 40;               // metres of a cell, cells along a piece of the grid. A step aslant (0.57 m) must stay under twice TIGHT, or it slips through a wall
-const LOW = 1.1, CLIMB = 1.5;              // metres: what is lower is jumped over, and no wall; what is climbed when the way round is much longer
+export const CLIMB = 1.5;
+const LOW = 1.1;              // metres: what is lower is jumped over, and no wall; what is climbed when the way round is much longer
 const MOST = 9000, EACH = 1200, KEEPS = 12; // cells looked at for one way, and in one frame; seconds a piece is good for: cars come and go
 const COST = [1, 1.6, null, 14];           // of a cell: free, close to a wall, no room, on something to climb
 const AGAIN = 0.5, STANDS = 3;             // seconds until one looks again; the same where there is no way
@@ -30,9 +31,9 @@ export class Ways {
   tick(dt) { this.time += dt; this.left = EACH; if (this.pieces.size > 200) this.pieces.clear(); }
 
   /** Is there room for a body all the way from p to q? */
-  open(p, q, room = ROOM) {
+  open(p, q, room = ROOM, low = LOW) {
     const dx = q.x - p.x, dz = q.z - p.z, l = Math.hypot(dx, dz); if (l < 1e-3) return true;
-    const y = Math.min(this.ground.at(p.x, p.z), this.ground.at(q.x, q.z)) + LOW, u = -dz / l * room, v = dx / l * room;
+    const y = Math.min(this.ground.at(p.x, p.z), this.ground.at(q.x, q.z)) + low, u = -dz / l * room, v = dx / l * room;
     return [0, 1, -1].every((s) => this.blocks.free(p.x + u * s, p.z + v * s, q.x + u * s, q.z + v * s, y) === 1);
   }
 

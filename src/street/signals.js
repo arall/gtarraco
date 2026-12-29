@@ -77,7 +77,7 @@ export class Signals {
     const hang = !both ? 0 : same ? 0.17 : back ? 0 : 0.24 * Math.sign(side);
     if (cars) { this.head(out, base, turn, both ? -hang : 0.24, post.low, { clock, board: /o/.test(post.k), ahead: back ? 0.14 : 0 }); this.head(out, base, turn, 0, 1.15, { clock, size: 0.42, ahead: 0.1 }); }
     if (foot) this.head(out, base, walk, hang, post.low - (cars ? 0.2 : 0), { clock: cross, walk: true, count: /n/.test(post.k), ahead: lone || (cars && !back) ? 0 : 0.14 });
-    if (/a/.test(post.k)) this.head(out, base, foot && !cars ? walk : turn, cars ? hang : 0, post.low + (foot ? (cars ? 0.35 : 0.56) : 0), { clock, amber: true, ahead: cars ? 0 : 0.14 });   // over the light for people, where there is one
+    if (/a/.test(post.k)) this.head(out, base, post.lamp ?? (foot && !cars ? walk : turn), cars ? hang : 0, post.low + (foot ? (cars ? 0.35 : /n/.test(post.k) ? 0.83 : 0.56) : 0), { clock, amber: true, ahead: cars ? 0 : 0.14 });   // over the light for people, where there is one
     if (bikes) this.head(out, base, walk, foot || cars ? 0.26 : 0, post.low, { clock: cross, walk: true, plain: true, ahead: lone || foot || cars ? 0 : 0.14 });
     for (const a of post.arms || []) {
       const dx = a.p[0] - x, dz = a.p[1] - z, l = Math.hypot(dx, dz), h = a.low + 0.62, at = (f, v) => new THREE.Vector3(dx * f, v, dz * f), bend = Math.min(1.5, l * 0.4) / l;

@@ -10,7 +10,7 @@ const TILE = 120, SEEN = 230, FINE = 28, STEP = 2;
 let thin = false;
 const sides = (n) => (thin ? Math.max(5, Math.round(n * 0.4)) : n);
 /** What scripts/ground/promenade_things.py read off the panoramas of the Rambla Nova. */
-const promenade = await fetch(`${import.meta.env.BASE_URL}city/promenade.json`).then((r) => r.json());
+const [promenade, signs] = await Promise.all(['promenade', 'signs'].map((name) => fetch(`${import.meta.env.BASE_URL}city/${name}.json`).then((r) => r.json())));   // signs: scripts/city/signs_build.py
 const paint = (g, r, gr, b) => {
   g = g.index ? g.toNonIndexed() : g;
   g.deleteAttribute('uv');
@@ -245,7 +245,7 @@ export function makeFurniture(list, ground, blocks) {
     }
   };
   group.userData.seats = seats;
-  group.add(makeStands(promenade.stands, ground, blocks));
+  group.add(makeStands([...promenade.stands, ...signs], ground, blocks));
   const plants = makePlants(promenade.plants, promenade.soil, ground);
   group.add(plants);
   group.userData.update = (camera) => { plants.userData.update(camera); for (const i of all) i.visible = i.boundingSphere.center.distanceTo(camera.position) - i.boundingSphere.radius < SEEN; share(camera.position); };

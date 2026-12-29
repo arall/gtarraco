@@ -82,6 +82,13 @@ for _ in range(2):
 a[np.abs(a - wide_low) > 0.16] = np.nan
 a = fill(a)
 high = ndi.gaussian_filter(ndi.median_filter(a, 9), 2.2)
+# The square of the palms ends in a step of up to half a metre over the walk by the rail: each side is smoothed by itself
+EDGE = [(219.8, 272.25), (234.3, 263.9)]
+e0, e1 = np.array(EDGE); u = (e1 - e0) / np.hypot(*(e1 - e0)); side = (gx - e0[0]) * -u[1] + (gz - e0[1]) * u[0]; far = distance(points(gx, gz), LineString(EDGE)); split = high.copy()
+for part in (side < 0, side >= 0):
+    v = np.where(part & ins & (far > 0.3) & (far < 7) & (np.abs(low_in - high) < 0.45), low_in, np.nan); t = np.clip((4.5 - far) / 2, 0, 1)
+    split = np.where(part & ins, high + (ndi.gaussian_filter(ndi.median_filter(fill(v), 5), 1.2) - high) * t, split)
+high = split
 print('step at the rail', round(float(np.nanmedian((low_in - high)[up & ~near])), 3), 'rest', round(float(np.nanmedian((low_in - high)[ins & ~off & ~up])), 3), 'spread', round(float(np.nanstd((low_in - high)[ins & ~off & ~up & (np.abs(low_in - high) < 0.5)])), 3))
 grd = raster(P[:, 3] == 2, np.minimum, 1e9)
 grd[contains_xy(paved.buffer(0.7), gx, gz) | (distance(points(gx, gz), LineString(RAIL[:14])) < 6.5)] = np.nan   # ledges of the cliff are no ground
@@ -314,10 +321,10 @@ far = unary_union([paved])
 data = {'axis': [150, 290, 250, 250], 'angle': 0, 'ends': [], 'blend': 0, 'outline': [ring(paved)], 'clear': [ring(paved.buffer(-0.02))], 'areas': areas, 'kerbs': [], 'dips': [], 'pits': [], 'cubes': [], 'sunk': 0}
 
 # ---------------------------------------------------------------- palms and other trees
-PALMS = [(214.6, 253.7), (228.3, 243.0), (234.1, 245.8), (240.7, 227.6), (235.2, 226.4), (219.1, 271.0), (227.2, 265.5), (215.6, 265.2), (207.0, 272.3), (223.4, 260.8), (218.3, 256.5), (211.5, 261.8), (222.9, 240.1), (231.2, 234.3), (236.3, 236.0),
-         (241.2, 237.3), (240.3, 248.2)]
+# Crowns in the laser; the orthophoto shows the same ones, leaning about a metre to the south
+PALMS = [(216.8, 254.7), (220.6, 258.2), (224.7, 262.5), (214.3, 263.1), (217.4, 266.6), (229.6, 266.7), (221.0, 272.7), (209.1, 273.0), (225.5, 242.4), (229.9, 244.9), (235.8, 248.1), (231.5, 237.3), (237.2, 238.7), (238.5, 228.0), (243.5, 230.5)]
 tall = raster(np.ones(len(P), bool), np.maximum, -1e9); palms = []
-for x, z in PALMS + [(239.8, 269.6), (235.0, 276.0), (256.2, 182.0)]:
+for x, z in PALMS + [(241.7, 268.6), (235.0, 276.0), (256.2, 182.0)]:
     k = np.hypot(P[:, 0] - x, P[:, 1] - z) < 2.8; y = float(high[int((z - Z0) / S), int((x - X0) / S)]) if paved.contains(Point(x, z)) else float(low[int((z - Z0) / S), int((x - X0) / S)])
     r = np.hypot(P[k, 0] - x, P[k, 1] - z); crown = P[k][(P[k, 2] > y + 2.5)]; c = crown[:, :2].mean(0) if len(crown) > 30 else (x, z)
     h = float(np.percentile(P[k, 2], 99.7)) - y; palms.append([x, z, round(h, 2)])

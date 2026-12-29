@@ -179,8 +179,6 @@ Run `scripts/ground/gasometre_ground.py` after Prim, Soler, Prim Sud and Unió. 
 ## True levels of streets
 The camera less 2.12 m lies 0.22 m under the ground of the LiDAR at 355 places of the old town (10 to 90 %: 0.19 to 0.27), so a street stands at camera less 1.90 m.
 `street_levels.py` sets every corner of the cells that a street touches. Compare with the laser before and after; doors that end up sunk or hanging go into `local/reviews/`.
-At the foot of c3733701CF5533D the nodes are fitted to the LiDAR. Node (278, 6) keeps its old height, since raising it would lift the edge of the circus excavation by up to 2.4 m:
-the last 1.5 m of pavement at the corner by the ruins therefore still lie up to 1.2 m low, and need cells of their own.
 
 ## The data
 `areas`: `k` surface, `h` height over the road, `o` and `a` origin and turn of the pattern, `p` rings. They never overlap (but for 3 mm at the seams).
@@ -229,13 +227,20 @@ Run `destral_ground.py` after Nau and Part Alta. The frame widths, widening and 
 
 Run `mendez_nord_ground.py` after Rambla and Pons. The shaded panel widths and spacing are estimates based on the Armanyà entrance and the orthophoto.
 
-Run `nau_east_ground.py` after Nau for the approach to the Pretori. The grey slab sizes and free edges near the planting are estimates.
+Run `fortuny_gas_ground.py` after Gasòmetre, `reding_fortuny_ground.py` after Fortuny, and `fortuny_mid_ground.py` after both Fortuny and Fortuny Gas. Kerb returns, tile sizes and the parking edge in shade are estimates. `cervantes_unio_ground.py` runs after Unió and `cervantes_soler_ground.py` after it; Fortuny Mid shares its crossing with the latter, in either order.
+
+Run `governador_corsini_ground.py` after Corsini, then `governador_colom_ground.py`. The pedestrian paving follows the existing terrain. Tile sizes, the drain width and the ends of the dark courses near Colom are estimates.
 
 ### Carrer d'Ixart
 
 Run `ixart_ground.py` after `rambla_west_ground.py` and `august_ground.py`.
 The connector uses both pairs of kerb endpoints. Kerb positions behind parked cars,
 the slab repeat and the worn parking dashes are estimates.
+
+At the foot of c3733701CF5533D the nodes are fitted to the LiDAR. Node (278, 6) keeps its old height, since raising it would lift the edge of the circus excavation by up to 2.4 m:
+the last 1.5 m of pavement at the corner by the ruins therefore still lie up to 1.2 m low, and need cells of their own.
+
+Run `nau_east_ground.py` after Nau for the approach to the Pretori. The grey slab sizes and free edges near the planting are estimates.
 
 ## Another street
 1. `Axis(a, b)` in `ground_views.py`, then `mosaic`: where two roadways lie at different heights read each with its `row` of cameras; with a `lift` for pavements, with `slope=True` on a hill (it takes the fall from the camera of the car).

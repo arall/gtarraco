@@ -4,6 +4,8 @@ import { wheel } from './car.js';
 import { phase, walkPhase } from './signals.js';
 
 const MOST = 24, REACH = 190, HIDDEN = 95, PER = 130;   // cars at once, metres they are kept, metres from which one may appear in sight, metres of lane for one of them
+const FURTHER = 400;                                     // metres of road from which those who chase are also looked for beyond the lanes near the player
+const CHASE = 340;                                       // metres that those who chase are kept: where they stop may be far from the player
 const GAP = 2.2, BRAKE = 2.6, PULL = 1.9, SIGHT = 34;    // metres to the one ahead, m/s2, m/s2, metres looked ahead
 const RANK = { service: 0, living_street: 1, residential: 2, unclassified: 2, tertiary: 3, secondary: 4, primary: 5, round: 6 };
 const CELL = 16;
@@ -101,18 +103,18 @@ export class Traffic {
   }
 
   /** A car of one's own choice, somewhere in reach where nobody looks; null when there is no such place now. */
-  summon(own, camera) { if (!this.near.length) return null; let c = this.all.find((o) => !o.lane); if (!c) this.all.push(c = { lane: null }); return this.come(c, camera, false, own) ? c : null; }
+  summon(own, camera) { if (!this.near.length && !own.chase) return null; let c = this.all.find((o) => !o.lane); if (!c) this.all.push(c = { lane: null }); return this.come(c, camera, false, own) ? c : null; }
 
   /** Puts a car on a lane in reach, where nobody sees it appear. */
   come(c, camera, first, own) {
     // who chases comes from where the way is short, not from a street that leads away
-    const from = own?.chase ? this.near.filter((q) => own.chase.far.get(q) < own.within) : this.near, sum = own?.chase ? from.reduce((s, q) => s + q.line.l * (1 + q.rank * 0.35), 0) : this.sum; if (!from.length) return false;
+    const from = own?.chase ? [this.near, this.lanes].map((l) => l.filter((q) => own.chase.far.get(q) < own.within)).find((l, i) => i || (l.length && own.within < FURTHER)) : this.near, sum = own?.chase ? from.reduce((s, q) => s + q.line.l * (1 + q.rank * 0.35), 0) : this.sum; if (!from.length) return false;
     for (let turn = 0; turn < (own ? 40 : 10); turn++) {
       let at = this.dice() * sum, q = from[0]; for (q of from) if ((at -= q.line.l * (1 + q.rank * 0.35)) < 0) break;
       if (q.line.l < 9) continue;
       const s = 4 + this.dice() * (q.line.l - 8), { x, z } = q.line.at(s, {}), d = Math.hypot(x - this.where.x, z - this.where.z);
       const way = camera.getWorldDirection(new THREE.Vector3()), ahead = ((x - camera.position.x) * way.x + (z - camera.position.z) * way.z) / (Math.hypot(x - camera.position.x, z - camera.position.z) || 1);
-      if (d > REACH || d < 14 || (!first && d < HIDDEN && (ahead > 0.2 || d < 40)) || this.all.some((o) => o !== c && o.lane && Math.hypot(o.x - x, o.z - z) < 13)) continue;
+      if (d > (own?.chase ? CHASE - 30 : REACH) || d < 14 || (!first && d < HIDDEN && (ahead > 0.2 || d < 40)) || this.all.some((o) => o !== c && o.lane && Math.hypot(o.x - x, o.z - z) < 13)) continue;
       if (q.cross.some((k) => Math.abs(k.s - s) < 5) || (q.stop && s < q.stop[0] + 4 && s > q.stop[0] - 5 - (q.v * 0.7) ** 2 / (2 * BRAKE))) continue;   // with room to stop at a red light
       Object.assign(c, this.cars.some(this.dice), { chase: null, rush: 0 }, own, { lane: q, turn: null, before: null, s, next: this.choose(q, own), v: q.v * 0.7, eager: own?.eager ?? 0.88 + this.dice() * 0.2, rolled: 0, steer: 0, stuck: 0, waits: 0, yields: new Set(), holds: new Set(), by: null, dare: 0, past: new Set(), y: undefined });
       this.pose(c, 1);
@@ -209,7 +211,7 @@ export class Traffic {
         q.x = p.x; q.z = p.z;
       }
     }
-    if (chase && by && !by.chase) by.rush = 2;   // who hears the siren behind him gets out of the way, also past a red light
+    if (chase) for (let o = by, n = 0; o && o !== c && n < 12; o = o.by, n++) if (!o.chase) o.rush = 2;   // who hears the siren behind him gets out of the way, also past a red light: the whole queue
     const hard = why === 4 || why === 3 ? 7 : 4.5; c.why = why; c.by = by; c.dare -= dt;
     if (c.stuck > 4 && c.by && this.ring(c)) { if (c.dare <= 0) c.past.clear(); c.past.add(c.by); c.dare = 5; }
     c.v = Math.max(0, go > c.v ? Math.min(go, c.v + (chase ? 2 : 1) * PULL * (1 - c.v / 26) * dt) : Math.max(go, c.v - hard * dt));
@@ -248,7 +250,7 @@ export class Traffic {
     for (const c of this.all) {
       if (!c.lane) continue;
       const d = Math.hypot(c.x - player.x, c.z - player.z);
-      if (d > REACH || (c.stuck > 25 && (d > 90 || !this.seen(c, camera)))) this.gone(c); else if (!c.turn) c.lane.busy = true;
+      if (d > (c.chase ? CHASE : REACH) || (c.stuck > 25 && (d > 90 || !this.seen(c, camera)))) this.gone(c); else if (!c.turn) c.lane.busy = true;
     }
     for (let k = this.fresh ? MOST : 1; k > 0 && this.near.length; k--) {
       if (this.all.reduce((n, c) => n + (c.lane && !c.chase ? 1 : 0), 0) >= this.want) break;

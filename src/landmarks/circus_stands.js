@@ -20,7 +20,8 @@ const W = {
 export const RAMP_LEVEL = 55.55, RAMP = [A(7.9, -11.5), A(56, -11.5), A(56, -9), [253.2, -15.6], A(7.9, -6.4)];
 const EDGE = [[202, -37], [226.85, -20.15], [231.5, -17.3], [234.3, -17.6], [238.6, -14.2], [245.6, -9.8], [247.9, -7.4]], ROAD = [[247.9, -7.4], [250.2, -8.5], [252.2, -9.4], [254.4, -10.9], [253.2, -15.6]];
 const KERB = [[236.9, -11.4], [234.6, -8.7], [230.8, -6.1], [226.8, -3.3], [222.8, -0.3], [219.2, 2.8]], LOW = [[246.4, -7.4], [245.7, -6.2], [243.3, -4.5], [239, -2.5], [235, -0.5], [229, 2.4], [222.4, 5.6]], GARDEN = [...KERB, ...[...LOW].reverse(), [240.6, -10.4]];
-export const trinquetWalls = [[EDGE, 1], [ROAD, 1.6], [[[202, -37], [204.4, -40.6]], 3], [[A(7.9, -6.4), [253.2, -15.6]], 56.7], [[A(7.9, -6.4), A(7.9, -11.5)], 58.4], [[A(7.9, -11.5), A(56.6, -11.5)], 58], [[A(0.2, -7), A(7.9, -6.4)], 1.2], [KERB, 0.6], [LOW, 0.8], [[KERB[0], [238.6, -14.2]], 0], [[KERB[0], [240.6, -10.4], [246.4, -7.4]], 0.6], [[LOW[6], KERB[5]], 0.6]];
+const stairHead = A(7.9, -9.9), stairFoot = A(12.4, -9.9);
+export const trinquetWalls = [[EDGE, 1], [ROAD, 1.6], [[[202, -37], [204.4, -40.6]], 3], [[A(7.9, -6.4), [253.2, -15.6]], 56.7], [[RAMP[4], stairHead, stairFoot], 58.4], [[A(7.9, -11.5), A(56.6, -11.5)], 58], [[A(0.2, -7), A(7.9, -6.4)], 1.2], [KERB, 0.6], [LOW, 0.8], [[KERB[0], [238.6, -14.2]], 0], [[KERB[0], [240.6, -10.4], [246.4, -7.4]], 0.6], [[LOW[6], KERB[5]], 0.6]];
 const RED = [[101.4, -122.2], [69, -143.6]], TOP = [B(0, 0), B(29.8, 0)], FOOT = [[98.8, -110.4], [122.6, -93.8]];
 export const sedassosWalls = [[RED, 3], [[RED[0], TOP[0]], 3], [TOP, 1.1], [FOOT, 1], [[FOOT[1], [125.6, -98.4], TOP[1], [130, -102.6]], 3], [[[94.4, -112.4], FOOT[0], [96, -110.4]], 3], [[RED[1], [66, -145.6]], 2]];
 export const standsTrees = [[224.6, -0.6, 9.5, 0], [231.6, -2.6, 7, 0], [236.2, -5.4, 5.4, 0], [229.4, -2.2, 6, 0]];
@@ -143,8 +144,29 @@ export function terrace(k, ground) {
   // the wall to the street above, that runs out where the two meet
   const s0 = [A(56.4, -11.5), A(44, -11.5), A(26, -11.5), A(7.9, -11.5)].reverse(); for (let i = 0; i + 1 < s0.length; i++) { const f = k.front(s0[i], s0[i + 1]), [a, b] = [street(s0[i]), street(s0[i + 1])]; f.quad([0, Y - 0.3, 0], [f.len, Y - 0.3, 0], [f.len, b, 0], [0, a, 0], S.travertine, [0, 0, 1]); f.quad([0, a, 0], [f.len, b, 0], [f.len, b, -0.3], [0, a, -0.3], W.cap, [0, 1, 0]); fence(k, s0[i], s0[i + 1], a, b, { high: 1.12, low: 0.55, rail: 1.06 }); }
   // the square to the west ends in a wall over the stands; narrow steps come down from it
-  const w = [A(0.3, -6.6), A(7.9, -6.4), A(7.9, -11.5)]; for (let i = 0; i < 2; i++) { const f = i ? k.front(w[2], w[1]) : k.front(w[0], w[1]), [a, b] = i ? [w[2], w[1]] : [w[0], w[1]]; f.quad([0, 51.8, 0], [f.len, 51.8, 0], [f.len, street(b), 0], [0, street(a), 0], i ? W.pale : S.brick, [0, 0, 1]); f.box(0, f.len, street(w[1]) - 0.22, street(w[1]) + 0.02, -0.5, 0.12, W.cap); fence(k, a, b, street(a), street(b), { high: 1.12, low: 1.02, rail: 1.06 }); }
-  const st = k.front(A(8, -9.9), A(12.4, -9.9)), top = street(w[2]), m = 10; for (let i = 0; i < m; i++) { const h = Y + (top - Y) * (m - i) / (m + 1); st.box(st.len * i / m, st.len * (i + 1) / m, Y - 0.05, h, -1.6, 0, S.travertine); } k.rail([st.world(0, top, 0.05), st.world(st.len, Y, 0.05)], { wires: 1, s: S.steel, gap: 1.5 });
+  const w = [A(0.3, -6.6), RAMP[4], stairHead]; for (let i = 0; i < 2; i++) { const f = i ? k.front(w[2], w[1]) : k.front(w[0], w[1]), [a, b] = i ? [w[2], w[1]] : [w[0], w[1]]; f.quad([0, 51.8, 0], [f.len, 51.8, 0], [f.len, street(b), 0], [0, street(a), 0], i ? W.pale : S.brick, [0, 0, 1]); f.box(0, f.len, street(w[1]) - 0.22, street(w[1]) + 0.02, -0.5, 0.12, W.cap); fence(k, a, b, street(a), street(b), { high: 1.12, low: 1.02, rail: 1.06 }); }
+  // Keep the estimated ten treads. The first bridges the rounded cut in the paving.
+  const st = k.front(stairHead, stairFoot), top = ground.now(...A(7.9, -10.7)), m = 10;
+  for (let i = 0; i < m; i++) {
+    const h = top + (Y - top) * (i + 0.5) / m;
+    st.box(i ? st.len * i / m : -0.04, st.len * (i + 1) / m, Y - 0.05, h, -1.6, 0, S.travertine);
+  }
+  k.rail([st.world(0, top, 0), st.world(st.len, Y, 0)], { wires: 1, s: S.steel, gap: 1.5 });
+  // Wheels follow the line through the tread centres, meeting the square at its crossfall.
+  if (k.fine) {
+    const at = ground.at.bind(ground);
+    ground.at = (x, z) => {
+      if (!ground.plain && x > 215 && x < 221 && z > -46 && z < -41) {
+        const dx = x - stairHead[0], dz = z - stairHead[1];
+        const u = dx * st.X[0] + dz * st.X[1], v = dx * st.O[0] + dz * st.O[1];
+        if (u >= -1e-6 && u <= st.len && v >= -1.6 && v <= 0) {
+          const lip = ground.now(stairHead[0] + v * st.O[0], stairHead[1] + v * st.O[1]);
+          return Y + (lip - Y) * (1 - u / st.len);
+        }
+      }
+      return at(x, z);
+    };
+  }
   // a sloping board that tells about the circus, and a bench
   const b = k.front(A(5.4, -6.95), A(7, -6.95)), y = ground.at(...A(6, -7)) + 0.1; b.box(0.1, 0.2, y, y + 1.1, -0.1, 0, W.bar); b.box(1.4, 1.5, y, y + 1.1, -0.1, 0, W.bar); b.quad([0, y + 1.05, -0.45], [1.6, y + 1.05, -0.45], [1.6, y + 1.35, 0.25], [0, y + 1.35, 0.25], S.pale, [0, 1, -0.4]); b.quad([0.08, y + 1.33, 0.19], [1.52, y + 1.33, 0.19], [1.52, y + 1.352, 0.24], [0.08, y + 1.352, 0.24], S.brick, [0, 1, -0.4]);
 }

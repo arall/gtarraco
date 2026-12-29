@@ -20,6 +20,7 @@ export const FEEL = {
 };
 
 const SOFT = 3.9;                                                // m/s that a knock against a person counts for the car at most: one dent for all of him, no harm to engine, wheels or driver
+const HUNTER = 7;                                                // m/s of a knock that a police car which hunts one stands without being thrown out: it pushes, that is no fault of who is pushed
 const GIVES = 1.5, DENTS = 2.5, LANDS = 1.2;                     // m/s of a knock: takes a moving car out of its lane, leaves a dent, is heard on the ground
 
 const BEARS = 4, PULLS = 0.05;                                   // m/s of a knock that harms nothing but the skin; radians that a front wheel quite bent steers by itself
@@ -221,7 +222,7 @@ export class Driving {
       if (o.car) {   // it follows its lane, with all its weight, until something knocks it out
         this.at(o.x, o.y, o.z); this.turned(o.yaw);
         if (!m) this.movers.set(o.who, m = this.know({ body: this.free(this.hull(o.car.name, o.car.L, o.car.W, o.car.H), o.car.kg ?? MASS, true), who: o.who, mass: o.car.kg ?? MASS, held: true, needs: GIVES, car: true }));
-        const id = m.body.GetID(); this.bodies.SetPositionAndRotation(id, this.p, this.q, Jolt.EActivation_Activate);
+        m.needs = o.hunts ? HUNTER : GIVES; const id = m.body.GetID(); this.bodies.SetPositionAndRotation(id, this.p, this.q, Jolt.EActivation_Activate);
         this.bodies.SetLinearVelocity(id, this.vec(-Math.sin(o.yaw) * o.v, 0, -Math.cos(o.yaw) * o.v)); this.bodies.SetAngularVelocity(id, this.vec(0, 0, 0));
         m.x = o.x; m.z = o.z; continue;
       }

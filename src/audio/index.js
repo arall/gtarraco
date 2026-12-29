@@ -3,20 +3,21 @@ import { random } from '../city/buildings.js';
 import { createBike } from './bike.js';
 import { blows, createCar } from './car.js';
 import { createCity } from './city.js';
+import { createHorn } from './horn.js';
 import { createTraffic } from './traffic.js';
 import { createSiren } from './siren.js';
 import { createRotor } from './rotor.js';
 import { createRadio } from './radio.js';
 
 export function setupAudio() {
-  if (!window.AudioContext) return Object.assign(() => {}, { knock() {} });
+  if (!window.AudioContext) return Object.assign(() => {}, { horn() {}, knock() {} });
   const levels = [0, 25, 50, 75, 100];
   let volume = 100;
   try {
     const saved = localStorage.getItem('gtarraco.volume');
     if (saved !== null && levels.includes(Number(saved))) volume = Number(saved);
   } catch { /* Storage is optional. */ }
-  let previous = volume || 50, ctx, master, city, bike, car, traffic, siren, rotor, radio, side = null, next = 0;
+  let previous = volume || 50, ctx, master, city, bike, car, traffic, horn, siren, rotor, radio, side = null, next = 0;
   const button = document.createElement('button');
   document.querySelector('#menu').prepend(button);
   const credits = document.createElement('a');
@@ -49,7 +50,7 @@ export function setupAudio() {
         bike = createBike(ctx, master, noise);
         const chance = random(4127), beats = blows(ctx, chance);
         car = createCar(ctx, master, noise, chance, import.meta.env.BASE_URL, beats);
-        traffic = createTraffic(ctx, master, noise, beats);
+        traffic = createTraffic(ctx, master, noise, beats); horn = createHorn(ctx, master);
         siren = createSiren(ctx, master); rotor = createRotor(ctx, master, noise); radio = createRadio(ctx, master, noise, import.meta.env.BASE_URL);
         master.gain.setTargetAtTime(volume / 100, ctx.currentTime, 0.12);
       } catch (error) {
@@ -98,6 +99,8 @@ export function setupAudio() {
     if (driving) car.load();
     const drives = !fly.on && me.mode === 'car' && driving?.body; car.update(drives ? { rpm: driving.rpm, load: driving.load, speed: driving.speed, skid: driving.skid, dead: driving.dead } : null);
   };
+  /** A car of the traffic sounds its horn: `how` as in horn.js. */
+  update.horn = (c, how) => { if (ctx && ctx.state === 'running' && volume && side) horn(c, side, { own: ((c.code?.x ?? 0) * 0.37 + (c.code?.y ?? 0) * 0.61) % 1, ...how }); };
   /** A blow at a place: `kind` of KNOCKS in car.js, `strength` 0 to 1, `wait` in seconds. */
   update.knock = (kind, strength, x, z, wait = 0) => {
     if (!ctx || ctx.state !== 'running' || !volume || !side) return;

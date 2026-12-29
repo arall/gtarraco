@@ -1,0 +1,40 @@
+{
+ "wall":"c3332212CF553X1_3",
+ "note":"No. 13, Nails Factory. Three rounded iron balconies, widest below. v0-v2 lintel corners solve at 6.00, 9.39 and 12.68 m; removed shared 0.34 m plan offset from projections. Recess of shop glazing, cornice projection and spiral graphic estimated.",
+ "sections":[{
+  "x0":0,"x1":5.31,"top":14.55,"skin":{"m":"stucco_smooth","t":[230,228,223]},
+  "base":{"top":2.98,"skin":{"m":"marble","t":[220,211,201]}},
+  "trims":[
+   {"type":"string","x0":0,"x1":5.31,"h0":6.55,"h1":6.69,"hs":[6.55,9.87],"out":0.07,"skin":{"m":"stucco_smooth","t":[219,215,204]}},
+   {"type":"cornice","style":"moulded","x0":0,"x1":5.31,"h0":13.33,"h1":13.78,"out":0.29,"skin":{"m":"stucco_smooth","t":[220,213,201]}},
+   {"type":"string","x0":0,"x1":5.31,"h0":14.47,"h1":14.55,"out":0.04,"skin":{"m":"concrete","t":[220,214,201]}}
+  ],
+  "windows":[
+   {"x0":2.12,"x1":3.49,"h0":3.16,"h1":6,"frame":{"skin":{"m":"metal_painted","t":[77,73,66]},"leaves":2},"blind":{"type":"roller","down":1,"skin":{"m":"slats_roller","t":[208,197,186]}}},
+   {"x0":2.25,"x1":3.39,"h0":6.71,"h1":9.39,"frame":{"skin":{"m":"metal_painted","t":[71,68,64]},"leaves":2},"blind":{"type":"roller","down":0.29,"skin":{"m":"slats_roller","t":[194,188,177]}}},
+   {"x0":2.24,"x1":3.39,"h0":10.01,"h1":12.68,"frame":{"skin":{"m":"metal_painted","t":[226,226,219]},"leaves":2},"blind":{"type":"roller","down":1,"skin":{"m":"slats_roller","t":[238,238,234]}}}
+  ],
+  "balconies":[
+   {"x0":1.49,"x1":4.18,"h":3.16,"out":0.54,"shape":"rounded","slab":{"thick":0.2,"style":"moulded","skin":{"m":"concrete","t":[203,194,179]}},"rail":{"type":"iron","style":"plain","foot":"interlaced","foot_h":0.27,"head":"rings","head_h":0.08,"h":1.01,"skin":{"m":"metal_painted","t":[50,47,45]}}},
+   {"x0":1.8,"x1":3.87,"h":6.71,"hs":[6.71,10.01],"out":0.47,"shape":"rounded","slab":{"thick":0.21,"style":"moulded","skin":{"m":"concrete","t":[214,206,191]}},"rail":{"type":"iron","style":"plain","foot":"scrolls","foot_h":0.24,"head":"rings","head_h":0.08,"h":1,"skin":{"m":"metal_painted","t":[47,46,45]}}}
+  ],
+  "ground":[{"kind":"porch","x0":0.63,"x1":4.45,"h0":0.04,"h1":2.42,"thick":0.19,"deep":0.57,"wall":{"m":"marble","t":[220,211,201]},"back":{"ground":[
+   {"kind":"glazing","x0":0.67,"x1":1.89,"h0":0.04,"h1":2.41,"grid":{"cols":1,"rows":5},"door":{"x0":0.72,"x1":1.84,"h1":1.86},"bar":0.09,"skin":{"m":"metal_brushed","t":[191,195,198]}},
+   {"kind":"glazing","x0":2.02,"x1":4.44,"h0":0.04,"h1":2.41,"grid":{"cols":1,"rows":1},"door":{"x0":3.46,"x1":4.44,"h1":1.99},"skin":{"m":"metal_painted","t":[36,36,40]},"inside":"hairdresser"}
+  ]},"right":{"extras":[{"type":"plaque","x0":0.1,"x1":0.45,"h0":0.95,"h1":1.52,"skin":{"m":"metal_brushed","t":[91,83,80]}}]}}],
+  "extras":[
+   {"type":"house_number","text":"13","x0":4.65,"x1":4.84,"h0":2.23,"h1":2.38},
+   {"type":"sign","text":"","x0":0.32,"x1":4.62,"h0":2.47,"h1":2.95,"out":0.11,"board":[241,240,236]},
+   {"type":"painting","x0":0.34,"x1":3.1,"h0":2.48,"h1":2.94,"out":0.12,"skin":{"m":"plain","t":[188,42,34]},"shapes":[
+    {"t":[242,239,235],"circle":[0.42,0.5,0.41]},{"t":[188,42,34],"circle":[0.42,0.5,0.39]},{"t":[242,239,235],"circle":[0.42,0.5,0.3]},{"t":[188,42,34],"circle":[0.42,0.5,0.27]},{"t":[242,239,235],"circle":[0.42,0.5,0.2]},{"t":[188,42,34],"circle":[0.42,0.5,0.16]},{"t":[242,239,235],"circle":[0.42,0.5,0.1]},{"t":[188,42,34],"circle":[0.42,0.5,0.06]}]},
+   {"type":"sign","text":"NAILS","font":"sans","weight":"light","x0":3.48,"x1":4.36,"h0":2.62,"h1":2.94,"out":0.13,"board":null,"ink":[38,33,38]},
+   {"type":"sign","text":"FACTORY","spacing":0.38,"x0":3.47,"x1":4.37,"h0":2.49,"h1":2.62,"out":0.13,"board":null,"ink":[38,33,38]},
+   {"type":"blade_sign","text":"NAILS","x0":0.29,"x1":0.36,"h0":2.46,"h1":3.14,"out":0.77,"board":[235,233,230],"ink":[175,44,34]},
+   {"type":"cables","x0":0,"x1":5.31,"h0":2.96,"h1":3.09,"out":0.08},
+   {"type":"cable","x0":0,"x1":5.31,"h0":6.27,"h1":6.33},
+   {"type":"ac","style":"plain","x0":4.27,"x1":4.59,"h0":3.23,"h1":3.68,"out":0.15,"skin":{"m":"metal_painted","t":[197,199,191]}},
+   {"type":"downpipe","x0":4.7,"x1":4.79,"h0":3.04,"h1":13.37,"skin":{"m":"metal_painted","t":[221,211,190]}},
+   {"type":"bar","line":[[4.32,13.78,0.07],[4.32,3.76,0.07],[5.13,3.76,0.07],[5.13,3.03,0.07]],"style":"round","w":0.044,"d":0.044,"skin":{"m":"metal_painted","t":[224,214,193]}}
+  ]
+ }]
+}

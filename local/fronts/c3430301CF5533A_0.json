@@ -686,9 +686,11 @@
        65
       ]
      },
-     "style": "flush double door",
+     "style": "flush double door with upright bars in fanlight",
      "leaves": 2,
-     "depth": 0.65
+     "depth": 0.65,
+     "fanlight": 0.4,
+     "inside": "dark"
     }
    ],
    "trims": [
@@ -905,6 +907,36 @@
       ]
      },
      "out": 0.05
+    },
+    {
+     "type": "bar",
+     "line": [
+      [
+       38.76,
+       0.31,
+       -0.601
+      ],
+      [
+       40.02,
+       0.31,
+       -0.601
+      ]
+     ],
+     "xs": [
+      38.76,
+      40.05
+     ],
+     "w": 1.08,
+     "d": 0.012,
+     "style": "square",
+     "skin": {
+      "m": "metal_brushed",
+      "t": [
+       151,
+       155,
+       157
+      ]
+     }
     }
    ],
    "bands": [
@@ -959,8 +991,8 @@
     "m": "stucco_smooth",
     "t": [
      150,
-     168,
-     207
+     160,
+     177
     ]
    },
    "windows": [
@@ -1185,8 +1217,8 @@
     "m": "stucco_smooth",
     "t": [
      150,
-     168,
-     207
+     160,
+     177
     ]
    },
    "windows": [

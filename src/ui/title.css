@@ -8,7 +8,7 @@
 body > #atlas { position: fixed; pointer-events: none; animation: drift 50s ease-in-out infinite alternate; } @keyframes drift { to { transform: scale(1.08); } }
 body > #atlas :is(#layers, #places, #zoom, aside, section, small) { display: none; }
 #credit { z-index: 1; }
-:is(.titled, body:has(#loading:not(.gone))) :is(#touch, #pages, #radar, #way, #side *, #tray *, #corner *, #note) { visibility: hidden; }
+:is(.titled, body:has(#loading:not(.gone))) :is(#touch, #pages, #radar, #way, #side *, #tray *, #corner *, #spoken, #note) { visibility: hidden; }
 @media (prefers-reduced-motion: reduce) { body > #atlas { animation: none; } }
 @media (max-width: 700px), (max-height: 560px) { #title { padding-top: 84px; } #title h1 { margin-bottom: 14px; } .titled #credit { display: none; } body > #atlas small { display: block; left: 24px; } }
 @media (max-height: 560px) { #title { padding-top: 14px; gap: 0; } #title h1 { margin-bottom: 8px; font-size: 44px; } #title button { padding-top: 5px; padding-bottom: 5px; font-size: 21px; } }

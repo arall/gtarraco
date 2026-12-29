@@ -299,7 +299,7 @@ const my = playerState({ scene, camera, renderer, city, ground, blocks, zone, ro
 setupPlacing(my); setupMoving(my); setupCamera(my);
 const { me, keys, look, touch, fly, ahead, back, put, go, offer, change, settle, reach, garage, ride, walk, drive, soar, pose, film } = my;
 const clock = { get minute() { return timetable.minute(trains?.time ?? previewTime); }, set minute(m) { if (trains) trains.time = Math.max(0, Math.min(timetable.day, timetable.second(m))); } };
-const play = my.play = await setupPlay({ renderer, scene, city, ground, blocks, me, keys, clock, settle, reach, offer, change, zone, traffic, crowd, cars, garage, street: () => $('#street').textContent, map: () => $('#map').click() });
+const play = my.play = await setupPlay({ renderer, scene, city, ground, blocks, me, keys, clock, settle, reach, offer, change, zone, traffic, crowd, cars, garage, street: () => $('#street').textContent });
 setupHud(my);
 const { hud, navigation } = my;
 const finisher = my.finisher = new Finisher(renderer, scene, camera, temporal, temporal ? 1.25 : 1.5);
@@ -407,7 +407,7 @@ let last = performance.now();
 renderer.setAnimationLoop((now) => {
   const dt = Math.min(0.05, (now - last) / 1000);
   last = now;
-  if (navigation.open || play.paused || title?.still) return;
+  if (play.paused || title?.still) return;
   if (play.inside) { play.draw(dt); return; }
   debug?.begin(now); frame(dt); debug?.end();
 });

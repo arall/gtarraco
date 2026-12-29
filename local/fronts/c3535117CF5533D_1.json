@@ -667,17 +667,22 @@
      "x1": 2.98,
      "h0": 0.04,
      "h1": 3.12,
-     "skin": {
-      "m": "wood_varnished",
-      "t": [
-       84,
-       54,
-       44
-      ]
+     "kind": "porch",
+     "thick": 0.25,
+     "deep": 0.42,
+     "inner": [1.39, 2.98],
+     "back": {
+      "skin": {"m": "stucco_old", "t": [107, 98, 87]},
+      "ground": [{
+       "x0": 1.39, "x1": 2.98, "h0": 0.04, "h1": 2.2,
+       "skin": {"m": "wood_varnished", "t": [84, 54, 44]},
+       "kind": "door", "style": "old wooden double door plank studs", "depth": 0.03
+      }],
+      "extras": [{
+       "x0": 1.49, "x1": 2.23, "h0": 2.32, "h1": 2.83,
+       "type": "ac", "out": 0.35
+      }]
      },
-     "kind": "door",
-     "style": "old wooden double door plank studs",
-     "depth": 0.7,
      "head": "segment",
      "rise": 0.21
     },
@@ -877,14 +882,6 @@
       ]
      },
      "sleeve": true
-    },
-    {
-     "x0": 1.49,
-     "x1": 2.23,
-     "h0": 2.32,
-     "h1": 2.83,
-     "type": "ac",
-     "out": 0.35
     },
     {
      "x0": 4.1,

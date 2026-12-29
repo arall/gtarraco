@@ -5,12 +5,13 @@ import { Person as Walker } from './folk.js';
 
 const MOST = 40, REACH = 85, NEAR = 16, SHADOWS = 32, PER = 75;   // people at once, metres they are kept, drawn finely, throw shadows; busy metres for one of them
 const SITTING = 14, CHAIRS = 0.22, BENCHES = 0.2;   // people who sit, at most; share of the seats that are taken (guessed)
+const STARTLED = [0.25, 1.05], ALARM = 11;   // seconds until one sees that the player's car comes at him and jumps aside, at so many m/s and more; less when it is slower (guessed)
 const TALK = 0.16, REST = 25;   // how often two who meet stop to talk, seconds until the next time
 
 /** People on the pavements about the player, along public/people/walks.json. Who leaves the reach comes back as somebody else elsewhere. */
 export class Crowd {
   constructor(ground, blocks, wardrobe, { nodes, edges }) {
-    Object.assign(this, { ground, blocks, wardrobe, nodes, group: new THREE.Group(), all: [], near: [], at: { x: 1e9, z: 0 }, want: 0, seed: 43148, on: true, seats: [], sitting: [], traffic: null, marked: new Set() });
+    Object.assign(this, { ground, blocks, wardrobe, nodes, group: new THREE.Group(), all: [], near: [], at: { x: 1e9, z: 0 }, want: 0, seed: 43148, on: true, seats: [], sitting: [], traffic: null, falls: null, marked: new Set() });
     this.ways = nodes.map(() => []);
     /** `high`: on a bridge or below the ground, where the nodes say how high; nothing there is asked of the ground. */
     this.edges = edges.map(([a, b, busy, half]) => { const e = { a, b, busy, half, high: nodes[a].length > 2 && nodes[b].length > 2, l: Math.hypot(nodes[a][0] - nodes[b][0], nodes[a][1] - nodes[b][1]) || 0.01 }; this.ways[a].push(e); this.ways[b].push(e); return e; });
@@ -46,7 +47,7 @@ export class Crowd {
       if (d > REACH || d < 3 || (!first && d < 55 && ahead > 0.35)) continue;
       const look = someone(this.wardrobe, this.dice), one = old || { walker: new Walker(look) };
       if (old) old.walker.dress(look); else { this.group.add(one.walker.group); this.all.push(one); }
-      Object.assign(one, { e, from, to, x, z, side: (this.dice() * 1.4 - 0.4) * e.half, yaw: Math.atan2(p[0] - q[0], p[1] - q[1]), v: look.pace, pace: look.pace, stuck: 0, plan: null, zone: null, mate: null, fallen: 0, rest: this.dice() * REST, held: 0, y: e.high ? p[2] + (q[2] - p[2]) * t : this.ground.top(x, z) });
+      Object.assign(one, { e, from, to, x, z, side: (this.dice() * 1.4 - 0.4) * e.half, yaw: Math.atan2(p[0] - q[0], p[1] - q[1]), v: look.pace, pace: look.pace, stuck: 0, plan: null, zone: null, mate: null, fallen: 0, lies: false, up: null, alarm: 0, nerve: STARTLED[0] + this.dice() * (STARTLED[1] - STARTLED[0]), rest: this.dice() * REST, held: 0, y: e.high ? p[2] + (q[2] - p[2]) * t : this.ground.top(x, z) });
       one.walker.phase = this.dice() * 6; one.walker.group.rotation.x = 0; one.walker.group.visible = true;
       one.pause = 0; one.stroll = 18 + 48 * look.rhythm;
       return true;
@@ -94,17 +95,21 @@ export class Crowd {
     o.rest = p.rest = REST * (0.6 + this.dice()); if (this.dice() > TALK || o.e.zones?.length || p.e.zones?.length) return;
     const time = 8 + this.dice() * 22; Object.assign(o, { mate: p, chat: time, says: true }); Object.assign(p, { mate: o, chat: time, says: false });
   }
+  /** Out of the street: nothing holds him any more. */
+  leave(o) { this.part(o); this.falls?.free(o); o.fallen = 0; o.lies = false; o.up = null; }
   part(o) { if (o.mate) { o.mate.mate = null; o.mate = null; } }
 
   /** Is this one struck by what the player drives? Then he falls; `hit` is told. */
   struck(o, p) {
     if (!p.strikes || Math.abs(p.v) < 4.5 || Math.abs(o.y - p.y) > 1.5) return;
-    const rx = o.x - p.x, rz = o.z - p.z, s = Math.sin(p.yaw), c = Math.cos(p.yaw); if (Math.abs(rx * c - rz * s) > p.wide + 0.15 || Math.abs(rx * s + rz * c) > p.long + 0.3) return;
-    o.fallen = 9 + this.dice() * 5; o.time = 0; o.v = Math.min(7, Math.abs(p.v) * 0.45); o.way = p.yaw + (p.v < 0 ? Math.PI : 0); this.part(o); this.hit?.(o, Math.abs(p.v));
+    const rx = o.x - p.x, rz = o.z - p.z, s = Math.sin(p.yaw), c = Math.cos(p.yaw), ahead = -(rx * s + rz * c) * Math.sign(p.v), soon = this.falls ? 0.25 + Math.abs(p.v) * 0.03 : 0.3;   // the physics need him before the car is in him
+    if (Math.abs(rx * c - rz * s) > p.wide + 0.15 || ahead > p.long + soon || ahead < -p.long - 0.3) return;
+    o.fallen = 9 + this.dice() * 5; o.time = 0; o.v = Math.min(7, Math.abs(p.v) * 0.45); o.way = p.yaw + (p.v < 0 ? Math.PI : 0); this.part(o); const own = o.v; o.v = Math.min(own, 1.5); if (!this.falls?.take(o)) o.v = own; this.hit?.(o, Math.abs(p.v));
   }
 
   /** He is thrown a little, lies, and gets up again. */
   lie(o, dt) {
+    if (o.lies) { this.falls.move(o, dt); return; }
     o.fallen = Math.max(0, o.fallen - dt); o.time += dt; o.v *= Math.exp(-3 * dt); const q = { x: o.x - Math.sin(o.way) * o.v * dt, z: o.z - Math.cos(o.way) * o.v * dt }; this.blocks.push(q, 0.3, this.ground.at(q.x, q.z)); o.x = q.x; o.z = q.z;
     const down = Math.min(1, o.time / 0.45, o.fallen / 1.3), { group } = o.walker; o.y = this.ground.top(o.x, o.z); o.walker.move(0, dt); group.position.set(o.x, o.y + 0.13 * down, o.z); group.rotation.set(down * Math.PI / 2, o.yaw, 0, 'YXZ');
     if (!o.fallen) { group.rotation.x = o.v = 0; }
@@ -119,7 +124,7 @@ export class Crowd {
     for (let k = first ? 3 : 1; k > 0 && this.near.length; k--) {
       // those left behind first: they count as people who are about, and nobody would come here
       const seen = (o) => o.walker.group.visible, gone = this.all.find((o) => seen(o) && Math.hypot(o.x - player.x, o.z - player.z) > REACH) ?? this.all.find((o) => !seen(o)), out = this.all.filter((o) => o.walker.group.visible).length;
-      if (gone && out - (gone.walker.group.visible ? 1 : 0) >= this.want) { gone.walker.group.visible = false; this.part(gone); if (out <= this.want) break; } else if (gone) this.part(gone), this.come(gone, camera, first || !this.full); else if (this.all.length < this.want) this.come(null, camera, first || !this.full); else { this.full = true; break; }
+      if (gone && out - (gone.walker.group.visible ? 1 : 0) >= this.want) { gone.walker.group.visible = false; this.leave(gone); if (out <= this.want) break; } else if (gone) this.leave(gone), this.come(gone, camera, first || !this.full); else if (this.all.length < this.want) this.come(null, camera, first || !this.full); else { this.full = true; break; }
     }
     if (this.jumped) this.jumped--;
     const movers = [player, ...(this.traffic?.movers() || [])];
@@ -143,14 +148,15 @@ export class Crowd {
         if (d < 1.3 && ox * gx + oz * gz > 0) { gx += gz * 0.7 * (1.3 - d); gz -= gx * 0.7 * (1.3 - d); if (d < 0.6) slow = 0.5; }
       }
       // out of the way of the player and of cars, and quickly if they come with speed
-      let hurry = 0; const pushed = [0, 0];
+      let hurry = 0, danger = false; const pushed = [0, 0];
       for (const c of movers) {
         if (c.y === undefined ? o.e.high : Math.abs(c.y - o.y) > 1.8) continue;
         const rx = o.x - c.x, rz = o.z - c.z; if (Math.abs(rx) > 24 || Math.abs(rz) > 24) continue;
         const cs = Math.sin(c.yaw), cc = Math.cos(c.yaw), side = rx * cc - rz * cs, ahead = -(rx * cs + rz * cc), reach = c.long + 0.7 + Math.max(0, c.v) * 1.1, wide = c.wide + 0.5, q = side < 0 ? -1 : 1;
-        if (ahead > -c.long - 0.4 && ahead < reach && Math.abs(side) < wide + 0.3 && !(o.zone && c.yields?.has(o.zone)) && !(wait && Math.abs(side) > c.wide + 0.3)) { gx = q * cc + gx * 0.3; gz = -q * cs + gz * 0.3; hurry = Math.max(hurry, Math.abs(c.v) > 3 ? 2.6 : 1.1); }
+        if (ahead > -c.long - 0.4 && ahead < reach && Math.abs(side) < wide + 0.3 && !(o.zone && c.yields?.has(o.zone)) && !(wait && Math.abs(side) > c.wide + 0.3) && !(c.strikes && Math.abs(c.v) > 4.5 && (danger = true) && o.alarm < o.nerve * Math.min(1, Math.abs(c.v) / ALARM))) { gx = q * cc + gx * 0.3; gz = -q * cs + gz * 0.3; hurry = Math.max(hurry, Math.abs(c.v) > 3 ? 2.6 : 1.1); }
         if (Math.abs(side) < c.wide + 0.25 && Math.abs(ahead) < c.long + 0.25) { const d = q * (c.wide + 0.27 - Math.abs(side)); pushed[0] += d * cc; pushed[1] -= d * cs; }
       }
+      o.alarm = danger ? o.alarm + dt : Math.max(0, o.alarm - dt);
       if (hurry || wait || o.mate || o.zone) o.pause = 0;
       else if ((o.stroll -= dt) <= 0 && o.e.half > 1 && along > 4 && along < l - 5) {
         o.pause = 1.4 + this.dice() * 3; o.stroll = 35 + this.dice() * 55;

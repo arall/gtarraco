@@ -1,0 +1,82 @@
+# Police
+
+What brings the police, who comes, and how one gets rid of them. All rules and numbers are our own and guessed; no code or data of another game was used.
+The numbers here are those of the constants named beside them: who changes one changes both.
+
+| | |
+|---|---|
+| `src/play/police.js` | points and stars, who is seen, cars and agents, the closed street, the arrest |
+| `src/play/forces.js` | the forces (`FORCES`), who comes at how many stars (`COME`), helmets |
+| `src/play/helicopter.js` | the helicopter: its shape, its flight, what it sees |
+| `src/street/traffic.js`, `ways.js`, `afoot.js` | cars that chase along the lanes; agents round walls; agents along the pavements to places far from the road |
+| `src/street/livery.js`, `folk.js`, `public/cars/service.json` | paint of the cars, uniforms, the cars themselves |
+| `src/audio/siren.js`, `rotor.js` | siren and helicopter, both worked out, not recorded |
+
+## What counts
+Every deed gives points (`WRONG`), up to 12 (`MOST`).
+
+| Deed | Points | When |
+|---|---|---|
+| `steal` | 1 | getting into a car not yet taken, with somebody within 15 m |
+| `person` | 1.2 | somebody is run over; needs no witness |
+| `crash` | 0.07 for every m/s | the driven car strikes something at 5 m/s or more, once in 0.7 s at most, with somebody within 35 m |
+| `thing` | 0.4 | a lamp, a signal or the like is knocked down, with somebody within 35 m |
+| `police` | 2 | an agent is run over or one of their cars is pushed out of its lane; needs no witness |
+
+A witness is somebody on foot who is not lying, or a car of the traffic. Who has a star already needs none: everything counts. Nothing counts while flying, inside a building or during an arrest.
+Points below the first star fade, 0.02 a second. With a star they do not: only hiding takes them away.
+
+## Who comes
+
+| Stars | From points (`STARS`) | Cars sent (`COME`) | Besides |
+|---|---|---|---|
+| 1 | 1 | Guàrdia Urbana | |
+| 2 | 2.4 | Mossos, Guàrdia Urbana | |
+| 3 | 4.2 | 2 Mossos, Guàrdia Urbana | closed streets |
+| 4 | 6.5 | ARRO, 2 Mossos | closed streets |
+| 5 | 9.5 | 2 GEI, ARRO, Mossos | closed streets, helicopter |
+
+| Force | Car | In one car | Run | Lights and siren |
+|---|---|---|---|---|
+| `gut` Guàrdia Urbana | Ford Kuga (5 of 7), Toyota Corolla (2 of 7) | 2 | normal | yes |
+| `mossos` Mossos d'Esquadra | SEAT Ateca | 2 | +0.1 m/s | yes |
+| `arro` public order unit of the Mossos | Mercedes-Benz Sprinter | 4, helmet with visor | normal | yes |
+| `gei` special unit of the Mossos | dark unmarked SUV | 3, helmet and covered face | +0.5 m/s | no |
+
+- A normal run is 4.3 m/s and 0.12 more for every star. At most 8 agents are on foot at once (`AGENTS`); cars come 4 s apart or more (`EVERY`).
+- The first time a force comes, and when a street is closed, the screen says so (`force_*` in `src/ui/i18n.js`); for the Guàrdia Urbana it does not.
+- Cars that are there already stay when the stars change; only what is missing is sent.
+- The order is a rule of the game: in truth each force has its own duties. Policia Nacional, Guàrdia Civil and army do not come.
+
+**Closed street** (`BLOCK`): from three stars on, for who is seen and moves faster than 5 m/s in a car or on the bike. One or two Atecas stand across the street 80 to 190 m ahead, where he does not see them appear. Two agents a car get out when he is seen within 45 m.
+It goes when the stars fall below three, when he is more than 260 m away, or after 75 s when he is over 60 m away and does not look. The next one comes 22 s later at the earliest.
+
+**Helicopter**: at five stars. It turns 42 m about the place where one was last seen, 58 m up, and sees 150 m, but not through houses. Below five stars it flies off.
+
+**Siren**: of the nearest car with somebody still in it, heard within 65 m; it yelps instead of wailing within some 28 m.
+
+## Being seen, hiding, being caught
+- Cars, agents and a closed street see 75 m (`SIGHT`) where no wall is between. Nobody sees who is under the ground or flies.
+- They go to where one was last seen, not to where one is, and search about it wider and wider.
+- **A star goes** after 11 s and 2 more for every star unseen: 13 s at one star, 21 s at five (`HIDE`). This counts in full only once they are at that place; before, at a quarter, and not at all while an agent is on his way there. One star goes at a time.
+- **All stars go** with a new colour at a workshop while nobody sees one, with an arrest, in hospital, and when a game is loaded. They are not saved.
+- **Caught**: an agent within 1.5 m (2.7 m of a car) while one is slower than 6 m/s on foot, or 2.5 m/s in a car or on the bike, for about half a second on foot and 1.1 s otherwise (`HOLDS`). It costs 40 € a star (`FINE` in `index.js`), and one comes out of the police station at 8 the next morning.
+
+## What it was read from
+- **Mossos d'Esquadra**: SEAT Ateca of 2020 and Mercedes-Benz Sprinter of 2021 (`service.json`, `livery.js`), uniform of 2023 (`mosso` in `folk.js`). Read, never pasted, from the Generalitat on its [patrol cars](https://mossos.gencat.cat/ca/detalls/Noticia/presentacio_nousvehicles), [vans](https://mossos.gencat.cat/ca/detalls/Noticia/nous_vehicles_ordre_public) and [uniform](https://govern.cat/salapremsa/notes-premsa/479322/els-mossos-d-esquadra-canvien-l-uniforme-despres-de-gairebe-40-anys), and from pictures of Wikimedia Commons (Seat Ateca dels Mossos 03, H135 T3 Helionix OE-XFF, BRIMO-Mossos d'Esquadra). Guessed: measures and weights, the number on the roof of the Ateca, everything about cars and dress of the GEI, and the sound of the helicopter (`src/audio/rotor.js`).
+- **Guàrdia Urbana**: the cars are the Ford Kuga of 2023 and the Toyota Corolla estate of 2025 (`public/cars/service.json`, painted by `src/street/livery.js`), the uniform is that of 2023 (`uniformed` in `src/street/folk.js`), the siren is worked out in `src/audio/siren.js`. Read, never pasted, from:
+  [annex of the contract 2025/249-G626](https://contractaciopublica.cat/portal-api/descarrega-document/301204052/0CB11C88F94FC5DAD8F5589BAA48D2EB), [Zago](https://zago-automotive.com/noticias/nuevos-vehiculos-para-la-unidad-de-transito-y-transportes), the town on its [cars](https://www.tarragona.cat/seguretat/noticies/noticies-2025/la-guardia-urbana-de-tarragona-incorpora-dos-vehicles) and [uniform](https://www.tarragona.cat/seguretat/noticies/noticies-2023/la-guardia-urbana-de-tarragona-llueix-nou-uniforme);
+  tones: [sheet of Federal Signal Vama](https://xigxhxfbbzhbvyeuxwyz.functions.supabase.co/syscom-doc-proxy?idx=2&pid=29380), who [say they equipped the cars of 2023](https://www.fedsigvama.com/es/policia/el-ayuntamiento-de-tarragona-entrega-dos-nuevos-vehiculos-a-la-guardia-urbana). Guessed: measures and weights of the cars, how many agents wear the cap, one of two numbers on the roof (F406 is read, F411 is not). Marks and emblem are drawn in a simpler form.
+
+## Checking
+```sh
+node scripts/checks/forces_check.mjs OUTDIR          # every star, closed street, helicopter
+node scripts/checks/play_systems_check.mjs OUTDIR    # struck, chased, caught, fined, forgotten
+```
+`cars.html?cars=mossos_ateca,arro_sprinter`, `cars.html?cars=none&heli=0` and `people.html?police=gut,mossos,arro,gei` show them alone; `playground/paths.html` how they find their way.
+
+## Open
+- The police do not ram, and nobody shoots. Their station (Carrer de l'Arquebisbe Josep Pont i Gol) lies some 300 m beyond the edge of the map, so one comes out of that of the Policia Nacional.
+- The siren of the Guàrdia Urbana is made from the tones of the maker of their light bars; somebody who knows the real one found it the same by ear (December 2026). When it wails and when it yelps is guessed. There is no recording of it with a free licence.
+- The closed street was tried by placing it, not yet in a chase by car. The sound of the helicopter was not yet judged by ear.
+- A police radio with voices is parked in the branch `fix/police-audio` (issue 3).

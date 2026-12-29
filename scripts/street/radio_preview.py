@@ -1,5 +1,5 @@
 """python3 scripts/street/radio_preview.py — paid ElevenLabs preview, cached locally."""
-import array, re, subprocess, wave
+import array, re, subprocess, sys, wave
 from pathlib import Path
 from voices import converse
 
@@ -8,13 +8,17 @@ texts.update(rambla='Rambla Nova.', plaza='Plaça Imperial Tàrraco.', port='Car
 out = Path('local/radio')
 out.mkdir(exist_ok=True, parents=True)
 voices = {'aitana': {'id': 'AxFLn9byyiDbMn5fmyqu'}, 'juan': {'id': 'EAt3u6VYgPo7ic9mWIyI'}}
+voices.update(carmelo={'id': '5egO01tkUjEzu7xSSE8M'}, hernan={'id': 'sDuUJMeNJR828mXTRrDh'})
+voices.update(marc={'id': 'ydw9D3WdoSqI3pKACdWC'}, roger={'id': 'jJXybUn5IrBneAMGBRxv'},
+              gabriel={'id': 'gVPrsdPwbJWr1d81hITr'}, artur={'id': 'wbmsWCrRorQfV2e8Pva9'},
+              joan={'id': 'W7tMyslkhD9s24SbbJiM'}, pol={'id': 'Nb3HJGCSWNwK3GLE9GZW'})
 places = ['rambla', 'plaza', 'port']
 codes = ['urgent', 'emergency']
 clips = {k: v for k, v in texts.items() if k not in places + codes}
 for place in places:
     for code in codes:
         clips[f'{place}-{code}'] = f'{texts[place][:-1]}, {texts[code].lower()}'
-for name in voices:
+for name in sys.argv[1:] or voices:
     lines = [{'who': name, 'say': '[brisk air traffic control, rapid flat delivery, one breath] ' + text} for text in clips.values()]
     audio, segments = converse(lines, {name: voices[name]}, 7341)
     # Provider timestamps can drift. Prefer a quiet 40 ms window near each boundary.

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Pruebas de tráfico</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="playground.css">
+<canvas id="view"></canvas>
+<p id="wait">Cargando…</p>
+<aside id="panel">
+  <a href="./">← Pruebas</a>
+  <label>Sitio <select id="place"></select></label>
+  <label>Clic en la calle <select id="tool"><option value="car">Dejar un coche</option><option value="siren">Llamar a una patrulla</option><option value="shot">Un disparo: huyen</option></select></label>
+  <div class="row"><button id="patrol">Patrulla con sirena</button><button id="lone">Sin sirena</button></div>
+  <div class="row"><button id="block">Coche en el carril</button><button id="shot">Disparo</button></div>
+  <div class="row"><button id="flee">Persecución</button><button id="calm">Se entrega</button></div>
+  <div class="row"><button id="clean">Quitar lo que he puesto</button></div>
+  <p id="note"><span id="state"></span></p>
+  <label>Carácter <input type="range" id="mood" min="-1" max="1" step="0.1" value="0"> <b id="moodSays"></b></label>
+  <label>Cantidad <input type="range" id="much" min="0.2" max="1.6" step="0.1" value="1"> <b id="muchSays"></b></label>
+  <label><input type="checkbox" id="people"> Peatones</label>
+  <label><input type="checkbox" id="tall"> Casas con su altura</label>
+  <label><input type="checkbox" id="lines" checked> Ver carriles y giros</label>
+  <label><input type="checkbox" id="plans" checked> Ver adónde va cada uno</label>
+  <label><input type="checkbox" id="slow"> Cámara lenta (L)</label>
+  <label><input type="checkbox" id="fast"> Triple velocidad</label>
+  <p class="help" id="who">Clic en un coche: seguirlo y ver qué piensa</p>
+  <p class="help">Color de la línea: verde, circula · rojo, semáforo · amarillo, cede en un cruce · blanco, deja pasar a un peatón · naranja, algo delante · azul, cede a una sirena · lila, huye · celeste, patrulla · rosa, esquiva a quien huye</p>
+  <p class="help">Arrastrar: girar · Botón derecho: mover · Rueda: acercarse · Esc: dejar de seguir · H: esconder el menú</p>
+  <div id="language" hidden></div>
+</aside>
+<script type="module" src="traffic.js"></script>
+</html>

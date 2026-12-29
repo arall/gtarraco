@@ -322,6 +322,7 @@ go(START);
 onOption(() => { document.body.classList.toggle('tools', tools()); if (play.paused) { resize(); finisher.render(); } });
 
 const updateAudio = my.sound = setupAudio();
+if (traffic) traffic.warns = (c, kind, how) => updateAudio.horn(c, how);
 play.volume = updateAudio.volume; play.speaker = updateAudio.radio;
 { const b = document.createElement('button'), label = () => b.setAttribute('aria-label', b.title = words('menu')); b.id = 'pages'; b.textContent = '☰'; b.onclick = () => { b.blur(); play.menu(); }; label(); onLanguage(label); $('#menu').append(b); }
 const heading = new THREE.Vector3();
@@ -405,7 +406,7 @@ if (phone) {
 if (quick) await scansReady(); else calmScans();
 let last = performance.now();
 renderer.setAnimationLoop((now) => {
-  const dt = Math.min(0.05, (now - last) / 1000);
+  const dt = Math.min(0.05, Math.max(0, (now - last) / 1000));   // the first picture may bear a time before `last`
   last = now;
   if (play.paused || title?.still) return;
   if (play.inside) { play.draw(dt); return; }

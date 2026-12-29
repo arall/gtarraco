@@ -16,15 +16,16 @@ import { Helicopter } from './helicopter.js';
 const STARS = [1, 2.4, 4.2, 6.5, 9.5], MOST = 12;                      // points from which there are so many stars
 const WRONG = { steal: 1, person: 1.2, crash: 0.07, thing: 0.4, police: 2 };   // points; for a crash, for every m/s
 const AGENTS = 8, EVERY = 4;                                          // on foot at once, seconds between two cars
-const SIGHT = 75, WITNESS = 35, THEFT = 15, HIDE = 11, NEAR = 24;                  // metres one is seen, metres from which others tell, and tell of a car that is taken, seconds unseen for a star, metres at which the crew gets out
+export const RULES = { SIGHT: 75, HIDE: 11, CLOSE: 12 };                // metres one is seen; seconds unseen for a star; metres at which they know one by his face though the car is another. These, CALL and HOT are changed by playground/wanted.html
+const WITNESS = 35, THEFT = 15, NEAR = 24;                  // metres from which others tell, and tell of a car that is taken, metres at which the crew gets out
 const WAY = 260, ASTRAY = 650;                                         // metres of road from which a car may come at first; to go, after which another one takes over
 const COMES = 100, WALK = 420;                                         // seconds an agent takes at most to where one was seen last; metres he may be away meanwhile
 const STUCK = 6, LEAVES = 140;                                         // seconds a car stands in a queue before its crew goes on on foot, if it is no more metres than this
 const HUNTS = [150, 210], HARD = 2;                                    // metres from which a car drives after one who flees in a car or on the bike without heeding any rule, and until which it goes on; stars from which it rams
 const CALLS = 2.5, FRESH = 6;                                          // seconds between two calls of those who see one flee on wheels; for so long the cars go by the last of them
-const CALL = { notice: [1.5, 3], talk: [4, 7] };                       // seconds until a witness has his telephone out, and until the police know
-const CLOSE = 12, FACE = 6;                                            // metres at which they know one by his face though the car is another; from which a witness sees who sits in a car
-const HOT = { r: [90, 30], lasts: [45, 25], cars: 2, eager: 0.5 };     // the place that stays watched: metres and seconds, more of both for every star; cars that stay, how fast they go
+export const CALL = { notice: [1.5, 3], talk: [4, 7] };                       // seconds until a witness has his telephone out, and until the police know
+const FACE = 6;                                            // metres from which a witness sees who sits in a car
+export const HOT = { r: [90, 30], lasts: [45, 25], cars: 2, eager: 0.5 };     // the place that stays watched: metres and seconds, more of both for every star; cars that stay, how fast they go
 const TALL = 1.6;                                                      // metres up at which one who is not in a car is looked for: over a parked car, which stops looks up to 1.4
 const STAYS = 45;                                                      // metres within which a car that began to stop does stop, though it rolls past
 const HOLDS = 1.1;                                                    // seconds beside one who stands until he is caught
@@ -53,10 +54,10 @@ export class Police {
   matches(d) {
     const k = this.known, { mode } = this.me; if (!k) return true;
     if ((k.look && k.look === this.guise) || (k.person && mode !== 'car')) return true;
-    return (k.person || !k.look) && d < CLOSE;
+    return (k.person || !k.look) && d < RULES.CLOSE;
   }
   /** They have him before their eyes: now they know what he looks like. */
-  learn(d) { const { mode } = this.me; this.known = { look: this.guise ?? this.known?.look ?? null, person: !!this.known?.person || mode !== 'car' || d < CLOSE }; this.eyed = true; }
+  learn(d) { const { mode } = this.me; this.known = { look: this.guise ?? this.known?.look ?? null, person: !!this.known?.person || mode !== 'car' || d < RULES.CLOSE }; this.eyed = true; }
 
   /** The nearest who sees the place, on foot or in a car. */
   witness(at, most, but) {
@@ -126,7 +127,7 @@ export class Police {
     if (a) this.agents.push(Object.assign(a, { force, x, z, y: this.ground.top(x, z), yaw: car.yaw, v: 0, unit, stuck: 0, aside: 0, leap: 0, tries: 0, lost: 0, comes: COMES, route: null, search: null, stage: null, astray: false }));
   }
 
-  sees(o) { const { me } = this, d = Math.hypot(o.x - me.x, o.z - me.z); return d < SIGHT && (d < 5 || this.blocks.free(o.x, o.z, me.x, me.z, me.y + (me.mode === 'car' ? 1.3 : TALL)) > 0.97); }
+  sees(o) { const { me } = this, d = Math.hypot(o.x - me.x, o.z - me.z); return d < RULES.SIGHT && (d < 5 || this.blocks.free(o.x, o.z, me.x, me.z, me.y + (me.mode === 'car' ? 1.3 : TALL)) > 0.97); }
 
   /** The lanes that cars can get to: some of the old town are cut off from all others. */
   net() {
@@ -207,7 +208,7 @@ export class Police {
 
     if ((this.look -= dt) < 0) {
       this.look = 0.25; const was = this.seen, off = (o) => Math.hypot(o.x - me.x, o.z - me.z), by = !(stars || this.hot) || flying || me.low ? [] : this.eyes.filter((o) => this.sees(o)).map(off);
-      if (!by.length && stars && !flying && !me.low && this.air.sees(me)) by.push(SIGHT); const d = Math.min(...by); this.seen = by.length > 0 && (was || this.matches(d));   // whom they have before their eyes they do not lose by his getting into another car
+      if (!by.length && stars && !flying && !me.low && this.air.sees(me)) by.push(RULES.SIGHT); const d = Math.min(...by); this.seen = by.length > 0 && (was || this.matches(d));   // whom they have before their eyes they do not lose by his getting into another car
       if (this.seen) this.learn(d);
       if (this.seen && this.hot) { this.points = Math.max(this.points, STARS[this.hot.stars - 1]); this.chase(); stars = this.peak = this.stars; this.wait = 2; this.changed(); }
       if (this.seen) { this.last = { x: me.x, z: me.z }; this.hidden = 0; } if (was !== this.seen) this.changed();
@@ -217,7 +218,7 @@ export class Police {
     if (stars && !this.seen && !flying && !me.low && !foot && Math.abs(me.v) > 6 && this.matches(WITNESS) && (this.calls = (this.calls ?? 0) - dt) < 0 && [...(this.crowd?.all ?? []).filter((o) => o.walker.group.visible && !o.fallen), ...traffic.all.filter((c) => c.lane && !c.chase)].some((o) => Math.hypot(o.x - me.x, o.z - me.z) < WITNESS)) { this.calls = CALLS; this.heard = 0; this.last = { x: me.x, z: me.z }; this.there = false; this.plan = Math.min(this.plan, 0.2); }
     // They first come to where one was last seen; only then do they search, and does one count as hidden
     if (this.seen) this.there = false; else if (this.last && [...this.units.map((u) => u.car), ...this.agents, ...(this.air.on ? [this.air] : [])].some((o) => Math.hypot(o.x - this.last.x, o.z - this.last.z) < (o === this.air ? 60 : 30))) this.there = true;
-    if (stars && !this.seen && (this.hidden += dt * (this.matches(SIGHT) ? 1 : 2) * (this.there ? 1 : this.agents.some((a) => a.comes > 0) ? 0 : 0.25)) > HIDE + 2 * stars) { this.cool(); if (!this.stars) return; }
+    if (stars && !this.seen && (this.hidden += dt * (this.matches(RULES.SIGHT) ? 1 : 2) * (this.there ? 1 : this.agents.some((a) => a.comes > 0) ? 0 : 0.25)) > RULES.HIDE + 2 * stars) { this.cool(); if (!this.stars) return; }
 
     // Where they go: to where one was seen; if one is not there, about it, wider and wider
     if ((this.plan -= dt) < 0 && this.last) {

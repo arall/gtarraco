@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Pruebas de búsqueda policial</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="playground.css">
+<style>
+  #stars { display: flex; gap: 3px; height: 30px; font-size: 28px; } #stars .sign { fill: none; stroke: #fff8; stroke-width: 1.5; } #stars .lit { fill: #fff; stroke: #fff; } #stars.told .lit { fill: none; stroke-width: 2.6; } #stars.hot .lit { fill: #ff3347; stroke: #ff3347; } #stars.lost .lit { opacity: .55; }
+  .sign { width: 1em; height: 1em; } #says { margin: 6px 0; font-size: 16px; min-height: 2.8em; } #bar { height: 6px; border-radius: 3px; background: #0006; overflow: hidden; } #bar i { display: block; height: 100%; width: 0; background: #ffd24a; }
+  #log { margin: 10px 0 0; padding: 0; list-style: none; font-size: 12px; max-height: 32vh; overflow: hidden; } #log li { padding: 3px 0; border-top: 1px solid #454e56; } #log b { color: #b9c0c6; font-weight: 400; margin-right: 6px; }
+  #rules label { display: block; font-size: 12px; } #rules input { width: 100%; box-sizing: border-box; } #rules b { float: right; } summary { cursor: pointer; margin-top: 10px; }
+</style>
+<canvas id="view"></canvas>
+<p id="wait">Cargando…</p>
+<aside id="panel">
+  <a href="./">← Pruebas</a>
+  <label>Sitio <select id="place"></select></label>
+  <p class="help">Haz algo</p>
+  <div class="row"><button id="steal">Robar un coche</button><button id="strike">Atropellar a uno</button></div>
+  <div class="row"><button id="crash">Chocar</button><button id="officer">Pegar a un agente</button></div>
+  <p class="help">Mientras llaman</p>
+  <div class="row"><button id="bring">Traer un testigo</button><button id="silence">Tumbar al que llama</button></div>
+  <p class="help">Escapar</p>
+  <div class="row"><button id="away">Irme lejos</button><button id="back">Volver al sitio</button></div>
+  <div class="row"><button id="other">Coche nuevo al lado</button><button id="paint">Pintar el mío</button></div>
+  <label>La policía <select id="eyes"><option value="">me ve si puede</option><option value="no">no me ve nunca</option><option value="yes">me ve siempre</option></select></label>
+  <div class="row"><button id="giveup">Que se rindan ya</button><button id="clean">Empezar de cero</button></div>
+  <details id="rules" open><summary>Tiempos y distancias</summary><div id="sliders"></div><div class="row"><button id="reset">Los del juego</button><button id="copy">Copiar</button></div></details>
+  <label><input type="checkbox" id="sight" checked> Ver quién te ve</label>
+  <label><input type="checkbox" id="arrests" checked> Que me detengan</label>
+  <label><input type="checkbox" id="tall"> Casas con su altura</label>
+  <label><input type="checkbox" id="slow"> Cámara lenta (L)</label>
+  <label><input type="checkbox" id="fast"> Triple velocidad</label>
+  <p class="help">WASD: andar o conducir · Mayús: correr · E: subir y bajar del coche · Clic: ponerte ahí · Arrastrar: girar · Rueda: acercarse · H: esconder el menú</p>
+  <p class="help">Líneas: rojo, te ven y te reconocen · blanco, te ven pero no saben que eres tú · gris, te tapa una casa · amarillo, quien llama. Círculos: naranja, desde donde te buscan · rojo, zona vigilada</p>
+  <div id="language" hidden></div>
+</aside>
+<aside id="meters">
+  <div id="stars"></div>
+  <p id="says"></p>
+  <div id="bar"><i></i></div>
+  <dl id="data"></dl>
+  <ul id="log"></ul>
+</aside>
+<script type="module" src="wanted.js"></script>
+</html>

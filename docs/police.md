@@ -29,7 +29,7 @@ A witness is somebody on foot who is not lying, or a car of the traffic, with no
 Knocked down before he is through, he tells nobody, but another who sees the place may begin anew. What adds up to less than a star is not worth a call and fades. When the police see it themselves, or one of them is struck, it counts at once.
 
 **What they know** (`known`): the car or the bike, and the person. A witness always tells the first; the person only when he saw him on foot from within 20 m, in a car from within 6 m, or getting into it. Whoever of the police sees him learns the rest.
-They know him from afar by either. In a car they were not told of they know him from within 12 m (`CLOSE`), and only if the person is known. Whom they have before their eyes they do not lose by his changing cars.
+They know him from afar by either. In a car they were not told of they know him from within 12 m (`RULES.CLOSE`), and only if the person is known. Whom they have before their eyes they do not lose by his changing cars.
 While he does not fit what they know he is forgotten twice as fast, and those he passes do not report him.
 Points below the first star fade, 0.02 a second. With a star they do not: only hiding takes them away.
 
@@ -65,9 +65,9 @@ It goes when the stars fall below three, when he is more than 260 m away, or aft
 **Siren**: of the nearest car with somebody still in it, heard within 65 m; it yelps instead of wailing within some 28 m.
 
 ## Being seen, hiding, being caught
-- Cars, agents and a closed street see 75 m (`SIGHT`) where no wall is between. Nobody sees who is under the ground or flies.
+- Cars, agents and a closed street see 75 m (`RULES.SIGHT`) where no wall is between. Nobody sees who is under the ground or flies.
 - They go to where one was last seen, not to where one is, and search about it wider and wider.
-- **A star goes** after 11 s and 2 more for every star unseen: 13 s at one star, 21 s at five (`HIDE`). This counts in full only once they are at that place; before, at a quarter, and not at all while an agent is on his way there. One star goes at a time.
+- **A star goes** after 11 s and 2 more for every star unseen: 13 s at one star, 21 s at five (`RULES.HIDE`). This counts in full only once they are at that place; before, at a quarter, and not at all while an agent is on his way there. One star goes at a time.
 - **When the last star goes** the place stays watched (`HOT`): 90 m and 30 more for every star there had been, for 45 s and 25 more for every star. One or two cars drive about there without a siren. Seen there by them, and known, one has all the stars again. Outside of it nothing happens.
 - **All is forgotten** with an arrest, in hospital, after sleeping at home and when a game is loaded. A new colour at a workshop while nobody sees one does it only if they do not know the person. Nothing of it is saved.
 
@@ -92,7 +92,7 @@ node scripts/checks/wanted_check.mjs OUTDIR          # the call, what they know,
 node scripts/checks/forces_check.mjs OUTDIR          # every star, closed street, helicopter
 node scripts/checks/play_systems_check.mjs OUTDIR    # struck, chased, caught, fined, forgotten
 ```
-`cars.html?cars=mossos_ateca,arro_sprinter`, `cars.html?cars=none&heli=0` and `people.html?police=gut,mossos,arro,gei` show them alone; `playground/paths.html` how they find their way.
+`cars.html?cars=mossos_ateca,arro_sprinter`, `cars.html?cars=none&heli=0` and `people.html?police=gut,mossos,arro,gei` show them alone; `playground/paths.html` how they find their way. `playground/wanted.html` shows the call, what they know and the watched place from above, with sliders for `CALL`, `RULES` and `HOT`; what is found good there has to be written into `police.js`.
 
 ## Open
 - Clothes cannot be changed yet, so only time, an arrest, the hospital or a night at home make them forget the person. Cameras, alarms and masks do not exist. Times and distances of the call and of the watched place are guessed.

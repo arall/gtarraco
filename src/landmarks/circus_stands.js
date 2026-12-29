@@ -144,7 +144,14 @@ export function terrace(k, ground) {
   // the wall to the street above, that runs out where the two meet
   const s0 = [A(56.4, -11.5), A(44, -11.5), A(26, -11.5), A(7.9, -11.5)].reverse(); for (let i = 0; i + 1 < s0.length; i++) { const f = k.front(s0[i], s0[i + 1]), [a, b] = [street(s0[i]), street(s0[i + 1])]; f.quad([0, Y - 0.3, 0], [f.len, Y - 0.3, 0], [f.len, b, 0], [0, a, 0], S.travertine, [0, 0, 1]); f.quad([0, a, 0], [f.len, b, 0], [f.len, b, -0.3], [0, a, -0.3], W.cap, [0, 1, 0]); fence(k, s0[i], s0[i + 1], a, b, { high: 1.12, low: 0.55, rail: 1.06 }); }
   // the square to the west ends in a wall over the stands; narrow steps come down from it
-  const w = [A(0.3, -6.6), RAMP[4], stairHead]; for (let i = 0; i < 2; i++) { const f = i ? k.front(w[2], w[1]) : k.front(w[0], w[1]), [a, b] = i ? [w[2], w[1]] : [w[0], w[1]]; f.quad([0, 51.8, 0], [f.len, 51.8, 0], [f.len, street(b), 0], [0, street(a), 0], i ? W.pale : S.brick, [0, 0, 1]); f.box(0, f.len, street(w[1]) - 0.22, street(w[1]) + 0.02, -0.5, 0.12, W.cap); fence(k, a, b, street(a), street(b), { high: 1.12, low: 1.02, rail: 1.06 }); }
+  // Sample inside the corrected square: the rim itself can fall on the pit triangle.
+  const square = ground.at(...A(6, -7.5)), coping = square + 0.06;
+  for (const [a, b, material] of [[A(0.3, -6.6), RAMP[4], S.brick], [RAMP[4], stairHead, W.pale]]) {
+    const f = k.front(a, b);
+    f.quad([0, 51.8, 0], [f.len, 51.8, 0], [f.len, coping - 0.1, 0], [0, coping - 0.1, 0], material, [0, 0, 1]);
+    f.box(0, f.len, coping - 0.2, coping, -0.5, 0.04, W.cap);
+    fence(k, a, b, coping, coping, { high: 1.12, low: 1.02, rail: 1.06 });
+  }
   // Keep the estimated ten treads. The first bridges the rounded cut in the paving.
   const st = k.front(stairHead, stairFoot), top = ground.now(...A(7.9, -10.7)), m = 10;
   for (let i = 0; i < m; i++) {
@@ -168,7 +175,12 @@ export function terrace(k, ground) {
     };
   }
   // a sloping board that tells about the circus, and a bench
-  const b = k.front(A(5.4, -6.95), A(7, -6.95)), y = ground.at(...A(6, -7)) + 0.1; b.box(0.1, 0.2, y, y + 1.1, -0.1, 0, W.bar); b.box(1.4, 1.5, y, y + 1.1, -0.1, 0, W.bar); b.quad([0, y + 1.05, -0.45], [1.6, y + 1.05, -0.45], [1.6, y + 1.35, 0.25], [0, y + 1.35, 0.25], S.pale, [0, 1, -0.4]); b.quad([0.08, y + 1.33, 0.19], [1.52, y + 1.33, 0.19], [1.52, y + 1.352, 0.24], [0.08, y + 1.352, 0.24], S.brick, [0, 1, -0.4]);
+  const b = k.front(A(5.4, -6.95), A(7, -6.95)), y = square + 0.1;
+  for (const x of [0.1, 1.4]) b.box(x, x + 0.1, square - 0.1, y + 1.2, -0.1, 0, W.bar);
+  const panel = [[0, y + 1.05, -0.45], [1.6, y + 1.05, -0.45], [1.6, y + 1.35, 0.25], [0, y + 1.35, 0.25]];
+  b.quad(...panel, S.pale, [0, 1, -0.4]);
+  b.quad(...panel.map(([x, h, o]) => [x, h - 0.025, o]), W.bar, [0, -1, 0.4]);
+  b.quad([0.08, y + 1.33, 0.19], [1.52, y + 1.33, 0.19], [1.52, y + 1.352, 0.24], [0.08, y + 1.352, 0.24], S.brick, [0, 1, -0.4]);
 }
 
 /** The bed between the two streets: a kerb with a wooden rail below, a low wall of rough blocks above, steps between them and the fence. */

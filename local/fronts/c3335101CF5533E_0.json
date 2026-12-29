@@ -1,0 +1,85 @@
+{
+  "wall": "c3335101CF5533E_0",
+  "note": "Sloping rear enclosure; left end and upper yard concealed by the neighbouring brick building and tree.",
+  "sections": [
+    {
+      "x0": 0,
+      "x1": 6.25,
+      "top": 6.05,
+      "skin": {
+        "m": "stucco_smooth",
+        "t": [
+          225,
+          210,
+          197
+        ]
+      },
+      "trims": [
+        {
+          "type": "gable",
+          "style": "straight",
+          "points": [
+            [
+              0,
+              8.65
+            ],
+            [
+              6.25,
+              6.06
+            ]
+          ],
+          "skin": {
+            "m": "stucco_smooth",
+            "t": [
+              225,
+              210,
+              197
+            ]
+          },
+          "coping": {
+            "h": 0.09,
+            "out": 0.04,
+            "skin": {
+              "m": "granite_polished",
+              "t": [
+                90,
+                74,
+                68
+              ]
+            }
+          }
+        }
+      ],
+      "windows": [],
+      "ground": [],
+      "extras": [
+        {
+          "x0": 4.76,
+          "x1": 5.55,
+          "h0": 0.19,
+          "h1": 0.52,
+          "type": "vent"
+        },
+        {
+          "x0": 0,
+          "x1": 6.25,
+          "h0": 2.32,
+          "h1": 2.49,
+          "type": "cables"
+        },
+        {
+          "x0": 3.02,
+          "x1": 4.12,
+          "h0": 0.61,
+          "h1": 1.19,
+          "type": "graffiti",
+          "ink": [
+            114,
+            122,
+            144
+          ]
+        }
+      ]
+    }
+  ]
+}

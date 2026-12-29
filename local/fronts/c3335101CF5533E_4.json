@@ -1,0 +1,180 @@
+{
+  "wall": "c3335101CF5533E_4",
+  "note": "Blank chamfer above the red bakery fascia and a narrow shuttered light.",
+  "sections": [
+    {
+      "x0": 0,
+      "x1": 3.15,
+      "top": 15.74,
+      "skin": {
+        "m": "stucco_smooth",
+        "t": [
+          225,
+          210,
+          197
+        ]
+      },
+      "trims": [
+        {
+          "x0": 0,
+          "x1": 3.15,
+          "h0": 14.8,
+          "h1": 15.13,
+          "type": "cornice",
+          "style": "moulded",
+          "out": 0.18,
+          "skin": {
+            "m": "stucco_smooth",
+            "t": [
+              231,
+              207,
+              157
+            ]
+          }
+        },
+        {
+          "x0": 0,
+          "x1": 3.15,
+          "h0": 15.67,
+          "h1": 15.74,
+          "type": "string",
+          "out": 0.06,
+          "skin": {
+            "m": "stucco_smooth",
+            "t": [
+              231,
+              207,
+              157
+            ]
+          }
+        },
+        {
+          "x0": 0,
+          "x1": 3.15,
+          "h0": 2.97,
+          "h1": 3.06,
+          "type": "string",
+          "skin": {
+            "m": "metal_painted",
+            "t": [
+              47,
+              46,
+              45
+            ]
+          },
+          "out": 0.19
+        }
+      ],
+      "windows": [
+        {
+          "x0": 1.05,
+          "x1": 1.9,
+          "h0": 1.06,
+          "h1": 2.23,
+          "frame": {
+            "skin": {
+              "m": "metal_painted",
+              "t": [
+                47,
+                46,
+                45
+              ]
+            },
+            "leaves": 1
+          },
+          "blind": {
+            "type": "roller",
+            "down": 1,
+            "skin": {
+              "m": "metal_painted",
+              "t": [
+                228,
+                221,
+                206
+              ]
+            }
+          }
+        }
+      ],
+      "ground": [],
+      "extras": [
+        {
+          "x0": 0,
+          "x1": 3.15,
+          "h0": 2.26,
+          "h1": 2.94,
+          "type": "sign",
+          "text": "",
+          "board": [
+            143,
+            53,
+            39
+          ],
+          "out": 0.09
+        },
+        {
+          "x0": 0.525,
+          "x1": 2.625,
+          "h0": 2.37,
+          "h1": 2.84,
+          "type": "sign",
+          "text": "Fleca 2000",
+          "font": "script",
+          "board": null,
+          "ink": [
+            241,
+            190,
+            147
+          ],
+          "out": 0.11
+        },
+        {
+          "x0": 0,
+          "x1": 3.15,
+          "h0": 3.47,
+          "h1": 3.64,
+          "type": "cables"
+        },
+        {
+          "x0": 0,
+          "x1": 3.15,
+          "h0": 8.28,
+          "h1": 8.49,
+          "type": "cable"
+        },
+        {
+          "x0": 0.61,
+          "x1": 0.84,
+          "h0": 1.79,
+          "h1": 2.14,
+          "type": "alarm"
+        },
+        {
+          "x0": 0,
+          "x1": 3.15,
+          "h0": 5.38,
+          "h1": 5.51,
+          "type": "cables"
+        },
+        {
+          "x0": 3,
+          "x1": 3.13,
+          "h0": 3.6,
+          "h1": 5.75,
+          "type": "cables"
+        }
+      ],
+      "base": {
+        "top": 3.26,
+        "skin": {
+          "m": "granite_polished",
+          "t": [
+            90,
+            74,
+            68
+          ]
+        }
+      }
+    }
+  ]
+}

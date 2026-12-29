@@ -25,7 +25,7 @@ The aim: a game in the real town. What moves in it follows figures of Tarragona 
 | `public/people/pieces.bin` | bodies, heads, garments, bags; baked by `scripts/street/people.mjs` |
 | `public/people/walks.json` | where people walk; made by `scripts/street/walks.py` from OpenStreetMap |
 
-**A new car:** an entry in the catalogue with its `size` [length, width, height, wheelbase], then
+**A new car:** an entry in the catalogue with its `size` [length, width, height, wheelbase] and its `horn`, one of `HORNS` in `src/audio/horn.js` (nine kinds, guessed by make and size; `playground/sounds.html` lets one hear them), then
 `python3 scripts/street/fleet.py <zip of the DGT>`; the script also lists the models most wanted next. Look at it with
 `cars.html?cars=<name>` or `node scripts/checks/car_shot.mjs out.png "cars=<name>&yaw=35"`.
 

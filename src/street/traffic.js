@@ -168,7 +168,7 @@ export class Traffic {
   /** Where to after a lane. Who chases (`chase`: { far, goal, halt, wants }, src/play/police.js) takes the shortest way. */
   choose(q, c) {
     const list = q.turns; if (!list.length) return null; if (c?.chase) { const far = (t) => c.chase.far.get(t.to) ?? 1e6; return list.reduce((a, b) => (far(b) < far(a) ? b : a)); }
-    if (c?.fear > 0) { const p = {}, away = (t) => { t.to.line.at(t.to.line.l, p); return Math.hypot(p.x - c.from.x, p.z - c.from.z); }; return list.reduce((a, b) => (away(b) > away(a) ? b : a)); }
+    if (c?.fear > 0 && c.from) { const p = {}, away = (t) => { t.to.line.at(t.to.line.l, p); return Math.hypot(p.x - c.from.x, p.z - c.from.z); }; return list.reduce((a, b) => (away(b) > away(a) ? b : a)); }
     let at = this.dice() * list.reduce((s, t) => s + (1 + t.to.rank) * (Math.abs(t.turn) < 0.5 ? 2 : 1), 0); for (const t of list) if ((at -= (1 + t.to.rank) * (Math.abs(t.turn) < 0.5 ? 2 : 1)) < 0) return t; return list.at(-1);
   }
 
@@ -317,7 +317,7 @@ export class Traffic {
 
   /** `others`: { x, z, yaw, v, long, wide }: the player, and what he left in the road; `people`: those of the crowd. */
   drive(c, dt, others, people) {
-    const now = c.turn || c.lane, k = this.kinds[c.name].k, half = k.L / 2, { chase } = c, afraid = c.fear > 0, hot = afraid ? 1 : c.temper, bold = chase ? 1.75 : afraid ? 1.4 : 1, keep = GAP * (chase ? 0.6 : 1.35 - 0.7 * hot); c.rush -= dt; c.fear -= dt; if (afraid) c.rush = Math.max(c.rush, 0.5);
+    const now = c.turn || c.lane, k = this.kinds[c.name].k, half = k.L / 2, { chase } = c, afraid = c.fear > 0, hot = afraid ? 1 : c.temper, bold = chase ? 1.75 : afraid ? 1.4 : 1, keep = GAP * (chase ? 0.6 : 1.35 - 0.7 * hot); c.rush -= dt; c.fear = Math.max(0, c.fear - dt); if (afraid) c.rush = Math.max(c.rush, 0.5);
     let go = (c.turn ? c.turn.v * bold : chase ? Math.min(25, Math.max(15, c.lane.v * 2)) : c.lane.v * (afraid ? 1.6 : c.gives?.on ? 1.35 : 1)) * c.eager, why = 0, by = null;
     const limit = (v, w) => { if (v < go) { go = v; why = w; } };
     this.plan(c);

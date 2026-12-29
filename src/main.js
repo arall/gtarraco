@@ -405,7 +405,7 @@ if (phone) {
 if (quick) await scansReady(); else calmScans();
 let last = performance.now();
 renderer.setAnimationLoop((now) => {
-  const dt = Math.min(0.05, (now - last) / 1000);
+  const dt = Math.min(0.05, Math.max(0, (now - last) / 1000));   // the first picture may bear a time before `last`
   last = now;
   if (play.paused || title?.still) return;
   if (play.inside) { play.draw(dt); return; }

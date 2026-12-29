@@ -97,6 +97,8 @@ Read off the panoramas; round place and islands also from the orthophoto. Guesse
 Not built: the fountain in the round place (a plain floor stands for it); the ramps and stairs of the car park are walls round a floor at street level.
 
 ## The upper town
+Run `scripts/ground/ripoll_sud_ground.py` after `riudecols_ground.py`. The southern approaches to Plaça d'en Ripoll retain the existing grade. The eastern approach shares 4.90 m with Riudecols, whose western fade remains in place. Flag sizes, shaded courses, the lid position and the edges at the central widening are estimates. The widening and raised masonry are outside the survey.
+
 | street | what |
 |---|---|
 | Major, from its foot | blue sawn setts of 12.5 cm in frames 3.85 m long; pale stone 40 cm wide down the middle and across; ochre slabs 43 cm wide along the houses; a drain across at s 50.6 |

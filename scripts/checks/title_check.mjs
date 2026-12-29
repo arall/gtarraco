@@ -24,7 +24,7 @@ try {
   await click('Juga'); s = await now(); check('the flight begins', !s.title && s.height > 20); await down(); s = await now(); await shot('4_street'); check('down in the street', s.height < 5 && s.began, s.height);
 
   await press('Escape'); await shot('5_pause'); check('Escape opens the menu', (await now()).paused); await press('Escape'); check('Escape shuts it', !(await now()).paused);
-  await press('Escape'); await page.click('#pause nav button:nth-child(5)'); await press('Escape'); check('Escape shuts it after a click too', !(await now()).paused);
+  await press('Escape'); await page.click('#pause [data-tab=options]'); await press('Escape'); check('Escape shuts it after a click too', !(await now()).paused);
   await page.evaluate(() => { game.play.state.cash = 77; game.go(0); }); await wait(1); await press('Escape'); await click('Menú principal', '#pause'); s = await now(); await shot('6_title_again');
   check('back to the main menu', s.title && !s.paused && s.lines[0].startsWith('Continua') && s.focus.startsWith('Continua'), s.focus); await wait(1); check('the town stands still', (await now()).time === s.time);
   await press('Enter'); s = await now(); check('goes on at once', !s.title && s.height < 5 && s.cash === 77); await wait(1);

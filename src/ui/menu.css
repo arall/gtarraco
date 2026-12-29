@@ -1,0 +1,27 @@
+/* The menu and the counters of shops: one window over the whole picture, with the town as a map behind it. */
+#pause { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; overflow: hidden; background: none; color: #fff; font: 600 19px/1.25 var(--narrow); font-variant-numeric: tabular-nums; --left: max(28px, env(safe-area-inset-left)); --right: max(28px, env(safe-area-inset-right)); }
+#pause:focus { outline: 0; } #pause::backdrop { background: none; } #pause :focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+#pause .veil { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(#0d1014e8, #0d101400 110px), linear-gradient(90deg, #0d1014d9, #0d101459 45%, #0d101400 75%); }
+#pause.map .veil { background: linear-gradient(#0d1014e8, #0d101400 110px); } #pause:not(.charted) .veil { background-color: #0d101473; }
+body:has(#pause[open]) :is(#side, #tray, #corner, #radar, #way, #touch, #menu, #note, #title) { opacity: 0 !important; }
+#pause button, #pause select { border: 0; border-radius: 6px; padding: 8px 15px; background: #ffffff24; color: #fff; font: inherit; cursor: pointer; } #pause select option { background: #14181d; }
+#pause button:hover:not(:disabled), #pause select:hover { background: #fff; color: #14181d; } #pause button:disabled { opacity: .35; cursor: default; }
+#pause header { position: absolute; left: var(--left); right: var(--right); top: 0; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 18px; height: 72px; pointer-events: none; } #pause header > * { pointer-events: auto; }
+#pause time { font-size: 20px; opacity: .85; } #pause h2 { margin: 0; font: 700 30px/1.1 var(--narrow); } #pause .purse { display: flex; justify-content: flex-end; align-items: center; gap: 16px; font-size: 21px; } #pause .purse span { display: flex; align-items: center; gap: 6px; } #pause .purse span:first-child { color: #7fe08a; } #pause .close { padding: 3px 13px; font-size: 24px; }
+#tabs { display: flex; align-self: stretch; } #tabs[hidden] { display: none; } #pause #tabs button { padding: 0 14px; border-radius: 0; background: none; color: #ffffffa8; font: 700 22px var(--narrow); white-space: nowrap; } #pause #tabs button:hover { color: #fff; } #pause #tabs button[aria-pressed=true] { color: #fff; box-shadow: inset 0 -4px var(--pink); }
+#pause .page { position: absolute; left: var(--left); top: 92px; width: 480px; max-height: calc(100% - 170px); display: grid; align-content: start; gap: 8px; overflow: auto; touch-action: pan-y; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #fff6 #0000; } #pause .page:empty { display: none; }
+#pause .page > :is(p, div, label, .card) { margin: 0; padding: 12px 16px; border-radius: 9px; background: #101419e6; } #pause .page > button { justify-self: start; } #pause p { font-size: 17px; color: #ffffffc4; }
+#pause .row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 13px; } #pause .row > :is(div, strong) { flex: 1; min-width: 150px; } #pause .row strong { font-size: 21px; font-weight: 700; } #pause .row small { display: block; font-size: 16px; color: #ffffffb0; } #pause .row > .sign { width: 26px; height: 26px; } #pause .row .price { color: #7fe08a; font-size: 21px; }
+#pause .row.on { box-shadow: inset 5px 0 var(--pink); } #pause .row.on strong { color: #ffd34d; }
+#pause .bars { display: grid; grid-template-columns: 1fr 1fr; gap: 9px 20px; font-size: 16px; } #pause .gauge { margin-top: 4px; } #pause .gauge i { background: var(--tone, #fff); }
+#pause .paint { width: 36px; height: 36px; padding: 0; border: 2px solid #ffffffb0; } #pause a { color: var(--pink); } #pause .sources { line-height: 1.9; }
+#pause .keys { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 20px; font-size: 17px; } #pause .keys h3 { margin: 0 0 5px; color: #ffd34d; font-size: 19px; } #pause .keys div { padding: 3px 0; }
+#pause input { accent-color: var(--pink); } #pause input[type=range] { width: 170px; } #pause input[type=checkbox] { width: 22px; height: 22px; }
+#pause footer { position: absolute; right: var(--right); bottom: max(20px, env(safe-area-inset-bottom)); display: flex; gap: 8px; } #pause footer button { background: #101419d9; } #pause footer kbd { margin-right: 7px; } .touch #pause footer kbd { display: none; }
+#pause .news { position: absolute; left: 50%; bottom: 84px; transform: translateX(-50%); margin: 0; padding: 10px 18px; border-radius: 9px; background: #fff; color: #14181d; font-size: 20px; white-space: pre-line; text-align: center; } #pause .news:empty { display: none; }
+@media (max-width: 1080px) {
+  #pause { --left: max(12px, env(safe-area-inset-left)); --right: max(12px, env(safe-area-inset-right)); } #pause header { grid-template-columns: 1fr auto; gap: 0 12px; height: auto; padding-top: 10px; } #pause .purse { font-size: 18px; gap: 12px; }
+  #tabs { grid-row: 2; grid-column: 1 / -1; height: 46px; overflow-x: auto; touch-action: pan-x; scrollbar-width: none; } #pause #tabs button { padding: 0 11px; font-size: 20px; } #pause header h2 { grid-row: 2; grid-column: 1 / -1; padding: 6px 0; } #pause .page { top: 106px; width: min(480px, 100% - 24px); max-height: calc(100% - 176px); }
+}
+@media (max-height: 560px) { #pause .page { max-height: calc(100% - 118px); } #pause footer { bottom: 10px; } }
+@media (max-width: 480px) { #pause .keys { grid-template-columns: 1fr; } #pause input[type=range] { width: 120px; } }

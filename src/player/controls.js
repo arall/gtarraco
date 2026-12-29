@@ -12,8 +12,6 @@ export function setupControls(my) {
 
   const view = $('#view');
   addEventListener('keydown', (e) => {
-    // A window that is open but has lost the focus: the keys are still its own, and Escape shuts it
-    if (document.querySelector('dialog[open]')) { if (e.code === 'KeyM' && !e.repeat) $('#atlas').close(); return; }
     // Control goes down while flying, so what it does in the browser together with the keys that steer is held back
     if (fly.on && e.ctrlKey && !e.metaKey && !e.altKey && /^(Control|Arrow|Key[WASD]$)/.test(e.code)) { e.preventDefault(); keys.add(e.code); return; }
     if (e.metaKey || e.ctrlKey || e.altKey) return;

@@ -26,7 +26,7 @@ default), Spanish and English: add every text to `src/ui/i18n.js`, or `src/ui/jo
 | | |
 |---|---|
 | `src/main.js` | puts the scene together, in an order that matters, and draws each frame |
-| `src/player/` | the player: `state.js` (what its modules share, `my`), `placing.js` (on and off things, flying, jumps), `moving.js`, `camera.js`, `controls.js` (keys, mouse), `touch.js` (fingers), `places.js`; the screen is `src/ui/hud.js`, the main menu `src/ui/title.js`, what each key does `src/ui/keys.js`; how it looks `src/ui/screen.css`, what comes and goes `brief.js`, the small map `radar.js`, the way to a place `route.js`, signs `icons.js` |
+| `src/player/` | the player: `state.js` (what its modules share, `my`), `placing.js` (on and off things, flying, jumps), `moving.js`, `camera.js`, `controls.js` (keys, mouse), `touch.js` (fingers), `places.js`; the screen is `src/ui/hud.js`, the main menu `src/ui/title.js`, what each key does `src/ui/keys.js`; how it looks `src/ui/screen.css`, what comes and goes `brief.js`, the menu `menu.css` with the town as a map behind it `atlas.js`, the small map `radar.js`, the way to a place `route.js`, signs `icons.js` |
 | `src/city/`, `src/engine/`, `src/ui/` | the town by rule and its ground; speed, picture and tools; words, map, loading and notes |
 | `src/yards/` | fences, gates and walls of single yards, one a file |
 | `src/landmarks/index.js`, `src/landmarks/placed.js` | the lists of the landmarks: those that need nothing but the plan and the ground; those with plans, materials or terrain of their own |

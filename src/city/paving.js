@@ -203,7 +203,9 @@ function* layAreas(mould, { data, ground, level, follow }, list, far) {
     const uneven = (q) => { const g = q.map((v) => ground.at(...v)), n = q.length, c = [0, 1].map((i) => q.reduce((s, v) => s + v[i], 0) / n); return Math.abs(ground.at(...c) - g.reduce((s, v) => s + v, 0) / n) > 0.12 || q.some((v, i) => { const w = q[(i + 1) % n]; return [0.25, 0.5, 0.75].some((f) => Math.abs(ground.at(v[0] + (w[0] - v[0]) * f, v[1] + (w[1] - v[1]) * f) - g[i] - (g[(i + 1) % n] - g[i]) * f) > 0.12); }); }, fall = far ? 1 : 0.5 * Math.min(2, data.grain ?? 1);
     if (ground.holes && under) polys = polys.flatMap((q) => (finer(q) && uneven(q) ? slice(slice(slice([q], 1, 0, fall, 0), 0, 1, fall, 0), 1, 1, fall, 0) : [q]));
     polys = polys.flatMap((q) => (bends(q) ? cutUp(q, far || under ? 1.2 : 0.6) : !far && !under && data.fine && cutUp(q, 1.1).some((r) => r.some((v) => level.hollow(v[0], v[1], h) > 0)) ? cutUp(q, data.fine) : [q]));
+    let batch = 0;
     for (const q of polys) {
+      if (++batch === 64) { batch = 0; yield; }
       const cx = q.reduce((n, v) => n + v[0], 0) / q.length, cz = q.reduce((n, v) => n + v[1], 0) / q.length;
       if (mould.only && placeOf(cx, cz) !== mould.only) continue;
       const v = q.map(([x, z]) => { const [y, n] = once(x, z, h, (x, z, h) => [ground.at(x, z) + level.area(x, z, h), up(x, z, h)]); return [[x, y - under, z], n, kind === K.border || kind === K.gutter ? follow(x, z, cx, cz) : own(x, z)]; });
@@ -763,15 +765,16 @@ export async function makePaving(list, ground, cuts = []) {
   list = list.map((d) => ({ ...d, cuts }));
   const group = new THREE.Group(), materials = await pavingMaterials(), tiles = new Map(), top = ground.top.bind(ground);
   const tileAt = (place) => { if (!tiles.has(place)) { const [i, j] = place.split(','); tiles.set(place, { place, x: (+i + 0.5) * TILE, z: (+j + 0.5) * TILE, near: null, far: [], parts: new Map() }); } return tiles.get(place); };
-  const raise = (mould, visible) => [...mould.turn().tiles].map(([key, t]) => {
+  function* raise(mould) {
+    for (const [key, t] of mould.turn().tiles) {
     const g = new THREE.BufferGeometry(), fades = key.includes('f'), [solid, fading, rim, fadingRim] = materials[+key.at(-1)];
     for (const [k, size] of SHAPE) g.setAttribute(k, new THREE.Float32BufferAttribute(t[k], size));
     tighten(g);
     const m = new THREE.Mesh(g, fades ? fading : solid);
-    m.receiveShadow = true; m.visible = visible; m.matrixAutoUpdate = false; m.userData.looks = fades ? [fading, fadingRim] : [solid, rim];
-    group.add(m);
-    return [key.slice(0, key.lastIndexOf(',')), m];
-  });
+    m.receiveShadow = true; m.visible = false; m.matrixAutoUpdate = false; m.userData.looks = fades ? [fading, fadingRim] : [solid, rim];
+    yield [key.slice(0, key.lastIndexOf(',')), m];
+    }
+  }
   // Landmarks may change `ground.at` later; the stones go on lying on the ground as it is now.
   const still = { at: ground.at.bind(ground), step: ground.step, x0: ground.x0, z0: ground.z0, nx: ground.nx, holes: ground.holes };
   const waiting = new Set();
@@ -799,9 +802,11 @@ export async function makePaving(list, ground, cuts = []) {
     yield* layAreas(far, book, data.plain ? [...data.plain, ...areas.filter((q) => OVER.has(q.k)).map((q) => ({ ...q, laid: LAID }))] : areas, true);
     for (const k of book.kerbs) { k.far(far); yield; }
     layCubes(far, book);
-    for (const [place, m] of raise(far, false)) {
+    for (const [place, m] of raise(far)) {
+      group.add(m);
       const t = tileAt(place); t.y ??= still.at(t.x, t.z);
       t.far.push(m); group.userData.changed?.(m, null); shed(m);
+      yield;
     }
     waiting.delete(book);
   }
@@ -820,14 +825,16 @@ export async function makePaving(list, ground, cuts = []) {
   };
   /** Lays the stones of a tile, a little at a time. */
   function* lay(t) {
-    const moulds = [];
+    const meshes = [];
     for (const [book, { pieces, kerbs, cubes }] of t.parts) {
-      const mould = new Mould(t.place); moulds.push(mould);
+      const mould = new Mould(t.place);
       yield* layAreas(mould, book, pieces, false);
       for (const k of kerbs) { k.bed(mould); yield; for (const q of k.stones) if (q.place === t.place) { k.stone(mould, q); yield; } }
       if (cubes) layCubes(mould, book);
+      // Keep unfinished tiles out of the scene, including when a jump cancels the work.
+      for (const [, mesh] of raise(mould)) { meshes.push(mesh); yield; }
     }
-    return moulds;
+    return meshes;
   }
   // Which stretches reach into which cell, in the order of the list: heights are asked for by the ten thousand, and most are not near any.
   const cellOf = (v) => Math.floor(v / TILE), about = new Map(), nobody = [], near = (x, z) => about.get(cellOf(x) * 65536 + cellOf(z)) || nobody;
@@ -877,8 +884,8 @@ export async function makePaving(list, ground, cuts = []) {
     do step = work.steps.next(); while (!step.done && performance.now() < until);
     if (!step.done) return;
     const { t } = work; work = null;
-    t.near = step.value.flatMap((mould) => raise(mould, false).map(([, m]) => m));
-    for (const m of t.near) group.userData.changed?.(m, null);
+    t.near = step.value;
+    for (const m of t.near) { group.add(m); group.userData.changed?.(m, null); }
   };
   const update = (camera) => {
     approach(camera.position);

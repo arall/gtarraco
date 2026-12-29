@@ -9,6 +9,7 @@ const GROUND = 0, THING = 1, CAR = 2, WHEEL = 3, HELD = 5;   // layers: wheels f
 const STEP = 0.25, SAMPLES = 128, TILE = STEP * (SAMPLES - 1);   // metres between heights, heights along a tile, metres along it
 const NEAR = 18, FAR = 45;                                       // metres round the car that Jolt must know, metres after which it may forget
 const MASS = 1200, POWER = 75;                                   // an ordinary car with front drive: kg and kW where its kind has none
+const HEAVY = 1800;                                             // kg from which tyres hold less for every kilo, as those of vans do (guessed): a van needs longer to stop
 const HANG = 0.25, PRESS = 0.18;                                 // the springs: length at rest, how far they go further: less than a kerb is high, and it throws the car into the air
 /** How the cars feel. playground/driving.html changes these while one drives; a car takes most of them when it is built. */
 export const FEEL = {
@@ -273,9 +274,9 @@ export class Driving {
     this.controller = Jolt.castObject(this.vehicle.GetController(), Jolt.WheeledVehicleController);
     this.engine = this.controller.GetEngine(); this.gears = this.controller.GetTransmission();
     // Jolt keeps the grip ahead and the grip aside of a tyre apart; in truth they share one, and a locked wheel has little left for the side.
-    this.grip = new Jolt.WheeledVehicleControllerCallbacksJS(); const wheels = [0, 1, 2, 3].map((i) => this.vehicle.GetWheel(i));
+    this.grip = new Jolt.WheeledVehicleControllerCallbacksJS(); const wheels = [0, 1, 2, 3].map((i) => this.vehicle.GetWheel(i)), tyres = Math.min(1, (HEAVY / kg) ** 0.5);
     this.grip.OnTireMaxImpulseCallback = (i, out, press, ahead, aside) => {
-      const o = Jolt.wrapPointer(out, Jolt.TireMaxImpulseCallbackResult), sound = 1 - 0.4 * (car.harm?.bent[i] ?? 0), grip = FEEL.grip * sound * (1 + 0.12 * (this.skill ?? 0)), most = grip * aside * press, used = Math.min(0.9 * most, Math.abs(wheels[i].GetLongitudinalLambda()));
+      const o = Jolt.wrapPointer(out, Jolt.TireMaxImpulseCallbackResult), sound = 1 - 0.4 * (car.harm?.bent[i] ?? 0), grip = FEEL.grip * tyres * sound * (1 + 0.12 * (this.skill ?? 0)), most = grip * aside * press, used = Math.min(0.9 * most, Math.abs(wheels[i].GetLongitudinalLambda()));
       o.mLongitudinalImpulse = grip * ahead * press; o.mLateralImpulse = this.hand && i > 1 ? FEEL.slide * most : Math.sqrt(most * most - used * used);
     };
     this.grip.SetWheeledVehicleController(this.controller);

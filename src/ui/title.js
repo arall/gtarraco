@@ -4,18 +4,18 @@ import { onLanguage, t } from './i18n.js';
 
 /**
  * The main menu. Behind it lies the map of the town (atlas.js). The first time the town lives on under it; when one comes back to it from the game, the town stands still.
- * `begin(flight)` hands the town over to the player, with the flight down to the street or without.
+ * `begin()` hands the town over at street level.
  */
 export function makeTitle(play, begin) {
   const box = h('main', { id: 'title', className: 'title', hidden: true });
   let first = true, sure = false;
   document.querySelector('#loading').after(box);
 
-  function start(flight) { box.hidden = true; document.body.classList.remove('titled'); play.chart?.(null); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelector('#view').animate([{ opacity: 0 }, { opacity: 1 }], 700); begin(flight || first); first = false; }
+  function start() { box.hidden = true; document.body.classList.remove('titled'); play.chart?.(null); begin(); first = false; }
   function draw() {
     const line = (key, act, more) => box.append(h('button', { onclick: act }, t(key), more && h('small', {}, more))), kept = !first || play.state?.begun;
     box.replaceChildren(h('h1', {}, 'GTArraco'));
-    line(kept ? 'goOn' : 'startGame', () => start(false), kept && play.state && play.brief());
+    line(kept ? 'goOn' : 'startGame', start, kept && play.state && play.brief());
     if (!play.state) return;
     if (kept) line(sure ? 'sure' : 'newGame', () => { if (sure) play.load(null); else { sure = true; draw(); box.children[2].focus(); } }, sure && t('newGameHelp'));
     if (play.state.slots) line('tab_saves', () => play.page('saves'));
@@ -24,7 +24,7 @@ export function makeTitle(play, begin) {
   function open() { sure = false; draw(); box.hidden = false; document.body.classList.add('titled'); play.chart?.('title'); box.querySelector('button').focus(); }
 
   play.toTitle = open;
-  play.loaded = () => { if (!box.hidden) start(true); };
+  play.loaded = () => { if (!box.hidden) start(); };
   onLanguage(() => { if (!box.hidden) draw(); });
   // The keys of the town sleep; V (sound) goes on, and the pages of the menu hear their own.
   addEventListener('keydown', (e) => {

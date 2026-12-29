@@ -260,6 +260,7 @@ const traffic = mapOnly || location.search.includes('notraffic') ? null : new Tr
 if (traffic) { traffic.meet(crowd); crowd.traffic = traffic; }
 const signals = new Signals(lights, ground, blocks);
 scene.add(signals.group);
+furniture.userData.hang();
 if (crowd) crowd.seats = [...furniture.userData.seats, ...station.userData.seats];
 const walker = mapOnly ? null : await human('player', { rhythm: 0.5 }, false);
 // All that moves: its shadows are drawn every frame. `mine` is what the player moves.

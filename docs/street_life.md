@@ -73,7 +73,7 @@ the ground in tiles of 32 m, the walls of `Blocks`, parked and moving cars, stre
 
 **How cars feel** is `FEEL` in `src/street/driving.js`; `playground/driving.html` changes it while one drives.
 
-**Knocks:** a line of `Blocks` with `car` is a parked car, one with `thing` something that may fall. What falls, at what speed and what it costs the car: `FALLS` in `src/city/furniture.js`, `weight` in `signals.js`; its `fell()` takes it
+**Knocks:** a line of `Blocks` with `car` is a parked car, one with `thing` something that may fall. What falls, at what speed and what it costs the car: `FALLS` in `src/city/furniture.js`, `weight` in `signals.js`, `SIGN` in `src/city/stands.js` (a sign falls with its post, or with the lamp or traffic light it hangs on: `userData.hang`); its `fell()` takes it
 out of its row and gives a mesh to throw about. A car of the traffic that is hit harder than `GIVES` leaves its lane for good. A hit car gets a skin of its own (`Cars.raise`), which `Cars.dent` presses in; without a dent, or far away, it goes back
 into the row (`fold`), whole again. What a knock does to the driving says `harm` in `driving.js`: at the nose it costs power, near a wheel it bends it, which pulls to that side, holds less and wobbles. All shares are guessed. Houses, trees, benches, tables and containers give way to nothing. Fallen things lie until the page is loaded again, the last 40 of them.
 

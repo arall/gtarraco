@@ -41,7 +41,7 @@ export class Signals {
       if (!tiles.has(key)) tiles.set(key, { solid: [], disc: [], man: [], bar: [], things: [] });
       const t = tiles.get(key), from = Object.fromEntries(['solid', 'disc', 'man', 'bar'].map((n) => [n, t[n].length])), y = ground.top(x, z) - 0.01;
       this.post(post, t, y);
-      const thing = { kind: 'signal', x, y, z, turn: 0, r: 0.1, high: post.low + 0.8, weight: [80, 6, 1.8], from, to: Object.fromEntries(Object.keys(from).map((n) => [n, t[n].length])) }; t.things.push(thing);
+      const thing = { kind: 'signal', x, y, z, turn: 0, r: 0.1, high: post.low + 0.8, weight: [80, 6, 1.8], arms: post.arms?.map((a) => a.p), from, to: Object.fromEntries(Object.keys(from).map((n) => [n, t[n].length])) }; t.things.push(thing);
       const top = ground.at(x, z) + 1.2; thing.lines = [blocks.add([x - 0.1, z - 0.1], [x + 0.1, z + 0.1], top), blocks.add([x - 0.1, z + 0.1], [x + 0.1, z - 0.1], top)]; for (const l of thing.lines) l.thing = thing;
     }
     for (const t of tiles.values()) {

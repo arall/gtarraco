@@ -52,6 +52,7 @@ Green streets were made house by house. Elsewhere the fronts follow rules and ar
 | **Describe houses** | [AGENTS.md](AGENTS.md), then [docs/houses.md](docs/houses.md) and [docs/fronts.md](docs/fronts.md) | The photographs, on your own disk |
 | **Survey the ground of a street** | [docs/ground.md](docs/ground.md) | The same |
 | **Write a mission** | [docs/missions.md](docs/missions.md) | A story of the town; it plays with subtitles, voices can come later |
+| **Listen to the police radio** | [docs/radio.md](docs/radio.md): play the sentences, mark the good ones and those to repeat | To speak Catalan |
 | **Cars, people, traffic, trains** | [docs/street_life.md](docs/street_life.md) and [docs/humans.md](docs/humans.md) | It depends: a new car is an entry in a catalogue |
 | **Code** | "Known faults" in [AGENTS.md](AGENTS.md) | three.js |
 

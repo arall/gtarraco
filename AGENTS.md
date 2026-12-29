@@ -46,6 +46,7 @@ default), Spanish and English: add every text to `src/ui/i18n.js`, or `src/ui/jo
 | `src/street/`, `public/cars/`, `public/people/` | the player on foot, cars, people, and how often each is seen: `docs/street_life.md` |
 | `src/street/human.js`, `src/street/folk.js`, `scripts/street/humans.py`, `scripts/street/folk.py`, `public/people/humans/`, `public/people/folk/` | people with real bodies: those with a name and the player; the crowd in one draw: `docs/humans.md` |
 | `src/play/`, `public/missions/`, `public/characters/`, `scripts/street/voices.py` | missions, characters with a name, shops, money, health, work, police, home, menu, saved games, insides: `docs/missions.md`; the police, what brings them and who comes: `docs/police.md` |
+| `public/radio/`, `scripts/street/radio.py`, `playground/radio.html` | the police radio: sentences, recordings and how each was made, what is missing: `docs/radio.md` |
 | `src/city/railway.js`, `src/city/catenary.js`, `src/landmarks/station.js`, `src/street/trains.js`, `rolling.js`, `timetable.js`, `scripts/street/railway.py`, `scripts/street/timetable.mjs` | tracks, bridges, masts and wires, the station, the trains, their shapes, their timetable: `docs/street_life.md` |
 | `public/city/signs.json`, `scripts/city/signs_*.py`, `src/city/stands.js`, `src/city/sheets.js` | the traffic signs, read street by street: `docs/signs.md` |
 | `src/city/trees.js`, `src/city/furniture.js`, `src/city/pieces.js`, `src/city/seu.js` | trees, street furniture, its models and which stands where, the porch of Pla de la Seu |

@@ -12,17 +12,20 @@ try {
   await page.waitForFunction('window.game', { timeout: 300000 });
   await page.evaluate(() => game.go(1));
   const visit = async (kind) => {
-    await page.evaluate((kind) => { const p = [...game.play.places.values()].find((p) => p.kind === kind); game.put(...(p.door ?? [p.x, p.z]), 0); }, kind);
+    await page.evaluate((kind) => { const p = [...game.play.places.values()].find((p) => p.kind === kind); game.put(p.x, p.z, 0); }, kind);
+    await page.waitForFunction((kind) => [...game.play.places.values()].find((p) => p.kind === kind).door, {}, kind);
+    await page.evaluate((kind) => game.put(...[...game.play.places.values()].find((p) => p.kind === kind).door, 0), kind);
     await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
-    await page.waitForFunction(() => game.me.mode === 'foot' && game.play.use());
+    await page.waitForFunction((kind) => game.me.mode === 'foot' && document.querySelector('#use').textContent.includes([...game.play.places.values()].find((p) => p.kind === kind).name) && game.play.use(), {}, kind);
     await page.waitForSelector('#pause[open] [data-outfit=blue]');
     await page.screenshot({ path: `${out}/${kind}.png` });
   };
   await visit('corner_shop');
   await page.click('[data-outfit=red]');
   assert.deepEqual(await page.evaluate(() => { const s = JSON.parse(localStorage.getItem('gtarraco.play')); return [s.wearing, s.bank, s.outfits.includes('red')]; }), ['red', 120, true]);
-  await page.evaluate(() => document.querySelector('#pause').close());
+  await page.evaluate(() => { document.querySelector('#pause').close(); game.play.police.clear(); });
   await visit('home');
+  assert.ok(await page.$('#pause [data-do=night]'));
   assert.deepEqual(await page.evaluate(() => {
     const p = game.play.police; p.known = { person: true, look: 'bike' }; p.seen = true;
     document.querySelector('[data-outfit=black]').click(); const seen = p.known.person; p.seen = false;

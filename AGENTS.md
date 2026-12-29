@@ -122,6 +122,8 @@ node scripts/checks/play_basics_check.mjs OUTDIR     # bars, clock, bank, shops,
 node scripts/checks/title_check.mjs OUTDIR          # main menu, flight down, Escape, new game
 node scripts/checks/screen_check.mjs OUTDIR         # what is on the screen, hints, touch controls, on a telephone too
 node scripts/checks/play_systems_check.mjs OUTDIR    # work, police, workshop, home, skills
+node scripts/checks/wanted_check.mjs OUTDIR         # the call of a witness, what the police know of him, the place that stays watched
+node scripts/checks/cards_check.mjs [OUTDIR]        # the cards of the neighbours
 node scripts/checks/forces_check.mjs OUTDIR          # which police comes at how many stars, closed street, helicopter
 node scripts/checks/signs_check.mjs OUTDIR x z radius # traffic signs round a place: a picture each, and which are hidden
 node scripts/checks/radio_check.mjs                  # what the police radio says in every situation of a chase

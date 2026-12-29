@@ -27,31 +27,37 @@ export class Dispatch {
 
   // ---------------------------------------------------------------- what is told
   /** Something is to be said: a line, or several in a row. `values` for its pieces are taken now, for later he is elsewhere. */
-  add(id, more = []) {
+  add(id, more = [], at = undefined) {
     if (this.time < (this.when[id] ?? 0)) return false; this.when[id] = this.time + (AGAIN[id] ?? 0);
-    this.queue.push({ id, ids: [id, ...more, ...(ANSWER[id] ? [ANSWER[id]] : [])], until: this.time + (SLOW[id] ?? STALE), values: this.values() }); this.queue.sort((a, b) => WEIGHT[b.id] - WEIGHT[a.id]); return true;
+    this.queue.push({ id, ids: [id, ...more, ...(ANSWER[id] ? [ANSWER[id]] : [])], until: this.time + (SLOW[id] ?? STALE), values: this.values(at), at }); this.queue.sort((a, b) => WEIGHT[b.id] - WEIGHT[a.id]); return true;
   }
   /** Takes back what was not said yet; true when there was any. */
   drop(...ids) { const n = this.queue.length; this.queue = this.queue.filter((q) => !ids.includes(q.id)); return this.queue.length < n; }
 
-  values() {
-    const { data, me } = this, car = this.car(); if (!data) return null; const { place, car: cars, colour } = data.pieces;
-    const near = sites.find(([x, z, name]) => place.near[name] && Math.hypot(x - me.x, z - me.z) < NEAR);
-    return { place: place.streets[this.street()?.trim()] ?? (near && place.near[near[2]]) ?? place.zones[district(me.x, me.z)] ?? place.else,
+  /** Where he is and in what, for a deed that is told later. */
+  jot() { this.load(); const { me } = this; return { x: me.x, z: me.z, mode: me.mode, car: this.car(), street: this.street() }; }
+
+  values(at = this.jot()) {
+    const { data } = this, { car } = at; if (!data) return null; const { place, car: cars, colour } = data.pieces;
+    const near = sites.find(([x, z, name]) => place.near[name] && Math.hypot(x - at.x, z - at.z) < NEAR);
+    return { place: place.streets[at.street?.trim()] ?? (near && place.near[near[2]]) ?? place.zones[district(at.x, at.z)] ?? place.else,
       ...(car && { car: Object.entries(cars.models).find(([k]) => car.name.startsWith(k))?.[1] ?? cars.bodies[this.shape(car)] ?? cars.else, colour: colour[this.colour(car)] }) };
   }
 
   /** From the police: something was done, a car set out, a crew goes on on foot, a star went, all went, he is caught. */
-  tell(what, kind) {
+  tell(what, kind, at = this.jot()) {
     this.load();
-    if (what === 'deed') { if (kind === 'person' || kind === 'police') this.add(kind); else if (this.police.stars && !this.stars) { this.add(kind, kind === 'steal' && this.car() ? [OURS.test(this.car().name) ? 'cruiser' : 'car'] : []); if (kind === 'steal') this.known = this.now(); } }
+    if (what === 'deed') {
+      const first = this.police.stars && !this.stars, described = first && at.car && (kind === 'steal' || at.called);
+      if (kind === 'person' || kind === 'police' || first) this.add(kind, described ? [OURS.test(at.car.name) ? 'cruiser' : 'car'] : [], at); if (described) this.known = this.now(at);
+    }
     else if (what === 'caught') { this.queue = []; this.add('caught'); }
     else if (what === 'clear') { this.queue = []; this.add('clear'); }
     else this.add(what);
   }
 
   // ---------------------------------------------------------------- what is seen
-  now() { const c = this.me.mode === 'car' ? this.car() : null; return { mode: this.me.mode, car: c, look: c && `${c.name} ${c.colour.getHexString()}` }; }
+  now({ mode, car } = { mode: this.me.mode, car: this.car() }) { const c = mode === 'car' ? car : null; return { mode, car: c, look: c && `${c.name} ${c.colour.getHexString()}` }; }
 
   watch(dt) {
     const { police, me } = this, stars = police.stars;
@@ -134,6 +140,6 @@ export class Dispatch {
     this.queue = this.queue.filter((q) => q.until > this.time || q.begun);
     if (this.busy('radio')) { this.after = this.time; return; }
     const q = this.queue[0]; if (!q || this.time - this.after < (q.begun ? 0.25 : WEIGHT[q.id] > 1 ? GAP : CALM)) return;
-    const id = q.ids.shift(); q.begun = true; q.values ??= this.values(); if (!q.ids.length) this.queue.shift(); this.speak(id, this.sentence(id, q.values)); this.after = this.time;
+    const id = q.ids.shift(); q.begun = true; q.values ??= this.values(q.at); if (!q.ids.length) this.queue.shift(); this.speak(id, this.sentence(id, q.values)); this.after = this.time;
   }
 }

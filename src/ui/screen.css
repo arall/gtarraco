@@ -10,7 +10,9 @@
 #vitals span { width: 168px; height: 7px; border-radius: 4px; background: #0b0f1299; overflow: hidden; } #vitals i { display: block; height: 100%; border-radius: 4px; background: currentColor; transform-origin: left; transition: transform .2s; }
 #health { color: var(--pink); } #stamina { color: var(--teal); } #vitals .short { animation: short .8s steps(2, jump-none) infinite; }
 #health span { background: linear-gradient(90deg, #0000 calc(25% - 1px), #fff9 0 calc(25% + 1px), #0000 0), #0b0f1299; }
-#stars { display: flex; gap: 3px; font-size: 24px; } #stars:empty { display: none; } #stars .sign { color: #0b0f1266; stroke: #fffc; stroke-width: 1.4; filter: drop-shadow(0 0 2px #0009); } #stars .lit { color: #fff; } #stars.search .lit { color: #ff3347; } #stars.lost .lit { animation: short 1s steps(2, jump-none) infinite; }
+#stars { display: flex; gap: 3px; font-size: 24px; } #stars:empty { display: none; } #stars .sign { color: #0b0f1266; stroke: #fffc; stroke-width: 1.4; filter: drop-shadow(0 0 2px #0009); } #stars .lit { color: #fff; } #stars.hot .lit { color: #ff3347; } #stars.told .lit { color: #0000; stroke: #fff; stroke-width: 2.4; } #stars:not(.told, .hot) .sign:not(.lit), #stars.told .sign:not(.lit) { opacity: .6; }
+#heat { display: flex; gap: 9px; font-size: 23px; color: #ff5c6c; } #heat:empty { display: none; } #heat span { display: flex; } #heat .sign { filter: drop-shadow(0 0 2px #000c); } #heat .off { color: #fff; opacity: .5; } #heat .rings { color: #ffd23f; animation: short .7s steps(2, jump-none) infinite; }
+#stars.lost .lit { animation: short 1s steps(2, jump-none) infinite; }
 @keyframes short { from { opacity: 1; } to { opacity: .35; } }
 #wallet { display: grid; justify-items: end; gap: 1px; } #wallet b, #wallet span { display: flex; align-items: center; gap: 7px; font: 700 25px/1.2 var(--narrow); } #wallet b { color: #7fe08a; } #wallet span { font-size: 21px; } #wallet time { font-size: 17px; opacity: .9; }
 #told { max-width: min(360px, 70vw); font-size: 20px; white-space: pre-line; } #told:empty { display: none; }
@@ -31,7 +33,7 @@ kbd { display: inline-block; box-sizing: border-box; min-width: 24px; margin-rig
 #radar.chase { animation: chase .9s steps(1) infinite; } @keyframes chase { 0% { box-shadow: 0 0 0 4px #ff2d43, 0 0 18px #ff2d43; } 50% { box-shadow: 0 0 0 4px #2f7bff, 0 0 18px #2f7bff; } }
 body:not(.touch, .titled) #menu { opacity: 0; transition: opacity .35s; } body:is(.peek, :has(#loading:not(.gone))) #menu, #menu:focus-within { opacity: 1 !important; } body:not(.touch).peek #tray { top: 62px; }
 .indoors :is(#touch, #menu, #radar, #way, #location, #nearby, #speed, #dash, #credit, #goal, #use, #note, #job, #vitals, #spoken) { visibility: hidden; } .indoors #wallet { opacity: 1; } .indoors #tray { top: 11vh; z-index: 7; }
-@media (prefers-reduced-motion: reduce) { #vitals .short, #stars .lit, #radar.chase { animation: none; } #stars.lost .lit { opacity: .6; } #radar.chase { box-shadow: 0 0 0 4px #ff2d43; } }
+@media (prefers-reduced-motion: reduce) { #vitals .short, #stars .lit, #heat .rings, #radar.chase { animation: none; } #stars.lost .lit { opacity: .6; } #radar.chase { box-shadow: 0 0 0 4px #ff2d43; } }
 
 .touch { --left: max(12px, env(safe-area-inset-left)); --right: max(12px, env(safe-area-inset-right)); --low: max(16px, env(safe-area-inset-bottom)); }
 .touch #nearby { display: none; }

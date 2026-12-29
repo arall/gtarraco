@@ -54,7 +54,7 @@ export class Crowd {
       if (d > REACH || d < 3 || (!first && d < 55 && ahead > 0.35)) continue;
       const who = this.meet(x, z, this.dice()), { look } = who, one = old || { walker: new Walker(look) };
       if (old) old.walker.dress(look); else { this.group.add(one.walker.group); this.all.push(one); }
-      Object.assign(one, { card: who, e, from, to, x, z, side: (this.dice() * 1.4 - 0.4) * e.half, yaw: Math.atan2(p[0] - q[0], p[1] - q[1]), v: look.pace, pace: look.pace, stuck: 0, plan: null, zone: null, mate: null, fallen: 0, lies: false, up: null, alarm: 0, nerve: STARTLED[0] + this.dice() * (STARTLED[1] - STARTLED[0]), rest: this.dice() * REST, held: 0, y: e.high ? p[2] + (q[2] - p[2]) * t : this.ground.top(x, z) });
+      Object.assign(one, { card: who, e, from, to, x, z, side: (this.dice() * 1.4 - 0.4) * e.half, yaw: Math.atan2(p[0] - q[0], p[1] - q[1]), v: look.pace, pace: look.pace, stuck: 0, plan: null, zone: null, mate: null, fallen: 0, lies: false, up: null, phones: false, alarm: 0, nerve: STARTLED[0] + this.dice() * (STARTLED[1] - STARTLED[0]), rest: this.dice() * REST, held: 0, y: e.high ? p[2] + (q[2] - p[2]) * t : this.ground.top(x, z) });
       one.walker.phase = this.dice() * 6; one.walker.group.rotation.x = 0; one.walker.group.visible = true;
       one.pause = 0; one.stroll = 18 + 48 * look.rhythm;
       return true;
@@ -174,6 +174,7 @@ export class Crowd {
         const p = o.mate, dx = p.x - o.x, dz = p.z - o.z, d = Math.hypot(dx, dz) || 1; gx = dx / d; gz = dz / d; slow = d > 1.15 ? 0.5 : 0;
         if ((o.chat -= dt) < 0 || d > 4 || !p.walker.group.visible) this.part(o); else if (Math.floor(o.chat / 4.3) % 2 !== Math.floor((o.chat + dt) / 4.3) % 2) o.says = !(p.says = o.says);
       } else if (o.zone) slow = Math.max(slow, 1.12);
+      if (o.phones && !hurry) { slow = 0; this.part(o); }   // he calls the police (src/play/police.js)
       hurry ||= 1;
       const turn = Math.atan2(-gx, -gz) - o.yaw; o.yaw += Math.atan2(Math.sin(turn), Math.cos(turn)) * Math.min(1, dt * (hurry > 2 ? 14 : 5));
       o.v += (o.pace * slow * hurry - o.v) * Math.min(1, dt * 6);
@@ -184,7 +185,7 @@ export class Crowd {
       if ((o.stuck = o.v > 0.2 && step < o.v * dt * 0.35 ? o.stuck + dt : Math.max(0, o.stuck - dt)) > 1.2) { [o.from, o.to] = [o.to, o.from]; o.side = -o.side; o.stuck = 0; if ((o.tries = (o.tries || 0) + 1) > 3) { o.tries = 0; o.x = 1e6; this.part(o); continue; } o.plan = o.zone = null; }
       const [ya, yb] = [this.nodes[o.from][2], this.nodes[o.to][2]], t = Math.min(1, Math.max(0, along / l)); o.y += ((o.e.high ? ya + (yb - ya) * t : this.ground.top(o.x, o.z)) - o.y) * Math.min(1, dt * 14);
       const far = Math.hypot(o.x - camera.position.x, o.z - camera.position.z), w = o.walker;
-      w.group.position.set(o.x, o.y, o.z); w.group.rotation.y = o.yaw; w.detail(far > NEAR, far < SHADOWS, far); w.move(step > 1e-5 ? o.v : 0, dt); if (o.mate && o.v < 0.3) w.talk(o.says);
+      w.group.position.set(o.x, o.y, o.z); w.group.rotation.y = o.yaw; w.detail(far > NEAR, far < SHADOWS, far); w.move(step > 1e-5 ? o.v : 0, dt); if (o.phones) { const { rArm, rFore } = w.bones; rArm.rotation.set(-0.75, 0, -0.35); rFore.rotation.set(-2.25, 0, 0); } else if (o.mate && o.v < 0.3) w.talk(o.says);
     }
     this.group.updateMatrixWorld(true);
     Walker.write();

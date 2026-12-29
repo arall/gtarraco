@@ -39,9 +39,9 @@ async function begin({ renderer, scene, city, ground, blocks, me, keys, clock, s
   const [listed, own, items, names] = await Promise.all([get('city/places.json'), get('city/places_own.json'), get('items.json'), get('missions/index.json')]);
   const places = new Map([...listed, ...own].filter((p) => !p.gone).map((p) => [p.id, p])), missions = await Promise.all(names.map(async (id) => ({ id, ...await get(`missions/${id}/mission.json`) })));
   const cast = {}, state = new State(), say = (texts) => texts[language()] ?? texts.ca;
-  const [side, tray, corner] = ['#side', '#tray', '#corner'].map((q) => document.querySelector(q)), wallet = el('<div id="wallet" class="brief"><time></time><b></b><span></span></div>'), vitals = el('<div id="vitals" class="brief"><div id="health"><span><i></i></span></div><div id="stamina"><span><i></i></span></div></div>'), stars = el('<div id="stars" role="img"></div>');
+  const [side, tray, corner] = ['#side', '#tray', '#corner'].map((q) => document.querySelector(q)), wallet = el('<div id="wallet" class="brief"><time></time><b></b><span></span></div>'), vitals = el('<div id="vitals" class="brief"><div id="health"><span><i></i></span></div><div id="stamina"><span><i></i></span></div></div>'), stars = el('<div id="stars" role="img"></div>'), heat = el('<div id="heat"></div>');
   const task = el('<div id="job"></div>'), goal = el('<div id="goal" class="brief"></div>'), button = el('<button id="use"></button>'), told = el('<div id="told" role="status"></div>'), spoken = el('<div id="spoken"></div>');
-  for (const [n, e] of [['heart', vitals.children[0]], ['bolt', vitals.children[1]]]) e.prepend(sign(n)); side.prepend(vitals, goal, task); tray.append(stars, wallet, told); corner.prepend(spoken); corner.insertBefore(button, corner.querySelector('#speed'));
+  for (const [n, e] of [['heart', vitals.children[0]], ['bolt', vitals.children[1]]]) e.prepend(sign(n)); side.prepend(vitals, goal, task); tray.append(stars, heat, wallet, told); corner.prepend(spoken); corner.insertBefore(button, corner.querySelector('#speed'));
   const stage = el('<div id="stage"><div class="bar"></div><div class="bar low"></div><div id="words"></div><div id="shelf"></div><button id="skip"></button></div>'), curtain = el('<div id="curtain"></div>'), pain = el('<div id="pain"></div>'), [words, shelf, skip] = ['#words', '#shelf', '#skip'].map((s) => stage.querySelector(s));
   const camera = new THREE.PerspectiveCamera(40, 1, 0.05, 40), from = new THREE.Vector3(), to = new THREE.Vector3();
 
@@ -109,10 +109,13 @@ async function begin({ renderer, scene, city, ground, blocks, me, keys, clock, s
     wanted();
   }
   let sky = '';
-  /** White while they see one, flashing once they do not, red while they search about the place. */
+  /** Hollow while they only know of it, white while they see one, flashing once they do not, red where they still look about after giving up. Below, what they know, and who is telephoning. */
   function wanted() {
-    const n = police?.stars ?? 0, look = !n || police.seen ? '' : police.there ? 'search' : 'lost'; if (sky === n + look) return; sky = n + look;
+    const hot = !!police?.within, n = police?.stars || (hot ? police.hot.stars : 0), look = !n ? '' : hot ? 'hot' : !police.eyed ? 'told' : police.seen ? '' : 'lost', k = n ? police.heat : null, calls = !!police?.call;
+    const now = [n, look, calls, k?.look, k?.person, k?.bike].join(); if (sky === now) return; if (calls && !n && !sky.split(',')[2]?.startsWith('t')) tell(t('calling'), 4); sky = now;
     stars.replaceChildren(...(n ? [1, 2, 3, 4, 5].map((i) => { const e = sign('star'); e.classList.toggle('lit', i <= n); return e; }) : [])); stars.className = look; stars.setAttribute('aria-label', n ? t('wanted') : '');
+    const known = (name, on, text) => { const e = sign(name), box = h('span', { className: on === true ? '' : on === false ? 'off' : on, title: t(text) }, e); box.setAttribute('aria-label', t(text)); return box; };
+    heat.replaceChildren(...[calls && known('phone', 'rings', 'calling'), k?.look != null && known(k.bike ? 'bike' : 'taxi', k.look, k.bike ? 'heat_bike' : 'heat_car'), k?.person && known('person', true, 'heat_person')].filter(Boolean));
   }
   /** The work that is being done: what to do, how far, how long, for how much. */
   function duty(far) {
@@ -232,7 +235,7 @@ async function begin({ renderer, scene, city, ground, blocks, me, keys, clock, s
       const price = Math.round(MEND + (car.hurt ?? 0) * DENT), afford = Math.max(state.cash, state.bank);
       if (car.hurt) { const b = h('button', { onclick: () => { if (state.pay(price)) garage.mend(); again(); } }, t('mend')); b.dataset.do = 'mend'; b.disabled = afford < price; page.append(row(t('mend'), euro(price), b)); } else page.append(h('p', {}, t('sound_car')));
       page.append(row(t('paint'), euro(PAINT), ...Object.entries(PAINTS).map(([name, colour]) => {
-        const b = h('button', { className: 'paint', title: t(`paint_${name}`), onclick: () => { if (!state.pay(PAINT)) return; garage.paint(colour); if (police.stars && !police.seen) { police.clear(); radio.tell('clear'); tell(t('unknown')); } again(); } }); b.style.background = colour; b.dataset.do = name; b.setAttribute('aria-label', b.title); b.disabled = afford < PAINT; return b;
+        const b = h('button', { className: 'paint', title: t(`paint_${name}`), onclick: () => { if (!state.pay(PAINT)) return; garage.paint(colour); if (police.stars && !police.seen) { if (police.known?.person) tell(t('unknown_car')); else { police.clear(); radio.tell('clear'); tell(t('unknown')); } } again(); } }); b.style.background = colour; b.dataset.do = name; b.setAttribute('aria-label', b.title); b.disabled = afford < PAINT; return b;
       })));
     });
   }
@@ -249,7 +252,7 @@ async function begin({ renderer, scene, city, ground, blocks, me, keys, clock, s
   }
   /** `minutes` of rest, or until the next morning. */
   async function sleep(minutes) {
-    busy = true; jobs.stop(); await dim(1, 0.8); const m = clock.minute + minutes, over = !minutes || m > LATE;
+    busy = true; jobs.stop(); police.clear(); await dim(1, 0.8); const m = clock.minute + minutes, over = !minutes || m > LATE;
     if (over) state.day++; last = clock.minute = over ? MORNING : m; state.stamina = 1; state.health = Math.min(1, state.health + (over ? 1 : 0.5)); record(); purse(); await wait(0.5); busy = false; tell(t('saved_night')); await dim(0, 0.8);
   }
 
@@ -270,7 +273,7 @@ async function begin({ renderer, scene, city, ground, blocks, me, keys, clock, s
   }
 
   // ---------------------------------------------------------------- police and work
-  const extras = crowd && new Extras(crowd), police = new Police({ scene, me, ground, blocks, traffic, crowd, cars, extras, changed: () => wanted(), arrives: (force) => tell(t(`force_${force}`)), tells: (...q) => radio.tell(...q), caught: (n) => arrest(n).catch((e) => { console.error('police', e); busy = false; curtain.style.opacity = 0; }) });
+  const extras = crowd && new Extras(crowd), police = new Police({ scene, me, ground, blocks, traffic, crowd, cars, extras, changed: () => wanted(), arrives: (force) => tell(t(`force_${force}`)), tells: (...q) => radio.tell(...q), car: () => garage.car, jots: () => radio.jot(), caught: (n) => arrest(n).catch((e) => { console.error('police', e); busy = false; curtain.style.opacity = 0; }) });
   /** The name of the paint that is most like that of a car. */
   const dyes = Object.entries({ ...cars?.paints, yellow: [PAINTS.yellow] }).flatMap(([name, list]) => list.map((v) => [name, new THREE.Color(v)])), dyed = ({ colour: c }) => dyes.map(([name, d]) => [(c.r - d.r) ** 2 + (c.g - d.g) ** 2 + (c.b - d.b) ** 2, name]).sort((a, b) => a[0] - b[0])[0][1];
   const radio = new Dispatch({ police, me, street, car: () => garage.car, shape: (c) => cars.kinds[c.name]?.shape, colour: dyed, speaker: () => play.speaker, drawn: (list) => { hears = list; subtitles(); } });
@@ -281,7 +284,7 @@ async function begin({ renderer, scene, city, ground, blocks, me, keys, clock, s
   const jobs = new Jobs({ me, city, ground, blocks, places, traffic, extras, zone, door,
     asks: (aboard) => { aim(); if (!aboard) return; tell(t('goTo', { name: jobs.goal.name })); }, ends: (why) => { aim(); tell(t(why), 5); },
     paid: (kind, sum) => { state.earn(sum); state.worked[kind] = (state.worked[kind] ?? 0) + 1; state.save(); purse(); tell(`+ ${euro(sum)}\n${t(`work_${kind}`)}`); } });
-  if (crowd) crowd.hit = (o) => { if (o.card) state.remember(o.card.id, 'struck'); police.wrong(police.agents.includes(o) ? 'police' : 'person'); };
+  if (crowd) crowd.hit = (o) => { if (o.card) state.remember(o.card.id, 'struck'); if (police.agents.includes(o)) police.wrong('police'); else police.wrong('person', 1, o); };
   let shaken = 0, offered = '', few = [], drawn = 0;
 
   // ---------------------------------------------------------------- the clock, what is kept, the menu
@@ -337,7 +340,7 @@ async function begin({ renderer, scene, city, ground, blocks, me, keys, clock, s
     get paused() { return menu.on; }, get agents() { return police.agents; }, get siren() { return police.siren; }, get rotor() { return police.air.on ? police.air : null; }, get skill() { return state.skill; }, police, radio, jobs,
     /** For the map: where the line leads, work first, then what the player marked; where the police look for one. */
     get heading() { return jobs.goal ?? state.mark ?? (target && { x: door(target)[0], z: door(target)[1] }); },
-    get hunt() { return police.stars && police.last ? { ...police.last, seen: police.seen, r: 75 } : null; },
+    get hunt() { const { hot } = police; return hot ? { x: hot.x, z: hot.z, r: hot.r, seen: false } : police.stars && police.last ? { ...police.last, seen: police.seen, r: 75 } : null; },
     /** Something was done that is not allowed: src/play/police.js. */
     wrong(kind, much) { if (!busy && !play.inside && !play.flying) police.wrong(kind, much); },
     /** The driven car struck something with so many m/s. */

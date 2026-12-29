@@ -1,0 +1,99 @@
+{
+ "wall": "c3430301CF5533A_1",
+ "note": "Oblique brick return with white frames. Only fragments at either end visible; count and upper rows inferred.",
+ "sections": [
+  {
+   "x0": 0,
+   "x1": 8.19,
+   "top": 13.83,
+   "skin": {
+    "m": "brick_thin",
+    "t": [
+     175,
+     107,
+     83
+    ]
+   },
+   "windows": [
+    {
+     "x0": 0.13,
+     "x1": 1.23,
+     "h0": 1.1,
+     "h1": 2.99,
+     "xs": [
+      0.13,
+      1.38,
+      2.63,
+      5.43,
+      6.68
+     ],
+     "hs": [
+      1.1,
+      4.64,
+      8.17,
+      11.45
+     ],
+     "depth": 0.34,
+     "glass": "dark",
+     "frame": {
+      "skin": {
+       "m": "metal_painted",
+       "t": [
+        223,
+        219,
+        207
+       ]
+      },
+      "transom": 0.47,
+      "leaves": 1
+     },
+     "sill": {
+      "out": 0.07,
+      "skin": {
+       "m": "travertine",
+       "t": [
+        209,
+        200,
+        185
+       ]
+      }
+     },
+     "surround": {
+      "style": "flat",
+      "w": 0.11,
+      "skin": {
+       "m": "travertine",
+       "t": [
+        209,
+        200,
+        185
+       ]
+      },
+      "out": 0.09
+     }
+    }
+   ],
+   "ground": [],
+   "trims": [
+    {
+     "x0": 0,
+     "x1": 8.19,
+     "h0": -0.5,
+     "h1": 0.55,
+     "type": "plinth",
+     "skin": {
+      "m": "ashlar_rough",
+      "t": [
+       183,
+       154,
+       121
+      ]
+     },
+     "out": 0.05
+    }
+   ],
+   "extras": [],
+   "bands": []
+  }
+ ]
+}

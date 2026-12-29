@@ -6,9 +6,9 @@ import { someone } from '../street/walker.js';
  * What is asked and paid is in WORK; places are true ones, who orders is made up.
  */
 export const WORK = {
-  delivery: { icon: '🚴', wheels: false, pace: 4.2, spare: 45, base: 3.5, every: 0.006, tip: 0.5 },
-  taxi: { icon: '🚕', wheels: true, pace: 7, spare: 50, base: 4, every: 0.012, tip: 0.4 },
-  ambulance: { icon: '🚑', wheels: true, pace: 9, spare: 40, base: 14, every: 0.014, tip: 0.8 },
+  delivery: { wheels: false, pace: 4.2, spare: 45, base: 3.5, every: 0.006, tip: 0.5 },
+  taxi: { wheels: true, pace: 7, spare: 50, base: 4, every: 0.012, tip: 0.4 },
+  ambulance: { wheels: true, pace: 9, spare: 40, base: 14, every: 0.014, tip: 0.8 },
 };
 const NEAR = [120, 520], FAR = [260, 1100], ROUGH = 0.03;   // metres to who asks, metres to where he goes; share of the pay that every m/s of a knock costs
 

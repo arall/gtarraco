@@ -1,27 +1,28 @@
 import { atlas } from './atlas.js';
+import { brief } from './brief.js';
 import { onLanguage, t as words } from './i18n.js';
-import { makeHints } from './keys.js';
 import { PLACES } from '../player/places.js';
 
 const $ = (s) => document.querySelector(s);
 
-/** What is written over the picture: speed, street, state of the car, the keys of what one is doing; and the map with its places. */
+/** What is written over the picture: speed, street, state of the car, and the map with its places. */
 export function setupHud(my) {
-  const { city, ground, me, keys, fly, go, teleport, condition } = my;
+  const { city, ground, me, look, keys, fly, go, teleport, condition } = my;
 
-  const dash = document.createElement('div'); dash.id = 'dash'; dash.className = 'pill'; dash.hidden = true; dash.innerHTML = '<span></span><b></b><div class="gauge"><i></i></div>'; document.body.append(dash);
-  /** Name, gear and condition of the driven car. */
+  const dash = document.createElement('div'); dash.id = 'dash'; dash.className = 'brief'; dash.hidden = true; dash.innerHTML = '<span></span><div class="gauge"><i></i></div>'; $('#corner').prepend(dash); let car = null, was = 1;
+  /** Name and condition of the driven car. */
   function dashboard() {
-    dash.hidden = me.mode !== 'car' || fly.on; if (dash.hidden) return;
-    const left = condition(my.car), gear = my.driving?.body ? my.driving.gears.GetCurrentGear() : 0, [name, shift, gauge] = dash.children;
-    name.textContent = left ? my.car.kind.title : words('carDead'); shift.textContent = gear < 0 ? 'R' : gear || 'N';
-    gauge.title = words('carState'); gauge.classList.toggle('bad', left < 0.35); gauge.firstChild.style.transform = `scaleX(${left})`;
+    dash.hidden = me.mode !== 'car' || fly.on; if (dash.hidden) { car = null; return; }
+    const home = $(document.body.classList.contains('touch') ? '#side' : '#corner'); if (dash.parentElement !== home) home.prepend(dash);   // on a telephone it would lie on the car
+    const left = condition(my.car), [name, gauge] = dash.children;
+    name.textContent = left ? my.car.kind.title : words('carDead');
+    gauge.title = words('carState'); dash.classList.toggle('bad', !left); dash.classList.toggle('hurt', left < 0.98); if (car !== my.car || left < was - 0.02) brief(dash); car = my.car; was = left; gauge.firstChild.style.transform = `scaleX(${left})`;
   }
-  const navigation = atlas(city, ground, me, keys, teleport, my.play);
-  const hints = makeHints();
+  const navigation = atlas(city, ground, me, look, keys, teleport, my.play);
   function hud() {
+    navigation.follow();
     if (my.tick++ % 6) return;
-    const mode = document.body.dataset.mode = fly.on ? 'fly' : me.mode; if (my.intro >= 1 && !my.waiting && $('#loading').classList.contains('gone')) hints(mode);
+    document.body.dataset.mode = fly.on ? 'fly' : me.mode;
     $('#speed span').textContent = Math.round(fly.on ? fly.y - me.y : Math.abs(me.v) * 3.6);
     $('#speed small').textContent = fly.on ? words('high') : 'km/h';
     dashboard();
@@ -32,6 +33,7 @@ export function setupHud(my) {
       const d = Math.hypot(me.x - ax - dx * t, me.z - az - dz * t);
       if (d < best) { best = d; name = s.n; }
     }
+    if (name && $('#street').textContent !== name && my.intro >= 1 && !my.waiting) brief($('#location'));
     $('#street').textContent = name;
     navigation.update(name);
   }

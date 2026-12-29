@@ -4,6 +4,8 @@ import { language, onLanguage, t } from '../ui/i18n.js';
 import { Living } from './cast.js';
 import { CLERK, room } from './rooms.js';
 import { h, makeMenu } from './menu.js';
+import { brief } from '../ui/brief.js';
+import { sign, stamp } from '../ui/icons.js';
 import { choose, options } from './options.js';
 import { State } from './state.js';
 import { Extras } from './extras.js';
@@ -18,7 +20,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
  * Here is what the steps and scenes can do. While `inside` is true the town stands still and `draw` shows a room instead of it.
  */
 const base = import.meta.env.BASE_URL, get = async (path) => { const r = await fetch(base + path); if (!r.ok) throw new Error(path); return r.json(); };
-const ENTER = 4.5, FADE = 0.45, ICONS = { supermarket: '🛒', corner_shop: '🏪', bakery: '🥖', arms: '🎯', pharmacy: '💊', hospital: '🏥', police: '👮', bank: '🏦', cash_machine: '🏧', food: '🍴', bar: '☕', garage: '🔧', home: '🏠' };
+const ENTER = 4.5, FADE = 0.45;
 /** What can be shown or hidden on the map, with the kinds of places in it; the first ones are seen from further off. */
 export const LAYERS = { missions: ['home'], garage: ['garage'], banks: ['bank', 'cash_machine'], care: ['hospital', 'pharmacy'], police: ['police'], shops: ['supermarket', 'corner_shop', 'bakery', 'arms'], food: ['food', 'bar'] };
 const FAR_SEEN = ['bank', 'cash_machine', 'hospital', 'police', 'supermarket', 'garage', 'home'], BANKS = LAYERS.banks, SUMS = [10, 20, 50, 100], BILL = 60, FINE = 40, MORNING = 8 * 60, LATE = 23 * 60 + 30;
@@ -26,7 +28,7 @@ const DRIVE_IN = 14, ROOM = 3, MEND = 15, DENT = 1.2, PAINT = 45;   // metres fr
 const PAINTS = { white: '#f3f3ef', grey: '#7d8185', black: '#16181b', blue: '#2a4a78', red: '#a81e1f', green: '#2d4637', beige: '#9b8b73', yellow: '#d9a514' };
 const euro = (v) => new Intl.NumberFormat({ ca: 'ca-ES', es: 'es-ES', en: 'en-IE' }[language()], { style: 'currency', currency: 'EUR' }).format(v);
 const el = (html) => { const d = document.createElement('div'); d.innerHTML = html; const e = d.firstElementChild; document.body.append(e); return e; };
-const OFF = { inside: false, paused: false, agents: [], siren: null, rotor: null, skill: { legs: 0, wheel: 0 }, use: () => false, serve() {}, wrong() {}, crash() {}, rammed() {}, before() {}, sprint: (want) => want, hurt() {}, menu() {}, update() {}, draw() {}, paint() {}, pick: () => null, mark() {}, follow() {}, layers: [] };
+const OFF = { heading: null, hunt: null, inside: false, paused: false, agents: [], siren: null, rotor: null, skill: { legs: 0, wheel: 0 }, use: () => false, serve() {}, wrong() {}, crash() {}, rammed() {}, before() {}, sprint: (want) => want, hurt() {}, menu() {}, update() {}, draw() {}, paint() {}, pick: () => null, mark() {}, follow() {}, layers: [] };
 
 export async function setupPlay(game) {
   try { return await begin(game); } catch (e) { console.error('no missions', e); return OFF; }
@@ -37,7 +39,9 @@ async function begin({ renderer, scene, city, ground, blocks, me, keys, clock, s
   const [listed, own, items, names] = await Promise.all([get('city/places.json'), get('city/places_own.json'), get('items.json'), get('missions/index.json')]);
   const places = new Map([...listed, ...own].filter((p) => !p.gone).map((p) => [p.id, p])), missions = await Promise.all(names.map(async (id) => ({ id, ...await get(`missions/${id}/mission.json`) })));
   const cast = {}, state = new State(), say = (texts) => texts[language()] ?? texts.ca;
-  const wallet = el('<div id="wallet" class="pill"><time></time><b></b><span></span><div class="gauge" id="health"><i></i></div><div class="gauge" id="stamina"><i></i></div><div id="stars"></div></div>'), task = el('<div id="job" class="pill"></div>'), goal = el('<div id="goal" class="pill"></div>'), button = el('<button id="use" class="pill"></button>'), told = el('<div id="told" class="pill"></div>');
+  const [side, tray, corner] = ['#side', '#tray', '#corner'].map((q) => document.querySelector(q)), wallet = el('<div id="wallet" class="brief"><time></time><b></b><span></span></div>'), vitals = el('<div id="vitals" class="brief"><div id="health"><span><i></i></span></div><div id="stamina"><span><i></i></span></div></div>'), stars = el('<div id="stars" role="img"></div>');
+  const task = el('<div id="job"></div>'), goal = el('<div id="goal" class="brief"></div>'), button = el('<button id="use"></button>'), told = el('<div id="told" role="status"></div>');
+  for (const [n, e] of [['heart', vitals.children[0]], ['bolt', vitals.children[1]]]) e.prepend(sign(n)); side.prepend(vitals, goal, task); tray.append(stars, wallet, told); corner.insertBefore(button, corner.querySelector('#speed'));
   const stage = el('<div id="stage"><div class="bar"></div><div class="bar low"></div><div id="words"></div><div id="shelf"></div><button id="skip"></button></div>'), curtain = el('<div id="curtain"></div>'), pain = el('<div id="pain"></div>'), [words, shelf, skip] = ['#words', '#shelf', '#skip'].map((s) => stage.querySelector(s));
   const camera = new THREE.PerspectiveCamera(40, 1, 0.05, 40), from = new THREE.Vector3(), to = new THREE.Vector3();
 
@@ -62,13 +66,14 @@ async function begin({ renderer, scene, city, ground, blocks, me, keys, clock, s
   const mission = () => missions.find((m) => m.id === state.active && step(m)) ?? missions.find((m) => !state.done.includes(m.id) && opened(m));
   function follow(id) { state.active = id; if (state.done.includes(id) && !step(missions.find((m) => m.id === id))) state.step[id] = 0; state.save(); aim(); }
   const fits = (s, p) => s.at === p.id || (s.kinds?.includes(p.kind) && !s.empty?.includes(p.id));
-  let target = null;
+  let target = null, aimed = null, play = null;
   function aim() {
     const s = step();
     if (s?.do === 'buy' && s.items.some((i) => state.bag[i])) { onward(); return; }
     if (s?.do === 'bring' && s.wrong?.back && ![s.item, ...s.wrong.items].some((i) => state.bag[i])) { onward(-s.wrong.back); return; }   // eaten on the way
     target = where(s);
-    goal.replaceChildren(); if (s) goal.append(h('strong', {}, say(mission().title)), say(s.goal), h('small')); if (state.mark) goal.append(h('em', {}, `📍 ${state.mark.name}`), h('small', { className: 'mark' }));
+    goal.replaceChildren(); if (s) goal.append(h('strong', {}, say(mission().title)), say(s.goal), h('small')); if (state.mark) goal.append(h('em', {}, sign('pin'), ` ${state.mark.name}`), h('small', { className: 'mark' }));
+    const says = `${s ? mission().id + (state.step[mission().id] || 0) : ''}${state.mark?.name ?? ''}`; if (play?.began && says !== aimed) { aimed = says; brief(goal, 8); }
     const spot = jobs.goal ?? (target && { x: door(target)[0], z: door(target)[1] });   // work goes first
     if (spot) { beam.position.set(spot.x, ground.top(spot.x, spot.z), spot.z); beam.updateMatrixWorld(true); }
     beam.visible = !!spot;
@@ -81,7 +86,7 @@ async function begin({ renderer, scene, city, ground, blocks, me, keys, clock, s
   }
   function onward(by = 1) {
     const m = mission(), n = (state.step[m.id] || 0) + by; state.step[m.id] = n;
-    if (n >= m.steps.length) { if (!state.done.includes(m.id)) state.done.push(m.id); state.active = null; tell(`${t('missionDone')}\n${say(m.title)}`, 6); }
+    if (n >= m.steps.length) { if (!state.done.includes(m.id)) state.done.push(m.id); state.active = null; tell(`${t('missionDone')}\n${say(m.title)}`, 6, 'good'); }
     state.save(); aim();
   }
   function give(g = {}) {
@@ -92,19 +97,28 @@ async function begin({ renderer, scene, city, ground, blocks, me, keys, clock, s
 
   // ---------------------------------------------------------------- screen
   let telling = 0;
-  function tell(text, s = 4) { told.textContent = text; clearTimeout(telling); telling = setTimeout(() => { told.textContent = ''; }, s * 1000); }
+  /** `big`: 'good' or 'bad', right across the picture; else at the edge. */
+  function tell(text, s = 4, big = '') { told.textContent = text; told.className = big && `big ${big}`; clearTimeout(telling); telling = setTimeout(() => { told.textContent = ''; }, s * 1000); }
+  let money = '', body = [1, 1];
   function purse() {
-    const [time, cash, bank, health, stamina] = wallet.children, m = Math.floor(clock.minute); cash.textContent = euro(state.cash); bank.textContent = `${t('bank')} ${euro(state.bank)}`;
+    const [time, cash, bank] = wallet.children, m = Math.floor(clock.minute), now = `${state.cash} ${state.bank}`;
+    if (now !== money) { cash.replaceChildren(euro(state.cash), sign('wallet')); bank.replaceChildren(euro(state.bank), sign('card')); if (money) brief(wallet, 6); money = now; }
     time.textContent = `${t('day')} ${state.day} · ${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
-    for (const [e, v] of [[health, state.health], [stamina, state.stamina]]) { e.firstChild.style.transform = `scaleX(${v})`; e.classList.toggle('short', v < 0.25); }
+    const has = [state.health, state.stamina]; has.forEach((v, i) => { const e = vitals.children[i]; e.querySelector('i').style.transform = `scaleX(${v})`; e.classList.toggle('short', v < 0.25); });
+    if (police?.stars || has.some((v, i) => v < 0.25 || Math.abs(v - body[i]) > 0.004)) brief(vitals, 4); body = has;
+    wanted();
   }
-  const stars = wallet.querySelector('#stars');
-  function wanted() { stars.textContent = police.stars ? '★'.repeat(police.stars) + '☆'.repeat(5 - police.stars) : ''; stars.classList.toggle('lost', !police.seen); stars.setAttribute('aria-label', police.stars ? t('wanted') : ''); }
+  let sky = '';
+  /** White while they see one, flashing once they do not, red while they search about the place. */
+  function wanted() {
+    const n = police?.stars ?? 0, look = !n || police.seen ? '' : police.there ? 'search' : 'lost'; if (sky === n + look) return; sky = n + look;
+    stars.replaceChildren(...(n ? [1, 2, 3, 4, 5].map((i) => { const e = sign('star'); e.classList.toggle('lit', i <= n); return e; }) : [])); stars.className = look; stars.setAttribute('aria-label', n ? t('wanted') : '');
+  }
   /** The work that is being done: what to do, how far, how long, for how much. */
   function duty(far) {
     const j = jobs.now; task.replaceChildren(); if (!j) return;
     const s = Math.max(0, Math.ceil(j.left ?? j.limit));
-    task.append(h('strong', {}, `${WORK[j.kind].icon} ${t(`work_${j.kind}`)}`), j.wrong ? t(WORK[j.kind].wheels ? 'needCar' : 'noCar') : t(`${j.kind}_${j.stage}`, { name: jobs.goal.name }), h('small', {}, `${far(jobs.goal.x, jobs.goal.z)} · ${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')} · ${euro(jobs.pay)}`));
+    task.append(h('strong', {}, sign(j.kind), t(`work_${j.kind}`)), j.wrong ? t(WORK[j.kind].wheels ? 'needCar' : 'noCar') : t(`${j.kind}_${j.stage}`, { name: jobs.goal.name }), h('small', {}, `${far(jobs.goal.x, jobs.goal.z)} · ${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')} · ${euro(jobs.pay)}`));
   }
   /** How far it still is to the mission and to the place marked on the map. */
   function distances() {
@@ -126,16 +140,16 @@ async function begin({ renderer, scene, city, ground, blocks, me, keys, clock, s
   const wait = (s) => new Promise((r) => setTimeout(r, s * 1000)), dim = (v, s = FADE) => { curtain.style.transition = `opacity ${s}s`; curtain.style.opacity = v; return wait(s); };
   const actor = async (who) => (cast[who] ??= await Living.make(who === 'clerk' ? CLERK : await get(`characters/${who}.json`)));
   async function enter(name, who) {
-    busy = true; keys.clear(); me.v = 0; button.textContent = '';
+    busy = true; keys.clear(); me.v = 0; button.textContent = offered = '';
     try {
       const actors = await Promise.all(who.map(async (w) => [w, await actor(w)])); await dim(1);
       const r = room(name); if (!sheen) { const p = new THREE.PMREMGenerator(renderer); sheen = p.fromScene(new RoomEnvironment(), 0.04).texture; p.dispose(); } r.scene.environment = sheen; r.scene.environmentIntensity = r.light ?? 0.25; finish ??= new Finisher(renderer, r.scene, camera); finish.scene = r.scene; for (const [k, o] of Object.entries(r.things)) o.visible = r.start[k];
       for (const o of [...r.scene.children]) if (o.userData.actor) o.removeFromParent();
       for (const [w, a] of actors) { const [x, z, yaw] = r.spots[w]; a.group.position.set(x, 0, z); a.group.rotation.y = yaw; a.group.userData.actor = true; r.scene.add(a.group); }
-      show = { room: r, actors: Object.fromEntries(actors), shot: 'wide', time: 0, begun: 0, says: null }; play.inside = true; stage.classList.add('on'); document.body.classList.add('indoors'); wallet.style.zIndex = 7;
+      show = { room: r, actors: Object.fromEntries(actors), shot: 'wide', time: 0, begun: 0, says: null }; play.inside = true; stage.classList.add('on'); document.body.classList.add('indoors');
     } catch (e) { await dim(0); throw e; } finally { busy = false; }
   }
-  async function leave() { busy = true; await dim(1); shelf.replaceChildren(); words.textContent = ''; stage.classList.remove('on'); document.body.classList.remove('indoors'); wallet.style.zIndex = ''; show = null; play.inside = false; keys.clear(); busy = false; aim(); await dim(0); }
+  async function leave() { busy = true; await dim(1); shelf.replaceChildren(); words.textContent = ''; stage.classList.remove('on'); document.body.classList.remove('indoors'); show = null; play.inside = false; keys.clear(); busy = false; aim(); await dim(0); }
 
   /** A scene of a mission. Its clock is that of the voices; without them (no file, sound refused) lines last as long as they take to read. */
   async function cinema(m, name) {
@@ -240,7 +254,7 @@ async function begin({ renderer, scene, city, ground, blocks, me, keys, clock, s
 
   /** They have one: a fine, and out of the police station the next morning. */
   async function arrest(n) {
-    if (busy) return; busy = true; keys.clear(); me.v = 0; button.textContent = ''; jobs.stop(); radio.tell('caught'); tell(t('caught'), 3); await dim(1, 1.2);
+    if (busy) return; busy = true; keys.clear(); me.v = 0; button.textContent = offered = ''; jobs.stop(); radio.tell('caught'); tell(t('caught'), 3, 'bad'); await dim(1, 1.2);
     const p = nearest('police'), paid = state.charge(FINE * n); police.clear(); state.day++; last = clock.minute = MORNING; if (p) { const [x, z] = door(p); settle(x, z, Math.atan2(p.x - x, p.z - z)); }
     keys.clear(); record(); aim(); purse(); await wait(0.6); tell(`${p?.name ?? ''}\n${t('fine', { sum: euro(paid) })}`, 6); busy = false; await dim(0, 1);
   }
@@ -248,7 +262,7 @@ async function begin({ renderer, scene, city, ground, blocks, me, keys, clock, s
 
   /** No health left: one wakes up at the nearest hospital the next morning, with its bill. */
   async function faint() {
-    busy = true; keys.clear(); button.textContent = ''; jobs.stop(); tell(t('fainted'), 3); await dim(1, 1.2);
+    busy = true; keys.clear(); button.textContent = offered = ''; jobs.stop(); tell(t('fainted'), 3, 'bad'); await dim(1, 1.2);
     const p = nearest('hospital'), bill = state.charge(BILL); police.clear(); state.health = state.stamina = 1; state.day++; last = clock.minute = MORNING;
     if (p) { const [x, z] = door(p); settle(x, z, Math.atan2(p.x - x, p.z - z)); }
     keys.clear(); record(); aim(); purse(); await wait(0.6); tell(`${p?.name ?? ''}\n${t('bill', { sum: euro(bill) })}`, 6); busy = false; await dim(0, 1);
@@ -263,7 +277,7 @@ async function begin({ renderer, scene, city, ground, blocks, me, keys, clock, s
     asks: (aboard) => { aim(); if (!aboard) return; tell(t('goTo', { name: jobs.goal.name })); }, ends: (why) => { aim(); tell(t(why), 5); },
     paid: (kind, sum) => { state.earn(sum); state.worked[kind] = (state.worked[kind] ?? 0) + 1; state.save(); purse(); tell(`+ ${euro(sum)}\n${t(`work_${kind}`)}`); } });
   if (crowd) crowd.hit = (o) => police.wrong(police.agents.includes(o) ? 'police' : 'person');
-  let shaken = 0;
+  let shaken = 0, offered = '', few = [], drawn = 0;
 
   // ---------------------------------------------------------------- the clock, what is kept, the menu
   let last = clock.minute, since = 0;
@@ -275,7 +289,7 @@ async function begin({ renderer, scene, city, ground, blocks, me, keys, clock, s
   const menu = makeMenu({
     state, items, say, euro, follow, map, get volume() { return play.volume; },
     missions: () => missions.map((m) => { const s = step(m), over = state.done.includes(m.id) && !s; return { id: m.id, title: say(m.title), done: state.done.includes(m.id), followed: mission() === m, goal: over ? '' : say(s.goal), step: state.step[m.id] || 0, steps: m.steps.length, locked: opened(m) ? '' : m.after.filter((id) => !state.done.includes(id)).map((id) => say(missions.find((q) => q.id === id).title)).join(', ') }; }),
-    work: () => Object.keys(WORK).filter((k) => jobs.can(k)).map((k) => ({ kind: k, icon: WORK[k].icon, done: state.worked[k] ?? 0, on: jobs.now?.kind === k })), startWork: (k) => jobs.start(k), stopWork: () => { jobs.stop(); aim(); },
+    work: () => Object.keys(WORK).filter((k) => jobs.can(k)).map((k) => ({ kind: k, done: state.worked[k] ?? 0, on: jobs.now?.kind === k })), startWork: (k) => jobs.start(k), stopWork: () => { jobs.stop(); aim(); },
     needed: (i) => { const s = step(); return s?.item === i; },
     eat(i) { if (!state.bag[i]) return; state.take(i, -1); state.feel(items[i].effects); },
     keep(n) { record(play.flying); tell(t(state.keep(n, street()) ? 'savedGame' : 'notSaved')); },
@@ -309,13 +323,16 @@ async function begin({ renderer, scene, city, ground, blocks, me, keys, clock, s
     if (jobs.goal) list.push({ ...jobs.goal, work: true, on: true });
     if (state.mark) list.push({ ...state.mark, marked: true });
     if (shows('missions')) for (const m of missions) { const s = step(m), p = s && opened(m) && where(s); if (p) { const [x, z] = door(p); list.push({ x, z, name: `${say(m.title)} · ${p.name}`, mission: m.id, on: m === now }); } }
-    for (const [l, kinds] of Object.entries(LAYERS)) if (shows(l)) for (const p of places.values()) if (kinds.includes(p.kind) && (scale > 1.6 || FAR_SEEN.includes(p.kind))) list.push({ x: p.x, z: p.z, name: p.name, icon: ICONS[p.kind] });
+    for (const [l, kinds] of Object.entries(LAYERS)) if (shows(l)) for (const p of places.values()) if (kinds.includes(p.kind) && (scale > 1.6 || FAR_SEEN.includes(p.kind))) list.push({ x: p.x, z: p.z, name: p.name, icon: p.kind });
     return list;
   }
 
-  const play = {
+  play = {
     inside: false, flying: false, began: false, volume: null, speaker: null, state, places, mark, follow,
     get paused() { return menu.on; }, get agents() { return police.agents; }, get siren() { return police.siren; }, get rotor() { return police.air.on ? police.air : null; }, get skill() { return state.skill; }, police, radio, jobs,
+    /** For the map: where the line leads, work first, then what the player marked; where the police look for one. */
+    get heading() { return jobs.goal ?? state.mark ?? (target && { x: door(target)[0], z: door(target)[1] }); },
+    get hunt() { return police.stars && police.last ? { ...police.last, seen: police.seen, r: 75 } : null; },
     /** Something was done that is not allowed: src/play/police.js. */
     wrong(kind, much) { if (!busy && !play.inside && !play.flying) police.wrong(kind, much); },
     /** The driven car struck something with so many m/s. */
@@ -343,7 +360,7 @@ async function begin({ renderer, scene, city, ground, blocks, me, keys, clock, s
     use() { if (busy) return true; if (!near || me.mode !== 'foot') return false; visit(near).catch((e) => { console.error('mission', e); if (play.inside) leave(); }); return true; },
     sprint: (want, dt) => state.sprint(want, dt),
     update(dt, flying) {
-      play.flying = flying; play.began = true; state.heal(dt); since += dt; if (since > 10 && !busy) { since = 0; record(flying); }
+      play.flying = flying; if (!play.began) { play.began = true; aim(); } state.heal(dt); since += dt; if (since > 10 && !busy) { since = 0; record(flying); }
       police.draw(performance.now() / 1000); radio.update(dt, flying);
       if (beam.visible) { const d = Math.hypot(beam.position.x - me.x, beam.position.z - me.z); for (const m of beam.children) m.material.uniforms.o.value = m.userData.o * Math.min(1, Math.max(0, (d - 1.5) / 3)); }
       beam.scale.y = 1 + 0.06 * Math.sin(performance.now() / 400); beam.updateMatrixWorld(true);
@@ -352,7 +369,7 @@ async function begin({ renderer, scene, city, ground, blocks, me, keys, clock, s
       if (clock.minute < last - 60) state.day++; last = clock.minute; distances();
       near = null; let d = me.mode === 'foot' ? Math.min(ENTER, reach()) : ENTER;   // what one could get on goes first when it is nearer
       if (!flying && !busy && Math.abs(me.v) < 6) for (const p of places.values()) if (open(p) && Math.abs(p.x - me.x) < 40 && Math.abs(p.z - me.z) < 40) { const q = me.mode === 'car' && drivesIn(p) ? away(p) * ENTER / DRIVE_IN : away(p) * (step()?.at === p.id ? 0.6 : 1); if (q < d) { d = q; near = p; } }
-      const text = near ? (me.mode === 'foot' ? invites(near) : Math.abs(me.v) >= 1 ? '' : me.mode === 'car' && drivesIn(near) ? t('driveIn', { name: near.name }) : t('getOff', { name: near.name })) : flying || busy ? '' : boards(offer()), said = fingers() ? text.replace(/^[EQ] · /, '') : text; if (button.textContent !== said) button.textContent = said;
+      const text = near ? (me.mode === 'foot' ? invites(near) : Math.abs(me.v) >= 1 ? '' : me.mode === 'car' && drivesIn(near) ? t('driveIn', { name: near.name }) : t('getOff', { name: near.name })) : flying || busy ? '' : boards(offer()), [, key, words] = /^(?:([EQ]) · )?(.*)$/.exec(text); if (offered !== text) { offered = text; button.replaceChildren(...(key && !fingers() ? [h('kbd', {}, key)] : []), ...(words ? [words] : [])); }
       purse();
     },
     /** Shows the room; the town waits. */
@@ -369,10 +386,11 @@ async function begin({ renderer, scene, city, ground, blocks, me, keys, clock, s
     /** On the map: shops when one looks closely, and where to go. `at(x, z)` gives the place on the sheet; its middle is 0, 0. */
     paint(c, at, full, scale, w, tall) {
       c.save(); c.textAlign = 'center'; c.textBaseline = 'middle';
-      for (const p of shown(full ? scale : 0).reverse()) {
-        let [u, v] = at(p.x, p.z); const r = Math.hypot(u, v), most = w / 2 - 13;
-        if (p.icon) { if (full ? Math.abs(u) < w / 2 && Math.abs(v) < tall / 2 : r < most) { c.font = `${full ? 16 : 12}px system-ui`; c.fillStyle = '#000'; c.fillText(p.icon, u, v); } continue; }
-        if (!full) { if (r > most) { if (p.mission && !p.on) continue; u *= most / r; v *= most / r; } }
+      if (!full && !(drawn++ % 12)) few = shown(0).reverse();   // the small map is drawn every frame
+      for (const p of full ? shown(scale).reverse() : few) {
+        let [u, v] = at(p.x, p.z); const out = Math.max(Math.abs(u) / (w / 2 - 13), Math.abs(v) / (tall / 2 - 13));
+        if (p.icon) { if (full ? Math.abs(u) < w / 2 && Math.abs(v) < tall / 2 : out < 1) stamp(c, p.icon, u, v, full ? 11 : 8); continue; }
+        if (!full) { if (out > 1) { if (p.mission && !p.on) continue; u /= out; v /= out; } }
         c.beginPath(); c.arc(u, v, full ? 12 : 9, 0, 7); c.fillStyle = p.work ? '#4fc27a' : p.marked ? '#a03ad0' : p.on ? '#f2b51f' : '#fff'; c.strokeStyle = p.marked ? '#fff' : '#3a2a00'; c.lineWidth = 2; c.fill(); c.stroke();
         c.fillStyle = p.marked ? '#fff' : '#221800'; c.font = `800 ${full ? 17 : 13}px system-ui`; c.fillText(p.work ? '€' : p.marked ? '×' : '!', u, v + 1);
       }
@@ -395,7 +413,7 @@ async function begin({ renderer, scene, city, ground, blocks, me, keys, clock, s
     if (e.code === 'Escape' || e.code === 'Enter') show.end?.(); else if (e.code === 'Space') show.next?.();
   }, true);
   const named = () => { const p = places.get('home'); if (p) p.name = t('home'); }; named();
-  onLanguage(() => { named(); wanted(); aim(); purse(); if (show) show.key = null; });
+  onLanguage(() => { named(); money = ''; offered = null; aim(); purse(); if (show) show.key = null; });
   aim(); purse();
   return play;
 }

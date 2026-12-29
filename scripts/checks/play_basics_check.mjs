@@ -32,10 +32,10 @@ try {
   await press('Escape'); await wait(0.3); check('Escape opens the menu', await page.evaluate(() => game.play.paused)); await click('Opcions'); await shot('7_options'); await press('Escape'); await wait(0.3); check('Escape opens and shuts', !(await page.evaluate(() => game.play.paused)));
 
   await press('KeyM'); await wait(0.5); await shot('8_map'); await page.mouse.click(760, 420); await wait(0.3); check('a spot has a name', (await text('#atlas section strong')).length > 2, await text('#atlas section strong')); await shot('9_spot');
-  await page.evaluate(() => { document.querySelectorAll('#atlas section button')[0].click(); }); await press('Escape'); await wait(0.6); check('destination marked', (await text('#goal')).includes('📍'), await text('#goal'));
+  await page.evaluate(() => { document.querySelectorAll('#atlas section button')[0].click(); }); await press('Escape'); await wait(0.6); check('destination marked', (await text('#goal')).includes('Eixample'), await text('#goal'));
 
   const car = await page.evaluate(() => { const { me, cars } = game, c = cars.all.toSorted((a, b) => Math.hypot(a.x - me.x, a.z - me.z) - Math.hypot(b.x - me.x, b.z - me.z))[0]; game.put(c.x + 1.8 * Math.cos(c.yaw), c.z - 1.8 * Math.sin(c.yaw), c.yaw); game.change(); return game.me.mode; });
-  await page.waitForFunction('game.driving', { timeout: 60000 }); await page.keyboard.down('KeyW'); await wait(1.5); await shot('10_car'); check('dashboard', car === 'car' && /[1-5]$/.test((await text('#dash')).trim()), await text('#dash')); await page.keyboard.up('KeyW');
+  await page.waitForFunction('game.driving', { timeout: 60000 }); await page.keyboard.down('KeyW'); await wait(1.5); await shot('10_car'); check('dashboard', car === 'car' && parseInt(await text('#speed')) > 0 && (await text('#dash')).length > 3, await text('#dash')); await page.keyboard.up('KeyW');
   await page.evaluate(() => { game.car.hurt = 200; }); await wait(0.5); check('a wreck says so', (await text('#dash')).includes('motor'), await text('#dash')); await shot('11_wreck');
 
   await page.evaluate(() => { const { me, play, bike } = game, p = [...play.places.values()].find((q) => q.id === 'casa_boada'), [x, z] = p.door; game.settle(x, z, Math.atan2(x - p.x, z - p.z)); me.mode = 'bike'; me.v = 15; play.state.health = 1; });

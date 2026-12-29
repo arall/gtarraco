@@ -142,6 +142,4 @@ Aim for 60 fps; a house 10 m wide and 20 m high may take about 25,000 triangles 
 - Roofs come from the aerial LiDAR (`src/city/measured.js`); glass roofs, plants on terraces and very broken roofs come out rough, and houses with `bodies` do not use it.
 - Wanted by several reviews and not built yet: curved fins, slanting walls.
 - Some 30 buildings can be ridden into through gaps; one blank dark wall stands in Carrer d'en Ventallols.
-- Riding still has one to three frames of 50-70 ms a street, probably old facade photographs being uploaded.
-- Before the whole centre is described: merge far fronts by block, load them and their descriptions by distance, and split roofs into tiles
-  of about 50 m so that they can be hidden.
+- Riding still has frames of 60-100 ms: paving laid all at once when one comes near it, and the collector of the browser clearing memory. The published game has no facade photographs, so these are not the cause there.

@@ -237,6 +237,17 @@ Run `ixart_ground.py` after `rambla_west_ground.py` and `august_ground.py`.
 The connector uses both pairs of kerb endpoints. Kerb positions behind parked cars,
 the slab repeat and the worn parking dashes are estimates.
 
+## Access and surface checks
+
+List both ends of the street, side entrances, changes of level and the edges shared with landmarks. For each connection:
+
+Run `python3 scripts/ground/street_bumps.py Enrejolat --top 10` with the street name. Omit the name for a citywide ranking. This screens the base grid only: verify peaks in the game, where terraces and excavations may override that grid.
+
+1. Save eye-level views looking both ways and down at the join. Include both landings and the first and last step. Repeat at a distance to check the simpler mesh. Look for daylight under the floor, exposed terrain and seams behind kerbs.
+2. Walk from several metres before the entrance to several metres past the exit and back using normal controls. Check the middle and both margins of the usable width. A camera moved along a path bypasses collision. Check that rails stop at the opening, their collision segments agree, and the player cannot fall through the protected edge.
+3. Sample `ground.top` along and across the path at 25 cm intervals. Compare consecutive slopes and the departure from a straight grade over 2 and 4 m. Inspect sudden reversals, isolated peaks and dips against camera levels and LiDAR. Separate stair risers, kerbs, drains and real changes of grade. Keep the measured fall; adjust only unsupported deviations through `street_levels.py`. Check nearby thresholds, crossings and excavations again.
+4. Record path endpoints, directions, failed positions and remaining uncertainties in the PR. A blocked entrance or open seam needs repair and a repeat walk before delivery. For example, at Enrejolat walk the western stairs as well as the eastern landing.
+
 ## Another street
 1. `Axis(a, b)` in `ground_views.py`, then `mosaic`: where two roadways lie at different heights read each with its `row` of cameras; with a `lift` for pavements, with `slope=True` on a hill (it takes the fall from the camera of the car).
    The panoramas are turned by `TURN` (`views.py`); the Rambla was read before that was known, up to 10 cm off at 5 m.

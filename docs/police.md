@@ -25,7 +25,7 @@ Every deed gives points (`WRONG`), up to 12 (`MOST`).
 
 A witness is somebody on foot who is not lying, or a car of the traffic, with no wall between. Without one a deed does not count, also when one has stars already. Nothing counts while flying, inside a building or during an arrest.
 
-**The call** (`CALL`): the police know nothing until somebody has told them. The nearest witness takes 1.5 to 3 s to get his telephone out and talks for 4 to 7 s; only then come points, stars and radio. Who walks stops and holds the telephone to his ear.
+**The call** (`CALL`): the police know nothing until somebody has told them. The nearest witness takes 1.5 to 3 s to get his telephone out and talks for 4 to 7 s; only then come points, stars and radio. Who walks stops and holds the telephone to his ear; who runs from what he saw calls as he runs.
 Knocked down before he is through, he tells nobody, but another who sees the place may begin anew. What adds up to less than a star is not worth a call and fades. When the police see it themselves, or one of them is struck, it counts at once.
 
 **What they know** (`known`): the car or the bike, and the person. A witness always tells the first; the person only when he saw him on foot from within 20 m, in a car from within 6 m, or getting into it. Whoever of the police sees him learns the rest.

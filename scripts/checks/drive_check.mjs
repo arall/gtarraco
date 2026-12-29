@@ -26,6 +26,9 @@ function place({ top = () => 0, walls = [], passing = () => [], more = {}, fps =
   const z = me.z; let dive = 0; run(10, { back: true }, () => { dive = Math.min(dive, car.pitch); return me.v > 0.6; }); check('and to a stop', z - me.z > 33 && z - me.z < 60 && dive * deg < -0.5, `${(z - me.z).toFixed(1)} m, nose ${(dive * deg).toFixed(1)} degrees`);
   run(3, { back: true }); check('goes back', me.v < -2, `${(me.v * 3.6).toFixed(0)} km/h`); }
 
+{ const stops = (own) => { const { me, run } = place({ kind: own }); run(90, { gas: true }, () => me.v < 100 / 3.6); const z = me.z; run(12, { back: true }, () => me.v > 0.6); return z - me.z; }, car = stops({ ...kind, kg: 1300, kw: 85 }), van = stops({ L: 5.932, W: 2.02, H: 2.62, base: 3.665, axles: [1.2, 4.865], track: 0.898, radius: 0.328, kg: 3500, kw: 120 });
+  check('a van needs longer to stop than a car', van > car * 1.05 && van < car * 1.5, `${van.toFixed(1)} and ${car.toFixed(1)} m`); }
+
 { const { me, run } = place(); let x0 = 9, x1 = -9; run(1, { gas: true }); run(30, { want: 1 }, (t) => { x0 = Math.min(x0, me.x); x1 = Math.max(x1, me.x); return t < 1 || me.x < x0 + 0.5 || true; }); check('A goes to the left', x0 < -2 && x1 < 1, `${x0.toFixed(1)} to ${x1.toFixed(1)} m`); }
 
 for (const v of [50, 90]) {

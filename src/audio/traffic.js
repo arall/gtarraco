@@ -52,7 +52,7 @@ export function createTraffic(ctx, output, noise, blows) {
       if (now >= v.look) { v.open = clear(c) ? 1 : 0; v.look = now + 0.25; }
       // up a gear at once, down only when well below it
       while (c.v > GEARS[v.gear][0]) v.gear++; while (v.gear && c.v < GEARS[v.gear - 1][0] * 0.8) v.gear--;
-      const rpm = Math.max(820 + 90 * v.own, c.v * GEARS[v.gear][1] * (0.93 + 0.14 * v.own)), closing = dt > 0 ? Math.max(-40, Math.min(40, (v.d - d) / dt)) : 0, bent = 343 / (343 - closing), fast = Math.min(1, c.v / 14);
+      const rpm = Math.max(820 + 90 * v.own, c.v * GEARS[v.gear][1] * (0.93 + 0.14 * v.own)), closing = dt > 0 ? Math.max(-40, Math.min(40, (v.d - d) / dt)) : 0, bent = 343 / (343 - closing), fast = Math.min(1, Math.abs(c.v) / 14);
       if (c.bus) {
         const doors = c.bus.wait > .85;
         if (doors !== v.doors) air(v, doors);

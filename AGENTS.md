@@ -22,6 +22,14 @@ default), Spanish and English: add every text to `src/ui/i18n.js`, or `src/ui/jo
 9. Commit messages carry no "Co-Authored-By" or "Generated with" lines for AI tools.
 10. If `local/dev.md` exists, read it: what only this developer has (machines, tools, accounts). It is not in git; name nothing of it in what is committed.
 
+## Concurrent work
+Use `python3 scripts/agents.py` from the root with these commands. Worktrees share the registry on this machine.
+Use a distinct session per agent. If the tool cannot detect your session, prefix every command (including job scripts) with the same unique `AGENT_ID`.
+1. Run `status`, then `start "short task"`. Check existing changes with `git status`.
+2. Before editing, `claim path ...` including generated outputs you will change. For a house or batch also claim `house:ID` or `batch:NAME` (separate labels). On conflict, stop and `send ID "message"` or work elsewhere. Claims are advisory.
+3. Check `status` every 20 minutes and after long jobs. It shows messages and renews claims; `inbox` clears messages after reading. After an hour idle, register and claim again if missing. Use `broadcast "message"` for everyone and `resources` for the job queue.
+4. `release path ...` as you go and `done` before handing back control.
+
 ## Where things are
 | | |
 |---|---|

@@ -1,8 +1,8 @@
 /** Metres a pixel of the picture; pixels a page of it is wide, and with a rim of its neighbours' pixels, so that they blend across. */
 const PX = 0.2;
-export const PAGE = 256, RIMMED = PAGE + 2;
+export const PAGE = 64, RIMMED = PAGE + 2;
 /** So many pages lie side by side in a layer, and as many below each other: a graphics card need not take more than 256 layers. */
-export const ACROSS = 4, SHEET = ACROSS * RIMMED;
+export const ACROSS = 16, SHEET = ACROSS * RIMMED;
 export function sizeOf(list) {
   const all = list.flatMap((d) => d.outline.flatMap((p) => p[0])), min = (i) => Math.floor(all.reduce((m, p) => Math.min(m, p[i]), 1e9)) - 2, max = (i) => Math.ceil(all.reduce((m, p) => Math.max(m, p[i]), -1e9)) + 2;
   const x0 = min(0), z0 = min(1), W = Math.round((max(0) - x0) / PX), H = Math.round((max(1) - z0) / PX);

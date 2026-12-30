@@ -1,11 +1,12 @@
 import { tighten, tightReady } from '../engine/tighten.js';
 import { Spares } from '../engine/spares.js';
-import { shed, shedTexture } from '../engine/lean.js';
+import { phone, shed, shedTexture } from '../engine/lean.js';
 import { ACROSS, PAGE, RIMMED, SHEET, drawClearing, sizeOf } from './clearing.js';
 import * as THREE from 'three';
 import { NOISE } from './ground.js';
-import { stack } from './surfaces.js';
-import { without } from '../fronts/floors.js';
+import { GROUND_SCANS, stack } from './surfaces.js';
+import { prepareParts } from './paving_prepare.js';
+import { heavyOutline, split } from './paving_parts.js';
 import { random } from './buildings.js';
 
 /** Every surface has a number; the shader draws its pattern in real metres. */
@@ -22,7 +23,6 @@ const FAMILIES = [
   ['lawn', 'ivy', 'earth', 'pit', 'gravel', 'yard', 'worn', 'sage', 'sheet', 'matdark', 'matsky', 'matred', 'matwhite'],
 ];
 const FAMILY = KINDS.map((k) => Math.max(0, FAMILIES.findIndex((f) => f.includes(k))));
-const SCANS = ['tar', 'grain', 'pebble', 'grass', 'soil'].map((n) => `ground/${n}`);
 /** The road lies this much under the old terrain, so that the pavements meet the doors; FADE: how fast it gets there; LIFT: how much the new ground
  *  stands over the old one where the two dissolve into each other. */
 const SUNK = 0.12, FADE = 3, LIFT = 0.014;
@@ -284,7 +284,9 @@ function* layAreas(mould, { data, ground, level, follow }, list, far) {
   const cutUp = (piece) => {
     const { p, under = 0 } = piece;
     some.clear(); others.clear();
-    for (const q of piece.parts ??= split(p, data.cuts || [])) some.add(q);
+    const parts = piece.parts ??= split(p, data.cuts || []);
+    if (Array.isArray(parts)) { for (const q of parts) some.add(q); }
+    else for (let i = parts.from; i < parts.stop; i++) some.copy(parts, i);
     mine();
     // Along the creases of the terrain: every piece then lies flat on it, and neighbours share their edges.
     slice(some, 0, some.n, others, 1, 0, st, ground.x0); swap(); mine();
@@ -350,11 +352,6 @@ function* layAreas(mould, { data, ground, level, follow }, list, far) {
       for (const [q, g] of [[A, h], [B, h], [B, other], [A, h], [B, other], [A, other]]) mould.point(y(q, g), n, [0, 0], [1, 1], K.concrete, 0.2);
     }
   }
-}
-/** A ring with its holes in triangles, less what the porches take out of them. */
-function split(p, cuts) {
-  const [outer, ...holes] = p.map((r) => r.map(([x, z]) => new THREE.Vector2(x, z))), all = p.flat();
-  return without(THREE.ShapeUtils.triangulateShape(outer, holes).map((t) => t.map((i) => all[i])), cuts);
 }
 const cross = (r) => r.reduce((n, p, i) => { const q = r[(i + 1) % r.length]; return n + p[0] * q[1] - p[1] * q[0]; }, 0);
 
@@ -477,7 +474,7 @@ function layCubes(mould, { data, ground, level }) {
 }
 
 async function pavingMaterials() {
-  const [scans, bumps] = await Promise.all([stack(SCANS, 'c'), stack(SCANS, 'n')]);
+  const [scans, bumps] = await Promise.all([stack(GROUND_SCANS, 'c'), stack(GROUND_SCANS, 'n')]);
   return FAMILIES.map((_, family) => familyMaterials(family, scans, bumps));
 }
 
@@ -951,12 +948,17 @@ export async function makePaving(list, ground, cuts = []) {
   // Landmarks may change `ground.at` later; the stones go on lying on the ground as it is now.
   const still = { at: ground.at.bind(ground), step: ground.step, x0: ground.x0, z0: ground.z0, nx: ground.nx, holes: ground.holes };
   const waiting = new Set(), from = new THREE.Vector3();
+  const outlines = [];
   let all = true;   // a part has come that nobody has looked at yet
   const stretches = list.map((data) => {
     const level = levels(data, still, (x, z) => top(x, z) - ground.at(x, z)), book = { data, ground: still, level, follow: along(data.kerbs) };
     book.kerbs = kerbsOf(book);
     // A floor under it all, so that no light comes through the seams
     book.pieces = [...data.outline.map((p) => ({ k: 'mortar', h: 0, o: [0, 0], a: 0, p, under: 0.2 })), ...data.areas.map((q) => ({ ...q }))];
+    if (!phone) {
+      for (const piece of book.pieces) if (heavyOutline(piece)) outlines.push(piece);
+      for (const piece of data.plain ?? []) if (heavyOutline(piece)) outlines.push(piece);
+    }
     book.rim = [0, 1].map((i) => { const v = data.outline.flatMap((p) => p[0].map((q) => q[i])); return [Math.min(...v), Math.max(...v)]; });
     book.y = still.at((book.rim[0][0] + book.rim[0][1]) / 2, (book.rim[1][0] + book.rim[1][1]) / 2);
     waiting.add(book);
@@ -970,6 +972,7 @@ export async function makePaving(list, ground, cuts = []) {
     for (const [x, z] of data.cubes) share(placeOf(x, z)).cubes = true;
     return { data, beds: [], ...standing(book) };
   });
+  prepareParts(outlines, cuts);
   /** The plainer version of a whole stretch, a little at a time. */
   function* layFar(book) {
     const { data } = book, far = new Mould(), areas = book.pieces.slice(data.outline.length);

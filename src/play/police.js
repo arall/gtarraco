@@ -14,7 +14,7 @@ import { Helicopter } from './helicopter.js';
  * They know nothing by themselves: somebody has to see it and call (`call`), unless one of them is there. They go by what they were told (`known`), and the place stays watched when all is over (`hot`).
  */
 const STARS = [1, 2.4, 4.2, 6.5, 9.5], MOST = 12;                      // points from which there are so many stars
-const WRONG = { steal: 1, person: 1.2, crash: 0.07, thing: 0.4, police: 2 };   // points; for a crash, for every m/s
+const WRONG = { steal: 1, carjack: 1.6, person: 1.2, crash: 0.07, thing: 0.4, police: 2 };   // points; for a crash, for every m/s
 const AGENTS = 8, EVERY = 4;                                          // on foot at once, seconds between two cars
 export const RULES = { SIGHT: 75, HIDE: 11, CLOSE: 12 };                // metres one is seen; seconds unseen for a star; metres at which they know one by his face though the car is another. These, CALL and HOT are changed by playground/wanted.html
 const WITNESS = 35, THEFT = 15, NEAR = 24;                  // metres from which others tell, and tell of a car that is taken, metres at which the crew gets out
@@ -89,7 +89,7 @@ export class Police {
     this.ring(who, { kind, points, at, tells: this.told(who, kind) });
   }
   /** What a witness can tell of him. */
-  told(who, kind) { const d = Math.hypot(who.x - this.me.x, who.z - this.me.z); return { look: this.guise, person: kind === 'steal' || (this.me.mode === 'car' ? d < FACE && !who.fallen : d < 20) }; }
+  told(who, kind) { const d = Math.hypot(who.x - this.me.x, who.z - this.me.z); return { look: this.guise, person: kind === 'steal' || kind === 'carjack' || (this.me.mode === 'car' ? d < FACE && !who.fallen : d < 20) }; }
   ring(who, what) { const s = ([a, b]) => a + (b - a) * this.dice(), talk = s(CALL.talk); this.call = { ...what, who, card: who.card, down: !!who.fallen, talk, left: s(CALL.notice) + talk }; this.changed(); }
   hush() { if (this.call?.who.walker) this.call.who.phones = false; this.call = null; }
 

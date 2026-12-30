@@ -18,6 +18,7 @@ Every deed gives points (`WRONG`), up to 12 (`MOST`).
 | Deed | Points | When |
 |---|---|---|
 | `steal` | 1 | getting into a car not yet taken, seen from within 15 m |
+| `carjack` | 1.6 | a driver is pulled out of his car ([`carjack.md`](carjack.md)); if nobody else saw it he calls himself, once he is up |
 | `person` | 1.2 | somebody is run over; if nobody else saw it he calls himself, once he is up |
 | `crash` | 0.07 for every m/s | the driven car strikes something at 5 m/s or more, once in 0.7 s at most, seen from within 35 m |
 | `thing` | 0.4 | a lamp, a signal or the like is knocked down, seen from within 35 m |

@@ -5,7 +5,8 @@ Written by `python3 scripts/street/radio.py`; do not edit it by hand. How to hel
 | Recordings | |
 |---|---|
 | good | 78 |
-| **all** | **78** |
+| recorded, to be listened to | 4 |
+| **all** | **82** |
 
 ## Avisos
 
@@ -13,6 +14,8 @@ Written by `python3 scripts/street/radio.py`; do not edit it by hand. How to hel
 |---|---|---|---|---|
 | `steal_0` | One steals a car and somebody sees it | central | Atenció a totes les unitats, robatori de vehicle. {place}. | Montserrat: good<br>Roger: good |
 | `steal_1` |  |  | Central a patrulles, s'acaben d'endur un cotxe. {place}. | Montserrat: good<br>Roger: good |
+| `carjack_0` | One takes a car from its driver and the police are told | central | Atenció a totes les unitats, robatori amb violència. Han tret un conductor del seu cotxe. {place}. | Montserrat: recorded, to be listened to<br>Roger: recorded, to be listened to |
+| `carjack_1` |  |  | Central a patrulles, acaben d'atracar un conductor i se li han endut el cotxe. {place}. | Montserrat: recorded, to be listened to<br>Roger: recorded, to be listened to |
 | `person_0` | One runs somebody over | central | Atenció, atropellament amb fugida. {place}. Hi ha una persona ferida. | Montserrat: good<br>Roger: good |
 | `person_1` |  |  | Central a patrulles, han atropellat un vianant. {place}. L'ambulància ja hi va. | Montserrat: good<br>Roger: good |
 | `crash_0` | One crashes, and that brings the first star | central | Central a patrulles, conductor perillós. {place}. | Montserrat: good<br>Roger: good |

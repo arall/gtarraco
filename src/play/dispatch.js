@@ -7,9 +7,9 @@ import { district, sites } from '../ui/atlas.js';
  */
 const base = import.meta.env.BASE_URL, get = async (n) => (await fetch(`${base}radio/${n}.json`)).json();
 // How much each matters: what matters more goes first, and from LAST on it is still said when all stars are gone
-const WEIGHT = { caught: 9, clear: 8, police: 7, through: 6, person: 5, steal: 5, crash: 5, thing: 5, seen: 4, again: 4, lost: 4, mossos: 3, arro: 3, gei: 3, block: 3, car: 3, changed: 3, cruiser: 3, foot: 3, bike: 3, stuck: 2, sent: 2, air_comes: 3, air_seen: 2, air_lost: 2, cool: 2, where: 1, fast: 1, search: 1 }, LAST = 8;
+const WEIGHT = { caught: 9, clear: 8, police: 7, through: 6, carjack: 6, person: 5, steal: 5, crash: 5, thing: 5, seen: 4, again: 4, lost: 4, mossos: 3, arro: 3, gei: 3, block: 3, car: 3, changed: 3, cruiser: 3, foot: 3, bike: 3, stuck: 2, sent: 2, air_comes: 3, air_seen: 2, air_lost: 2, cool: 2, where: 1, fast: 1, search: 1 }, LAST = 8;
 const AGAIN = { person: 25, police: 25, sent: 25, where: 20, fast: 40, search: 16, foot: 15, bike: 30, block: 15, stuck: 30, air_seen: 30, air_lost: 30 };   // seconds until the same is said again
-const STALE = 7, SLOW = { steal: 15, person: 15, crash: 15, thing: 15, police: 15, sent: 16, car: 12, changed: 12, mossos: 15, arro: 15, gei: 15, air_comes: 25, air_seen: 16, air_lost: 16, block: 16, where: 12, caught: 20, clear: 20 };   // seconds after which nobody wants to hear it any more
+const STALE = 7, SLOW = { carjack: 15, steal: 15, person: 15, crash: 15, thing: 15, police: 15, sent: 16, car: 12, changed: 12, mossos: 15, arro: 15, gei: 15, air_comes: 25, air_seen: 16, air_lost: 16, block: 16, where: 12, caught: 20, clear: 20 };   // seconds after which nobody wants to hear it any more
 const GAP = 0.9, CALM = 4;                       // seconds of silence between two messages; before one that matters little
 const ANSWER = { police: 'police_back', lost: 'lost_back', caught: 'caught_back' }, SUPPORT = { 2: 'mossos', 4: 'arro', 5: 'gei' };
 const READ = [1.4, 0.055], STAYS = 0.4;          // seconds to read what is not heard, and more for every letter; that a subtitle stays after the voice
@@ -48,8 +48,8 @@ export class Dispatch {
   tell(what, kind, at = this.jot()) {
     this.load();
     if (what === 'deed') {
-      const first = this.police.stars && !this.stars, described = first && at.car && (kind === 'steal' || at.called);
-      if (kind === 'person' || kind === 'police' || first) this.add(kind, described ? [OURS.test(at.car.name) ? 'cruiser' : 'car'] : [], at); if (described) this.known = this.now(at);
+      const first = this.police.stars && !this.stars, described = first && at.car && (kind === 'steal' || kind === 'carjack' || at.called);
+      if (kind === 'person' || kind === 'police' || kind === 'carjack' || first) this.add(kind, described ? [OURS.test(at.car.name) ? 'cruiser' : 'car'] : [], at); if (described) this.known = this.now(at);
     }
     else if (what === 'caught') { this.queue = []; this.add('caught'); }
     else if (what === 'clear') { this.queue = []; this.add('clear'); }

@@ -22,7 +22,7 @@ export function setupHud(my) {
   function hud() {
     navigation.follow();
     if (my.tick++ % 6) return;
-    const trip=my.play.transit?.trip;
+    const trip=my.play.calls?.riding ?? my.play.transit?.trip;
     document.body.dataset.mode = fly.on ? 'fly' : trip ? 'bus' : me.mode;
     $('#speed span').textContent = Math.round(fly.on ? fly.y - me.y : Math.abs(trip?.car?.v ?? me.v) * 3.6);
     $('#speed small').textContent = fly.on ? words('high') : 'km/h';

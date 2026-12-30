@@ -16,6 +16,9 @@ import { Police } from './police.js';
 import { Routines } from '../street/routines.js';
 import { Riders } from '../street/riders.js';
 import { Transit } from '../player/transit.js';
+import { Calls } from './calls.js';
+import { phone } from '../ui/phone.js';
+import { distance } from '../street/calls.js';
 import { Cries } from './cries.js';
 import { Dispatch } from './dispatch.js';
 import { Finisher } from '../engine/finish.js';
@@ -136,7 +139,7 @@ async function begin({ renderer, scene, city, ground, blocks, me, keys, clock, s
     const [a, b] = [goal.querySelector('small:not(.mark)'), goal.querySelector('.mark')];
     if (a) a.textContent = target ? far(...door(target)) : ''; if (b && state.mark) b.textContent = far(state.mark.x, state.mark.z);
     duty(far);
-    if (state.mark && Math.hypot(state.mark.x - me.x, state.mark.z - me.z) < 12) { tell(`${t('arrived')}\n${state.mark.name}`); mark(null); }
+    if (!calls?.taxi && state.mark && distance(me,state.mark)<12) { tell(`${t('arrived')}\n${state.mark.name}`); mark(null); }
   }
   function mark(to) { state.mark = to && { x: to.x, z: to.z, name: to.name }; state.save(); aim(); }
   const beam = new THREE.Group();
@@ -336,7 +339,16 @@ async function begin({ renderer, scene, city, ground, blocks, me, keys, clock, s
   // ---------------------------------------------------------------- the clock, what is kept, the menu
   let last = clock.minute, since = 0;
   if (state.minute !== null) last = clock.minute = state.minute;
-  let transit;
+  let transit, mobile;
+  const calls = traffic && new Calls({ traffic, me, state, reflect: m => play.reflect?.(m),
+    available: () => !busy && !play.flying && !play.inside && !transit?.trip && !jobs.now && me.mode === 'foot' && !me.low,
+    notify(kind,key,fare) {
+      if (key === 'cabPaid') { if (state.mark && distance(state.mark,me)<12) mark(null); record(false); purse(); }
+      mobile.notify(kind,key,fare);
+    },
+    doors({x,z}) { play.sound?.knock('open',.3,x,z); play.sound?.knock('shut',.45,x,z,.62); },
+  });
+  police.injury = at => calls?.request('ambulance',at,null,true);
   if (crowd && traffic) {
     crowd.routines=new Routines(crowd,clock);
     crowd.routines.shops(places.values());
@@ -351,16 +363,16 @@ async function begin({ renderer, scene, city, ground, blocks, me, keys, clock, s
   /** Writes the game down. A place under the ground or in the air is not kept, nor one of a town built in part. */
   function record(flying) {
     state.minute = Math.round(clock.minute * 10) / 10;
-    const p=transit?.trip?.origin ?? me;
+    const p=calls?.riding?.origin ?? transit?.trip?.origin ?? me;
     if (!flying && !me.low && !zone) state.at = { x: Math.round(p.x * 10) / 10, z: Math.round(p.z * 10) / 10, yaw: Math.round(p.yaw * 100) / 100 };
     return state.save();
   }
   /** A kept game, or a new one. */
-  function load(kept) { jobs.stop(); police.clear(); state.set(kept); dress(); last = clock.minute = state.minute ?? MORNING; if (state.at) settle(state.at.x, state.at.z, state.at.yaw); else settle(); state.save(); play.loaded?.(); }
+  function load(kept) { calls?.reset(); mobile?.reset(); jobs.stop(); police.clear(); state.set(kept); dress(); last = clock.minute = state.minute ?? MORNING; if (state.at) settle(state.at.x, state.at.z, state.at.yaw); else settle(); state.save(); play.loaded?.(); }
   const menu = makeMenu({
     state, items, say, euro, follow, now: hour, chart: (mode) => play?.chart?.(mode), get volume() { return play.volume; },
     missions: () => missions.map((m) => { const s = step(m), over = state.done.includes(m.id) && !s; return { id: m.id, title: say(m.title), done: state.done.includes(m.id), followed: mission() === m, far: s && opened(m) && where(s) ? far(...door(where(s))) : '', goal: over ? '' : say(s.goal), step: state.step[m.id] || 0, steps: m.steps.length, locked: opened(m) ? '' : m.after.filter((id) => !state.done.includes(id)).map((id) => say(missions.find((q) => q.id === id).title)).join(', ') }; }),
-    work: () => Object.keys(WORK).filter((k) => jobs.can(k)).map((k) => ({ kind: k, done: state.worked[k] ?? 0, on: jobs.now?.kind === k })), startWork: (k) => jobs.start(k), stopWork: () => { jobs.stop(); aim(); },
+    work: () => Object.keys(WORK).filter((k) => jobs.can(k) && !calls?.riding).map((k) => ({ kind: k, done: state.worked[k] ?? 0, on: jobs.now?.kind === k })), startWork: (k) => jobs.start(k), stopWork: () => { jobs.stop(); aim(); },
     needed: (i) => { const s = step(); return s?.item === i; },
     eat(i) { if (!state.bag[i]) return; state.take(i, -1); state.feel(items[i].effects); },
     keep(n) { record(play.flying); tell(t(state.keep(n, street()) ? 'savedGame' : 'notSaved')); },
@@ -393,18 +405,19 @@ async function begin({ renderer, scene, city, ground, blocks, me, keys, clock, s
     const list = [], shows = (l) => !options.hidden.includes(l), now = mission();
     if (jobs.goal) list.push({ ...jobs.goal, work: true, on: true });
     if (state.mark) list.push({ ...state.mark, marked: true });
+    if (calls?.pickup) list.push({ ...calls.pickup, icon:'taxi', name:t('callTaxi') });
     if (shows('missions')) for (const m of missions) { const s = step(m), p = s && opened(m) && where(s); if (p) { const [x, z] = door(p); list.push({ x, z, name: `${say(m.title)} · ${p.name}`, mission: m.id, on: m === now }); } }
     for (const [l, kinds] of Object.entries(LAYERS)) if (shows(l)) for (const p of places.values()) if (kinds.includes(p.kind) && (scale > 1.6 || FAR_SEEN.includes(p.kind))) list.push({ x: p.x, z: p.z, name: p.name, icon: p.kind });
     return list;
   }
 
   play = {
-    transit,
+    transit, calls,
     get cashier() { return show?.actors.clerk?.card ?? null; },
     inside: false, flying: false, began: false, volume: null, speaker: null, cry: null, cries, state, places, mark, follow,
-    get paused() { return menu.on; }, get agents() { return police.agents; }, get siren() { return police.siren; }, get rotor() { return police.air.on ? police.air : null; }, get skill() { return state.skill; }, police, radio, jobs,
+    get paused() { return menu.on; }, get agents() { return police.agents; }, get siren() { return calls ? calls.siren(police.siren) : police.siren; }, get rotor() { return police.air.on ? police.air : null; }, get skill() { return state.skill; }, police, radio, jobs,
     /** For the map: where the line leads, work first, then what the player marked; where the police look for one. */
-    get heading() { return jobs.goal ?? state.mark ?? (target && { x: door(target)[0], z: door(target)[1] }); },
+    get heading() { return calls?.pickup ?? calls?.riding?.goal.exit ?? jobs.goal ?? state.mark ?? (target && { x: door(target)[0], z: door(target)[1] }); },
     get hunt() { const { hot } = police; return hot ? { x: hot.x, z: hot.z, r: hot.r, seen: false } : police.stars && police.last ? { ...police.last, seen: police.seen, r: 75 } : null; },
     /** Something was done that is not allowed: src/play/police.js. */
     wrong(kind, much) { if (!busy && !play.inside && !play.flying) police.wrong(kind, much); },
@@ -425,7 +438,7 @@ async function begin({ renderer, scene, city, ground, blocks, me, keys, clock, s
     /** Set by src/ui/atlas.js: how the large map is seen behind the menu. */
     chart: null,
     /** Opens a page of the menu. */
-    menu(tab) { if (!busy && !play.inside) menu.open(tab); },
+    menu(tab) { mobile?.close(); if (!busy && !play.inside) menu.open(tab); },
     /** `harm`: share of one's health that a blow costs. */
     hurt(harm) {
       if (busy || play.inside || play.flying || harm <= 0) return; const cost = state.hurt(harm); if (cost < 0.01) return;
@@ -435,6 +448,7 @@ async function begin({ renderer, scene, city, ground, blocks, me, keys, clock, s
     /** The key to go in was pressed; true when it was for us. */
     use() {
       if (busy || play.paused || play.inside) return true;
+      if (calls?.use()) { mobile.close(); return true; }
       if (!play.flying && transit?.use()) return true;
       if (!near || me.mode !== 'foot') return false;
       visit(near).catch((e) => { console.error('mission', e); if (play.inside) leave(); }); return true;
@@ -442,7 +456,7 @@ async function begin({ renderer, scene, city, ground, blocks, me, keys, clock, s
     sprint: (want, dt) => state.sprint(want, dt),
     update(dt, flying) {
       play.flying = flying; if (!play.began) { play.began = true; aim(); } state.heal(dt); since += dt; if (since > 10 && !busy) { since = 0; record(flying); }
-      police.draw(performance.now() / 1000); radio.update(dt, flying);
+      mobile?.tick(dt); police.draw(performance.now() / 1000); radio.update(dt, flying);
       if (beam.visible) { const d = Math.hypot(beam.position.x - me.x, beam.position.z - me.z); for (const m of beam.children) m.material.uniforms.o.value = m.userData.o * Math.min(1, Math.max(0, (d - 1.5) / 3)); }
       beam.scale.y = 1 + 0.06 * Math.sin(performance.now() / 400); beam.updateMatrixWorld(true);
       if (count++ % 12) return;
@@ -455,8 +469,9 @@ async function begin({ renderer, scene, city, ground, blocks, me, keys, clock, s
       }
       near = null; let d = me.mode === 'foot' ? Math.min(ENTER, reach()) : ENTER;   // what one could get on goes first when it is nearer
       if (!flying && !busy && Math.abs(me.v) < 6) for (const p of places.values()) if (open(p) && Math.abs(p.x - me.x) < 40 && Math.abs(p.z - me.z) < 40) { const q = me.mode === 'car' && drivesIn(p) ? away(p) * ENTER / DRIVE_IN : away(p) * (step()?.at === p.id ? 0.6 : 1); if (q < d) { d = q; near = p; } }
-      const bus = !flying && !busy && transit?.label(t);
-      const text = bus || (near ? (me.mode === 'foot' ? invites(near) : Math.abs(me.v) >= 1 ? '' : me.mode === 'car' && drivesIn(near) ? t('driveIn', { name: near.name }) : t('getOff', { name: near.name })) : flying || busy ? '' : boards(offer()));
+      const cab = calls?.riding ? t('cabRide',{name:calls.riding.fare.mark.name}) : calls?.canBoard ? t('cabBoard') : '';
+      const bus = !flying && !busy && (cab || transit?.label(t));
+      const text = bus || (near ? (me.mode === 'foot' ? invites(near) : Math.abs(me.v) >= 1 ? '' : me.mode === 'car' && drivesIn(near) ? t('driveIn', { name: near.name }) : t('getOff', { name: near.name })) : flying || busy ? '' : boards(offer()) || (calls?.pickup ? t('cabPickup',{d:Math.round(distance(me,calls.pickup))}) : ''));
       const [, key, words] = /^(?:([EQ]) · )?(.*)$/.exec(text);
       if (offered !== text) { offered = text; button.replaceChildren(...(key && !fingers() ? [h('kbd', {}, key)] : []), ...(words ? [words] : [])); }
       purse();
@@ -490,6 +505,7 @@ async function begin({ renderer, scene, city, ground, blocks, me, keys, clock, s
     layers: Object.keys(LAYERS),
     toggle(layer) { choose('hidden', options.hidden.includes(layer) ? options.hidden.filter((l) => l !== layer) : [...options.hidden, layer]); },
   };
+  if (calls) mobile = phone({ calls, play, me, hour, euro, tell, keys });
   button.onclick = () => { if (me.mode === 'car') play.serve(); else if (!play.use()) change(); button.blur(); };
   skip.onclick = () => show?.end?.();
   stage.addEventListener('pointerdown', (e) => { if (!e.target.closest('button')) show?.next?.(); });

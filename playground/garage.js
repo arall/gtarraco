@@ -4,6 +4,7 @@ import { Blocks } from '../src/engine/blocks.js';
 import { tightReady } from '../src/engine/tighten.js';
 import { plate } from '../src/street/car.js';
 import { Cars } from '../src/street/cars.js';
+import { working } from '../src/street/working.js';
 import { loadDriving } from '../src/street/jolt.js';
 import { $, Stage, fill, get } from './stage.js';
 
@@ -11,6 +12,7 @@ import { $, Stage, fill, get } from './stage.js';
 const BODY = { hatch: 'Turismo', suv: 'Todocamino', mpv: 'Monovolumen', van: 'Furgón' }, PAINTS = { Blanco: 0xf2f2ee, Gris: 0x8d9196, Negro: 0x16181b, Rojo: 0xa01a1c, Azul: 0x27466f };
 const ground = { at: () => 0, top: () => 0, inside: () => true }, blocks = new Blocks(), actors = new THREE.Group(), stage = new Stage(actors, [4.6, 1.9, -5.4], [0, 0.65, 0]), { scene, orbit } = stage; orbit.maxPolarAngle = 1.55; orbit.minDistance = 2.5; orbit.maxDistance = 25; orbit.autoRotateSpeed = 1.2;
 const [catalogue, fleet, colours, service] = await Promise.all(['catalogue', 'fleet', 'colours', 'service'].map((n) => get(`cars/${n}.json`))); await tightReady;
+Object.assign(service, working);
 const floor = new THREE.Mesh(new THREE.CircleGeometry(60, 64).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ color: 0x77756f, roughness: 0.95 })); floor.receiveShadow = true; scene.add(floor);
 const cars = new Cars(ground, blocks, { catalogue, fleet, colours, service, parking: [] }); actors.add(cars.loose);
 

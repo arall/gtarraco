@@ -332,13 +332,13 @@ onOption(() => { document.body.classList.toggle('tools', tools()); if (play.paus
 
 const updateAudio = my.sound = setupAudio();
 if (traffic) traffic.warns = (c, kind, how) => { updateAudio.horn(c, how); play.cries?.driver(c, kind); };
-play.volume = updateAudio.volume; play.speaker = updateAudio.radio; play.cry = updateAudio.cry;
+play.reflect = reflectStreet; play.sound = updateAudio; play.volume = updateAudio.volume; play.speaker = updateAudio.radio; play.cry = updateAudio.cry;
 { const b = document.createElement('button'), label = () => b.setAttribute('aria-label', b.title = words('menu')); b.id = 'pages'; b.textContent = '☰'; b.onclick = () => { b.blur(); play.menu(); }; label(); onLanguage(label); $('#menu').append(b); }
 const heading = new THREE.Vector3();
 finisher.before = (fresh) => { sight.update(camera); shade.update(me, heading, fresh); };
 function frame(dt) {
   if (!my.arriving && (touch.on || ahead())) my.intro = 1;
-  if (fly.on) soar(dt); else if (!my.waiting && my.intro >= 1 && !play.transit?.trip) ({ bike: ride, foot: walk, car: drive })[me.mode](dt);
+  if (fly.on) soar(dt); else if (!my.waiting && my.intro >= 1 && !play.transit?.trip && !play.calls?.riding) ({ bike: ride, foot: walk, car: drive })[me.mode](dt);
   if (my.driving && me.mode !== 'car') my.driving.rest(dt);
   pose(dt);
   walker?.group.updateMatrixWorld(true);
@@ -349,7 +349,8 @@ function frame(dt) {
   if (traffic) {
     const still = cars.all.filter((c) => c.left).map((c) => ({ x: c.x, z: c.z, yaw: c.yaw, v: 0, long: cars.kinds[c.name].L / 2, wide: cars.kinds[c.name].W / 2 }));
     if (me.mode !== 'bike' && bike.group.visible) still.push({ x: bike.group.position.x, z: bike.group.position.z, yaw: bike.group.rotation.y, v: 0, long: 0.9, wide: 0.3 });
-    traffic.update(dt, [fly.on || play.transit?.trip?.car ? { ...player, long: -9, wide: -9 } : player, ...still], [...crowd.all.filter((o) => o.walker.group.visible), ...play.agents], camera);
+    traffic.update(dt, [fly.on || play.transit?.trip?.car || play.calls?.riding ? { ...player, long: -9, wide: -9 } : player, ...still], [...crowd.all.filter((o) => o.walker.group.visible), ...play.agents], camera);
+    play.calls?.update(dt,camera);
     play.transit?.follow();
   }
   trains?.update(dt, camera); station.userData.update(trains?.time ?? previewTime); railway.userData.update(camera);

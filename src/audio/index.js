@@ -112,6 +112,15 @@ export function setupAudio() {
     car.knock(kind, strength / (1 + (d / 18) ** 2), 0.8 * (dx * side.rightX + dz * side.rightZ) / Math.hypot(d, 5), wait);
   };
   onOption(() => { if (talk) talk.gain.setTargetAtTime(options.voices ? 1 : 0, ctx.currentTime, 0.03); });
+  update.ring = (dial) => {
+    if (!ctx || ctx.state !== 'running' || !volume) return;
+    (dial ? [440, 480] : [740, 988]).forEach((frequency, i) => {
+      const o = ctx.createOscillator(), g = ctx.createGain(), at = ctx.currentTime + (dial ? 0 : i * .105);
+      o.frequency.value = frequency; o.connect(g).connect(master);
+      g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(.06, at + .012);
+      g.gain.exponentialRampToValueAtTime(.0001, at + (dial ? .55 : .25)); o.start(at); o.stop(at + .56);
+    });
+  };
   const talks = () => ctx && ctx.state === 'running' && volume && options.voices;
   /** For src/play/dispatch.js: `say` is false when nobody would hear it. */
   update.radio = { say: (message) => { if (!talks()) return false; radio.say(message); return true; }, busy: (line) => !!ctx && !!radio?.busy(line) };

@@ -76,12 +76,14 @@ export class Traffic {
       this.buses=[];
       this.addBus(bus);
     }
-    for (const [name, k] of Object.entries(cars.kinds)) {
-      const body = k.body.clone(), mesh = new THREE.InstancedMesh(body, k.material, 10), codes = new THREE.InstancedBufferAttribute(new Float32Array(20), 2);
-      body.setAttribute('code', codes); mesh.setColorAt(0, new THREE.Color()); this.kinds[name] = { mesh, codes, k }; this.show(mesh);
-    }
+    for (const [name, k] of Object.entries(cars.kinds)) this.register(name, k);
     this.beams = this.glare();
     this.wheels = Object.fromEntries(Object.keys(cars.wheels).map((rim) => [rim, this.show(new THREE.InstancedMesh(wheel(1, rim), cars.round, (MOST + 6) * 4))]));
+  }
+
+  register(name, k) {
+    const body = k.body.clone(), mesh = new THREE.InstancedMesh(body, k.material, 10), codes = new THREE.InstancedBufferAttribute(new Float32Array(20), 2);
+    body.setAttribute('code', codes); mesh.setColorAt(0, new THREE.Color()); this.kinds[name] = { mesh, codes, k }; this.show(mesh);
   }
 
   addBus(car) {
@@ -195,12 +197,12 @@ export class Traffic {
 
   /** Who hears a siren come: `gives` { same, on } for those it comes up behind, or meets. `on`: it does not get past, so they drive on before it instead of standing at the side. */
   hear() {
-    const loud = this.all.filter((c) => this.wails(c)); for (const o of this.all) o.gives = null;
+    const loud = this.all.filter((c) => this.wails(c) || (c.call?.phase==='coming' && c.call.kind!=='taxi')); for (const o of this.all) o.gives = null;
     for (const e of loud) {
       if (e.stuck > 1.2) e.presses = this.time + 6; const on = e.presses > this.time;
       const fx = -Math.sin(e.yaw), fz = -Math.cos(e.yaw), way = new Set([e.lane, e.turn?.to, e.next?.to, ...e.more.map((t) => t.to)]);
       for (const o of this.all) {
-        if (!o.lane || o.chase || o.gives?.same) continue; const rx = o.x - e.x, rz = o.z - e.z, d = Math.hypot(rx, rz); if (d > HEARS) continue;
+        if (o === e || !o.lane || o.chase || o.gives?.same) continue; const rx = o.x - e.x, rz = o.z - e.z, d = Math.hypot(rx, rz); if (d > HEARS) continue;
         const f = rx * fx + rz * fz, r = rz * fx - rx * fz, dot = Math.cos(o.yaw - e.yaw); if (f < -7) continue;
         if (dot > 0.5 && (way.has(o.lane) || Math.abs(r) < 6)) o.gives = { same: true, on: on || o.noside > this.time || !(o.turn ? o.turn.to : o.lane).left && !(o.turn ? o.turn.to : o.lane).over }; else if (dot < -0.5 && Math.abs(r) < 8 && d < 40) o.gives = { same: false };
         if (o.gives?.on) o.rush = Math.max(o.rush, 0.6);
@@ -214,6 +216,7 @@ export class Traffic {
   /** Where to after a lane. Who chases (`chase`: { far, goal, halt, wants }, src/play/police.js) takes the shortest way. */
   choose(q, c) {
     if (c?.bus) return c.bus.turns.get(q);
+    if (c?.call?.turns.has(q)) return c.call.turns.get(q);
     let list = q.turns; if (!list.length) return null; if (c?.chase) { const far = (t) => c.chase.far.get(t.to) ?? 1e6; return list.reduce((a, b) => (far(b) < far(a) ? b : a)); }
     if (list.length>1 && list.some(t=>t.to.closedUntil>this.time)) {
       const open=list.filter(t=>!(t.to.closedUntil>this.time));
@@ -234,7 +237,9 @@ export class Traffic {
     for (let turn = 0; turn < (own ? 40 : 10); turn++) {
       let at = this.dice() * sum, q = from[0]; for (q of from) if ((at -= q.line.l * (1 + q.rank * 0.35)) < 0) break;
       if (q.line.l < 9) continue;
+      if (own?.call && !own.call.turns.has(q) && q !== own.call.goal.lane) continue;
       const s = 4 + this.dice() * (q.line.l - 8), { x, z } = q.line.at(s, {}), d = Math.hypot(x - this.where.x, z - this.where.z);
+      if (own?.call && (own.call.metres.get(q) - s < 18 || own.call.metres.get(q) - s > 420)) continue;
       const way = camera.getWorldDirection(new THREE.Vector3()), ahead = ((x - camera.position.x) * way.x + (z - camera.position.z) * way.z) / (Math.hypot(x - camera.position.x, z - camera.position.z) || 1);
       const hides = near && d > 45 && this.cars.blocks?.free(x, z, camera.position.x, camera.position.z, camera.position.y) < 0.97;
       if (d > (near ?? (own?.chase ? CHASE - 30 : REACH)) || d < 14 || (!first && !hides && d < HIDDEN && (ahead > 0.2 || d < 40)) || this.all.some((o) => o !== c && o.lane && Math.hypot(o.x - x, o.z - z) < 13)) continue;
@@ -249,7 +254,7 @@ export class Traffic {
     return false;
   }
 
-  gone(c) { for (const t of c.holds) t.held.delete(c); c.holds.clear(); c.lane = c.chase = c.path = c.front = c.free = null; }
+  gone(c) { for (const t of c.holds) t.held.delete(c); c.holds.clear(); c.lane = c.chase = c.call = c.path = c.front = c.free = null; }
 
   /** Do those who wait for each other stand in a ring, and is it for this one to go first? */
   ring(c) { let o = c.by, first = true; for (let n = 0; o && n < 12; n++) { if (o === c) return first; if (o.v > 0.3) return false; if (this.all.indexOf(o) < this.all.indexOf(c)) first = false; o = o.by; } return false; }
@@ -371,6 +376,7 @@ export class Traffic {
 
   /** Onto the lane beside, when it goes better there and there is a gap. */
   change(c) {
+    if (c.call) return;
     const { lane, chase, front: b } = c, { L } = this.kinds[c.name].k; if (c.turn || c.holds.size || c.calm > 0 || !b || b.d > 26 || b.v > lane.v * (0.3 + 0.4 * c.temper) || c.s < 6 || lane.line.l - c.s < (chase ? 16 : 24)) return;
     const slope = Math.min(Math.max(10, c.v * 2.2), L / 2 + b.d - 1.9);
     for (const side of [lane.left, lane.right]) {
@@ -527,6 +533,13 @@ export class Traffic {
     }
     if (chase) for (let o = by, n = 0; o && o !== c && n < 12; o = o.by, n++) if (!o.chase) o.rush = 2;   // who hears the siren behind him gets out of the way, also past a red light: the whole queue
     if (flinch !== null && flinch > go && why !== 4) go = flinch;   // out of his way, before he is there
+    if (c.call) {
+      const {goal,halt}=c.call;
+      if (halt) limit(0,1);
+      else if (!c.turn && c.lane===goal.lane) limit(this.within(goal.s-c.s),1);
+      else if (c.turn?.to===goal.lane) limit(this.within(c.turn.line.l-c.s+goal.s),1);
+      else if (c.next?.to===goal.lane) limit(this.within(c.lane.line.l-c.s+c.next.line.l+goal.s),1);
+    }
     if (c.front?.player && c.front.d < 9 && !c.chase && c.v < 0.5 && c.why !== 1) { if ((c.behind = (c.behind ?? 0) + dt) > WAITS[1] + (WAITS[0] - WAITS[1]) * c.temper) { this.warn(c, 'wait'); c.behind = 0; } } else c.behind = 0;
     const hard = why === 8 || why === 4 || why === 3 || chase ? 7.5 : 4.5; c.why = why; c.by = by; c.dare -= dt;
     if (c.stuck > 8 && c.by && this.ring(c)) { if (c.dare <= 0) c.past.clear(); c.past.add(c.by); c.dare = 5; }
@@ -639,7 +652,7 @@ export class Traffic {
     for (const c of this.all) {
       if (!c.lane) continue;
       const d = Math.hypot(c.x - player.x, c.z - player.z);
-      if (!c.bus && (d > (c.chase ? CHASE : REACH) || (c.stuck > 25 && (d > 90 || !this.seen(c, camera))))) this.gone(c); else if (!c.turn) c.lane.busy = true;
+      if (!c.bus && !c.call && (d > (c.chase ? CHASE : REACH) || (c.stuck > 25 && (d > 90 || !this.seen(c, camera))))) this.gone(c); else if (!c.turn) c.lane.busy = true;
     }
     for (let k = this.fresh ? MOST : 1; k > 0 && this.near.length; k--) {
       if (this.all.reduce((n, c) => n + (c.lane && !c.chase ? 1 : 0), 0) >= this.want) break;

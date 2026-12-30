@@ -20,7 +20,8 @@ import { PAINTS, READ, inks, letters, onGlass, patches } from './livery.js';
  *   marks     anything else: [view, kind, points, options] with view 'face', 'back' or 'side' and a kind of KINDS.
  *             Options: bars (how many), mesh, rim (a kind, drawn round it), line (a stroke so many metres thick).
  *             Also [view, 'badge', [x, y], { form, r }], [view, 'text', [x, y], { say, high }]
- *   livery    painted as those of a police (livery.js, `of`: gut, mossos or arro); such a car must be white. bar: a light bar on the roof, barAt: where along it
+ *   livery    police colours (livery.js) or a model's own draw, details and words (working.js); the base colour must be white
+ *   equipment extra parts of the skin, in place of the usual light bar; bar: has emergency lights, barAt: where along it
  *   span      metres its picture is wide, for what is longer than a car; head: share of the height at which side windows end; blind: wire before the panes, two small ones in the rear doors; guard: a ram bar
  *   plate     its height at the nose and at the tail; rim: a key of RIMS; mirrors, handles: a kind
  */
@@ -67,7 +68,7 @@ const dies = {
   'Toyota Corolla · Guàrdia Urbana': [18,24,22,70,.36], 'Ford Kuga · Guàrdia Urbana': [22,24,22,95,.35],
 };
 export const describe = (entry) => {
-  const body = BODIES[entry.body], d = { ...body, ...entry.look, size: entry.size, die: dies[entry.name] || [14,18,16,65,body.lean] };
+  const body = BODIES[entry.body], d = { ...body, ...entry.look, size: entry.size, die: entry.look?.die ?? dies[entry.name] ?? [14,18,16,65,body.lean] };
   // Estimated rolling radius, including the sidewall; short city cars run smaller tyres.
   d.wheel = entry.look?.wheel ?? clamp(entry.size[1] * .18, .294, .328) + (entry.body === 'suv' ? .027 : 0);
   return Object.assign(d, { roof: outline({ ...body.profile, ...entry.look?.profile }), profile: { ...body.profile, ...entry.look?.profile } });
@@ -183,7 +184,7 @@ function skin(d, far = false) {
     g.setAttribute('dark', new THREE.Float32BufferAttribute(new Float32Array(p.length / 3).fill(shade), 1));
     return g;
   };
-  const bar = d.bar ? lightBar(f) : [];
+  const bar = d.equipment ? d.equipment(f, far) : d.bar ? lightBar(f) : [];
   if (far) return mergeGeometries([make(body,0),make(dark,1),...bar]);
   // mirrors
   const s = d.panes[0][0] + 0.025, y = f.belt(s) + 0.078, mirrors = [-1, 1].flatMap((q) => {
@@ -249,7 +250,7 @@ Object.assign(KINDS, PAINTS, { ruby: ['#ff3124',90], lens: ['#536779',90] });
 function picture(d, wide) {
   const f = frame(d), { L, W, H, axles } = f, span = d.span ?? SPAN, u = span / SPAN, k = wide / span, sheets = [0, 1].map(() => { const c = document.createElement('canvas'); c.width = c.height = wide; return c.getContext('2d', { willReadFrequently: true }); });
   sheets.forEach((c) => { c.lineJoin = c.lineCap = 'round'; });
-  const both = (kind, run) => sheets.forEach((c, i) => { const [colour, what] = KINDS[kind], v = i ? `rgb(${what},${what},${what})` : colour; c.fillStyle = c.strokeStyle = v; run(c); });
+  const both = (kind, run) => sheets.forEach((c, i) => { const [colour, what] = d.paints?.[kind] ?? KINDS[kind], v = i ? `rgb(${what},${what},${what})` : colour; c.fillStyle = c.strokeStyle = v; run(c); });
   both('paint', (c) => c.fillRect(0, 0, wide, wide));
   const view = (put) => ({
     fill: (kind, points, round = 0) => both(kind, (c) => { c.beginPath(); points.forEach((p, i) => c[i ? 'lineTo' : 'moveTo'](...put(...p))); c.closePath(); c.fill(); if (round) { c.lineWidth = round * 2 * k; c.stroke(); } }),
@@ -261,7 +262,8 @@ function picture(d, wide) {
   const side = view((s, y) => [s * k, row(ROWS.side) + (1.75 * u - y) * k]), top = view((s, x) => [s * k, row(ROWS.top) + x * k]);
   const ends = [0, 1].map((i) => view((x, y) => [((i ? x : -x) + (1 + i * 2.1) * u) * k, row(ROWS.end) + (1.75 * u - y) * k]));
 
-  if (d.livery) patches(d, f, { side, top, ends });
+  if (d.livery?.draw) d.livery.draw(f, { side, top, ends });
+  else if (d.livery) patches(d, f, { side, top, ends });
 
   // side: the panes, in one dark band or each in its own frame
   const under = (s) => f.belt(s) + 0.022, over = (s) => Math.max(under(s) + 0.012, Math.min(f.top(s) - 0.08, (d.head ?? 2) * H)), walk = (a, b, fn, n = 24) => Array.from({ length: n + 1 }, (_, i) => { const s = mix(a, b, i / n); return [s * L, fn(s)]; });
@@ -302,7 +304,7 @@ function picture(d, wide) {
   }
 
   // from above: the windscreen with its black edge, the joint of the bonnet, wipers
-  const w0 = d.profile.cowl[0], w1 = d.profile.top[0], screen = inset => [[w0*L+inset,0],[w0*L+inset+.025,W*.23],[w0*L+inset+.09,W*.39-inset],[w1*L-inset-.04,W*.342-inset],[w1*L-inset,W*.305-inset],[w1*L-inset+.035,0]];
+  const w0 = d.profile.cowl[0], w1 = d.screenEnd ?? d.profile.top[0], screen = inset => [[w0*L+inset,0],[w0*L+inset+.025,W*.23],[w0*L+inset+.09,W*.39-inset],[w1*L-inset-.04,W*.342-inset],[w1*L-inset,W*.305-inset],[w1*L-inset+.035,0]];
   top.fill('frame', screen(-0.012), 0.012); top.fill(pale, screen(0.035), 0.01); if (d.blind) top.inside(screen(0.035), () => wire(top, w0 * L, w1 * L, 0, W / 2));
   top.stroke('trim', [[w0*L+.06,.02],[w0*L+.09,W*.23],[w0*L+.14,W*.35]],.018);
   top.stroke('frame', [[w0*L+.018,W*.35],[w0*L+.09,W*.2]],.022);
@@ -313,7 +315,8 @@ function picture(d, wide) {
   // nose and tail
   ends.forEach((e, back) => {
     const half = W / 2;
-    if (back) {
+    if (back && d.rearDoors) d.rearDoors(f, e);
+    else if (back) {
       const y0 = (d.profile.glass[1] + 0.012) * H, y1 = (d.profile.end[1] - 0.035) * H;
       if (d.blind) { for (const q of [-1, 1]) { const at = box(q * half * 0.2, y0 + 0.06, q * half * 0.68, y0 + 0.6); e.fill('frame', at, 0.04); e.fill('wired', at, 0.01); } e.stroke('joint', [[0, 0.2 * H], [0, y1]], 0.01); }
       else { e.fill('frame', [[-half * 0.76, y0], [half * 0.76, y0], [half * 0.64, y1], [-half * 0.64, y1]], 0.02); e.fill('glass', [[-half * 0.73, y0 + 0.02], [half * 0.73, y0 + 0.02], [half * 0.61, y1 - 0.02], [-half * 0.61, y1 - 0.02]], 0.015); }
@@ -371,6 +374,7 @@ function picture(d, wide) {
       v.inside(p, () => lines.forEach((l) => v.stroke(o.bars ? 'chrome' : 'mesh', l, o.bars ? 0.006 : 0.007)));
     }
   }
+  d.livery?.details?.(f, { side, top, ends });
   ends.forEach((e, back) => { const y = d.plate[back] * H; e.fill('trim', box(-0.265, y - 0.06, 0.265, y + 0.06)); e.fill('plate', box(-0.26, y - 0.055, 0.26, y + 0.055)); e.fill('blue', box(back ? -0.26 : 0.22, y - 0.055, back ? -0.22 : 0.26, y + 0.055)); });
   // the signs of the plates, in a row at the foot of the picture
   both('plate', (c) => c.fillRect(0, row(GLYPHS.at), wide, wide));
@@ -458,6 +462,7 @@ function coat(d, map, code, reflection = { value: null }, words = null) {
           }
         }
         if (vDark > 3.5) look = vec4(.012,.07,.42,.35); else if (vDark > 2.5) look = vec4(.51,.005,.008,.35); else if (vDark > 1.5) look = vec4(.22,.31,.38,.35); else if (vDark > .75) look = vec4(.009, .01, .012, 0.); else if (vDark > .25) look = vec4(0., 0., 0., 1.);
+        ${d.trimShader ?? ''}
         float paint = smoothstep(.62, .92, look.a); glass = smoothstep(.12, .33, look.a) * (1. - paint); dull = 1. - paint - glass;
         diffuseColor.rgb = mix(look.rgb, (1. - look.rgb) * diffuseColor.rgb, paint);${words ? READ : ''}
         #ifdef DENTED
@@ -487,7 +492,7 @@ function coat(d, map, code, reflection = { value: null }, words = null) {
         totalEmissiveRadiance += look.rgb*red*.33;
       }`);
   };
-  m.customProgramCacheKey = () => (words ? 'car with words' : 'car');
+  m.customProgramCacheKey = () => (words ? 'car with words' : 'car') + (d.trimShader ?? '');
   return m;
 }
 

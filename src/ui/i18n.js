@@ -6,6 +6,7 @@ export const NAMES = { ca: 'Català', es: 'Español', en: 'English' };
 const TEXTS = {
   ca: {
     busHelp: 'Fer cua o demanar parada al 21. Torna a prémer per cancel·lar.', busMissed: 'No es pot baixar a {stop}. Propera parada: {next}.',
+    busHere: 'A la parada', busSoon: 'Menys d’1 min', busETA: 'En uns {minutes} min',
     busJoin: 'E · Agafa el 21 · {stop}', busCancel: 'E · Deixa la cua · {stop}', busBoard: '21 · Pujant al bus', busNext: 'E · Baixa a {stop}', busRequested: 'E · Cancel·la la baixada a {stop}', busLeave: '21 · Baixant a {stop}',
     slot_hat: 'Cap', slot_eyes: 'Ulleres', slot_top: 'Part de dalt', slot_low: 'Pantalons', slot_shoes: 'Calçat',
     item_bare: 'Sense barret', item_cap: 'Gorra', item_fedora: 'Barret', item_flat: 'Gorra plana', item_none: 'Sense ulleres', item_shades: 'De sol', item_glasses: 'Graduades',
@@ -76,6 +77,7 @@ const TEXTS = {
   },
   es: {
     busHelp: 'Hacer cola o pedir parada en el 21. Vuelve a pulsar para cancelar.', busMissed: 'No se puede bajar en {stop}. Próxima parada: {next}.',
+    busHere: 'En la parada', busSoon: 'Menos de 1 min', busETA: 'En unos {minutes} min',
     busJoin: 'E · Coger el 21 · {stop}', busCancel: 'E · Salir de la cola · {stop}', busBoard: '21 · Subiendo al bus', busNext: 'E · Bajar en {stop}', busRequested: 'E · Cancelar bajada en {stop}', busLeave: '21 · Bajando en {stop}',
     slot_hat: 'Cabeza', slot_eyes: 'Gafas', slot_top: 'Parte de arriba', slot_low: 'Pantalones', slot_shoes: 'Calzado',
     item_bare: 'Sin sombrero', item_cap: 'Gorra', item_fedora: 'Sombrero', item_flat: 'Boina', item_none: 'Sin gafas', item_shades: 'De sol', item_glasses: 'Graduadas',
@@ -146,6 +148,7 @@ const TEXTS = {
   },
   en: {
     busHelp: 'Queue or request a stop on the 21. Press again to cancel.', busMissed: 'Unable to get off at {stop}. Next stop: {next}.',
+    busHere: 'At the stop', busSoon: 'Under 1 min', busETA: 'In about {minutes} min',
     busJoin: 'E · Take the 21 · {stop}', busCancel: 'E · Leave the queue · {stop}', busBoard: '21 · Boarding', busNext: 'E · Get off at {stop}', busRequested: 'E · Cancel stop request for {stop}', busLeave: '21 · Getting off at {stop}',
     slot_hat: 'Headwear', slot_eyes: 'Eyewear', slot_top: 'Top', slot_low: 'Trousers', slot_shoes: 'Footwear',
     item_bare: 'Bareheaded', item_cap: 'Cap', item_fedora: 'Fedora', item_flat: 'Flat cap', item_none: 'No glasses', item_shades: 'Sunglasses', item_glasses: 'Glasses',

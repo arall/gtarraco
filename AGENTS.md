@@ -148,6 +148,13 @@ npm run build                                 # must pass; into dist/, with the 
 The two shot scripts need Chrome; set `CHROME` to its path when not on a Mac. Always look at the pictures: numbers do not show a wrong house.
 Aim for 60 fps; a house 10 m wide and 20 m high may take about 25,000 triangles near by.
 
+## Issues
+Issues say what is wanted and when it is done; `scripts/agents.py` says who is touching what. This holds for every issue, so do not repeat it in them.
+1. Work from the latest `main`. Read the doc of the subject first: `docs/street_life.md` for people, traffic and buses, `docs/rendering.md` for speed and picture.
+2. Labels: `status: needs decision` is not to be started before a decision in the issue; `status: coordinate first` touches what others work on, so ask them; `status: needs device` wants real hardware; `status: later` waits for other work. `impact:` and `effort:` are estimates.
+3. Compare before and after. For speed: a quiet machine, both versions in turns.
+4. Issues are public: nothing from `local/`, no private figures, machines or unpublished branches.
+
 ## Git
 - One branch and one pull request a zone or subject. Pull before starting; descriptions are one file a wall, so conflicts are rare.
 - `local/fronts.json`, `local/fronts_index.json` and `local/front_tiles/` are generated and not in git. After pulling, `npm run fronts` and reload.

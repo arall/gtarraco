@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { Letters, MATERIALS, Yard } from '../fronts/core.js';
 import { random } from '../city/buildings.js';
-import { stack } from '../city/surfaces.js';
+import { GROUND_SCANS, stack } from '../city/surfaces.js';
 import { fetchModel } from '../engine/packed_model.js';
 
 /** The plan calls the monument by this name; its pieces are not built as houses. */
@@ -19,7 +19,7 @@ const lin = Object.fromEntries(Object.entries(TINT).map(([k, t]) => [k, new THRE
 /** What scripts/landmarks/amphitheatre.py measured: the ground, its kinds, the seats, the tops of the walls. */
 export async function loadAmphitheatre(base) {
   const get = (end, kind) => fetch(`${base}amphitheatre.${end}`).then((r) => { if (!r.ok) throw new Error(`amphitheatre.${end}`); return r[kind](); });
-  const FINE = ['grain', 'pebble', 'grass', 'soil'].map((n) => `ground/${n}`), [data, buffer, blob, scans, bumps] = await Promise.all([get('json', 'json'), fetchModel(`${base}amphitheatre.bin`), get('png', 'blob'), stack(FINE, 'c'), stack(FINE, 'n')]);
+  const [data, buffer, blob, scans, bumps] = await Promise.all([get('json', 'json'), fetchModel(`${base}amphitheatre.bin`), get('png', 'blob'), stack(GROUND_SCANS, 'c'), stack(GROUND_SCANS, 'n')]);
   data.scans = scans; data.bumps = bumps;
   const image = await createImageBitmap(blob, { colorSpaceConversion: 'none' }), c = document.createElement('canvas');
   c.width = data.w; c.height = data.h;
@@ -51,7 +51,8 @@ const COVER = /* glsl */`
   uniform sampler2D kinds; uniform vec3 kindPlace; uniform sampler2DArray fineScans, fineBumps;
   float flatter = 0.; vec2 gx_, gy_;
   /** Two places of a scan melted together, so that no tile repeats: about 1. */
-  vec3 fineScan(vec2 p, float layer, float metres, inout vec3 b) {
+  vec3 fineScan(vec2 p, float kind, float metres, inout vec3 b) {
+    float layer = kind + 1.; // The shared stack starts with tar.
     mat2 m = mat2(.8, .6, -.6, .8); vec2 a = p / metres, c = m * p / (metres * 1.37) + .37;
     b = mix(textureGrad(fineBumps, vec3(a, layer), gx_ / metres, gy_ / metres).xyz, textureGrad(fineBumps, vec3(c, layer), m * gx_ / metres / 1.37, m * gy_ / metres / 1.37).xyz, .4) * 2. - 1.;
     return mix(textureGrad(fineScans, vec3(a, layer), gx_ / metres, gy_ / metres).rgb, textureGrad(fineScans, vec3(c, layer), m * gx_ / metres / 1.37, m * gy_ / metres / 1.37).rgb, .4) * 2.;

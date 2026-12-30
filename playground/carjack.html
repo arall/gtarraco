@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Pruebas de robo de coches</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="playground.css">
+<canvas id="view"></canvas>
+<p id="wait">Cargando…</p>
+<aside id="panel">
+  <a href="./">← Pruebas</a>
+  <label>Coche <select id="car"></select></label>
+  <label>Conductor <select id="mood"><option value="normal">normal</option><option value="timid">tímido</option><option value="hot">bravo</option></select></label>
+  <label>Vengo por <select id="side"><option value="left">su puerta</option><option value="right">el otro lado</option><option value="back">detrás</option></select></label>
+  <div class="row"><button id="again">Robar (R)</button><button id="quit">Dejarlo (E)</button></div>
+  <label>Momento <input type="range" id="time" min="0" max="12" step="0.02" value="0"> <span id="says"></span></label>
+  <label><input type="checkbox" id="slow"> Cámara lenta (L)</label>
+  <label><input type="checkbox" id="stop"> Pausa (espacio)</label>
+  <label><input type="checkbox" id="voices" checked> Voces</label>
+  <p id="note"></p>
+  <p class="help">Arrastra para girar la cámara y usa la rueda para acercarte. El conductor es otro cada vez.</p>
+  <div id="menu" hidden></div><div id="credit" hidden></div><div id="language" hidden></div>
+</aside>
+<script type="module" src="carjack.js"></script>
+</html>

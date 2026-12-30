@@ -7,7 +7,7 @@ import { fetchModel } from '../engine/packed_model.js';
  * `human(name)` gives one; bodies, pictures and materials are shared by all who look alike.
  */
 const Q = new THREE.Quaternion(), E1 = new THREE.Quaternion(), D = new THREE.Vector3(), loader = new GLTFLoader(), known = new Map(), soft = (a, b, v) => { const t = Math.min(1, Math.max(0, (v - a) / (b - a))); return t * t * (3 - 2 * t); };
-const HUMANS = `${import.meta.env.BASE_URL}people/humans/`;
+const HUMANS = `${import.meta.env?.BASE_URL ?? '/'}people/humans/`;
 const load = (name) => { if (!known.has(name)) known.set(name, fetchModel(`${HUMANS}${name}.glb`).then((b) => loader.parseAsync(b, HUMANS)).then(prepare)); return known.get(name); };
 
 /** Light goes a little into skin: red comes round the edge of the shade. */

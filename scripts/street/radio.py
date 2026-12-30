@@ -44,9 +44,9 @@ def post(path, fields, sound):
     return json.load(urllib.request.urlopen(r, timeout=120))
 
 
-def written(sound):
+def written(sound, language=SPEECH['language']):
     """What a machine hears in a file. It finds wrong words; an accent or a dull voice it does not."""
-    return post('speech-to-text', {'model_id': 'scribe_v1', 'language_code': 'cat', 'tag_audio_events': 'false'}, sound)['text']
+    return post('speech-to-text', {'model_id': 'scribe_v1', 'language_code': {'ca': 'cat', 'es': 'spa'}[language], 'tag_audio_events': 'false'}, sound)['text']
 
 
 def aligned(sound, text):
@@ -54,19 +54,19 @@ def aligned(sound, text):
     return [(w['text'], w['start'], w['end']) for w in post('forced-alignment', {'text': text}, sound)['words'] if w['text'].strip()]
 
 
-def converse(who, tone, text, voice, seed):
+def converse(who, tone, text, voice, seed, language=SPEECH['language']):
     assert (voices.MODEL, voices.LANGUAGE) == (SPEECH['model'], SPEECH['language']), 'lines.json and voices.py name another model or language'
-    return voices.converse([{'who': who, 'say': f"{DATA['tones'][tone]} {text}"}], {who: {'id': voice}}, seed)[0]
+    return voices.converse([{'who': who, 'say': f"{DATA['tones'][tone]} {text}"}], {who: {'id': voice}}, seed, language)[0]
 
 
-def made(tone, by, seed):
+def made(tone, by, seed, language=SPEECH['language']):
     """How something was spoken, all that is needed to do it again."""
-    return {'by': by, 'voice_id': DATA['voices'][by]['id'], 'model': SPEECH['model'], 'language': SPEECH['language'], 'settings': SPEECH['settings'], 'direction': DATA['tones'][tone], 'seed': seed, 'date': str(datetime.date.today())}
+    return {'by': by, 'voice_id': DATA['voices'][by]['id'], 'model': SPEECH['model'], 'language': language, 'settings': SPEECH['settings'], 'direction': DATA['tones'][tone], 'seed': seed, 'date': str(datetime.date.today())}
 
 
 def wanted():
-    """Every recording there should be: { name: { line, who, by, tone, text } }. Those of the control room by each of its voices."""
-    return {f"{l['id']}_{n}_{by}": {'line': l, 'who': l['who'], 'by': by, 'tone': q['tone'], 'text': q['text'], 'sound': q.get('sound', False)}
+    """Every recording there should be: { name: { line, who, by, tone, text } }. Those of the control room by each of its voices. `language` says which of the texts is spoken."""
+    return {f"{l['id']}_{n}_{by}": {'line': l, 'who': l['who'], 'by': by, 'tone': q['tone'], 'language': q.get('language', SPEECH['language']), 'text': q['text'] if q.get('language', 'ca') == 'ca' else q[q['language']], 'sound': q.get('sound', False)}
             for l in DATA['lines'] for n, q in enumerate(l['say']) for by in ([q['by']] if 'by' in q else DATA['cast'][l['who']])}
 
 
@@ -76,7 +76,7 @@ def load():
 
 
 def save(found):
-    found['lines'] = {n: found['lines'][n] for n in wanted() if n in found['lines']}
+    found['lines'] = {n: v for n, v in found['lines'].items() if n in wanted()}
     (HOME / 'recordings.json').write_text(json.dumps(found, ensure_ascii=False, indent=1) + '\n')
 
 
@@ -94,9 +94,9 @@ def speak(name, want, have):
     start, best = max(past, default=SPEECH['seeds'][0] - 1) + 1, (-1, None, None, '')
     mp3, wav = HOME / f'audio/{name}.mp3', Path(f'local/radio/{name}.wav')
     for seed in range(start, start + len(SPEECH['seeds'])):
-        raw = converse(want['who'], want['tone'], want['text'], DATA['voices'][want['by']]['id'], seed)
+        raw = converse(want['who'], want['tone'], want['text'], DATA['voices'][want['by']]['id'], seed, want['language'])
         subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', raw, '-af', f'{QUIET},areverse,{QUIET},areverse,loudnorm=I=-18:TP=-2', '-ar', '44100', '-ac', '1', wav], check=True)
-        heard = written(wav)
+        heard = written(wav, want['language'])
         like = difflib.SequenceMatcher(None, ''.join(bare(want['text'])), ''.join(bare(heard))).ratio()
         if want['sound']:   # a scream has no words to compare: only its length tells whether it is one
             long = float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', wav]))
@@ -109,7 +109,7 @@ def speak(name, want, have):
     subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', wav, '-b:a', '96k', mp3], check=True)
     wav.unlink()
     print('ok ' if best[0] == 1 else 'LISTEN', name, '' if best[0] == 1 else f"\n   {want['text']}\n   {best[3]}")
-    return name, {'file': f'audio/{name}.mp3', 'who': want['who'], 'text': want['text'], **made(want['tone'], want['by'], best[1]), 'heard': best[3], 'heard_right': best[0] == 1, 'good': False, **({'refused': sorted(past)} if past else {})}
+    return name, {'file': f'audio/{name}.mp3', 'who': want['who'], 'text': want['text'], **made(want['tone'], want['by'], best[1], want['language']), 'heard': best[3], 'heard_right': best[0] == 1, 'good': False, **({'refused': sorted(past)} if past else {})}
 
 
 WORDS = {'good': 'good', 'to hear': 'recorded, to be listened to', 'redo': 'to be done again', 'changed': 'changed since it was recorded', 'missing': 'not recorded', 'pieces': 'not recorded, needs radio_pieces.py'}

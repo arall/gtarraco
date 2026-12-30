@@ -43,7 +43,8 @@ export function setupMoving(my) {
   function walk(dt) {
     if (!drivingAsked && cars?.nearest(me.x, me.z, 20)) askDriving();
     const on = (down('KeyW', 'ArrowUp') ? 1 : 0) - (down('KeyS', 'ArrowDown') ? 1 : 0) + touch.y, side = (down('KeyD', 'ArrowRight') ? 1 : 0) - (down('KeyA', 'ArrowLeft') ? 1 : 0) + touch.x;
-    const goes = on || side, want = my.play.sprint(goes && down('ShiftLeft', 'ShiftRight'), dt) ? 5.2 : goes ? 1.55 : 0;
+    const goes = on || side; if (my.play.jack?.on) { my.play.jack.walk(dt, !!goes); return; }
+    const want = my.play.sprint(goes && down('ShiftLeft', 'ShiftRight'), dt) ? 5.2 : goes ? 1.55 : 0;
     me.v += (want - me.v) * Math.min(1, dt * 8);
     if (!goes && me.v < 0.05) me.v = 0;
     if (goes) {   // towards where one looks; the eye stays, the body turns
@@ -78,7 +79,7 @@ export function setupMoving(my) {
       bike.group.position.set(me.x, me.y, me.z); bike.group.rotation.set(me.pitch, me.yaw, 0, 'YXZ'); bike.group.updateMatrixWorld(true);
       bike.pose(me.rolled, me.pedal, me.steer, me.lean); walker?.ride(bike, me, dt);
     } else if (me.mode === 'foot') {
-      if (walker && !my.play.transit?.trip) { walker.group.position.set(me.x, me.y, me.z); walker.group.rotation.set(0, me.yaw, 0, 'YXZ'); walker.move(me.v, dt); }
+      if (walker && !my.play.transit?.trip) { walker.group.position.set(me.x, me.y, me.z); walker.group.rotation.set(0, me.yaw, 0, 'YXZ'); walker.move(me.v, dt); my.play.jack?.pose(dt); }
     } else {
       my.car.group.position.set(me.x, my.car.y, me.z); my.car.group.rotation.set(my.car.pitch, me.yaw, my.car.roll, 'YXZ');
       my.car.wheels.forEach(({ hub, w, q, front }, i) => {
@@ -88,7 +89,7 @@ export function setupMoving(my) {
       });
     }
     // From the saddle one sees one's arms and legs, on foot nothing of oneself.
-    const own = !my.third && my.intro >= 1; if (walker) { walker.group.visible = me.mode !== 'car' && !(own && me.mode === 'foot'); walker.headless(own); } if (me.mode === 'bike') bike.group.visible = true;
+    const own = !my.behind && my.intro >= 1; if (walker) { walker.group.visible = me.mode !== 'car' && !(own && me.mode === 'foot'); walker.headless(own); } if (me.mode === 'bike') bike.group.visible = true;
     // Crowd updates its own skeletons after pose(). Traffic uses world-space instances.
     mine.updateMatrixWorld(true);
   }

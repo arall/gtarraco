@@ -2,6 +2,7 @@
 Whole sentences are read, each with other values, and every piece is cut out of the place where it will stand: so it has the right tune. What does not change in a sentence stays in one piece.
 
 python3 scripts/street/radio_pieces.py [VOICE [SEED]]      needs ffmpeg and a key of ElevenLabs; another SEED (7341) gives another reading. What was spoken already is kept in local/voices/
+python3 scripts/street/radio_pieces.py one ID              only a new line whose sentences end in a piece: their beginning is read by itself and joined to the pieces there are
 Writes public/radio/pieces/ and, in recordings.json, `pieces` and the lines made of them. At the end a machine writes down sentences mixed from the pieces.
 """
 import array
@@ -15,7 +16,7 @@ import wave
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from radio import DATA, HOME, SPEECH, aligned, bare, converse, load, made, report, save, wanted, written
+from radio import DATA, HOME, QUIET, SPEECH, aligned, bare, converse, load, made, report, save, wanted, written
 
 PAUSE = 0.07   # seconds of silence there must be before a place: words that run into each other cannot be parted unheard
 RATE, EDGE = 44100, 0.012   # EDGE: seconds of quiet left at both ends of a piece
@@ -96,9 +97,37 @@ def read(job):
     return name, seed, text, sound(path), found
 
 
+def one(id):
+    """A sentence whose only piece is its end. What comes before is a sentence of its own, so its tune is right without the rest."""
+    every = load()
+    for name, w in wanted().items():
+        if w['line']['id'] != id:
+            continue
+        parts = split(w['text'])
+        if [k == 'fixed' for k, _ in parts] != [True, False]:
+            sys.exit(f"{name}: the piece has to be the end: {w['text']}")
+        spoken, best = parts[0][1], None
+        for seed in SPEECH['seeds']:
+            raw, wav = converse(w['who'], w['tone'], spoken, DATA['voices'][w['by']]['id'], seed), WORK / f'{name}.wav'
+            subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', raw, '-af', f'{QUIET},areverse,{QUIET},areverse,loudnorm=I=-18:TP=-2', '-ar', str(RATE), '-ac', '1', wav], check=True)
+            heard = written(wav)
+            if best is None or bare(heard) == bare(spoken):
+                best = (seed, heard, wav.read_bytes())
+            if bare(heard) == bare(spoken):
+                break
+        wav.write_bytes(best[2])
+        file = f"pieces/{w['by']}_{name.rsplit('_', 1)[0]}_0.flac"
+        subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', wav, '-ar', '22050', '-sample_fmt', 's16', HOME / file], check=True)
+        every['lines'][name] = {'parts': [file, '{' + parts[1][0] + '}'], 'rest': [0.2, 0.0], 'who': w['who'], 'text': w['text'], **made(w['tone'], w['by'], best[0]), 'heard': best[1], 'heard_right': bare(best[1]) == bare(spoken), 'good': False}
+        print('ok ' if bare(best[1]) == bare(spoken) else 'LISTEN', name, best[1])
+    save(every)
+    report(every)
+
 def main():
     WORK.mkdir(parents=True, exist_ok=True)
     (HOME / 'pieces').mkdir(parents=True, exist_ok=True)
+    if sys.argv[1:2] == ['one'] and len(sys.argv) == 3:
+        return one(sys.argv[2])
     voices, first, every = sys.argv[1:2] or DATA['cast']['central'], int((sys.argv[2:3] or SPEECH['seeds'])[0]), load()
     if 'order' in every['pieces']:   # the first trial
         every['pieces'] = {}

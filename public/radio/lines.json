@@ -104,6 +104,27 @@
    ]
   },
   {
+   "id": "carjack",
+   "group": "Avisos",
+   "when": "One takes a car from its driver and the police are told",
+   "when_es": "Le quitas el coche a su conductor y alguien avisa",
+   "who": "central",
+   "say": [
+    {
+     "text": "Atenció a totes les unitats, robatori amb violència. Han tret un conductor del seu cotxe. {place}.",
+     "es": "Atención a todas las unidades, robo con violencia. Han sacado a un conductor de su coche. {place}.",
+     "en": "All units, violent robbery. A driver has been pulled out of his car. {place}.",
+     "tone": "calm"
+    },
+    {
+     "text": "Central a patrulles, acaben d'atracar un conductor i se li han endut el cotxe. {place}.",
+     "es": "Central a patrullas, acaban de atracar a un conductor y se le han llevado el coche. {place}.",
+     "en": "Control to patrols, a driver has just been robbed and his car taken. {place}.",
+     "tone": "calm"
+    }
+   ]
+  },
+  {
    "id": "person",
    "group": "Avisos",
    "when": "One runs somebody over",

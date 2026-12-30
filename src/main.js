@@ -42,6 +42,7 @@ import { zoneOf } from './engine/zone.js';
 import { Shade } from './engine/shade.js';
 import { askFor, askMissing, canWait, compileAhead } from './engine/shaders.js';
 import { phone, shed } from './engine/lean.js';
+import { InkUploads } from './engine/ink_uploads.js';
 import { fetchModel } from './engine/packed_model.js';
 import { loadCars } from './street/cars.js';
 import { Crowd, loadWalks } from './street/crowd.js';
@@ -189,6 +190,7 @@ if (relief) {
   if (porch) { porch.name = 'porch'; scene.add(porch); }
   await loading('fronts');
   scene.add(await relief.build());
+  if (!phone && !zone && !mapOnly) relief.fronts.letters.uploads = new InkUploads(renderer, relief.fronts.letters.map);
   relief.fronts.begun = relief.fronts.ahead(START.x, START.z);
 }
 if (photos) {

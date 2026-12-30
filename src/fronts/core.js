@@ -434,13 +434,21 @@ export class Letters {
       const q = { key, page, shelf, x, w, used: 1, last: ++this.clock, u0: (x + pad) / size, u1: (x + pad + to - from) / size, v0: (y + H) / size, v1: y / size, from: from / whole, to: to / whole };
       shelf.words.push(q); shelf.words.sort((a, b) => a.x - b.x); list.push(q);
       this.dirty.add(page);
+      this.uploads?.mark(page, x, y, w, H);
     }
     this.known.set(key, list);
     return list;
   }
 
   /** Sends the pages that were drawn on to the card, each once. */
-  send() { if (!this.dirty.size) return; for (const page of this.dirty) this.map.addLayerUpdate(page); this.dirty.clear(); this.map.needsUpdate = true; }
+  send() {
+    if (!this.dirty.size) return;
+    if (!this.uploads?.send(this.dirty)) {
+      for (const page of this.dirty) this.map.addLayerUpdate(page);
+      this.map.needsUpdate = true;
+    }
+    this.dirty.clear();
+  }
 
   /** How high a word of a front should be drawn. */
   height({ words, font, box: [x0, x1, h0, h1] }, far) { const long = this.widthOf(words, font) / PLAIN; return far ? SMALL : Math.min(h1 - h0, (x1 - x0) / long) > BIG && long * LARGE < this.size ? LARGE : PLAIN; }

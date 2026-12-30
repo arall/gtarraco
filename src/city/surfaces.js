@@ -7,6 +7,9 @@ export const S = { plaster: 0, stone: 1, brick: 2, wood: 3, slats: 4, plain: 5 }
 const SCANS = ['plaster', 'stone', 'brick', 'wood'];
 const METRES = [2.2, 2.6, 1.5, 1.1];
 const SIZE = phone ? 512 : 1024;
+const CHANNELS = phone ? 4 : 3;
+// Paving and the amphitheatre use the same layers. Only the paving samples tar.
+export const GROUND_SCANS = ['tar', 'grain', 'pebble', 'grass', 'soil'].map(n => `ground/${n}`);
 
 /** What stands in for a scan until it has come: its mean, so that nothing changes colour when it does. Slopes of `fronts/` keep roughness and hollows in blue. */
 const mean = (name, part) => (part === 'c' ? [127, 127, 127, 255] : [128, 128, name.startsWith('fronts/') ? 128 : 245, 255]);
@@ -30,9 +33,15 @@ export function stack(names, part) {
 
 let line = Promise.resolve();
 function makeStack(names, part) {
-  const layer = SIZE * SIZE * 4, data = new Uint8Array(layer * names.length), whole = new Uint32Array(data.buffer);
-  names.forEach((n, i) => whole.fill(new Uint32Array(Uint8Array.from(mean(n, part)).buffer)[0], i * SIZE * SIZE, (i + 1) * SIZE * SIZE));
+  const layer = SIZE * SIZE * CHANNELS, data = new Uint8Array(layer * names.length);
+  names.forEach((name, i) => {
+    const pixels = data.subarray(i * layer, (i + 1) * layer);
+    pixels.set(mean(name, part).slice(0, CHANNELS));
+    for (let n = CHANNELS; n < layer; n *= 2) pixels.copyWithin(n, 0, n);
+  });
   const t = new THREE.DataArrayTexture(data, SIZE, SIZE, names.length);
+  // These JPEG scans are opaque. Keep the three original bytes per texel.
+  if (CHANNELS === 3) { t.format = THREE.RGBFormat; t.internalFormat = 'RGB8'; }
   t.wrapS = t.wrapT = THREE.RepeatWrapping;
   t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter;
   t.generateMipmaps = true; t.anisotropy = 8; t.needsUpdate = true;
@@ -47,7 +56,12 @@ function makeStack(names, part) {
       const c = document.createElement('canvas'); c.width = c.height = SIZE;
       const k = c.getContext('2d', { willReadFrequently: true });
       k.drawImage(image, 0, 0, SIZE, SIZE); image.close();
-      data.set(k.getImageData(0, 0, SIZE, SIZE).data, i * layer); c.width = c.height = 1;
+      const rgba = k.getImageData(0, 0, SIZE, SIZE).data;
+      if (CHANNELS === 4) data.set(rgba, i * layer);
+      else for (let p = 0, q = i * layer; p < rgba.length; p += 4) {
+        data[q++] = rgba[p]; data[q++] = rgba[p + 1]; data[q++] = rgba[p + 2];
+      }
+      c.width = c.height = 1;
       // The first time all layers go to the card, later only those that are new.
       if (onCard) t.addLayerUpdate(i);
       if (!--missing) shedTexture(t);

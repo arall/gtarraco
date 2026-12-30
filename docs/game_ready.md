@@ -19,7 +19,7 @@ Three things hold throughout: the look of the town and the fidelity of its known
 
 | Phase | State | Pull request |
 |---|---|---|
-| 0 Tools to measure, first figures | done but for the telephone (#96) | PRLINK |
+| 0 Tools to measure, first figures | done but for the telephone (#96) | #163 |
 | 1 Standards, first version | not begun | |
 | 2 Pilot: levels | not begun | |
 | 3 Pilot: nothing hidden in the ground | not begun | |

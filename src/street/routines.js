@@ -95,9 +95,9 @@ export class Routines {
     }
   }
 
-  add(who,home,work,path,job,place,start,end) {
-    const r={who,home,work,job,place,start,end,path,metres:length(path),actor:null};
-    who.schedule={job,home,work,place:place.id,start,end};
+  add(who,home,work,path,job,place,start,end,purpose=null) {
+    const r={who,home,work,job,place,start,end,purpose,path,metres:length(path),actor:null};
+    who.schedule=purpose ? {purpose,home,destination:work,place:place.id,start,end} : {job,home,work,place:place.id,start,end};
     this.ids.add(who.id); this.list.push(r); this.reset(r);
     return r;
   }
@@ -126,7 +126,7 @@ export class Routines {
     const pace=r.who.look.pace;
     const returning=t>=r.back, distance=(t-(returning?r.back:r.out))*pace;
     if (distance<0 || distance>=r.metres-1e-6) {
-      r.activity=returning || distance<0 ? 'home':'work';
+      r.activity=returning || distance<0 ? 'home':r.purpose?'stay':'work';
       r.goal=r.activity==='home'?r.home:r.work;
       r.completed=returning; r.position=null;
       return;
@@ -193,7 +193,10 @@ export class Routines {
         const previous=r.activity==='out'?r.path.slice(0,index):r.path.slice(index+1);
         const done=length(previous)+Math.min(o.e.l,Math.hypot(o.x-x,o.z-z));
         const departure=this.time-done/o.pace;
-        if (r.activity==='out') r.out=departure; else r.back=departure;
+        if (r.activity==='out') {
+          r.out=departure;
+          if (r.purpose) r.back=Math.max(r.back,departure+r.metres/r.who.look.pace+r.minStay);
+        } else r.back=departure;
       }
     }
     o.routine=null; r.actor=null;
@@ -224,10 +227,10 @@ export class Routines {
     if (o.to!==r.goal || o.dread) return false;
     if (o.phones) return true;
     if (r.activity==='out') {
-      r.activity='work'; r.out=this.time-r.metres/o.pace; r.arrived=this.time;
+      r.activity=r.purpose?'stay':'work'; r.out=this.time-r.metres/o.pace; r.arrived=this.time;
       r.back=Math.max(r.back,this.time+(r.minStay ?? 0));
     }
-    if (r.activity==='work' && this.time>=r.back) {
+    if ((r.activity==='work' || r.activity==='stay') && this.time>=r.back) {
       r.activity='return'; r.goal=r.home; r.back=this.time; r.blocked=null;
       o.plan=[o.e,o.from]; return false;
     }

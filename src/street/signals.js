@@ -13,6 +13,11 @@ const BARS = [[0, 1, 1, 0], [1, 0.5, 0, 1], [1, -0.5, 0, 1], [0, -1, 1, 0], [-1,
 const within = (time, g, axis) => (time + g * 17.3 + (axis ? HALF : 0)) % (2 * HALF);
 /** The light for cars: 0 green, 1 amber, 2 red. */
 export const phase = (time, g, axis) => { const t = within(time, g, axis); return t < GREEN ? 0 : t < GREEN + AMBER ? 1 : 2; };
+// For an approaching bus, assume the driver can still stop on amber.
+export function waitForGreen(time,g,axis) {
+  const t=within(time,g,axis);
+  return t<GREEN ? 0 : 2*HALF-t;
+}
 /** The light for people who cross in front of those cars: [0 green, 1 green that blinks, 2 red; seconds until it changes]. */
 export const walkPhase = (time, g, axis) => {
   const t = within(time, g, axis), end = 2 * HALF - CLEAR;

@@ -39,16 +39,28 @@ const lane = (a, b, p, to, turn, curve) => ({ k: 'residential', v: 30, a, b, i: 
 const roads = { groups: [], lanes: [...D.map((_, i) => lane(i, (i + 1) % 4, [on((i + 3) % 4, i, out), on(i, i, out)], (i + 1) % 4, Math.PI / 2, arc(i, out))), ...D.map((_, i) => lane(10 + (i + 1) % 4, 10 + i, [on(i, i, back), on((i + 3) % 4, i, back)], 4 + (i + 3) % 4, -Math.PI / 2, arc((i + 3) % 4, back).reverse()))] };
 const nodes = [], edges = [], node = (x, z) => nodes.push([x, z]) - 1, loop = (list) => { list.forEach((n, i) => edges.push([n, list[(i + 1) % list.length], 9, 1])); return list; };
 const crossings = [[0, -1], [0, 1], [-1, 0], [1, 0]], ends = crossings.map(() => []);
+const paint = crossings.map(([x,z]) => [x*W,z*H,-z,x,2*KERB]);
+const trial = new URLSearchParams(location.search).get('crossing');
+const demo = ['zebra','shortcut'].includes(trial);
 for (const side of [WALK, -WALK]) {
   const w = W + side, h = H + side, mid = crossings.map(([x, z], i) => { const n = node(x * w, z * h); ends[i].push(n); return n; }), q = [[1, -1], [-1, -1], [-1, 1], [1, 1]].map(([x, z]) => node(x * w, z * h)); loop([mid[3], q[0], mid[0], q[1], mid[2], q[2], mid[1], q[3]]);
 }
 for (const [a, b] of ends) edges.push([a, b, 14, 1.2]);
+// Start ten metres west of the south crossing. A single approach at each
+// end keeps the choice between the direct edge and the game's own detour.
+let start, near, far, finish;
+if (demo) {
+  start=node(-10,H+WALK+3); near=node(-10,H+WALK);
+  far=node(-10,H-WALK); finish=node(-10,H-WALK-3);
+  edges.push([start,near,1,.3],[near,far,1,.3],[far,finish,1,.3]);
+}
 { const [a, b, c] = [node(-7, -20), node(-7, 21), node(3, 21)], d = node(3, -20); edges.push([ends[0][1], a, 9, 1], [a, b, 9, 1.5], [b, ends[1][1], 9, 1], [d, c, 9, 1.5], [d, ends[0][1], 9, 1], [c, ends[1][1], 9, 1]); }
 
 await tightReady;
-const cars = new Cars(ground, blocks, { catalogue, fleet, colours, service, parking: [] }), crowd = new Crowd(ground, blocks, wardrobe, { nodes, edges }), traffic = new Traffic(ground, cars, roads), extras = new Extras(crowd); traffic.meet(crowd); crowd.traffic = traffic;
+const cars = new Cars(ground, blocks, { catalogue, fleet, colours, service, parking: [] }), crowd = new Crowd(ground, blocks, wardrobe, { nodes, edges }), traffic = new Traffic(ground, cars, roads), extras = new Extras(crowd);
 PARKED.forEach(([x, z, yaw], i) => { const c = cars.stand({ name: ['seat_ibiza_5', 'renault_clio_4', 'seat_leon_3'][i], year: 2016, colour: new THREE.Color([0xf2f2ee, 0x27466f, 0x8d9196][i]), code: plate(2016, i / 5, i / 7), x, z, yaw }); cars.all.push(c); cars.stop(c); });
 for (const [, p, top] of WALLS) p.slice(1).forEach((b, i) => blocks.add(p[i], b, top));
+traffic.meet(crowd,paint); crowd.traffic = traffic;
 actors.add(walker.group, cars.loose, crowd.group, throng(), traffic.group); scene.add(cars.group);
 
 // ---------------------------------------------------------------- what is drawn
@@ -114,6 +126,9 @@ function walk(dt) {
 const Y = 0.12, at = ([x, z]) => [x, Y, z], pt = (o) => [o.x, Y, o.z];
 function show(dt) {
   lines.begin();
+  if (demo && $('#plans').checked && $('#people').checked) {
+    lines.line([start,near,...route.map(e=>e.b),finish].map(i=>at(nodes[i])),trial==='zebra'?0x38d6b1:0xff9851);
+  }
   if ($('#ways').checked) { for (const q of traffic.lanes) { lines.line(q.line.p.map(at), 0x9aa4ad); for (const t of q.turns) lines.line(t.line.p.map(at), 0x9aa4ad); } for (const e of crowd.edges) { lines.line([at(nodes[e.a]), at(nodes[e.b])], 0x2f7d4f); for (const z of e.zones ?? []) { const [a, b] = [nodes[e.a], nodes[e.b]], p = (t) => at([a[0] + (b[0] - a[0]) * t / e.l, a[1] + (b[1] - a[1]) * t / e.l]); lines.line([p(z.t0), p(z.t1)], z.on ? 0xffffff : z.wait ? 0xff4d4d : 0xe3b23a); } } }
   if ($('#plans').checked) for (const o of crowd.all) if (o.walker.group.visible && !o.fallen) { const colour = o.stuck > 0.4 ? 0xff4d4d : o.held > 0 && o.v < 0.3 ? 0xffa53d : o.mate ? 0xc58cff : 0x6ee7a0; lines.line([pt(o), at(nodes[o.to]), ...(o.plan ? [at(nodes[o.plan[1]])] : [])], colour); }
   for (const a of police.agents) { const p = trails.get(a) ?? trails.set(a, []).get(a), l = p.at(-1); if (!l || Math.hypot(l[0] - a.x, l[2] - a.z) > 0.3) p.push(pt(a)); if (p.length > 400) p.shift(); lines.line(p, 0x4aa3ff); lines.line([pt(a), ...($('#nav').value === 'nav' && a.path ? a.path.map(pt) : $('#nav').value === 'now' && a.route ? a.route.path.map(pt) : police.last ? [pt(police.last)] : [])], a.stuck > 0.1 || a.aside > 0 ? 0xff4d4d : 0xffd24a); }
@@ -124,14 +139,39 @@ function show(dt) {
 
 /** The game lets cars and people appear only where nobody looks; from up here all is seen. This eye stands where the real one does and looks away. */
 const blind = new THREE.PerspectiveCamera();
+for (const id of ['zebra','shortcut']) {
+  $('#'+id).onclick=()=>{ const url=new URL(location.href); url.searchParams.set('crossing',id); location.assign(url); };
+}
+let subject, route;
+if (demo) {
+  stage.orbit.target.set(-9,0,H); stage.camera.position.set(-9,21,H+12); stage.orbit.update();
+  $('#'+trial).classList.add('on');
+  $('#crossing').hidden=false;
+  $('#crossing').innerHTML='<span></span> · <a href="paths.html">Volver al barrio</a>';
+  crowd.look(me.x,me.z); crowd.want=1;
+  crowd.come(null,stage.camera,true); subject=crowd.all[0];
+  Object.assign(subject,{e:crowd.ways[start][0],from:start,to:near,x:nodes[start][0],z:nodes[start][1],yaw:0,side:0,v:1.4,pace:1.4});
+  // Replay two seeds that exercise the usual choice and the rare shortcut.
+  crowd.seed=trial==='shortcut'?1:2;
+  subject.plan=crowd.plan(subject);
+  route=subject.plan[0].original?.detour ?? [subject.plan[0]];
+  $('#crossing span').textContent=route.some(e=>e.marked)?'Va por las franjas':'Cruza por el atajo';
+  $('#ways').checked=false;
+}
 let told = 0;
 function step(dt) {
   clock += dt; walk(dt); blind.position.copy(stage.camera.position); blind.lookAt(blind.position.x * 2 - me.x, blind.position.y, blind.position.z * 2 - me.z); blind.updateMatrixWorld(); const player = { x: me.x, z: me.z, y: 0, yaw: me.yaw, v: me.v, long: 0.25, wide: 0.3 }; police.guide = { now: own, nav: mesh ? guide : own, none: (a, to) => to }[$('#nav').value];
   if (+$('#stars').value && !race && police.stars < +$('#stars').value) wanted(); if (race || !$('#cars').checked) police.wait = 1; police.update(dt, player, blind, false); judge(dt);
   cries.update(dt, player); radio.update(dt, false); listen(me, stage.camera);
-  if ($('#people').checked) crowd.update(dt, player, blind); else { crowd.group.updateMatrixWorld(true); crowd.all[0]?.walker.constructor.write(); if (!crowd.all.length && police.agents.length) police.agents[0].walker.constructor.write(); }
+  if ($('#people').checked) {
+    crowd.update(dt, player, blind);
+    if (demo && subject.to===finish && subject.z<nodes[finish][1]+.65) {
+      $('#crossing span').textContent='Ha llegado';
+      subject.v=0; subject.pause=2;
+    }
+  } else { crowd.group.updateMatrixWorld(true); crowd.all[0]?.walker.constructor.write(); if (!crowd.all.length && police.agents.length) police.agents[0].walker.constructor.write(); }
   if ($('#traffic').checked || police.units.length) traffic.update(dt, [player], [...crowd.all.filter((o) => o.walker.group.visible), ...police.agents], blind); police.draw(traffic.time); cars.update(0, 0); show(dt);
-  if ((told -= dt) < 0) { told = 0.15; const n = crowd.all.filter((o) => o.walker.group.visible); $('#state').textContent = race ? `${race.name}, ${BY[race.by].toLowerCase()}: ${race.t.toFixed(1)} s` : said || `${n.length} peatones, ${n.filter((o) => o.held > 0 && o.v < 0.3).length} esperan, ${n.filter((o) => o.stuck > 0.4).length} atascados · ${police.agents.length} agentes${police.agents.length ? police.seen ? ', te ven' : ', te buscan' : ''}`; $('#cost').textContent = mesh ? `Malla: ${mesh.ms.toFixed(0)} ms en hacerse, ${asked.toFixed(2)} ms cada camino` : 'Sin malla'; }
+  if ((told -= dt) < 0) { told = 0.15; const n = crowd.all.filter((o) => o.walker.group.visible); $('#state').textContent = race ? `${race.name}, ${BY[race.by].toLowerCase()}: ${race.t.toFixed(1)} s` : said || (demo && n.length===1 ? (subject.held>0 && subject.v<.3 ? 'El peatón espera' : subject.zone ? 'El peatón cruza' : '1 peatón') : `${n.length} peatones, ${n.filter((o) => o.held > 0 && o.v < 0.3).length} esperan, ${n.filter((o) => o.stuck > 0.4).length} atascados`) + ` · ${police.agents.length} agentes${police.agents.length ? police.seen ? ', te ven' : ', te buscan' : ''}`; $('#cost').textContent = mesh ? `Malla: ${mesh.ms.toFixed(0)} ms en hacerse, ${asked.toFixed(2)} ms cada camino` : 'Sin malla'; }
 }
 table(); $('#wait').remove(); stage.run(step, () => ($('#slow').checked ? 0.2 : $('#fast').checked ? 2 : 1));
 window.playground = { cries, radio, sound, stage, me, police, crowd, traffic, step, mesh, results, queue, everything, get race() { return race; } };

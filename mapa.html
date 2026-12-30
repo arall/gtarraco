@@ -26,16 +26,32 @@ input { font: inherit; color: inherit; background: #ffffff1f; border: 0; border-
 #list button { display: flex; justify-content: space-between; gap: 10px; width: 100%; font: inherit; font-size: 13px; text-align: left; color: inherit; background: none; border: 0; border-radius: 6px; padding: 4px 8px; cursor: pointer; }
 #list button:hover, #list button.on { background: #ffffff24; }
 #list b { font-variant-numeric: tabular-nums; white-space: nowrap; }
-#tip { position: fixed; pointer-events: none; background: #10161ce6; border-radius: 8px; padding: 5px 10px; font-size: 13px; }
+#tip { position: fixed; pointer-events: none; background: #10161cf5; border-radius: 8px; padding: 5px 10px; font-size: 13px; white-space: pre-line; max-width: min(320px, 85vw); }
 #tip:empty { display: none; }
+#mode, #zones button { font: inherit; cursor: pointer; border: 0; border-radius: 6px; padding: 6px 8px; }
+#mode { background: #d2f7ef; color: #10161c; font-weight: 650; }
+#zones { overflow-y: auto; margin: 0 -8px; }
+#zones button { display: flex; align-items: center; gap: 8px; width: 100%; background: none; color: inherit; text-align: left; font-size: 13px; padding-block: 5px; }
+#zones button:hover, #zones button[aria-pressed=true] { background: #ffffff24; }
+#zones i { flex: none; width: 10px; height: 10px; border-radius: 50%; }
+#zones b { margin-left: auto; font-variant-numeric: tabular-nums; }
+aside:not(.curb) .reference, aside.curb > :not(header, #mode, .reference, footer) { display: none; }
+footer { margin-top: auto; font-size: 12px; opacity: .8; }
+#zoom { position: fixed; bottom: 16px; right: 16px; }
+#zoom button { font: 22px system-ui; width: 40px; height: 40px; border-radius: 8px; border: 0; color: white; background: #10161ce6; cursor: pointer; }
 a { color: inherit; }
 @media (max-width: 700px) { aside { right: 16px; bottom: auto; width: auto; } input, #list { display: none; } }
+@media (max-width: 700px) { aside.curb { max-height: 45vh; gap: 6px; padding: 10px; } aside.curb footer, aside.curb > small:first-of-type { display: none; } #zones button { padding-block: 9px; } }
 </style>
 </head>
 <body>
 <canvas id="map"></canvas>
 <aside>
   <header><h1 data-t="finished">Carrers acabats</h1><div id="language" role="group"></div></header>
+  <button id="mode" data-t="curbMap"></button>
+  <small class="reference" data-t="curbHint"></small>
+  <div class="reference" id="zones"></div>
+  <small class="reference"><a href="https://dadesobertes.seu-e.cat/dataset/tarragona-mobilitat">Ajuntament de Tarragona</a> · <a href="https://dadesobertes.seu-e.cat/dataset/tarragona-emt">EMT</a> · CC BY · ICGC · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a> · PNOA: CC BY 4.0 scne.es</small>
   <div id="share">…</div>
   <div id="bar"><i class="done"></i><i class="begun"></i></div>
   <div class="key"><i class="done"></i><span id="done"></span></div>
@@ -44,16 +60,43 @@ a { color: inherit; }
   <small id="houses"></small>
   <input id="find" type="search">
   <div id="list"></div>
-  <small><a href="./?plaza" data-t="play">Ves al joc</a> · <a href="https://github.com/arall/gtarraco" target="_blank" rel="noopener">GitHub</a> · © OpenStreetMap · PNOA: CC BY 4.0 scne.es</small>
+  <footer><a href="./?plaza" data-t="play">Ves al joc</a> · <a href="https://github.com/arall/gtarraco" target="_blank" rel="noopener">GitHub</a> · © OpenStreetMap · PNOA: CC BY 4.0 scne.es</footer>
 </aside>
+<div id="zoom" hidden><button>−</button> <button>+</button></div>
 <div id="tip"></div>
 <script type="module">
 import { language, onLanguage, t as words } from '/src/ui/i18n.js';
+import { curbZones, nearestStreet } from '/src/ui/curb_zones.js';
+import { mapLinks } from '/src/ui/map_links.js';
 
 const $ = (q) => document.querySelector(q), COLOURS = ['#8795a1', '#f2b134', '#35c46a'];
 const canvas = $('#map'), c = canvas.getContext('2d'), photo = new Image();
 const view = { x: 20, z: 30, k: 1.1 };   // the middle of the picture, and pixels to a metre
 let data, shapes, missing = false, chosen = '', drag = null;
+let zones, showing = false, previous;
+const world = (u,v) => [view.x+(u-innerWidth/2)/view.k, view.z+(v-innerHeight/2)/view.k];
+const links = mapLinks(canvas, world, () => innerWidth>700 ? world(innerWidth/2+166,innerHeight/2)
+  : world(innerWidth/2,(innerHeight+$('aside').getBoundingClientRect().bottom)/2));
+links.show(false);
+
+async function toggle() {
+  const button = $('#mode');
+  button.disabled = true;
+  if (!zones) {
+    try { zones = await curbZones($('#zones'), view, () => data && draw()); }
+    catch { button.textContent = words('noData'); button.disabled = false; return; }
+    zones.legend();
+  }
+  showing = !showing;
+  links.show(showing);
+  $('#zoom').hidden = !showing;
+  $('aside').classList.toggle('curb', showing);
+  $('h1').dataset.t = showing ? 'curbMap' : 'finished'; button.dataset.t = showing ? 'finished' : 'curbMap';
+  for (const el of [$('h1'), button]) el.textContent = words(el.dataset.t);
+  if (showing) { previous = { ...view }; zones.fit(); } else Object.assign(view, previous);
+  button.disabled = false;
+  if (data) draw();
+}
 const km = (m) => (m / 1000).toLocaleString(language(), { minimumFractionDigits: 1, maximumFractionDigits: 1 }), per = (a, b) => (100 * a / b).toLocaleString(language(), { maximumFractionDigits: 1 });
 
 function path(rings) {
@@ -63,9 +106,11 @@ function path(rings) {
 }
 
 function draw() {
+  $('#tip').textContent = '';
   const w = canvas.width = innerWidth * devicePixelRatio, h = canvas.height = innerHeight * devicePixelRatio, k = view.k * devicePixelRatio;
   c.setTransform(k, 0, 0, k, w / 2 - view.x * k, h / 2 - view.z * k);
   if (photo.complete && photo.naturalWidth) { c.globalAlpha = 0.45; c.drawImage(photo, data.x0, data.z0, data.x1 - data.x0, data.z1 - data.z0); c.globalAlpha = 1; }
+  if (showing) { zones.draw(c); links.draw(); return; }
   c.fillStyle = '#ffffff1c'; c.fill(shapes.others);
   c.fillStyle = '#35c46a40'; c.fill(shapes.ground, 'evenodd');
   c.fillStyle = '#35c46ab0'; c.fill(shapes.done);
@@ -127,30 +172,48 @@ function show() {
 canvas.addEventListener('pointerdown', (e) => { canvas.setPointerCapture(e.pointerId); drag = [e.clientX, e.clientY]; });
 canvas.addEventListener('pointerup', () => { drag = null; });
 canvas.addEventListener('pointercancel', () => { drag = null; });
+function inspect(e) {
+  if (!data) return;
+  const [x,z] = world(e.clientX,e.clientY);
+  const tip = $('#tip');
+  tip.textContent = showing ? zones.describe(x, z, nearby) : streetTip(x, z);
+  tip.style.left = `${Math.min(innerWidth - tip.offsetWidth - 6, e.clientX + 14)}px`;
+  tip.style.top = `${Math.max(4, Math.min(innerHeight - tip.offsetHeight - 6, e.clientY + 14))}px`;
+}
+const nearby = (x, z, distance) => nearestStreet(data.lines, x, z, distance);
+function streetTip(x, z) {
+  const name = nearby(x, z, 12 / view.k), s = data.streets.find(([n]) => n === name);
+  return s ? `${name}: ${Math.round(100 * s[3] / Math.max(1, s[1] + s[2] + s[3]))} %` : '';
+}
+canvas.addEventListener('click', inspect);
+$('#zones').addEventListener('click', () => links.select(null));
+canvas.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') $('#tip').textContent = ''; });
 canvas.addEventListener('pointermove', (e) => {
   if (!data) return;
   if (drag) { view.x -= (e.clientX - drag[0]) / view.k; view.z -= (e.clientY - drag[1]) / view.k; drag = [e.clientX, e.clientY]; draw(); return; }
-  const x = view.x + (e.clientX - innerWidth / 2) / view.k, z = view.z + (e.clientY - innerHeight / 2) / view.k;
-  let best = 12 / view.k, name = '';
-  for (const l of data.lines) for (let i = 0; i + 1 < l.p.length; i++) {
-    const [ax, az] = l.p[i], dx = l.p[i + 1][0] - ax, dz = l.p[i + 1][1] - az, t = Math.min(1, Math.max(0, ((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz || 1))), d = Math.hypot(x - ax - dx * t, z - az - dz * t);
-    if (d < best) { best = d; name = l.n; }
-  }
-  const s = data.streets.find(([n]) => n === name);
-  $('#tip').textContent = s ? `${name}: ${Math.round(100 * s[3] / Math.max(1, s[1] + s[2] + s[3]))} %` : '';
-  $('#tip').style.left = `${e.clientX + 14}px`; $('#tip').style.top = `${e.clientY + 14}px`;
+  inspect(e);
 });
-canvas.addEventListener('wheel', (e) => {
-  e.preventDefault();
-  const k = Math.min(12, Math.max(0.25, view.k * Math.exp(-e.deltaY * 0.0015))), dx = e.clientX - innerWidth / 2, dy = e.clientY - innerHeight / 2;
+function zoom(factor, dx, dy) {
+  const k = Math.min(12, Math.max(showing ? .08 : .25, view.k * factor));
   view.x += dx / view.k - dx / k; view.z += dy / view.k - dy / k; view.k = k;
   if (data) draw();
+}
+$('#zoom').onclick = e => {
+  if (e.target.tagName !== 'BUTTON') return;
+  const mobile = innerWidth <= 700;
+  zoom(e.target === $('#zoom').firstElementChild ? .5 : 2, mobile ? 0 : 166, mobile ? $('aside').getBoundingClientRect().bottom / 2 : 0);
+};
+canvas.addEventListener('wheel', (e) => {
+  e.preventDefault();
+  zoom(Math.exp(-e.deltaY * .0015), e.clientX - innerWidth / 2, e.clientY - innerHeight / 2);
 }, { passive: false });
-addEventListener('resize', () => data && draw());
+addEventListener('resize', () => { if (showing) zones.fit(); if (data) draw(); });
 $('#find').addEventListener('input', () => data && list());
 photo.onload = () => data && draw();
 photo.src = './city/orto.jpg';
-onLanguage(show);
+$('#mode').onclick = toggle;
+if (new URLSearchParams(location.search).has('zones')) toggle();
+onLanguage(() => { show(); zones?.legend(); $('#tip').textContent = ''; });
 show();
 load();
 setInterval(load, 60000);

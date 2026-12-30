@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ca">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-t="zoneTitle">Zones de la ciutat</title><link rel="icon" href="data:,">
+<style>
+* { box-sizing:border-box }
+body { margin:0; display:grid; grid-template-columns:354px 1fr; height:100dvh; background:#17232c; color:#edf4fc; font:14px/1.4 system-ui; color-scheme:dark }
+aside { background:#101a23; display:flex; flex-direction:column; gap:10px; padding:16px; min-height:0; border-right:1px solid #34424e }
+header, nav, section, label, .row { display:flex; align-items:center; gap:7px }
+header { justify-content:space-between }
+a, output { color:#72e9c7 }
+h1 { margin:0; font-size:21px }
+output { font-size:22px; font-weight:650; display:block; font-variant-numeric:tabular-nums }
+button, select { font:inherit; font-size:13px; border:1px solid #3a505d; background:#20313e; padding:6px 10px; border-radius:6px; cursor:pointer; color:inherit }
+button:hover, select:hover, button[aria-pressed=true] { color:#77ffda; border-color:currentColor }
+#language button { font-size:11px; padding:4px 7px; margin-left:4px }
+nav button { flex:1 }
+#legend { overflow-y:auto; min-height:95px; scrollbar-width:thin; margin:0 -6px; flex:1 }
+#search { width:100%; height:32px; padding:6px 10px; background:#1b2b39; border:1px solid #405767; border-radius:6px; font:inherit; cursor:text }
+.group { position:sticky; top:0; z-index:1; background:#1d3141; font-weight:650; padding:6px; margin:4px 0; display:flex; gap:6px; align-items:center }
+.group label { flex:1; cursor:pointer } .group button { padding:2px 6px } .group b { font:12px monospace }
+[hidden] { display:none !important }
+.row { padding:2px 6px; border-radius:5px; font-size:13px }
+.row:hover { background:#1b2c38 }
+.row label { cursor:pointer; min-height:25px; flex:1 }
+input { margin:0; width:15px; height:15px; cursor:pointer; accent-color:var(--ink,#72e9c7) }
+label i { height:11px; width:14px; border:2px solid var(--ink); background:color-mix(in srgb, var(--ink) 35%,transparent); flex:none }
+.row:has(:not(:checked) + i) label { color:#899bad }
+.row button { padding:2px 6px; font-size:11px; background:transparent; color:#b5c6d4 }
+.row b { font:12px ui-monospace,monospace; text-align:right; min-width:47px; white-space:nowrap }
+small, footer { font-size:12px; color:#b1c2d0 }
+footer { margin-top:auto }
+main { position:relative; min-width:0; min-height:0; overflow:hidden }
+canvas { position:absolute; inset:0; width:100%; height:100%; cursor:grab; touch-action:none }
+#scale { position:absolute; bottom:16px; left:16px; font:12px monospace; border:solid white; border-width:0 1px 2px; text-align:center; background:#101a23bf; pointer-events:none }
+section, #zoom, #tip, #wait { position:absolute; background:#101a23f5; padding:8px; border-radius:9px }
+section { left:12px; top:12px; flex-wrap:wrap; max-width:calc(100% - 24px) }
+select { max-width:180px }
+#zoom { bottom:14px; right:14px; display:flex; gap:5px }
+#zoom button { font-size:20px; width:38px }
+#tip { pointer-events:none; white-space:pre-line; font-size:13px; max-width:min(310px,95%); padding:12px }
+#tip:empty { display:none }
+#tip::first-line { font-weight:bold; color:#72e9c7 }
+#conflictKey { color:#ffb8e7 }
+#provisionalKey { color:#f4d397 }
+#addresses { position:relative; border-block:1px solid #354857; padding:7px 0 }
+#addressCount { margin-left:auto; font:12px monospace }
+#addressTools { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:5px; margin-top:7px }
+#addressSearch { width:100%; height:32px; border-radius:6px; background:#233441; border:1px solid #4b6171; padding:6px; font:inherit; cursor:text }
+#results { position:absolute; top:100%; width:100%; max-height:175px; overflow:auto; z-index:3; background:#101a23; box-shadow:0 8px 14px #0007 }
+#results:empty { display:none }
+#results button { display:block; width:100%; text-align:left; border-radius:0; padding:8px }
+#destination { grid-column:1/-1; font-size:12px; color:#8deed6; overflow-wrap:anywhere; user-select:all }
+#wait { left:45%; top:45% }
+@media(max-width:760px) {
+ body { grid-template-columns:1fr; grid-template-rows:56dvh 44dvh }
+ main { grid-row:1 } aside { padding:10px 14px; overflow:auto; gap:5px } h1,output { font-size:16px }
+ .row label { min-height:35px } #legend { flex:1 0 170px } section { font-size:12px } select { max-width:140px }
+}
+</style>
+<aside>
+  <header><a href="./">← <span data-t="zoneBack"></span></a><div id="language"></div></header>
+  <h1 data-t="zoneTitle"></h1>
+  <div id="addresses">
+    <label><input type="checkbox" id="portals"><span data-t="addressLayer"></span><b id="addressCount"></b></label>
+    <div id="addressTools" hidden>
+      <input type="search" id="addressSearch" autocomplete="off">
+      <select id="postcode"><option value="" data-t="addressPostcode"></option></select>
+      <div id="destination"></div>
+    </div>
+    <div id="results"></div>
+  </div>
+  <div><small data-t="zoneCount"></small><output id="counts">…</output></div>
+  <nav><button id="all" data-t="zoneShow"></button><button id="none" data-t="zoneHide"></button><button id="fit" data-t="zoneFit"></button></nav>
+  <input type="search" id="search">
+  <label id="conflictKey"><input type="checkbox" id="conflicts"><span data-t="zoneConflicts"></span><b id="conflictCount"></b></label>
+  <label id="provisionalKey"><input type="checkbox" id="provisional"><span data-t="zoneProvisional"></span><b id="provisionalCount"></b></label>
+  <div id="legend"></div>
+  <small data-t="curbHint"></small><small data-t="zoneHelp"></small>
+  <footer><a href="../mapa.html?zones" data-t="zonePhoto"></a> · <a href="https://www.tarragonaturisme.cat/ca/tarragona-turisme-edita-un-planol-turistic-d-aparcaments-de-la-ciutat">Tarragona Turisme</a><br><a href="https://dadesobertes.seu-e.cat/dataset/tarragona-mobilitat">Ajuntament de Tarragona</a> · EMT · CC BY · ICGC · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a></footer>
+</aside>
+<main>
+  <canvas id="view"></canvas><div id="scale"></div>
+  <section><select id="place"><option value="" data-t="zonePlace"></option><option value="city" data-t="zoneCity"></option></select>
+    <label><input id="blocks" type="checkbox" checked><span data-t="zoneBlocks"></span></label>
+    <label><input id="names" type="checkbox" checked><span data-t="zoneNames"></span></label>
+  </section>
+  <div id="zoom"><button id="minus">−</button><button id="plus">+</button></div>
+  <div id="tip"></div><div id="wait">…</div>
+</main>
+<script type="module" src="zones.js"></script>
+</html>

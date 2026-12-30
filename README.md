@@ -48,6 +48,8 @@ Green streets were made house by house. Elsewhere the fronts follow rules and ar
 
 ## Helping
 
+How we work together, from choosing an issue to the pull request: [CONTRIBUTING.md](CONTRIBUTING.md).
+
 | Task | Where to begin | You need |
 |---|---|---|
 | **Go about and tell of faults** | Press `N` on the spot, or open an issue with the street and what is wrong. Pictures of the game are welcome, photographs of others are not | To know the town |
@@ -56,7 +58,7 @@ Green streets were made house by house. Elsewhere the fronts follow rules and ar
 | **Write a mission** | [docs/missions.md](docs/missions.md) | A story of the town; it plays with subtitles, voices can come later |
 | **Listen to the police radio** | [docs/radio.md](docs/radio.md): play the sentences, mark the good ones and those to repeat | To speak Catalan |
 | **Cars, people, traffic, trains** | [docs/street_life.md](docs/street_life.md) and [docs/humans.md](docs/humans.md) | It depends: a new car is an entry in a catalogue |
-| **Code** | "Known faults" in [AGENTS.md](AGENTS.md) | three.js |
+| **Code** | The [open issues](https://github.com/arall/gtarraco/issues), then "Known faults" in [AGENTS.md](AGENTS.md) | three.js |
 
 With Claude Code or OpenCode, open this folder and say what you want to do ("find a street nobody has begun and get it ready", "review the houses of Carrer Unió"). The skills in `.claude/skills/` lead everybody
 through the same steps: `new-zone`, `describe-house`, `review-house`, `survey-ground` and `submit-work`. With another tool, have it read those files.

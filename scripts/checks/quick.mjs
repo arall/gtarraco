@@ -1,9 +1,9 @@
 // npm run checks : every check that needs no browser, one after the other; GitHub Actions runs it on each pull request. Needs python3 with Pillow.
-// Left out: garbage_check.mjs (minutes, a measuring tool) and traffic_check.mjs (does not pass yet).
+// Left out: garbage_check.mjs (minutes, a measuring tool).
 import { spawnSync } from 'node:child_process';
 
 const CHECKS = ['cries_check', 'crossing_check', 'drive_check', 'emt_check', 'frame_budget_check', 'front_start_check', 'passing_check', 'passing_city',
-  'paving_recheck', 'pool_check', 'preload_check', 'rail_mesh_check', 'render_restore_check', 'routines_check', 'weld_reuse_check', 'zebras_check'];
+  'paving_recheck', 'pool_check', 'preload_check', 'rail_mesh_check', 'render_restore_check', 'routines_check', 'traffic_check', 'weld_reuse_check', 'zebras_check'];
 const bad = [];
 for (const name of CHECKS) {
   const t = performance.now(), r = spawnSync(process.execPath, [`scripts/checks/${name}.mjs`], { encoding: 'utf8', timeout: 180000 });

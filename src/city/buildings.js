@@ -147,7 +147,8 @@ export function facadeMaterial(side = THREE.DoubleSide) {
     s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nprecision highp sampler2DArray;\nuniform sampler2DArray facade; varying float vLayer; varying vec3 vTint; varying vec2 vCell;')
       .replace('#include <map_fragment>', `
       float base = floor(vLayer + .5), pick = base;
-      float dice = fract(sin(dot(floor(vCell), vec2(12.98, 78.23)) + dot(vTint, vec3(91., 47., 13.))) * 43758.5);
+      // The tint comes to each pixel a hair different: unrounded, every pixel of a shop threw its own dice and showed another shop
+      float dice = fract(sin(dot(floor(vCell + vec2(0., 1e-3)), vec2(12.98, 78.23)) + dot(floor(vTint * 255. + .5), vec3(.357, .184, .051))) * 43758.5);
       if (base == ${LAYER.shop}.) pick = base + floor(dice * 3.99);
       vec4 f = textureGrad(facade, vec3(vCell, pick), dFdx(vCell), dFdy(vCell));
       diffuseColor.rgb = f.rgb * mix(vec3(1.), vTint, f.a);

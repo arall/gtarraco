@@ -26,6 +26,7 @@
 - Buildings: `src/city/buildings.js` decides in the main thread (ground, fronts, blocks, porches) and writes a list of jobs; `src/city/shells.js` makes walls, roofs and terraces of it in a worker. What is added there must be plain data: no functions, no `ground`.
 - `src/city/clearing_worker.js` draws the picture of where the old ground goes, in pages of 51 m; only places with a surveyed street have one. Sixteen pages make a layer: a graphics card need not take more than 256 layers, and the town has some 700 pages. `paving.userData.ready` tells when it is there, and nothing may be shown before.
 - `ground.top` looks only at the stretches near a place. Ask for it by the ten thousand only where it is needed (`plan` in `src/ui/atlas.js` does so near the sea).
+- When a survey supplies the full pavement height, `levels.area` skips sampling the old pavement. `node scripts/checks/paving_level_check.mjs` checks heights and terrain queries across the blend, dips, channels and slopes.
 
 ## Models and meshopt
 

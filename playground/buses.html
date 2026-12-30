@@ -13,11 +13,11 @@ aside{background:white;padding:18px;overflow:auto}h1{font-size:20px;margin:4px 0
 <button id="play">▶ Recorrer</button><select id="mode" aria-label="Reproducción"><option value="quick">Vista rápida</option><option value="sim">Semáforos y paradas</option></select><select id="speed" aria-label="Velocidad de vista previa"><option>10 m/s</option><option selected>50 m/s</option><option>150 m/s</option></select><button id="fit">Ver línea entera</button><output></output></footer></main>
 <script type="module">
 import { Traffic, loadRoads } from '../src/street/traffic.js';
+import { stopNames as names, starts } from '../src/street/emt.js';
 const $=s=>document.querySelector(s), svg=$('svg'), slider=$('input');
 const traffic=new Traffic(null,{kinds:{},wheels:{},stand(){}},await loadRoads());
-const bus=traffic.all.find(c=>c.bus),route=bus?.bus;
+const fleet=traffic.fleet(),bus=fleet[0],route=bus?.bus;
 if(!route){$('#summary').textContent='Revisar conexiones de carriles';throw Error('Missing route');}
-const names=['Estació','Pilats','Sant Antoni','Pg. Torroja, 52','Pg. Torroja, 1','Cap Muralles','Catalunya','Campus Catalunya','Montoliu','Claret','Pl. Imperial Tàrraco','Rambla Nova','Rambla Nova, 64','Prim','Apodaca, 11','Pl. Carros'];
 function add(tag,attrs,parent=svg){
   const el=document.createElementNS(svg.namespaceURI,tag);
   for(const [key,value] of Object.entries(attrs))el.setAttribute(key,value);
@@ -32,11 +32,17 @@ for(const t of route.turns.values()){
 }
 const path=add('path',{d:'M'+points.join(' ')+'Z',stroke:'#00795d','stroke-width':8,fill:'none','stroke-linejoin':'round'});
 slider.max=Math.floor(length);
-$('#summary').textContent=`${stops.length} paradas · ${(length/1000).toFixed(2)} km · Juego`;
+const summary=`${fleet.length} buses · ${stops.length} paradas · ${(length/1000).toFixed(2)} km`;
+$('#summary').textContent=summary;
 function view(x,z,w){svg.setAttribute('viewBox',`${x-w/2} ${z-w/2} ${w} ${w}`);}
 function fit(){view(-80,-40,1680);}
 fit();$('#fit').onclick=fit;
-const marker=add('circle',{r:25,fill:'#ff7539',stroke:'white','stroke-width':4,'pointer-events':'none'});
+const markers=fleet.map((c,i)=>{
+  const g=add('g',{'pointer-events':'none'});
+  add('circle',{r:28,fill:['#cf4920','#335baf','#784494'][i],stroke:'white','stroke-width':4},g);
+  add('text',{'text-anchor':'middle',fill:'white',y:7},g).textContent=c.bus.number;
+  return g;
+});
 let distance=0,playing=false,sim=false,time=0,frame;
 const samples=[], arrivals=[];
 const clock=t=>`${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,'0')}`;
@@ -44,9 +50,9 @@ function simulate(){
   if(samples.length)return;
   for(let i=0;i<60000;i++){
     const waiting=route.wait>0;
-    traffic.drive(bus,.05,[],[]);
+    for(const car of fleet) traffic.drive(car,.05,[],[]);
     if(!waiting && route.wait>0)arrivals.push(i);
-    samples.push({d:bus.rolled,v:bus.v,wait:route.wait,why:bus.why});
+    samples.push({d:bus.rolled,v:bus.v,wait:route.wait,why:bus.why,distances:fleet.map(c=>c.rolled)});
     if(arrivals.length===stops.length+1)return;
     traffic.time+=.05;
   }
@@ -56,8 +62,10 @@ function seek(value){
   time=value;slider.value=value;
   const sample=sim?samples[Math.floor(value)]:null;
   const d=distance=sample?sample.d:value;
-  const p=path.getPointAtLength((d+start)%length);
-  marker.setAttribute('cx',p.x);marker.setAttribute('cy',p.y);
+  markers.forEach((g,i)=>{
+    const p=path.getPointAtLength(((sample?.distances[i]??d)+stops[starts[i]].d+start)%length);
+    g.setAttribute('transform',`translate(${p.x} ${p.y})`);
+  });
   const i=sim?arrivals.findLastIndex(t=>t<=value)%stops.length:stops.findLastIndex(s=>s.d<=d), next=(i+1)%stops.length;
   stops.forEach((s,j)=>s.button.classList.toggle('active',i===j));
   const state=sample?.wait>0?`Parada · ${Math.ceil(sample.wait)} s`:sample?.why===1 && sample.v===0?'Semáforo':`${Math.round((sample?.v??0)*3.6)} km/h`;
@@ -72,7 +80,7 @@ $('#mode').onchange=()=>{
   $('#speed').replaceChildren(...(sim?['1×','10×','60×']:['10 m/s','50 m/s','150 m/s']).map(v=>new Option(v,v)));
   $('#speed').selectedIndex=1;
   stops.forEach((s,i)=>s.button.lastChild.textContent=sim?clock(arrivals[i]/20):`${Math.round(s.d)} m`);
-  $('#summary').textContent=sim?`${clock(slider.max/20)} · Sin coches ni peatones`:`${stops.length} paradas · ${(length/1000).toFixed(2)} km · Juego`;
+  $('#summary').textContent=sim?`${clock(slider.max/20)} · 3 buses sin coches ni peatones`:summary;
   const at=sim?samples.findIndex(s=>s.d>=distance):distance;
   seek(at<0?0:at);
 };
@@ -86,6 +94,7 @@ stops.forEach((s,i)=>{
   const hint=document.createElement('small');hint.textContent=`${Math.round(s.d)} m`;btn.append(hint);$('nav').append(btn);
   g.onclick=btn.onclick=()=>{run(false);seek(sim?arrivals[i]:s.d);view(s.x,s.z,480);};
 });
+for(const marker of markers) svg.append(marker);
 seek(0);slider.oninput=()=>{run(false);seek(+slider.value);};
 let last;
 function tick(now){if(!playing)return;seek((time+Math.min(100,now-last)*parseInt($('#speed').value)*(sim?20:1)/1000)%(sim?samples.length:length));last=now;frame=requestAnimationFrame(tick);}

@@ -41,7 +41,7 @@ function via(crowd,e,mark,intersect,margin) {
     const samples=Math.ceil(l/.4);
     for (let j=0;j<=samples;j++) {
       const t=j/samples, px=u+sx*t, pz=v+sz*t;
-      if (blocks.push({x:px,z:pz},.38,ground.at(px,pz))) { clear=false; break; }
+      if (ground.bed?.(px,pz) || blocks.push({x:px,z:pz},.38,ground.at(px,pz))) { clear=false; break; }
     }
     if (!clear) break;
     path.push(leg);

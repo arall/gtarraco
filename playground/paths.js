@@ -43,7 +43,7 @@ const crossings = [[0, -1], [0, 1], [-1, 0], [1, 0]], ends = crossings.map(() =>
 const paint = crossings.map(([x,z]) => [x*W,z*H,-z,x,2*KERB]);
 const trial = new URLSearchParams(location.search).get('crossing');
 const demo = ['zebra','shortcut'].includes(trial);
-const commute = ['routine','detour'].includes(trial);
+const commute = ['routine','detour','parked'].includes(trial);
 for (const side of [WALK, -WALK]) {
   const w = W + side, h = H + side, mid = crossings.map(([x, z], i) => { const n = node(x * w, z * h); ends[i].push(n); return n; }), q = [[1, -1], [-1, -1], [-1, 1], [1, 1]].map(([x, z]) => node(x * w, z * h)); loop([mid[3], q[0], mid[0], q[1], mid[2], q[2], mid[1], q[3]]);
 }
@@ -159,7 +159,7 @@ function show(dt) {
 
 /** The game lets cars and people appear only where nobody looks; from up here all is seen. This eye stands where the real one does and looks away. */
 const blind = new THREE.PerspectiveCamera();
-for (const id of ['zebra','shortcut','routine','detour']) {
+for (const id of ['zebra','shortcut','routine','detour','parked']) {
   $('#'+id).onclick=()=>{ const url=new URL(location.href); url.searchParams.set('crossing',id); location.assign(url); };
 }
 let subject, route;
@@ -175,6 +175,15 @@ if (commute) {
   const arrival=480+(metres/who.look.pace-.01)/15;
   const r=agenda.add(who,home,stop,route,'commuter',{id:'stop'},arrival,arrival+10/15);
   r.minStay=10; r.stayVisible=true;
+  if (trial==='parked') {
+    const car=cars.all[0]; cars.free(car);
+    Object.assign(car,{x:0,z:H,yaw:Math.PI/2,left:true}); cars.stand(car); cars.stop(car); cars.eye.x=1e9;
+    $('#removeCar').hidden=false;
+    $('#removeCar').onclick=()=>{
+      cars.free(car); cars.all.splice(cars.all.indexOf(car),1); cars.eye.x=1e9;
+      $('#removeCar').hidden=true;
+    };
+  }
   for (const [n,color] of [[home,0x268aff],[stop,0xffb443]]) {
     const [x,z]=nodes[n], marker=new THREE.Mesh(new THREE.RingGeometry(.7,1,32).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color}));
     marker.position.set(x,.03,z); scene.add(marker);
@@ -204,15 +213,22 @@ function step(dt) {
     crowd.update(dt, player, blind);
     if (commute) {
       const r=crowd.routines.list[0];
+      if (trial==='parked' && r.blocked!==closed) {
+        closed=r.blocked; route=walkFrom(crowd,home,n=>n===stop,100,closed) ?? route;
+      }
       const activity={out:'Va a la parada',work:'Espera en la parada',return:'Vuelve a casa',home:r.completed?'En casa':'Sale de casa'};
-      $('#schedule span').textContent=`Vecino ${r.who.id} · ${activity[r.activity]} · ${r.metres.toFixed(0)} m por trayecto`;
+      $('#schedule span').textContent=`Vecino ${r.who.id} · ${activity[r.activity]} · ${route.reduce((s,e)=>s+e.l,0).toFixed(0)} m por trayecto`;
     }
     if (demo && subject.to===finish && subject.z<nodes[finish][1]+.65) {
       $('#crossing span').textContent='Ha llegado';
       subject.v=0; subject.pause=2;
     }
   } else { crowd.group.updateMatrixWorld(true); crowd.all[0]?.walker.constructor.write(); if (!crowd.all.length && police.agents.length) police.agents[0].walker.constructor.write(); }
-  if ($('#traffic').checked || police.units.length) traffic.update(dt, [player], [...crowd.all.filter((o) => o.walker.group.visible), ...police.agents], blind); police.draw(traffic.time); cars.update(0, 0); show(dt);
+  if ($('#traffic').checked || police.units.length) {
+    const still=cars.all.filter(c=>c.left).map(c=>({x:c.x,z:c.z,yaw:c.yaw,v:0,long:cars.kinds[c.name].L/2,wide:cars.kinds[c.name].W/2}));
+    traffic.update(dt,[player,...still],[...crowd.all.filter(o=>o.walker.group.visible),...police.agents],blind);
+  }
+  police.draw(traffic.time); cars.update(0, 0); show(dt);
   if ((told -= dt) < 0) {
     told = .15;
     const n=crowd.all.filter(o=>o.walker.group.visible), first=n[0];

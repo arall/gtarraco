@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { service, approach, coach, dimensions } from './emt.js';
+import { service, approach, coach, dimensions, starts } from './emt.js';
 import { SHADOW } from '../engine/sight.js';
 import { wheel } from './car.js';
 import { roam } from './roam.js';
@@ -73,11 +73,8 @@ export class Traffic {
     if (bus) {
       // Share collision dimensions, but keep the coach out of car instancing.
       Object.defineProperty(this.kinds, 'emt', { value: { k: dimensions } });
-      this.all.push(bus); this.pose(bus, 1);
-      if (typeof document !== 'undefined') {
-        this.coach = coach(); this.group.add(this.coach.root);
-        this.coach.root.traverse(o => o.layers.enable(SHADOW));
-      }
+      this.buses=[];
+      this.addBus(bus);
     }
     for (const [name, k] of Object.entries(cars.kinds)) {
       const body = k.body.clone(), mesh = new THREE.InstancedMesh(body, k.material, 10), codes = new THREE.InstancedBufferAttribute(new Float32Array(20), 2);
@@ -85,6 +82,23 @@ export class Traffic {
     }
     this.beams = this.glare();
     this.wheels = Object.fromEntries(Object.keys(cars.wheels).map((rim) => [rim, this.show(new THREE.InstancedMesh(wheel(1, rim), cars.round, (MOST + 6) * 4))]));
+  }
+
+  addBus(car) {
+    const b=car.bus;
+    b.number=349+this.buses.length;
+    this.buses.push(car); this.all.push(car); this.pose(car,1);
+    if (typeof document !== 'undefined') {
+      b.model=coach(b.number); this.group.add(b.model.root);
+      b.model.root.traverse(o=>o.layers.enable(SHADOW));
+    }
+  }
+
+  // Isolated route tests can still run a single bus.
+  fleet() {
+    if (!this.buses) return [];
+    for (const stop of starts.slice(this.buses.length)) this.addBus(service(this.lanes,stop));
+    return this.buses;
   }
 
   /** What lies beside each lane: `left`, `right` { lane, off } of the same way, `over` that of the other way; `tight`: the other way uses the same ground. And turns that meet though the map does not say so. */
@@ -635,6 +649,7 @@ export class Traffic {
     this.fresh = false;
     this.foresee(player, dt); this.hear(); for (const c of this.all) if (c.lane) this.drive(c, dt, [player, ...still], people);
     this.draw();
+    this.riders?.update(dt,camera);
   }
 
   draw() {
@@ -643,7 +658,7 @@ export class Traffic {
     for (const w of Object.values(this.wheels)) w.count = 0; this.beams.count = 0;
     for (const c of this.all) {
       if (!c.lane) continue;
-      if (c.bus) { this.coach?.draw(c); continue; }
+      if (c.bus) { c.bus.model?.draw(c); continue; }
       const { mesh, codes, k } = this.kinds[c.name], i = mesh.count, rims = this.wheels[k.rim]; if (i === mesh.instanceMatrix.count) continue;
       mesh.count++; mesh.setMatrixAt(i, this.cars.place(c, m)); mesh.setColorAt(i, c.colour); codes.setXY(i, c.code.x, c.code.y);
       if (c.flashes > this.time && Math.floor((c.flashes - this.time) / FLASH) % 2) for (const q of [-1, 1]) if (this.beams.count < 16) this.beams.setMatrixAt(this.beams.count++, one.makeTranslation(q * k.W * 0.37, k.H * 0.46, -k.L / 2 - 0.02).premultiply(m));

@@ -26,6 +26,20 @@ for (const r of book.list) {
   }
 }
 console.log({schedules:book.list.length,marked});
+const shift=book.list.find(q=>q.job==='cashier');
+assert(shift);
+clock.minute=shift.start-1; book.tick();
+assert.equal(book.cashier(shift.place),null);
+clock.minute=shift.start+2; book.tick();
+assert.equal(book.cashier(shift.place),shift);
+for (const state of [{fallen:1},{phones:true},{dread:{}}]) {
+  shift.actor=state;
+  assert.equal(book.cashier(shift.place),null);
+}
+shift.actor=null;
+clock.minute=shift.end; book.tick();
+assert.equal(book.cashier(shift.place),null);
+assert.equal(book.cashier({id:'missing'}),null);
 const r=book.list[0], [x,z]=crowd.nodes[r.home];
 book.list=[r]; clock.minute=(r.out+1)/15; book.tick();
 crowd.look(x+10,z); camera.position.set(x+10,2,z);

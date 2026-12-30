@@ -232,6 +232,10 @@ export class Crowd {
         if ((o.chat -= dt) < 0 || d > 4 || !p.walker.group.visible) this.part(o); else if (Math.floor(o.chat / 4.3) % 2 !== Math.floor((o.chat + dt) / 4.3) % 2) o.says = !(p.says = o.says);
       } else if (o.zone) slow = Math.max(slow, 1.12);
       if (o.phones && !hurry) { slow = 0; this.part(o); }   // he calls the police (src/play/police.js)
+      if (staying && !hurry && !o.phones && o.routine.activity==='work') {
+        const p=o.routine.place, [x,z]=p.door ?? [p.x,p.z];
+        if (Number.isFinite(x) && Number.isFinite(z)) { gx=x-o.x; gz=z-o.z; }
+      }
       hurry ||= 1;
       const turn = Math.atan2(-gx, -gz) - o.yaw; o.yaw += Math.atan2(Math.sin(turn), Math.cos(turn)) * Math.min(1, dt * (hurry > 2 ? 14 : runs ? 9 : 5));
       o.v += ((runs ? Math.max(pace(o) * (slow < 1 ? 0.7 : 1), o.pace * hurry) : o.pace * slow * hurry) - o.v) * Math.min(1, dt * 6);

@@ -29,10 +29,10 @@ export function prepareFerrers({ site: s }, ground, things) {
   // The map has tables on the steps, where the panoramas show none
   const treads = Object.values(s.steps).flat();
   for (let i = things.length - 1; i >= 0; i--) if (things[i][0] === 'table' && treads.some((t) => inside(t.ring, things[i][1], things[i][2]))) things.splice(i, 1);
-  const own = new Set(s.cells), n = ground.nx - 1, before = ground.at.bind(ground);
+  const n = ground.nx - 1, own = new Uint8Array(n * (ground.nz - 1)), before = ground.at.bind(ground); for (const c of s.cells) own[c] = 1;
   ground.holes ??= new Uint8Array(n * (ground.nz - 1));
-  for (const c of own) ground.holes[c] = 1;
-  ground.at = (x, z) => (!ground.plain && own.has(Math.floor((z - ground.z0) / ground.step) * n + Math.floor((x - ground.x0) / ground.step)) ? s.at(x, z) : before(x, z));
+  for (const c of s.cells) ground.holes[c] = 1;
+  ground.at = (x, z) => (!ground.plain && own[Math.floor((z - ground.z0) / ground.step) * n + Math.floor((x - ground.x0) / ground.step)] ? s.at(x, z) : before(x, z));
 }
 
 /** One tread after another, each lying as the laser saw it; a pale stone along the edge over the riser. */

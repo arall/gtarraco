@@ -9,12 +9,17 @@ export function streetAt(street, x, o) {
 const porchesOf = (spec) => (spec?.sections || []).flatMap((c) => (c.ground || []).filter((g) => g.kind === 'porch').map((g) => ({ c, g })));
 
 /** The street round a wall that has a porch, as numbers the worker can take. left, right: its ends [x, z] seen from the street. */
-export function streetOf(spec, left, right, foot, ground) {
+export function streetOf(...wall) { const steps = streetSteps(...wall); for (;;) { const { done, value } = steps.next(); if (done) return value; } }
+
+/** The same, stopping after every row: on a street with many surveys a long wall takes 20 ms, more than a frame has. `asked(x, o)`: only what will be read, the rest stays 0. */
+export function* streetSteps(spec, left, right, foot, ground, asked = null) {
   if (!ground || !porchesOf(spec).length) return null;
   const len = Math.hypot(right[0] - left[0], right[1] - left[1]), X = [(right[0] - left[0]) / len, (right[1] - left[1]) / len], step = 0.25, x0 = -1.5, o0 = -7, nx = Math.ceil((len + 3) / step) + 1, no = Math.ceil(7.5 / step) + 1, h = new Float32Array(nx * no);
-  const plain = ground.plain; ground.plain = false;   // houses may be measured from an older ground, the street never
-  for (let j = 0; j < no; j++) for (let i = 0; i < nx; i++) { const x = x0 + i * step, o = o0 + j * step; h[j * nx + i] = ground.top(left[0] + X[0] * x - X[1] * o, left[1] + X[1] * x + X[0] * o) - foot; }
-  ground.plain = plain;
+  for (let j = 0; j < no; j++) {
+    const plain = ground.plain; ground.plain = false;   // houses may be measured from an older ground, the street never
+    for (let i = 0; i < nx; i++) { const x = x0 + i * step, o = o0 + j * step; if (asked && !asked(x, o)) continue; h[j * nx + i] = ground.top(left[0] + X[0] * x - X[1] * o, left[1] + X[1] * x + X[0] * o) - foot; }
+    ground.plain = plain; yield;
+  }
   return { x0, o0, step, nx, no, h };
 }
 
@@ -88,6 +93,8 @@ export function floorOf({ g, at, F, T, X0, X1, deep, face = 0 }, street) {
   return { joins, height };
 }
 
+/** Which spots of the grid `floorOf` reads: the street 30 cm before the wall, and beyond an open side. */
+export const reads = ({ g, T, X0, X1, L, E, face = 0 }) => { const near = (v, w) => Math.abs(v - w) < 0.2501, len = Math.hypot(E[0] - L[0], E[1] - L[1]), held = (x) => Math.min(-1.5 + Math.ceil((len + 3) / 0.25) * 0.25, Math.max(-1.5, x)), beyond = [g.right === 'open' && held(X1 + T + 0.3), g.left === 'open' && held(X0 - T - 0.3)].filter((v) => v !== false); return (x, o) => near(o, face + 0.3) || beyond.some((v) => near(x, v)); };
 /** Measures of a porch, in metres along its wall and out from it. */
 export function measure(g, c) {
   const wide = g.x1 - g.x0, at = (g.openings?.length ? g.openings.map((q) => ({ x0: g.x0, x1: g.x1, h0: g.h0, h1: g.h1, ...q })) : (g.xs?.length ? g.xs : [g.x0]).map((x) => ({ x0: x, x1: x + wide, h0: g.h0, h1: g.h1 }))).sort((p, q) => p.x0 - q.x0), T = g.thick ?? 0.5;
@@ -175,7 +182,7 @@ export class Porches {
 
   /** From now on the ground knows the floors of the porches. */
   teach() {
-    const { ground } = this, top = ground.top.bind(ground), floors = this.rooms.map((p) => { const { height } = floorOf(p, streetOf(p.spec, p.L, p.E, p.foot, ground)), c = p.world((p.X0 + p.X1) / 2, -p.T - p.deep / 2); return { p, height, c, r: Math.hypot(p.X1 - p.X0 + 1.4, p.deep + p.T) / 2 + 0.6 }; });
+    const { ground } = this, top = ground.top.bind(ground), floors = this.rooms.map((p) => { const { height } = floorOf(p, streetOf(p.spec, p.L, p.E, p.foot, ground, reads(p))), c = p.world((p.X0 + p.X1) / 2, -p.T - p.deep / 2); return { p, height, c, r: Math.hypot(p.X1 - p.X0 + 1.4, p.deep + p.T) / 2 + 0.6 }; });
     ground.top = (x, z) => {
       for (const { p, height, c, r } of floors) {
         if (Math.abs(x - c[0]) > r || Math.abs(z - c[1]) > r) continue;

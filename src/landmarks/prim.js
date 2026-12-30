@@ -31,8 +31,8 @@ export async function loadPrim() {
 
 /** From now on the ground is `height` in the finer cells; who has kept the older `ground.at` keeps its heights. */
 function lift(s, ground, height) {
-  const own = new Set(s.cells), n = ground.nx - 1, before = ground.at.bind(ground);
-  ground.at = (x, z) => (!ground.plain && own.has(Math.floor((z - ground.z0) / ground.step) * n + Math.floor((x - ground.x0) / ground.step)) ? height(x, z) : before(x, z));
+  const n = ground.nx - 1, own = new Uint8Array(n * (ground.nz - 1)), before = ground.at.bind(ground); for (const c of s.cells) own[c] = 1;   // a table: the ground is asked by the million
+  ground.at = (x, z) => (!ground.plain && own[Math.floor((z - ground.z0) / ground.step) * n + Math.floor((x - ground.x0) / ground.step)] ? height(x, z) : before(x, z));
 }
 /** Puts the finer ground in place of its cells; the paving is laid on it before the steps are there. Houses go on standing where they were measured. */
 export function preparePrim({ site: s }, ground, city) {

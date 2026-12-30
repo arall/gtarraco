@@ -14,19 +14,19 @@ export const RAIL = 0.36
 
 /** A line with its length: `at(s)` gives the point s metres along it, also before its start and after its end. */
 export class Track {
-  constructor(p) { this.p = p; this.sums = [0]; for (let i = 1; i < p.length; i++) this.sums.push(this.sums[i - 1] + Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1])); this.l = this.sums.at(-1); }
+  constructor(p) { this.p = p; this.flat = Float64Array.from(p.flatMap((q) => [q[0], q[1]])); this.sums = [0]; for (let i = 1; i < p.length; i++) this.sums.push(this.sums[i - 1] + Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1])); this.l = this.sums.at(-1); }
   at(s) {
     const { p, sums } = this; let a = 1, b = p.length - 1; while (a < b) { const m = (a + b) >> 1; if (sums[m] < s) a = m + 1; else b = m; }
     const t = (s - sums[a - 1]) / (sums[a] - sums[a - 1]), [u, v] = [p[a - 1], p[a]]; return [u[0] + (v[0] - u[0]) * t, u[1] + (v[1] - u[1]) * t];
   }
   /** The nearest spot: { s, d } metres along it and from it. */
   near(x, z) {
-    let best = { s: 0, d: Infinity };
-    for (let i = 1; i < this.p.length; i++) {
-      const [a, b] = [this.p[i - 1], this.p[i]], dx = b[0] - a[0], dz = b[1] - a[1], l2 = dx * dx + dz * dz, t = Math.min(1, Math.max(0, ((x - a[0]) * dx + (z - a[1]) * dz) / l2)), d = Math.hypot(x - a[0] - dx * t, z - a[1] - dz * t);
-      if (d < best.d) best = { d, s: this.sums[i - 1] + t * Math.sqrt(l2) };
+    const { flat: f, sums } = this; let least = Infinity, s = 0;   // asked by the hundred thousand while loading: no lists
+    for (let i = 1, k = 0; i < sums.length; i++, k += 2) {
+      const ax = f[k], az = f[k + 1], dx = f[k + 2] - ax, dz = f[k + 3] - az, l2 = dx * dx + dz * dz, t = Math.min(1, Math.max(0, ((x - ax) * dx + (z - az) * dz) / l2)), u = x - ax - dx * t, v = z - az - dz * t, d2 = u * u + v * v;
+      if (d2 < least) { least = d2; s = sums[i - 1] + t * Math.sqrt(l2); }
     }
-    return best;
+    return { s, d: Math.sqrt(least) };
   }
 }
 

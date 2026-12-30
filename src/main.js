@@ -80,6 +80,7 @@ renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFShadowMap;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.05;
+renderer.debug.checkShaderErrors = import.meta.env.DEV;   // asking for the log of a shader holds up the page, at the first use of each
 
 const scene = new THREE.Scene();
 scene.fog = new THREE.Fog(0xc6cdd0, 120, 6500);

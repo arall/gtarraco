@@ -28,9 +28,9 @@ export async function loadPalmeres() {
 
 /** Comes after prepareBalco, some of whose cells it takes over. */
 export function preparePalmeres(data, city, ground, street, balco, things) {
-  const s = data.site, own = new Set(s.cells), before = ground.at.bind(ground), n = ground.nx - 1;
-  for (const c of own) ground.holes[c] = 1;
-  const mine = (x, z) => own.has(Math.floor((z - ground.z0) / ground.step) * n + Math.floor((x - ground.x0) / ground.step));
+  const s = data.site, own = new Set(s.cells), before = ground.at.bind(ground), n = ground.nx - 1, table = new Uint8Array(n * (ground.nz - 1));
+  for (const c of own) ground.holes[c] = table[c] = 1;
+  const mine = (x, z) => table[Math.floor((z - ground.z0) / ground.step) * n + Math.floor((x - ground.x0) / ground.step)];
   // Houses stand where they were measured
   ground.at = (x, z) => (!ground.plain && mine(x, z) ? s.at(x, z) : before(x, z));
   balco.site.cells = balco.site.cells.filter((c) => !own.has(c)); balco.site.west = []; data.balco = balco.site;
@@ -153,7 +153,9 @@ const along = (line, step, out) => line.slice(1).flatMap((b, i) => { const a = l
 
 export function makePalmeres(data, ground, blocks, terrain, materials) {
   const s = data.site, group = new THREE.Group(), pairs = new Pairs(group), y = (x, z) => ground.at(x, z); group.name = 'palmeres';
-  const paved = [...data.outline.map((p) => p[0]), data.balco.paved, ...s.beside, s.hotel], open = data.outline.flatMap((p) => p.slice(1)), known = new Map(), dry = (i, j) => { const key = j * s.nx + i; if (!known.has(key)) known.set(key, !open.some((r) => inside(r, s.x0 + i * s.step, s.z0 + j * s.step)) && [[-1, -1], [1, -1], [1, 1], [-1, 1]].every(([u, v]) => paved.some((r) => inside(r, s.x0 + (i + u) * s.step, s.z0 + (j + v) * s.step)))); return known.get(key); };
+  const paved = [...data.outline.map((p) => p[0]), data.balco.paved, ...s.beside, s.hotel], open = data.outline.flatMap((p) => p.slice(1)), known = new Map(), kept = new Map();
+  const on = (i, j) => { const key = (j + 1) * (s.nx + 2) + i + 1; if (!kept.has(key)) kept.set(key, paved.some((r) => inside(r, s.x0 + i * s.step, s.z0 + j * s.step))); return kept.get(key); };
+  const dry = (i, j) => { const key = j * s.nx + i; if (!known.has(key)) known.set(key, on(i - 1, j - 1) && on(i + 1, j - 1) && on(i + 1, j + 1) && on(i - 1, j + 1) && !open.some((r) => inside(r, s.x0 + i * s.step, s.z0 + j * s.step))); return known.get(key); };
   group.add(gridMesh(s, ground, [s.h], (i, j) => ([[0, 0], [1, 0], [0, 1], [1, 1]].every(([a, b]) => dry(i + a, j + b)) ? null : 0), coverMaterial(terrain, s.kinds, s)));
   const site = (make, reach) => pairs.add(...[true, false].map((fine) => { const k = new Site(fine); make(k, fine ? blocks : null); return k.yard.build(materials, null); }), reach);
   site((k, b) => steps(k, y, b), 24);

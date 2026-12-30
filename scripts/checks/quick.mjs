@@ -2,7 +2,7 @@
 // Left out: garbage_check.mjs (minutes, a measuring tool).
 import { spawnSync } from 'node:child_process';
 
-const CHECKS = ['asset_budgets', 'arrivals_check', 'calls_check', 'commutes_check', 'carjack_check', 'cries_check', 'crossing_check', 'drive_check', 'emt_check', 'footways_check', 'riders_check', 'standoff_check', 'frame_budget_check', 'front_start_check', 'hidden_ground_check', 'passing_check', 'passing_city',
+const CHECKS = ['asset_budgets', 'arrivals_check', 'calls_check', 'commutes_check', 'carjack_check', 'cries_check', 'crossing_check', 'drive_check', 'emt_check', 'footways_check', 'riders_check', 'standoff_check', 'frame_budget_check', 'front_start_check', 'ground_speed_check', 'hidden_ground_check', 'passing_check', 'passing_city',
   'outings_check', 'paving_recheck', 'platforms_check', 'pool_check', 'preload_check', 'rail_mesh_check', 'render_restore_check', 'routines_check', 'traffic_check', 'transit_check', 'weld_reuse_check', 'zebras_check'];
 const bad = [];
 for (const name of CHECKS) {

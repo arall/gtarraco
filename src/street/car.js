@@ -592,6 +592,7 @@ export function openShapes({ points, lists }) {
 export function kind(entry, wide = phone ? 512 : 1024, made = shapes(entry)) {
   const d = describe(entry), f = frame(d), map = picture(d, wide);
   const [body, ...levels] = made;
-  const words = d.livery ? letters(d, f) : null, material = coat(d, map, undefined, undefined, words);
+  const words = d.livery ? letters(d, f) : null; if (words && !phone) releasePaint(words, () => letters(d, f).image.data);
+  const material = coat(d, map, undefined, undefined, words);
   return { ...f, doors: d.doors, sill: d.floor * f.H + 0.07, lit: !!d.bar, radius: d.wheel, rim: d.rim, body, levels, map, material, alone: (code) => coat(d, map, code, material.userData.cityReflection, words) };
 }

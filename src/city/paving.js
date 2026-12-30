@@ -1,5 +1,6 @@
 import { tighten, tightReady } from '../engine/tighten.js';
 import { Spares } from '../engine/spares.js';
+import { releasePaint } from '../engine/car_paint.js';
 import { phone, shed, shedTexture } from '../engine/lean.js';
 import { ACROSS, PAGE, RIMMED, SHEET, drawClearing, sizeOf } from './clearing.js';
 import * as THREE from 'three';
@@ -886,8 +887,12 @@ function clearing(list) {
   const size = sizeOf(list), { x0, z0, PX, cols, rows } = size, mask = new THREE.DataArrayTexture(null, SHEET, SHEET, 1), index = new THREE.DataTexture(null, cols, rows, THREE.RedIntegerFormat, THREE.UnsignedShortType);
   mask.format = THREE.RGFormat; mask.minFilter = mask.magFilter = THREE.LinearFilter; mask.unpackAlignment = 1; shedTexture(mask);
   index.internalFormat = 'R16UI'; index.unpackAlignment = 2;
-  const ready = drawBeside(list.map(({ outline, clear }) => ({ outline, clear })), size).then((made) => {
-    mask.image = { data: made.data, width: SHEET, height: SHEET, depth: made.data.length / SHEET / SHEET / 2 }; mask.needsUpdate = true;
+  const plans = list.map(({ outline, clear }) => ({ outline, clear }));
+  const ready = drawBeside(plans, size).then((made) => {
+    mask.image = { data: made.data, width: SHEET, height: SHEET, depth: made.data.length / SHEET / SHEET / 2 };
+    // On the card it need not be kept here too. A new context has it drawn again on the spot, for nothing may be shown without it.
+    if (!phone) releasePaint(mask, () => drawClearing(plans, size).data);
+    mask.needsUpdate = true;
     index.image.data = made.index; index.needsUpdate = true;
   });
   const place = new THREE.Vector4(x0, z0, 1 / PX, 1 / PX), done = new Set();

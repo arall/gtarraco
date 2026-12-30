@@ -43,12 +43,16 @@ function packedStack(names, part) {
   return t;
 }
 function makeStack(names, part) {
-  const layer = SIZE * SIZE * CHANNELS, data = new Uint8Array(layer * names.length);
-  names.forEach((name, i) => {
-    const pixels = data.subarray(i * layer, (i + 1) * layer);
-    pixels.set(mean(name, part).slice(0, CHANNELS));
-    for (let n = CHANNELS; n < layer; n *= 2) pixels.copyWithin(n, 0, n);
-  });
+  const layer = SIZE * SIZE * CHANNELS, plain = () => {
+    const made = new Uint8Array(layer * names.length);
+    names.forEach((name, i) => {
+      const pixels = made.subarray(i * layer, (i + 1) * layer);
+      pixels.set(mean(name, part).slice(0, CHANNELS));
+      for (let n = CHANNELS; n < layer; n *= 2) pixels.copyWithin(n, 0, n);
+    });
+    return made;
+  };
+  let data = plain();
   const t = new THREE.DataArrayTexture(data, SIZE, SIZE, names.length);
   // These JPEG scans are opaque. Keep the three original bytes per texel.
   if (CHANNELS === 3) { t.format = THREE.RGBFormat; t.internalFormat = 'RGB8'; }
@@ -56,7 +60,9 @@ function makeStack(names, part) {
   t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter;
   t.generateMipmaps = true; t.anisotropy = 8; t.needsUpdate = true;
   let onCard = false, missing = names.length;
-  t.onUpdate = () => { onCard = true; };
+  // Once all are on the card they are not kept here as well. Who asks again, a new context or another renderer, gets the means, and the scans come as they did the first time.
+  t.onUpdate = () => { onCard = true; if (!phone && !missing) data = null; };
+  if (!phone) Object.defineProperty(t.image, 'data', { configurable: true, enumerable: true, get() { if (!data) { data = plain(); missing = names.length; onCard = false; begin(); } return data; } });
   const come = async (n, i) => {
     await released;
     const answer = await fetch(`${import.meta.env.BASE_URL}tex/${n}_${part}.jpg`, { priority: 'low' });
@@ -78,7 +84,8 @@ function makeStack(names, part) {
       t.needsUpdate = true;
     }));
   };
-  names.forEach((n, i) => arrivals.push(come(n, i).catch((e) => console.error('scan', e.message))));
+  const begin = () => names.forEach((n, i) => arrivals.push(come(n, i).catch((e) => console.error('scan', e.message))));
+  begin();
   return t;
 }
 

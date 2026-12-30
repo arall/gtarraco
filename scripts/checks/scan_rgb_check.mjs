@@ -46,5 +46,15 @@ for (const [mode, channels] of [['desktop', 3], ['phone', 4]]) {
     assert.deepEqual([...t.layerUpdates], [0,1,2]);
     assert.deepEqual([...t.image.data], Array.from({length:75}, (_,i) => pixels(Math.floor(i/25),i%25).slice(0,channels)).flat());
   }
+  if (mode === 'phone') continue;   // there the page is loaded anew when the card has lost its pictures
+  // On the card, then lost and asked for again, three times
+  const exact = Array.from({ length: 75 }, (_, i) => pixels(Math.floor(i / 25), i % 25).slice(0, channels)).flat(), [t] = maps;
+  for (let cycle = 0; cycle < 3; cycle++) {
+    const asked = requests.length, whole = t.image.data; assert.equal(requests.length, asked, 'reading what is still here fetches nothing');
+    t.clearLayerUpdates(); t.onUpdate(); assert.equal(requests.length, asked, 'nothing is fetched before somebody asks');
+    const again = t.image.data; assert.notEqual(again, whole); assert.equal(t.image.data, again); assert.deepEqual([...again.subarray(0, 3)], [127, 127, 127]);
+    t.onUpdate(); assert.equal(t.image.data, again, 'the means are kept until the scans are here');
+    await scansReady(); assert.equal(requests.length - asked, names.length); assert.deepEqual([...t.image.data], exact); assert.deepEqual([...t.layerUpdates], [0, 1, 2]);
+  }
 }
-console.log('RGB and RGBA: initial colours, cache, exact scan bytes and layer updates passed.');
+console.log('RGB and RGBA: initial colours, cache, exact scan bytes, layer updates, release and three returns passed.');

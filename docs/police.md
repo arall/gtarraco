@@ -25,6 +25,8 @@ Every deed gives points (`WRONG`), up to 12 (`MOST`).
 
 A witness is somebody on foot who is not lying, or a car of the traffic, with no wall between. Without one a deed does not count, also when one has stars already. Nothing counts while flying, inside a building or during an arrest.
 
+The same visibility check applies at short distances and to reports during a vehicle pursuit. A new report records the last position, heading and speed. Only police sight enables live pursuit. Sight is checked each frame during contact; once lost, the patrol takes a route to the last observation and checks for renewed contact every quarter second. `node scripts/checks/paths_routines_check.mjs` exercises a witness behind a wall, a visible witness, direct police contact and loss of sight.
+
 **The call** (`CALL`): the police know nothing until somebody has told them. The nearest witness takes 1.5 to 3 s to get his telephone out and talks for 4 to 7 s; only then come points, stars and radio. Who walks stops and holds the telephone to his ear; who runs from what he saw calls as he runs.
 Knocked down before he is through, he tells nobody, but another who sees the place may begin anew. What adds up to less than a star is not worth a call and fades. When the police see it themselves, or one of them is struck, it counts at once.
 

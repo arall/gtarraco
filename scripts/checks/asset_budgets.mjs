@@ -2,7 +2,7 @@
 // Triangles of every model, level by level, without a browser: baked figures and people, cars, wheels, trains, surveyed trees, plants, street furniture and all described houses.
 // `may`: metres to which a level may be shown by the rule of docs/game_standards.md, 333 x sqrt(surface of its box in m2 / triangles). `budget`: from budgets.json, if it has one.
 // It only reports. FRONTS=0 leaves out the described houses, which take a minute; they need `npm run fronts`.
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { registerHooks } from 'node:module';
 
 const ENV = JSON.stringify({ BASE_URL: '/', DEV: false, PROD: true, MODE: 'open' });
@@ -74,7 +74,8 @@ for (const id of Object.keys(SIZE)) { const s = shape(id), size = boxOf(s.skin),
 }
 
 // ---------------------------------------------------------------- the described houses, wall by wall
-if (process.env.FRONTS !== '0') {
+const described = process.env.FRONTS !== '0' && existsSync('local/fronts.json'); if (process.env.FRONTS !== '0' && !described) console.log('described houses left out: local/fronts.json is made by npm run fronts');
+if (described) {
   const { Front, Yard, buildFront, loadParts, seedOf } = await load('fronts/core.js'); await loadParts();
   const specs = Object.values(read('local/fronts.json')).filter((s) => s?.sections), houses = {};
   for (const spec of specs) {

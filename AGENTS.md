@@ -6,6 +6,8 @@ knows a street must recognise each house, also from close up. Quality comes befo
 The people on the project speak Spanish; answer them in Spanish, briefly. Code, comments and docs are in English. What the player reads is in Catalan (the
 default), Spanish and English: add every text to `src/ui/i18n.js`, or `src/ui/jokes.js`, in all three. Names of streets, squares and cars are not translated.
 
+Issues, labels and pull requests: [CONTRIBUTING.md](CONTRIBUTING.md). Read it before you take or write an issue.
+
 ## Rules
 1. **No photograph enters this repository**, nor anything that shows one: plates, panoramas, facades, checks beside a photograph. They stay on your own disk in
    `local/`, which git leaves out. `scripts/checks/check_open.py` looks before every commit and in GitHub Actions; do not go round it. How to get them: `docs/data.md`.

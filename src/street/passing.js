@@ -1,6 +1,8 @@
 // Distances along the fitted lane, positive offsets to the driver's right.
 // The 3.2 m lane width is the estimate in scripts/street/roads.py.
 const WIDTH = 3.2, SCAN = .2;
+// Seconds stood without a way past, and seconds for which Traffic.change and Traffic.round may then try.
+const PATIENT = 8, YIELDS = 15;
 
 function shifted(line, pass, s, out) {
   line.at(s,out);
@@ -151,6 +153,8 @@ export function passing(traffic,c,k,others,people) {
     checkReturn(traffic,c,k,others,people);
     return;
   }
+  if (!pass && c.stuck>PATIENT) c.roundUntil=traffic.time+YIELDS;
+  if (!pass && c.roundUntil>traffic.time) { c.waitAt=null; c.considered=false; return; }
   if (traffic.time<c.scanAt) return;
   const distant=traffic.near.length && Math.hypot(c.x-traffic.where.x,c.z-traffic.where.z)>95;
   c.scanAt=traffic.time+(distant ? .65 : SCAN); c.waitAt=null;

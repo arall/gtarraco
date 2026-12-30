@@ -30,7 +30,8 @@ for (const q of lanes) {
   }
   if (started && c.s>45 && !c.path) passed++;
   else if (started) {
-    assert(!c.path && c.s<37 && c.v<.1,`unfinished pass on ${q.n}`);
+    // Standing at a red light halfway round is fine.
+    assert(c.v<.1 && (c.why===1 || (!c.path && c.s<37)),`unfinished pass on ${q.n}`);
     cancelled++;
   }
   else refused++;

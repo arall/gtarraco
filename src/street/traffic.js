@@ -228,7 +228,7 @@ export class Traffic {
       // temper: 0 for who drives with care, 1 for who is always in a hurry
       const some = this.cars.some(this.dice), temper = own?.temper ?? (own?.chase ? 1 : Math.max(0, Math.min(1, this.dice() + this.mood)));
       Object.assign(c, some, { chase: null, rush: 0, fear: 0, from: null, gives: null, temper }, own, { lane: q, turn: null, before: null, s, next: this.choose(q, own), v: near ? Math.max(q.v, 11) : q.v * 0.7, eager: own?.eager ?? 0.84 + temper * 0.28, rolled: 0, steer: 0, stuck: 0, waits: 0, yields: new Set(), holds: new Set(), by: null, dare: 0, past: new Set(), y: undefined, more: [], way: 0, path: null, front: null, calm: 0, free: null, dodges: 0, dodge: undefined, warned: 0, flashes: 0, behind: 0, alarm: 0, noside: 0, presses: 0 });
-      c.scanAt=0; c.waitAt=c.closure=null; c.considered=false;
+      c.scanAt=c.roundUntil=0; c.waitAt=c.closure=null; c.considered=false;
       this.pose(c, 1);
       return true;
     }
@@ -269,6 +269,16 @@ export class Traffic {
     c.path = had; return fine;
   }
 
+  /** Does the whole body, set on its two axles as `pose` does, keep off all that stands there? `clear` looks at the middle of the way only. */
+  sweeps(c, path, boxes, far) {
+    const { L, W, axles } = this.kinds[c.name].k, [f, r] = axles.map((a) => L / 2 - a), mid = -r / (f - r), had = c.path, a = {}, b = {}, still = boxes.filter(([, , , v, , , soft]) => !soft && Math.abs(v) < 0.2); c.path = path; let fine = true;
+    for (let d = 0; d < far && fine; d += 0.5) {
+      this.ahead(c, d + f, a); this.ahead(c, d + r, b); const x = b.x + (a.x - b.x) * mid, z = b.z + (a.z - b.z) * mid, way = Math.atan2(b.x - a.x, b.z - a.z);
+      for (const [ox, oz, yaw, , long, wide] of still) { const s = Math.sin(yaw), k = Math.cos(yaw), dx = x - ox, dz = z - oz, along = Math.abs(Math.cos(way - yaw)), across = Math.abs(Math.sin(way - yaw)); if (Math.abs(dx * s + dz * k) < long + L / 2 * along + W / 2 * across + 0.05 && Math.abs(dx * k - dz * s) < wide + W / 2 * along + L / 2 * across + 0.1) { fine = false; break; } }
+    }
+    c.path = had; return fine;
+  }
+
   /** Round what stands in the lane: as little aside as will do, and over the other half of the road only when nobody comes. */
   round(c, boxes) {
     const b = c.front, { chase, lane } = c, { L } = this.kinds[c.name].k, half = L / 2, urgent = chase || c.fear > 0; if (!b || c.turn || b.v > (chase ? 2.5 : 0.2)) return;
@@ -284,7 +294,11 @@ export class Traffic {
         const time = (end + back) / Math.max(3.5, c.v * 0.7), fx = -Math.sin(c.yaw), fz = -Math.cos(c.yaw);
         if (boxes.some(([x, z, yaw, v]) => { if (v < 0.5) return false; const rx = x - c.x, rz = z - c.z, f = rx * fx + rz * fz, r = rz * fx - rx * fz, to = -(Math.sin(yaw) * fx + Math.cos(yaw) * fz); if (r * e < 0.8 || r * e > 6) return false; return to < 0 ? f > -5 && f < end + back + v * time + 6 : f > -9 - Math.max(0, v - c.v) * 3 && f < 9; })) continue;
       }
-      const w = c.way, path = [[w + full - slope, 0], [w + full, off], [w + end, off], [w + end + back, 0]]; if (this.clear(c, path, boxes, end + 1)) { c.path = path; return; }
+      // the nose is ahead of the axle that steers: where it would touch, it turns out sooner
+      const w = c.way; for (const sooner of urgent ? [0] : [0, 0.8, 1.6]) {
+        const out = full - sooner, long = Math.min(slope, out - first); if (sooner && long < 0.6 * Math.sqrt(SHARP * Math.abs(off))) break;
+        const path = [[w + out - long, 0], [w + out, off], [w + end, off], [w + end + back, 0]]; if (this.clear(c, path, boxes, end + 1) && (urgent || this.sweeps(c, path, boxes, end + back))) { c.path = path; return; }
+      }
     }
   }
 

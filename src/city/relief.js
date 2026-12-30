@@ -263,6 +263,8 @@ export class Relief {
     t.fade = this.fronts.fades.start(meshes(come), list, () => { t.fade = null; for (const m of cast) m.castShadow = true; done(); });
   }
 
+  blur(cube, old) { return this.pmrem.fromCubemap(cube, old); }
+
   /** The panes mirror the street as it stands around the rider: one side of it a frame, the first time all at once. */
   reflect(renderer, scene, x, y, z) {
     if (!this.side && this.seen && Math.hypot(this.seen[0] - x, this.seen[1] - z) < MIRROR) return;
@@ -282,7 +284,7 @@ export class Relief {
       if (this.mirror) return;
     }
     const old = this.mirror;
-    this.mirror = this.pmrem.fromCubemap(cube.texture, old);
+    this.mirror = this.blur(cube.texture, old);
     this.side = 0;
     if (!old) for (const m of glasses) { m.envMap = this.mirror.texture; m.needsUpdate = true; }
     renderer.setRenderTarget(back);

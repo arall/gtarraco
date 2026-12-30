@@ -74,6 +74,7 @@ const TEXTS = {
     debugHeavy: 'El més pesat a la imatge', debugHide: 'Clica per amagar-ho o tornar-ho a mostrar', debugMeasure: 'Mesura el cost a la GPU', debugMeasureHelp: 'Compara el temps de la GPU amb i sense cada grup. Dura uns 15 s, amb la imatge amagada.',
     view_normal: 'Normal', view_wire: 'Malla', view_xray: 'Raigs X', view_density: 'Densitat', view_overdraw: 'Sobredibuix',
     legend_wire: 'Triangles de cada grup amb el seu color. On la malla es torna massissa n\'hi ha massa.', legend_xray: 'Tot el que es dibuixa, també darrere les parets. Com més brillant, més triangles.', legend_density: 'Triangles per píxel, de pocs a més d\'un. En vermell: massa detall per a aquesta distància.', legend_overdraw: 'Com més clar, més vegades es pinta el mateix píxel.',
+    pass_town: 'ombres de la ciutat', pass_moving: 'ombres mòbils', pass_main: 'imatge', pass_finish: 'acabat', pass_reflections: 'reflexos', debugNoTimer: 'aquest navegador no diu quant triga la targeta',
     kind_ground: 'Terreny', kind_paving: 'Paviment', kind_houses: 'Cases', kind_fronts: 'Façanes', kind_landmarks: 'Monuments', kind_trees: 'Arbres', kind_furniture: 'Mobiliari', kind_people: 'Vianants', kind_cars: 'Cotxes', kind_rail: 'Tren i estació', kind_player: 'Jugador',
   },
   es: {
@@ -146,6 +147,7 @@ const TEXTS = {
     debugHeavy: 'Lo más pesado en la imagen', debugHide: 'Pulsa para ocultarlo o volver a mostrarlo', debugMeasure: 'Medir el coste en la GPU', debugMeasureHelp: 'Compara el tiempo de la GPU con y sin cada grupo. Dura unos 15 s, con la imagen oculta.',
     view_normal: 'Normal', view_wire: 'Malla', view_xray: 'Rayos X', view_density: 'Densidad', view_overdraw: 'Sobredibujado',
     legend_wire: 'Triángulos de cada grupo con su color. Donde la malla se vuelve maciza hay demasiados.', legend_xray: 'Todo lo que se dibuja, también detrás de las paredes. Cuanto más brillante, más triángulos.', legend_density: 'Triángulos por píxel, de pocos a más de uno. En rojo: demasiado detalle para esa distancia.', legend_overdraw: 'Cuanto más claro, más veces se pinta el mismo píxel.',
+    pass_town: 'sombras de la ciudad', pass_moving: 'sombras móviles', pass_main: 'imagen', pass_finish: 'acabado', pass_reflections: 'reflejos', debugNoTimer: 'este navegador no dice cuánto tarda la tarjeta',
     kind_ground: 'Terreno', kind_paving: 'Pavimento', kind_houses: 'Casas', kind_fronts: 'Fachadas', kind_landmarks: 'Monumentos', kind_trees: 'Árboles', kind_furniture: 'Mobiliario', kind_people: 'Peatones', kind_cars: 'Coches', kind_rail: 'Tren y estación', kind_player: 'Jugador',
   },
   en: {
@@ -218,6 +220,7 @@ const TEXTS = {
     debugHeavy: 'Heaviest in the picture', debugHide: 'Click to hide it or show it again', debugMeasure: 'Measure the cost on the GPU', debugMeasureHelp: 'Compares the time of the GPU with and without each group. Takes some 15 s, with the picture hidden.',
     view_normal: 'Normal', view_wire: 'Mesh', view_xray: 'X-ray', view_density: 'Density', view_overdraw: 'Overdraw',
     legend_wire: 'Triangles of each group in its colour. Where the mesh turns solid there are too many.', legend_xray: 'All that is drawn, also behind walls. The brighter, the more triangles.', legend_density: 'Triangles per pixel, from few to more than one. Red: too much detail for that distance.', legend_overdraw: 'The lighter, the more times the same pixel is painted.',
+    pass_town: 'shadows of the town', pass_moving: 'moving shadows', pass_main: 'picture', pass_finish: 'finish', pass_reflections: 'reflections', debugNoTimer: 'this browser does not tell the time of the card',
     kind_ground: 'Ground', kind_paving: 'Paving', kind_houses: 'Houses', kind_fronts: 'Fronts', kind_landmarks: 'Landmarks', kind_trees: 'Trees', kind_furniture: 'Furniture', kind_people: 'Pedestrians', kind_cars: 'Cars', kind_rail: 'Train and station', kind_player: 'Player',
   },
 };

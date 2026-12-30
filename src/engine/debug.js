@@ -8,6 +8,8 @@ import './debug.css';
  */
 const KINDS = { ground: 0x8d7b5a, paving: 0xb8b08f, houses: 0xd9854a, fronts: 0xf2c14e, landmarks: 0xc86bfa, trees: 0x4fc25b, furniture: 0x36c9c6, people: 0xff5d8f, cars: 0x4d8dff, rail: 0xa7b4c2, player: 0xffffff };
 const VIEWS = ['normal', 'wire', 'xray', 'density', 'overdraw'];
+/** What the card is asked about, one a frame: the whole of it, or one pass. Of `rare` passes every run is asked about, for they come seldom. */
+const PASSES = { town: { rare: true }, moving: {}, main: {}, finish: {}, reflections: { rare: true } }, ORDER = ['frame', 'main', 'moving', 'finish'], ASKED = 60;
 const EVERY = 500, WEIGH = 5000, KEPT = 240, SETTLE = 6, SAMPLES = 40, HEAVY = 6;
 
 const vertexShader = `#include <common>
@@ -103,8 +105,14 @@ export class Debug {
   put(o, name, f) { const own = Object.hasOwn(o, name), was = o[name]; o[name] = f(was); this.undo.push(() => { if (own) o[name] = was; else delete o[name]; }); }
 
   start() {
-    this.times = []; this.last = 0; this.stack = []; this.clear(); this.weighed = 0;
+    this.times = []; this.gpu = []; this.half = false; this.frames0 = 0; this.last = 0; this.stack = []; this.clear(); this.weighed = 0;
     this.put(this.renderer, 'renderBufferDirect', (draw) => (...a) => this.draw(draw, ...a));
+    this.passes = Object.fromEntries(Object.keys(PASSES).map((k) => [k, { ms: [], runs: 0 }])); this.turn = 0;
+    const pass = (o, name, which) => { if (o?.[name]) this.put(o, name, (f) => (...a) => { const k = which(...a); if (!k) return f.apply(o, a); this.ask(k); try { return f.apply(o, a); } finally { this.passed(k); } }); };
+    const { shade, finisher } = this;
+    if (finisher.timer) { Object.defineProperty(finisher.timer, 'taken', { configurable: true, get: () => true }); this.undo.push(() => { delete finisher.timer.taken; }); }   // the size of the picture stays as it is while the card is timed
+    pass(this.renderer, 'render', (scene, camera) => (camera === shade.nobody ? 'town' : scene === shade.alone ? 'moving' : scene === this.scene && camera === this.camera ? 'main' : camera.parent && camera.parent === this.relief?.eye ? 'reflections' : null));
+    pass(finisher.pass, 'render', () => 'finish'); pass(finisher.out, 'render', () => 'finish'); if (this.relief) pass(this.relief, 'blur', () => 'reflections');
     for (const [o, name, part] of this.work) if (o?.[name]) this.put(o, name, (f) => (...a) => { this.enter(part); try { return f.apply(o, a); } finally { this.leave(); } });
   }
 
@@ -113,11 +121,12 @@ export class Debug {
     if (this.hidden.size) { this.hidden.clear(); this.shade.stale = true; }
     for (const f of this.undo.splice(0).reverse()) f();
     this.told = this.drawn = this.shaded = this.meshes = this.casts = null; this.counting?.done(null); this.counting = null;
-    if (this.query) { this.gl.endQuery(this.timer.TIME_ELAPSED_EXT); this.gl.deleteQuery(this.query); this.query = null; }
+    if (this.query) { this.gl.endQuery(this.timer.TIME_ELAPSED_EXT); this.gl.deleteQuery(this.query.q); this.query = null; }
+    this.gpu = []; this.half = false; this.frames0 = 0;
     for (const { q } of this.queries.splice(0)) this.gl.deleteQuery(q);
   }
 
-  clear() { this.frames = 0; this.seen = blank(); this.pass = { picture: 0, shadows: 0, mirrors: 0 }; this.spent = {}; this.gpu = []; this.meshes = this.casts = null; this.since = performance.now(); }
+  clear() { this.frames = 0; this.seen = blank(); this.pass = { picture: 0, shadows: 0, mirrors: 0 }; this.spent = {}; this.meshes = this.casts = null; this.since = performance.now(); }
 
   /** Time goes to the innermost part that is at work. */
   enter(part) { const now = performance.now(), top = this.stack.at(-1); if (top) top.own += now - this.mark; this.stack.push({ part, own: 0 }); this.mark = now; }
@@ -130,7 +139,7 @@ export class Debug {
     const gap = now - this.last; this.last = now;
     if (gap > 0 && gap < 1000) { this.times.push(gap); if (this.times.length > KEPT) this.times.shift(); }
     if (now - this.since > EVERY - 40 && !this.meshes) { this.meshes = new Map(); this.looked = 0; }   // the last frames are looked at thing by thing
-    if (this.timer && !this.query) { this.query = this.gl.createQuery(); this.gl.beginQuery(this.timer.TIME_ELAPSED_EXT, this.query); }
+    this.frames0 = (this.frames0 ?? 0) + 1; this.asking = this.trial ? 'frame' : ORDER[this.turn++ % ORDER.length]; if (this.asking === 'frame') this.startQuery('frame');
     if (this.trial) this.trial.off = !this.trial.off;
     if (this.meshes) this.looked++;
     this.enter('rest');
@@ -139,19 +148,35 @@ export class Debug {
   end() {
     if (!this.open || !this.stack.length) return;
     this.leave(); this.frames++;
-    if (this.query) { this.gl.endQuery(this.timer.TIME_ELAPSED_EXT); this.queries.push({ q: this.query, step: this.trial?.step, off: this.trial?.off }); this.query = null; }
+    if (this.query?.of === 'frame') this.endQuery();
     this.answers();
     if (this.trial) this.try();
     if (this.counting) { if (--this.counting.left) return; const { done } = this.counting; this.counting = null; this.show(); this.clear(); done(this.told); return; }
     if (performance.now() - this.since > EVERY && this.meshes) { this.show(); this.clear(); }
   }
 
+  // One question at a time may be open, so passes take turns: never one inside another, nor inside that of the whole frame.
+  startQuery(of) { if (!this.timer || this.query || this.gl.getQuery(this.timer.TIME_ELAPSED_EXT, this.gl.CURRENT_QUERY)) return; const q = this.gl.createQuery(); this.gl.beginQuery(this.timer.TIME_ELAPSED_EXT, q); this.query = { q, of, step: this.trial?.step, off: this.trial?.off }; }
+  endQuery() { this.gl.endQuery(this.timer.TIME_ELAPSED_EXT); this.queries.push(this.query); this.query = null; }
+
+  /** A pass begins: `finish` has two halves, whose times are added up. */
+  ask(k) {
+    const p = this.passes[k]; if (k !== 'finish' || !this.half) p.runs++;
+    if (PASSES[k].rare && this.query?.of === 'frame') { this.gl.endQuery(this.timer.TIME_ELAPSED_EXT); this.gl.deleteQuery(this.query.q); this.query = null; }   // the whole frame can be asked about again in a moment, this not
+    if (PASSES[k].rare || this.asking === k) this.startQuery(k);
+  }
+  passed(k) {
+    if (k === 'finish' && !(this.half = !this.half)) { if (this.query?.of === k) this.endQuery(); return; }
+    if (k !== 'finish' && this.query?.of === k) this.endQuery();
+  }
+
   answers() {
     const { gl, timer } = this, broken = timer && gl.getParameter(timer.GPU_DISJOINT_EXT);
     while (this.queries.length && gl.getQueryParameter(this.queries[0].q, gl.QUERY_RESULT_AVAILABLE)) {
-      const { q, step, off } = this.queries.shift(), ms = gl.getQueryParameter(q, gl.QUERY_RESULT) / 1e6; gl.deleteQuery(q);
+      const { q, of, step, off } = this.queries.shift(), ms = gl.getQueryParameter(q, gl.QUERY_RESULT) / 1e6; gl.deleteQuery(q);
       if (broken) continue;
-      this.gpu.push(ms);
+      if (of !== 'frame') { const { ms: list } = this.passes[of]; list.push(ms); if (list.length > ASKED) list.shift(); continue; }
+      this.gpu.push(ms); if (this.gpu.length > ASKED) this.gpu.shift();
       if (this.trial && step === this.trial.step && this.trial.waited >= SETTLE) this.trial.list[+off].push(ms);
     }
   }
@@ -276,6 +301,8 @@ export class Debug {
     this.drawn = this.meshes; this.shaded = this.casts;   // the things themselves, for scripts/checks/scene_census.mjs
     return {
       at: [this.me.x, this.me.z], frames: n, ms: sum(ms) / (ms.length || 1), slowest: Math.max(0, ...ms), js: sum(Object.values(spent)) / n, gpu: this.gpu.length ? median(this.gpu) : null,
+      // of the passes: ms of the card a run, and in how many of a hundred frames they run (the six sides of the reflections come one a frame)
+      passes: !this.timer ? null : Object.fromEntries(Object.entries(this.passes).map(([k, { ms, runs }]) => [k, { ms: ms.length ? median(ms) : null, often: Math.round(100 * runs / Math.max(1, this.frames0)) }])),
       parts: Object.fromEntries(['drawing', 'sight', 'shadows', 'rest'].map((k) => [k, (spent[k] || 0) / n])), width: target.width, height: target.height, scale: budget?.scale ?? 1,
       triangles: sum(seen, 'triangles') / n, draws: sum(seen, 'draws') / n, shadows: this.pass.shadows / n, mirrors: this.pass.mirrors / n,
       kinds: Object.fromEntries(Object.entries(this.seen).map(([k, v]) => [k, { triangles: v.triangles / n, draws: v.draws / n, cast: v.cast / n, ms: (spent[k] || 0) / n, bytes: weight.by[k] }])),
@@ -294,6 +321,7 @@ export class Debug {
     this.facts.textContent = [
       `JS ${r.js.toFixed(1)} ms${r.gpu === null ? '' : ` · GPU ${r.gpu.toFixed(1)} ms`} · ${r.width}×${r.height}${r.scale < 1 ? ` (${r.scale * 100} %)` : ''}`,
       `JS: ${words('debugDrawing')} ${part('drawing')} · ${words('debugSight')} ${part('sight')} · ${words('debugShadows')} ${part('shadows')} · ${words('debugRest')} ${part('rest')}`,
+      `GPU: ${r.passes ? Object.entries(r.passes).map(([k, { ms, often }]) => `${words(`pass_${k}`)} ${ms === null ? '–' : ms.toFixed(1)}${PASSES[k].rare ? ` (${often} %)` : ''}`).join(' · ') : words('debugNoTimer')}`,
       `${short(r.triangles)} ${words('debugTriangles')} · ${Math.round(r.draws)} ${words('debugDraws')} · + ${words('debugShadows')} ${short(r.shadows)} · ${words('debugMirrors')} ${short(r.mirrors)}`,
       `${words('debugMemory')}: ${memory.heap ? `JS ${megabytes(memory.heap)} · ` : ''}${words('debugShapes')} ${megabytes(memory.points)} · ${words('debugPictures')} ~${megabytes(memory.pictures)}`,
       `${memory.geometries} ${words('debugShapes')} · ${memory.textures} ${words('debugPictures')} · ${memory.shaders} shaders · ${words('debugInSight')} ${r.watched}/${r.things}`,

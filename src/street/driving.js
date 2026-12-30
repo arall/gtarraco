@@ -8,6 +8,7 @@ export const LOOSE = 4;
 const GROUND = 0, THING = 1, CAR = 2, WHEEL = 3, HELD = 5;   // layers: wheels feel only the ground; held is what a hard enough knock sets loose
 const STEP = 0.25, SAMPLES = 128, TILE = STEP * (SAMPLES - 1);   // metres between heights, heights along a tile, metres along it
 const NEAR = 18, FAR = 45;                                       // metres round the car that Jolt must know, metres after which it may forget
+const SOON = 30, SPARE = 1.2;                                    // metres beyond which heights that were read and not used are forgotten; ms a frame to read them ahead
 const MASS = 1200, POWER = 75;                                   // an ordinary car with front drive: kg and kW where its kind has none
 const HEAVY = 1800;                                             // kg from which tyres hold less for every kilo, as those of vans do (guessed): a van needs longer to stop
 const HANG = 0.25, PRESS = 0.18;                                 // the springs: length at rest, how far they go further: less than a kerb is high, and it throws the car into the air
@@ -52,7 +53,7 @@ export class Driving {
     settings.mObjectLayerPairFilter = pairs; settings.mBroadPhaseLayerInterface = broad;
     settings.mObjectVsBroadPhaseLayerFilter = new Jolt.ObjectVsBroadPhaseLayerFilterTable(broad, 2, pairs, 6);
     const world = new Jolt.JoltInterface(settings); Jolt.destroy(settings);
-    Object.assign(this, { Jolt, town, world, system: world.GetPhysicsSystem(), tiles: new Map(), walls: new Map(), movers: new Map(), loose: new Map(), known: new Map(), dolls: new Set(), shapes: new Map(), count: 1, hits: [], falls: new Map(), ticks: 0, touched: new Set(), left: {}, rpm: 0, load: 0, skid: 0, braked: 0, owed: 0, ahead: 0, slip: 0, speed: 0 });
+    Object.assign(this, { Jolt, town, world, system: world.GetPhysicsSystem(), tiles: new Map(), heights: new Map(), walls: new Map(), movers: new Map(), loose: new Map(), known: new Map(), dolls: new Set(), shapes: new Map(), count: 1, hits: [], falls: new Map(), ticks: 0, touched: new Set(), left: {}, rpm: 0, load: 0, skid: 0, braked: 0, owed: 0, ahead: 0, slip: 0, speed: 0 });
     this.bodies = this.system.GetBodyInterface();
     this.v = new Jolt.Vec3(); this.p = new Jolt.RVec3(); this.q = new Jolt.Quat();
     this.listen();
@@ -183,9 +184,27 @@ export class Driving {
   // ---------------------------------------------------------------- the town round the car
   /** Is the ground there known, so that something can fall on it? */
   holds(x, z) { return this.tiles.has(`${Math.floor(x / TILE)},${Math.floor(z / TILE)}`); }
+  /** The heights of a tile, row by row until so many ms on the clock; `rows` says how far they are. 16,384 questions to the ground take many times what a frame has. */
+  read(i, j, until = Infinity) {
+    const key = `${i},${j}`, x0 = i * TILE, z0 = j * TILE; let t = this.heights.get(key);
+    if (!t) this.heights.set(key, t = { x: x0 + TILE / 2, z: z0 + TILE / 2, mid: this.town.ground.top(x0 + TILE / 2, z0 + TILE / 2), h: new Float32Array(SAMPLES * SAMPLES), rows: 0 });
+    while (t.rows < SAMPLES && (until === Infinity || performance.now() < until)) { for (let a = 0, b = t.rows++; a < SAMPLES; a++) t.h[b * SAMPLES + a] = this.town.ground.top(x0 + a * STEP, z0 + b * STEP) - t.mid; }
+    return t;
+  }
+
+  /** Reads what will be needed soon round there, the nearest first, for some ms: while the car drives, and before somebody gets in. */
+  prepare(x, z, ms = SPARE, reach = NEAR) {
+    const until = performance.now() + ms, list = [];
+    for (let i = Math.floor((x - reach) / TILE); i <= Math.floor((x + reach) / TILE); i++) for (let j = Math.floor((z - reach) / TILE); j <= Math.floor((z + reach) / TILE); j++) {
+      const key = `${i},${j}`; if (this.tiles.has(key) || this.heights.get(key)?.rows === SAMPLES) continue;
+      list.push({ i, j, d: Math.max(Math.abs((i + 0.5) * TILE - x), Math.abs((j + 0.5) * TILE - z)) });
+    }
+    for (const { i, j } of list.sort((a, b) => a.d - b.d)) { if (performance.now() >= until) break; this.read(i, j, until); }
+    for (const [key, t] of this.heights) if (Math.max(Math.abs(t.x - x), Math.abs(t.z - z)) > TILE / 2 + FAR + SOON) this.heights.delete(key);
+  }
+
   tile(i, j) {
-    const { Jolt } = this, x0 = i * TILE, z0 = j * TILE, mid = this.town.ground.top(x0 + TILE / 2, z0 + TILE / 2), h = new Float32Array(SAMPLES * SAMPLES);
-    for (let b = 0; b < SAMPLES; b++) for (let a = 0; a < SAMPLES; a++) h[b * SAMPLES + a] = this.town.ground.top(x0 + a * STEP, z0 + b * STEP) - mid;
+    const { Jolt } = this, x0 = i * TILE, z0 = j * TILE, { mid, h } = this.read(i, j); this.heights.delete(`${i},${j}`);
     const s = new Jolt.HeightFieldShapeSettings(); s.mSampleCount = SAMPLES; s.mBlockSize = 4; s.mScale = this.vec(STEP, 1, STEP);
     s.mHeightSamples.resize(h.length); Jolt.HEAPF32.set(h, Jolt.getPointer(s.mHeightSamples.data()) >> 2);
     const made = s.Create(); if (made.HasError()) throw new Error(made.GetError().c_str());
@@ -204,6 +223,8 @@ export class Driving {
     for (let i = Math.floor((x - NEAR) / TILE); i <= Math.floor((x + NEAR) / TILE); i++) for (let j = Math.floor((z - NEAR) / TILE); j <= Math.floor((z + NEAR) / TILE); j++) {
       const key = `${i},${j}`; if (!this.tiles.has(key)) this.tiles.set(key, { x: (i + 0.5) * TILE, z: (j + 0.5) * TILE, body: this.tile(i, j) });
     }
+    // where it will be in a second and a half, and the faster it goes the more is read a frame
+    const v = this.body?.GetLinearVelocity(), s = Math.min(1.5, 40 / (this.speed || 1)); this.prepare(x + (v ? v.GetX() * s : 0), z + (v ? v.GetZ() * s : 0), SPARE * (1 + this.speed / 14), NEAR + 4);
     for (const [key, t] of this.tiles) if (Math.max(Math.abs(t.x - x), Math.abs(t.z - z)) > TILE / 2 + FAR) { this.drop(t.body); this.tiles.delete(key); }
     for (const s of blocks.near(x, z, NEAR)) {
       if (s.car || s.thing) { if (s.top !== -Infinity && !this.loose.has(s.car ?? s.thing)) { if (s.car) this.parked(s.car); else this.upright(s.thing); } continue; }

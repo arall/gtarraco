@@ -42,6 +42,7 @@ export function setupMoving(my) {
 
   function walk(dt) {
     if (!drivingAsked && cars?.nearest(me.x, me.z, 20)) askDriving();
+    my.driving?.prepare(me.x, me.z);   // he may get into a car here
     const on = (down('KeyW', 'ArrowUp') ? 1 : 0) - (down('KeyS', 'ArrowDown') ? 1 : 0) + touch.y, side = (down('KeyD', 'ArrowRight') ? 1 : 0) - (down('KeyA', 'ArrowLeft') ? 1 : 0) + touch.x;
     const goes = on || side; if (my.play.jack?.on) { my.play.jack.walk(dt, !!goes); return; }
     const want = my.play.sprint(goes && down('ShiftLeft', 'ShiftRight'), dt) ? 5.2 : goes ? 1.55 : 0;

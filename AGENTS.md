@@ -78,6 +78,7 @@ Use a distinct session per agent. If the tool cannot detect your session, prefix
 | `scripts/landmarks/` | ground and statues of the landmarks |
 | `scripts/street/` | lanes, parked cars, trains, people, voices, sounds |
 | `scripts/checks/` | checks of the running game and of what is shared, the stable game, pictures of cars and of the cover |
+| `docs/game_ready.md` | the plan to make the town fit for a game: budgets, levelled streets, nothing hidden in the ground, flat detail drawn; its phases and which are done |
 
 Coordinates are metres: x east, z south, y up; `x = E - 353450`, `z = 4553150 - N` (UTM 31N, ETRS89).
 Heights of houses are metres above the terrain as it was at first, `public/city/ground_houses.bin`: never change that file. Streets are drawn from

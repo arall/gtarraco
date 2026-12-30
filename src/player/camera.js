@@ -21,6 +21,31 @@ export function setupCamera(my) {
 
   let drift = 0;
   function film(dt) {
+    const trip=my.play?.transit?.trip;
+    if (trip?.car) {
+      const body=trip.car.bus.model.body, seated=trip.phase==='riding';
+      if (!my.third) {
+        eye.set(me.x,me.y+(seated?1.18:1.62),me.z);
+        camera.position.copy(eye);
+        camera.rotation.set(look.pitch,me.yaw+look.yaw,0,'YXZ');
+      } else if (seated) {
+        // Keep the eye in the aisle, clear of the seats and rear bulkhead.
+        const local=body.worldToLocal(aim.set(me.x,me.y,me.z));
+        eye.set(0,2.06,local.z+2.45);
+        aim.set(local.x*.55,1.55,local.z-.8);
+        camera.position.copy(body.localToWorld(eye)); camera.lookAt(body.localToWorld(aim));
+        camera.rotateY(look.yaw); camera.rotateX(look.pitch);
+      } else {
+        const door=trip.path.door, local=body.worldToLocal(aim.set(me.x,me.y,me.z));
+        const x=Math.max(1,local.x);
+        eye.set(Math.max(6.2,x+2.4),2.55,door-1.9); aim.set(x,1.4,door);
+        body.localToWorld(eye); body.localToWorld(aim);
+        const clear=blocks.free(aim.x,aim.z,eye.x,eye.z,aim.y);
+        if (clear<1) eye.lerpVectors(aim,eye,Math.max(.1,clear-.06));
+        camera.position.copy(eye); camera.lookAt(aim);
+      }
+      range(); return;
+    }
     if (fly.on) {
       camera.position.set(me.x, fly.y, me.z);
       camera.rotation.set(look.pitch, me.yaw, 0, 'YXZ'); range();

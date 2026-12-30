@@ -111,6 +111,7 @@ for (const k of ['benchtube', 'benchwhite', 'benchcorsini', 'benchmosaic']) SEAT
 for (const k of ['redtable', 'darktable', 'canetable', 'steeltable']) SEATS[k] = cafeSeats(0.7, (i) => i * Math.PI / 2 + 0.12 * (i % 3 - 1));
 
 export function makeFurniture(list, ground, blocks) {
+  ground.busStops=[];
   const group = new THREE.Group(), material = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide });
   const shapes = Object.fromEntries(Object.entries(PIECES).map(([k, make]) => [k, mergeGeometries(make())])), slim = {}, tiles = new Map(), rnd = random(77), seats = [];
   // Metres along the Rambla Nova and to its right hand, as in scripts/ground/promenade_things.py
@@ -120,6 +121,14 @@ export function makeFurniture(list, ground, blocks) {
     if (!tiles.has(key)) tiles.set(key, []);
     const r = SOLID[kind], thing = FALLS[kind] && { kind, x, z, turn, r: r ?? WALLED[kind][0] / 2, weight: FALLS[kind], lines: [] }, line = (...q) => { const s = blocks.add(...q); if (thing) { s.thing = thing; thing.lines.push(s); } };
     tiles.get(key).push([x, z, turn, thing]);
+    if (kind==='stop' || kind==='stoppole') {
+      ground.busStops.push({x,z,turn,shelter:kind==='stop',thing});
+      if (kind==='stop') {
+        const c=Math.cos(turn),s=Math.sin(turn),at=(u,v)=>[x+c*u+s*v,z-s*u+c*v];
+        line(at(-1.9,-.5),at(1.9,-.5),ground.top(x,z)+2.3);
+        line(at(-1,-.12),at(1,-.12),ground.top(x,z)+.5);
+      }
+    }
     if (r) { const top = ground.at(x, z) + 1.2; line([x - r, z - r], [x + r, z + r], top); line([x - r, z + r], [x + r, z - r], top); }
     if (WALLED[kind]) {
       const [w, d, h] = WALLED[kind], c = Math.cos(turn), s = Math.sin(turn), q = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([u, v]) => [x + u * w / 2 * c + v * d / 2 * s, z - u * w / 2 * s + v * d / 2 * c]);
@@ -181,6 +190,7 @@ export function makeFurniture(list, ground, blocks) {
       if (!thing) return;
       if (!shapes[kind].boundingBox) shapes[kind].computeBoundingBox();
       Object.assign(thing, { y: foot(x, z) - 0.01, high: shapes[kind].boundingBox.max.y, fell() {
+        if (thing.stopPanel) thing.stopPanel.visible=false;
         for (const l of thing.lines) l.top = -Infinity;
         m.makeScale(0, 0, 0).setPosition(x, thing.y, z); if (pair) { m.toArray(pair.places, i * 16); pair.near = null; last.x = NaN; } else { inst.setMatrixAt(i, m); inst.instanceMatrix.needsUpdate = true; }
         const o = new THREE.Group(); o.add(new THREE.Mesh(shapes[kind], material)); if (bulbs) o.add(new THREE.Mesh(glasses[bulbs.length], glass)); return o;

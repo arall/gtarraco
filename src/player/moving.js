@@ -78,7 +78,7 @@ export function setupMoving(my) {
       bike.group.position.set(me.x, me.y, me.z); bike.group.rotation.set(me.pitch, me.yaw, 0, 'YXZ'); bike.group.updateMatrixWorld(true);
       bike.pose(me.rolled, me.pedal, me.steer, me.lean); walker?.ride(bike, me, dt);
     } else if (me.mode === 'foot') {
-      if (walker) { walker.group.position.set(me.x, me.y, me.z); walker.group.rotation.set(0, me.yaw, 0, 'YXZ'); walker.move(me.v, dt); }
+      if (walker && !my.play.transit?.trip) { walker.group.position.set(me.x, me.y, me.z); walker.group.rotation.set(0, me.yaw, 0, 'YXZ'); walker.move(me.v, dt); }
     } else {
       my.car.group.position.set(me.x, my.car.y, me.z); my.car.group.rotation.set(my.car.pitch, me.yaw, my.car.roll, 'YXZ');
       my.car.wheels.forEach(({ hub, w, q, front }, i) => {

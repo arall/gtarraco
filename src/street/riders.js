@@ -2,6 +2,8 @@ import { chance } from './cars.js';
 import { FRONT, EXIT, opening, stopNames } from './emt.js';
 import { aboard, seats, transfer, sample } from './boarding.js';
 import { walkFrom } from './routines.js';
+import { commutes } from './commutes.js';
+import { signs } from './platforms.js';
 
 // The bus stops in lane. Find the projection of each door on an unobstructed
 // footway on the right. Keep these attachments private to the trip: they must
@@ -56,7 +58,7 @@ export function stopsFor(crowd,traffic,bus) {
     if (!c) return null;
     const nearby=cells.get(key(c.x,c.z));
     const front=platform(crowd,c,FRONT,nearby), exit=platform(crowd,c,EXIT,nearby);
-    return front && exit ? {index,name:stopNames[index],front,exit,yaw:c.yaw+Math.PI/2} : null;
+    return front && exit ? {index,name:stopNames[index],front,exit,yaw:c.yaw+Math.PI/2,queue:[]} : null;
   });
 }
 
@@ -118,7 +120,7 @@ const distance=points=>points.slice(1).reduce((s,p,i)=>s+Math.hypot(p.x-points[i
 export class Riders {
   constructor(crowd,traffic,extras,buses=traffic.all.filter(c=>c.bus)) {
     this.crowd=crowd; this.traffic=traffic; this.extras=extras;
-    this.buses=buses; this.trips=[]; this.lastVisit=new Map();
+    this.buses=buses; this.trips=[]; this.lastVisit=new Map(); this.workers=[];
     if (!buses.length) return;
     this.stops=stopsFor(crowd,traffic,buses[0]);
     const places=new Map(crowd.routines.list.map(r=>[r.work,r.place]));
@@ -139,21 +141,39 @@ export class Riders {
     }
   }
 
+  shifts() {
+    if (this.workers.length || !this.trips.length) return;
+    this.workers=commutes(this,clearWalk);
+    this.trips.unshift(...this.workers);
+  }
+
+  platforms(group) {
+    if (!this.valid?.length) return;
+    signs(this.valid,this.crowd,group);
+  }
+
   // A passenger is already at the kerb for buses starting at their stop.
   prepare(trip,initial) {
-    trip.phase=initial?'waiting':'approach'; trip.metres=0; trip.waiting=false;
-    trip.position=initial?{x:trip.from.front.x,z:trip.from.front.z,yaw:trip.from.yaw}:pointAlong(trip.approach,0);
+    trip.phase='approach'; trip.length=distance(trip.approach); trip.metres=0; trip.waiting=false;
+    if (initial) {
+      const rank=trip.from.queue.push(trip)-1;
+      trip.metres=Math.max(0,trip.length-rank*.95);
+      if (!rank) trip.phase='waiting';
+    }
+    trip.position=pointAlong(trip.approach,trip.metres);
   }
 
   begin(c,trip,boarding) {
     const b=c.bus;
     if (b.moving || Math.abs(c.v)>.01 || opening(b)<1 || b.wait<.9) return false;
-    if (boarding ? trip.phase!=='waiting' || trip.from.index!==b.stop : trip.phase!=='riding' || trip.to.index!==b.stop || trip.car!==c) return false;
+    if (boarding ? trip.phase!=='waiting' || trip.from.index!==b.stop : trip.phase!=='riding' || trip.to?.index!==b.stop || trip.car!==c) return false;
     const platform=boarding?trip.from.front:trip.to.exit;
     if (!accessible(this.crowd,c,platform,boarding?FRONT:EXIT)) return false;
     if (boarding) {
+      if (trip.from.queue[0]!==trip) return false;
       const seat=seats.findIndex((_,i)=>!this.trips.some(o=>o.car===c && o.seat===i));
       if (seat<0) return false;
+      trip.from.queue.shift();
       trip.seat=seat; trip.car=c;
     }
     trip.phase=boarding?'boarding':'leaving'; trip.elapsed=0;
@@ -164,10 +184,11 @@ export class Riders {
 
   update(dt,camera) {
     if (!this.trips.length) return;
+    for (const worker of this.workers) worker.depart(this,this.crowd.routines.time);
     for (const c of this.buses) {
       const b=c.bus;
       if (b.previousStop===b.stop) continue;
-      const r=this.trips.find(o=>o.from.index===b.stop && o.phase==='away');
+      const r=this.trips.find(o=>!o.shift && o.from.index===b.stop && o.phase==='away');
       const call=b.calls[b.stop];
       if (r) this.prepare(r,b.previousStop==null && c.lane===call.lane && Math.abs(c.s-call.s)<.35 && !c.v);
       b.previousStop=b.stop;
@@ -175,18 +196,33 @@ export class Riders {
     for (const r of this.trips) {
       if (r.phase==='approach' || r.phase==='walk') {
         const inbound=r.phase==='approach', path=inbound?r.approach:r.walk;
-        const next=r.metres+r.who.look.pace*dt, position=pointAlong(path,next);
+        let next=r.metres+r.who.look.pace*dt;
+        if (inbound && r.length-next<=3.2) {
+          // Join in arrival order. Keep each gap on the validated approach,
+          // even when it turns a corner. Let the leader step clear first.
+          const q=r.from.queue;
+          if (!q.includes(r)) q.push(r);
+          const rank=q.indexOf(r), ahead=q[rank-1];
+          const leaving=this.buses.some(c=>c.bus.moving?.phase==='boarding' && c.bus.moving.from===r.from && c.bus.moving.elapsed<.65);
+          const gap=ahead ? Math.max(rank*.95,ahead.length-ahead.metres+.95) : leaving ? .95 : 0;
+          if (gap) next=Math.max(r.metres,Math.min(next,r.length-gap));
+          if (next===r.metres && gap) { r.waiting=true; r.position.yaw=r.from.yaw; continue; }
+        }
+        const position=pointAlong(path,next);
         const {ground,blocks}=this.crowd;
         const blocked=blocks.push({x:position.x,z:position.z},.24,ground.at(position.x,position.z));
         if (blocked) { r.waiting=true; continue; }
         r.waiting=false; r.metres=next; r.position=position;
-        if (r.position.done) r.phase=inbound?'waiting':'arrived';
+        if (r.position.done || (inbound && next>=r.length)) r.phase=inbound?'waiting':'arrived';
       }
       if (r.phase==='waiting') r.position.yaw=r.from.yaw;
     }
     for (const c of this.buses) this.exchange(c,dt);
     for (const r of this.trips) {
-      if (r.phase==='arrived') { r.finished=this.traffic.time; r.phase='done'; }
+      if (r.phase==='arrived') {
+        r.finished=this.traffic.time; r.phase='done';
+        if (r.shift) r.arrive(this.crowd.routines.time);
+      }
       if (r.phase==='done' && this.traffic.time-r.finished>6 && (!r.actor || !camera || !inView(camera,r.position))) r.phase='away';
     }
     if (this.extras && camera) this.draw(dt,camera);
@@ -213,10 +249,10 @@ export class Riders {
       }
     }
     if (!b.moving && opening(b)===1) {
-      const out=this.trips.find(r=>r.car===c && r.phase==='riding' && r.to.index===b.stop);
-      const into=this.trips.find(r=>r.phase==='waiting' && r.from.index===b.stop);
+      const out=this.trips.find(r=>r.car===c && r.phase==='riding' && r.to?.index===b.stop);
+      const into=this.stops[b.stop]?.queue[0];
       if (out) this.begin(c,out,false);
-      else if (into) this.begin(c,into,true);
+      else if (into?.phase==='waiting') this.begin(c,into,true);
     }
     b.holdDoors=!!b.moving || this.traffic.time<b.holdUntil;
   }
@@ -226,7 +262,7 @@ export class Riders {
     for (const r of this.trips) {
       const riding=r.seat!=null, p=r.car ?? r.position;
       const d=r.phase==='away'?Infinity:Math.hypot(camera.position.x-p.x,camera.position.z-p.z);
-      if (d>85) {
+      if (!r.player && d>85) {
         if (r.actor) {
           r.actor.walker.group.rotation.set(0,0,0);
           this.extras.free(r.actor); r.actor=null;
@@ -236,7 +272,7 @@ export class Riders {
       if (!r.actor && d<65) r.actor=this.extras.get(r.who.look,r.who);
       if (!r.actor) continue;
       const w=r.actor.walker, g=w.group;
-      w.detail(d>16,d<30,d);
+      if (!r.player) w.detail(d>16,d<30,d);
       if (riding) {
         const body=r.car.bus.model.body;
         body.updateWorldMatrix(true,false);

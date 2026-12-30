@@ -15,6 +15,7 @@ import { Jobs, WORK } from './jobs.js';
 import { Police } from './police.js';
 import { Routines } from '../street/routines.js';
 import { Riders } from '../street/riders.js';
+import { Transit } from '../player/transit.js';
 import { Cries } from './cries.js';
 import { Dispatch } from './dispatch.js';
 import { Finisher } from '../engine/finish.js';
@@ -335,14 +336,25 @@ async function begin({ renderer, scene, city, ground, blocks, me, keys, clock, s
   // ---------------------------------------------------------------- the clock, what is kept, the menu
   let last = clock.minute, since = 0;
   if (state.minute !== null) last = clock.minute = state.minute;
+  let transit;
   if (crowd && traffic) {
     crowd.routines=new Routines(crowd,clock);
     crowd.routines.shops(places.values());
     const buses=traffic.fleet();
-    if (buses.length) traffic.riders=new Riders(crowd,traffic,extras,buses);
+    if (buses.length) {
+      traffic.riders=new Riders(crowd,traffic,extras,buses);
+      traffic.riders.shifts();
+      traffic.riders.platforms(traffic.group);
+      if (traffic.riders.valid.length>=2) transit=new Transit(traffic.riders,me,walker);
+    }
   }
   /** Writes the game down. A place under the ground or in the air is not kept, nor one of a town built in part. */
-  function record(flying) { state.minute = Math.round(clock.minute * 10) / 10; if (!flying && !me.low && !zone) state.at = { x: Math.round(me.x * 10) / 10, z: Math.round(me.z * 10) / 10, yaw: Math.round(me.yaw * 100) / 100 }; return state.save(); }
+  function record(flying) {
+    state.minute = Math.round(clock.minute * 10) / 10;
+    const p=transit?.trip?.origin ?? me;
+    if (!flying && !me.low && !zone) state.at = { x: Math.round(p.x * 10) / 10, z: Math.round(p.z * 10) / 10, yaw: Math.round(p.yaw * 100) / 100 };
+    return state.save();
+  }
   /** A kept game, or a new one. */
   function load(kept) { jobs.stop(); police.clear(); state.set(kept); dress(); last = clock.minute = state.minute ?? MORNING; if (state.at) settle(state.at.x, state.at.z, state.at.yaw); else settle(); state.save(); play.loaded?.(); }
   const menu = makeMenu({
@@ -387,6 +399,7 @@ async function begin({ renderer, scene, city, ground, blocks, me, keys, clock, s
   }
 
   play = {
+    transit,
     get cashier() { return show?.actors.clerk?.card ?? null; },
     inside: false, flying: false, began: false, volume: null, speaker: null, cry: null, cries, state, places, mark, follow,
     get paused() { return menu.on; }, get agents() { return police.agents; }, get siren() { return police.siren; }, get rotor() { return police.air.on ? police.air : null; }, get skill() { return state.skill; }, police, radio, jobs,
@@ -400,7 +413,7 @@ async function begin({ renderer, scene, city, ground, blocks, me, keys, clock, s
     rammed(car) { police.rammed(car); },
     /** Before the crowd moves: those of it who have a part here. */
     before(dt, player, camera, flying) {
-      shaken -= dt; if (busy) return; police.update(dt, player, camera, flying); cries?.update(dt, player); jobs.update(dt, camera, flying);
+      shaken -= dt; if (busy) return; police.update(dt, player, camera, flying); cries?.update(dt, player); jobs.update(dt, camera, flying, !!transit?.trip);
       if (flying) return; const v = Math.abs(me.v); if (me.mode === 'bike') state.learn('legs', v * dt); else if (me.mode === 'car') state.learn('wheel', v * dt); else if (v > 3) state.learn('breath', dt);
     },
     /** From within a car: the workshop, the place at home. */
@@ -420,7 +433,12 @@ async function begin({ renderer, scene, city, ground, blocks, me, keys, clock, s
       if (state.health <= 0) faint().catch((e) => { console.error('hospital', e); busy = false; curtain.style.opacity = 0; });
     },
     /** The key to go in was pressed; true when it was for us. */
-    use() { if (busy) return true; if (!near || me.mode !== 'foot') return false; visit(near).catch((e) => { console.error('mission', e); if (play.inside) leave(); }); return true; },
+    use() {
+      if (busy || play.paused || play.inside) return true;
+      if (!play.flying && transit?.use()) return true;
+      if (!near || me.mode !== 'foot') return false;
+      visit(near).catch((e) => { console.error('mission', e); if (play.inside) leave(); }); return true;
+    },
     sprint: (want, dt) => state.sprint(want, dt),
     update(dt, flying) {
       play.flying = flying; if (!play.began) { play.began = true; aim(); } state.heal(dt); since += dt; if (since > 10 && !busy) { since = 0; record(flying); }
@@ -430,9 +448,17 @@ async function begin({ renderer, scene, city, ground, blocks, me, keys, clock, s
       if (count++ % 12) return;
       if (count % 180 === 1) aim();
       if (clock.minute < last - 60) state.day++; last = clock.minute; distances();
+      if (transit?.trip?.missed) {
+        const r=transit.trip;
+        tell(t('busMissed',{stop:r.missed.name,next:r.next.name}),5);
+        r.missed=null;
+      }
       near = null; let d = me.mode === 'foot' ? Math.min(ENTER, reach()) : ENTER;   // what one could get on goes first when it is nearer
       if (!flying && !busy && Math.abs(me.v) < 6) for (const p of places.values()) if (open(p) && Math.abs(p.x - me.x) < 40 && Math.abs(p.z - me.z) < 40) { const q = me.mode === 'car' && drivesIn(p) ? away(p) * ENTER / DRIVE_IN : away(p) * (step()?.at === p.id ? 0.6 : 1); if (q < d) { d = q; near = p; } }
-      const text = near ? (me.mode === 'foot' ? invites(near) : Math.abs(me.v) >= 1 ? '' : me.mode === 'car' && drivesIn(near) ? t('driveIn', { name: near.name }) : t('getOff', { name: near.name })) : flying || busy ? '' : boards(offer()), [, key, words] = /^(?:([EQ]) · )?(.*)$/.exec(text); if (offered !== text) { offered = text; button.replaceChildren(...(key && !fingers() ? [h('kbd', {}, key)] : []), ...(words ? [words] : [])); }
+      const bus = !flying && !busy && transit?.label(t);
+      const text = bus || (near ? (me.mode === 'foot' ? invites(near) : Math.abs(me.v) >= 1 ? '' : me.mode === 'car' && drivesIn(near) ? t('driveIn', { name: near.name }) : t('getOff', { name: near.name })) : flying || busy ? '' : boards(offer()));
+      const [, key, words] = /^(?:([EQ]) · )?(.*)$/.exec(text);
+      if (offered !== text) { offered = text; button.replaceChildren(...(key && !fingers() ? [h('kbd', {}, key)] : []), ...(words ? [words] : [])); }
       purse();
     },
     /** Shows the room; the town waits. */

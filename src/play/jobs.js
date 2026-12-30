@@ -64,12 +64,14 @@ export class Jobs {
   /** A knock of so many m/s: passengers feel it. */
   knock(speed) { if (this.now?.stage && WORK[this.now.kind].wheels) this.now.rough = Math.min(0.7, this.now.rough + speed * ROUGH); }
 
-  update(dt, camera, flying) {
+  update(dt, camera, flying, passenger=false) {
     const j = this.now, { me } = this; if (!j || dt <= 0) return;
     // Who flies, or jumps over the map, does not work
     if (flying || (this.was && Math.hypot(me.x - this.was[0], me.z - this.was[1]) > 40)) { this.was = null; this.stop(); this.ends('noCheat'); return; } this.was = [me.x, me.z];
     if (j.guest) { const w = j.guest.walker, { x, z } = w.group.position, d = Math.hypot(x - camera.position.x, z - camera.position.z); w.detail(d > 16, d < 32, d); w.move(0, dt); if (Math.hypot(x - me.x, z - me.z) < 60) { w.bones.rArm.rotation.x = -2.7; w.bones.rFore.rotation.x = -0.25 + 0.25 * Math.sin(w.time * 6); } }
     if (j.stage && (j.left -= dt) <= 0) { j.row = 0; this.ends('tooLate'); this.dismiss(); if (!this.order()) this.stop(); return; }
+    // A bus can take a courier past the door. Handovers still happen on foot.
+    if (passenger) { j.still=0; j.wrong=false; return; }
     const w = WORK[j.kind], g = this.goal, near = Math.hypot(g.x - me.x, g.z - me.z) < (w.wheels ? 11 : 4.5), right = w.wheels ? me.mode === 'car' : me.mode !== 'car';
     j.wrong = near && !right; j.still = near && right && Math.abs(me.v) < (w.wheels ? 0.8 : 2) ? j.still + dt : 0; if (j.still < 0.5) return;
     j.still = 0;

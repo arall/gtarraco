@@ -58,6 +58,8 @@ export class Commute {
 
   reset(t) {
     const r=this.shift, b=this.car?.bus;
+    const queue=this.from.queue, index=queue.indexOf(this);
+    if (index>=0) queue.splice(index,1);
     if (b?.moving===this) { b.moving=null; b.holdDoors=false; }
     this.car=null; this.seat=null; this.phase='away'; this.position=null;
     this.finished=null;

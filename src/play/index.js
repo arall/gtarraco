@@ -342,6 +342,7 @@ async function begin({ renderer, scene, city, ground, blocks, me, keys, clock, s
     if (buses.length) {
       traffic.riders=new Riders(crowd,traffic,extras,buses);
       traffic.riders.shifts();
+      traffic.riders.platforms(traffic.group);
     }
   }
   /** Writes the game down. A place under the ground or in the air is not kept, nor one of a town built in part. */

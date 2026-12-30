@@ -24,7 +24,9 @@ try {
     window.followOuting=(phase,x)=>{
       for (let i=0;i<2500;i++) {
         trains.time+=.05;
-        camera.position.set(body.x+1,body.y+1.8,body.z+5);
+        // From whichever side no wall hides the walker.
+        const side=[5,-5].find(d=>game.blocks.free(body.x,body.z,body.x+1,body.z+d,body.y+1)>=1) ?? 5;
+        camera.position.set(body.x+1,body.y+1.8,body.z+side);
         camera.lookAt(body.x,body.y+1,body.z); camera.updateMatrixWorld();
         crowd.update(.05,player,camera);
         if (r.actor!==body || body.card!==r.who || !body.walker.group.visible) throw Error('lost the shopper');

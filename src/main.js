@@ -264,7 +264,7 @@ if (!mapOnly) await loadFolk(renderer, { copies: +new URLSearchParams(location.s
 const bike = new Bike(), cars = mapOnly ? null : await loadCars(ground, blocks), crowd = mapOnly ? null : new Crowd(ground, blocks, wardrobe, walks);
 // ?notraffic leaves the moving cars out.
 const traffic = mapOnly || location.search.includes('notraffic') ? null : new Traffic(ground, cars, roads);
-if (traffic) { traffic.meet(crowd); crowd.traffic = traffic; }
+if (traffic) { traffic.meet(crowd, street.crossings); crowd.traffic = traffic; }
 const signals = new Signals(lights, ground, blocks);
 scene.add(signals.group);
 furniture.userData.hang();

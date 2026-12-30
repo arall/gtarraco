@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { chance } from './cars.js';
 import { card, neighbour } from './card.js';
 import { quarter } from '../city/quarters.js';
+import { preferZebra } from './zebras.js';
 import { Person as Walker } from './folk.js';
 import { afraid, flee, mown, pace, scare, shocked } from './fright.js';
 
@@ -28,8 +29,16 @@ export class Crowd {
 
   look(x, z) {
     this.at = { x, z };
-    this.near = this.edges.filter((e) => { const [p, q] = [this.nodes[e.a], this.nodes[e.b]]; return Math.min(Math.hypot(p[0] - x, p[1] - z), Math.hypot(q[0] - x, q[1] - z)) < REACH - 8; });
-    this.sum = this.near.reduce((s, e) => s + e.busy * e.l, 0); this.want = Math.min(MOST, Math.round(this.sum / PER));
+    const nearby = this.edges.filter((e) => {
+      if (e.original) return false;
+      const [p, q] = [this.nodes[e.a], this.nodes[e.b]];
+      return Math.min(Math.hypot(p[0] - x, p[1] - z), Math.hypot(q[0] - x, q[1] - z)) < REACH - 8;
+    });
+    // Count the same street length for population, but spawn on pavements.
+    const weight=(s,e)=>s+e.busy*e.l;
+    this.near=nearby.filter(e=>!e.cross);
+    this.sum=this.near.reduce(weight,0);
+    this.want=Math.min(MOST,Math.round(nearby.reduce(weight,0)/PER));
     this.settle(x, z);
   }
 
@@ -71,16 +80,15 @@ export class Crowd {
   plan(o) {
     if (o.dread?.turned) return flee(this, o);
     const [px, pz] = this.nodes[o.from], [x, z] = this.nodes[o.to], dx = x - px, dz = z - pz, l = Math.hypot(dx, dz) || 1;
-    const all = this.ways[o.to].filter((e) => e !== o.e).map((e) => { const n = e.a === o.to ? e.b : e.a, [qx, qz] = this.nodes[n], c = ((qx - x) * dx + (qz - z) * dz) / l / e.l; return [e, n, e.busy * (0.06 + Math.max(0, c + 0.3) ** 2)]; });
-    let at = this.dice() * all.reduce((s, a) => s + a[2], 0), pick = null;
-    for (const a of all) { pick = a; if ((at -= a[2]) < 0) break; }
-    if (!pick) pick = [o.e, o.from];
-    return pick;
+    const all = this.ways[o.to].filter(e => e!==o.e && e!==o.e.original).map((e) => { const n = e.a === o.to ? e.b : e.a, [qx, qz] = this.nodes[n], c = ((qx - x) * dx + (qz - z) * dz) / l / e.l; return [e, n, e.busy * (0.06 + Math.max(0, c + 0.3) ** 2)]; });
+    return preferZebra(this,o,all);
   }
 
   next(o) {
     const pick = o.plan || this.plan(o); o.plan = null;
-    o.from = o.to; [o.e, o.to] = pick; if (!o.e.zones?.includes(o.zone)) o.zone = null; o.side = Math.max(-o.e.half, Math.min(o.e.half, o.side));
+    o.from = o.to; [o.e, o.to] = pick; if (!o.e.zones?.includes(o.zone)) o.zone = null;
+    const half=o.e.marked ? Math.min(.45,o.e.half) : o.e.half;
+    o.side = Math.max(-half, Math.min(half, o.side));
   }
 
   /** Must one wait at the kerb? Looks for lanes ahead on this stretch and the next; notes in the zones who waits and who crosses. */

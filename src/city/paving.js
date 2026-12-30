@@ -50,7 +50,7 @@ const STONES = {
 const ease = (v) => { const t = Math.min(1, Math.max(0, v)); return t * t * (3 - 2 * t); };
 
 /** Heights over the old terrain: the sunken road, dropped kerbs, streets hollow in the middle, and the way back to the old ground at the ends. */
-function levels(data, ground, step) {
+export function levels(data, ground, step) {
   const { ends, dips, slopes = [], vales = [], sunk = SUNK, blend = 0 } = data;
   // Which dips reach into which cell of 4 m.
   const CELL = 4, dipsAt = new Map(), none = [];
@@ -91,7 +91,13 @@ function levels(data, ground, step) {
   };
   return {
     way, hollow,
-    area: (x, z, h) => { const e = end(x, z); return e ? (dropped(x, z, h) - (h > 0.19 ? fall(x, z) : 0) - hollow(x, z, h) - sunk) * e + (1 - e) * (LIFT + (h > 0.05 ? step(x, z) : 0)) : LIFT + (h > 0.05 ? step(x, z) : 0); },
+    area: (x, z, h) => {
+      const e = end(x, z);
+      // Inside the survey the old pavement contributes nothing. Looking up
+      // its step would sample the terrain twice for each normal and height.
+      const old = LIFT + (e !== 1 && h > 0.05 ? step(x, z) : 0);
+      return e ? (dropped(x, z, h) - (h > 0.19 ? fall(x, z) : 0) - hollow(x, z, h) - sunk) * e + (1 - e) * old : old;
+    },
     kerb: (x, z, h, foot, bed) => dropped(x, z, foot) + (h - foot) + 0.002 - (bed ? fall(x, z) : 0) - sunk * end(x, z),
     /** The parts of `kerb` that are the same for every height h, into three places of `out`. */
     under: (x, z, foot, bed, out, k) => { out[k] = dropped(x, z, foot); out[k + 1] = bed ? fall(x, z) : 0; out[k + 2] = sunk * end(x, z); },

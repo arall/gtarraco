@@ -429,7 +429,6 @@ export function makeBuildings(city, ground, orto, blocks, skip, photos, relief) 
     seen.set(b, house);
     b.t = house.roof;
   });
-  group.userData.measured = seen;
   group.userData.levelled = levelSlivers(city, ground, relief, seen);
 
   let parking;
@@ -582,6 +581,10 @@ export function makeBuildings(city, ground, orto, blocks, skip, photos, relief) 
   const work = { jobs, rooms: porches.plain(), clay: { ...clay }, grid: { x0, z0, nx, nz, step }, photo: smaller(orto), tiles: [...tiles.map.values()].map(({ pos, nor, uv, layer, tint }) => ({ pos, nor, uv, layer, tint })) };
   /** Wait for it before the houses are looked after by others. */
   group.userData.stand = shellsBeside(work).then(async (made) => {
+    // The worker (or its fallback) has finished reading the construction data.
+    jobs.length = 0;
+    seen.clear();
+    tiles.map.clear();
     if (parking) { await tightReady; group.add(trinquetParking(ground, parking)); }
     if (made.clay.length) group.add(Roofs.raise(made.clay));
     floors = new Floors(made); group.add(floors.group);

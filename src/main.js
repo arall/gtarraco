@@ -40,7 +40,7 @@ import { failed, loaded, loading } from './ui/progress.js';
 import { ALL, Sight } from './engine/sight.js';
 import { zoneOf } from './engine/zone.js';
 import { Shade } from './engine/shade.js';
-import { askFor, canWait, compileAhead } from './engine/shaders.js';
+import { askFor, askMissing, canWait, compileAhead } from './engine/shaders.js';
 import { phone, shed } from './engine/lean.js';
 import { fetchModel } from './engine/packed_model.js';
 import { loadCars } from './street/cars.js';
@@ -234,6 +234,13 @@ const furniture = makeFurniture(paving.userData.shift([...ownThings(balcoPlan, a
 scene.add(furniture);
 const monuments = await makeMonuments(ground, blocks, monumentData);
 scene.add(monuments);
+// The fine bronze and the lettering of the trains first come in sight halfway down the Rambla.
+let approach;
+if (!phone && !zone && !mapOnly) {
+  if (monuments.userData.carving) renderer.initTexture(monuments.userData.carving);
+  if (trains) renderer.initTexture(trains.words.map);
+  approach = balco.userData.approach?.(renderer);
+}
 performance.mark('ride:streets');
 
 // The stretches whose ground is the real one: the old one stays out of them.
@@ -279,7 +286,7 @@ scene.updateMatrixWorld(true);
 performance.mark('ride:visibility');
 compileAhead(renderer, scene, camera, scene);   // people, cars and the station have come since
 scene.matrixWorldAutoUpdate = false;
-const sight = new Sight();
+const sight = new Sight(scene);
 sight.wall(city, ground, relief, new Set([...skip, ...city.buildings.filter((b) => buildings.userData.porches.through(b.id)).map((b) => b.id)]));
 scene.traverse((o) => { if (o.isLight) o.layers.enableAll(); else o.layers.enable(ALL); });
 // Never sample the street probe while drawing into it.
@@ -355,6 +362,7 @@ function frame(dt) {
   monuments.userData.update(camera);
   paving.userData.update(camera);
   if (placed.update(camera)) shade.soon();
+  if (approach && !approach(camera.position)) approach = null;
   camera.getWorldDirection(heading);
   updateAudio.alarm = play.siren; updateAudio.rotor = play.rotor;
   if (!mapOnly) updateAudio(me, fly, heading, ahead(), back(), trains, my.driving, traffic?.all, blocks);
@@ -383,6 +391,8 @@ performance.mark('ride:fronts');
 await relief?.fronts.ready();
 performance.mark('ride:draw');
 frame(0);
+// The first picture uses only a few paving materials. Prepare the rest while the mirrors and scans are still loading.
+if (!phone && !zone && !mapOnly && canWait(renderer)) askMissing(renderer, scene, camera, paving.userData.materials);
 performance.mark('ride:probe');
 relief?.reflect(renderer, scene, me.x, me.y, me.z);
 // Bodies share the windows' street probe. Cars only draw on the rider and shadow layers.

@@ -81,11 +81,47 @@ function gravel(color) {
   return m;
 }
 
+/** Each quad has one paint and two flat triangles ABC, ACD. Along a bend the triangles can face different ways.
+ * Work out both normals first. Share A and C only when the stored normals are bit for bit alike. */
+export function railMesh(pos, col) {
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.computeVertexNormals();
+  const { position, normal } = g.attributes, n = position.count, bits = new Uint32Array(normal.array.buffer);
+  const flat = (i) => bits[i] === bits[i + 9] && bits[i + 1] === bits[i + 10] && bits[i + 2] === bits[i + 11];
+  let count = n;
+  for (let i = 0; i < n * 3; i += 18) if (flat(i)) count -= 2;
+  const Index = count < 65536 ? Uint16Array : Uint32Array, stride = col.length ? 36 : 24;
+  const share = (n - count) * stride > n * Index.BYTES_PER_ELEMENT;
+  const index = share ? new Index(n) : null, size = (share ? count : n) * 3;
+  const paint = col.length ? new Float32Array(size) : null;
+  let next = 0;
+  for (let i = 0; i < n; i += 6) {
+    const same = share && flat(i * 3), start = next;
+    for (let j = 0; j < 6; j++) {
+      if (same && (j === 3 || j === 4)) { index[i + j] = start + (j === 3 ? 0 : 2); continue; }
+      if (share) {
+        index[i + j] = next;
+        if (next !== i + j) { position.copyAt(next, position, i + j); normal.copyAt(next, normal, i + j); }
+      }
+      if (paint) { const c = i / 2; paint[3 * next] = col[c]; paint[3 * next + 1] = col[c + 1]; paint[3 * next + 2] = col[c + 2]; }
+      next++;
+    }
+  }
+  if (share) {
+    for (const name of ['position', 'normal']) g.setAttribute(name, new THREE.BufferAttribute(g.attributes[name].array.slice(0, size), 3));
+    g.setIndex(new THREE.BufferAttribute(index, 1));
+  }
+  if (paint) g.setAttribute('color', new THREE.BufferAttribute(paint, 3));
+  g.computeBoundingSphere();
+  return g;
+}
+
 export function makeRailway(plan, ground, blocks) {
   const group = new THREE.Group(), { level, main } = plan, tiles = new Map(), up = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.8, side: THREE.DoubleSide });
   const tone = (h) => new THREE.Color(h).toArray(), C = { concrete: tone(0xa39a8c), seat: tone(0x7b6f62), wood: tone(0x4d4038), shine: tone(0xb6b4b0), worn: tone(0x8c6c55), rust: tone(0x5e3f2d), clip: tone(0x3a2f28), stone: tone(0x9c958a), mast: tone(0x8f8f88), foot: tone(0xa7a197), glass: tone(0x4b2f26) };
   const open = (kind, x, z) => { const key = `${kind},${Math.floor(x / TILE)},${Math.floor(z / TILE)}`; if (!tiles.has(key)) tiles.set(key, { kind, pos: [], col: [] }); return tiles.get(key); };
-  const quad = (kind, a, b, c, d, t) => { const m = open(kind, a[0], a[2]); m.pos.push(...a, ...b, ...c, ...a, ...c, ...d); if (t) for (let i = 0; i < 6; i++) m.col.push(...t); };
+  const quad = (kind, a, b, c, d, t) => { const m = open(kind, a[0], a[2]); m.pos.push(...a, ...b, ...c, ...a, ...c, ...d); if (t) m.col.push(...t); };
   group.name = 'railway';
   // concrete under the two main lines and the way to Salou, old wood and rusty rails in the sidings
   const busy = ['east_1_reus', 'reus_2_east', 'salou_2_east', 'salou_6'].map((n) => new Track(plan.routes[n])), used = (t) => busy.some((b) => b.near(...t.at(t.l / 2)).d < 0.6 && b.near(...t.at(t.l * 0.2)).d < 0.6);
@@ -127,7 +163,7 @@ export function makeRailway(plan, ground, blocks) {
   group.add(lines);
   const materials = { bed: gravel(0x776e64), dirt: gravel(0x857866), near: up, far: up, stone: up, mast: up }, swap = [];
   for (const { kind, pos, col } of tiles.values()) {
-    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); if (col.length) g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.computeVertexNormals(); g.computeBoundingSphere();
+    const g = railMesh(pos, col);
     const mesh = new THREE.Mesh(g, materials[kind]); mesh.receiveShadow = true; mesh.castShadow = kind === 'stone' || kind === 'mast'; group.add(mesh); if (kind === 'near' || kind === 'far') { swap.push([mesh, kind === 'near', g.boundingSphere]); mesh.visible = kind === 'far'; }
   }
   // The frame callback keeps this scope alive. The attributes now own copies of the coordinates and colours.

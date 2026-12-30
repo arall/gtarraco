@@ -1,0 +1,30 @@
+// node scripts/checks/pool_check.mjs — no browser or graphics card needed.
+import assert from 'node:assert/strict';
+import { Spares } from '../../src/engine/spares.js';
+
+const row = n => ({ list: new Float32Array(n) });
+const pool = new Spares(2, 64, r => r.list.byteLength);
+const first = row(10), second = row(6);
+assert.equal(pool.take(), undefined);
+pool.give(first); pool.give(row(7));
+assert.equal(pool.bytes, 40);
+pool.give(second);
+assert.equal(pool.bytes, 64);
+const borrowed = pool.take();
+assert.equal(borrowed, second);
+borrowed.list = new Float32Array(18);
+assert.equal(pool.bytes, 40);
+pool.give(borrowed);
+assert.equal(pool.take(), first);
+assert.equal(pool.bytes, 0);
+assert.equal(pool.take(), undefined);
+pool.give(row(1)); pool.give(row(2)); pool.give(row(3));
+assert.equal(pool.bytes, 12);
+const heap = new Spares(6, 80, h => h.x.byteLength + h.y.byteLength);
+const make = n => ({ x: new Float64Array(n), y: new Float32Array(2 * n) });
+const a = make(3), b = make(2);
+heap.give(a); heap.give(b); heap.give(make(1));
+assert.equal(heap.bytes, 80);
+assert.equal(heap.take(), b); assert.equal(heap.take(), a);
+assert.equal(heap.bytes, 0);
+console.log('Pool capacity, exact fit, reuse, growth on loan, item limit and mixed arrays passed.');

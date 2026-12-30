@@ -46,6 +46,7 @@ Use a distinct session per agent. If the tool cannot detect your session, prefix
 | `scripts/engine/pack_models.mjs`, `src/engine/packed_model.js`, `src/engine/tighten.js` | meshopt: every build packs the baked models, the game opens them; geometry made in the game keeps equal points once: `docs/loading.md` |
 | `src/engine/zone.js` | `?at=`: only what is near one spot, for work on it |
 | `src/engine/sight.js`, `src/engine/shade.js`, `src/fronts/worker.js` | speed: skips what houses hide, redraws shadows only when needed, builds near fronts in a worker |
+| `src/engine/drawlist.js` | speed: lends three.js a short list of what `sight.js` sees while it draws, in place of the whole scene; put things in and out with `add` and `remove`, never by hand in `children` |
 | `src/engine/debug.js` | keys `P` and `X`, `?debug`: frames, memory, load by kind of thing, mesh and X-ray views; a new root of the scene is given its kind in `debugging()` of `main.js` |
 | `src/fronts/` | houses described one by one: `core.js` (frame, primitives, walls), `openings.js`, `ground.js`, `trims.js`, `materials.js`, `street.js` (near and far versions), `fade.js` (one gives way to the other dot by dot) |
 | `src/city/relief.js` | fronts made by rule for the rest of the centre |

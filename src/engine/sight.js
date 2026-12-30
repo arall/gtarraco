@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { underPorch } from '../city/seu.js';
+import { DrawList } from './drawlist.js';
 
 /** Layers: what the rider sees now, what throws shadows, and everything (for the mirrors in the panes). */
 export const SEEN = 0, SHADOW = 1, ALL = 2;
@@ -9,6 +10,8 @@ const EDGE = Array.from({ length: STEPS }, (_, k) => FIRST * GROW ** k);
 const RING = Uint8Array.from({ length: Math.ceil(EDGE[STEPS - 1] * 4) + 2 }, (_, i) => Math.max(0, EDGE.findIndex((e) => e >= i / 4)));
 /** Things up to so many metres wide lie in heaps of so many metres: a heap out of sight is passed over as one. */
 const HEAPS = [[48, 32], [130, 128], [260, 256]];
+/** For `update`, which comes every frame. */
+const lens = new THREE.Matrix4(), way = new THREE.Vector3(), corner = new THREE.Vector3();
 const ringOf = (r) => Array.from({ length: r.length / 2 }, (_, i) => [r[2 * i], r[2 * i + 1]]);
 
 /**
@@ -16,10 +19,11 @@ const ringOf = (r) => Array.from({ length: r.length / 2 }, (_, i) => [r[2 * i], 
  * A thing is left out when all rays to it end at walls nearer than it is and higher than its top. Only the rays within the picture are followed.
  */
 export class Sight {
-  constructor() {
+  constructor(scene) {
     this.houses = []; this.cells = new Map(); this.things = new Map(); this.heaps = new Map(); this.eye = new THREE.Vector3(NaN, 0, 0); this.mark = 0; this.on = true;
     this.lens = new THREE.Matrix4(); this.view = new THREE.Frustum(); this.from = 0; this.to = RAYS;
     this.high = new Float32Array(RAYS * STEPS);
+    this.drawn = new DrawList(scene, this.things, { seen: SEEN, shadow: SHADOW, nothing: 31 });   // 31: `nobody` of shade.js
     this.cos = Float64Array.from({ length: RAYS }, (_, i) => Math.cos((i + 0.5) / RAYS * 2 * Math.PI));
     this.sin = Float64Array.from({ length: RAYS }, (_, i) => Math.sin((i + 0.5) / RAYS * 2 * Math.PI));
   }
@@ -59,13 +63,14 @@ export class Sight {
 
   /** Everything under `root` is looked after from now on. */
   add(root) {
+    this.drawn.open(root);
     root.traverse((m) => {
       if (!m.isMesh || !m.frustumCulled) return;
       const box = new THREE.Box3();
       if (m.isInstancedMesh) { m.computeBoundingBox(); box.copy(m.boundingBox); } else { if (!m.geometry.boundingBox) m.geometry.computeBoundingBox(); box.copy(m.geometry.boundingBox); }
       box.applyMatrix4(m.matrixWorld);
       m.layers.mask = (1 << SEEN | 1 << ALL | (m.castShadow ? 1 << SHADOW : 0)) & (m.userData.only ?? 7);   // `only`: the layers a thing is made for
-      this.things.set(m, box); this.pile(m, box);
+      box.at = -1; box.home = null; this.things.set(m, box); this.pile(m, box); this.drawn.stale(m);
       if (this.on && this.eye.x === this.eye.x) this.judge(m, box);
     });
   }
@@ -88,13 +93,13 @@ export class Sight {
 
   leave(m) { const heap = this.heaps.get(m.userData.heap); if (heap?.own.delete(m) && !heap.own.size) this.heaps.delete(m.userData.heap); }
 
-  drop(root) { root.traverse((m) => { if (this.things.delete(m)) this.leave(m); }); }
+  drop(root) { root.traverse((m) => { if (this.things.delete(m)) { this.leave(m); this.drawn.stale(m); } }); }
 
   /** Looks at everything, heap by heap. */
   judgeAll() {
     for (const heap of this.heaps.values()) {
       if (this.on && !(this.view.intersectsBox(heap.box) && this.sees(heap.box))) {
-        if (heap.seen) for (const m of heap.own.keys()) m.layers.mask &= ~(1 << SEEN);
+        if (heap.seen) for (const [m, box] of heap.own) { m.layers.mask &= ~(1 << SEEN); if (box.at >= 0) this.drawn.turn(m, box, false); }
         heap.seen = false;
       } else { heap.seen = true; for (const [m, box] of heap.own) this.judge(m, box); }
     }
@@ -127,20 +132,25 @@ export class Sight {
 
   watched(ray) { return (ray - this.from + 2 * RAYS) % RAYS <= this.to - this.from; }
 
-  judge(m, box) { if (m.userData.off || !((m.userData.only ?? 7) & 1 << SEEN)) { m.layers.mask &= ~(1 << SEEN); return; } if (!this.on || (this.view.intersectsBox(box) && this.sees(box))) m.layers.mask |= 1 << SEEN; else m.layers.mask &= ~(1 << SEEN); }
+  judge(m, box) {
+    const seen = !m.userData.off && !!((m.userData.only ?? 7) & 1 << SEEN) && (!this.on || (this.view.intersectsBox(box) && this.sees(box)));
+    if (seen) m.layers.mask |= 1 << SEEN; else m.layers.mask &= ~(1 << SEEN);
+    if (seen !== box.at >= 0) this.drawn.turn(m, box, seen);
+  }
 
   /** Looks again when the eye has moved or turned. */
   update(camera) {
     camera.updateMatrixWorld();
-    const lens = new THREE.Matrix4().multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
+    lens.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
     if (lens.equals(this.lens)) return;
     this.lens.copy(lens); this.view.setFromProjectionMatrix(lens);
     this.eye.setFromMatrixPosition(camera.matrixWorld);
     // The turn of the four corners of the picture; looking steeply up or down it may be the whole circle.
-    const way = camera.getWorldDirection(new THREE.Vector3()), middle = Math.atan2(way.z, way.x), k = RAYS / 2 / Math.PI;
+    camera.getWorldDirection(way);
+    const middle = Math.atan2(way.z, way.x), k = RAYS / 2 / Math.PI;
     let wide = 0;
-    for (const u of [-1, 1]) for (const v of [-1, 1]) {
-      const c = new THREE.Vector3(u, v, 0.5).unproject(camera).sub(this.eye);
+    for (let i = 0; i < 4; i++) {
+      const c = corner.set(i & 2 ? 1 : -1, i & 1 ? 1 : -1, 0.5).unproject(camera).sub(this.eye);
       wide = Math.max(wide, Math.abs(Math.atan2(c.z * way.x - c.x * way.z, c.x * way.x + c.z * way.z)));
     }
     if (wide < 1.4) { this.from = (Math.floor((middle - wide) * k) - 3 + RAYS) % RAYS; this.to = this.from + Math.ceil(2 * wide * k) + 6; } else { this.from = 0; this.to = RAYS; }
@@ -161,18 +171,21 @@ export class Sight {
         if (far > h.r + EDGE[STEPS - 1]) continue;
         if (far > h.r + 0.1) { const middle = Math.atan2(h.z - z, h.x - x) * k, half = Math.asin(h.r / far) * k + 2, from = ((Math.floor(middle - half) - this.from) % RAYS + RAYS) % RAYS; if (from > this.to - this.from && from + 2 * half + 2 < RAYS) continue; }
         const gaps = h.holes.map(([a, b]) => this.span(a[0] - x, a[1] - z, b[0] - x, b[1] - z));
-        for (const [ax, az, bx, bz, top] of h.edges) {
-          const px = ax - x, pz = az - z, qx = bx - x, qz = bz - z, turn = px * qz - pz * qx;
+        for (const edge of h.edges) {
+          const px = edge[0] - x, pz = edge[1] - z, qx = edge[2] - x, qz = edge[3] - z, turn = px * qz - pz * qx;
           if (turn >= -1e-6) continue;   // seen from behind
           let from = Math.atan2(qz, qx), to = Math.atan2(pz, px);
           if (to < from) to += 2 * Math.PI;
-          const ex = qx - px, ez = qz - pz, up = top - y;
-          for (let r = Math.ceil(from * k - 0.5), end = Math.floor(to * k - 0.5); r <= end; r++) {
+          const ex = qx - px, ez = qz - pz, up = edge[4] - y;
+          rays: for (let r = Math.ceil(from * k - 0.5), end = Math.floor(to * k - 0.5); r <= end; r++) {
             const ray = (r + 2 * RAYS) % RAYS;
             if (!this.watched(ray)) continue;
             const d = turn / (cos[ray] * ez - sin[ray] * ex);
             if (!(d > 0) || d > EDGE[STEPS - 1]) continue;
-            if (gaps.length && gaps.some(([u, w]) => (ray >= u && ray <= w) || ray + RAYS <= w)) continue;
+            for (let i = 0; i < gaps.length; i++) {
+              const gap = gaps[i];
+              if ((ray >= gap[0] && ray <= gap[1]) || ray + RAYS <= gap[1]) continue rays;
+            }
             let step = RING[(d * 4) | 0]; while (EDGE[step] < d) step++;
             const at = ray * STEPS + step, rise = up / d;
             if (rise > high[at]) high[at] = rise;

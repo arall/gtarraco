@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { SHADOW } from './sight.js';
+import { drawTown } from './drawlist.js';
 
 const STEP = 4, AHEAD = 55;
 
@@ -26,7 +27,16 @@ export class Shade {
 
   /** The shadows lie ahead of the rider, who stands at `at` and looks along `heading`. */
   update(at, heading, fresh) {
-    const { renderer, light, want, bike } = this, target = light.target.position, back = renderer.getRenderTarget();
+    const { renderer } = this, back = renderer.getRenderTarget(), clear = renderer.autoClear, pending = renderer.shadowMap.needsUpdate;
+    try { this.paint(at, heading, fresh); } catch (error) {
+      renderer.shadowMap.needsUpdate = pending;
+      this.stale = true;
+      throw error;
+    } finally { renderer.autoClear = clear; renderer.setRenderTarget(back); }
+  }
+
+  paint(at, heading, fresh) {
+    const { renderer, light, want, bike } = this, target = light.target.position;
     want.set(at.x + heading.x * AHEAD, at.y, at.z + heading.z * AHEAD);
     if (this.due && !--this.due) this.stale = true;
     const town = this.stale || fresh || Math.max(Math.abs(want.x - target.x), Math.abs(want.z - target.z)) > STEP;
@@ -39,9 +49,10 @@ export class Shade {
       const shown = bike.visible;
       bike.visible = false;
       renderer.shadowMap.needsUpdate = true;
-      renderer.setRenderTarget(this.nowhere);
-      renderer.render(this.scene, this.nobody);
-      bike.visible = shown;
+      try {
+        renderer.setRenderTarget(this.nowhere);
+        drawTown(renderer, this.scene, this.nobody);
+      } finally { bike.visible = shown; }
       renderer.copyTextureToTexture(light.shadow.map.depthTexture, this.kept.depthTexture);
     }
     // The animation stamp already changes on every pose, including when only pedestrians move.
@@ -50,13 +61,10 @@ export class Shade {
       this.pose = pose;
       if (!town) renderer.copyTextureToTexture(this.kept.depthTexture, light.shadow.map.depthTexture);
       if (bike.visible) {
-        const clear = renderer.autoClear;
         renderer.autoClear = false;
         renderer.setRenderTarget(light.shadow.map);
         renderer.render(this.alone, light.shadow.camera);
-        renderer.autoClear = clear;
       }
     }
-    renderer.setRenderTarget(back);
   }
 }

@@ -1,4 +1,5 @@
 import { tighten, tightReady } from '../engine/tighten.js';
+import { Spares } from '../engine/spares.js';
 import { shed, shedTexture } from '../engine/lean.js';
 import { ACROSS, PAGE, RIMMED, SHEET, drawClearing, sizeOf } from './clearing.js';
 import * as THREE from 'three';
@@ -32,6 +33,8 @@ const AHEAD = 28, LEAVE = 56, SLICE = 1.5, LATE = 2.5, HURRY = 4;
 /** The plainer version of a stretch is begun when the eye is within SOON metres of it, FAR ms a frame, and must stand when it is within REACH + RIM:
  *  the old terrain has a hole there. */
 const SOON = 700, FAR = 3;
+/** All tiles are looked at once in STRIDE metres; between, only those for which so short a way can change anything. */
+const STRIDE = 8;
 const placeOf = (x, z) => `${Math.floor(x / TILE)},${Math.floor(z / TILE)}`;
 /** In the plainer version these lie on the ground instead of being let into it. */
 const OVER = new Set(['white', 'yellow', 'blue', 'cobble', 'setts']), LAID = 100;
@@ -52,7 +55,7 @@ function levels(data, ground, step) {
   const CELL = 4, dipsAt = new Map(), none = [];
   for (const dip of dips) { const [x, z, , , half, deep] = dip, r = Math.hypot(half + 0.9, Math.max(0.4, deep)) + 0.01; for (let i = Math.floor((x - r) / CELL); i <= Math.floor((x + r) / CELL); i++) for (let j = Math.floor((z - r) / CELL); j <= Math.floor((z + r) / CELL); j++) { const key = i * 65536 + j; if (!dipsAt.has(key)) dipsAt.set(key, []); dipsAt.get(key).push(dip); } }
   const sides = slopes.map(([x, z]) => x * slopes[0][2] + z * slopes[0][3]), middle = (sides[0] + sides[1]) / 2;
-  const fall = (x, z) => { if (!slopes.length) return 0; const [sx, sz, dx, dz, wide, deep] = slopes[x * slopes[0][2] + z * slopes[0][3] < middle ? 0 : 1]; return deep * Math.min(1, Math.max(0, ((x - sx) * dx + (z - sz) * dz) / wide)); };
+  const fall = (x, z) => { if (!slopes.length) return 0; const s = slopes[x * slopes[0][2] + z * slopes[0][3] < middle ? 0 : 1]; return s[5] * Math.min(1, Math.max(0, ((x - s[0]) * s[2] + (z - s[1]) * s[3]) / s[4])); };
   /** Metres from the nearest end of the survey. */
   const E = Float64Array.from(ends.flatMap(([ex, ez, dx, dz, half = 999]) => [ex, ez, dx, dz, half]));   // asked for by the hundred thousand
   const way = (x, z) => {
@@ -67,7 +70,9 @@ function levels(data, ground, step) {
   const dropped = (x, z, h) => {
     if (h < 0.05 || h > 0.2) return h;
     let low = h;
-    for (const [cx, cz, dx, dz, half, deep, to] of dipsAt.get(Math.floor(x / CELL) * 65536 + Math.floor(z / CELL)) || none) {
+    const list = dipsAt.get(Math.floor(x / CELL) * 65536 + Math.floor(z / CELL)) || none;
+    for (let i = 0; i < list.length; i++) {
+      const q = list[i], cx = q[0], cz = q[1], dx = q[2], dz = q[3], half = q[4], deep = q[5], to = q[6];
       const u = Math.abs((x - cx) * dz - (z - cz) * dx), v = (x - cx) * dx + (z - cz) * dz;
       if (v < -0.4 || v > deep || u > half + 0.9) continue;
       low = Math.min(low, h + (to - h) * Math.min(1, (half + 0.9 - u) / 0.9) * Math.min(1, 1 - Math.max(0, v - 0.3) / (deep - 0.3)));
@@ -76,7 +81,8 @@ function levels(data, ground, step) {
   };
   const hollow = (x, z, h) => {
     let most = 0;
-    for (const [ax, az, bx, bz, left, right, deep, top] of vales) {
+    for (let i = 0; i < vales.length; i++) {
+      const q = vales[i], ax = q[0], az = q[1], bx = q[2], bz = q[3], left = q[4], right = q[5], deep = q[6], top = q[7];
       const l = Math.hypot(bx - ax, bz - az), ux = (bx - ax) / l, uz = (bz - az) / l, s = (x - ax) * ux + (z - az) * uz, t = (z - az) * ux - (x - ax) * uz;
       if (h <= top && s > 0 && s < l) most = Math.max(most, deep * ease(1 - Math.abs(t) / (t < 0 ? left : right)) * ease(s / 2.5) * ease((l - s) / 2.5));
     }
@@ -86,59 +92,123 @@ function levels(data, ground, step) {
     way, hollow,
     area: (x, z, h) => { const e = end(x, z); return e ? (dropped(x, z, h) - (h > 0.19 ? fall(x, z) : 0) - hollow(x, z, h) - sunk) * e + (1 - e) * (LIFT + (h > 0.05 ? step(x, z) : 0)) : LIFT + (h > 0.05 ? step(x, z) : 0); },
     kerb: (x, z, h, foot, bed) => dropped(x, z, foot) + (h - foot) + 0.002 - (bed ? fall(x, z) : 0) - sunk * end(x, z),
+    /** The parts of `kerb` that are the same for every height h, into three places of `out`. */
+    under: (x, z, foot, bed, out, k) => { out[k] = dropped(x, z, foot); out[k + 1] = bed ? fall(x, z) : 0; out[k + 2] = sunk * end(x, z); },
   };
 }
 
-/** Cuts a convex polygon at every line n.p = k * step, so that it can bend there. */
-function slice(polys, nx, nz, step, from) {
-  const out = [];
-  for (const poly of polys) {
-    const d = poly.map(([x, z]) => (x * nx + z * nz - from) / step), last = Math.ceil(Math.max(...d) - 1e-5);
-    let rest = poly, e = d;
-    for (let k = Math.floor(Math.min(...d) + 1e-5) + 1; k < last; k++) {
-      const a = [], b = [], eb = [];
-      rest.forEach((p, i) => {
-        const j = (i + 1) % rest.length, q = rest[j], u = e[i] - k, v = e[j] - k;
-        if (u <= 0) a.push(p);
-        if (u >= 0) { b.push(p); eb.push(e[i]); }
-        if (u * v < 0) { const t = u / (u - v), m = [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t]; a.push(m); b.push(m); eb.push(k); }
-      });
-      if (a.length > 2) out.push(a);
-      rest = b; e = eb;
+/** A list with room for `n` numbers, in place of `list` if that is too short. */
+const wider = (list, n) => { if (n <= list.length) return list; const more = new list.constructor(Math.max(n, list.length * 2)); more.set(list); return more; };
+
+/** Convex pieces, their corners x, z one after another in a list that is used again and again: piece i goes from to[i] to to[i + 1]. A tile cuts up tens of thousands. */
+class Pieces {
+  constructor() { this.xz = new Float64Array(4096); this.to = new Int32Array(512); this.n = 0; }
+  clear() { this.n = 0; return this; }
+  /** Room for a piece of so many numbers more. */
+  open(more) { const at = this.to[this.n]; this.xz = wider(this.xz, at + more); this.to = wider(this.to, this.n + 2); return at; }
+  add(points) { let at = this.open(points.length * 2); for (let i = 0; i < points.length; i++) { this.xz[at++] = points[i][0]; this.xz[at++] = points[i][1]; } this.to[++this.n] = at; }
+  copy(from, i) { const a = from.to[i], e = from.to[i + 1]; let at = this.open(e - a); for (let k = a; k < e; k++) this.xz[at++] = from.xz[k]; this.to[++this.n] = at; }
+  /** Lets go of what does not reach into the tile whose corner is x0, z0. */
+  reach(x0, z0) {
+    const { xz, to } = this; let n = 0, at = 0, a = 0;
+    for (let i = 0; i < this.n; i++) {
+      const e = to[i + 1]; let l = Infinity, r = -Infinity, b = Infinity, t = -Infinity;
+      for (let k = a; k < e; k += 2) { const x = xz[k], z = xz[k + 1]; if (x < l) l = x; if (x > r) r = x; if (z < b) b = z; if (z > t) t = z; }
+      if (r >= x0 && l <= x0 + TILE && t >= z0 && b <= z0 + TILE) { if (at !== a) xz.copyWithin(at, a, e); at += e - a; to[++n] = at; }
+      a = e;
     }
-    if (rest.length > 2) out.push(rest);
+    this.n = n;
+  }
+}
+let rest = new Float64Array(256), kept = new Float64Array(256), far = new Float64Array(128), farther = new Float64Array(128);
+/** Cuts the convex pieces `i` to `end` of `from` at every line n.p = k * step, so that they can bend there, and adds them to `out`. */
+function slice(from, i, end, out, nx, nz, step, start) {
+  for (; i < end; i++) {
+    const a = from.to[i]; let n = (from.to[i + 1] - a) / 2, lo = Infinity, hi = -Infinity;
+    if (n * 4 > rest.length) { rest = wider(rest, n * 8); kept = wider(kept, n * 8); far = wider(far, n * 4); farther = wider(farther, n * 4); }
+    for (let j = 0; j < n; j++) { const x = rest[2 * j] = from.xz[a + 2 * j], z = rest[2 * j + 1] = from.xz[a + 2 * j + 1], d = far[j] = (x * nx + z * nz - start) / step; if (d < lo) lo = d; if (d > hi) hi = d; }
+    const last = Math.ceil(hi - 1e-5);
+    for (let k = Math.floor(lo + 1e-5) + 1; k < last; k++) {
+      const first = out.open(n * 4), { xz } = out; let at = first, m = 0;
+      for (let j = 0; j < n; j++) {
+        const q = j + 1 < n ? j + 1 : 0, x = rest[2 * j], z = rest[2 * j + 1], u = far[j] - k, v = far[q] - k;
+        if (u <= 0) { xz[at++] = x; xz[at++] = z; }
+        if (u >= 0) { kept[2 * m] = x; kept[2 * m + 1] = z; farther[m++] = far[j]; }
+        if (u * v < 0) { const t = u / (u - v), mx = x + (rest[2 * q] - x) * t, mz = z + (rest[2 * q + 1] - z) * t; xz[at++] = mx; xz[at++] = mz; kept[2 * m] = mx; kept[2 * m + 1] = mz; farther[m++] = k; }
+      }
+      if (at - first > 4) out.to[++out.n] = at;
+      [rest, kept] = [kept, rest]; [far, farther] = [farther, far]; n = m;
+    }
+    if (n > 2) { let at = out.open(n * 2); for (let j = 0; j < n * 2; j++) out.xz[at++] = rest[j]; out.to[++out.n] = at; }
   }
   return out;
 }
 
 const SHAPE = [['position', 3], ['normal', 3], ['at', 2], ['extent', 2], ['sort', 4]];
-/** Faces gathered by tile. `sort` is the kind, the tone, how far the old ground has gone, and the turn of the pattern. */
+/** The points of one mesh. `sort` is the kind, the tone, how far the old ground has gone, and the turn of the pattern. Places and normals stay as exact as they were worked out until `turn` has looked at them. */
+class Heap {
+  constructor() { this.n = 0; this.room = 192; for (const [k, size] of SHAPE) this[k] = new (size === 3 ? Float64Array : Float32Array)(this.room * size); }
+  /** Adds so many points and tells the number of the first. */
+  more(count) {
+    const first = this.n; this.n += count;
+    if (this.n > this.room) { this.room = Math.max(this.n, this.room * 2); for (const [k, size] of SHAPE) this[k] = wider(this[k], this.room * size); }
+    return first;
+  }
+  /** Every face looks where its normal points. */
+  turn() {
+    const { position: p, normal: n } = this;
+    for (let i = 0, end = this.n * 3; i < end; i += 9) {
+      const ax = p[i + 3] - p[i], ay = p[i + 4] - p[i + 1], az = p[i + 5] - p[i + 2], bx = p[i + 6] - p[i], by = p[i + 7] - p[i + 1], bz = p[i + 8] - p[i + 2];
+      if ((ay * bz - az * by) * (n[i] + n[i + 3]) + (az * bx - ax * bz) * (n[i + 1] + n[i + 4]) + (ax * by - ay * bx) * (n[i + 2] + n[i + 5]) >= 0) continue;
+      for (const [k, size] of SHAPE) for (let j = 0; j < size; j++) { const a = this[k], u = (i / 3 + 1) * size + j, v = u + size, w = a[u]; a[u] = a[v]; a[v] = w; }
+    }
+  }
+}
+/** Places and normals as the graphics card takes them, on their way into `tighten`. */
+const exact = [new Float32Array(3 * 1024), new Float32Array(3 * 1024)];
+/** Heaps to be filled again, so that a tile that comes leaves next to nothing to be collected. */
+const spare = new Spares(6, 2 * 1048576, heap => SHAPE.reduce((sum, [k]) => sum + heap[k].byteLength, 0));
+/** Faces gathered by tile. */
 class Mould {
   /** `only`: the one tile that is wanted; faces of others are let go. */
-  constructor(only = null) { this.tiles = new Map(); this.only = only; }
+  constructor(only = null) { this.only = only; if (only) [this.i, this.j] = only.split(',').map(Number); this.tiles = new Map(); this.heaps = []; this.now = null; this.pieces = new Pieces(); this.corners = new Corners(); }
   open(x, z, fading = false) {
-    const place = placeOf(x, z);
-    this.now = this.only && place !== this.only ? null : `${place},${fading ? 'f' : ''}`; this.of = -1;
+    const i = Math.floor(x / TILE), j = Math.floor(z / TILE), t = this.now;
+    if (this.only && (i !== this.i || j !== this.j)) { this.now = null; return; }
+    if (t && t.i === i && t.j === j && t.fading === fading) return;
+    const key = (i * 65536 + j) * 2 + (fading ? 1 : 0);
+    this.now = this.tiles.get(key); if (!this.now) this.tiles.set(key, this.now = { i, j, fading, families: [] });
   }
   /** Where faces of this kind go: every family has a mesh of its own. */
   heap(kind) {
-    const family = FAMILY[kind];
-    if (family !== this.of) { const key = this.now + family; if (!this.tiles.has(key)) this.tiles.set(key, Object.fromEntries(SHAPE.map(([k]) => [k, []]))); this.of = family; this.list = this.tiles.get(key); }
-    return this.list;
+    const { now } = this, family = FAMILY[kind]; let heap = now.families[family];
+    if (!heap) { heap = now.families[family] = spare.take() || new Heap(); heap.n = 0; this.heaps.push({ heap, place: `${now.i},${now.j}`, fading: now.fading, family }); }
+    return heap;
   }
-  point(p, n, at, half, kind, tone, turn = 0, fade = 9) { if (!this.now) return; const t = this.heap(kind); t.position.push(p[0], p[1], p[2]); t.normal.push(n[0], n[1], n[2]); t.at.push(at[0], at[1]); t.extent.push(half[0], half[1]); t.sort.push(kind, tone, fade, turn); }
-  /** Every face looks where its normal points. */
-  turn() {
-    for (const t of this.tiles.values()) for (let i = 0, { position: p, normal: n } = t; i < p.length; i += 9) {
-      const ax = p[i + 3] - p[i], ay = p[i + 4] - p[i + 1], az = p[i + 5] - p[i + 2], bx = p[i + 6] - p[i], by = p[i + 7] - p[i + 1], bz = p[i + 8] - p[i + 2];
-      if ((ay * bz - az * by) * (n[i] + n[i + 3]) + (az * bx - ax * bz) * (n[i + 1] + n[i + 4]) + (ax * by - ay * bx) * (n[i + 2] + n[i + 5]) >= 0) continue;
-      for (const [k, size] of SHAPE) for (let j = 0; j < size; j++) { const a = t[k], u = (i / 3 + 1) * size + j, v = u + size; [a[u], a[v]] = [a[v], a[u]]; }
-    }
-    return this;
+  point(p, n, at, half, kind, tone, turn = 0, fade = 9) { if (!this.now) return; const t = this.heap(kind), i = t.more(1); t.position.set(p, i * 3); t.normal.set(n, i * 3); t.at.set(at, i * 2); t.extent.set(half, i * 2); t.sort[4 * i] = kind; t.sort[4 * i + 1] = tone; t.sort[4 * i + 2] = fade; t.sort[4 * i + 3] = turn; }
+}
+
+/** The corners of the pieces of a tile, each worked out once though several pieces share it: x, z, h, then its height y and its normal. */
+class Corners {
+  constructor() { this.slots = new Int32Array(1024).fill(-1); this.list = new Float64Array(7 * 512); this.n = 0; this.bits = new Float64Array(3); this.words = new Uint32Array(this.bits.buffer); }
+  clear() { if (this.n) this.slots.fill(-1); this.n = 0; }
+  slot(x, z, h) {
+    const { bits, words, slots, list } = this; bits[0] = x + 0; bits[1] = z + 0; bits[2] = h;   // + 0: there are two zeros
+    let k = 17; for (let i = 0; i < 6; i++) k = Math.imul(k ^ words[i], 0x9e3779b1) ^ (k >>> 15);
+    for (k = (k ^ (k >>> 13)) & (slots.length - 1); ; k = (k + 1) & (slots.length - 1)) { const q = slots[k] * 7; if (q < 0 || (list[q] === x && list[q + 1] === z && list[q + 2] === h)) return k; }
+  }
+  /** Where the corner stands in `list`; if it is new, `make` fills in the rest. */
+  find(x, z, h, make) {
+    const k = this.slot(x, z, h); if (this.slots[k] >= 0) return this.slots[k] * 7;
+    const at = this.n * 7; this.slots[k] = this.n++; this.list = wider(this.list, at + 7);
+    const { list } = this; list[at] = x; list[at + 1] = z; list[at + 2] = h; make(list, at);
+    if (this.n * 2 > this.slots.length) { this.slots = new Int32Array(this.slots.length * 2).fill(-1); for (let i = 0; i < this.n; i++) this.slots[this.slot(list[7 * i], list[7 * i + 1], list[7 * i + 2])] = i; }
+    return at;
   }
 }
 
-/** Distance along the nearest kerb and away from it, for the stones that follow it round the corners. */
+/** Distance along the nearest kerb and away from it, for the stones that follow it round the corners; written into `beside`. */
+const beside = new Float64Array(2);
 function along(kerbs) {
   const runs = kerbs.filter((k) => k.k !== 'coping').map(({ p }) => { let s = 0; return p.slice(1).map((q, i) => { const a = p[i], l = Math.hypot(q[0] - a[0], q[1] - a[1]), r = [a, q, s, l]; s += l; return r; }); });
   const CELL = 6, cells = new Map(); let n = 0;
@@ -158,64 +228,115 @@ function along(kerbs) {
   return (x, z, cx, cz) => {
     // The middle of the piece picks the kerb, so that its corners agree.
     const best = nearest(cx, cz);
-    let at = [0, 0], near = 1e9;
-    for (const [a, b, s, l] of best) {
+    let near = 1e9; beside[0] = beside[1] = 0;
+    for (let i = 0; i < best.length; i++) {
+      const q = best[i], a = q[0], b = q[1], s = q[2], l = q[3];
       const ux = (b[0] - a[0]) / l, uz = (b[1] - a[1]) / l, t = Math.min(l, Math.max(0, (x - a[0]) * ux + (z - a[1]) * uz)), ox = x - a[0] - ux * t, oz = z - a[1] - uz * t, d = Math.hypot(ox, oz);
-      if (d < near) { near = d; at = [s + t, d * Math.sign(ux * oz - uz * ox)]; }
+      if (d < near) { near = d; beside[0] = s + t; beside[1] = d * Math.sign(ux * oz - uz * ox); }
     }
-    return at;
   };
 }
 
+// Lists for the steps of cutting up one piece; nothing stops half way through them.
+let some = new Pieces(), others = new Pieces(); const once = new Pieces(), twice = new Pieces();
+const swap = () => { [some, others] = [others, some]; others.clear(); };
+/** For the corners of the piece that is being laid: where each stands among the corners, its place on the pattern, and how far the old ground has gone. */
+let known = new Int32Array(64), U = new Float64Array(64), V = new Float64Array(64), fades = new Float64Array(64);
 /** Lays the pieces of `list`; stops after each, so that a tile can be made over many frames. */
 function* layAreas(mould, { data, ground, level, follow }, list, far) {
-  const near = data.dips.map(([x, z, , , half, deep]) => [x, z, half + deep + 1]);
-  // Of one tile only what reaches into it is cut up.
-  const [tx, tz] = mould.only ? mould.only.split(',').map((v) => v * TILE) : [], mine = (polys) => (mould.only ? polys.filter((q) => q.some((v) => v[0] >= tx) && q.some((v) => v[0] <= tx + TILE) && q.some((v) => v[1] >= tz) && q.some((v) => v[1] <= tz + TILE)) : polys);
-  // Corners belong to several pieces.
-  const known = new Map(), once = (x, z, h, make) => {
-    let row = known.get(x); if (!row) known.set(x, row = new Map());
-    let list = row.get(z); if (!list) row.set(z, list = []);
-    for (let i = 0; i < list.length; i += 2) if (list[i] === h) return list[i + 1];
-    const v = make(x, z, h); list.push(h, v); return v;
+  const near = data.dips.map(([x, z, , , half, deep]) => [x, z, half + deep + 1]), { only, pieces, corners } = mould, tx = mould.i * TILE, tz = mould.j * TILE;
+  corners.clear();
+  let h = 0;
+  const make = (list, at) => {
+    const x = list[at], z = list[at + 1], e = 0.12, w = 2.5;
+    const nx = -((ground.at(x + w, z) - ground.at(x - w, z)) / w / 2 + (level.area(x + e, z, h) - level.area(x - e, z, h)) / e / 2), nz = -((ground.at(x, z + w) - ground.at(x, z - w)) / w / 2 + (level.area(x, z + e, h) - level.area(x, z - e, h)) / e / 2), l = Math.hypot(nx, 1, nz);
+    list[at + 3] = ground.at(x, z) + level.area(x, z, h); list[at + 4] = nx / l; list[at + 5] = 1 / l; list[at + 6] = nz / l;
   };
-  const up = (x, z, h) => {
-    const e = 0.12, w = 2.5, g = (dx, dz) => (ground.at(x + dx * w, z + dz * w) - ground.at(x - dx * w, z - dz * w)) / w / 2 + (level.area(x + dx * e, z + dz * e, h) - level.area(x - dx * e, z - dz * e, h)) / e / 2;
-    const nx = -g(1, 0), nz = -g(0, 1), l = Math.hypot(nx, 1, nz);
-    return [nx / l, 1 / l, nz / l];
+  const st = ground.step, reach = FADE + (data.blend ?? 0);
+  // Cells of so many metres, for piece i of `some`; with `aslant` cut across too, as the terrain is.
+  const cells = (i, size, aslant, out) => { slice(some, i, i + 1, once.clear(), 1, 0, size, 0); if (!aslant) return slice(once, 0, once.n, out, 0, 1, size, 0); slice(once, 0, once.n, twice.clear(), 0, 1, size, 0); return slice(twice, 0, twice.n, out, 1, 1, size, 0); };
+  const middle = (i, k) => { const { xz, to } = some; let n = 0; for (let q = to[i] + k; q < to[i + 1]; q += 2) n += xz[q]; return n / ((to[i + 1] - to[i]) / 2); };
+  const finer = (i) => ground.holes[Math.floor((middle(i, 1) - ground.z0) / st) * (ground.nx - 1) + Math.floor((middle(i, 0) - ground.x0) / st)];
+  // The floor too, where a wall makes a step in that ground: a large piece would climb out of the paving there
+  const uneven = (i) => {
+    const { xz, to } = some, a = to[i], e = to[i + 1]; let sum = 0;
+    for (let q = a; q < e; q += 2) sum += ground.at(xz[q], xz[q + 1]);
+    if (Math.abs(ground.at(middle(i, 0), middle(i, 1)) - sum / ((e - a) / 2)) > 0.12) return true;
+    for (let q = a; q < e; q += 2) {
+      const r = q + 2 < e ? q + 2 : a, x = xz[q], z = xz[q + 1], g = ground.at(x, z), d = ground.at(xz[r], xz[r + 1]) - g;
+      for (let f = 0.25; f < 1; f += 0.25) if (Math.abs(ground.at(x + (xz[r] - x) * f, z + (xz[r + 1] - z) * f) - g - d * f) > 0.12) return true;
+    }
+    return false;
+  };
+  const bends = (i, dips) => {
+    const { xz, to } = some, a = to[i], e = to[i + 1];
+    if (dips) {
+      let x0 = Infinity, x1 = -Infinity, z0 = Infinity, z1 = -Infinity;
+      for (let q = a; q < e; q += 2) { x0 = Math.min(x0, xz[q]); x1 = Math.max(x1, xz[q]); z0 = Math.min(z0, xz[q + 1]); z1 = Math.max(z1, xz[q + 1]); }
+      for (let k = 0; k < near.length; k++) { const n = near[k], x = n[0], z = n[1], r = n[2]; if (x0 < x + r && x1 > x - r && z0 < z + r && z1 > z - r) return true; }
+    }
+    if (data.ends.length) for (let q = a; q < e; q += 2) if (level.way(xz[q], xz[q + 1]) < reach) return true;
+    return false;
+  };
+  const hollow = (i) => { const { xz, to, n } = cells(i, 1.1, false, twice.clear()); for (let q = 0; q < to[n]; q += 2) if (level.hollow(xz[q], xz[q + 1], h) > 0) return true; return false; };
+  // Of one tile only what reaches into it is cut up.
+  const mine = () => { if (only) some.reach(tx, tz); };
+  const cutUp = (piece) => {
+    const { p, under = 0 } = piece;
+    some.clear(); others.clear();
+    for (const q of piece.parts ??= split(p, data.cuts || [])) some.add(q);
+    mine();
+    // Along the creases of the terrain: every piece then lies flat on it, and neighbours share their edges.
+    slice(some, 0, some.n, others, 1, 0, st, ground.x0); swap(); mine();
+    slice(some, 0, some.n, others, 0, 1, st, ground.z0); swap(); mine();
+    slice(some, 0, some.n, others, 1, 1, st, ground.x0 + ground.z0); swap(); mine();
+    // Where a landmark has brought finer ground of its own, cells of half a metre; `grain` times that where it is smooth.
+    const cell = (far ? 1 : 0.5) * (data.grain ?? 1), fall = far ? 1 : 0.5 * Math.min(2, data.grain ?? 1);
+    if (ground.holes && (under || data.fine !== 0)) { for (let i = 0; i < some.n; i++) if (finer(i) && (!under || uneven(i))) cells(i, under ? fall : cell, true, others); else others.copy(some, i); swap(); }
+    const dips = !far && !under && h > 0.05 && h < 0.2;
+    pieces.clear();
+    for (let i = 0; i < some.n; i++) {
+      if (bends(i, dips)) cells(i, far || under ? 1.2 : 0.6, false, pieces);
+      else if (!far && !under && data.fine && hollow(i)) cells(i, data.fine, false, pieces);
+      else pieces.copy(some, i);
+    }
   };
   for (const piece of list) {
-    const { k, h, o, a, p, under = 0, laid = 0 } = piece;
-    const kind = K[k], c = Math.cos(a), s = Math.sin(a), own = (x, z) => [(x - o[0]) * c + (z - o[1]) * s, (z - o[1]) * c - (x - o[0]) * s];
-    const local = p[0].map(([x, z]) => own(x, z)), half = [0, 1].map((i) => Math.max(...local.map((q) => Math.abs(q[i]))));
-    let polys = mine(piece.parts ??= split(p, data.cuts || []));
-    // Along the creases of the terrain: every piece then lies flat on it, and neighbours share their edges.
-    const st = ground.step;
-    polys = mine(slice(mine(slice(mine(slice(polys, 1, 0, st, ground.x0)), 0, 1, st, ground.z0)), 1, 1, st, ground.x0 + ground.z0));
-    const bends = (q) => (!far && !under && h > 0.05 && h < 0.2 && near.some(([x, z, r]) => Math.min(...q.map((v) => v[0])) < x + r && Math.max(...q.map((v) => v[0])) > x - r && Math.min(...q.map((v) => v[1])) < z + r && Math.max(...q.map((v) => v[1])) > z - r))
-      || (data.ends.length && q.some((v) => level.way(v[0], v[1]) < FADE + (data.blend ?? 0)));
-    const cutUp = (q, size) => slice(slice([q], 1, 0, size, 0), 0, 1, size, 0);
-    // Where a landmark has brought finer ground of its own, cells of half a metre; `grain` times that where it is smooth.
-    const cell = (far ? 1 : 0.5) * (data.grain ?? 1);
-    const finer = (q) => { const x = q.reduce((n, v) => n + v[0], 0) / q.length, z = q.reduce((n, v) => n + v[1], 0) / q.length; return ground.holes?.[Math.floor((z - ground.z0) / st) * (ground.nx - 1) + Math.floor((x - ground.x0) / st)]; };
-    if (ground.holes && data.fine !== 0 && !under) polys = polys.flatMap((q) => (finer(q) ? slice(slice(slice([q], 1, 0, cell, 0), 0, 1, cell, 0), 1, 1, cell, 0) : [q]));
-    // The floor too, where a wall makes a step in that ground: a large piece would climb out of the paving there
-    const uneven = (q) => { const g = q.map((v) => ground.at(...v)), n = q.length, c = [0, 1].map((i) => q.reduce((s, v) => s + v[i], 0) / n); return Math.abs(ground.at(...c) - g.reduce((s, v) => s + v, 0) / n) > 0.12 || q.some((v, i) => { const w = q[(i + 1) % n]; return [0.25, 0.5, 0.75].some((f) => Math.abs(ground.at(v[0] + (w[0] - v[0]) * f, v[1] + (w[1] - v[1]) * f) - g[i] - (g[(i + 1) % n] - g[i]) * f) > 0.12); }); }, fall = far ? 1 : 0.5 * Math.min(2, data.grain ?? 1);
-    if (ground.holes && under) polys = polys.flatMap((q) => (finer(q) && uneven(q) ? slice(slice(slice([q], 1, 0, fall, 0), 0, 1, fall, 0), 1, 1, fall, 0) : [q]));
-    polys = polys.flatMap((q) => (bends(q) ? cutUp(q, far || under ? 1.2 : 0.6) : !far && !under && data.fine && cutUp(q, 1.1).some((r) => r.some((v) => level.hollow(v[0], v[1], h) > 0)) ? cutUp(q, data.fine) : [q]));
+    const { k, o, a, p, under = 0, laid = 0 } = piece, kind = K[k], c = Math.cos(a), s = Math.sin(a), along = kind === K.border || kind === K.gutter, fading = !!data.blend && !under;
+    h = piece.h;
+    let hu = -Infinity, hv = -Infinity;
+    for (const v of p[0]) { hu = Math.max(hu, Math.abs((v[0] - o[0]) * c + (v[1] - o[1]) * s)); hv = Math.max(hv, Math.abs((v[1] - o[1]) * c - (v[0] - o[0]) * s)); }
+    cutUp(piece);
     let batch = 0;
-    for (const q of polys) {
+    for (let i = 0; i < pieces.n; i++) {
       if (++batch === 64) { batch = 0; yield; }
-      const cx = q.reduce((n, v) => n + v[0], 0) / q.length, cz = q.reduce((n, v) => n + v[1], 0) / q.length;
-      if (mould.only && placeOf(cx, cz) !== mould.only) continue;
-      const v = q.map(([x, z]) => { const [y, n] = once(x, z, h, (x, z, h) => [ground.at(x, z) + level.area(x, z, h), up(x, z, h)]); return [[x, y - under, z], n, kind === K.border || kind === K.gutter ? follow(x, z, cx, cz) : own(x, z)]; });
+      const { xz } = pieces, from = pieces.to[i], n = (pieces.to[i + 1] - from) / 2;
+      let cx = 0, cz = 0; for (let j = 0; j < n; j++) { cx += xz[from + 2 * j]; cz += xz[from + 2 * j + 1]; }
+      cx /= n; cz /= n;
+      if (only && (Math.floor(cx / TILE) !== mould.i || Math.floor(cz / TILE) !== mould.j)) continue;
+      if (n > known.length) { known = wider(known, n); U = wider(U, n); V = wider(V, n); fades = wider(fades, n); }
       // Where the old ground is still there, the new one comes in spot by spot.
-      const fade = q.map(([x, z]) => (data.blend && !under ? level.way(x, z) / (data.blend - 0.6) * 1.15 - 0.1 : 9));
-      mould.open(cx, cz, fade.some((f) => f < 1.05));
-      for (let i = 1; i + 1 < v.length; i++) {
-        const [A, B, C] = [q[0], q[i], q[i + 1]], turn = (B[0] - A[0]) * (C[1] - A[1]) - (B[1] - A[1]) * (C[0] - A[0]);
+      let part = false;
+      for (let j = 0; j < n; j++) {
+        const x = xz[from + 2 * j], z = xz[from + 2 * j + 1];
+        known[j] = corners.find(x, z, h, make);
+        if (along) { follow(x, z, cx, cz); U[j] = beside[0]; V[j] = beside[1]; } else { U[j] = (x - o[0]) * c + (z - o[1]) * s; V[j] = (z - o[1]) * c - (x - o[0]) * s; }
+        fades[j] = fading ? level.way(x, z) / (data.blend - 0.6) * 1.15 - 0.1 : 9;
+        if (fades[j] < 1.05) part = true;
+      }
+      mould.open(cx, cz, part);
+      const all = corners.list, ax = xz[from], az = xz[from + 1];
+      for (let j = 1; j + 1 < n; j++) {
+        const b = from + 2 * j, turn = (xz[b] - ax) * (xz[b + 3] - az) - (xz[b + 1] - az) * (xz[b + 2] - ax);
         if (Math.abs(turn) < 1e-7) continue;
-        for (const j of turn < 0 ? [0, i, i + 1] : [0, i + 1, i]) mould.point(...v[j], half, kind, 0.5, a, fade[j] + laid);
+        const t = mould.heap(kind), first = t.more(3), { position, normal, at, extent, sort } = t;
+        for (let e = 0; e < 3; e++) {
+          const v = e === 0 ? 0 : (turn < 0) === (e === 1) ? j : j + 1, q = known[v], k = first + e;
+          position[3 * k] = all[q]; position[3 * k + 1] = all[q + 3] - under; position[3 * k + 2] = all[q + 1];
+          normal[3 * k] = all[q + 4]; normal[3 * k + 1] = all[q + 5]; normal[3 * k + 2] = all[q + 6];
+          at[2 * k] = U[v]; at[2 * k + 1] = V[v]; extent[2 * k] = hu; extent[2 * k + 1] = hv;
+          sort[4 * k] = kind; sort[4 * k + 1] = 0.5; sort[4 * k + 2] = fades[v] + laid; sort[4 * k + 3] = a;
+        }
       }
     }
     yield;
@@ -237,6 +358,8 @@ function split(p, cuts) {
 }
 const cross = (r) => r.reduce((n, p, i) => { const q = r[(i + 1) % r.length]; return n + p[0] * q[1] - p[1] * q[0]; }, 0);
 
+/** The posts of the length of kerb that is being laid, POST numbers each: s along the line, then x, z, the way inwards, the way along. And for every post and point of the cross-section its place. */
+const POST = 7; let posts = new Float64Array(POST * 64), places = new Float64Array(3 * 512), unders = new Float64Array(3 * 64);
 /** The kerbs, ready to be laid: `stone` lays one of a kerb's `stones`, `bed` the mortar under them all, `far` the plainer version; `places` are the tiles it runs through. */
 function kerbsOf({ data, ground, level }) {
   const rnd = random(41);
@@ -247,48 +370,82 @@ function kerbsOf({ data, ground, level }) {
     const start = [0]; dir.forEach((d) => start.push(start[start.length - 1] + d[2]));
     const total = start[start.length - 1];
     /** A point of the line with its inward direction, mitred at the corners. */
-    const post = (s) => {
+    const put = (s, out, k) => {
       let i = 0; while (i < dir.length - 1 && start[i + 1] < s - 1e-6) i++;
-      const [dx, dz, l] = dir[i], f = s - start[i];
+      const d = dir[i], dx = d[0], dz = d[1], l = d[2], f = s - start[i];
       let ox = -dz, oz = dx;
       const j = f < 1e-4 ? (i ? i - 1 : ring ? dir.length - 1 : -1) : l - f < 1e-4 ? (i < dir.length - 1 ? i + 1 : ring ? 0 : -1) : -1;
-      if (j >= 0) { const m = [ox - dir[j][1], oz + dir[j][0]], n = 2 / Math.max(0.6, m[0] ** 2 + m[1] ** 2); ox = m[0] * n; oz = m[1] * n; }
-      return { x: p[i][0] + dx * f, z: p[i][1] + dz * f, ox, oz, dx, dz };
+      if (j >= 0) { const mx = ox - dir[j][1], mz = oz + dir[j][0], n = 2 / Math.max(0.6, mx ** 2 + mz ** 2); ox = mx * n; oz = mz * n; }
+      out[k] = s; out[k + 1] = p[i][0] + dx * f; out[k + 2] = p[i][1] + dz * f; out[k + 3] = ox; out[k + 4] = oz; out[k + 5] = dx; out[k + 6] = dz;
     };
+    const one = new Float64Array(POST), post = (s) => { put(s, one, 0); return { x: one[1], z: one[2], ox: one[3], oz: one[4] }; };
     const turn = section.map((_, i) => {
       const a = section[Math.max(0, i - 1)], b = section[Math.min(section.length - 1, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]);
       return [-(b[1] - a[1]) / l, (b[0] - a[0]) / l];
     });
-    const spot = (at, o, y) => { const x = at.x + at.ox * o, z = at.z + at.oz * o; return [x, ground.at(x, z) + level.kerb(at.x, at.z, y, foot, k === 'coping' && !flat), z]; };
     // Where the terrain turns within a metre the walk behind bends there; the stones have to follow it, or a gap opens between the two.
     const back = (s) => { const q = post(s); return ground.at(q.x + q.ox * w, q.z + q.oz * w); };
     const bent = Array.from({ length: Math.ceil(total) }, (_, i) => { const u = Math.min(total, i + 1), a = back(i), b = back(u); return [0.25, 0.5, 0.75].some((f) => Math.abs(back(i + (u - i) * f) - a - (b - a) * f) > 0.008); });
-    const body = (mould, from, to, shape, tone, caps, far, apart = far) => {
-      const stops = [from, ...start.filter((s) => s > from + 0.01 && s < to - 0.01), to];
-      if (far) { for (let i = 1; i * 0.5 < to; i++) { const s = i * 0.5; if ((i % 4 === 0 || bent[Math.floor(s)]) && stops.every((v) => Math.abs(v - s) > (bent[Math.floor(s)] ? 0.02 : 0.4))) stops.push(s); } }
-      else for (let i = Math.ceil(from / 0.25); i * 0.25 < to; i++) { const s = i * 0.25, at = post(s); if ((i % 4 === 0 || bent[Math.floor(s)] || (foot < 0.2 && Math.abs(level.kerb(at.x, at.z, 0, foot) - level.kerb(at.x, at.z, 0, 0.3)) > 1e-6)) && stops.every((v) => Math.abs(v - s) > 0.02)) stops.push(s); }
-      stops.sort((a, b) => a - b);
-      const posts = stops.map((s) => [s, post(s)]), m = post((from + to) / 2);
-      mould.open(m.x, m.z);
+    const sunken = k === 'coping' && !flat;
+    /** Puts up the posts from one place to another, and tells how many. */
+    const stake = (from, to, far) => {
+      let n = 0; const add = (s) => { posts = wider(posts, (n + 1) * POST); posts[POST * n++] = s; };
+      add(from); for (let i = 0; i < start.length; i++) if (start[i] > from + 0.01 && start[i] < to - 0.01) add(start[i]); add(to);
+      // Those that follow stand further from each other than from these.
+      const corners = n, free = (s, room) => { for (let i = 0; i < corners; i++) if (!(Math.abs(posts[POST * i] - s) > room)) return false; return true; };
+      if (far) { for (let i = 1; i * 0.5 < to; i++) { const s = i * 0.5, b = bent[Math.floor(s)]; if ((i % 4 === 0 || b) && free(s, b ? 0.02 : 0.4)) add(s); } }
+      else for (let i = Math.ceil(from / 0.25); i * 0.25 < to; i++) {
+        const s = i * 0.25; let wanted = i % 4 === 0 || bent[Math.floor(s)];
+        if (!wanted && foot < 0.2) { put(s, one, 0); wanted = Math.abs(level.kerb(one[1], one[2], 0, foot) - level.kerb(one[1], one[2], 0, 0.3)) > 1e-6; }
+        if (wanted && free(s, 0.02)) add(s);
+      }
+      for (let i = 1; i < n; i++) { const s = posts[POST * i]; let j = i; for (; j && posts[POST * (j - 1)] > s; j--) posts[POST * j] = posts[POST * (j - 1)]; posts[POST * j] = s; }
+      for (let i = 0; i < n; i++) put(posts[POST * i], posts, POST * i);
+      return n;
+    };
+    /** Lays the length between the `n` posts of `line`. `apart`: every face goes to the tile it lies in, not all to that of the middle. */
+    const body = (mould, line, n, shape, tone, caps, apart) => {
+      const wide = shape.length, from = line[0], to = line[POST * (n - 1)];
+      if (!apart) { put((from + to) / 2, one, 0); mould.open(one[1], one[2]); if (!mould.now) return; }
+      places = wider(places, n * wide * 3); unders = wider(unders, n * 3);
+      for (let i = 0; i < n; i++) {
+        const q = POST * i; unders[3 * i] = NaN;
+        for (let r = 0; r < wide; r++) { const o = shape[r][0], k = 3 * (i * wide + r); places[k] = line[q + 1] + line[q + 3] * o; places[k + 1] = NaN; places[k + 2] = line[q + 2] + line[q + 4] * o; }
+      }
+      // The ground is asked only where a face is wanted.
+      const stand = (i, r) => {
+        const k = 3 * (i * wide + r), u = 3 * i;
+        if (places[k + 1] !== places[k + 1]) { if (unders[u] !== unders[u]) level.under(line[POST * i + 1], line[POST * i + 2], foot, sunken, unders, u); places[k + 1] = ground.at(places[k], places[k + 2]) + (unders[u] + (shape[r][1] - foot) + 0.002 - unders[u + 1] - unders[u + 2]); }
+        return k;
+      };
+      const point = (t, v, i, r, nx, ny, nz, across) => {
+        const k = stand(i, r), { position, normal, at, extent, sort } = t;
+        position[3 * v] = places[k]; position[3 * v + 1] = places[k + 1]; position[3 * v + 2] = places[k + 2]; normal[3 * v] = nx; normal[3 * v + 1] = ny; normal[3 * v + 2] = nz;
+        at[2 * v] = line[POST * i]; at[2 * v + 1] = across; extent[2 * v] = from; extent[2 * v + 1] = to; sort[4 * v] = kind; sort[4 * v + 1] = tone; sort[4 * v + 2] = 9; sort[4 * v + 3] = 0;
+      };
+      const side = (t, v, i, r, across) => { const q = turn[r], k = POST * i; point(t, v, i, r, line[k + 3] * q[0], q[1], line[k + 4] * q[0], across); };
       let run = 0;
-      for (let r = 0; r + 1 < shape.length; r++) {
+      for (let r = 0; r + 1 < wide; r++) {
         const next = run + Math.hypot(shape[r + 1][0] - shape[r][0], shape[r + 1][1] - shape[r][1]);
-        for (let i = 0; i + 1 < posts.length; i++) {
-          const v = (n, q, d) => { const [s, at] = posts[n]; return [spot(at, ...shape[q]), [at.ox * turn[q][0], turn[q][1], at.oz * turn[q][0]], [s, d]]; };
-          const a = v(i, r, run), b = v(i + 1, r, run), c = v(i + 1, r + 1, next), d = v(i, r + 1, next);
-          if (apart) mould.open(a[0][0], a[0][2]);
-          for (const q of [a, b, c, a, c, d]) mould.point(...q, [from, to], kind, tone);
+        for (let i = 0; i + 1 < n; i++) {
+          if (apart) { const k = 3 * (i * wide + r); mould.open(places[k], places[k + 2]); if (!mould.now) continue; }
+          const t = mould.heap(kind), v = t.more(6);
+          side(t, v, i, r, run); side(t, v + 1, i + 1, r, run); side(t, v + 2, i + 1, r + 1, next); side(t, v + 3, i, r, run); side(t, v + 4, i + 1, r + 1, next); side(t, v + 5, i, r + 1, next);
         }
         run = next;
       }
-      if (caps) for (const [end, side] of [[posts[0], -1], [posts[posts.length - 1], 1]]) for (let r = 1; r + 1 < shape.length; r++) {
-        const fan = [0, r, r + 1];
-        if (apart) mould.open(end[1].x, end[1].z);
-        for (const q of side > 0 ? fan : fan.reverse()) mould.point(spot(end[1], ...shape[q]), [end[1].dx * side, 0, end[1].dz * side], [end[0], shape[q][1]], [from, to], kind, tone);
+      if (caps) for (let end = 0; end < 2; end++) {
+        const i = end ? n - 1 : 0, way = end ? 1 : -1, k = POST * i, nx = line[k + 5] * way, nz = line[k + 6] * way;
+        if (apart) { mould.open(line[k + 1], line[k + 2]); if (!mould.now) continue; }
+        for (let r = 1; r + 1 < wide; r++) {
+          const t = mould.heap(kind), v = t.more(3), a = end ? 0 : r + 1, b = end ? r + 1 : 0;
+          point(t, v, i, a, nx, 0, nz, shape[a][1]); point(t, v + 1, i, r, nx, 0, nz, shape[r][1]); point(t, v + 2, i, b, nx, 0, nz, shape[b][1]);
+        }
       }
     };
     const n = Math.max(1, Math.round(total / long)), cuts = Array.from({ length: n + 1 }, (_, i) => (i && i < n ? (i + (rnd() - 0.5) * vary) : i) * total / n);
     const stones = Array.from({ length: n }, (_, i) => { const from = cuts[i] + 0.004, to = cuts[i + 1] - 0.004, m = post((from + to) / 2); return { from, to, tone: rnd(), place: placeOf(m.x, m.z) }; });
+    let line = null;   // of the whole kerb: every tile it runs through asks for its bed
     // The top of it for the wheels, one for each stretch between two corners: how high it stands at x, z over the old terrain, or -9.
     const tops = dir.map(([dx, dz, l], i) => (x, z) => {
       const s = (x - p[i][0]) * dx + (z - p[i][1]) * dz, o = (z - p[i][1]) * dx - (x - p[i][0]) * dz;
@@ -303,9 +460,9 @@ function kerbsOf({ data, ground, level }) {
     const lean = (s, i) => { const q = post(s); return q.ox * dir[i][0] + q.oz * dir[i][1]; }, ends = dir.map((_, i) => [lean(start[i], i), lean(start[i + 1] - 1e-5, i)]);
     return {
       p, w, stones, tops, places: new Set(Array.from({ length: Math.ceil(total) + 1 }, (_, i) => { const q = post(Math.min(total, i)); return placeOf(q.x, q.z); })),
-      stone: (mould, { from, to, tone }) => body(mould, from, to, section, tone, true, false),
-      bed: (mould) => body(mould, 0, total, low, -1, !ring, false, true),
-      far: (mould) => body(mould, 0, total, k === 'bench' ? section : [section[0], section[section.length > 5 ? 3 : 2], section[section.length - 1]], 0.5, false, true),
+      stone: (mould, { from, to, tone }) => { const n = stake(from, to, false); body(mould, posts, n, section, tone, true, false); },
+      bed: (mould) => { if (!line) { const n = stake(0, total, false); line = posts.slice(0, n * POST); } body(mould, line, line.length / POST, low, -1, !ring, true); },
+      far: (mould) => { const n = stake(0, total, true); body(mould, posts, n, k === 'bench' ? section : [section[0], section[section.length > 5 ? 3 : 2], section[section.length - 1]], 0.5, false, true); },
     };
   });
 }
@@ -666,6 +823,18 @@ function standing({ data, level, kerbs, pieces }) {
   };
   /** Is x, z within the rings? Only the edges of its own row of 4 m are looked at. */
   const filled = (rings) => {
+    // Most markings have only four sides. Reuse their outline instead of indexing every edge by row.
+    if (rings.length === 1 && rings[0].length <= 8) {
+      const ring = rings[0];
+      return (x, z) => {
+        let odd = false;
+        for (let i = 0; i < ring.length; i++) {
+          const a = ring[i], b = ring[(i + 1) % ring.length];
+          if (a[1] > z !== b[1] > z && x < (b[0] - a[0]) * (z - a[1]) / (b[1] - a[1]) + a[0]) odd = !odd;
+        }
+        return odd;
+      };
+    }
     const rows = new Map();
     for (const r of rings) r.forEach((a, i) => { const b = r[(i + 1) % r.length]; for (let v = Math.floor(Math.min(a[1], b[1]) / WIDE); v <= Math.floor(Math.max(a[1], b[1]) / WIDE); v++) { if (!rows.has(v)) rows.set(v, []); rows.get(v).push([a, b]); } });
     return (x, z) => { let odd = false; const row = rows.get(Math.floor(z / WIDE)) || none; for (let i = 0; i < row.length; i++) { const a = row[i][0], b = row[i][1], ax = a[0], az = a[1], bx = b[0], bz = b[1]; if (az > z !== bz > z && x < (bx - ax) * (z - az) / (bz - az) + ax) odd = !odd; } return odd; };
@@ -766,18 +935,23 @@ export async function makePaving(list, ground, cuts = []) {
   const group = new THREE.Group(), materials = await pavingMaterials(), tiles = new Map(), top = ground.top.bind(ground);
   const tileAt = (place) => { if (!tiles.has(place)) { const [i, j] = place.split(','); tiles.set(place, { place, x: (+i + 0.5) * TILE, z: (+j + 0.5) * TILE, near: null, far: [], parts: new Map() }); } return tiles.get(place); };
   function* raise(mould) {
-    for (const [key, t] of mould.turn().tiles) {
-    const g = new THREE.BufferGeometry(), fades = key.includes('f'), [solid, fading, rim, fadingRim] = materials[+key.at(-1)];
-    for (const [k, size] of SHAPE) g.setAttribute(k, new THREE.Float32BufferAttribute(t[k], size));
-    tighten(g);
-    const m = new THREE.Mesh(g, fades ? fading : solid);
-    m.receiveShadow = true; m.visible = false; m.matrixAutoUpdate = false; m.userData.looks = fades ? [fading, fadingRim] : [solid, rim];
-    yield [key.slice(0, key.lastIndexOf(',')), m];
+    for (const { heap, place, fading: fades, family } of mould.heaps) {
+      const g = new THREE.BufferGeometry(), [solid, fading, rim, fadingRim] = materials[family], { n } = heap;
+      heap.turn();
+      exact[0] = wider(exact[0], n * 3); exact[1] = wider(exact[1], n * 3);
+      SHAPE.forEach(([k, size], i) => { let list = heap[k].subarray(0, n * size); if (size === 3) { exact[i].set(list); list = exact[i].subarray(0, n * size); } g.setAttribute(k, new THREE.BufferAttribute(list, size)); });
+      // `tighten` makes lists of its own; these are filled again.
+      if (!tighten(g)) for (const [k] of SHAPE) g.attributes[k].array = g.attributes[k].array.slice();
+      if (heap.room <= 16384) spare.give(heap);
+      const m = new THREE.Mesh(g, fades ? fading : solid);
+      m.receiveShadow = true; m.visible = false; m.matrixAutoUpdate = false; m.userData.looks = fades ? [fading, fadingRim] : [solid, rim];
+      yield [place, m];
     }
   }
   // Landmarks may change `ground.at` later; the stones go on lying on the ground as it is now.
   const still = { at: ground.at.bind(ground), step: ground.step, x0: ground.x0, z0: ground.z0, nx: ground.nx, holes: ground.holes };
-  const waiting = new Set();
+  const waiting = new Set(), from = new THREE.Vector3();
+  let all = true;   // a part has come that nobody has looked at yet
   const stretches = list.map((data) => {
     const level = levels(data, still, (x, z) => top(x, z) - ground.at(x, z)), book = { data, ground: still, level, follow: along(data.kerbs) };
     book.kerbs = kerbsOf(book);
@@ -805,7 +979,7 @@ export async function makePaving(list, ground, cuts = []) {
     for (const [place, m] of raise(far)) {
       group.add(m);
       const t = tileAt(place); t.y ??= still.at(t.x, t.z);
-      t.far.push(m); group.userData.changed?.(m, null); shed(m);
+      t.far.push(m); all = true; group.userData.changed?.(m, null); shed(m);
       yield;
     }
     waiting.delete(book);
@@ -859,10 +1033,12 @@ export async function makePaving(list, ground, cuts = []) {
     return [bed ? [f[0], ...s.world(u, v < -12 ? bed[3] + 0.3 : bed[2] - 0.3), ...f.slice(3)] : f];
   }), ...list.flatMap((d) => d.things || [])];
   for (const t of tiles.values()) t.y = ground.at(t.x, t.z);
-  let work = null;
+  let work = null, some = [];
   const show = (camera) => {
     let next = null;
-    for (const t of tiles.values()) {
+    const whole = all || !(camera.position.distanceTo(from) < STRIDE);
+    if (whole) { all = false; from.copy(camera.position); some = []; }
+    for (const t of whole ? tiles.values() : some) {
       const dx = Math.abs(t.x - camera.position.x), dz = Math.abs(t.z - camera.position.z), dy = camera.position.y - t.y, wide = Math.max(dx, dz) - TILE / 2, low = dy < 60;
       if (t.near && wide > SEEN + LEAVE) { for (const m of t.near) { group.remove(m); group.userData.changed?.(null, m); m.geometry.dispose(); } t.near = null; }
       if (!t.near && t.parts.size && low && wide < SEEN + AHEAD && (!next || wide < next.wide)) next = { t, wide };
@@ -872,6 +1048,8 @@ export async function makePaving(list, ground, cuts = []) {
       const off2 = Math.max(0,dx-TILE/2)**2 + dy*dy + Math.max(0,dz-TILE/2)**2;
       const end2 = (dx+TILE/2)**2 + dy*dy + (dz+TILE/2)**2;
       for (const m of t.far) { m.visible = !close && off2 < (REACH+RIM)**2; m.material = m.userData.looks[end2 > REACH*REACH ? 1 : 0]; }
+      // No distance here grows by more than the way that the camera goes.
+      if (whole && (t.near || wide < SEEN + AHEAD + STRIDE + 0.1 || Math.abs(Math.sqrt(off2) - REACH - RIM) < STRIDE + 0.1 || Math.abs(Math.sqrt(end2) - REACH) < STRIDE + 0.1)) some.push(t);
     }
     return next;
   };

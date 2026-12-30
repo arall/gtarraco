@@ -152,6 +152,13 @@ def reviewed_reservations(zones, city):
                     note='Motorcycle outlines visible beside the pavement. Endpoints estimated.')
         if outline(item,strip(93,a,b,2.1,1.9),'row'):
             zones.append(item)
+    # MOTOS is painted before two zebras on Lleó: at s=-309 in mar_ground.py
+    # and, only on the aerial strip, on the block next to Carros.
+    for start,end,source in [(45,51,'ortho'),(268,274,'survey')]:
+        item = dict(kind='motorcycle',source=source,name='Carrer Lleó',
+                    note='MOTOS painted on the road. Limits estimated up to the zebra.')
+        if outline(item,strip(51,start,end,-1.5,1.65),'row'):
+            zones.append(item)
     # Both entries lack coordinates in the municipal export. Project the
     # Geoportal address points onto the odd side and respect the kerb insets.
     for number,start,length in [(9,50,14),(25,201,21)]:

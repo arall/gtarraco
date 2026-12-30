@@ -51,6 +51,22 @@ for group,count in [(0,6),(25,8),(30,10)]:
     # The far side of the southern frontage road at Roma is outside the survey.
     assert sum(mask.covers(p) for p in group_posts)==count,group
     assert all(not road.covers(p) for p in group_posts),group
+# Posts that stood on asphalt before the islands and corners were read, and
+# two on pavement across a survey seam.
+for p in [(-842.99,19.65),(-798.7,-285.47),(-587.96,-175.63),(-582.85,-169.61),
+          (-731.31,-238.37),(-675.68,-9.94),(-643.3,-19.99),(-591.64,130.96),
+          (-602.59,132.2),(-338.35,352.95)]:
+    near = [t for t in posts if math.dist(t['p'],p)<.05]
+    assert near and all(mask.covers(Point(t['p'])) and not road.covers(Point(t['p'])) for t in near),p
+assert not any(mask.covers(Point(t['p'])) and road.covers(Point(t['p'])) for t in posts)
+assert sum(t.get('survey')=='pin' for t in crossings)==4
+# Approaches read on the aerial strips: whole bars between two kerbs.
+for p in [(-946.22,302.43),(-554.64,355.05),(-392.27,-357.09),(-707.55,-622.8),
+          (-895.61,240.9),(-1013.95,546.56),(-27.55,-282.08)]:
+    t = next(t for t in crossings if t['source']=='street' and tuple(t.get('sourcePoint',t['p']))==p)
+    area = Polygon(t['ring'])
+    assert t.get('aerial') and len(t['ring'])==5 and area.difference(road).area<.05,p
+    assert area.area/area.minimum_rotated_rectangle.area>.98,p
 for i,j in zip(*index.query(index.geometries,predicate='intersects')):
     if i<j:
         assert index.geometries[i].intersection(index.geometries[j]).area<.2,(crossings[i]['id'],crossings[j]['id'])
@@ -107,4 +123,5 @@ print('Widths still unadjusted within survey:',sum(r[2]=='check width' for r in 
       'aerial estimates including split crossings:',sum(r[5]=='aerial' for r in rows))
 print(f'{len(crossings)} crossing outlines: max overlap with surveyed pavement {max(overhang):.3f} m²')
 print('PASS: 20 surveyed crossings around Lleó, 4 at Catalunya × Reina Maria Cristina, 24 surveyed posts clear at three junctions')
+print('PASS: no post on asphalt, 4 crossings on Pin i Soler, 7 aerial approaches whole')
 print('PASS: Rovira × Figueres: 4 kerb-to-kerb crossings, 8 posts on pavement, no car bays in junction')

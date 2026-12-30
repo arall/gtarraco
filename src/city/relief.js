@@ -4,6 +4,7 @@ import { isOldTown } from './buildings.js';
 import { StreetFronts } from '../fronts/street.js';
 import { meshes } from '../fronts/fade.js';
 import { ALL } from '../engine/sight.js';
+import { Spares } from '../engine/spares.js';
 import { S, glassMaterial, houseMaterial, photoMaterial, railMaterial, railRow, lettering } from './surfaces.js';
 
 const SHEET = 4096, DEEP = 0.24, OUT = 0.62, TILE = 60, NEAR = 110, DROP = 150, MIRROR = 70, SLICE = 3;
@@ -36,7 +37,18 @@ const wallName = (b, k, ring, edge) => b.id[0] === 'c' ? `${b.id}_${edge}` : `${
 const isEave = (s, t) => t.type === 'cornice' && /^eaves/.test(t.style || '') && s.top - t.h1 < 0.8;
 /** The height to give Roofs.add so that its tiles go on from those of described eaves (see eavesWood and eavesTile). */
 export const restOn = (t, foot) => foot + t.h1 - (t.style === 'eaves_wood' ? Math.min(0.13, (t.h1 - t.h0) * 0.35) : Math.min(0.16, (t.h1 - t.h0) * 0.4)) - 0.06;
-const empty = (shape) => Object.fromEntries(Object.keys(shape).map((k) => [k, []]));
+/** Numbers for the graphics card, one after another. */
+class Row {
+  constructor() { this.list = new Float32Array(1024); this.length = 0; }
+  room(more) { const n = this.length + more; if (n > this.list.length) { const old = this.list; this.list = new Float32Array(Math.max(n, old.length * 2)); this.list.set(old); } }
+  add(v) { this.room(v.length); for (let i = 0; i < v.length; i++) this.list[this.length++] = v[i]; }
+  two(a, b) { this.room(2); this.list[this.length++] = a; this.list[this.length++] = b; }
+  one(a) { this.room(1); this.list[this.length++] = a; }
+}
+/** Rows to be filled again: a tile of fine fronts needs a hundred thousand points. */
+const spare = new Spares(18, 2 * 1048576, row => row.list.byteLength);
+const empty = (shape) => Object.fromEntries(Object.keys(shape).map((k) => { const row = spare.take() || new Row(); row.length = 0; return [k, row]; }));
+const free = (part) => { for (const row of Object.values(part)) if (row.list.length <= 1 << 18) spare.give(row); };
 
 /**
  * House fronts built by rule from what scripts/houses/relief.py read in the photographs: where the openings are, the paint,
@@ -197,9 +209,10 @@ export class Relief {
     for (const wall of tile.walls) { front(parts, wall, fine, this.letters); yield; }
     const group = new THREE.Group();
     const put = (part, shape, material, shadow) => {
-      if (!part.pos.length) return;
+      if (!part.pos.length) { free(part); return; }
       const g = new THREE.BufferGeometry();
-      for (const [k, n] of Object.entries(shape)) g.setAttribute(NAMES[k] || k, new THREE.Float32BufferAttribute(part[k], n));
+      for (const [k, n] of Object.entries(shape)) g.setAttribute(NAMES[k] || k, new THREE.BufferAttribute(part[k].list.slice(0, part[k].length), n));
+      free(part);
       const m = new THREE.Mesh(g, material);
       m.castShadow = shadow; m.receiveShadow = true;
       group.add(m);
@@ -279,38 +292,42 @@ export class Relief {
 function front(parts, { w, b, a, e, shops = [] }, fine, letters) {
   const l = Math.hypot(e[0] - a[0], e[1] - a[1]), dx = (e[0] - a[0]) / l, dz = (e[1] - a[1]) / l;
   const out = [dz, 0, -dx], along = [dx, 0, dz], up = [0, 1, 0], neg = (v) => v.map((c) => -c);
-  const dice = (...n) => { const v = Math.sin(n.reduce((s, q, i) => s + q * [12.9898, 78.233, 37.719, 4.1414][i], b * 3.17)) * 43758.5453; return v - Math.floor(v); };
+  const dice = (p, q, r) => { let s = b * 3.17 + p * 12.9898; if (q !== undefined) s += q * 78.233; if (r !== undefined) s += r * 37.719; const v = Math.sin(s) * 43758.5453; return v - Math.floor(v); };
   const high = w.top - w.low, street = w.street ?? high;
   // s along the wall, h down from the roof, o out of the wall
   const P = (s, h, o) => [a[0] + dx * s + dz * o, w.top - h, a[1] + dz * s - dx * o];
-  const push = (t, c, n, more) => { for (const i of [0, 1, 2, 0, 2, 3]) { t.pos.push(...c[i]); t.nor.push(...n); more(i); } };
-  const solid = (c, n, at, tint, layer) => push(parts.house, c, n, (i) => { parts.house.at.push(...at[i]); parts.house.tint.push(...tint); parts.house.layer.push(layer); });
+  const push = (t, c, n, more) => { for (const i of [0, 1, 2, 0, 2, 3]) { t.pos.add(c[i]); t.nor.add(n); more(i); } };
+  const solid = (c, n, at, tint, layer) => push(parts.house, c, n, (i) => { parts.house.at.add(at[i]); parts.house.tint.add(tint); parts.house.layer.one(layer); });
+  // Nearly all is made of the faces of boxes: their corners go through these lists.
+  const C = [[0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0]], A = [[0, 0], [0, 0], [0, 0], [0, 0]], behind = neg(along), down = neg(up);
+  const corner = (i, s, h, o, u, v) => { const c = C[i], q = A[i]; c[0] = a[0] + dx * s + dz * o; c[1] = w.top - h; c[2] = a[1] + dz * s - dx * o; q[0] = u; q[1] = v; };
   const Y = (h) => street - h, shift = dice(1) * 9;
   const flat = (s0, s1, h0, h1, o, tint, layer = S.plain, lean = 0) => {
-    const k = Math.hypot(h1 - h0, lean);
-    solid([P(s0, h0, o), P(s1, h0, o), P(s1, h1, o + lean), P(s0, h1, o + lean)], lean ? [dz * (h1 - h0) / k, lean / k, -dx * (h1 - h0) / k] : out,
-      [[s0 + shift, Y(h0)], [s1 + shift, Y(h0)], [s1 + shift, Y(h1)], [s0 + shift, Y(h1)]], tint, layer);
+    const k = lean && Math.hypot(h1 - h0, lean);
+    corner(0, s0, h0, o, s0 + shift, Y(h0)); corner(1, s1, h0, o, s1 + shift, Y(h0)); corner(2, s1, h1, o + lean, s1 + shift, Y(h1)); corner(3, s0, h1, o + lean, s0 + shift, Y(h1));
+    solid(C, lean ? [dz * (h1 - h0) / k, lean / k, -dx * (h1 - h0) / k] : out, A, tint, layer);
   };
   const box = (s0, s1, h0, h1, o0, o1, tint, layer = S.plain) => {
     flat(s0, s1, h0, h1, o1, tint, layer);
     if (!fine) return;
-    const lid = [[s0, o0], [s1, o0], [s1, o1], [s0, o1]], cheek = [[o0, Y(h0)], [o1, Y(h0)], [o1, Y(h1)], [o0, Y(h1)]];
-    solid(lid.map(([s, o]) => P(s, h0, o)), up, lid, tint, layer);
-    solid(lid.map(([s, o]) => P(s, h1, o)), neg(up), lid, tint.map((v) => v * 0.8), layer);
-    solid([P(s0, h0, o0), P(s0, h0, o1), P(s0, h1, o1), P(s0, h1, o0)], neg(along), cheek, tint, layer);
-    solid([P(s1, h0, o0), P(s1, h0, o1), P(s1, h1, o1), P(s1, h1, o0)], along, cheek, tint, layer);
+    const lid = (h) => { corner(0, s0, h, o0, s0, o0); corner(1, s1, h, o0, s1, o0); corner(2, s1, h, o1, s1, o1); corner(3, s0, h, o1, s0, o1); };
+    const cheek = (s) => { corner(0, s, h0, o0, o0, Y(h0)); corner(1, s, h0, o1, o1, Y(h0)); corner(2, s, h1, o1, o1, Y(h1)); corner(3, s, h1, o0, o0, Y(h1)); };
+    lid(h0); solid(C, up, A, tint, layer);
+    lid(h1); solid(C, down, A, tint.map((v) => v * 0.8), layer);
+    cheek(s0); solid(C, behind, A, tint, layer);
+    cheek(s1); solid(C, along, A, tint, layer);
   };
   const glass = (s0, s1, h0, h1, o, kind, seed, room = [s0, s1, h1, h1 - h0]) => {
     const [r0, r1, floor, tall] = room;
     const c = [[s0, h0], [s1, h0], [s1, h1], [s0, h1]], k = 0.04;
     const n = fine ? new THREE.Vector3(out[0] + along[0] * (dice(seed, s0) - 0.5) * k, (dice(seed, h0) - 0.5) * k, out[2] + along[2] * (dice(seed, s0) - 0.5) * k).normalize().toArray() : out;
     push(parts.glass, c.map(([s, h]) => P(s, h, o)), n, (i) => {
-      parts.glass.cell.push(r1 - c[i][0], floor - c[i][1], r1 - r0, tall); parts.glass.sort.push(seed, kind); parts.glass.face.push(...out);
+      parts.glass.cell.two(r1 - c[i][0], floor - c[i][1]); parts.glass.cell.two(r1 - r0, tall); parts.glass.sort.two(seed, kind); parts.glass.face.add(out);
     });
   };
   const skin = (s0, s1, h0, h1, o) => {
     const t = parts.photo[w.pic[0]], [, px, py, pw, ph] = w.pic, c = [[s0, h0], [s1, h0], [s1, h1], [s0, h1]];
-    push(t, c.map(([s, h]) => P(s, h, o)), out, (i) => t.uv.push((px + pw * c[i][0] / l) / SHEET, (py + ph * Math.min(c[i][1], high) / high) / SHEET));
+    push(t, c.map(([s, h]) => P(s, h, o)), out, (i) => t.uv.two((px + pw * c[i][0] / l) / SHEET, (py + ph * Math.min(c[i][1], high) / high) / SHEET));
   };
 
   // ------------------------------------------------ what kind of house
@@ -465,7 +482,7 @@ function front(parts, { w, b, a, e, shops = [] }, fine, letters) {
     if (named) {
       const at = letters.place(named.i), tall = Math.min((head - h0) * 0.82, wide * 0.92 / at.long), y = (h0 + head) / 2, r0 = tall * at.long / 2, tone = rgb(ink);
       push(parts.signs, [P(m - r0, y - tall / 2, back + 0.13), P(m + r0, y - tall / 2, back + 0.13), P(m + r0, y + tall / 2, back + 0.13), P(m - r0, y + tall / 2, back + 0.13)], out, (j) => {
-        parts.signs.uv.push(j === 0 || j === 3 ? at.u1 : at.u0, j < 2 ? at.v1 : at.v0); parts.signs.color.push(...tone);
+        parts.signs.uv.two(j === 0 || j === 3 ? at.u1 : at.u0, j < 2 ? at.v1 : at.v0); parts.signs.color.add(tone);
       });
     }
     if (!shop && (dim > 95 || !named) && dice(19, i) < (town ? 0.85 : 0.4)) {
@@ -493,7 +510,7 @@ function front(parts, { w, b, a, e, shops = [] }, fine, letters) {
   const iron = IRON[Math.floor(dice(25) * IRON.length)];
   function rail(s0, s1, h) {
     const o = OUT - 0.04, t = h - 1.02, R = parts.rails, tint = IRON[Math.floor(dice(25) * IRON.length)], kind = age === 1 ? 2 : age > 1 ? 1 : [0, 1, 2, 3][Math.floor(dice(24) * 4)];
-    const side = (c, n, width) => push(R, c, n, (i) => { R.uv.push([0, width / 1.6, width / 1.6, 0][i], railRow(kind, [1, 1, 0, 0][i])); R.color.push(...tint); });
+    const side = (c, n, width) => push(R, c, n, (i) => { R.uv.two([0, width / 1.6, width / 1.6, 0][i], railRow(kind, [1, 1, 0, 0][i])); R.color.add(tint); });
     side([P(s0, t, o), P(s1, t, o), P(s1, h, o), P(s0, h, o)], out, s1 - s0);
     side([P(s0, t, 0), P(s0, t, o), P(s0, h, o), P(s0, h, 0)], neg(along), o);
     side([P(s1, t, 0), P(s1, t, o), P(s1, h, o), P(s1, h, 0)], along, o);

@@ -485,6 +485,8 @@ export function makeAmphitheatre(d, ground, blocks, terrain, materials) {
   q.open('school'); school(q, solid, q.yards.school.words);
   group.add(groundMesh(d, terrain));
   for (const [name, yard] of Object.entries(q.yards)) { const g = yard.build(materials, letters); g.name = name; group.add(g); }
+  // The callbacks keep the quarry in scope. Only the packed geometry is needed now.
+  q.yards = q.t = null;
   const fences = group.getObjectByName('fences'), middle = new THREE.Vector3(d.axis[0] - 15, 20, d.axis[1] - 15);
   group.userData.update = (camera) => { fences.visible = camera.position.distanceTo(middle) < SEEN; };
   return group;

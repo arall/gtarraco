@@ -306,7 +306,8 @@ export async function makeMonuments(ground, blocks, data) {
   const shapes = unpack(data), group = new THREE.Group(), pairs = new Pairs(group);
   group.name = 'monuments';
   castellers(shapes, ground, blocks, pairs);
-  const plants = despullats(shapes, ground, blocks, pairs, group, await normals), water = { userData: { update: centenari(shapes, ground, blocks, pairs, group) } };
+  group.userData.carving = await normals;
+  const plants = despullats(shapes, ground, blocks, pairs, group, group.userData.carving), water = { userData: { update: centenari(shapes, ground, blocks, pairs, group) } };
   column(shapes, ground, blocks, pairs, group);
   carPark(ground, blocks, group);
   verdaguer(shapes, ground, blocks, pairs, group);

@@ -1,7 +1,8 @@
 import * as THREE from 'three';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
-import { FrameBudget } from './frame_budget.js';
+import { CardTimer, FrameBudget } from './frame_budget.js';
+import { drawTown } from './drawlist.js';
 
 /** Shade where things meet, from the depth of the picture, and a warm afternoon over it all. */
 const Finish = {
@@ -91,12 +92,16 @@ const Finish = {
 };
 
 export class Finisher {
-  /** `most`: pixels drawn for each of the screen's at the most; with it the picture gets smaller while the card cannot keep up. */
+  /** `most`: pixels drawn for each of the screen's at the most; with it the picture gets smaller while the card cannot keep up: frame_budget.js. */
   constructor(renderer, scene, camera, temporal = false, most = 0) {
     const target = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: temporal ? 0 : 4, depthTexture: new THREE.DepthTexture(4, 4, THREE.FloatType) });
     this.quality = 1;   // chosen by the player
     this.most = most || Infinity;
-    if (most) this.budget = new FrameBudget();
+    if (most) {
+      const timer = new CardTimer(renderer.getContext());
+      if (timer.ext) this.timer = timer;
+      this.budget = new FrameBudget(!!timer.ext);
+    }
     this.scene = scene; this.camera = camera; this.renderer = renderer; this.target = target;
     this.middle = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, depthBuffer: false });
     this.pass = new ShaderPass(Finish);
@@ -114,8 +119,14 @@ export class Finisher {
   }
 
   resize(w, h) {
-    const k = this.renderer.getPixelRatio();
     this.w = w; this.h = h;
+    this.budget?.reset(true);
+    this.fit();
+  }
+
+  /** New targets of the size that is wanted now. Part of larger ones would do without, but then telephones clear and resolve all of it. */
+  fit() {
+    const { w, h } = this, k = this.renderer.getPixelRatio();
     const ratio = Math.min(k, this.most) * (this.budget?.scale ?? 1) * this.quality;
     const x = Math.max(1,Math.floor(w * ratio)), y = Math.max(1,Math.floor(h * ratio));
     this.target.setSize(x,y);
@@ -123,24 +134,40 @@ export class Finisher {
     this.history?.setSize(x,y);
     this.pass.uniforms.size.value.set(x,y);
     this.frame = 0;
-    this.budget?.reset();
+  }
+
+  /** The card is asked about whole pictures, shadows included. */
+  ask() {
+    const { timer, budget } = this;
+    budget.held = timer.taken;
+    if (budget.held) { timer.drop(); return; }
+    timer.answers(budget.changes, (gpu, sent) => budget.heard(gpu, sent));
+    if (budget.timed) timer.begin(budget.changes);
   }
 
   /** `fresh`: nothing kept from earlier pictures may be used, for something in the scene was changed by hand. */
   render(fresh = true) {
+    const back = this.renderer.getRenderTarget();
+    try { this.picture(fresh); } catch (error) {
+      this.frame = 0; this.renderer.setRenderTarget(back); throw error;
+    } finally { this.timer?.end(); }
+  }
+
+  picture(fresh) {
     const { renderer, target, camera, pass } = this;
+    if (this.timer && !fresh) this.ask();
     this.before?.(fresh);
     const u = pass.uniforms;
     const projection = camera.projectionMatrix, m = projection.elements, x = m[8], y = m[9];
     const now = performance.now(), dt = now - this.last;
     this.last = now;
-    if (!this.history && this.budget && !fresh && this.budget.sample(dt)) this.resize(this.w, this.h);
+    if (!this.history && this.budget && !fresh && this.budget.sample(dt)) this.fit();
     if (this.history) {
       if (fresh || dt > 150 || camera.position.distanceToSquared(this.lastPosition) > 25 || Math.abs(camera.quaternion.dot(this.lastRotation)) < .98) this.frame = 0;
       this.lastPosition.copy(camera.position);
       this.lastRotation.copy(camera.quaternion);
       if (!this.frame) this.budget?.reset();
-      if (this.frame > 8 && this.budget?.sample(dt)) this.resize(this.w, this.h);
+      if (this.frame > 8 && this.budget?.sample(dt)) this.fit();
       const j = u.jitter.value, i = this.frame % 4;
       u.phase.value = (this.frame % 8) * 2.399963;
       j.set([-.375,.125,.375,-.125][i],[-.125,-.375,.125,.375][i]).divide(u.size.value);
@@ -148,13 +175,15 @@ export class Finisher {
       m[8] -= 2*j.x; m[9] -= 2*j.y;
       camera.projectionMatrixInverse.copy(projection).invert();
     }
-    renderer.setRenderTarget(target);
-    renderer.render(this.scene, camera);
+    try {
+      renderer.setRenderTarget(target);
+      drawTown(renderer, this.scene, camera);
+    } finally {
+      if (this.history) { m[8] = x; m[9] = y; camera.projectionMatrixInverse.copy(projection).invert(); }
+    }
     this.seen = { calls: renderer.info.render.calls, triangles: renderer.info.render.triangles };
     renderer.setRenderTarget(null);
     if (this.history) {
-      m[8] = x; m[9] = y;
-      camera.projectionMatrixInverse.copy(projection).invert();
       u.reproject.value.copy(this.previous).multiply(camera.matrixWorld).multiply(camera.projectionMatrixInverse);
       this.previous.multiplyMatrices(projection,camera.matrixWorldInverse);
       u.history.value = this.history.texture;

@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { fetchModel } from '../engine/packed_model.js';
+import { onApproach } from '../engine/preload.js';
 import { Front, Yard } from '../fronts/core.js';
 import { random } from '../city/buildings.js';
 import { makePlants } from '../city/plants.js';
@@ -439,7 +440,20 @@ export function makeBalco(data, ground, blocks, terrain, materials) {
   group.name = 'balco';
   // the ends of the lift go over into the slope of the square
   const edge = (x, z) => up(x, z) + rise(x);
-  const foot = up(165, 296) - 0.02, site = (make, reach) => { const [N, F] = [true, false].map((fine) => { const k = new Site(fine); make(k, fine ? blocks : null); const g = k.yard.build(materials, null); for (const w of k.words) g.add(ornament(...w)); return g; }); pairs.add(N, F, reach); };
+  const foot = up(165, 296) - 0.02, site = (make, reach) => {
+    const [N, F] = [true, false].map((fine) => {
+      const k = new Site(fine); make(k, fine ? blocks : null);
+      const g = k.yard.build(materials, null);
+      if (k.words.length) {
+        const reliefs = k.words.map(w => ornament(...w));
+        g.add(...reliefs);
+        group.userData.approach = renderer => onApproach(renderer, CENTRE, 72,
+          reliefs.flatMap(side => side.children.flatMap(({ material }) => [material.map, material.bumpMap])));
+      }
+      return g;
+    });
+    pairs.add(N, F, reach);
+  };
   site((k) => monument({ f: k.f, fine: k.fine, front: k.front.bind(k), words: k.words }, foot), 30);
   site((k, b) => beds(k, s, up, b), 34); site((k, b) => { sundial(k, b); under(k); }, 25); site((k, b) => toro(k, b), 25); site((k, b) => garden(k, s, up, b), 25);
   const kerbs = new Yard();

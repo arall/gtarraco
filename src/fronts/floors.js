@@ -38,21 +38,34 @@ export function porchFloors(specs, city, ground) {
   return out;
 }
 
+const known = new WeakMap();
+/** The box of a ring and the way it turns: asked for again with every piece of paving. */
+const shapeOf = (ring) => {
+  let shape = known.get(ring);
+  if (!shape) {
+    const xs = ring.map((p) => p[0]), zs = ring.map((p) => p[1]);
+    known.set(ring, shape = { box: [Math.min(...xs), Math.max(...xs), Math.min(...zs), Math.max(...zs)], way: Math.sign(ring.reduce((s, p, i) => { const q = ring[(i + 1) % ring.length]; return s + p[0] * q[1] - q[0] * p[1]; }, 0)) || 1 });
+  }
+  return shape;
+};
+
+/** What is left of convex pieces when a convex ring is taken out of them. */
+const less = (polys, ring, { box, way }) => polys.flatMap((poly) => {
+  if (poly.every((p) => p[0] <= box[0]) || poly.every((p) => p[0] >= box[1]) || poly.every((p) => p[1] <= box[2]) || poly.every((p) => p[1] >= box[3])) return [poly];
+  const out = []; let rest = poly;
+  for (let i = 0; i < ring.length && rest.length > 2; i++) {
+    const p = ring[i], q = ring[(i + 1) % ring.length], side = (v) => ((q[0] - p[0]) * (v[1] - p[1]) - (q[1] - p[1]) * (v[0] - p[0])) * way, a = [], b = [];
+    rest.forEach((v, k) => { const w = rest[(k + 1) % rest.length], s = side(v), t = side(w); if (s >= 0) a.push(v); if (s <= 0) b.push(v); if (s * t < 0) { const u = s / (s - t), m = [v[0] + (w[0] - v[0]) * u, v[1] + (w[1] - v[1]) * u]; a.push(m); b.push(m); } });
+    if (b.length > 2) out.push(b); rest = a;
+  }
+  return rest.length > 2 ? out : [poly];
+});
 /** What is left of convex pieces when convex rings are taken out of them. */
 export function without(polys, rings) {
-  for (const ring of rings) {
-    const xs = ring.map((p) => p[0]), zs = ring.map((p) => p[1]), box = [Math.min(...xs), Math.max(...xs), Math.min(...zs), Math.max(...zs)], way = Math.sign(ring.reduce((s, p, i) => { const q = ring[(i + 1) % ring.length]; return s + p[0] * q[1] - q[0] * p[1]; }, 0)) || 1;
-    polys = polys.flatMap((poly) => {
-      if (poly.every((p) => p[0] <= box[0]) || poly.every((p) => p[0] >= box[1]) || poly.every((p) => p[1] <= box[2]) || poly.every((p) => p[1] >= box[3])) return [poly];
-      const out = []; let rest = poly;
-      for (let i = 0; i < ring.length && rest.length > 2; i++) {
-        const p = ring[i], q = ring[(i + 1) % ring.length], side = (v) => ((q[0] - p[0]) * (v[1] - p[1]) - (q[1] - p[1]) * (v[0] - p[0])) * way, a = [], b = [];
-        rest.forEach((v, k) => { const w = rest[(k + 1) % rest.length], s = side(v), t = side(w); if (s >= 0) a.push(v); if (s <= 0) b.push(v); if (s * t < 0) { const u = s / (s - t), m = [v[0] + (w[0] - v[0]) * u, v[1] + (w[1] - v[1]) * u]; a.push(m); b.push(m); } });
-        if (b.length > 2) out.push(b); rest = a;
-      }
-      return rest.length > 2 ? out : [poly];
-    });
-  }
+  // Cutting never makes them reach further, and most rings lie in other streets.
+  let x0 = Infinity, x1 = -Infinity, z0 = Infinity, z1 = -Infinity;
+  for (const poly of polys) for (const p of poly) { x0 = Math.min(x0, p[0]); x1 = Math.max(x1, p[0]); z0 = Math.min(z0, p[1]); z1 = Math.max(z1, p[1]); }
+  for (let i = 0; i < rings.length; i++) { const shape = shapeOf(rings[i]), { box } = shape; if (!(x1 <= box[0] || x0 >= box[1] || z1 <= box[2] || z0 >= box[3])) polys = less(polys, rings[i], shape); }
   return polys;
 }
 

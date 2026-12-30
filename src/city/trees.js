@@ -2,7 +2,8 @@ import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { random } from './buildings.js';
 
-const NEAR = 75, PITS = 50, PIT = 140, UP = new THREE.Vector3(0, 1, 0);
+/** Surveyed trees change their shape by pieces of PIECE metres, and stand in blocks of BLOCK when far: src/engine/sight.js can still hide those behind houses. */
+const NEAR = 75, PITS = 50, PIT = 140, PIECE = 26, BLOCK = 3 * PIECE, UP = new THREE.Vector3(0, 1, 0);
 
 /** A spray of leaves on their twigs. */
 function leafTexture() {
@@ -73,6 +74,13 @@ function broadleaf(seed, cards, size) {
   g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
   g.setIndex(index);
   return [g, mergeGeometries(wood)];
+}
+
+/** One mesh wears both by turns: the box that is asked for once holds them both. */
+function alike(a, b) {
+  for (const g of [a, b]) g.computeBoundingBox();
+  a.boundingBox.union(b.boundingBox); b.boundingBox.copy(a.boundingBox);
+  for (const g of [a, b]) g.boundingSphere = a.boundingBox.getBoundingSphere(new THREE.Sphere());
 }
 
 function fronds() {
@@ -283,11 +291,30 @@ class Heap {
 function stand({ points, index, box }, material) {
   const g = new THREE.BufferGeometry();
   for (const [n, [list, size]] of Object.entries(points)) g.setAttribute(n, new THREE.BufferAttribute(list, size));
-  g.setIndex(new THREE.BufferAttribute(index, 1));
+  g.setIndex(new THREE.BufferAttribute(points.position[0].length < 65536 * 3 && index instanceof Uint32Array ? Uint16Array.from(index) : index, 1));
   g.boundingBox = new THREE.Box3(new THREE.Vector3(...box[0]), new THREE.Vector3(...box[1]));
   const m = new THREE.Mesh(g, material);
   m.castShadow = m.receiveShadow = true;
   return m;
+}
+
+/** The far trees of a block in one mesh a material. The pieces that stand near by, with all their leaves, are left out of its index. */
+class Block {
+  constructor(parts, material) {
+    const points = {}, starts = []; let count = 0, corners = 0;
+    for (const { points: { position: [list] }, index } of parts) { starts.push(count); count += list.length / 3; corners += index.length; }
+    for (const [n, [, size]] of Object.entries(parts[0].points)) { const all = new Float32Array(count * size); parts.forEach((p, i) => all.set(p.points[n][0], starts[i] * size)); points[n] = [all, size]; }
+    const List = count < 65536 ? Uint16Array : Uint32Array, ends = [0, 1].map((k) => [0, 1, 2].map((j) => Math[k ? 'max' : 'min'](...parts.map((p) => p.box[k][j]))));
+    this.lists = parts.map(({ index, piece }, i) => ({ piece, list: List.from(index, (v) => v + starts[i]) }));
+    this.now = new List(corners); this.mesh = stand({ points, index: this.now, box: ends }, material); this.fill();
+  }
+  fill() {
+    const { mesh, now } = this, { index } = mesh.geometry; let n = 0;
+    for (const { piece, list } of this.lists) if (!piece.fine) { now.set(list, n); n += list.length; }
+    index.array = now;   // telephones let go of it once it is on the card: src/engine/lean.js
+    index.clearUpdateRanges(); index.addUpdateRange(0, n); index.needsUpdate = true;
+    mesh.geometry.setDrawRange(0, n); mesh.visible = n > 0;
+  }
 }
 
 /** A bough along points [x, y, z, radius]. */
@@ -397,26 +424,30 @@ const growBeside = (tiles) => new Promise((done) => {
 
 /** The surveyed trees, every one with a shape of its own, in pieces of the street. They grow in a worker while the rest is built. */
 async function ownTrees(list, ground, time) {
-  if (!list.length) return [];
+  if (!list.length) return { pieces: [], blocks: [] };
   const leaves = Object.fromEntries(Object.entries(SPRAYS).map(([k, draw], i) => [k, leafMaterial(picture(draw, 7 + i, false, k === 'tipuana' ? 1024 : 512), time, true, k === 'tipuana' ? 0.1 : 0.28)]));
   const wood = new THREE.MeshLambertMaterial({ map: picture(furrows, 3, true), vertexColors: true }), tiles = new Map();
   list.forEach((t, i) => {
-    const key = `${Math.floor(t[0] / 26)},${Math.floor(t[1] / 26)}`;
+    const key = `${Math.floor(t[0] / PIECE)},${Math.floor(t[1] / PIECE)}`;
     if (!tiles.has(key)) tiles.set(key, []);
     tiles.get(key).push([t[4], ground.top(t[0], t[1]), 100 + i * 7]);
   });
-  const all = [...tiles.values()], grown = await growBeside(all);
-  return grown.map((level, i) => {
-    const spots = all[i].map(([t, y]) => [t.at[0], y + 3, t.at[1]]), meshes = (l) => l.map(([k, p]) => stand(p, k === 'wood' ? wood : leaves[k]));
-    return { centre: new THREE.Vector3(...[0, 1, 2].map((j) => spots.reduce((n, t) => n + t[j], 0) / spots.length)), near: meshes(level.near), far: meshes(level.far) };
+  const all = [...tiles.values()], grown = await growBeside(all), blocks = new Map(), cloth = (k) => (k === 'wood' ? wood : leaves[k]);
+  const pieces = grown.map((level, i) => {
+    const spots = all[i].map(([t, y]) => [t.at[0], y + 3, t.at[1]]), [x, , z] = spots[0];
+    const piece = { centre: new THREE.Vector3(...[0, 1, 2].map((j) => spots.reduce((n, t) => n + t[j], 0) / spots.length)), fine: false, near: level.near.map(([k, p]) => stand(p, cloth(k))), blocks: [] };
+    for (const m of piece.near) m.visible = false;
+    for (const [k, p] of level.far) { const key = `${Math.floor(x / BLOCK)},${Math.floor(z / BLOCK)},${k}`; if (!blocks.has(key)) blocks.set(key, []); blocks.get(key).push({ ...p, piece }); }
+    return piece;
   });
+  return { pieces, blocks: [...blocks].map(([key, parts]) => { const b = new Block(parts, cloth(key.split(',')[2])); for (const p of parts) p.piece.blocks.push(b); return b; }) };
 }
 
 export function makeTrees(city, ground, mask) {
   const group = new THREE.Group(), time = { value: 0 }, leaves = leafMaterial(leafTexture(), time, false);
   const bark = new THREE.MeshLambertMaterial({ color: 0x75685a }), palm = new THREE.MeshLambertMaterial({ color: 0x55683c, side: THREE.DoubleSide }), stem = new THREE.MeshLambertMaterial({ color: 0x7b6856 });
   const trunk = new THREE.CylinderGeometry(0.018, 0.027, 0.94, 9).translate(0, 0.44, 0);
-  const shapes = [11, 29, 47].map((s) => { const [near, wood] = broadleaf(s, 130, 0.2), [far] = broadleaf(s, 36, 0.34); return { near: [[near, leaves], [wood, bark]], far: [[far, leaves], [wood, bark]] }; });
+  const shapes = [11, 29, 47].map((s) => { const [near, wood] = broadleaf(s, 130, 0.2), [far] = broadleaf(s, 36, 0.34); alike(near, far); return { near, far, wood }; });
   const palms = [[fronds(), palm], [trunk, stem]];
   const tiles = new Map();
   const own = city.trees.filter((t) => t[4]);
@@ -451,7 +482,7 @@ export function makeTrees(city, ground, mask) {
       return inst;
     });
     if (kind === 'p') raise(palms);
-    else levels.push({ centre, near: raise(shapes[kind].near), far: raise(shapes[kind].far) });
+    else { const { near, far, wood } = shapes[kind], [mesh] = raise([[far, leaves], [wood, bark]]); levels.push({ centre, mesh, near, far }); }
   }
 
   // c3431908CF5533A: clumps spilling over the coping beneath the surveyed trees.
@@ -470,55 +501,50 @@ export function makeTrees(city, ground, mask) {
         crowns.push(matrix.compose(p, q.setFromAxisAngle(UP, rnd() * 6.283), new THREE.Vector3(4, h, 4)).clone());
       }
     }
-    const shrubs = ([[geometry]]) => {
-      const mesh = new THREE.InstancedMesh(geometry, leaves, crowns.length);
-      crowns.forEach((m, i) => { mesh.setMatrixAt(i, m); mesh.setColorAt(i, color.setRGB(0.48, 0.68, 0.42)); });
-      mesh.castShadow = mesh.receiveShadow = true;
-      mesh.computeBoundingSphere();
-      group.add(mesh);
-      return [mesh];
-    };
-    levels.push({ centre, near: shrubs(shapes[0].near), far: shrubs(shapes[0].far) });
+    const { near, far } = shapes[0], mesh = new THREE.InstancedMesh(far, leaves, crowns.length);
+    crowns.forEach((m, i) => { mesh.setMatrixAt(i, m); mesh.setColorAt(i, color.setRGB(0.48, 0.68, 0.42)); });
+    mesh.castShadow = mesh.receiveShadow = true;
+    mesh.computeBoundingSphere();
+    group.add(mesh); levels.push({ centre, mesh, near, far });
   }
 
-  const levelsOwn = [], growing = ownTrees(own, ground, time);
+  let pieces = []; const growing = ownTrees(own, ground, time);
   for (const [x, z] of own) if (paved[(Math.floor(z - ground.z0) * 2500 + Math.floor(x - ground.x0)) * 4 + 1] > 127) pits.push([x, ground.top(x, z), z]);
   /** Wait for it before the trees are looked after by others. */
-  group.userData.grown = growing.then((list) => { levelsOwn.push(...list); for (const l of list) group.add(...l.near, ...l.far); });
+  group.userData.grown = growing.then((made) => { pieces = made.pieces; group.add(...pieces.flatMap((p) => p.near), ...made.blocks.map((b) => b.mesh)); });
 
   // Trees in the pavement stand in a square of earth with a stone rim.
-  const rim = [], earth = [];
-  for (const s of [-1, 1]) { rim.push(new THREE.BoxGeometry(1.2, 0.1, 0.09).translate(0, 0, s * 0.55), new THREE.BoxGeometry(0.09, 0.1, 1.02).translate(s * 0.55, 0, 0)); }
-  earth.push(new THREE.PlaneGeometry(1.02, 1.02).rotateX(-Math.PI / 2).translate(0, 0.025, 0));
+  const paint = (g, tone) => { const c = color.set(tone).toArray(); g.setAttribute('color', new THREE.Float32BufferAttribute(Array.from({ length: g.attributes.position.count }, () => c).flat(), 3)); return g; };
+  const pit = [paint(new THREE.PlaneGeometry(1.02, 1.02).rotateX(-Math.PI / 2).translate(0, 0.025, 0), 0x5b4a38)];
+  for (const s of [-1, 1]) pit.push(paint(new THREE.BoxGeometry(1.2, 0.1, 0.09).translate(0, 0, s * 0.55), 0xa39c8e), paint(new THREE.BoxGeometry(0.09, 0.1, 1.02).translate(s * 0.55, 0, 0), 0xa39c8e));
   const slope = new THREE.Vector3(), beds = new Map(), rims = [];
   for (const p of pits) { const key = `${Math.floor(p[0] / PITS)},${Math.floor(p[2] / PITS)}`; if (!beds.has(key)) beds.set(key, []); beds.get(key).push(p); }
-  for (const [g, m] of [[mergeGeometries(rim), new THREE.MeshLambertMaterial({ color: 0xa39c8e })], [earth[0], new THREE.MeshLambertMaterial({ color: 0x5b4a38 })]]) {
-    for (const own of beds.values()) {
-    const inst = new THREE.InstancedMesh(g, m, own.length);
+  const square = mergeGeometries(pit), soil = new THREE.MeshLambertMaterial({ vertexColors: true });
+  for (const own of beds.values()) {
+    const inst = new THREE.InstancedMesh(square, soil, own.length);
     own.forEach(([x, y, z], i) => {
       slope.set(ground.at(x - 0.6, z) - ground.at(x + 0.6, z), 1.2, ground.at(x, z - 0.6) - ground.at(x, z + 0.6)).normalize();
       inst.setMatrixAt(i, matrix.compose(new THREE.Vector3(x, y, z), q.setFromUnitVectors(UP, slope), new THREE.Vector3(1, 1, 1)));
     });
     inst.receiveShadow = true; inst.computeBoundingSphere();
     group.add(inst); rims.push(inst);
-    }
   }
   group.userData.pits = rims;
 
+  const turned = new Set();
   group.userData.update = (camera) => {
     time.value = performance.now() / 1000;
     for (const r of rims) r.visible = r.boundingSphere.center.distanceTo(camera.position) - r.boundingSphere.radius < PIT;
-    for (const l of levels) {
-      const near = Math.hypot(l.centre.x - camera.position.x, l.centre.z - camera.position.z) < NEAR + 50 && camera.position.y - l.centre.y < 60;
-      for (const m of l.near) m.visible = near;
-      for (const m of l.far) m.visible = !near;
+    for (const l of levels) l.mesh.geometry = Math.hypot(l.centre.x - camera.position.x, l.centre.z - camera.position.z) < NEAR + 50 && camera.position.y - l.centre.y < 60 ? l.near : l.far;
+    for (const p of pieces) {
+      const fine = p.centre.distanceToSquared(camera.position) < (p.fine ? 52 : 48) ** 2;
+      if (fine === p.fine) continue;
+      p.fine = fine;
+      for (const m of p.near) m.visible = fine;
+      for (const b of p.blocks) turned.add(b);
     }
-    for (const l of levelsOwn) {
-      const near = l.centre.distanceToSquared(camera.position) < (l.fine ? 52 : 48) ** 2;
-      l.fine = near;
-      for (const m of l.near) m.visible = near;
-      for (const m of l.far) m.visible = !near;
-    }
+    for (const b of turned) b.fill();
+    turned.clear();
   };
   return group;
 }

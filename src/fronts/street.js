@@ -1,12 +1,13 @@
 import { Letters, assemble, loadParts } from './core.js';
 import { createMaterials } from './materials.js';
-import { streetOf } from './floors.js';
+import { streetSteps } from './floors.js';
 import { make } from './make.js';
 import { Patch, dropPiece, flat } from './tiles.js';
 import { Fades, meshes } from './fade.js';
 import { phone } from '../engine/lean.js';
+import { turns } from '../engine/turns.js';
 
-const NEAR = 60, DROP = 80, CLOSE = 24, LEAVE = 32, AT_ONCE = 2, REST = 3;
+const NEAR = 60, DROP = 80, CLOSE = 24, LEAVE = 32, AT_ONCE = 2, REST = 3, TREAD = 0.8;   // the last: ms a frame to measure the street before walls with a porch
 /** Far fronts stand in tiles of TILE metres as far as REACH; beyond LOSE they are flat, in lots of LOT metres. */
 const TILE = 50, LOT = 200, REACH = 400, LOSE = 460;
 
@@ -63,7 +64,16 @@ export class StreetFronts {
   }
 
   /** The street before a wall with a porch is measured once. */
-  tread(f) { if (f.street === undefined) f.street = streetOf(f.spec, f.left, f.right, f.foot, this.ground); }
+  tread(f) { while (!this.treads(f, Infinity)); }
+
+  /** A part of that, until so many ms on the clock; true when it is measured. */
+  treads(f, until) {
+    if (f.street !== undefined) return true;
+    f.steps ??= streetSteps(f.spec, f.left, f.right, f.foot, this.ground);
+    let step; do step = f.steps.next(); while (!step.done && performance.now() < until);
+    if (!step.done) return false;
+    f.street = step.value; f.steps = null; return true;
+  }
 
   ask(id, walls, fine, mid) {
     const list = walls.map((f) => { this.tread(f); return { spec: f.spec, left: f.left, right: f.right, foot: f.foot, street: f.street }; });
@@ -170,6 +180,7 @@ export class StreetFronts {
       else if (t.far) { if (d > LOSE) this.leave(t); } else if (!t.failed && d < REACH && !this.come.some((c) => c.t === t) && (!tile || d < tile.d)) tile = { t, d };
     }
     if (this.rest > 0) this.rest--;
+    else if ((this.come.length || this.made.length) && !turns.ask('fronts', 3));   // somebody else's turn
     else if (this.come.length && (!this.made.length || this.turn)) {
       this.turn = false;
       if (!this.come[0].drawn) this.come[0].drawn = this.letters.prepare(this.come[0].made, 3, true); else { const { t, made } = this.come.shift(); this.rest = REST; if (Math.hypot(t.x - x, t.z - z) < LOSE) this.stand(t, made); else this.letters.free(made.held); }
@@ -180,10 +191,12 @@ export class StreetFronts {
       if (Math.hypot(f.x - x, f.z - z) < DROP || away(f, x, z) < NEAR) this.show(f, assemble(made, this.materials, this.letters), f.wanted);
       this.letters.free(made.held);
     }
-    if (next && this.asked < AT_ONCE) { const { f, mid } = next; f.asked = true; f.wanted = mid; this.asked++; this.ask(this.all.indexOf(f), [f], true, mid); } else if (tile && flying < 2 && this.come.length < 4) {
-      const until = performance.now() + 2, { walls } = tile.t;
+    // The street is measured before a wall is asked for, a little a frame; the near ones first
+    const until = performance.now() + TREAD;
+    if (next && this.asked < AT_ONCE && this.treads(next.f, until)) { const { f, mid } = next; f.asked = true; f.wanted = mid; this.asked++; this.ask(this.all.indexOf(f), [f], true, mid); } else if (tile && flying < 2 && this.come.length < 4) {
+      const { walls } = tile.t;
       let f;
-      while ((f = walls.find((w) => w.street === undefined)) && performance.now() < until) this.tread(f);
+      while ((f = walls.find((w) => w.street === undefined)) && this.treads(f, until) && performance.now() < until);
       if (!f) this.want(tile.t);
     }
     return !!next || this.asked > 0 || this.made.length > 0;

@@ -1,4 +1,5 @@
 // node scripts/checks/render_restore_check.mjs: a failed picture must give back everything it borrowed before the next call.
+import { turns } from '../../src/engine/turns.js';
 import assert from 'node:assert/strict';
 import * as THREE from 'three';
 import { DrawList } from '../../src/engine/drawlist.js';
@@ -41,17 +42,19 @@ for (const temporal of [false, true]) {
   assert.ok(camera.projectionMatrix.equals(before));
   restored();
 }
+// As src/main.js does: every frame begins with a new turn for heavy work
+const frame = () => { turns.next(); shade.update(at, heading, false); };
 renderer.render = () => { assert.equal(scene.children, list.casts); assert.equal(moving.visible, false); fail(); };
-assert.throws(() => shade.update(at, heading, false), /broken picture/);
+assert.throws(() => frame(), /broken picture/);
 restored();
 assert.ok(shade.stale);
 renderer.render = () => { renderer.shadowMap.needsUpdate = false; };
 renderer.copyTextureToTexture = fail;
-assert.throws(() => shade.update(at, heading, false), /broken picture/);
+assert.throws(() => frame(), /broken picture/);
 restored(); assert.ok(shade.stale);
 renderer.copyTextureToTexture = () => {};
 renderer.render = s => { if (s === shade.alone) { assert.equal(renderer.autoClear, false); fail(); } renderer.shadowMap.needsUpdate = false; };
-assert.throws(() => shade.update(at, heading, false), /broken picture/);
+assert.throws(() => frame(), /broken picture/);
 restored(); assert.ok(shade.stale);
 { // The card was lost: the copy of the shadows is made anew before anything is copied into it
   const made = [], { initRenderTarget, copyTextureToTexture } = renderer; let copies = 0;
@@ -66,8 +69,8 @@ renderer.render = s => {
   if (s === shade.alone) poses++;
   renderer.shadowMap.needsUpdate = false;
 };
-shade.update(at, heading, false); restored(); assert.equal(shade.stale, false);
-shade.update(at, heading, false); restored();
-at.stamp++; shade.update(at, heading, false); restored();
+frame(); restored(); assert.equal(shade.stale, false);
+frame(); restored();
+at.stamp++; frame(); restored();
 assert.equal(full, 1); assert.equal(poses, 2);
 console.log('Restored after failures in MSAA, temporal, full shadows, copying and moving shadows. Redraw and reuse passed.');

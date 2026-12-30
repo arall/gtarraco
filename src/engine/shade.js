@@ -1,8 +1,9 @@
 import * as THREE from 'three';
 import { SHADOW } from './sight.js';
 import { drawTown } from './drawlist.js';
+import { turns } from './turns.js';
 
-const STEP = 4, AHEAD = 55;
+const STEP = 4, AHEAD = 55, LATE = 6;   // metres the rider goes before the shadows of the town are drawn again; metres they lie ahead; metres at which they no longer wait for other work
 
 /** The shadows. The sun stands still, so those of the town are drawn once and kept until the rider has gone some metres; the bike is added every frame. */
 export class Shade {
@@ -42,7 +43,7 @@ export class Shade {
     const { renderer, light, want, bike } = this, target = light.target.position;
     want.set(at.x + heading.x * AHEAD, at.y, at.z + heading.z * AHEAD);
     if (this.due && !--this.due) this.stale = true;
-    const town = this.stale || fresh || Math.max(Math.abs(want.x - target.x), Math.abs(want.z - target.z)) > STEP;
+    const gone = Math.max(Math.abs(want.x - target.x), Math.abs(want.z - target.z)), town = fresh || gone > LATE || ((this.stale || gone > STEP) && turns.ask('shade'));
     if (town) {
       this.stale = fresh; this.due = 0;   // what is changed by hand is mostly put back at once
       const texel = 170 / light.shadow.mapSize.x * 8;

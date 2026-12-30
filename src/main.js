@@ -42,6 +42,7 @@ import { failed, loaded, loading } from './ui/progress.js';
 import { ALL, Sight } from './engine/sight.js';
 import { zoneOf } from './engine/zone.js';
 import { Shade } from './engine/shade.js';
+import { turns } from './engine/turns.js';
 import { askFor, askMissing, canWait, compileAhead, preparePaving } from './engine/shaders.js';
 import { phone, shed } from './engine/lean.js';
 import { packScans } from './city/packed_scans.js';
@@ -353,6 +354,7 @@ play.reflect = reflectStreet; play.sound = updateAudio; play.volume = updateAudi
 const heading = new THREE.Vector3();
 finisher.before = (fresh) => { sight.update(camera); shade.update(me, heading, fresh); };
 function frame(dt) {
+  turns.next();
   if (!my.arriving && (touch.on || ahead())) my.intro = 1;
   if (fly.on) soar(dt); else if (!my.waiting && my.intro >= 1 && !play.transit?.trip && !play.calls?.riding) ({ bike: ride, foot: walk, car: drive })[me.mode](dt);
   if (my.driving && me.mode !== 'car') my.driving.rest(dt);

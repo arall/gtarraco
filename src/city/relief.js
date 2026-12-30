@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { isOldTown } from './buildings.js';
 import { StreetFronts } from '../fronts/street.js';
 import { meshes } from '../fronts/fade.js';
+import { turns } from '../engine/turns.js';
 import { ALL } from '../engine/sight.js';
 import { Spares } from '../engine/spares.js';
 import { S, glassMaterial, houseMaterial, photoMaterial, railMaterial, railRow, lettering } from './surfaces.js';
@@ -276,6 +277,7 @@ export class Relief {
       this.eye.coordinateSystem = renderer.coordinateSystem; this.eye.updateCoordinateSystem();
       for (const c of this.eye.children) c.layers.set(ALL);
     }
+    if (this.mirror && !turns.ask('mirror', 8)) return;
     const { eye, cube } = this, glasses = [this.materials.glass, this.fronts.materials.glass], back = renderer.getRenderTarget();
     if (!this.side) { this.side = 0; this.seen = [x, z]; this.mirrors?.(x, z); eye.position.set(x, y + 6, z); eye.updateMatrixWorld(); }
     if (this.side < 6) {

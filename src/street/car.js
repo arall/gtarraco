@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { tighten } from '../engine/tighten.js';
 import { phone, shedTexture } from '../engine/lean.js';
+import { releasePaint } from '../engine/car_paint.js';
 import { PAINTS, READ, inks, letters, onGlass, patches } from './livery.js';
 
 /**
@@ -247,7 +248,7 @@ export function plate(year, a, b) {
 const KINDS = { paint: ['#000000', 255], joint: ['#fbfbfb', 255], glass: ['#0b0f12', 90], frame: ['#08090a', 0], trim: ['#17181a', 0], mesh: ['#3b3e41', 0], wired: ['#31363c', 90], hole: ['#050506', 0], lamp: ['#c9d2d8', 90], bulb: ['#f7fafc', 90], red: ['#8e0d10', 90], amber: ['#b4560c', 90], chrome: ['#b9bdc1', 90], crease: ['#383838', 255], badge: ['#1d4f9e', 90], plate: ['#f1f1ec', 0], blue: ['#123a92', 0] };
 
 Object.assign(KINDS, PAINTS, { ruby: ['#ff3124',90], lens: ['#536779',90] });
-function picture(d, wide) {
+function pixels(d, wide) {
   const f = frame(d), { L, W, H, axles } = f, span = d.span ?? SPAN, u = span / SPAN, k = wide / span, sheets = [0, 1].map(() => { const c = document.createElement('canvas'); c.width = c.height = wide; return c.getContext('2d', { willReadFrequently: true }); });
   sheets.forEach((c) => { c.lineJoin = c.lineCap = 'round'; });
   const both = (kind, run) => sheets.forEach((c, i) => { const [colour, what] = d.paints?.[kind] ?? KINDS[kind], v = i ? `rgb(${what},${what},${what})` : colour; c.fillStyle = c.strokeStyle = v; run(c); });
@@ -381,8 +382,13 @@ function picture(d, wide) {
   both('trim', (c) => { c.font = `700 ${row(GLYPHS.high) * 1.02}px "DIN Condensed", "Arial Narrow", Arial, sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; [...SIGNS].forEach((g, i) => c.fillText(g, (i + 0.5) / SIGNS.length * wide, row(GLYPHS.at + GLYPHS.high * 0.55), wide / SIGNS.length * 0.86)); });
   const [a, b] = sheets.map((c) => c.getImageData(0, 0, wide, wide).data);
   for (let i = 0; i < a.length; i += 4) a[i + 3] = b[i];
-  const t = new THREE.DataTexture(new Uint8Array(a.buffer), wide, wide);
+  return new Uint8Array(a.buffer);
+}
+
+function picture(d, wide) {
+  const t = new THREE.DataTexture(pixels(d, wide), wide, wide);
   Object.assign(t, { colorSpace: THREE.SRGBColorSpace, magFilter: THREE.LinearFilter, minFilter: THREE.LinearMipmapLinearFilter, generateMipmaps: true, anisotropy: 8, needsUpdate: true });
+  if (!phone) releasePaint(t, () => pixels(d, wide));
   return shedTexture(t);
 }
 

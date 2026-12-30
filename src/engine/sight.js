@@ -5,6 +5,7 @@ import { DrawList } from './drawlist.js';
 /** Layers: what the rider sees now, what throws shadows, and everything (for the mirrors in the panes). */
 export const SEEN = 0, SHADOW = 1, ALL = 2;
 const RAYS = 4096, REACH = 220, CELL = 40, STEPS = 24, GROW = 1.23, FIRST = 2, SPARE = 0.4;
+const MASK = RAYS - 1; // ray indices wrap at a power of two
 const EDGE = Array.from({ length: STEPS }, (_, k) => FIRST * GROW ** k);
 /** For every quarter of a metre the first ring that may be wide enough. */
 const RING = Uint8Array.from({ length: Math.ceil(EDGE[STEPS - 1] * 4) + 2 }, (_, i) => Math.max(0, EDGE.findIndex((e) => e >= i / 4)));
@@ -124,13 +125,10 @@ export class Sight {
     }
     const k = RAYS / 2 / Math.PI, high = this.high;
     for (let i = Math.floor((middle + from) * k) - 1, end = Math.ceil((middle + to) * k) + 1; i <= end; i++) {
-      const ray = (i + 2 * RAYS) % RAYS;
-      if (this.watched(ray) && high[ray * STEPS + step] < rise) return true;
+      if (high[(i & MASK) * STEPS + step] < rise) return true;
     }
     return false;
   }
-
-  watched(ray) { return (ray - this.from + 2 * RAYS) % RAYS <= this.to - this.from; }
 
   judge(m, box) {
     const seen = !m.userData.off && !!((m.userData.only ?? 7) & 1 << SEEN) && (!this.on || (this.view.intersectsBox(box) && this.sees(box)));
@@ -160,7 +158,19 @@ export class Sight {
 
   look() {
     const { high, cos, sin, cells } = this, { x, y, z } = this.eye, mark = ++this.mark, k = RAYS / 2 / Math.PI;
-    high.fill(-Infinity);
+    // An unwatched ray can never show a box. Set that once for all the
+    // boxes, including when the field of view crosses ray zero.
+    const start = this.from, end = this.to, width = end - start;
+    if (end < RAYS) {
+      high.fill(Infinity, 0, start * STEPS);
+      high.fill(-Infinity, start * STEPS, (end + 1) * STEPS);
+      high.fill(Infinity, (end + 1) * STEPS);
+    } else if (width >= MASK) high.fill(-Infinity);
+    else {
+      high.fill(-Infinity, 0, (end - RAYS + 1) * STEPS);
+      high.fill(Infinity, (end - RAYS + 1) * STEPS, start * STEPS);
+      high.fill(-Infinity, start * STEPS);
+    }
     for (let i = Math.floor((x - REACH) / CELL); i <= Math.floor((x + REACH) / CELL); i++) for (let j = Math.floor((z - REACH) / CELL); j <= Math.floor((z + REACH) / CELL); j++) {
       const list = cells.get(i * 4096 + j);
       if (list) for (const h of list) {
@@ -178,8 +188,8 @@ export class Sight {
           if (to < from) to += 2 * Math.PI;
           const ex = qx - px, ez = qz - pz, up = edge[4] - y;
           rays: for (let r = Math.ceil(from * k - 0.5), end = Math.floor(to * k - 0.5); r <= end; r++) {
-            const ray = (r + 2 * RAYS) % RAYS;
-            if (!this.watched(ray)) continue;
+            if (((r - start) & MASK) > width) continue;
+            const ray = r & MASK;
             const d = turn / (cos[ray] * ez - sin[ray] * ex);
             if (!(d > 0) || d > EDGE[STEPS - 1]) continue;
             for (let i = 0; i < gaps.length; i++) {

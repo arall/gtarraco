@@ -166,7 +166,7 @@ export class Riders {
   begin(c,trip,boarding) {
     const b=c.bus;
     if (b.moving || Math.abs(c.v)>.01 || opening(b)<1 || b.wait<.9) return false;
-    if (boarding ? trip.phase!=='waiting' || trip.from.index!==b.stop : trip.phase!=='riding' || trip.to.index!==b.stop || trip.car!==c) return false;
+    if (boarding ? trip.phase!=='waiting' || trip.from.index!==b.stop : trip.phase!=='riding' || trip.to?.index!==b.stop || trip.car!==c) return false;
     const platform=boarding?trip.from.front:trip.to.exit;
     if (!accessible(this.crowd,c,platform,boarding?FRONT:EXIT)) return false;
     if (boarding) {
@@ -249,7 +249,7 @@ export class Riders {
       }
     }
     if (!b.moving && opening(b)===1) {
-      const out=this.trips.find(r=>r.car===c && r.phase==='riding' && r.to.index===b.stop);
+      const out=this.trips.find(r=>r.car===c && r.phase==='riding' && r.to?.index===b.stop);
       const into=this.stops[b.stop]?.queue[0];
       if (out) this.begin(c,out,false);
       else if (into?.phase==='waiting') this.begin(c,into,true);
@@ -262,7 +262,7 @@ export class Riders {
     for (const r of this.trips) {
       const riding=r.seat!=null, p=r.car ?? r.position;
       const d=r.phase==='away'?Infinity:Math.hypot(camera.position.x-p.x,camera.position.z-p.z);
-      if (d>85) {
+      if (!r.player && d>85) {
         if (r.actor) {
           r.actor.walker.group.rotation.set(0,0,0);
           this.extras.free(r.actor); r.actor=null;
@@ -272,7 +272,7 @@ export class Riders {
       if (!r.actor && d<65) r.actor=this.extras.get(r.who.look,r.who);
       if (!r.actor) continue;
       const w=r.actor.walker, g=w.group;
-      w.detail(d>16,d<30,d);
+      if (!r.player) w.detail(d>16,d<30,d);
       if (riding) {
         const body=r.car.bus.model.body;
         body.updateWorldMatrix(true,false);

@@ -8,6 +8,7 @@ export function setupPlacing(my) {
   /** Out of walls, moving cars and trains. */
   const push = (p, r, y) => { const wall = blocks.push(p, r, y); if (me.mode !== 'foot' && under.well(p.x, p.z)) { const x = me.x - p.x, z = me.z - p.z, l = Math.hypot(x, z) || 1; p.x = me.x; p.z = me.z; return { x: x / l, z: z / l }; } return trains?.push(p, r, y) || traffic?.push(p, r) || wall; };
   function put(x, z, yaw) {
+    my.play?.transit?.clear();
     if (fly.on) fly.y += ground.top(x, z) - ground.top(me.x, me.z);   // as high over the new place as over the old one
     Object.assign(me, { x, z, yaw, v: 0, steer: 0, lean: 0, y: ground.top(x, z), low: false });
     look.yaw = look.pitch = 0;
@@ -32,7 +33,7 @@ export function setupPlacing(my) {
     return c ? { car: c } : null;
   }
   function change() {
-    if (mapOnly || me.low) return;
+    if (mapOnly || me.low || my.play?.transit?.trip) return;
     if (me.mode === 'foot') {
       const to = offer(), b = bike.group.position;
       if (to?.bike) { put(b.x, b.z, bike.group.rotation.y); me.mode = 'bike'; } else if (to) board(to.car); else return;
@@ -74,7 +75,7 @@ export function setupPlacing(my) {
   const run = (hit) => { if (hit?.into > 2) my.play.hurt((hit.into - 2) * 0.06); };
 
   function callBike() {
-    if (me.mode !== 'foot' || me.low) return;
+    if (me.mode !== 'foot' || me.low || my.play?.transit?.trip) return;
     const x = me.x + Math.cos(me.yaw) * 0.9, z = me.z - Math.sin(me.yaw) * 0.9;
     bike.group.visible = true; bike.group.position.set(x, ground.top(x, z), z); bike.group.rotation.set(0, me.yaw, 0, 'YXZ');
   }
@@ -83,6 +84,10 @@ export function setupPlacing(my) {
   function swap() { if (fly.on || my.intro < 1) return; if (me.mode === 'foot') callBike(); my.third = true; change(); }
 
   function rescue() {
+    if (my.play?.transit?.trip) {
+      const {x,z,yaw}=my.play.transit.trip.origin;
+      put(x,z,yaw); return;
+    }
     let best = null;
     for (const r of city.roads) for (let i = 0; i + 1 < r.p.length; i++) {
       const [a, b] = [r.p[i], r.p[i + 1]], x = (a[0] + b[0]) / 2, z = (a[1] + b[1]) / 2, d = Math.hypot(x - me.x, z - me.z);
@@ -100,6 +105,7 @@ export function setupPlacing(my) {
   }
 
   function takeOff() {
+    if (my.play?.transit?.trip) return;
     Object.assign(fly, { on: true, y: camera.position.y, rise: 30, vx: 0, vy: 0, vz: 0 });
     Object.assign(me, { yaw: me.yaw + look.yaw, v: 0, steer: 0, lean: 0, low: false });
     look.yaw = 0; look.pitch = Math.min(look.pitch, -0.45); my.intro = 1;

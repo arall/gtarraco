@@ -159,5 +159,8 @@ export function coach(number=349) {
     brakes.color.setHex(c.acceleration<-.35 || c.v<.1 ? 0xff3322 : 0x851f1a);
     for(const {hinge,side} of doors)hinge.rotation.y=side*open*Math.PI/2;
     for(const w of wheels) w.rotation.set(-c.rolled/.51,w.position.z<0?c.steer:0,0,'YXZ');
+    // The city disables automatic world matrices. Doors must follow the bus
+    // even on a call where all seats are empty.
+    root.updateMatrixWorld(true);
   }};
 }

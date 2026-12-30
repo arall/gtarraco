@@ -249,7 +249,7 @@ export class Crowd {
         if ((o.chat -= dt) < 0 || d > 4 || !p.walker.group.visible) this.part(o); else if (Math.floor(o.chat / 4.3) % 2 !== Math.floor((o.chat + dt) / 4.3) % 2) o.says = !(p.says = o.says);
       } else if (o.zone) slow = Math.max(slow, 1.12);
       if (o.phones && !hurry) { slow = 0; this.part(o); }   // he calls the police (src/play/police.js)
-      if (staying && !hurry && !o.phones && o.routine.activity==='work') {
+      if (staying && !hurry && !o.phones && (o.routine.activity==='work' || o.routine.activity==='stay')) {
         const p=o.routine.place, [x,z]=p.door ?? [p.x,p.z];
         if (Number.isFinite(x) && Number.isFinite(z)) { gx=x-o.x; gz=z-o.z; }
       }

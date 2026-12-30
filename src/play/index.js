@@ -14,6 +14,7 @@ import { Extras } from './extras.js';
 import { Jobs, WORK } from './jobs.js';
 import { Police } from './police.js';
 import { Routines } from '../street/routines.js';
+import { outings } from '../street/outings.js';
 import { Riders } from '../street/riders.js';
 import { Transit } from '../player/transit.js';
 import { Cries } from './cries.js';
@@ -347,6 +348,7 @@ async function begin({ renderer, scene, city, ground, blocks, me, keys, clock, s
       traffic.riders.platforms(traffic.group);
       if (traffic.riders.valid.length>=2) transit=new Transit(traffic.riders,me,walker);
     }
+    outings(crowd.routines,traffic.lanes);
   }
   /** Writes the game down. A place under the ground or in the air is not kept, nor one of a town built in part. */
   function record(flying) {

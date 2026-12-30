@@ -9,6 +9,7 @@
     "predev": "npm run fronts",
     "dev": "vite --port 5199 --strictPort",
     "missions": "python3 scripts/checks/check_missions.py",
+    "checks": "node scripts/checks/quick.mjs",
     "build": "npm run missions && npm run fronts && vite build --mode open",
     "build:tiles": "npm run fronts && VITE_PACKED=1 vite build --mode open && node scripts/houses/bake_fronts.mjs",
     "prepare": "git config core.hooksPath .githooks || exit 0",

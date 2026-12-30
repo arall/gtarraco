@@ -53,6 +53,7 @@ Points below the first star fade, 0.02 a second. With a star they do not: only h
 - A normal run is 4.3 m/s and 0.12 more for every star. At most 8 agents are on foot at once (`AGENTS`); cars come 4 s apart or more (`EVERY`).
 - The first time a force comes, and when a street is closed, the screen says so (`force_*` in `src/ui/i18n.js`); for the Guàrdia Urbana it does not.
 - Cars that are there already stay when the stars change; only what is missing is sent.
+- When the player is seen walking slowly or standing, a patrol stopped for 6 s within 45 m outside a turn lets its crew out even in a queue (`STUCK`, `STAYS`).
 - The order is a rule of the game: in truth each force has its own duties. Policia Nacional, Guàrdia Civil and army do not come.
 
 **Closed street** (`BLOCK`): from three stars on, for who is seen and moves faster than 5 m/s in a car or on the bike. One or two Atecas stand across the street 80 to 190 m ahead, where he does not see them appear. Two agents a car get out when he is seen within 45 m.
@@ -95,7 +96,7 @@ node scripts/checks/play_systems_check.mjs OUTDIR    # struck, chased, caught, f
 `cars.html?cars=mossos_ateca,arro_sprinter`, `cars.html?cars=none&heli=0` and `people.html?police=gut,mossos,arro,gei` show them alone; `playground/paths.html` how they find their way. `playground/wanted.html` shows the call, what they know and the watched place from above, with sliders for `CALL`, `RULES` and `HOT`; what is found good there has to be written into `police.js`.
 
 ## Open
-- Clothes cannot be changed yet, so only time, an arrest, the hospital or a night at home make them forget the person. Cameras, alarms and masks do not exist. Times and distances of the call and of the watched place are guessed.
+- On foot, change clothes at home or at a corner shop. Prices in `src/play/wardrobe.js` are guessed. An unseen change of headwear, glasses, top or trousers makes the police forget the person, keeping the vehicle, stars and watched place. Shoes alone have no effect. A caller who sees the change can still describe the person. Cameras, alarms and masks do not exist. Times and distances of the call and of the watched place are guessed.
 - Who flees on wheels is hunted off the lanes (`HUNTS`, `hunt` in `police.js`): from two stars on the nearest car pushes from behind and the next one tries to get before him. A push does not count against who is pushed. While he races, cars join in near him where he does not see them come (`CLOSE`), and one that falls far behind is replaced (`LAGS`). Who races through the town is reported every few seconds by those he passes (`CALLS`), so the cars know where to go though none sees him; that does not count as seen. Nobody shoots. Their station (Carrer de l'Arquebisbe Josep Pont i Gol) lies some 300 m beyond the edge of the map, so one comes out of that of the Policia Nacional.
 - The siren of the Guàrdia Urbana is made from the tones of the maker of their light bars; somebody who knows the real one found it the same by ear (December 2026). When it wails and when it yelps is guessed. There is no recording of it with a free licence.
 - The closed street was tried by placing it, not yet in a chase by car. The sound of the helicopter was not yet judged by ear.

@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import './play.css';
+import { dress as equip, rack, initial } from './wardrobe.js';
 import { language, onLanguage, t } from '../ui/i18n.js';
 import { Living } from './cast.js';
 import { CLERK, room } from './rooms.js';
@@ -36,7 +37,7 @@ export async function setupPlay(game) {
 }
 
 /** From main.js: `clock` { minute }, `settle(x, z, yaw)` puts the player there on foot, `reach()` metres to what one could get on, `offer()` what that is and `change()` gets on it, `street()`; `zone` when only a part is built; `garage` { car, mend(), paint(colour), keep(x, z, yaw), out(kept, x, z) } is about the driven car. */
-async function begin({ renderer, scene, city, ground, blocks, me, keys, clock, settle, reach, offer, change, street, zone, traffic, crowd, cars, garage }) {
+async function begin({ renderer, scene, city, ground, blocks, me, keys, clock, settle, reach, offer, change, street, zone, traffic, crowd, cars, garage, walker }) {
   const [listed, own, items, names] = await Promise.all([get('city/places.json'), get('city/places_own.json'), get('items.json'), get('missions/index.json')]);
   const places = new Map([...listed, ...own].filter((p) => !p.gone).map((p) => [p.id, p])), missions = await Promise.all(names.map(async (id) => ({ id, ...await get(`missions/${id}/mission.json`) })));
   const cast = {}, state = new State(), say = (texts) => texts[language()] ?? texts.ca;
@@ -203,9 +204,33 @@ async function begin({ renderer, scene, city, ground, blocks, me, keys, clock, s
   const sold = (p) => Object.keys(items).filter((i) => items[i].at?.includes(p.kind));
   const row = (name, more, ...buttons) => h('div', { className: 'row' }, h('div', {}, h('strong', {}, name), h('small', {}, more)), ...buttons);
 
+  const dress = () => { state.wearing = { ...initial, ...state.wearing }; equip(walker, state.wearing); };
+  dress();
+  function wardrobe(page, again, shop) {
+    if (me.mode !== 'foot') return;
+    page.append(h('h3', {}, t('wardrobe')));
+    for (const [slot, items] of Object.entries(rack)) {
+      const owns = (name) => !items[name].price || state.outfits.includes(name);
+      const select = h('select', { className: 'garment' }); select.dataset.slot = slot; select.setAttribute('aria-label', t(`slot_${slot}`));
+      for (const [name, { price }] of Object.entries(items)) if (shop || owns(name)) select.add(new Option(t(`item_${name}`) + (owns(name) ? '' : ` · ${euro(price)}`), name));
+      select.value = state.wearing[slot];
+      const b = h('button', { onclick: () => {
+        const name = select.value;
+        if (!owns(name)) { if (!state.pay(items[name].price)) return; state.outfits.push(name); }
+        state.wearing[slot] = name; dress(); if (slot !== 'shoes') police.changeClothes(); state.save(); purse(); again();
+      } });
+      select.onchange = () => {
+        const name = select.value, wearing = state.wearing[slot] === name;
+        b.dataset.outfit = name; b.textContent = t(wearing ? 'wearingOutfit' : owns(name) ? 'wearOutfit' : 'buyOutfit');
+        b.disabled = wearing || (!owns(name) && Math.max(state.cash, state.bank) < items[name].price);
+      };
+      select.onchange(); page.append(row(t(`slot_${slot}`), '', select, b));
+    }
+  }
   /** A counter without a room of its own yet: a window with what is sold. */
   function sells(p) {
     menu.counter(p.name, (page, again) => {
+      if (p.kind === 'corner_shop') wardrobe(page, again, true);
       for (const i of sold(p)) {
         const b = h('button', { onclick: () => { if (!state.pay(items[i].price)) return; if (items[i].here) state.feel(items[i].effects); else state.take(i); again(); } }, t(items[i].here ? 'eat' : 'buy')); b.dataset.item = i;
         b.disabled = Math.max(state.cash, state.bank) < items[i].price; const e = row(say(items[i].name), [step()?.items?.includes(i) && t('neededNow'), menu.effects(i), state.bag[i] && `× ${state.bag[i]}`].filter(Boolean).join(' · '), h('span', { className: 'price' }, euro(items[i].price)), b); e.prepend(menu.icon(i)); page.append(e);
@@ -243,8 +268,10 @@ async function begin({ renderer, scene, city, ground, blocks, me, keys, clock, s
 
   /** Home: a bed, and room for a few cars. */
   function home(p) {
-    if (police.stars) { tell(t('notNow')); return; }
+    if (police.stars && me.mode !== 'foot') { tell(t('notNow')); return; }
     menu.counter(p.name, (page, again) => {
+      wardrobe(page, again, false);
+      if (police.stars) return;
       const bed = (label, act, key) => { const b = h('button', { onclick: () => { act(); menu.shut(); } }, t(label)); b.dataset.do = key; return b; };
       page.append(row(t('bed'), t('bedHelp'), bed('nap', () => sleep(4 * 60), 'nap'), bed('night', () => sleep(0), 'night')));
       if (garage.car) { const b = h('button', { onclick: () => { const [x, z] = door(p); state.garage.push(garage.keep(x, z, Math.atan2(p.x - x, p.z - z))); state.save(); again(); } }, t('keepCar')); b.dataset.do = 'keep'; b.disabled = state.garage.length >= ROOM; page.append(row(garage.car.kind.title, t('garageRoom', { n: state.garage.length, most: ROOM }), b)); }
@@ -295,7 +322,7 @@ async function begin({ renderer, scene, city, ground, blocks, me, keys, clock, s
   /** Writes the game down. A place under the ground or in the air is not kept, nor one of a town built in part. */
   function record(flying) { state.minute = Math.round(clock.minute * 10) / 10; if (!flying && !me.low && !zone) state.at = { x: Math.round(me.x * 10) / 10, z: Math.round(me.z * 10) / 10, yaw: Math.round(me.yaw * 100) / 100 }; return state.save(); }
   /** A kept game, or a new one. */
-  function load(kept) { jobs.stop(); police.clear(); state.set(kept); last = clock.minute = state.minute ?? MORNING; if (state.at) settle(state.at.x, state.at.z, state.at.yaw); else settle(); state.save(); play.loaded?.(); }
+  function load(kept) { jobs.stop(); police.clear(); state.set(kept); dress(); last = clock.minute = state.minute ?? MORNING; if (state.at) settle(state.at.x, state.at.z, state.at.yaw); else settle(); state.save(); play.loaded?.(); }
   const menu = makeMenu({
     state, items, say, euro, follow, now: hour, chart: (mode) => play?.chart?.(mode), get volume() { return play.volume; },
     missions: () => missions.map((m) => { const s = step(m), over = state.done.includes(m.id) && !s; return { id: m.id, title: say(m.title), done: state.done.includes(m.id), followed: mission() === m, far: s && opened(m) && where(s) ? far(...door(where(s))) : '', goal: over ? '' : say(s.goal), step: state.step[m.id] || 0, steps: m.steps.length, locked: opened(m) ? '' : m.after.filter((id) => !state.done.includes(id)).map((id) => say(missions.find((q) => q.id === id).title)).join(', ') }; }),

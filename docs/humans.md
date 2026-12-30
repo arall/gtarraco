@@ -29,5 +29,5 @@ The pictures are those of the packs, smaller and recoloured. No photograph of ou
 ## Open
 - Dark patches on the chest of the polo shirt (`namuhekam_male_polo_shirt`), and white splinters by the hands when riding in first person (`headless` cuts the sleeves).
 - Boada is a likeness by eye. The crowd has no moving faces, and nobody below some 18 years.
-- Hairdressers and clothes shops: the player is baked whole as yet; to change his clothes he should be put together as the crowd is, with the finer pieces.
+- `src/play/wardrobe.js` dresses the playable `Person` from the men's rack of `folk.json` at its finest level. The fixed face and body now come from the crowd too. The old `player.glb` remains available to the human viewer. Add a sale item by slot, `as` and zero-based variant within that cut, with a stable item key for saved games. Try combinations and police recognition in `playground/wardrobe.html`. Some shorts and sports shoes show skin through the ankle while walking. Hairdressers are still missing.
 - Not measured on telephones, which get pictures of half the size. Beyond 32 m flat pictures might be cheaper still.

@@ -112,7 +112,7 @@ class Throng extends THREE.Mesh {
     const { sun } = this, ids = this._indirectTexture.image.data; this.lens.setFromProjectionMatrix(this.view.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse)); let n = 0, people = 0, triangles = 0;
     for (const p of stock.people) {
       if (!p.group.visible || (sun && !p.casts)) continue; this.ball.center.copy(p.group.position).y += 0.9; if (!this.lens.intersectsSphere(this.ball)) continue; people++; const level = sun ? Math.max(2, p.level) : p.level;
-      for (const [slot, piece] of p.wears) { const l = piece.levels[level]; if (!l || (sun && slot === 7)) continue; this._multiDrawStarts[n] = l.i * 4; this._multiDrawCounts[n] = l.count; ids[n++] = p.seat * SLOTS.length + slot; triangles += l.count / 3; }
+      for (const [slot, piece] of p.wears) { const l = piece.levels[level]; if (!l || (sun && slot === 7) || (p.own?.value && !sun && ![4, 5].includes(slot))) continue; this._multiDrawStarts[n] = l.i * 4; this._multiDrawCounts[n] = l.count; ids[n++] = p.seat * SLOTS.length + slot; triangles += l.count / 3; }
     }
     this._multiDrawCount = n; this._indirectTexture.needsUpdate = true; this.stats = { people, pieces: n, triangles };
   }
@@ -139,6 +139,19 @@ export class Person extends Human {
     set(0, skin.map((v, i) => 1 + (Math.min(1.5, Math.max(0.55, v * 1.12 / T[i])) - 1) * k)); set(1, lin(look.hairs ?? 0x2e2018)); set(2, lin(look.tops ?? 0xeeeeee)); set(3, lin(look.dress ? look.tops : look.lows ?? 0x23293a)); set(4, lin(look.shoes ?? 0x1d1d1f)); set(5, lin(look.bags || look.shoes || 0x6b4329), second[0]);
     set(6, [head.skin, look.pattern === 'stripes' ? 1 : look.pattern === 'print' ? 2 : { police: 3, mossos: 4, arro: 5, gei: 6 }[look.pattern] ?? 0, second[1]], second[2]); set(7, [Math.max(-0.12, Math.min(1, ((look.wide || 1) - 0.98) * 2.6 + (look.build || 0) * 0.5)), 0, 0], 0); stock.inks.needsUpdate = true;
     this.root.scale.setScalar(look.scale || 1); this.meshes = [];
+  }
+
+  /** Explicit cuts for the player. Keep the head and hair chosen by dress. */
+  equip(parts) {
+    const rack = stock.by[this.look.sex];
+    this.wears = this.wears.filter(([slot]) => slot === 0 || (slot === 1 && !parts.hat.as));
+    for (const [slot, { as, variant = 0 }] of Object.entries(parts)) {
+      if (!as) continue;
+      const piece = rack[slot].filter((p) => !p.copy && p.as === as)[variant];
+      if (!piece) throw new Error(`Missing ${slot}: ${as} ${variant}`);
+      this.wears.push([SLOTS.indexOf(slot), piece]);
+    }
+    this.level = 0;
   }
 
   /** Which version is drawn, and whether it throws a shadow. */

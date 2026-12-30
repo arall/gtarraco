@@ -55,7 +55,13 @@ export class Police {
   matches(d) {
     const k = this.known, { mode } = this.me; if (!k) return true;
     if ((k.look && k.look === this.guise) || (k.person && mode !== 'car')) return true;
-    return (k.person || !k.look) && d < RULES.CLOSE;
+    return (k.person || (!k.look && !k.changed)) && d < RULES.CLOSE;
+  }
+  changeClothes() {
+    if (this.seen || this.eyes.some((o) => this.sees(o)) || this.air.sees(this.me)) return;
+    if (this.known) Object.assign(this.known, { person: false, changed: true });
+    if (this.call && !this.sees(this.call.who)) Object.assign(this.call.tells, { person: false, changed: true });
+    this.changed();
   }
   /** They have him before their eyes: now they know what he looks like. */
   learn(d) { const { mode } = this.me; this.known = { look: this.guise ?? this.known?.look ?? null, person: !!this.known?.person || mode !== 'car' || d < RULES.CLOSE }; this.eyed = true; }
@@ -87,7 +93,7 @@ export class Police {
     if (here && who.fallen) { if (c.down) return; this.hush(); const other = this.witness(c.at, WITNESS, who); if (other) this.ring(other, { kind: c.kind, points: c.points, at: c.at, tells: c.tells }); else this.changed(); return; }
     c.down = false; c.left -= dt; if (here) who.phones = c.left < c.talk; if (c.left > 0) return;
     this.hush(); const { owed } = this; this.owed = 0; if (!this.known || !this.stars) this.known = { look: null, person: false, ...(this.hot && this.known) };
-    this.known = { look: c.tells.look ?? this.known.look, person: this.known.person || c.tells.person }; this.report(owed, c.kind, c.at, true);
+    this.known = { look: c.tells.look ?? this.known.look, person: this.known.person || c.tells.person, ...(c.tells.changed && { changed: true }) }; this.report(owed, c.kind, c.at, true);
   }
 
   /** The police know of it now. */
@@ -248,7 +254,9 @@ export class Police {
     }
     for (const u of this.units) {
       const c = u.car, d = Math.hypot(c.x - me.x, c.z - me.z), there = c.lane === u.goal.lane && Math.abs(c.s - u.goal.s) < 7, walks = there && foot && slow && !this.there && u.goal.foot > 0;   // no nearer by car: on foot from here, seen or not
-      u.wants = slow && (this.seen || (foot && !this.there && u.goal.foot > 0)); u.halt = this.seen && slow && (d < (u.halt ? STAYS : NEAR * 0.6) || (foot && there)) || walks || this.agents.some((a) => a.unit === u && (d < 60 || a.comes > 0 || a.lost > 5));
+      // Traffic may count a stationary queue as normal even behind another patrol.
+      u.waiting = foot && slow && this.seen && d < STAYS && !c.turn && Math.abs(c.v) < 0.2 ? (u.waiting ?? 0) + dt : 0;
+      u.wants = slow && (this.seen || (foot && !this.there && u.goal.foot > 0)); u.halt = this.seen && slow && (d < (u.halt ? STAYS : NEAR * 0.6) || (foot && there) || u.waiting >= STUCK) || walks || this.agents.some((a) => a.unit === u && (d < 60 || a.comes > 0 || a.lost > 5));
       if (u.halt && c.v < 0.6 && u.crew > 0 && this.agents.length < AGENTS && slow && (walks || (this.seen && (d < STAYS || (foot && there))))) { u.crew--; this.alight(c, u); }
       // Nothing moves before them: on foot from here
       else if (stars && foot && slow && this.last && !c.turn && c.stuck > STUCK && d < LEAVES) { if (u.crew > 0 && this.agents.length < AGENTS) this.tells('stuck'); for (; u.crew > 0 && this.agents.length < AGENTS; u.crew--) this.alight(c, u); this.plan = 0; }

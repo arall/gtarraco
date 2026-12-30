@@ -12,7 +12,7 @@ The phone can cancel a taxi until boarding. Press E or tap the prompt by the sto
 
 092 and 112 send a patrol or ambulance to a nearby stretch of road for 15 seconds. A reported pedestrian injury also calls the SEM. `src/play/calls.js` keeps one active vehicle per service. These cars respond with sirens, without joining a pursuit. Crews stay inside. Calls are simulated entirely in-game. The last 20 messages last until a game is loaded. If the browser offers a local voice for the selected language, it can read the operator and driver lines aloud. The text works independently of voice availability.
 
-Checks: `node scripts/checks/calls_check.mjs` runs routes over the lane graph. `node scripts/checks/calls_city.mjs` uses the dev server and accelerates the driving part of the test while pedestrians are paused.
+Checks: `node scripts/checks/calls_check.mjs` runs routes over the lane graph. `node scripts/checks/calls_city.mjs` uses the dev server and accelerates the driving part of the test while pedestrians are paused. `node scripts/checks/calls_rides.mjs` rides whole trips from three quarters with pedestrians, traffic and lights, some twenty times as fast as the game.
 
 The Octavia III estate follows the taxi queue in [Diari Més, Cristina Aguilar](https://www.diarimes.com/es/tarragona/180226/coches-grises-uniforme-medidas-del-taxi-tarraconense-para-combatir-intrusismo-laboral_41625.html). The diagonal, small shield and roof display follow the views in [Diari Més](https://www.diarimes.com/es/tarragona/210810/els-taxistes-tarragonins-treballen-per-tenir-vehicles-set-vuit-places_103820.html) and [STAC](https://stac.cat/los-taxistas-de-tarragona-quieren-modificar-su-reglamento-para-poder-competir-con-mayor-igualdad/). The number 42 is illustrative.
 

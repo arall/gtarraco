@@ -2,6 +2,7 @@ import { chance } from './cars.js';
 import { FRONT, EXIT, opening, stopNames } from './emt.js';
 import { aboard, seats, transfer, sample } from './boarding.js';
 import { walkFrom } from './routines.js';
+import { commutes } from './commutes.js';
 
 // The bus stops in lane. Find the projection of each door on an unobstructed
 // footway on the right. Keep these attachments private to the trip: they must
@@ -118,7 +119,7 @@ const distance=points=>points.slice(1).reduce((s,p,i)=>s+Math.hypot(p.x-points[i
 export class Riders {
   constructor(crowd,traffic,extras,buses=traffic.all.filter(c=>c.bus)) {
     this.crowd=crowd; this.traffic=traffic; this.extras=extras;
-    this.buses=buses; this.trips=[]; this.lastVisit=new Map();
+    this.buses=buses; this.trips=[]; this.lastVisit=new Map(); this.workers=[];
     if (!buses.length) return;
     this.stops=stopsFor(crowd,traffic,buses[0]);
     const places=new Map(crowd.routines.list.map(r=>[r.work,r.place]));
@@ -137,6 +138,12 @@ export class Riders {
         place:to.outbound.place?.id,from:from.index,to:to.index};
       this.trips.push({who,from,to,approach,walk:to.outbound.points,phase:'away',seat:null,car:null});
     }
+  }
+
+  shifts() {
+    if (this.workers.length || !this.trips.length) return;
+    this.workers=commutes(this,clearWalk);
+    this.trips.unshift(...this.workers);
   }
 
   // A passenger is already at the kerb for buses starting at their stop.
@@ -164,10 +171,11 @@ export class Riders {
 
   update(dt,camera) {
     if (!this.trips.length) return;
+    for (const worker of this.workers) worker.depart(this,this.crowd.routines.time);
     for (const c of this.buses) {
       const b=c.bus;
       if (b.previousStop===b.stop) continue;
-      const r=this.trips.find(o=>o.from.index===b.stop && o.phase==='away');
+      const r=this.trips.find(o=>!o.shift && o.from.index===b.stop && o.phase==='away');
       const call=b.calls[b.stop];
       if (r) this.prepare(r,b.previousStop==null && c.lane===call.lane && Math.abs(c.s-call.s)<.35 && !c.v);
       b.previousStop=b.stop;
@@ -176,6 +184,11 @@ export class Riders {
       if (r.phase==='approach' || r.phase==='walk') {
         const inbound=r.phase==='approach', path=inbound?r.approach:r.walk;
         const next=r.metres+r.who.look.pace*dt, position=pointAlong(path,next);
+        // Leave room at the front door for the person ahead in the queue.
+        if (inbound && Math.hypot(position.x-r.from.front.x,position.z-r.from.front.z)<.9 &&
+            this.trips.some(o=>o!==r && o.from===r.from && (o.phase==='waiting' || o.phase==='boarding'))) {
+          r.waiting=true; continue;
+        }
         const {ground,blocks}=this.crowd;
         const blocked=blocks.push({x:position.x,z:position.z},.24,ground.at(position.x,position.z));
         if (blocked) { r.waiting=true; continue; }
@@ -186,7 +199,10 @@ export class Riders {
     }
     for (const c of this.buses) this.exchange(c,dt);
     for (const r of this.trips) {
-      if (r.phase==='arrived') { r.finished=this.traffic.time; r.phase='done'; }
+      if (r.phase==='arrived') {
+        r.finished=this.traffic.time; r.phase='done';
+        if (r.shift) r.arrive(this.crowd.routines.time);
+      }
       if (r.phase==='done' && this.traffic.time-r.finished>6 && (!r.actor || !camera || !inView(camera,r.position))) r.phase='away';
     }
     if (this.extras && camera) this.draw(dt,camera);

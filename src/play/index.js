@@ -339,7 +339,10 @@ async function begin({ renderer, scene, city, ground, blocks, me, keys, clock, s
     crowd.routines=new Routines(crowd,clock);
     crowd.routines.shops(places.values());
     const buses=traffic.fleet();
-    if (buses.length) traffic.riders=new Riders(crowd,traffic,extras,buses);
+    if (buses.length) {
+      traffic.riders=new Riders(crowd,traffic,extras,buses);
+      traffic.riders.shifts();
+    }
   }
   /** Writes the game down. A place under the ground or in the air is not kept, nor one of a town built in part. */
   function record(flying) { state.minute = Math.round(clock.minute * 10) / 10; if (!flying && !me.low && !zone) state.at = { x: Math.round(me.x * 10) / 10, z: Math.round(me.z * 10) / 10, yaw: Math.round(me.yaw * 100) / 100 }; return state.save(); }

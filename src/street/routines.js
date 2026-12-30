@@ -112,6 +112,7 @@ export class Routines {
   }
 
   reset(r) {
+    if (r.commute) return r.commute.reset(this.time);
     const travel=r.metres/r.who.look.pace;
     r.out=r.start*SECONDS-travel; r.back=r.end*SECONDS;
     r.activity='home'; r.goal=r.home; r.completed=false; r.blocked=null; r.arrived=null;
@@ -121,6 +122,7 @@ export class Routines {
   // Outside the active crowd only the schedule, route and progress survive.
   // The next query advances directly to the right leg without ticking a body.
   advance(r,t=this.time) {
+    if (r.commute) return; // the bus, including delays, determines arrival
     const pace=r.who.look.pace;
     const returning=t>=r.back, distance=(t-(returning?r.back:r.out))*pace;
     if (distance<0 || distance>=r.metres-1e-6) {

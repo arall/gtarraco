@@ -11,7 +11,7 @@ try {
   const start=await page.evaluate(()=>{
     const {camera,renderer,traffic:t,finisher}=game;
     renderer.setAnimationLoop(null);
-    const service=t.riders,c=t.buses[0],r=service.trips.find(o=>!o.from.index);
+    const service=t.riders,c=t.buses[0],r=service.trips.find(o=>!o.shift && !o.from.index);
     const player={x:-144,z:551,y:7,yaw:0,long:.25,wide:.3,v:0};
     const body=c.bus.model.body;
     c.bus.model.draw(c); body.updateWorldMatrix(true,false);
@@ -33,7 +33,7 @@ try {
   }
   const ride=await page.evaluate(()=>{
     const {camera,traffic:t}=game, c=t.buses[0], service=t.riders;
-    const r=service.trips.find(o=>!o.from.index);
+    const r=service.trips.find(o=>!o.shift && !o.from.index);
     for(let i=0;i<480 && c.v<1;i++) tickStation();
     const here=camera.position.clone();
     camera.position.x+=150; service.draw(0,camera);

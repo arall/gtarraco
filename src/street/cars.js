@@ -37,17 +37,22 @@ export class Cars {
       const name = pick(often, chance(x, z, 1)), nearer = side * (0.9 - catalogue[name].size[1] / 2), year = +pick(Object.entries(fleet.cars[name].years), chance(x, z, 2));
       return this.stand({ name, year, colour: colour(colours, year, chance(x, z, 3), chance(x, z, 4)), code: plate(year, chance(x, z, 5), chance(x, z, 6)), x: x + nearer * Math.cos(yaw), z: z - nearer * Math.sin(yaw), yaw });
     });
-    for (const [name, entry] of Object.entries({ ...catalogue, ...service })) {
-      const k = this.kinds[name] = Object.assign(kind(entry), { title: entry.name, shape: entry.body, horn: entry.horn, kg: (fleet.cars[name] ?? entry).kg, kw: (fleet.cars[name] ?? entry).kw }), m = k.mesh = new THREE.InstancedMesh(k.body, k.material, 24);
-      m.setColorAt(0, new THREE.Color()); k.codes = new THREE.InstancedBufferAttribute(new Float32Array(48), 2); k.body.setAttribute('code', k.codes); this.show(m);
-      k.farBody = k.distant().setAttribute('code', k.codes);
-    }
+    for (const [name, entry] of Object.entries({ ...catalogue, ...service })) this.register(name, entry, fleet.cars[name]);
     for (const c of this.all) this.stop(c);
     for (const rim of Object.keys(RIMS)) this.wheels[rim] = this.show(new THREE.InstancedMesh(wheel(1, rim), this.round, MOST * 4));
     this.eye = { x: 1e9, z: 0 };
   }
 
   show(m) { m.count = 0; m.frustumCulled = false; m.castShadow = m.receiveShadow = true; m.layers.enable(SHADOW); this.group.add(m); return m; }
+
+  register(name, entry, specs = entry) {
+    const k = this.kinds[name] = Object.assign(kind(entry), { title: entry.name, shape: entry.body, horn: entry.horn, kg: specs.kg, kw: specs.kw });
+    const m = k.mesh = new THREE.InstancedMesh(k.body, k.material, 24);
+    m.setColorAt(0, new THREE.Color()); k.codes = new THREE.InstancedBufferAttribute(new Float32Array(48), 2);
+    k.body.setAttribute('code', k.codes); this.show(m);
+    k.farBody = k.distant().setAttribute('code', k.codes);
+    return k;
+  }
 
   /** Sets a car on the ground under its four wheels. */
   stand(c) {

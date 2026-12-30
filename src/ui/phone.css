@@ -1,0 +1,32 @@
+#handset, #mobile { position:fixed; z-index:4; right:var(--right,20px); bottom:var(--low,20px); color:#fff; }
+#handset { cursor:pointer; display:grid; place-items:center; background:var(--glass); border:1px solid #ffffff40; border-radius:50%; width:44px; height:44px; }
+#handset .sign { width:21px; height:21px; }
+#handset:hover { background:#12594e; }
+body:is(.indoors,.titled,[data-mode=fly],:has(#pause[open]),:has(#loading:not(.gone))) :is(#mobile,#handset), #handset[aria-expanded=true] { display:none; }
+body:not(.touch) #handset { top:64px; bottom:auto; right:16px; }
+.touch #handset { top:63px; bottom:auto; }
+body:has(#handset) #tray { padding-right:52px; }
+body:has(#mobile:not([hidden])) #told { visibility:hidden; }
+#mobile { width:min(296px, calc(100vw - 32px)); height:min(508px, calc(100dvh - 40px)); box-sizing:border-box; display:flex; flex-direction:column; font:500 16px/1.35 system-ui,sans-serif; background:radial-gradient(ellipse at 0 0,#194755,transparent 70%),#111c29; border:6px solid #0a0e13; border-radius:34px; box-shadow:0 0 0 1px #8b96a6,0 14px 36px #0007; overflow:hidden; }
+#mobile[hidden] { display:none; }
+@media(prefers-reduced-motion:no-preference) { #mobile { animation:pick-up .2s ease-out; } }
+@keyframes pick-up { from { transform:translateY(45px); opacity:0; } }
+#mobile header { display:flex; justify-content:space-between; align-items:center; padding:5px 9px 0 20px; font-size:13px; font-weight:650; }
+#mobile header span { letter-spacing:.06em; }
+#mobile button { display:flex; align-items:center; gap:12px; color:inherit; font:inherit; font-weight:620; text-align:left; cursor:pointer; padding:12px; border-radius:16px; border:0; background:#ffffff10; width:100%; margin-bottom:8px; min-height:44px; }
+#mobile header button { font-size:25px; width:44px; padding:0; justify-content:center; background:transparent; margin:0; }
+#mobile button:hover, #mobile button:focus-visible { background:#ffffff28; }
+#mobile button span { flex:1; }
+#mobile .mobile-content { overflow:auto; padding:6px 14px 20px; overscroll-behavior:contain; touch-action:pan-y; }
+#mobile h2 { font-size:24px; margin:10px 4px 18px; letter-spacing:-.03em; }
+#mobile small { display:block; color:#b4c9d8; font-weight:500; font-size:13px; margin:3px 0; }
+#mobile strong { font-size:30px; }
+#mobile .sign { width:24px; height:24px; }
+#mobile [data-contact] .sign { padding:9px; border-radius:14px; color:#101923; background:#ffce67; }
+#mobile [data-contact=police] .sign { background:#8cbfff; }
+#mobile [data-contact=ambulance] .sign { background:#90ebc0; }
+#mobile .dial { background:#69edbd; color:#0c2928; justify-content:center; margin-top:22px; }
+#mobile .dial:hover, #mobile .dial:focus-visible { background:#b7ffe2; }
+#mobile .inbox { justify-content:space-between; margin-top:22px; color:#9fe9e0; }
+#mobile article { padding:10px 6px; border-top:1px solid #ffffff22; }
+#mobile:after { content:''; width:92px; height:4px; border-radius:3px; background:#ffffff90; margin:auto auto 8px; flex-shrink:0; }

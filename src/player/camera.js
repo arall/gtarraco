@@ -21,6 +21,14 @@ export function setupCamera(my) {
 
   let drift = 0;
   function film(dt) {
+    if (my.play?.calls?.riding) {
+      const yaw = me.yaw + look.yaw, r = my.third ? 7 : 3.6;
+      aim.set(me.x,me.y+1.2,me.z);
+      eye.set(me.x+Math.sin(yaw)*r,me.y+Math.max(1.8,3-look.pitch*2),me.z+Math.cos(yaw)*r);
+      const clear = blocks.free(me.x,me.z,eye.x,eye.z,me.y+1.8);
+      if (clear < 1) { eye.lerpVectors(aim,eye,Math.max(.1,clear-.06)); eye.y=Math.max(eye.y,me.y+2.4); }
+      camera.position.copy(eye); camera.lookAt(aim); range(); return;
+    }
     const trip=my.play?.transit?.trip;
     if (trip?.car) {
       const body=trip.car.bus.model.body, seated=trip.phase==='riding';

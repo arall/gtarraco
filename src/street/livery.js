@@ -10,7 +10,8 @@ const BLOCKS = [0.17, 0.45, 0.714, 0.96], WHITE = 0.51;   // where blue and yell
 export const LAYERS = { left: 0, right: 1.4, top: 2.8, foot: 0.12, high: 4.7 };   // metres on the sheet of words
 
 /** What the picture must hold so that a white car shows this colour there: paint is taken away from it. */
-const c = new THREE.Color(), taken = (colour) => { c.set(colour); return `#${c.setRGB(1 - c.r, 1 - c.g, 1 - c.b).getHexString()}`; };
+const c = new THREE.Color();
+export const taken = (colour) => { c.set(colour); return `#${c.setRGB(1 - c.r, 1 - c.g, 1 - c.b).getHexString()}`; };
 const NAVY = '#1c3768', DARK = '#10162b', SCARLET = '#c8281f', PALE = '#cfd2d4';
 export const PAINTS = { mosBlue: [taken(NAVY), 255], mosDark: [taken(DARK), 255], mosRed: [taken(SCARLET), 255], mosPale: [taken(PALE), 255], gutBlue: [taken(BLUE), 255], gutYellow: [taken(YELLOW), 255], gutRed: [taken(RED), 255], gutSilver: [taken(SILVER), 255] };
 
@@ -62,6 +63,10 @@ export function letters({ livery, span = LAYERS.high }, { L, W, H, base, axles }
   /** The mark of the town: waves in a round. */
   const waves = (ink, x, y, r) => { g.save(); g.beginPath(); g.arc(x, y, r, 0, 7); g.clip(); g.strokeStyle = INK[ink]; g.lineWidth = r * 0.27; for (let i = -2; i <= 2; i++) { g.beginPath(); for (let j = -10; j <= 10; j++) g.lineTo(x + j * r / 10, y + i * r * 0.42 + Math.sin(j * 0.75 + i * 0.9) * r * 0.13); g.stroke(); } g.restore(); };
   const sheeted = () => { const t = new THREE.DataTexture(new Uint8Array(g.getImageData(0, 0, wide, wide).data.buffer), wide, wide); return shedTexture(Object.assign(t, { magFilter: THREE.LinearFilter, minFilter: THREE.LinearMipmapLinearFilter, generateMipmaps: true, anisotropy: 8, needsUpdate: true })); };
+  if (livery.words) {
+    livery.words({ g, k, big, say, INK, L, W, H });
+    return sheeted();
+  }
   if (livery.of) {
     const dark = livery.of === 'arro', ink = dark ? 'white' : 'blue', bold = 700;
     /** The mark of the Generalitat, simpler: four bars in a frame. */
@@ -94,6 +99,6 @@ export function letters({ livery, span = LAYERS.high }, { L, W, H, base, axles }
 export const inks = ({ of } = {}) => ['#f2f3f1', of ? NAVY : BLUE, '#101216', of ? '#f2f3f1' : YELLOW].map((c) => new THREE.Color(c));
 export const READ = `
   { vec2 q = vec2(-1.); float along = vOn.z + size.x * .5, big = size.z / ${LAYERS.high};
-    if (a.x > a.y && a.x > a.z * .8) q = vec2(vOut.x < 0. ? along : size.x - along, 1.4 * big + ${LAYERS.foot} - vOn.y + (vOut.x < 0. ? 0. : ${LAYERS.right} * big)); else if (a.y > a.z) q = vec2(along, ${LAYERS.top} * big + size.y * .5 + vOn.x);
+    if (a.x > a.y && a.x > a.z * .8) q = vec2(vOut.x < 0. ? along : size.x - along, 1.4 * big + ${LAYERS.foot} - vOn.y + (vOut.x < 0. ? 0. : ${LAYERS.right} * big)); else if (a.y > a.z || pane) q = vec2(along, ${LAYERS.top} * big + size.y * .5 + vOn.x);
     if (a.x > a.y ? vOn.y > ${LAYERS.foot + 0.02} && vOn.y < 1.4 * big : true) { vec3 say = textureGrad(words, q / size.z, px / size.z, py / size.z).rgb * step(0., q.x) * paint; diffuseColor.rgb = mix(mix(mix(diffuseColor.rgb, ink[0], say.r), ink[1], say.g), ink[2], say.b); }
     if (vDark > .55 && vDark < .7) diffuseColor.rgb = ink[3]; }`;   // mirrors

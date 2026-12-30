@@ -104,6 +104,7 @@ export class Police {
 
   /** The police know of it now. */
   report(points, kind, at, called = false) {
+    if (kind === 'person' || kind === 'police') this.injury?.(at);
     const had = this.stars; this.points = Math.min(MOST, this.points + points); const n = this.stars;
     if (n > had || (called && n && !this.seen)) { this.last = { x: at.x, z: at.z }; this.hidden = 0; this.there = false; this.plan = 0; }
     if (n && !had) { this.wait = 2; this.chase(); } this.peak = Math.max(this.peak, n); this.changed(); this.tells('deed', kind, { ...at, called });

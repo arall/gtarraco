@@ -7,7 +7,7 @@ const KEYS = {
   bike: [['W', 'pedal'], ['S', 'brake'], ['A D', 'steer'], ['.shift', 'sprint'], ['E', 'getDown']],
   car: [['W', 'gas'], ['S', 'brakeBack'], ['A D', 'steer'], ['.space', 'handBrake'], ['Q', 'serveCar'], ['E', 'getDown']],
   fly: [['W A S D', 'flyOn'], ['.space', 'flyUp'], ['Ctrl', 'flyDown'], ['F', 'landHere']],
-  always: [['C', 'camera'], ['M', 'map'], ['Z', 'peek'], ['R', 'toStreet'], ['V', 'soundOnOff'], ['Esc', 'menu'], ['I', 'tab_bag'], ['J', 'tab_missions'], ['T', 'tab_work']],
+  always: [['C', 'camera'], ['M', 'map'], ['H', 'mobile'], ['Z', 'peek'], ['R', 'toStreet'], ['V', 'soundOnOff'], ['Esc', 'menu'], ['I', 'tab_bag'], ['J', 'tab_missions'], ['T', 'tab_work']],
   tools: [['F', 'flyLand'], ['1 – 8', 'jump'], ['G', 'openStreetView'], ['N', 'reportFault'], ['P', 'performance'], ['X', 'meshView']],
 };
 const FINGERS = { foot: ['touchStick', 'touchLook', 'touchRun', 'touchBike', 'busHelp', 'touchPeek'], bike: ['touchSteer', 'touchPedals', 'touchOff'], car: ['touchSteer', 'touchPedals', 'touchHand', 'touchOff'], fly: ['touchStick', 'touchHeight', 'touchLand'] };

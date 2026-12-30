@@ -90,6 +90,7 @@ export function setupMoving(my) {
     }
     // From the saddle one sees one's arms and legs, on foot nothing of oneself.
     const own = !my.behind && my.intro >= 1; if (walker) { walker.group.visible = me.mode !== 'car' && !(own && me.mode === 'foot'); walker.headless(own); } if (me.mode === 'bike') bike.group.visible = true;
+    if (walker && my.play.calls?.riding) walker.group.visible = false;
     // Crowd updates its own skeletons after pose(). Traffic uses world-space instances.
     mine.updateMatrixWorld(true);
   }

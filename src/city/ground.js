@@ -285,8 +285,8 @@ export function makeSky(sun) {
   return mesh;
 }
 
-/** Kerbstones along the streets, with the pavement sloping back to the ground behind them. */
-export function makeKerbs(street, ground, skin) {
+/** Kerbstones along the streets, with the pavement sloping back to the ground behind them. `gone`: where they would never be seen (hidden.js). */
+export function makeKerbs(street, ground, skin, gone) {
   const tiles = new Map(), group = new THREE.Group();
   const stone = new THREE.MeshLambertMaterial({ vertexColors: true });
   for (const k of street.kerbs) {
@@ -297,10 +297,13 @@ export function makeKerbs(street, ground, skin) {
       return [at(-0.02, -0.12), at(0, h - 0.015), at(0.02, h), at(0.17, h), at(street.ramp, -0.015)];
     });
     for (let i = 0; i + 1 < n; i++) {
+      // Only the stone: the slope wears the skin of the terrain, and comes back with it where the paving ends in the distance
+      const lost = gone?.holds([rows[i][0], rows[i + 1][0], rows[i + 1][3], rows[i][3]].map(([x, , z]) => [x, z]));
       const key = `${Math.floor(k[i][0] / 150)},${Math.floor(k[i][1] / 150)}`;
       if (!tiles.has(key)) tiles.set(key, { stone: [], tone: [], slope: [] });
       const t = tiles.get(key), [a, b] = [rows[i], rows[i + 1]], tone = 0.36 + ((i * 7919) % 13) / 13 * 0.07;
       for (let r = 0; r < 4; r++) {
+        if (lost && r < 3) continue;
         const out = r < 3 ? t.stone : t.slope;
         out.push(...a[r], ...b[r + 1], ...b[r], ...a[r], ...a[r + 1], ...b[r + 1]);
         if (r < 3) for (let j = 0; j < 6; j++) t.tone.push(tone, tone * 0.97, tone * 0.92);
@@ -308,6 +311,7 @@ export function makeKerbs(street, ground, skin) {
     }
   }
   for (const t of tiles.values()) for (const [pos, material] of [[t.stone, stone], [t.slope, skin]]) {
+    if (!pos.length) continue;
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
     if (material === stone) g.setAttribute('color', new THREE.Float32BufferAttribute(t.tone, 3));
@@ -322,15 +326,15 @@ export function makeKerbs(street, ground, skin) {
 const LINES = 200;
 
 /** Dashed centre lines and crossings, laid on the ground, by tiles. */
-export function makeLines(city, ground, street) {
+export function makeLines(city, ground, street, gone) {
   const group = new THREE.Group();
   const ribbon = (tiles, a, b, half, lift) => {
+    const dx = b[0] - a[0], dz = b[1] - a[1], l = Math.hypot(dx, dz) || 1, nx = -dz / l * half, nz = dx / l * half;
+    const plan = [[a[0] + nx, a[1] + nz], [b[0] + nx, b[1] + nz], [b[0] - nx, b[1] - nz], [a[0] - nx, a[1] - nz]];
+    if (gone?.holds(plan)) return;
     const key = `${Math.floor((a[0] + b[0]) / 2 / LINES)},${Math.floor((a[1] + b[1]) / 2 / LINES)}`;
     if (!tiles.has(key)) tiles.set(key, []);
-    const out = tiles.get(key);
-    const dx = b[0] - a[0], dz = b[1] - a[1], l = Math.hypot(dx, dz) || 1, nx = -dz / l * half, nz = dx / l * half;
-    const v = [[a[0] + nx, a[1] + nz], [b[0] + nx, b[1] + nz], [b[0] - nx, b[1] - nz], [a[0] - nx, a[1] - nz]]
-      .map(([x, z]) => [x, ground.at(x, z) + lift, z]);
+    const out = tiles.get(key), v = plan.map(([x, z]) => [x, ground.at(x, z) + lift, z]);
     out.push(...v[0], ...v[1], ...v[2], ...v[0], ...v[2], ...v[3]);
   };
   const walk = (pts, piece, gap, fn) => {

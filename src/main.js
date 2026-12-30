@@ -15,6 +15,7 @@ import { makeFurniture } from './city/furniture.js';
 import { Finisher } from './engine/finish.js';
 import { makeTrees } from './city/trees.js';
 import { makePaving } from './city/paving.js';
+import { bury, surveyed } from './city/hidden.js';
 import { marketCut, marketRamp } from './landmarks/market_ramp.js';
 import pavingNames from './city/pavings.json';
 import { makeMonuments, tidySquares } from './landmarks/monuments.js';
@@ -249,7 +250,9 @@ if (!phone && !zone && !mapOnly) {
 performance.mark('ride:streets');
 
 // The stretches whose ground is the real one: the old one stays out of them.
-const [oldKerbs, oldLines] = [makeKerbs(street, ground, terrain.userData.material), makeLines(city, ground, street)];
+const whole = new URLSearchParams(location.search).get('old') === 'ground', unseen = whole ? null : surveyed(laid);   // ?old=ground builds the hidden ground too, to compare
+const [oldKerbs, oldLines] = [makeKerbs(street, ground, terrain.userData.material, unseen), makeLines(city, ground, street, unseen)];
+if (!whole) bury(terrain, ground);
 paving.userData.clear(terrain, true);
 for (const old of [oldKerbs, oldLines, ...trees.userData.pits]) paving.userData.clear(old);
 terrain.name = 'terrain'; oldKerbs.name = 'old kerbs'; oldLines.name = 'old paint';   // told apart by scripts/checks/scene_census.mjs

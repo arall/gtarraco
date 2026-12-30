@@ -215,6 +215,7 @@ Meshes are split into tiles of 32 m, in three steps (`SEEN`, `REACH`, `RIM` in `
   cobbled squares (`OVER`) lie on it instead of being let into it;
 - beyond, in patches over 25 m, the old terrain comes back.
 A new small kind that is not worth a triangle from 40 m on belongs in `SMALL` of `ground_plan.py`. Keep the two lists `OVER` (there and in `paving.js`) the same.
+Old kerbstones and paint that lie wholly inside a surveyed outline are not built at all (`src/city/hidden.js`), nor is the bed of the sea below 3 m, where the water is opaque. `?old=ground` builds them, to compare. Their slopes stay, for they come back with the old terrain in the distance.
 One picture of 20 cm a pixel tells the old ground where to stay away, whatever the number of stretches; `userData.clear(object, true)` is for the terrain itself.
 
 ## Street extensions and shared ends

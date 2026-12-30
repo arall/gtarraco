@@ -3,6 +3,8 @@
 A browser 3D model of the real Tarragona, ridden through by bike. The aim is the most faithful city possible: someone who
 knows a street must recognise each house, also from close up. Quality comes before speed.
 
+The town is the scene of a game: all of it is made for real time, to the budgets and rules of `docs/game_standards.md`.
+
 The people on the project speak Spanish; answer them in Spanish, briefly. Code, comments and docs are in English. What the player reads is in Catalan (the
 default), Spanish and English: add every text to `src/ui/i18n.js`, or `src/ui/jokes.js`, in all three. Names of streets, squares and cars are not translated.
 
@@ -23,6 +25,7 @@ Issues, labels and pull requests: [CONTRIBUTING.md](CONTRIBUTING.md). Read it be
 8. Do not delete or overwrite work you did not make; several agents and people work at once.
 9. Commit messages carry no "Co-Authored-By" or "Generated with" lines for AI tools.
 10. If `local/dev.md` exists, read it: what only this developer has (machines, tools, accounts). It is not in git; name nothing of it in what is committed.
+11. **Made for real time.** New work keeps to `docs/game_standards.md`: its budgets, geometry only where its rule allows, nothing built that is never seen. Show what `asset_budgets.mjs` and `scene_census.mjs` say before and after.
 
 ## Concurrent work
 Use `python3 scripts/agents.py` from the root with these commands. Worktrees share the registry on this machine.
@@ -153,7 +156,7 @@ python3 scripts/houses/street_map.py                 # how much is done: the num
 npm run build                                 # must pass; into dist/, with the houses
 ```
 The two shot scripts need Chrome; set `CHROME` to its path when not on a Mac. Always look at the pictures: numbers do not show a wrong house.
-Aim for 60 fps; a house 10 m wide and 20 m high may take about 25,000 triangles near by.
+Aim for 60 fps, and keep to the budgets of `docs/game_standards.md`.
 
 ## Git
 - One branch and one pull request a zone or subject. Pull before starting; descriptions are one file a wall, so conflicts are rare.

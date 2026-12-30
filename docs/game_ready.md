@@ -20,7 +20,7 @@ Three things hold throughout: the look of the town and the fidelity of its known
 | Phase | State | Pull request |
 |---|---|---|
 | 0 Tools to measure, first figures | done but for the telephone (#96) | #163 |
-| 1 Standards, first version | not begun | |
+| 1 Standards, first version | done | #141 |
 | 2 Pilot: levels | not begun | |
 | 3 Pilot: nothing hidden in the ground | not begun | |
 | 4 Pilot: flat detail of the fronts drawn | not begun | |
@@ -173,79 +173,7 @@ Read from the code, not counted in the game. Built from triangles today: louvre 
 
 ## Standards
 
-Phase 1 moves this chapter into `docs/game_standards.md`. Figures marked v1 are proposals: the gate confirms or changes them.
-
-### The frame
-Reference view: 1440 x 900 with a lens of 68 degrees, what `scripts/checks/ride_check.mjs` rides with.
-- Desktop: 60 frames a second in the middle, at the full size of the picture: `ride_check.mjs` prints the size and how often it changed; it must not change.
-- Telephone: 30 frames a second with the picture at 70 % or more (v1). There is no automatic check: a person rides with `?debug` and notes it.
-- Slowest frames, triangles and draws by kind at fixed spots: recorded in Phase 0, frozen as budgets at the gate, within 10 % afterwards. No such figure is set before it is measured.
-
-### The distance rule
-**A level of T triangles may be shown no farther than `333 x sqrt(B / T)` metres**, B being the surface of its bounding box in m2.
-
-In the reference view a metre at d metres is 667 / d pixels. Beyond the distance of the rule the mean triangle is smaller than 2 pixels across: no more can be seen, and such triangles are what the card draws worst. The constant is v1. A kind of which fewer than 20,000 triangles can be in sight at once needs no further level.
-
-| Thing | Triangles | May be shown to | Is shown to |
-|---|---|---|---|
-| Car with wheels | 14,500 | 15 m | 39 m parked, 190 m in traffic |
-| Far car body with light wheels | 2,300 | 39 m | |
-| Train coach | 3,386 | 110 m | 1,700 m |
-| Surveyed tree, near | 1,072 | about 180 m | about 50 m |
-
-### Budgets of triangles, v1
-
-| Kind | Level | Budget | Why |
-|---|---|---|---|
-| Car | driven, entered or dented | as today, 14,500 | one or two at once; the dents need its points |
-| | to 15 m | 7,200 with wheels | half of today; to be judged from 2 m on the page |
-| | to 39 m | 2,300 | the far body that exists, wheels of 100 |
-| | to 93 m, beyond | 400, 100 or not drawn | the rule |
-| Train vehicle | outside | 3,500 | met today; a far level by the rule |
-| Statue, one figure | near | 8,000 and a normal map | the middle level of the cathedral, 4,800 to 5,500, reads as a statue at 6 to 13 m; finer relief goes into the map |
-| | further levels | by the rule | |
-| Monument of several figures | near | 25,000 and a normal map | the same, for a group |
-| Landmark building | near | 150,000, as `docs/landmark_brief.md` | and always a far level by the rule |
-| Described house, 10 x 20 m | fine | 25,000 until Phase 4 changes them, then what nine in ten keep to | today nine in ten keep to 27,802, of all sizes |
-| Surveyed tree | near, far | 700 with wood at most 35 %, 220 | the leaves as today (445), the wood cut from 627 |
-| Named person, player | | levels by the rule, as the crowd has | 36,000 are right within 3 m only |
-| Trees of the map, plants, furniture, signs | | set in Phase 1 from the figures of Phase 0 | not counted yet |
-| Ground | | nothing sent that can never be seen | "Ground" below |
-
-### Budgets of pictures, v1
-- None is a photograph.
-- A surface that repeats (wall, paving, roof, slats, mesh, bricks) is a shader: no memory, sharp at any distance.
-- A single drawing or word is a cell of a shared atlas: 128 dots a metre, 256 at the height of the eyes (one dot a pixel from 5.2 and 2.6 m). No atlas grows a page without its room being measured first.
-- A normal map: 1024 for a monument, 512 for one statue, fetched on the way there.
-- The pictures of the whole ground (`orto.jpg` 4096 x 3113, `ground.webp` 6144 x 4669, `far.jpg` 2048 x 2048, `step.webp` and `yards_ground.webp` 2500 x 1900) take about 290 MB if the card keeps them whole with their smaller copies (worked out, not measured; a telephone gets 2048 at most). Phase 11 gives them a packed format.
-- All memory of pictures: measured in Phase 0, frozen at the gate.
-
-### Geometry or drawn
-A detail is **geometry** only if one of these holds:
-1. it changes the outline of its thing from where a player can stand;
-2. it is deeper than 2 % of the nearest distance it is seen from: 3 cm at a shop front, 10 cm on the first floor, 24 cm from the third up. Such a depth shifts some 13 pixels as one walks past; less cannot be told from a drawing with a shaded edge;
-3. feet or wheels meet it: kerbs, steps, posts;
-4. it throws a shadow wider than 10 cm on something else.
-
-Otherwise it is **drawn**: what repeats, by the shader; a single drawing or word, as a cell of the atlas tinted by its vertex; cut out with alpha where one sees through it. And geometry too gives way to the drawn version beyond the distance of the rule.
-
-| Thing | By the rule |
-|---|---|
-| Blinds, louvres, shop shutters, scissor gates | drawn: a board or quad, slats and holes by the shader |
-| Graffiti, murals, paintings, posters, tiles with a picture | drawn |
-| Signs | the board is a box if it stands out more than 3 cm; its letters are drawn. Letters that stand free keep their depth |
-| Insides of shops | drawn behind the pane by the room shader |
-| Brick courses, joints | drawn |
-| Drains, gratings, lids | drawn; with alpha if one sees through; geometry if a wheel drops into it |
-| Balcony rails, grilles within reach, cornices, mouldings deeper than the rule | geometry, within the budget of the wall |
-
-### Ground
-1. **True levels.** A street takes its levels from the ground points of the LiDAR, row by row along its axis. Nothing is smoothed without a measurement. Where the laser saw too little (under trees, in narrow lanes, ramps into car parks, stairs, beds) the level comes from the camera of the car (`street_levels.py`) or runs straight between its neighbours, and the script says which.
-2. **No bumps.** Along every roadway and walk, every 25 cm: the grade changes by less than 2 points within a metre each side, and no point lies more than 3 cm off the chord over 4 m each side. Real steps, kerbs and ramps are the only exceptions and are named.
-3. **Real slopes.** The rise between the ends of a stretch is the laser's within 5 cm; nine nodes in ten lie within 3 cm of it.
-4. **Joins.** No step over 1 cm where two surveys meet. The road lies 12 cm (upper town 15) under the pavement, as now. A door more than 5 cm above or below its pavement gets a step, or is listed.
-5. **Nothing hidden.** No old kerb or paint inside a surveyed street; no terrain that can never be seen; nothing under something else but the bed of mortar and the feet of walls, which are counted.
-6. **One way in.** Levels are numbers in `scripts/ground/levels/`, put in by a script that can be run again. `ground_houses.bin` changes only through `scripts/ground/house_levels.py`.
+In `docs/game_standards.md` since Phase 1: the frame, the distance rule, budgets of triangles and pictures, what is geometry and what is drawn, and the ground.
 
 ## Phases
 

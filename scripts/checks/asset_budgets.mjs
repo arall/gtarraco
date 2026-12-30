@@ -1,6 +1,6 @@
 // node scripts/checks/asset_budgets.mjs [OUT.json]
 // Triangles of every model, level by level, without a browser: baked figures and people, cars, wheels, trains, surveyed trees, plants, street furniture and all described houses.
-// `may`: metres to which a level may be shown by the rule of docs/game_ready.md, 333 x sqrt(surface of its box in m2 / triangles). `budget`: from budgets.json, if it has one.
+// `may`: metres to which a level may be shown by the rule of docs/game_standards.md, 333 x sqrt(surface of its box in m2 / triangles). `budget`: from budgets.json, if it has one.
 // It only reports. FRONTS=0 leaves out the described houses, which take a minute; they need `npm run fronts`.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { registerHooks } from 'node:module';
@@ -20,11 +20,11 @@ globalThis.OffscreenCanvas = class { constructor(w, h) { this.width = w; this.he
 globalThis.fetch = async (url) => { const name = String(url).replace(/^\//, ''); try { return new Response(readFileSync(name.startsWith('local/') ? name : `public/${name}`)); } catch { return new Response('', { status: 404 }); } };
 
 const read = (f) => JSON.parse(readFileSync(f)), load = (f) => import(`../../src/${f}`), buffer = (f) => { const b = readFileSync(f); return b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength); };
-const { budgets } = read('scripts/checks/budgets.json'), rows = [];
+const { budgets, perM2 } = read('scripts/checks/budgets.json'), rows = [];
 const count = (g) => (g.index ?? g.attributes.position).count / 3, face = ([x, y, z]) => 2 * (x * y + y * z + z * x);
 const boxOf = (g) => { g.computeBoundingBox(); const { min, max } = g.boundingBox; return [max.x - min.x, max.y - min.y, max.z - min.z]; };
 /** `size`: metres of its box; `more`: figures that go with it. */
-const add = (kind, name, level, triangles, size, more) => rows.push({ kind, name, level, triangles: Math.round(triangles), size: size?.map((v) => +v.toFixed(2)), may: size ? Math.round(333 * Math.sqrt(face(size) / triangles)) : null, budget: budgets[kind]?.[level] ?? null, ...more });
+const add = (kind, name, level, triangles, size, more) => rows.push({ kind, name, level, triangles: Math.round(triangles), size: size?.map((v) => +v.toFixed(2)), may: size ? Math.round(333 * Math.sqrt(face(size) / triangles)) : null, budget: budgets[kind]?.[level] ?? (perM2[kind]?.[level] && more?.area ? Math.max(5000, Math.round(perM2[kind][level] * more.area)) : null), ...more });
 
 // ---------------------------------------------------------------- baked figures
 const { unpack } = await load('landmarks/figure.js');
@@ -93,9 +93,9 @@ if (process.env.FRONTS !== '0') {
 const at = (v, q) => v[Math.min(v.length - 1, Math.floor(v.length * q))], groups = Map.groupBy(rows, (r) => `${r.kind}, ${r.level}`);
 console.log('kind, level                       models      least     middle   9 of 10       most  may be shown to     budget  over');
 for (const [key, list] of groups) {
-  const t = list.map((r) => r.triangles).sort((a, b) => a - b), may = list.map((r) => r.may).filter(Boolean).sort((a, b) => a - b), { budget } = list[0], over = budget ? list.filter((r) => r.triangles > budget) : [];
-  console.log(`${key.padEnd(32)} ${String(list.length).padStart(7)} ${[t[0], at(t, 0.5), at(t, 0.9), t.at(-1)].map((v) => v.toLocaleString('en').padStart(10)).join('')} ${(may.length ? `${may[0]} to ${may.at(-1)} m` : '').padStart(16)} ${(budget?.toLocaleString('en') ?? '-').padStart(10)} ${budget ? String(over.length).padStart(5) : ''}`);
+  const one = new Set(list.map((r) => r.budget)).size === 1, t = list.map((r) => r.triangles).sort((a, b) => a - b), may = list.map((r) => r.may).filter(Boolean).sort((a, b) => a - b), { budget } = list[0], over = list.filter((r) => r.budget && r.triangles > r.budget);
+  console.log(`${key.padEnd(32)} ${String(list.length).padStart(7)} ${[t[0], at(t, 0.5), at(t, 0.9), t.at(-1)].map((v) => v.toLocaleString('en').padStart(10)).join('')} ${(may.length ? `${may[0]} to ${may.at(-1)} m` : '').padStart(16)} ${(!budget ? '-' : one ? budget.toLocaleString('en') : 'by size').padStart(10)} ${budget ? String(over.length).padStart(5) : ''}`);
 }
-const over = rows.filter((r) => r.budget && r.triangles > r.budget && !/^described/.test(r.kind));
-if (over.length) { console.log('\nover their budget:'); for (const [key, list] of Map.groupBy(over, (r) => `${r.kind}, ${r.level}`)) console.log(`  ${key} (${list[0].budget.toLocaleString('en')}): ${list.map((r) => `${r.name} ${r.triangles.toLocaleString('en')}`).join(', ')}`); }
+const over = rows.filter((r) => r.budget && r.triangles > r.budget);
+if (over.length) { console.log('\nover their budget:'); for (const [key, list] of Map.groupBy(over, (r) => `${r.kind}, ${r.level}`)) console.log(`  ${key} (${new Set(list.map((r) => r.budget)).size === 1 ? list[0].budget.toLocaleString('en') : 'by size'}): ${list.map((r) => `${r.name} ${r.triangles.toLocaleString('en')}`).join(', ')}`); }
 if (process.argv[2]) writeFileSync(process.argv[2], JSON.stringify(rows));

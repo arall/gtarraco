@@ -196,7 +196,7 @@ The skins (wall with its openings cut, arches included) come from `core.js`. Ite
 A part leaves nothing out silently: an unknown style falls back to the plainest one.
 `f.fine` is false for the version seen from afar: silhouettes and main colours only, a few dozen faces a house.
 `f.mid` is true for the version between, from some 24 to 60 m: `fine`, but with plain ironwork and mouldings (`&mid` in `front.html`). What is over 9 m up is made nearly as sparingly in the near version too.
-Budget for the fine version: about 25,000 triangles for a house 10 m wide and 20 m high; round only what the eye sees as round.
+Budget for the fine version (`docs/game_standards.md`): 90 triangles a m2 of front, about 25,000 for a house 10 m wide and 20 m high; round only what the eye sees as round.
 Everything must be deterministic: use `f.dice(...)`, never Math.random.
 
 See one front: `node scripts/houses/front_shot.mjs <wall>` writes `local/fronts/<wall>.png`: ours on the left (straight on), the photograph

@@ -1,11 +1,55 @@
 {
-  "note": "Triangles by kind and level, for asset_budgets.mjs. All are v1 of docs/game_ready.md: proposals until its gate. A kind that is not here has no budget yet.",
+  "note": "Triangles by kind and level, for asset_budgets.mjs: docs/game_standards.md. Proposals (v1) until the gate of docs/game_ready.md: until then the check only tells. perM2: triangles a square metre of front.",
   "budgets": {
-    "statue": { "near": 8000 },
-    "group of figures": { "near": 25000 },
-    "car with wheels": { "near": 7200, "far": 2300 },
-    "train vehicle": { "outside": 3500 },
-    "surveyed tree": { "near": 700, "far": 220 },
-    "described house": { "fine": 25000 }
+    "statue": {
+      "near": 8000
+    },
+    "group of figures": {
+      "near": 25000
+    },
+    "car with wheels": {
+      "own skin": 15100,
+      "near": 7200,
+      "light": 2400,
+      "far": 1200
+    },
+    "train vehicle": {
+      "outside": 3500,
+      "far": 1200
+    },
+    "surveyed tree": {
+      "near": 700,
+      "far": 220
+    },
+    "wheel": {
+      "own skin": 1100,
+      "near": 800,
+      "light": 260,
+      "far": 140
+    },
+    "tree of the map": {
+      "near": 920,
+      "far": 330
+    },
+    "palm": {
+      "near": 5000,
+      "far": 800
+    },
+    "plant": {
+      "near": 3000,
+      "far": 500
+    },
+    "street furniture": {
+      "near": 3000,
+      "far": 800
+    },
+    "named person": {
+      "near": 42000
+    }
+  },
+  "perM2": {
+    "described house": {
+      "fine": 90
+    }
   }
 }

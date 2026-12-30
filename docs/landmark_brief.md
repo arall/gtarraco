@@ -27,7 +27,7 @@ Look at one alone: `node local/landmarks/statue_shot.mjs` (see its head).
 **Check.** Keep side-by-side comparisons private in `local/landmarks/<name>/`. Match each photo's camera position, height,
 direction and field of view. Check every listed feature, correct mismatches and inspect fresh views after each change.
 Ride the perimeter to verify that collision blocks walls and leaves paths clear. Check the silhouette across LOD transitions:
-about 150,000 triangles nearby, a light version from afar (`src/engine/sight.js` hides what houses cover); frame rate as before.
+about 150,000 triangles nearby, a light version from afar by the distance rule of `docs/game_standards.md` (`src/engine/sight.js` hides what houses cover); frame rate as before.
 `npm run build` must pass. Others work at the same time: small additions only in shared files (`src/main.js`, `src/landmarks/index.js`),
 read again right before saving. One browser at a time on this Mac. No commit, no server start or stop, delete nothing that is not yours.
 

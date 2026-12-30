@@ -16,14 +16,16 @@ If you cannot tell whose a change is, ask.
 - A zone: polygon, `local/plates/houses.json`, `local/city.json`, `local/plan_fixes.json` and `local/batches.json` go together.
 - Ground: script, data, `src/city/pavings.json` and `docs/ground.md` go together.
 - Traffic signs: `scripts/city/signs_build.py` and `public/city/signs.json` go together, with `src/city/sheets.js` and `stands.js` for a new kind. If a street has none yet, the pull request says so.
+- Models, cars, trees, plants, furniture and landmarks keep to `docs/game_standards.md`; a new kind has its line in `scripts/checks/budgets.json`.
 - Text the player reads is there in Catalan, Spanish and English.
 
 ## 3. Check
 ```sh
+npm run checks   # also names what is over its budget of triangles
 npm run build
 python3 scripts/checks/check_open.py --all
 ```
-Both must pass. If `check_open.py` names a file, take that file out of the commit. Do not add it to the allowed list, rename it or use `--no-verify`:
+All must pass. For whatever is drawn, the pull request gives the triangles before and after (`asset_budgets.mjs`, `scene_census.mjs`). If `check_open.py` names a file, take that file out of the commit. Do not add it to the allowed list, rename it or use `--no-verify`:
 the terms of the photographs do not let us pass them on, and what has been pushed cannot be called back.
 
 ## 4. Commit

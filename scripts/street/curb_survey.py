@@ -80,7 +80,7 @@ def load_plan():
     road = unary_union(surfaces).buffer(.015).buffer(-.015).simplify(.015)
     edges = [LineString(k['p']) for d in surveys.values() for k in d['kerbs'] if len(k['p'])>1]
     road,mask,edges = rovira_junction(road,mask,edges)
-    road,mask,edges = adjust_plan(road,mask,edges,Axis(surveys['mar']),Axis(surveys['cristina']))
+    road,mask,edges = adjust_plan(road,mask,edges,Axis(surveys['mar']),Axis(surveys['cristina']),Axis(surveys['pin']))
 
     def rings(g):
         return [[[[round(x,3),round(z,3)] for x,z in r.coords] for r in [p.exterior,*p.interiors]]

@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maniobras · GTArraco</title><link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#10171c;color:#e3edf1;font:16px system-ui}main{max-width:1190px;margin:5vh auto;padding:0 4vw}a,.mint{color:#69ebc3}h1{font-size:1.65rem;margin:.6em 0}header,section,footer{display:flex;gap:12px;align-items:center;flex-wrap:wrap}header{justify-content:space-between}button,select{font:inherit;color:inherit;border:1px solid #49606d;background:#1b2a34;padding:8px 12px;border-radius:6px;cursor:pointer}button:hover,select:hover{border-color:#69ebc3}canvas{display:block;width:100%;margin:20px 0 12px;border:1px solid #344953;border-radius:8px}input{accent-color:#69ebc3;flex:1;min-width:120px}output{font:15px monospace}footer{color:#b3c6d0;font-size:.9rem}#detail{line-height:1.6}#status{margin-left:auto}#time{min-width:68px}
+</style>
+<main>
+<header><h1>Maniobras de tráfico</h1><a href="./">← Pruebas</a></header>
+<section><select id="case" aria-label="Situación"><option value="park">Doble fila</option><option value="meet">Viene uno de frente</option><option value="bike">Adelantar a una bici</option><option value="sprint">La bici acelera</option><option value="block">Autobús atravesado</option><option value="siren">Paso a la patrulla</option></select>
+<select id="driver" aria-label="Conductor"><option value="1">Normal</option><option value="0.88">Prudente</option><option value="1.08">Impaciente</option></select>
+<label><input style="min-width:auto" id="plans" type="checkbox" checked> Ver decisiones</label><output id="status"></output></section>
+<canvas width="1600" height="504" aria-label="Vista de la calle desde arriba"></canvas>
+<section><button id="play">Pausa</button><button id="reset">Reiniciar</button><input type="range" min="0" max="12" step="0.025" value="0" aria-label="Tiempo"><output id="time"></output><select id="speed" aria-label="Velocidad"><option value="0.25">¼×</option><option value="0.5">½×</option><option value="1" selected>1×</option><option value="2">2×</option></select></section>
+<p id="detail"></p><footer><span class="mint">━ Elegida</span><span style="color:#ff9092">┄ Descartada</span><span style="color:#fdb968">■ Obstáculo</span><span>▧ Posición prevista en 1 s</span></footer>
+</main>
+<script type="module" src="passing_view.js"></script>
+</html>

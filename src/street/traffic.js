@@ -3,6 +3,7 @@ import { service, approach, coach, dimensions } from './emt.js';
 import { SHADOW } from '../engine/sight.js';
 import { wheel } from './car.js';
 import { roam } from './roam.js';
+import { passing } from './passing.js';
 import { phase, walkPhase } from './signals.js';
 
 const MOST = 24, REACH = 190, HIDDEN = 95, PER = 130;   // cars at once, metres they are kept, metres from which one may appear in sight, metres of lane for one of them
@@ -119,7 +120,9 @@ export class Traffic {
     const cells = new Map(), key = (x, z) => Math.floor(x / CELL) * 4096 + Math.floor(z / CELL);
     for (const q of this.lanes) q.line.p.slice(1).forEach((b, i) => {
       const a = q.line.p[i], n = Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / (CELL / 2)), done = new Set();
-      for (let j = 0; j <= n; j++) for (const [u, w] of [[0, 0], [CELL / 2, 0], [-CELL / 2, 0], [0, CELL / 2], [0, -CELL / 2]]) { const k = key(a[0] + (b[0] - a[0]) * j / n + u, a[1] + (b[1] - a[1]) * j / n + w); if (done.has(k)) continue; done.add(k); if (!cells.has(k)) cells.set(k, []); cells.get(k).push([q, a, b, q.line.sums[i]]); }
+      // Keep one identity across grid cells so the footpath's seen set works.
+      const segment = [q, a, b, q.line.sums[i]];
+      for (let j = 0; j <= n; j++) for (const [u, w] of [[0, 0], [CELL / 2, 0], [-CELL / 2, 0], [0, CELL / 2], [0, -CELL / 2]]) { const k = key(a[0] + (b[0] - a[0]) * j / n + u, a[1] + (b[1] - a[1]) * j / n + w); if (done.has(k)) continue; done.add(k); if (!cells.has(k)) cells.set(k, []); cells.get(k).push(segment); }
     });
     for (const e of crowd.edges) {
       const [p, r] = [crowd.nodes[e.a], crowd.nodes[e.b]], seen = new Set(), n = Math.ceil(e.l / (CELL / 2)); e.cross = null; if (e.high) { e.zones = []; continue; }
@@ -194,7 +197,11 @@ export class Traffic {
   /** Where to after a lane. Who chases (`chase`: { far, goal, halt, wants }, src/play/police.js) takes the shortest way. */
   choose(q, c) {
     if (c?.bus) return c.bus.turns.get(q);
-    const list = q.turns; if (!list.length) return null; if (c?.chase) { const far = (t) => c.chase.far.get(t.to) ?? 1e6; return list.reduce((a, b) => (far(b) < far(a) ? b : a)); }
+    let list = q.turns; if (!list.length) return null; if (c?.chase) { const far = (t) => c.chase.far.get(t.to) ?? 1e6; return list.reduce((a, b) => (far(b) < far(a) ? b : a)); }
+    if (list.length>1 && list.some(t=>t.to.closedUntil>this.time)) {
+      const open=list.filter(t=>!(t.to.closedUntil>this.time));
+      if (open.length) list=open;
+    }
     if (c?.fear > 0 && c.from) { const p = {}, away = (t) => { t.to.line.at(t.to.line.l, p); return Math.hypot(p.x - c.from.x, p.z - c.from.z); }; return list.reduce((a, b) => (away(b) > away(a) ? b : a)); }
     let at = this.dice() * list.reduce((s, t) => s + (1 + t.to.rank) * (Math.abs(t.turn) < 0.5 ? 2 : 1), 0); for (const t of list) if ((at -= (1 + t.to.rank) * (Math.abs(t.turn) < 0.5 ? 2 : 1)) < 0) return t; return list.at(-1);
   }
@@ -218,6 +225,7 @@ export class Traffic {
       // temper: 0 for who drives with care, 1 for who is always in a hurry
       const some = this.cars.some(this.dice), temper = own?.temper ?? (own?.chase ? 1 : Math.max(0, Math.min(1, this.dice() + this.mood)));
       Object.assign(c, some, { chase: null, rush: 0, fear: 0, from: null, gives: null, temper }, own, { lane: q, turn: null, before: null, s, next: this.choose(q, own), v: near ? Math.max(q.v, 11) : q.v * 0.7, eager: own?.eager ?? 0.84 + temper * 0.28, rolled: 0, steer: 0, stuck: 0, waits: 0, yields: new Set(), holds: new Set(), by: null, dare: 0, past: new Set(), y: undefined, more: [], way: 0, path: null, front: null, calm: 0, free: null, dodges: 0, dodge: undefined, warned: 0, flashes: 0, behind: 0, alarm: 0, noside: 0, presses: 0 });
+      c.scanAt=0; c.waitAt=c.closure=null; c.considered=false;
       this.pose(c, 1);
       return true;
     }
@@ -401,9 +409,21 @@ export class Traffic {
     const k = this.kinds[c.name].k, half = k.L / 2, { chase } = c, afraid = c.fear > 0, hot = afraid ? 1 : c.temper, bold = chase ? 1.9 : afraid ? 1.4 : 1, keep = GAP * (chase ? 0.6 : 1.35 - 0.7 * hot); c.rush -= dt; c.fear = Math.max(0, c.fear - dt); if (afraid) c.rush = Math.max(c.rush, 0.5);
     let go = (c.turn ? c.turn.v * bold : chase ? Math.min(28, Math.max(20, c.lane.v * 2.4)) : c.lane.v * (afraid ? 1.6 : c.gives?.on ? 1.35 : 1)) * c.eager, why = 0, by = null;
     const limit = (v, w) => { if (v < go) { go = v; why = w; } };
+    if (!c.bus && !chase && c.next?.to.closedUntil>this.time && !c.holds.size && c.lane.line.l-c.s>6 && c.lane.turns.some(t=>!(t.to.closedUntil>this.time))) {
+      c.next=this.choose(c.lane,c); c.more=[];
+    }
     this.plan(c);
+    passing(this,c,k,others,people);
+    if (c.waitAt!=null) limit(this.within(c.waitAt-c.s),4);
     if (c.bus) limit(this.within(approach(c, dt)), 1);
-    c.calm -= dt; if (c.path) { if (c.way > c.path.at(-1)[0] + half) c.path = null; else if (c.path.pull) { if (!c.gives || c.gives.on) c.path = [[c.way, this.off(c.path, c.way)], [c.way + 9, 0]]; } else if (c.path.length > 2 && !c.path.dodges) limit(chase ? 13 : afraid ? 9 : 6, 0); }
+    c.calm -= dt;
+    if (c.path) {
+      const pass=c.path.pass;
+      if (c.way > c.path.at(-1)[0] + half) c.path = null;
+      else if (pass) limit(pass.fallBack ? pass.followSpeed : pass.speed, pass.fallBack ? 4 : 0);
+      else if (c.path.pull) { if (!c.gives || c.gives.on) c.path = [[c.way, this.off(c.path, c.way)], [c.way + 9, 0]]; }
+      else if (c.path.length > 2 && !c.path.dodges) limit(chase ? 13 : afraid ? 9 : 6, 0);
+    }
     // a siren: to the right and stand; who is met only goes slowly
     if (c.gives && !c.turn) { if (!c.gives.same) limit(5, 5); else if (!c.gives.on) limit(c.path?.pull && c.way > c.path[1][0] ? 0 : 4, 5); }
     if (!c.turn) {
@@ -432,13 +452,28 @@ export class Traffic {
     const lamp = (lane, off) => { if (!lane.stop || chase || c.rush > 0) return; const d = off + lane.stop[0] - half, l = d > -1.2 && d < 45 ? this.light(lane) : 0; if (l === 2 || (l === 1 && d > c.v * c.v / (2 * BRAKE * (1.05 + 0.7 * hot)))) limit(this.within(d), 1); };
     if (c.turn) lamp(c.turn.to, c.turn.line.l - c.s); else { lamp(c.lane, -c.s); if (c.next) lamp(c.next.to, c.lane.line.l - c.s + c.next.line.l); }
     // people who cross, or want to
+    // Test stopping distance only when first offering to yield.
+    const offered = c.yields;
+    c.yields = c.previousYields ?? new Set(); c.previousYields = offered;
     c.yields.clear();
-    const zebra = (lane, off) => { for (const q of lane.cross) { const d = off + q.s - half - 2.8; if (d < -1.9 || d > 24 || !(q.zone.on || q.zone.wait)) continue; if (!q.zone.on && ((lane.stop && q.s >= lane.stop[0] - 1) || chase || afraid || d < c.v * c.v / (2 * BRAKE))) continue; c.yields.add(q.zone); limit(this.within(d), 3); } };
+    const zebra = (lane, off) => {
+      for (const {s,zone} of lane.cross) {
+        if (!(zone.on || zone.wait)) continue;
+        const d = off + s - half - 2.8;
+        if (d < -1.9 || d > 24) continue;
+        if (!zone.on && ((lane.stop && s >= lane.stop[0] - 1) || chase || afraid || (!offered.has(zone) && d < c.v*c.v/(2*BRAKE)))) continue;
+        c.yields.add(zone); limit(this.within(d),3);
+      }
+    };
     if (c.turn) zebra(c.turn.to, c.turn.line.l - c.s); else { zebra(c.lane, -c.s); if (c.next) zebra(c.next.to, c.lane.line.l - c.s + c.next.line.l); }
     // whatever stands or goes on the way
     let flinch = null; const far = Math.min(SIGHT, 14 + c.v * 2.2), close = []; c.front = null;
     for (const o of this.all) if (o !== c && o.lane && Math.hypot(o.x - c.x, o.z - c.z) < far + 5) if (!(c.dare > 0 && c.past.has(o))) close.push([o.x, o.z, o.yaw, o.v, this.kinds[o.name].k.L / 2, this.kinds[o.name].k.W / 2, 0, o]);
-    others.forEach((o, i) => { if (Math.hypot(o.x - c.x, o.z - c.z) < far + 5) close.push([o.x, o.z, o.yaw, o.v, o.long, o.wide, 0, null, !i]); });
+    others.forEach((o, i) => {
+      if (Math.hypot(o.x - c.x, o.z - c.z) >= far + 5) return;
+      const cycling = !c.path && o.long>.6 && o.long<1.2 && o.v>0 && Math.cos(o.yaw-c.yaw)>.97;
+      close.push([o.x, o.z, o.yaw, o.v, o.long, o.wide+(cycling?1.38:0), 0, null, !i]);
+    });
     for (const o of people) if (Math.abs(o.x - c.x) < far && Math.abs(o.z - c.z) < far) close.push([o.x, o.z, o.yaw, o.v, 0.25, 0.25, 1]);
     if (this.comes) { flinch = this.dodge(c, dt, close); if (flinch !== null && flinch < go) limit(flinch, 8); }
     if (close.length) {
@@ -457,7 +492,7 @@ export class Traffic {
         q.x = p.x; q.z = p.z;
       }
       if (c.gives && !c.gives.on && !c.path && !c.turn) this.pull(c, boxes);
-      if (!c.bus && c.front && !c.path) { this.change(c); if (!c.path) this.round(c, boxes); }
+      if (!c.bus && c.front && !c.path && !c.considered) { this.change(c); if (!c.path) this.round(c, boxes); }
     }
     if (chase) for (let o = by, n = 0; o && o !== c && n < 12; o = o.by, n++) if (!o.chase) o.rush = 2;   // who hears the siren behind him gets out of the way, also past a red light: the whole queue
     if (flinch !== null && flinch > go && why !== 4) go = flinch;   // out of his way, before he is there
@@ -543,6 +578,7 @@ export class Traffic {
 
   /** Over the end of a lane or a turn onto what comes next; false when there is nothing. */
   on(c, l) {
+    c.scanAt=0; c.waitAt=c.closure=null; c.considered=false;
     c.s -= l; c.before = c.turn || c.lane;
     if (c.turn) { c.lane = c.turn.to; c.turn = null; c.next = c.more[0]?.from === c.lane ? c.more.shift() : this.choose(c.lane, c); c.halted = false; } else if (c.next) { c.turn = c.next; c.turn.held.add(c); c.holds.add(c.turn); c.next = null; } else { this.gone(c); return false; }
     return true;

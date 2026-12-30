@@ -12,6 +12,7 @@ import { Crowd } from '../src/street/crowd.js';
 import { loadFolk, throng } from '../src/street/folk.js';
 import { human } from '../src/street/human.js';
 import { Traffic } from '../src/street/traffic.js';
+import { Routines, walkFrom } from '../src/street/routines.js';
 import { loadPeople } from '../src/street/walker.js';
 import { $, Lines, Stage, cast, get } from './stage.js';
 import { hearing } from './voices.js';
@@ -42,6 +43,7 @@ const crossings = [[0, -1], [0, 1], [-1, 0], [1, 0]], ends = crossings.map(() =>
 const paint = crossings.map(([x,z]) => [x*W,z*H,-z,x,2*KERB]);
 const trial = new URLSearchParams(location.search).get('crossing');
 const demo = ['zebra','shortcut'].includes(trial);
+const commute = ['routine','detour'].includes(trial);
 for (const side of [WALK, -WALK]) {
   const w = W + side, h = H + side, mid = crossings.map(([x, z], i) => { const n = node(x * w, z * h); ends[i].push(n); return n; }), q = [[1, -1], [-1, -1], [-1, 1], [1, 1]].map(([x, z]) => node(x * w, z * h)); loop([mid[3], q[0], mid[0], q[1], mid[2], q[2], mid[1], q[3]]);
 }
@@ -53,6 +55,15 @@ if (demo) {
   start=node(-10,H+WALK+3); near=node(-10,H+WALK);
   far=node(-10,H-WALK); finish=node(-10,H-WALK-3);
   edges.push([start,near,1,.3],[near,far,1,.3],[far,finish,1,.3]);
+}
+let home, stop, closed;
+if (commute) {
+  home=node(-10,21); stop=node(-10,39);
+  const inside=node(-10,H-WALK), outside=node(-10,H+WALK);
+  const westIn=node(-21,H-WALK), westOut=node(-21,H+WALK);
+  paint.push([-21,H,-1,0,2*KERB]);
+  for (const [a,b] of [[home,inside],[outside,stop],[inside,ends[1][1]],[outside,ends[1][0]],
+    [inside,westIn],[westIn,westOut],[westOut,outside]]) edges.push([a,b,1,.3]);
 }
 { const [a, b, c] = [node(-7, -20), node(-7, 21), node(3, 21)], d = node(3, -20); edges.push([ends[0][1], a, 9, 1], [a, b, 9, 1.5], [b, ends[1][1], 9, 1], [d, c, 9, 1.5], [d, ends[0][1], 9, 1], [c, ends[1][1], 9, 1]); }
 
@@ -70,7 +81,10 @@ actors.add(walker.group, cars.loose, crowd.group, throng(), traffic.group); scen
   const all = new THREE.Shape([[-70, -58], [70, -58], [70, 58], [-70, 58]].map((p) => new THREE.Vector2(...p))); flat(all, -0.04, 0xb8b0a2); flat(round(KERB), -0.03, 0x5b5d60); flat(round(-KERB), -0.02, 0xb8b0a2);
   const wall = new THREE.MeshStandardMaterial({ color: 0xd9cdb8, roughness: 0.9 });
   for (const [, p, top] of WALLS) p.slice(1).forEach((b, i) => { const a = p[i], m = new THREE.Mesh(new THREE.BoxGeometry(Math.hypot(b[0] - a[0], b[1] - a[1]) + 0.15, top, 0.15), wall); m.position.set((a[0] + b[0]) / 2, top / 2, (a[1] + b[1]) / 2); m.rotation.y = Math.atan2(a[1] - b[1], b[0] - a[0]); m.castShadow = m.receiveShadow = true; scene.add(cast(m)); });
-  for (const [x, z] of crossings) for (let i = -3; i <= 3; i++) { const m = new THREE.Mesh(new THREE.PlaneGeometry(x ? 0.5 : 2.6, x ? 2.6 : 0.5).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ color: 0xe6e6e0 })); m.position.set(x * W + (x ? i : 0), 0, z * H + (z ? i : 0)); scene.add(m); }
+  for (const [x,z,dx,dz] of paint) for (let i=-3;i<=3;i++) {
+    const m=new THREE.Mesh(new THREE.PlaneGeometry(dz ? .5 : 2.6,dx ? .5 : 2.6).rotateX(-Math.PI/2),new THREE.MeshStandardMaterial({color:0xe6e6e0}));
+    m.position.set(x-dz*i,0,z+dx*i); scene.add(m);
+  }
 }
 const lines = new Lines(scene), trails = new Map(), mark = new THREE.Mesh(new THREE.RingGeometry(0.5, 0.65, 32).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0x3fb950, depthTest: false, transparent: true, toneMapped: false })); mark.renderOrder = 9; scene.add(mark);
 
@@ -126,6 +140,12 @@ function walk(dt) {
 const Y = 0.12, at = ([x, z]) => [x, Y, z], pt = (o) => [o.x, Y, o.z];
 function show(dt) {
   lines.begin();
+  if (commute && $('#plans').checked) {
+    const path=[home];
+    for (const e of route) path.push(e.a+e.b-path.at(-1));
+    lines.line(path.map(i=>at(nodes[i])),0x38d6b1);
+    if (closed) for (const d of [-1,1]) lines.line([[-1.4,Y,H-d*2],[1.4,Y,H+d*2]],0xff493f);
+  }
   if (demo && $('#plans').checked && $('#people').checked) {
     lines.line([start,near,...route.map(e=>e.b),finish].map(i=>at(nodes[i])),trial==='zebra'?0x38d6b1:0xff9851);
   }
@@ -139,10 +159,27 @@ function show(dt) {
 
 /** The game lets cars and people appear only where nobody looks; from up here all is seen. This eye stands where the real one does and looks away. */
 const blind = new THREE.PerspectiveCamera();
-for (const id of ['zebra','shortcut']) {
+for (const id of ['zebra','shortcut','routine','detour']) {
   $('#'+id).onclick=()=>{ const url=new URL(location.href); url.searchParams.set('crossing',id); location.assign(url); };
 }
 let subject, route;
+if (commute) {
+  stage.orbit.target.set(-15,0,H); stage.camera.position.set(-15,23,H+13); stage.orbit.update();
+  $('#'+trial).classList.add('on'); $('#ways').checked=false; $('#schedule').hidden=false;
+  const agenda=crowd.routines=new Routines(crowd,{get minute(){return 480+clock/15;}});
+  crowd.look(me.x,me.z); crowd.want=1;
+  if (trial==='detour') closed=crowd.ways[ends[1][0]].find(e=>e.marked);
+  route=walkFrom(crowd,home,n=>n===stop,100,closed);
+  const who=crowd.meet(...nodes[home],.33), metres=route.reduce((s,e)=>s+e.l,0);
+  who.look.pace=1.4;
+  const arrival=480+(metres/who.look.pace-.01)/15;
+  const r=agenda.add(who,home,stop,route,'commuter',{id:'stop'},arrival,arrival+10/15);
+  r.minStay=10; r.stayVisible=true;
+  for (const [n,color] of [[home,0x268aff],[stop,0xffb443]]) {
+    const [x,z]=nodes[n], marker=new THREE.Mesh(new THREE.RingGeometry(.7,1,32).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color}));
+    marker.position.set(x,.03,z); scene.add(marker);
+  }
+}
 if (demo) {
   stage.orbit.target.set(-9,0,H); stage.camera.position.set(-9,21,H+12); stage.orbit.update();
   $('#'+trial).classList.add('on');
@@ -165,13 +202,25 @@ function step(dt) {
   cries.update(dt, player); radio.update(dt, false); listen(me, stage.camera);
   if ($('#people').checked) {
     crowd.update(dt, player, blind);
+    if (commute) {
+      const r=crowd.routines.list[0];
+      const activity={out:'Va a la parada',work:'Espera en la parada',return:'Vuelve a casa',home:r.completed?'En casa':'Sale de casa'};
+      $('#schedule span').textContent=`Vecino ${r.who.id} · ${activity[r.activity]} · ${r.metres.toFixed(0)} m por trayecto`;
+    }
     if (demo && subject.to===finish && subject.z<nodes[finish][1]+.65) {
       $('#crossing span').textContent='Ha llegado';
       subject.v=0; subject.pause=2;
     }
   } else { crowd.group.updateMatrixWorld(true); crowd.all[0]?.walker.constructor.write(); if (!crowd.all.length && police.agents.length) police.agents[0].walker.constructor.write(); }
   if ($('#traffic').checked || police.units.length) traffic.update(dt, [player], [...crowd.all.filter((o) => o.walker.group.visible), ...police.agents], blind); police.draw(traffic.time); cars.update(0, 0); show(dt);
-  if ((told -= dt) < 0) { told = 0.15; const n = crowd.all.filter((o) => o.walker.group.visible); $('#state').textContent = race ? `${race.name}, ${BY[race.by].toLowerCase()}: ${race.t.toFixed(1)} s` : said || (demo && n.length===1 ? (subject.held>0 && subject.v<.3 ? 'El peatón espera' : subject.zone ? 'El peatón cruza' : '1 peatón') : `${n.length} peatones, ${n.filter((o) => o.held > 0 && o.v < 0.3).length} esperan, ${n.filter((o) => o.stuck > 0.4).length} atascados`) + ` · ${police.agents.length} agentes${police.agents.length ? police.seen ? ', te ven' : ', te buscan' : ''}`; $('#cost').textContent = mesh ? `Malla: ${mesh.ms.toFixed(0)} ms en hacerse, ${asked.toFixed(2)} ms cada camino` : 'Sin malla'; }
+  if ((told -= dt) < 0) {
+    told = .15;
+    const n=crowd.all.filter(o=>o.walker.group.visible), first=n[0];
+    const walkers=n.length===1 ? (first.held>0 && first.v<.3 ? 'El peatón espera' : first.zone ? 'El peatón cruza' : '1 peatón') :
+      `${n.length} peatones, ${n.filter(o=>o.held>0 && o.v<.3).length} esperan, ${n.filter(o=>o.stuck>.4).length} atascados`;
+    $('#state').textContent=race ? `${race.name}, ${BY[race.by].toLowerCase()}: ${race.t.toFixed(1)} s` : said || walkers + ` · ${police.agents.length} agentes${police.agents.length ? police.seen ? ', te ven' : ', te buscan' : ''}`;
+    $('#cost').textContent=mesh ? `Malla: ${mesh.ms.toFixed(0)} ms en hacerse, ${asked.toFixed(2)} ms cada camino` : 'Sin malla';
+  }
 }
 table(); $('#wait').remove(); stage.run(step, () => ($('#slow').checked ? 0.2 : $('#fast').checked ? 2 : 1));
 window.playground = { cries, radio, sound, stage, me, police, crowd, traffic, step, mesh, results, queue, everything, get race() { return race; } };

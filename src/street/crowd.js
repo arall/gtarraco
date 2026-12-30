@@ -24,6 +24,7 @@ export class Crowd {
   /** The card of a neighbour of that quarter whom one does not see already; `apart` are those with a part of their own (src/play/extras.js). */
   meet(x, z, v) {
     const about = new Set(this.apart); for (const o of this.all) if (o.walker.group.visible) about.add(o.card.id); for (const o of this.sitting) if (o.seat) about.add(o.card.id);
+    if (this.routines) for (const id of this.routines.ids) about.add(id);
     return card(this.wardrobe, neighbour(quarter(x, z), v, about));
   }
 
@@ -55,20 +56,34 @@ export class Crowd {
   }
 
   /** Somebody new on a stretch in reach; from the second time on only where the camera does not see it happen. */
-  come(old, camera, first) {
+  come(old, camera, first, routine=this.routines?.nearby(camera,first)) {
+    if (routine) {
+      const {who,position:p}=routine;
+      const one=this.body(old,who);
+      Object.assign(one,p,{routine,side:0,v:one.pace,y:this.ground.top(p.x,p.z)});
+      routine.actor=one;
+      return true;
+    }
     for (let turn = 0; turn < 12; turn++) {
       let at = this.dice() * this.sum, e = this.near[0];
       for (e of this.near) if ((at -= e.busy * e.l) < 0) break;
       const back = this.dice() < 0.5, from = back ? e.b : e.a, to = back ? e.a : e.b, t = this.dice(), [p, q] = [this.nodes[from], this.nodes[to]], x = p[0] + (q[0] - p[0]) * t, z = p[1] + (q[1] - p[1]) * t, d = Math.hypot(x - this.at.x, z - this.at.z);
       const way = camera.getWorldDirection(new THREE.Vector3()), ahead = ((x - camera.position.x) * way.x + (z - camera.position.z) * way.z) / (Math.hypot(x - camera.position.x, z - camera.position.z) || 1);
       if (d > REACH || d < 3 || (!first && d < 55 && ahead > 0.35)) continue;
-      const who = this.meet(x, z, this.dice()), { look } = who, one = old || { walker: new Walker(look) };
-      if (old) old.walker.dress(look); else { this.group.add(one.walker.group); this.all.push(one); }
-      Object.assign(one, { card: who, e, from, to, x, z, side: (this.dice() * 1.4 - 0.4) * e.half, yaw: Math.atan2(p[0] - q[0], p[1] - q[1]), v: look.pace, ...this.fresh(look), y: e.high ? p[2] + (q[2] - p[2]) * t : this.ground.top(x, z) });
-      one.walker.phase = this.dice() * 6; one.walker.group.rotation.x = 0; one.walker.group.visible = true;
-            return true;
+      const who = this.meet(x, z, this.dice()), side=(this.dice()*1.4-.4)*e.half;
+      const one=this.body(old,who);
+      Object.assign(one, {e,from,to,x,z,side,yaw:Math.atan2(p[0]-q[0],p[1]-q[1]),v:one.pace,y:e.high ? p[2]+(q[2]-p[2])*t : this.ground.top(x,z)});
+      return true;
     }
     return false;
+  }
+
+  body(old,who) {
+    const one=old || {walker:new Walker(who.look)};
+    if (old) old.walker.dress(who.look); else { this.group.add(one.walker.group); this.all.push(one); }
+    Object.assign(one,this.fresh(who.look),{card:who,tries:0,routine:null});
+    one.walker.phase=this.dice()*6; one.walker.group.rotation.x=0; one.walker.group.visible=true;
+    return one;
   }
 
   /** How somebody is who has just come. */
@@ -79,6 +94,10 @@ export class Crowd {
   /** Where to at the end of the stretch: [stretch, node]. */
   plan(o) {
     if (o.dread?.turned) return flee(this, o);
+    if (o.routine) {
+      const leg=this.routines.next(o);
+      if (leg) return leg;
+    }
     const [px, pz] = this.nodes[o.from], [x, z] = this.nodes[o.to], dx = x - px, dz = z - pz, l = Math.hypot(dx, dz) || 1;
     const all = this.ways[o.to].filter(e => e!==o.e && e!==o.e.original).map((e) => { const n = e.a === o.to ? e.b : e.a, [qx, qz] = this.nodes[n], c = ((qx - x) * dx + (qz - z) * dz) / l / e.l; return [e, n, e.busy * (0.06 + Math.max(0, c + 0.3) ** 2)]; });
     return preferZebra(this,o,all);
@@ -106,7 +125,7 @@ export class Crowd {
       return null;
     };
     const here = see(o.e, o.from, -along); if (here !== null) return here;
-    if (o.e.l - along > 4) return false;
+    if (o.e.l - along > 4 || (o.routine && o.to===o.routine.goal && !o.dread)) return false;
     o.plan ??= this.plan(o);
     return see(o.plan[0], o.to, o.e.l - along) ?? false;
   }
@@ -117,7 +136,7 @@ export class Crowd {
     const time = 8 + this.dice() * 22; Object.assign(o, { mate: p, chat: time, says: true }); Object.assign(p, { mate: o, chat: time, says: false });
   }
   /** Out of the street: nothing holds him any more. */
-  leave(o) { this.part(o); this.falls?.free(o); o.fallen = 0; o.lies = false; o.up = null; }
+  leave(o) { this.routines?.release(o); this.part(o); this.falls?.free(o); o.fallen = 0; o.lies = false; o.up = null; }
   part(o) { if (o.mate) { o.mate.mate = null; o.mate = null; } }
 
   /** Is this one struck by what the player drives? Then he falls; `hit` is told. */
@@ -139,13 +158,28 @@ export class Crowd {
   /** `player`: { x, z, yaw, v, long, wide } half sizes of what he moves; `strikes`: it is a car. */
   update(dt, player, camera) {
     if (Math.hypot(player.x - this.at.x, player.z - this.at.z) > 15) this.look(player.x, player.z);
-    const first = !this.all.length || this.jumped > 0;
+    if (this.routines?.tick() && this.full && this.want && this.all.length>=this.want) {
+      const r=this.routines.nearby(camera,false);
+      if (r) {
+        const dir=camera.getWorldDirection(new THREE.Vector3());
+        const spare=this.all.find(o=>!o.routine && !o.zone && !o.fallen && !o.phones && !o.mate && !o.dread &&
+          Math.hypot(o.x-player.x,o.z-player.z)>35 && (o.x-camera.position.x)*dir.x+(o.z-camera.position.z)*dir.z<0);
+        if (spare) { this.leave(spare); this.come(spare,camera,false,r); }
+      }
+    }
     if (this.last && Math.hypot(player.x - this.last.x, player.z - this.last.z) > 40) this.jumped = MOST;
+    const first = !this.all.length || this.jumped > 0;
     this.last = { x: player.x, z: player.z };
     for (let k = first ? 3 : 1; k > 0 && this.near.length; k--) {
       // those left behind first: they count as people who are about, and nobody would come here
       const seen = (o) => o.walker.group.visible, gone = this.all.find((o) => seen(o) && Math.hypot(o.x - player.x, o.z - player.z) > REACH) ?? this.all.find((o) => !seen(o)), out = this.all.filter((o) => o.walker.group.visible).length;
-      if (gone && out - (gone.walker.group.visible ? 1 : 0) >= this.want) { gone.walker.group.visible = false; this.leave(gone); if (out <= this.want) break; } else if (gone) this.leave(gone), this.come(gone, camera, first || !this.full); else if (this.all.length < this.want) this.come(null, camera, first || !this.full); else { this.full = true; break; }
+      if (gone) {
+        const remaining=out-(seen(gone)?1:0);
+        this.leave(gone); gone.walker.group.visible=false;
+        if (remaining<this.want) this.come(gone,camera,first || !this.full);
+        else if (out<=this.want) break;
+      } else if (this.all.length < this.want) this.come(null,camera,first || !this.full);
+      else { this.full=true; break; }
     }
     if (this.jumped) this.jumped--;
     const movers = [player, ...(this.traffic?.movers() || [])];
@@ -156,8 +190,17 @@ export class Crowd {
       if (!o.walker.group.visible) continue;
       if (!o.fallen) this.struck(o, player); if (o.fallen) { this.lie(o, dt); continue; }
       const runs = afraid(this, o, dt), [ax, az] = this.nodes[o.from], [bx, bz] = this.nodes[o.to], l = o.e.l, dx = (bx - ax) / l, dz = (bz - az) / l, along = (o.x - ax) * dx + (o.z - az) * dz;
-      if (along > l - 0.5 && !o.mate) { this.next(o); continue; }
-      const wait = !o.mate && this.waits(o, along, dt); o.rest -= dt;
+      const end=along>l-.5 && !o.mate;
+      const staying=end && o.routine && !runs && this.routines.arrive(o);
+      if (staying && !o.routine.stayVisible && !o.phones && !o.dread && this.routines.time-o.routine.arrived>5 &&
+          (o.routine.completed || o.routine.back-this.routines.time>15)) {
+        const dir=camera.getWorldDirection(this.eye ??= new THREE.Vector3());
+        if ((o.x-camera.position.x)*dir.x+(o.z-camera.position.z)*dir.z<0) {
+          o.walker.group.visible=false; this.leave(o); continue;
+        }
+      }
+      if (end && !staying) { this.next(o); continue; }
+      const wait = staying || (!o.mate && this.waits(o, along, dt)); o.rest -= dt;
       // a little ahead on the line, kept to one's side of it
       const s = Math.min(l, along + 2.2); let gx = ax + dx * s - dz * o.side - o.x, gz = az + dz * s + dx * o.side - o.z;
       const g = Math.hypot(gx, gz) || 1; gx /= g; gz /= g;
@@ -196,7 +239,12 @@ export class Crowd {
       p.x += pushed[0]; p.z += pushed[1];
       if (!o.e.high) this.blocks.push(p, 0.24, this.ground.at(p.x, p.z));
       const step = Math.hypot(p.x - o.x, p.z - o.z); o.x = p.x; o.z = p.z;
-      if ((o.stuck = o.v > 0.2 && step < o.v * dt * 0.35 ? o.stuck + dt : Math.max(0, o.stuck - dt)) > 1.2) { [o.from, o.to] = [o.to, o.from]; o.side = -o.side; o.stuck = 0; if ((o.tries = (o.tries || 0) + 1) > 3) { o.tries = 0; o.x = 1e6; this.part(o); continue; } o.plan = o.zone = null; }
+      if ((o.stuck = o.v > 0.2 && step < o.v * dt * 0.35 ? o.stuck + dt : Math.max(0, o.stuck - dt)) > 1.2) {
+        if (o.routine) o.routine.blocked=o.e;
+        [o.from, o.to] = [o.to, o.from]; o.side = -o.side; o.stuck = 0;
+        if ((o.tries=(o.tries || 0)+1)>3) { o.tries = 0; this.routines?.release(o); o.x = 1e6; this.part(o); continue; }
+        o.plan = o.zone = null;
+      }
       const [ya, yb] = [this.nodes[o.from][2], this.nodes[o.to][2]], t = Math.min(1, Math.max(0, along / l)); o.y += ((o.e.high ? ya + (yb - ya) * t : this.ground.top(o.x, o.z)) - o.y) * Math.min(1, dt * 14);
       const far = Math.hypot(o.x - camera.position.x, o.z - camera.position.z), w = o.walker;
       w.group.position.set(o.x, o.y, o.z); w.group.rotation.y = o.yaw; w.detail(far > NEAR, far < SHADOWS, far); w.move(step > 1e-5 ? o.v : 0, dt); if (o.phones) { const { rArm, rFore } = w.bones; rArm.rotation.set(-0.75, 0, -0.35); rFore.rotation.set(-2.25, 0, 0); } else if (o.mate && o.v < 0.3) w.talk(o.says);

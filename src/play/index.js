@@ -12,6 +12,7 @@ import { State } from './state.js';
 import { Extras } from './extras.js';
 import { Jobs, WORK } from './jobs.js';
 import { Police } from './police.js';
+import { Routines } from '../street/routines.js';
 import { Cries } from './cries.js';
 import { Dispatch } from './dispatch.js';
 import { Finisher } from '../engine/finish.js';
@@ -319,6 +320,10 @@ async function begin({ renderer, scene, city, ground, blocks, me, keys, clock, s
   // ---------------------------------------------------------------- the clock, what is kept, the menu
   let last = clock.minute, since = 0;
   if (state.minute !== null) last = clock.minute = state.minute;
+  if (crowd && traffic) {
+    crowd.routines=new Routines(crowd,clock);
+    crowd.routines.shops(places.values());
+  }
   /** Writes the game down. A place under the ground or in the air is not kept, nor one of a town built in part. */
   function record(flying) { state.minute = Math.round(clock.minute * 10) / 10; if (!flying && !me.low && !zone) state.at = { x: Math.round(me.x * 10) / 10, z: Math.round(me.z * 10) / 10, yaw: Math.round(me.yaw * 100) / 100 }; return state.save(); }
   /** A kept game, or a new one. */

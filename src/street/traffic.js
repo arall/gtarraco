@@ -1,7 +1,8 @@
 import * as THREE from 'three';
 import { service, approach, coach, dimensions, starts } from './emt.js';
 import { SHADOW } from '../engine/sight.js';
-import { wheel } from './car.js';
+import { Rows } from './cars.js';
+
 import { roam } from './roam.js';
 import { passing } from './passing.js';
 import { zebras } from './zebras.js';
@@ -77,15 +78,12 @@ export class Traffic {
       this.buses=[];
       this.addBus(bus);
     }
+    this.rows = new Rows(cars, 10, MOST + 6, (m) => this.show(m));
     for (const [name, k] of Object.entries(cars.kinds)) this.register(name, k);
     this.beams = this.glare();
-    this.wheels = Object.fromEntries(Object.keys(cars.wheels).map((rim) => [rim, this.show(new THREE.InstancedMesh(wheel(1, rim), cars.round, (MOST + 6) * 4))]));
   }
 
-  register(name, k) {
-    const body = k.body.clone(), mesh = new THREE.InstancedMesh(body, k.material, 10), codes = new THREE.InstancedBufferAttribute(new Float32Array(20), 2);
-    body.setAttribute('code', codes); mesh.setColorAt(0, new THREE.Color()); this.kinds[name] = { mesh, codes, k }; this.show(mesh);
-  }
+  register(name, k) { const [mesh] = this.rows.register(name, k); this.kinds[name] = { mesh, k }; }
 
   addBus(car) {
     const b=car.bus;
@@ -669,25 +667,22 @@ export class Traffic {
     }
     this.fresh = false;
     this.foresee(player, dt); this.hear(); for (const c of this.all) if (c.lane) this.drive(c, dt, [player, ...still], people);
-    this.draw();
+    this.draw(camera);
     this.riders?.update(dt,camera);
   }
 
-  draw() {
-    const m = new THREE.Matrix4(), one = new THREE.Matrix4(), size = new THREE.Vector3();
-    for (const { mesh } of Object.values(this.kinds)) mesh.count = 0;
-    for (const w of Object.values(this.wheels)) w.count = 0; this.beams.count = 0;
+  draw({ position: eye } = { position: { x: 0, y: 0, z: 0 } }) {
+    const m = new THREE.Matrix4(), one = new THREE.Matrix4();
+    this.rows.begin(); this.beams.count = 0;
     for (const c of this.all) {
       if (!c.lane || c.robbed) continue;
       if (c.bus) { c.bus.model?.draw(c); continue; }
-      const { mesh, codes, k } = this.kinds[c.name], i = mesh.count, rims = this.wheels[k.rim]; if (i === mesh.instanceMatrix.count) continue;
-      mesh.count++; mesh.setMatrixAt(i, this.cars.place(c, m)); mesh.setColorAt(i, c.colour); codes.setXY(i, c.code.x, c.code.y);
+      const { k } = this.kinds[c.name]; Rows.level(c, Math.hypot(c.x - eye.x, c.y - eye.y, c.z - eye.z));
+      if (!this.rows.add(c, this.cars.place(c, m), c.rolled, c.steer)) continue;
       if (c.flashes > this.time && Math.floor((c.flashes - this.time) / FLASH) % 2) for (const q of [-1, 1]) if (this.beams.count < 16) this.beams.setMatrixAt(this.beams.count++, one.makeTranslation(q * k.W * 0.37, k.H * 0.46, -k.L / 2 - 0.02).premultiply(m));
-      for (const q of [-1, 1]) k.axles.forEach((a, j) => rims.setMatrixAt(rims.count++, one.makeRotationFromEuler(new THREE.Euler((q < 0 ? 1 : -1) * c.rolled / k.radius, (q < 0 ? Math.PI : 0) + (j ? 0 : c.steer), 0, 'YXZ')).scale(size.setScalar(k.radius)).setPosition(q * k.track, k.radius, a - k.L / 2).premultiply(m)));
     }
     this.beams.visible = this.beams.count > 0; this.beams.instanceMatrix.needsUpdate = true;
-    for (const w of Object.values(this.wheels)) { w.visible = w.count > 0; w.instanceMatrix.needsUpdate = true; }
-    for (const { mesh, codes } of Object.values(this.kinds)) { mesh.visible = mesh.count > 0; codes.needsUpdate = mesh.instanceMatrix.needsUpdate = mesh.instanceColor.needsUpdate = true; }
+    this.rows.sent();
   }
 }
 

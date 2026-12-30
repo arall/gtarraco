@@ -8,9 +8,9 @@ import { tightReady } from '../../src/engine/tighten.js';
 import { distance } from '../../src/street/calls.js';
 await tightReady;
 const kind = { L:4.65, W:1.8, H:1.5, axles:[.9,3.58], radius:.32, track:.78, rim:'five', top:()=>1.5, bar:.4,
-  body:new THREE.BoxGeometry(), material:new THREE.MeshBasicMaterial() };
+  levels:[1,2,3].map(()=>new THREE.BoxGeometry()), material:new THREE.MeshBasicMaterial() };
 const ground = { top:()=>0, inside:()=>true }, blocks = { push:()=>null, free:()=>1 };
-const cars = { kinds:{taxi_octavia:kind,sem_sprinter:kind,gut_corolla:kind}, blocks, wheels:{five:1}, round:kind.material,
+const cars = { kinds:{taxi_octavia:kind,sem_sprinter:kind,gut_corolla:kind}, blocks, wheels:{five:[]}, round:kind.material,
   stand:c=>Object.assign(c,{y:0,pitch:0,roll:0}), some:()=>({}), place:()=>new THREE.Matrix4() };
 const traffic = new Traffic(ground,cars,JSON.parse(readFileSync('public/cars/roads.json')));
 traffic.all.length=0; // The stationary EMT bus would block the test pickup at Estació.

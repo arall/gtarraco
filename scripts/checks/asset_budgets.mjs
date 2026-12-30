@@ -45,13 +45,14 @@ for (const who of ['boada', 'passer', 'player']) {
 }
 
 // ---------------------------------------------------------------- cars, wheels, trains
-const { tightReady } = await load('engine/tighten.js'); await tightReady;
-const { RIMS, kind, wheel } = await load('street/car.js'), catalogue = { ...read('public/cars/catalogue.json'), ...read('public/cars/service.json') }, wheels = {};
-for (const rim of Object.keys(RIMS)) { const g = wheel(0.31, rim); wheels[rim] = count(g); add('wheel', rim, 'near', wheels[rim], boxOf(g)); }
-for (const [id, entry] of Object.entries(catalogue)) { const k = kind(entry, 64), far = k.distant(), four = 4 * wheels[k.rim]; add('car with wheels', id, 'near', count(k.body) + four, [k.L, k.W, k.H], { body: count(k.body) }); add('car with wheels', id, 'far', count(far) + four, [k.L, k.W, k.H], { body: count(far) }); }
+const { tightReady } = await load('engine/tighten.js'), { lighterReady } = await load('engine/lighter.js'); await Promise.all([tightReady, lighterReady]);
+const { LEVELS, RIMS, kind, wheels: rimsOf } = await load('street/car.js'), catalogue = { ...read('public/cars/catalogue.json'), ...read('public/cars/service.json') }, wheels = {};
+const STEPS = ['own skin', 'near', 'light', 'far'];   // the first: driven, dented, with an open door
+for (const rim of Object.keys(RIMS)) wheels[rim] = rimsOf(rim).map((g, i) => { add('wheel', rim, STEPS[i], count(g), boxOf(g).map((v) => v * 0.31)); return count(g); });
+for (const [id, entry] of Object.entries(catalogue)) { const k = kind(entry, 64); [k.body, ...k.levels].forEach((g, i) => add('car with wheels', id, STEPS[i], count(g) + 4 * wheels[k.rim][i], [k.L, k.W, k.H], { body: count(g), shown: LEVELS.to[i - 1] })); }
 await load('city/railway.js');
 const { SIZE } = await load('street/timetable.js'), { shape } = await load('street/rolling.js');
-for (const id of Object.keys(SIZE)) { const s = shape(id), size = boxOf(s.skin), out = count(s.skin) + (s.glass ? count(s.glass) : 0); add('train vehicle', id, 'outside', out, size); if (s.inside) add('train vehicle', id, 'with inside', out + count(s.inside), size); }
+for (const id of Object.keys(SIZE)) { const s = shape(id), size = boxOf(s.skin), out = count(s.skin) + (s.glass ? count(s.glass) : 0); add('train vehicle', id, 'outside', out, size); add('train vehicle', id, 'far', count(shape(id, true).skin) + (s.glass ? count(s.glass) : 0), size); if (s.inside) add('train vehicle', id, 'with inside', out + count(s.inside), size); }
 
 // ---------------------------------------------------------------- trees, plants, furniture
 {

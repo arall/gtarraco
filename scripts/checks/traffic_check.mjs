@@ -6,8 +6,8 @@ import { Traffic } from '../../src/street/traffic.js';
 import { tightReady } from '../../src/engine/tighten.js';
 await tightReady;
 const RIM = 'five'; let removed = 0, laps = 0; const roads = JSON.parse(readFileSync('public/cars/roads.json'));
-const kind = { L: 4.1, W: 1.78, H: 1.45, axles: [0.8, 3.35], radius: 0.31, track: 0.75, rim: RIM, body: new THREE.BoxGeometry(), material: new THREE.MeshBasicMaterial() };
-const make = () => new Traffic({}, { kinds: { a: kind }, wheels: { [RIM]: 1 }, round: new THREE.MeshBasicMaterial(), stand: (c) => Object.assign(c, { y: 0, pitch: 0, roll: 0 }), some: () => ({ name: 'a', colour: new THREE.Color(), code: { x: 0, y: 0 } }), place: (c, m) => m }, structuredClone(roads));
+const kind = { L: 4.1, W: 1.78, H: 1.45, axles: [0.8, 3.35], radius: 0.31, track: 0.75, rim: RIM, levels: [1, 2, 3].map(() => new THREE.BoxGeometry()), material: new THREE.MeshBasicMaterial() };
+const make = () => new Traffic({}, { kinds: { a: kind }, wheels: { [RIM]: [] }, round: new THREE.MeshBasicMaterial(), stand: (c) => Object.assign(c, { y: 0, pitch: 0, roll: 0 }), some: () => ({ name: 'a', colour: new THREE.Color(), code: { x: 0, y: 0 } }), place: (c, m) => m }, structuredClone(roads));
 const camera = new THREE.PerspectiveCamera(), far = { long: -9, wide: -9, v: 0, yaw: 0 }, DT = 1 / 30, corners = (c) => [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([a, b]) => [c.x + a * 0.85 * Math.cos(c.yaw) + b * 2 * Math.sin(c.yaw), c.z - a * 0.85 * Math.sin(c.yaw) + b * 2 * Math.cos(c.yaw)]);
 const apart = (p, q) => [p, q].some((r) => r.some((a, i) => { const b = r[(i + 1) % 4], n = [b[1] - a[1], a[0] - b[0]], f = (s) => s.map((o) => o[0] * n[0] + o[1] * n[1]), u = f(p), v = f(q); return Math.max(...u) < Math.min(...v) || Math.max(...v) < Math.min(...u); }));
 const run = (spot, seconds, blocked) => {

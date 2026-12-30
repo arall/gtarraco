@@ -5,8 +5,8 @@ import * as THREE from 'three';
 import { Traffic } from '../../src/street/traffic.js';
 import { tightReady } from '../../src/engine/tighten.js';
 await tightReady;
-const kind = { L: 4.659, W: 1.814, H: 1.5, axles: [.9, 3.58], radius: .32, track: .78, rim: 'five', body: new THREE.BoxGeometry(), material: new THREE.MeshBasicMaterial() }, DT = 1 / 30;
-const cars = { kinds: { a: kind }, blocks: { push: () => null, free: () => 1 }, wheels: { five: 1 }, round: kind.material, stand: (c) => Object.assign(c, { y: 0, pitch: 0, roll: 0 }), some: () => ({}), place: () => new THREE.Matrix4() };
+const kind = { L: 4.659, W: 1.814, H: 1.5, axles: [.9, 3.58], radius: .32, track: .78, rim: 'five', levels: [1, 2, 3].map(() => new THREE.BoxGeometry()), material: new THREE.MeshBasicMaterial() }, DT = 1 / 30;
+const cars = { kinds: { a: kind }, blocks: { push: () => null, free: () => 1 }, wheels: { five: [] }, round: kind.material, stand: (c) => Object.assign(c, { y: 0, pitch: 0, roll: 0 }), some: () => ({}), place: () => new THREE.Matrix4() };
 const t = new Traffic({ top: () => 0, inside: () => true }, cars, JSON.parse(readFileSync('public/cars/roads.json')));
 const lane = t.lanes.find((q) => q.line.l > 90 && !q.stop && q.p.length === 2 && q.k === 'residential'); t.all.length = 0;
 /** A car 12 m before somebody who stands `side` metres from the middle of its way. */

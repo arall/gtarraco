@@ -24,8 +24,7 @@ export function contacts(scene, cars, traffic, crowd) {
   mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
   scene.add(mesh);
   const matrix = new THREE.Matrix4(), stamp = new THREE.Matrix4(), scale = new THREE.Vector3();
-  const types = Object.values(cars.kinds).map(k => [k.mesh,k]);
-  if (traffic) for (const {mesh, k} of Object.values(traffic.kinds)) types.push([mesh,k]);
+  const types = [cars, traffic].flatMap(q => Object.values(q?.rows.kinds ?? {}).flatMap(({ meshes, k }) => meshes.slice(0, 3).map(m => [m, k])));
   function mark(x,z,w,l,opacity) {
     if (mesh.count === mesh.instanceMatrix.count) return;
     stamp.makeScale(w,opacity,l).setPosition(x,.018,z).premultiply(matrix);

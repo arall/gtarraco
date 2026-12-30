@@ -1,11 +1,12 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { kind, plate, steeringHub, wheel, wheelMaterial } from './car.js';
+import { kind, plate, steeringHub, wheel, wheelMaterial, wheels } from './car.js';
 import { buildHelicopter } from '../play/helicopter.js';
+import { lighterReady } from '../engine/lighter.js';
 import { tightReady } from '../engine/tighten.js';
 import { working } from './working.js';
 
-await tightReady;
+await Promise.all([tightReady, lighterReady]);
 
 // cars.html : the cars of the catalogue side by side, to look at them while describing. ?cars=a,b picks some, ?yaw=30&up=1.4&away=8 sets the eye. ?cars=none&heli=0 shows the helicopter so high.
 const ask = new URLSearchParams(location.search), catalogue = Object.assign(...await Promise.all(['catalogue', 'service'].map(async (n) => (await fetch(`/cars/${n}.json`)).json())));
@@ -20,9 +21,9 @@ const floor = new THREE.Mesh(new THREE.PlaneGeometry(400, 400).rotateX(-Math.PI 
 scene.add(light, new THREE.HemisphereLight(0xbccfe6, 0xb8a68c, 2.25), floor);
 const PAINTS = [0xf2f2ee, 0x8d9196, 0x16181b, 0xa01a1c, 0x27466f, 0xc4c7c9], round = wheelMaterial(), done = {};
 names.forEach((n, i) => {
-  const k = done[n] = kind(catalogue[n], +(ask.get('wide') || 1024)), g = new THREE.Group(), body = new THREE.Mesh(k.body, k.alone(plate(catalogue[n].years[0] + 1, (i * 0.37) % 1, (i * 0.61 + 0.123) % 1))), w1 = wheel(k.radius, k.rim);
+  let w1; const k = done[n] = kind(catalogue[n], +(ask.get('wide') || 1024)), g = new THREE.Group(), body = new THREE.Mesh(k.body, k.alone(plate(catalogue[n].years[0] + 1, (i * 0.37) % 1, (i * 0.61 + 0.123) % 1))); w1 = wheel(k.radius, k.rim);
   if (catalogue[n].look?.livery) body.material.color.set(0xffffff); else body.material.color.set(ask.get('paint') ? '#' + ask.get('paint') : PAINTS[i % PAINTS.length]);
-  if (ask.has('far')) body.geometry = k.distant();
+  if (ask.has('far')) { body.geometry = k.levels[+ask.get('far') || 0]; w1 = wheels(k.rim)[1 + (+ask.get('far') || 0)].clone().scale(k.radius, k.radius, k.radius); }   // 0 near, 1 light, 2 far
   g.add(body);
   for (const q of [-1, 1]) for (const a of k.axles) {
     const w = new THREE.Mesh(w1, round), front = a === k.axles[0], hub = front ? steeringHub(k, q) : new THREE.Group();

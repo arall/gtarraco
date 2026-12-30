@@ -10,6 +10,7 @@ import { SIZE } from './timetable.js';
 const tone = (hex, k = 1) => new THREE.Color(hex).multiplyScalar(k).toArray();
 const C = { white: tone(0xe4e4df), orange: tone(0xec7420), seat: tone(0x2f5a7a), roof: tone(0x8b8f90), dark: tone(0x232425), grey: tone(0x4d5254), line: tone(0x6a2450), steel: tone(0x7d7a76), wheel: tone(0x5b4a3e), slate: tone(0x4a5054), green: tone(0x1f7a4d), sheet: tone(0x8d8a86), sand: tone(0x9a9486), rust: tone(0x6e4a37), coal: tone(0x121213), tank: tone(0xe2ded4), frame: tone(0x3a3937), yellow: tone(0xd9b32a), black: tone(0x101112), floor: tone(0x6f7274), wall: tone(0xb9bab4), lamp: tone(0xf4f4ee) };
 const HOLD = 0.445;   // radius of a wheel
+let coarse = false;   // while the version for the distance is made: what is smaller than a pixel from 150 m on is left out or drawn as one box
 
 /** Coloured faces in three heaps: what is painted, what is glass, what is seen through it. */
 class Heap {
@@ -35,6 +36,7 @@ class Heap {
   wheel(x, z, w, r = HOLD) { const P = (k, o, q) => { const a = k / 16 * Math.PI * 2; return [o, r + Math.sin(a) * q, z + Math.cos(a) * q]; }; for (let k = 0; k < 16; k++) { const a = (k + 0.5) / 16 * Math.PI * 2; this.quad(P(k, x - w, r), P(k + 1, x - w, r), P(k + 1, x + w, r), P(k, x + w, r), C.steel, [0, Math.sin(a), Math.cos(a)]); for (const o of [-1, 1]) { this.quad(P(k, x + o * w, r), P(k + 1, x + o * w, r), P(k + 1, x + o * w, r * 0.82), P(k, x + o * w, r * 0.82), C.steel, [o, 0, 0]); this.quad(P(k, x + o * w * 0.6, r * 0.82), P(k + 1, x + o * w * 0.6, r * 0.82), P(k + 1, x + o * w * 0.9, 0.01), P(k, x + o * w * 0.9, 0.01), C.wheel, [o, 0, 0]); } } }
   /** Two axles in a frame with springs and axle boxes. */
   bogie(z, half = 1.25) {
+    if (coarse) { this.box(-1.15, 1.15, 0.45, 0.8, z - half - 0.4, z + half + 0.4, C.frame); for (const n of [-1, 1]) this.box(-0.9, 0.9, 0.05, 0.84, z + n * half - 0.36, z + n * half + 0.36, C.dark, 't'); return; }
     for (const n of [-1, 1]) { this.box(-0.83, 0.83, HOLD - 0.08, HOLD + 0.08, z + n * half - 0.08, z + n * half + 0.08, C.dark); for (const e of [-0.83, 0.83]) this.wheel(e, z + n * half, 0.07); }
     for (const e of [-1, 1]) {
       const x = e * 1.08; this.box(x - 0.07, x + 0.07, 0.58, 0.76, z - half - 0.45, z + half + 0.45, C.frame); this.box(x - 0.09, x + 0.09, 0.4, 0.6, z - 0.45, z + 0.45, C.frame);
@@ -43,7 +45,7 @@ class Heap {
     }
     this.box(-1, 1, 0.5, 0.82, z - 0.3, z + 0.3, C.dark);
   }
-  buffers(z, o) { for (const e of [-1, 1]) { this.box(e * 0.95 - 0.08, e * 0.95 + 0.08, 0.96, 1.12, Math.min(z, z + o * 0.45), Math.max(z, z + o * 0.45), C.frame); this.box(e * 0.95 - 0.23, e * 0.95 + 0.23, 0.87, 1.21, Math.min(z + o * 0.45, z + o * 0.52), Math.max(z + o * 0.45, z + o * 0.52), C.dark); } this.box(-0.06, 0.06, 0.9, 1.06, Math.min(z, z + o * 0.55), Math.max(z, z + o * 0.55), C.dark); }
+  buffers(z, o) { if (coarse) return; for (const e of [-1, 1]) { this.box(e * 0.95 - 0.08, e * 0.95 + 0.08, 0.96, 1.12, Math.min(z, z + o * 0.45), Math.max(z, z + o * 0.45), C.frame); this.box(e * 0.95 - 0.23, e * 0.95 + 0.23, 0.87, 1.21, Math.min(z + o * 0.45, z + o * 0.52), Math.max(z + o * 0.45, z + o * 0.52), C.dark); } this.box(-0.06, 0.06, 0.9, 1.06, Math.min(z, z + o * 0.55), Math.max(z, z + o * 0.55), C.dark); }
   /** The arm that takes the current from the wire, whose height over the rails is WIRE. */
   arm(y, z, way = 1) { this.box(-0.75, 0.75, y, y + 0.1, z - 0.75, z + 0.75, C.frame); for (const e of [-0.45, 0.45]) { this.box(e - 0.07, e + 0.07, y - 0.22, y, z - 0.6, z - 0.46, C.rust); this.box(e - 0.07, e + 0.07, y - 0.22, y, z + 0.46, z + 0.6, C.rust); this.bar([e * 0.7, y + 0.1, z + way * 0.6], [e * 0.45, (y + WIRE) / 2 + 0.05, z - way * 0.75], 0.035, C.rust); this.bar([e * 0.45, (y + WIRE) / 2 + 0.05, z - way * 0.75], [e, WIRE - 0.09, z + way * 0.25], 0.022, C.steel); } this.box(-0.62, 0.62, WIRE - 0.07, WIRE - 0.02, z + way * 0.25 - 0.17, z + way * 0.25 - 0.12, C.black); this.box(-0.62, 0.62, WIRE - 0.07, WIRE - 0.02, z + way * 0.25 + 0.12, z + way * 0.25 + 0.17, C.black); for (const e of [-1, 1]) this.quad([e * 0.62, WIRE - 0.05, z + way * 0.25 - 0.1], [e * 0.62, WIRE - 0.05, z + way * 0.25 + 0.1], [e * 0.82, WIRE - 0.22, z + way * 0.25 + 0.1], [e * 0.82, WIRE - 0.22, z + way * 0.25 - 0.1], C.black, [e, 1, 0]); }
   geometry() { if (!this.pos.length) return null; const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(this.pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(this.col, 3)); g.computeVertexNormals(); return g; }
@@ -93,16 +95,16 @@ function carriage(kind, { nose, round, doors, bands, glass, wide, top, floor, le
     if (cab) for (let i = 0; i + 1 < nose.length; i++) { const y0 = nose[i][0], y1 = Math.min(3.45, nose[i + 1][0]); if (y0 < 3.45) sheet([wide(y0) * e, y0, begin(y0)], [wide(y0) * e, y0, start], [wide(y1) * e, y1, start], [wide(y1) * e, y1, begin(y1)], i ? C.white : nose[0][2], [e, 0, 0]); }
     for (const [z0, z1, list] of columns) for (let i = 0; i + 1 < list.length; i++) {
       const [y0, t] = list[i], y1 = list[i + 1][0], x = (t === 'glass' ? W - 0.025 : W) * e; sheet([x, y0, z0], [x, y0, z1], [x, y1, z1], [x, y1, z0], t, [e, 0, 0]);
-      if (t === 'glass') for (const [y, o] of [[y0, 1], [y1, -1]]) s.quad([x, y, z0], [x, y, z1], [W * e, y, z1], [W * e, y, z0], C.black, [0, o, 0]);
+      if (t === 'glass' && !coarse) for (const [y, o] of [[y0, 1], [y1, -1]]) s.quad([x, y, z0], [x, y, z1], [W * e, y, z1], [W * e, y, z0], C.black, [0, o, 0]);
     }
     for (let i = 0; i + 1 < top.length; i++) { const y0 = top[i], y1 = top[i + 1]; s.quad([wide(y0) * e, y0, begin(y0)], [wide(y0) * e, y0, L], [wide(y1) * e, y1, L], [wide(y1) * e, y1, begin(y1)], C.roof, [e, 1, 0]); }
     if (cab) { s.box(e > 0 ? W : -W - 0.2, e > 0 ? W + 0.2 : -W, 2.25, 2.62, start - 0.12, start - 0.05, C.dark); }
   }
   const high = top.at(-1), w = wide(high), front = cab ? -L + lean(high) : -L; s.quad([-w, high, front], [w, high, front], [w, high, L], [-w, high, L], C.roof, [0, 1, 0]);
-  for (const [z0, z1] of roofs) { s.box(-0.95, 0.95, high, high + 0.22, z0, z1, C.grey); for (let z = z0 + 0.3; z < z1 - 0.3; z += 0.42) s.box(-0.8, 0.8, high + 0.22, high + 0.25, z, z + 0.26, C.dark, 'b'); }
+  for (const [z0, z1] of roofs) { s.box(-0.95, 0.95, high, high + 0.22, z0, z1, C.grey); if (!coarse) for (let z = z0 + 0.3; z < z1 - 0.3; z += 0.42) s.box(-0.8, 0.8, high + 0.22, high + 0.25, z, z + 0.26, C.dark, 'b'); }
   if (arm !== undefined) s.arm(high + 0.2, arm);
   // skirt, boxes and pipes under the floor
-  s.box(-1.38, 1.38, 0.86, 0.95, start, L - 0.05, C.dark); const free = [bogies[0] + 2.3, bogies[1] - 2.3]; for (let z = free[0], i = 0; z + 1.1 < free[1]; z += 1.55, i++) for (const e of [-1, 1]) s.box(e > 0 ? 0.55 : -1.3, e > 0 ? 1.3 : -0.55, 0.36 + (i % 3) * 0.06, 0.88, z, z + 1.1 + (i % 2) * 0.3, i % 4 === 1 ? C.grey : C.dark);
+  s.box(-1.38, 1.38, 0.86, 0.95, start, L - 0.05, C.dark); const free = [bogies[0] + 2.3, bogies[1] - 2.3]; if (coarse && free[1] > free[0]) s.box(-1.2, 1.2, 0.42, 0.88, free[0], free[1], C.dark); if (!coarse) for (let z = free[0], i = 0; z + 1.1 < free[1]; z += 1.55, i++) for (const e of [-1, 1]) s.box(e > 0 ? 0.55 : -1.3, e > 0 ? 1.3 : -0.55, 0.36 + (i % 3) * 0.06, 0.88, z, z + 1.1 + (i % 2) * 0.3, i % 4 === 1 ? C.grey : C.dark);
   for (const z of bogies) s.bogie(z);
   s.box(-0.62, 0.62, 1.05, 3.25, L, L + 0.22, C.black); if (!cab) s.box(-0.62, 0.62, 1.05, 3.25, -L - 0.22, -L, C.black);
   if (cab) { s.box(-0.2, 0.2, 0.76, 1.04, -L - 0.16, -L + 0.4, C.frame); for (const e of [-1, 1]) s.box(e * 0.5 - 0.05, e * 0.5 + 0.05, 0.72, 0.9, -L - 0.05, -L + 0.4, C.dark); }
@@ -118,7 +120,7 @@ function engine() {
   const s = new Heap(), g = new Heap(), L = SIZE.loco[0] / 2 - 0.55, W = 1.49, B = 6.6;
   for (const e of [-1, 1]) {
     s.quad([W * e, 1.0, -B], [W * e, 1.0, B], [W * e, 3.3, B], [W * e, 3.3, -B], C.slate, [e, 0, 0]); s.quad([W * e, 3.3, -B], [W * e, 3.3, B], [1.1 * e, 3.85, B], [1.1 * e, 3.85, -B], C.roof, [e, 1, 0]);
-    s.box(e > 0 ? 1.25 : -1.44, e > 0 ? 1.44 : -1.25, 0.68, 1.0, -B, B, C.dark); for (let i = 0; i < 6; i++) { const z = -5 + i * 2; for (let k = 0; k < 3; k++) s.quad([(W - 0.05 - k * 0.1) * e, 3.38 + k * 0.13, z], [(W - 0.05 - k * 0.1) * e, 3.38 + k * 0.13, z + 1.4], [(W - 0.11 - k * 0.1) * e, 3.47 + k * 0.13, z + 1.4], [(W - 0.11 - k * 0.1) * e, 3.47 + k * 0.13, z], C.dark, [e, 1, 0]); }
+    s.box(e > 0 ? 1.25 : -1.44, e > 0 ? 1.44 : -1.25, 0.68, 1.0, -B, B, C.dark); for (let i = 0; i < (coarse ? 0 : 6); i++) { const z = -5 + i * 2; for (let k = 0; k < 3; k++) s.quad([(W - 0.05 - k * 0.1) * e, 3.38 + k * 0.13, z], [(W - 0.05 - k * 0.1) * e, 3.38 + k * 0.13, z + 1.4], [(W - 0.11 - k * 0.1) * e, 3.47 + k * 0.13, z + 1.4], [(W - 0.11 - k * 0.1) * e, 3.47 + k * 0.13, z], C.dark, [e, 1, 0]); }
     for (const m of [-1, 1]) {
       const z = (d) => m * (B + d), face = (y) => m * (L - (y < 1.95 ? 0 : (y - 1.95) * 0.42));
       const side = (y0, y1, t, z0, z1) => (t === 'glass' ? g : s).quad([W * e, y0, z0(y0)], [W * e, y0, z1(y0)], [W * e, y1, z1(y1)], [W * e, y1, z0(y1)], t === 'glass' ? C.black : t, [e, 0, 0]);
@@ -151,9 +153,9 @@ function hopper(kind) {
   for (const e of [-1, 1]) {
     s.quad([W * e, 1.95, -F - 0.9], [W * e, 1.95, F + 0.9], [W * e, H, E], [W * e, H, -E], t, [e, 0, 0]); s.quad([W * e, 1.95, -F - 0.9], [W * e, 1.95, F + 0.9], [0.75 * e, 1.05, F], [0.75 * e, 1.05, -F], dim, [e, -1, 0]);
     s.quad([-W, H, e * E], [W, H, e * E], [W, 1.95, e * (F + 0.9)], [-W, 1.95, e * (F + 0.9)], t, [0, 0, e]); s.quad([-W, 1.95, e * (F + 0.9)], [W, 1.95, e * (F + 0.9)], [0.75, 1.05, e * F], [-0.75, 1.05, e * F], dim, [0, -0.3, e]);
-    for (let i = 0; i <= 8; i++) { const z = -F - 0.7 + i * (2 * F + 1.4) / 8, x = e > 0 ? W : -W - 0.07; s.box(x, x + 0.07, 1.95, H, z - 0.045, z + 0.045, dim); }
+    for (let i = 0; i <= (coarse ? -1 : 8); i++) { const z = -F - 0.7 + i * (2 * F + 1.4) / 8, x = e > 0 ? W : -W - 0.07; s.box(x, x + 0.07, 1.95, H, z - 0.045, z + 0.045, dim); }
     s.box(e > 0 ? W - 0.02 : -W - 0.1, e > 0 ? W + 0.1 : -W + 0.02, H - 0.12, H, -E, E, dim);
-    for (const x of [-1.2, 1.2]) s.bar([x, 1.18, e * (L - 0.15)], [x, H - 0.1, e * (E - 0.02)], 0.045, C.frame); for (let y = 1.4; y < H; y += 0.33) s.box(0.8, 1.2, y, y + 0.03, Math.min(e * (E + 0.04), e * (E + 0.08)), Math.max(e * (E + 0.04), e * (E + 0.08)), C.frame);   // ladder
+    if (!coarse) for (const x of [-1.2, 1.2]) s.bar([x, 1.18, e * (L - 0.15)], [x, H - 0.1, e * (E - 0.02)], 0.045, C.frame); for (let y = coarse ? H : 1.4; y < H; y += 0.33) s.box(0.8, 1.2, y, y + 0.03, Math.min(e * (E + 0.04), e * (E + 0.08)), Math.max(e * (E + 0.04), e * (E + 0.08)), C.frame);   // ladder
   }
   for (let i = 0; i < 4; i++) s.box(-0.7, 0.7, 0.72, 1.06, -F + 0.35 + i * (2 * F - 0.7) / 4, -F + 0.15 + (i + 1) * (2 * F - 0.7) / 4, C.dark);
   if (coal) { const n = 14, y = (i, x) => H - 0.16 + (x === 0 ? 0.42 : x < 1 ? 0.24 : 0) * (0.75 + 0.35 * Math.sin(i * 2.4) + 0.2 * Math.cos(i * 5.1 + x * 3)); for (let i = 0; i < n; i++) for (const e of [-1, 1]) for (const [x0, x1] of [[0, 0.75], [0.75, W - 0.03]]) { const z = (k) => -E + 0.05 + (2 * E - 0.1) * k / n; s.quad([x0 * e, y(i, x0), z(i)], [x1 * e, y(i, x1), z(i)], [x1 * e, y(i + 1, x1), z(i + 1)], [x0 * e, y(i + 1, x0), z(i + 1)], C.coal, [0, 1, 0]); } } else {
@@ -179,11 +181,11 @@ function tanker() {
   return { skin: s };
 }
 
-function flat() { const [s, L] = wagon('box', 1.16); for (let i = 0; i <= 9; i++) s.box(-1.25, 1.25, 1.0, 1.15, -L + 0.2 + i * (2 * L - 0.6) / 9, -L + 0.4 + i * (2 * L - 0.6) / 9, C.frame); for (const e of [-1, 1]) s.box(e * 1.2 - 0.12, e * 1.2 + 0.12, 0.55, 0.92, -2.6, 2.6, C.frame); return { skin: s }; }
+function flat() { const [s, L] = wagon('box', 1.16); for (let i = 0; i <= (coarse ? -1 : 9); i++) s.box(-1.25, 1.25, 1.0, 1.15, -L + 0.2 + i * (2 * L - 0.6) / 9, -L + 0.4 + i * (2 * L - 0.6) / 9, C.frame); for (const e of [-1, 1]) s.box(e * 1.2 - 0.12, e * 1.2 + 0.12, 0.55, 0.92, -2.6, 2.6, C.frame); return { skin: s }; }
 
 /** A container `long` feet, white: the colour comes with the place. Its foot is at y = 1.17, its middle at z = 0. */
 function container(long) {
-  const s = new Heap(), L = long * 0.3048 / 2, y0 = 1.17, y1 = 1.17 + 2.6, X = 1.22, one = [1, 1, 1], dim = [0.8, 0.8, 0.8], n = Math.round(L * 7);
+  const s = new Heap(), L = long * 0.3048 / 2, y0 = 1.17, y1 = 1.17 + 2.6, X = 1.22, one = [1, 1, 1], dim = [0.8, 0.8, 0.8], n = coarse ? 1 : Math.round(L * 7);
   for (const e of [-1, 1]) {
     for (let i = 0; i < n; i++) { const w = (2 * L - 0.3) / n, z = -L + 0.15 + i * w, a = i % 2 ? 0.035 : 0, b = i % 2 ? 0 : 0.035; s.quad([(X - a) * e, y0 + 0.14, z], [(X - a) * e, y0 + 0.14, z + w], [(X - b) * e, y1 - 0.1, z + w], [(X - b) * e, y1 - 0.1, z], i % 2 ? dim : one, [e, 0, 0]); s.quad([(X - 0.04) * e, y0 + 0.14, z + w * 0.86], [(X + 0.002) * e, y0 + 0.14, z + w], [(X + 0.002) * e, y1 - 0.1, z + w], [(X - 0.04) * e, y1 - 0.1, z + w * 0.86], [0.6, 0.6, 0.6], [e, 0, 0.3]); }
     s.box(e > 0 ? X - 0.05 : -X - 0.01, e > 0 ? X + 0.01 : -X + 0.05, y0, y0 + 0.15, -L, L, dim); s.box(e > 0 ? X - 0.05 : -X - 0.01, e > 0 ? X + 0.01 : -X + 0.05, y1 - 0.1, y1, -L, L, dim);
@@ -204,8 +206,11 @@ function coach() {
   s.box(-1.35, 1.35, 0.85, 1, -L, L, C.dark); s.box(-1.1, 1.1, 0.4, 0.85, -2.5, 1.5, C.dark); return { skin: s, glass: g };
 }
 
-/** { skin, glass, inside }: geometries, the last two may be missing; `lean(y)`: z of the face of a cab. */
-export function shape(kind) {
+/** { skin, glass, inside }: geometries, the last two may be missing; `lean(y)`: z of the face of a cab. `far`: the skin as it is seen from 150 m on. */
+export function shape(kind, far = false) {
+  coarse = far; try { return whole(kind); } finally { coarse = false; }
+}
+function whole(kind) {
   const half = (SIZE[kind]?.[1] ?? 0) / 2, off = SIZE[kind]?.[2] ?? 0;
   const m = { a447: () => carriage(kind, { ...U447, doors: [-5.2, 1.7, 8.6], roofs: [[-7.6, -2.6], [-1.6, 4.4]], arm: 9.2, bogies: [-half, half] }), b447: () => carriage(kind, { ...U447, doors: [-7.6, 0, 7.6], roofs: [[-9.5, -5], [4.5, 9]], bogies: [-half, half] }),
     a449: () => carriage(kind, { ...U449, doors: [1.2], roofs: [[-5, -1], [1, 8]], bogies: [off - half, off + half] }), b449: () => carriage(kind, { ...U449, doors: [-3.4], roofs: [[-7, -3], [3.6, 7.6]], arm: 0.4, bogies: [half] }),

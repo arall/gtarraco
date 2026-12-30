@@ -25,14 +25,13 @@ function fittings({ L, top }, slices = 10, rows = 5) {
   return { parts, block, pod };
 }
 
-function taxiRoof(f, far) {
+function taxiRoof(f) {
   const { parts, block, pod } = fittings(f), y = f.top(.49), z = -.01*f.L;
   block(0,y+.012,z,.48,.033,.174,1);
   block(0,y+.094,z,.46,.14,.15,5);
   for (const q of [-1,1]) {
     block(0,y+.099,z+q*.076,.255,.107,.005,1);
     block(-q*.17,y+.099,z+q*.076,.066,.104,.006,6);
-    if (far) continue;
     // The two faces of the roof sign read left to right from opposite ends.
     const stroke = (x,h,a,b) => block(q*(x+a)/2,y+.1+(h+b)/2,z+q*.08,Math.hypot(a-x,b-h)+.008,.011,.004,7,Math.atan2(b-h,q*(a-x)));
     stroke(-.108,.035,-.056,.035); stroke(-.082,.035,-.082,-.035);
@@ -88,12 +87,11 @@ const taxi = {
     else if(vDark>4.5) look=vec4(.81,.82,.77,0.);`,
 };
 
-function semRoof(f, far) {
+function semRoof(f) {
   // 24 small lenses and mounts up close; only the four corners at a distance.
-  const { parts, pod } = far ? fittings(f,6,3) : fittings(f,8,4);
+  const { parts, pod } = fittings(f,8,4);
   for (const q of [-1,1]) {
     for (const s of [.346,.934]) pod(q*.594,s,-.012,.202,.088,.252,4);
-    if (far) continue;
     for (const s of [.457,.59,.726,.844]) {
       pod(q*.802,s,-.045,.104,.066,.261,1);
       pod(q*.826,s,-.04,.093,.053,.232,4);

@@ -23,9 +23,9 @@ In the reference view a metre at d metres is 667 / d pixels. Beyond the distance
 
 | Thing | Triangles | May be shown to | Is shown to |
 |---|---|---|---|
-| Car with wheels | 14,500 | 15 m | 39 m parked, 190 m in traffic |
-| Far car body with light wheels | 2,300 | 39 m | |
-| Train coach | 3,386 | 110 m | 1,700 m |
+| Car with wheels, near | 7,120 | 21 m | 15 m |
+| Car, light | 2,362 | 37 m | 39 m |
+| Train coach | 3,386 | 110 m | 150 m |
 | Surveyed tree, near | 1,072 | about 180 m | about 50 m |
 
 ## Budgets of triangles, v1
@@ -35,8 +35,8 @@ In the reference view a metre at d metres is 667 / d pixels. Beyond the distance
 | Car with wheels | driven, entered or dented | 15,100, as today | one or two at once; the dents need its points |
 | | to 15 m | 7,200 | half of the full one, some 3 mm from it |
 | | to 39 m | 2,400 | some 2 cm from the full one |
-| | beyond | 1,200 | some 5 cm; less breaks the outline, seen up to 190 m |
-| Train vehicle | outside; from 150 m on | 3,500; 1,200 | the first is met; there is no far level yet |
+| | beyond | 1,750 | less breaks the outline, and the skin takes the roof's picture where a window was: seen up to 190 m |
+| Train vehicle | outside; from 150 m on | 3,500; 1,200 | both met |
 | Statue, one figure | near | 8,000 and a normal map | the middle level of the cathedral, 4,800 to 5,500, reads as a statue at 6 to 13 m; finer relief goes into the map |
 | | further levels | by the rule | |
 | Monument of several figures | near | 25,000 and a normal map | the same, for a group |

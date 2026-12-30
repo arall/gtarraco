@@ -6,7 +6,7 @@ import { Decals, onFace, onSide, paint, paintBoards, paintMarks, shape } from '.
 import { IDLE, SIZE, Timetable, made } from './timetable.js';
 
 /** The trains on their rails: which runs when is in timetable.js, what they look like in rolling.js. */
-const REACH = 1700, WORDS = 380, INSIDE = 85, MOST = { a447: 14, b447: 7, a449: 6, b449: 9, loco: 5, grain: 26, coal: 28, coil: 30, box: 24, tank: 24, coach: 2, can40: 24, can20: 24 };   // metres they are drawn, with words, with seats
+const REACH = 1700, FAR = 150, BACK = 8, WORDS = 380, INSIDE = 85, MOST = { a447: 14, b447: 7, a449: 6, b449: 9, loco: 5, grain: 26, coal: 28, coil: 30, box: 24, tank: 24, coach: 2, can40: 24, can20: 24 };   // metres they are drawn, metres from which they wear the light body and how much later they put it off, with words, with seats
 const PAINTS = [0x3f6485, 0x84453d, 0xa3a199, 0x4d6e59, 0x9c6a42, 0x46586a, 0x74434a, 0xb3ad9f].map((c) => new THREE.Color(c));
 const boardOf = (t) => (t.line ? `${t.line} ${t.for}` : 'Fora de servei');
 
@@ -20,13 +20,13 @@ export class Trains {
     this.kinds = {}; this.lean = {};
     for (const [kind, most] of Object.entries(MOST)) {
       const s = shape(kind), add = (g, m, dark) => { if (!g) return null; const o = new THREE.InstancedMesh(g, m, most); o.count = 0; o.frustumCulled = false; o.receiveShadow = true; o.userData.dark = dark; this.group.add(o); return o; };
-      this.kinds[kind] = { skin: add(s.skin, /^can/.test(kind) ? can : skin, true), inside: add(s.inside, inside), glass: add(s.glass, this.glass) }; this.lean[kind] = s.lean; if (/^can/.test(kind)) this.kinds[kind].skin.setColorAt(0, PAINTS[0]);
+      this.kinds[kind] = { skin: add(s.skin, /^can/.test(kind) ? can : skin, true), far: add(shape(kind, true).skin, /^can/.test(kind) ? can : skin, true), inside: add(s.inside, inside), glass: add(s.glass, this.glass) }; this.lean[kind] = s.lean; if (/^can/.test(kind)) for (const n of ['skin', 'far']) this.kinds[kind][n].setColorAt(0, PAINTS[0]);
       if (this.kinds[kind].glass) this.kinds[kind].glass.renderOrder = 1;
     }
     this.marks = paintMarks(); this.words = new Decals(this.marks.canvas, 420, (o) => new THREE.MeshLambertMaterial({ ...o, color: 0xc4c0b8, opacity: 0.92 })); this.words.mesh.renderOrder = 2;
     this.boards = paintBoards([...new Set([...this.table.trains, ...this.idle.map((e) => e.t)].map(boardOf))]); this.shown = new Decals(this.boards.canvas, 80, (o) => new THREE.MeshBasicMaterial(o)); this.shown.mesh.renderOrder = 2;
     this.lights = new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ side: THREE.DoubleSide, toneMapped: false }), 60); this.lights.setColorAt(0, new THREE.Color()); this.lights.count = 0; this.lights.frustumCulled = false; this.group.add(this.words.mesh, this.shown.mesh, this.lights);
-    this.made = new Map(); this.move();
+    this.made = new Map(); this.away = new Set(); this.move();
   }
 
   /** The windows mirror what the panes of the houses do. */
@@ -64,8 +64,8 @@ export class Trains {
       const [p, q] = [e.track.at(s + b), e.track.at(s - b)], [y0, y1] = [p, q].map((c) => this.plan.level(...c) + RAIL), yaw = Math.atan2(q[0] - p[0], q[1] - p[1]), x = (p[0] + q[0]) / 2 - Math.sin(yaw) * nose * off, z = (p[1] + q[1]) / 2 - Math.cos(yaw) * nose * off;
       const car = { x, y: (y0 + y1) / 2, z, yaw, half: long / 2, v: e.v }; this.cars.push(car); const far = camera ? Math.hypot(x - camera.position.x, z - camera.position.z) : 0; if (far > REACH) return;
       euler.set(nose * Math.asin((y0 - y1) / base), yaw + (nose < 0 ? Math.PI : 0), 0, 'YXZ'); matrix.compose(at.set(x, car.y, z), turn.setFromEuler(euler), one);
-      const k = this.kinds[u.kind]; put(k.skin); put(k.glass); if (far < INSIDE) put(k.inside);
-      if (u.kind === 'box') { const keep = matrix.clone(), two = chance(e.t.n, i, 5) < 0.45; for (const [kind, dz] of two ? [['can20', -6.2], ['can20', 0], ['can20', 6.2]] : [['can40', -3.1], ['can20', 6.2]]) { const c = chance(e.t.n, i, 6 + dz); if (c < 0.1) continue; matrix.copy(keep).multiply(local.makeTranslation(0, 0, dz)); put(this.kinds[kind].skin, PAINTS[Math.floor(c * PAINTS.length)]); } matrix.copy(keep); }
+      const k = this.kinds[u.kind], id = `${e.t.n},${i}`, light = far > FAR - (this.away.has(id) ? BACK : 0), body = light ? 'far' : 'skin'; if (light) this.away.add(id); else this.away.delete(id); put(k[body]); put(k.glass); if (far < INSIDE) put(k.inside);
+      if (u.kind === 'box') { const keep = matrix.clone(), two = chance(e.t.n, i, 5) < 0.45; for (const [kind, dz] of two ? [['can20', -6.2], ['can20', 0], ['can20', 6.2]] : [['can40', -3.1], ['can20', 6.2]]) { const c = chance(e.t.n, i, 6 + dz); if (c < 0.1) continue; matrix.copy(keep).multiply(local.makeTranslation(0, 0, dz)); put(this.kinds[kind][body], PAINTS[Math.floor(c * PAINTS.length)]); } matrix.copy(keep); }
       if (far < WORDS) { const { w, b: boards } = this.marked(e.t, i, u.kind); for (const [m, cell] of w) this.words.put(matrix, m, cell); if (boards.length) { const cell = this.boards.cells.get(boardOf(e.t)); for (const [m] of boards) this.shown.put(matrix, m, cell); } }
       const cab = u.kind[0] === 'a' ? this.lean[u.kind](1.25) - 0.03 : u.kind === 'loco' ? -SIZE.loco[0] / 2 + 0.5 : null;
       if (cab !== null && e.t.kind !== 'still' && (i === 0 || i === e.t.cars.length - 1)) for (const d of [-1, 1]) { if (this.lights.count === 60) break; local.copy(onFace(d * 0.98, 1.24, cab, 0.36, 0.13)); this.lights.setColorAt(this.lights.count, nose > 0 ? WHITE : RED); this.lights.setMatrixAt(this.lights.count++, local.premultiply(matrix)); }

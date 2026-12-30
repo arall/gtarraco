@@ -34,6 +34,6 @@ try {
     const moved = await page.evaluate((was) => { const now = game.crowd.all.filter((o) => o.walker.group.visible).map((o) => [o.x, o.z]); return now.filter((p, i) => was[i] && Math.hypot(p[0] - was[i][0], p[1] - was[i][1]) > 1.5).length; }, seen.out);
     check(`people, ${n}`, seen.out.length > 5 && moved > seen.out.length * 0.6, `${seen.out.length} of ${seen.want}, ${moved} walked on; draws ${seen.calls}, triangles ${seen.triangles}, a frame ${await pace()} ms`);
   }
-  console.log(await page.evaluate(() => JSON.stringify(game.finisher.seen)), 'cars drawn', await page.evaluate(() => Object.values(game.cars.kinds).reduce((n, k) => n + k.mesh.count, 0)));
+  console.log(await page.evaluate(() => JSON.stringify(game.finisher.seen)), 'cars drawn', await page.evaluate(() => Object.values(game.cars.rows.kinds).flatMap((k) => k.meshes).reduce((n, m) => n + m.count, 0)));
 } finally { await browser.close(); }
 process.exit(bad ? 1 : 0);

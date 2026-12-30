@@ -46,7 +46,7 @@ import { phone, shed } from './engine/lean.js';
 import { packScans } from './city/packed_scans.js';
 import { InkUploads } from './engine/ink_uploads.js';
 import { fetchModel } from './engine/packed_model.js';
-import { loadCars } from './street/cars.js';
+import { beginCars, loadCars } from './street/cars.js';
 import { samples } from './street/door.js';
 import { Crowd, loadWalks } from './street/crowd.js';
 import { Traffic, loadRoads } from './street/traffic.js';
@@ -118,7 +118,8 @@ const limit = Math.min(renderer.capabilities.maxTextureSize, phone ? 2048 : 8192
 
 await loading('files');
 const mapOnly = import.meta.env.DEV && new URLSearchParams(location.search).has('maponly');
-const cathedralBegun = beginCathedral();
+const cathedralBegun = beginCathedral(), carsBegun = mapOnly ? null : beginCars();
+carsBegun?.catch(() => {});   // said where it is waited for
 const facades = loadFacades();
 const SOIL = ['asphalt', 'plaster', 'earth'];
 const [city, heights, houseHeights, farHeights, mask, orto, farPhoto, street, steps, soil, soilBumps, things, noTrees, yards,
@@ -274,7 +275,7 @@ const { under } = railwayPlan;   // the way under the tracks: who is in it has `
 scene.add(station); if (!mapOnly) stationWalks(walks, railwayPlan, ground, BRIDGE);
 performance.mark('ride:actors');
 if (!mapOnly) await loadFolk(renderer, { copies: +new URLSearchParams(location.search).get('wardrobe') || 1, ...(phone && { cloth: 256, skin: 0.5 }) });
-const bike = new Bike(), cars = mapOnly ? null : await loadCars(ground, blocks), crowd = mapOnly ? null : new Crowd(ground, blocks, wardrobe, walks);
+const bike = new Bike(), cars = mapOnly ? null : await loadCars(ground, blocks, carsBegun), crowd = mapOnly ? null : new Crowd(ground, blocks, wardrobe, walks);
 // ?notraffic leaves the moving cars out.
 const traffic = mapOnly || location.search.includes('notraffic') ? null : new Traffic(ground, cars, roads);
 if (traffic) { traffic.meet(crowd, street.crossings); crowd.traffic = traffic; }
@@ -288,8 +289,8 @@ bike.group.visible = false;
 const actors = new THREE.Group(), mine = new THREE.Group();
 if (!mapOnly) {
   mine.add(bike.group, walker.group); actors.add(mine, cars.loose, crowd.group, throng(), trains.group);
-  if (traffic) { traffic.group.name = 'traffic'; for (const w of Object.values(traffic.wheels)) w.name = 'wheels of traffic'; actors.add(traffic.group); }
-  cars.group.name = 'parked cars'; for (const w of Object.values(cars.wheels)) w.name = 'wheels of parked cars';
+  if (traffic) { traffic.group.name = 'traffic'; traffic.rows.name('wheels of traffic'); actors.add(traffic.group); }
+  cars.group.name = 'parked cars'; cars.rows.name('wheels of parked cars');
   scene.add(cars.group);
 }
 scene.add(actors);

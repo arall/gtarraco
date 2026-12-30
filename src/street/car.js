@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { tighten } from '../engine/tighten.js';
+import { lighter } from '../engine/lighter.js';
 import { phone, shedTexture } from '../engine/lean.js';
 import { releasePaint } from '../engine/car_paint.js';
 import { PAINTS, READ, inks, letters, onGlass, patches } from './livery.js';
@@ -103,10 +104,10 @@ export function frame(d) {
   return { L, W, H, base, bar: d.barAt ?? BAR.at, axles: [first, first + base], arch: d.wheel + 0.036, track: W / 2 - 0.112, top: (s) => roof(s) * H, belt: (s) => belt(s) * H };
 }
 
-function skin(d, far = false) {
+function skin(d) {
   const f = frame(d), { L, W, H, axles, arch } = f, floor = d.floor * H - .036, at = new Set();
   const [crown, hollow, haunch, lip, slope] = d.die;
-  const sections = far ? 10 : 42, arc = far ? 6 : 18;
+  const sections = 42, arc = 18;
   for (let i = 0; i <= sections; i++) at.add(i / sections * L);
   for (const [s] of d.roof) at.add(s * L);
   for (const a of axles) for (let k = 0; k <= arc; k++) at.add(a - Math.cos(k / arc * Math.PI) * arch);
@@ -147,11 +148,10 @@ function skin(d, far = false) {
     for (let i = 0; i + 1 < full.length; i++) for (let j = 0; j + 1 < m; j++) { const a = i * m + j, b = a + 1, c = a + m, e = c + 1; index.push(a, c, b, b, c, e); }
     return { p, index, m, n, rows: full.length };
   };
-  if (far) for (let i=0; i<shell.length; i++) shell[i] = [0,2,5,7,9,11,12,14,17].map(j=>shell[i][j]);
   const body = strip(shell);
   // the ends of nose and tail, bent like the sections beside them
   for (const [i, way] of [[0, 1], [stations.length - 1, -1]]) {
-    const ring = shell[i], w = half(stations[i]), z = stations[i] - L / 2, bulge = way > 0 ? 0.17 : -0.12, from = body.p.length / 3, n = far ? 7 : 15;
+    const ring = shell[i], w = half(stations[i]), z = stations[i] - L / 2, bulge = way > 0 ? 0.17 : -0.12, from = body.p.length / 3, n = 15;
     for (const [x, y] of ring) for (let j = 0; j < n; j++) {
       const t = j / (n - 1) * 2 - 1, u = t * x;
       const recess = .04 * soft(.34,.26,y/H) + .018 * soft(.23,.16,y/H);
@@ -171,7 +171,7 @@ function skin(d, far = false) {
     g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setIndex(index); g.computeVertexNormals();
     // The arch and roof stations are unevenly spaced. Differentiate along the
     // two section curves so the diagonal of each quad leaves no stripe in glass.
-    if (!shade && !far) {
+    if (!shade) {
       const { m, rows } = body, pos = g.attributes.position;
       const across = new THREE.Vector3(), along = new THREE.Vector3(), tmp = new THREE.Vector3();
       const span = (v, i, j) => v.fromBufferAttribute(pos,j).sub(tmp.fromBufferAttribute(pos,i));
@@ -186,8 +186,7 @@ function skin(d, far = false) {
     g.setAttribute('dark', new THREE.Float32BufferAttribute(new Float32Array(p.length / 3).fill(shade), 1));
     return g;
   };
-  const bar = d.equipment ? d.equipment(f, far) : d.bar ? lightBar(f) : [];
-  if (far) return mergeGeometries([make(body,0),make(dark,1),...bar]);
+  const bar = d.equipment ? d.equipment(f) : d.bar ? lightBar(f) : [];
   // mirrors
   const s = d.panes[0][0] + 0.025, y = f.belt(s) + 0.078, mirrors = [-1, 1].flatMap((q) => {
     const part = (x, h, z, a, b, c, shade) => {
@@ -566,9 +565,33 @@ export function steeringHub(k, q) {
 }
 
 const tight = (g) => { tighten(g); return g; };
-/** Wait for `tightReady` before. All that is needed to draw one kind of car any number of times. `wide`: pixels of its picture. */
-export function kind(entry, wide = phone ? 512 : 1024) {
+/** Metres to which the near and the light version of a car are seen, by the rule of docs/game_ready.md, and how much further it keeps one that it wears. */
+export const LEVELS = { to: [15, 39], back: 2 };
+/** Near, light and far bodies: some 3 mm, 2 cm and 5 cm from the full one, which is for cars with a skin of their own: driven, dented, with an open door. */
+const bodies = (body, d) => { const views = viewsOf(body, d); return [[4000, 0.01, 0.05, 0.1], [1350, 0.06, 0.2, 0.1], [1200, 0.1, 0.2, 0.1]].map(([n, error, turn, keep]) => lighter(body, n, error, [['normal', turn], ['dark', 1], [views, keep]])); };
+/** From which of the views of the picture `coat` takes each point: side, top or ends. A lighter skin whose normals take another one there shows roof where a window was. */
+function viewsOf({ attributes: { position: p, normal: n } }, d) {
+  const { L, H } = frame(d), from = d.profile.cowl[0] * L - 0.03, to = d.profile.top[0] * L + 0.03, out = new Float32Array(p.count * 3);
+  for (let i = 0; i < p.count; i++) {
+    const x = Math.abs(n.getX(i)), y = Math.abs(n.getY(i)), z = Math.abs(n.getZ(i)), s = p.getZ(i) + L / 2, pane = s > from && s < to && n.getY(i) > 0.3 && x < 0.62, tip = s < L * 0.09 || s > L * 0.8 ? 2.6 : 1, low = tip > 2 && p.getY(i) < H * 0.52;
+    out[i * 3 + (pane || (!low && y > z * tip && y > x) ? 1 : z > x * 0.8 || (low && y > x) ? 2 : 0)] = 1;
+  }
+  return new THREE.BufferAttribute(out, 3);
+}
+/** A wheel in full and for the same three distances. */
+export const wheels = (name) => { const full = wheel(1, name); return [full, ...[[780, 0.02, 0.06], [220, 0.1, 0.05], [90, 0.3, 0.02]].map(([n, error, turn]) => lighter(full, n, error, [['normal', turn], ['color', 0.3]]))]; };
+/** The full body of a kind of car and its levels. */
+export function shapes(entry) { const d = describe(entry), body = tight(skin(d)); return [body, ...bodies(body, d)]; }
+/** The same as plain lists, for a worker (cars_worker.js); the levels share the points of the body. */
+export const packShapes = ([body, ...levels]) => ({ points: Object.entries(body.attributes).map(([name, a]) => [name, a.array, a.itemSize]), lists: [body, ...levels].map((g) => g.index.array) });
+export function openShapes({ points, lists }) {
+  const own = points.map(([name, list, size]) => [name, new THREE.BufferAttribute(list, size)]);
+  return lists.map((list) => { const g = new THREE.BufferGeometry(); for (const [name, a] of own) g.setAttribute(name, a); g.setIndex(new THREE.BufferAttribute(list, 1)); return g; });
+}
+/** Wait for `tightReady` and `lighterReady` before. All that is needed to draw one kind of car any number of times. `wide`: pixels of its picture; `made`: its shapes, if somebody has them. */
+export function kind(entry, wide = phone ? 512 : 1024, made = shapes(entry)) {
   const d = describe(entry), f = frame(d), map = picture(d, wide);
+  const [body, ...levels] = made;
   const words = d.livery ? letters(d, f) : null, material = coat(d, map, undefined, undefined, words);
-  return { ...f, doors: d.doors, sill: d.floor * f.H + 0.07, lit: !!d.bar, radius: d.wheel, rim: d.rim, body: tight(skin(d)), distant: () => tight(skin(d,true)), map, material, alone: (code) => coat(d, map, code, material.userData.cityReflection, words) };
+  return { ...f, doors: d.doors, sill: d.floor * f.H + 0.07, lit: !!d.bar, radius: d.wheel, rim: d.rim, body, levels, map, material, alone: (code) => coat(d, map, code, material.userData.cityReflection, words) };
 }

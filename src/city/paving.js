@@ -1084,6 +1084,6 @@ export async function makePaving(list, ground, cuts = []) {
     if (work && Math.max(Math.abs(work.t.x-camera.position.x),Math.abs(work.t.z-camera.position.z)) > TILE/2+SEEN+AHEAD) work = null;
     build(next, performance.now() + (next.wide < 8 ? HURRY : next.wide < SEEN ? LATE : SLICE));
   };
-  Object.assign(group.userData, clearing([...list, ...cuts.map((r) => ({ outline: [[r]], clear: [[r]] }))]), { materials: materials.flat(), inside: (x, z) => !!at(x, z), plant, shift, update, walls: copings, cubes: list.flatMap((d) => d.cubes) });
+  Object.assign(group.userData, clearing([...list, ...cuts.map((r) => ({ outline: [[r]], clear: [[r]] }))]), { materials: materials.flat(), kinds: KINDS, inside: (x, z) => !!at(x, z), plant, shift, update, walls: copings, cubes: list.flatMap((d) => d.cubes) });
   return group;
 }

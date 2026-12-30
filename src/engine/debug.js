@@ -6,7 +6,7 @@ import './debug.css';
  * P opens it, X goes through the views, ?debug begins with it. Loaded only when asked for; closed, it takes back all it put in the way.
  * Every draw is counted by what it belongs to, as it goes to the card. A kind that is hidden is not drawn, but is still worked out.
  */
-const KINDS = { ground: 0x8d7b5a, houses: 0xd9854a, fronts: 0xf2c14e, landmarks: 0xc86bfa, trees: 0x4fc25b, furniture: 0x36c9c6, people: 0xff5d8f, cars: 0x4d8dff, rail: 0xa7b4c2, player: 0xffffff };
+const KINDS = { ground: 0x8d7b5a, paving: 0xb8b08f, houses: 0xd9854a, fronts: 0xf2c14e, landmarks: 0xc86bfa, trees: 0x4fc25b, furniture: 0x36c9c6, people: 0xff5d8f, cars: 0x4d8dff, rail: 0xa7b4c2, player: 0xffffff };
 const VIEWS = ['normal', 'wire', 'xray', 'density', 'overdraw'];
 const EVERY = 500, WEIGH = 5000, KEPT = 240, SETTLE = 6, SAMPLES = 40, HEAVY = 6;
 
@@ -42,7 +42,7 @@ const DENSITY = `uniform float area; varying vec3 vAt; varying float vScale;
 const median = (list) => [...list].sort((a, b) => a - b)[Math.floor(list.length / 2)] ?? 0;
 const short = (n) => n >= 1e6 ? `${(n / 1e6).toFixed(2)} M` : n >= 1e3 ? `${(n / 1e3).toFixed(n < 1e4 ? 1 : 0)} k` : `${Math.round(n)}`;
 const megabytes = (n) => `${(n / 1048576).toFixed(n < 10485760 ? 1 : 0)} MB`;
-const blank = () => Object.fromEntries(Object.keys(KINDS).map((k) => [k, { triangles: 0, draws: 0 }]));
+const blank = () => Object.fromEntries(Object.keys(KINDS).map((k) => [k, { triangles: 0, draws: 0, cast: 0 }]));
 
 export class Debug {
   /** `roots`: [thing of the scene, kind]. `work`: [thing, name of its method, kind or part of the frame]. */
@@ -112,11 +112,12 @@ export class Debug {
     this.ended(); this.look('normal');
     if (this.hidden.size) { this.hidden.clear(); this.shade.stale = true; }
     for (const f of this.undo.splice(0).reverse()) f();
+    this.told = this.drawn = this.shaded = this.meshes = this.casts = null; this.counting?.done(null); this.counting = null;
     if (this.query) { this.gl.endQuery(this.timer.TIME_ELAPSED_EXT); this.gl.deleteQuery(this.query); this.query = null; }
     for (const { q } of this.queries.splice(0)) this.gl.deleteQuery(q);
   }
 
-  clear() { this.frames = 0; this.seen = blank(); this.pass = { picture: 0, shadows: 0, mirrors: 0 }; this.spent = {}; this.gpu = []; this.meshes = null; this.since = performance.now(); }
+  clear() { this.frames = 0; this.seen = blank(); this.pass = { picture: 0, shadows: 0, mirrors: 0 }; this.spent = {}; this.gpu = []; this.meshes = this.casts = null; this.since = performance.now(); }
 
   /** Time goes to the innermost part that is at work. */
   enter(part) { const now = performance.now(), top = this.stack.at(-1); if (top) top.own += now - this.mark; this.stack.push({ part, own: 0 }); this.mark = now; }
@@ -141,6 +142,7 @@ export class Debug {
     if (this.query) { this.gl.endQuery(this.timer.TIME_ELAPSED_EXT); this.queries.push({ q: this.query, step: this.trial?.step, off: this.trial?.off }); this.query = null; }
     this.answers();
     if (this.trial) this.try();
+    if (this.counting) { if (--this.counting.left) return; const { done } = this.counting; this.counting = null; this.show(); this.clear(); done(this.told); return; }
     if (performance.now() - this.since > EVERY && this.meshes) { this.show(); this.clear(); }
   }
 
@@ -172,7 +174,7 @@ export class Debug {
       if (this.dressed(draw, camera, scene, geometry, object, group, kind) === false) return;
     } else draw(camera, scene, geometry, material, object, group);
     const twice = picture && this.view === 'wire' ? 2 : 1, drawn = object.isMesh ? (r.triangles - triangles + (r.lines - lines) / 3) / (this.lines || twice === 1 ? twice : 2) : 0;
-    this.pass[pass] += drawn;
+    this.pass[pass] += drawn; if (pass === 'shadows') { this.seen[kind].cast += drawn; if (this.casts && drawn) this.casts.set(object, (this.casts.get(object) || 0) + drawn); }
     if (!picture) return;
     this.seen[kind].triangles += drawn; this.seen[kind].draws += (r.calls - calls) / twice;
     if (this.meshes && drawn) this.meshes.set(object, (this.meshes.get(object) || 0) + drawn);
@@ -262,30 +264,48 @@ export class Debug {
   }
 
   // -------------------------------------------------------------- what is told
+  /** What the panel last showed, as data: triangles, draws and ms a frame. `cast`: triangles sent to the shadow map. Null until the panel has been open for a moment. */
+  report() { return this.told ?? null; }
+
+  /** The same over exactly so many of the next frames, every one looked at thing by thing: two countings of one place can be compared. */
+  count(frames) { this.clear(); this.meshes = new Map(); this.casts = new Map(); this.looked = this.weighed = 0; return new Promise((done) => { this.counting = { left: frames, done }; }); }
+
+  tell() {
+    const { frames: n, times: ms, weight, renderer: { info }, finisher: { target, budget }, spent } = this, sum = (list, k) => list.reduce((s, v) => s + (k ? v[k] : v), 0), seen = Object.values(this.seen);
+    let watched = 0; for (const m of this.sight.things.keys()) watched += m.layers.mask & 1;
+    this.drawn = this.meshes; this.shaded = this.casts;   // the things themselves, for scripts/checks/scene_census.mjs
+    return {
+      at: [this.me.x, this.me.z], frames: n, ms: sum(ms) / (ms.length || 1), slowest: Math.max(0, ...ms), js: sum(Object.values(spent)) / n, gpu: this.gpu.length ? median(this.gpu) : null,
+      parts: Object.fromEntries(['drawing', 'sight', 'shadows', 'rest'].map((k) => [k, (spent[k] || 0) / n])), width: target.width, height: target.height, scale: budget?.scale ?? 1,
+      triangles: sum(seen, 'triangles') / n, draws: sum(seen, 'draws') / n, shadows: this.pass.shadows / n, mirrors: this.pass.mirrors / n,
+      kinds: Object.fromEntries(Object.entries(this.seen).map(([k, v]) => [k, { triangles: v.triangles / n, draws: v.draws / n, cast: v.cast / n, ms: (spent[k] || 0) / n, bytes: weight.by[k] }])),
+      memory: { heap: performance.memory?.usedJSHeapSize ?? null, points: weight.points, pictures: weight.pictures, geometries: info.memory.geometries, textures: info.memory.textures, shaders: info.programs.length },
+      watched, things: this.sight.things.size,
+      heavy: [...this.meshes ?? []].sort((a, b) => b[1] - a[1]).slice(0, HEAVY).map(([o, many]) => ({ triangles: many / this.looked, kind: this.kind(o), place: this.place(o) })),
+    };
+  }
+
   show() {
     const now = performance.now();
     if (!this.weighed || now - this.weighed > WEIGH) { this.weigh(); this.weighed = performance.now(); }
     if (!this.frames) { for (const { kind, row } of this.rows) row.classList.toggle('off', this.hidden.has(kind)); return; }
-    const n = this.frames, ms = this.times, mean = ms.reduce((s, v) => s + v, 0) / (ms.length || 1);
-    const all = Object.values(this.seen).reduce((s, v) => s + v.triangles, 0) || 1, draws = Object.values(this.seen).reduce((s, v) => s + v.draws, 0), js = Object.values(this.spent).reduce((s, v) => s + v, 0) / n;
-    const part = (k) => ((this.spent[k] || 0) / n).toFixed(1), { info } = this.renderer, { target, budget } = this.finisher, heap = performance.memory;
-    this.top.innerHTML = `<b>${Math.round(1000 / (mean || 1))}</b> fps · ${mean.toFixed(1)} ms · max ${Math.max(0, ...ms).toFixed(0)} ms`;
-    let watched = 0; for (const m of this.sight.things.keys()) watched += m.layers.mask & 1;
+    const r = this.told = this.tell(), { memory } = r, part = (k) => r.parts[k].toFixed(1);
+    this.top.innerHTML = `<b>${Math.round(1000 / (r.ms || 1))}</b> fps · ${r.ms.toFixed(1)} ms · max ${r.slowest.toFixed(0)} ms`;
     this.facts.textContent = [
-      `JS ${js.toFixed(1)} ms${this.gpu.length ? ` · GPU ${median(this.gpu).toFixed(1)} ms` : ''} · ${target.width}×${target.height}${budget && budget.scale < 1 ? ` (${budget.scale * 100} %)` : ''}`,
+      `JS ${r.js.toFixed(1)} ms${r.gpu === null ? '' : ` · GPU ${r.gpu.toFixed(1)} ms`} · ${r.width}×${r.height}${r.scale < 1 ? ` (${r.scale * 100} %)` : ''}`,
       `JS: ${words('debugDrawing')} ${part('drawing')} · ${words('debugSight')} ${part('sight')} · ${words('debugShadows')} ${part('shadows')} · ${words('debugRest')} ${part('rest')}`,
-      `${short(all / n)} ${words('debugTriangles')} · ${Math.round(draws / n)} ${words('debugDraws')} · + ${words('debugShadows')} ${short(this.pass.shadows / n)} · ${words('debugMirrors')} ${short(this.pass.mirrors / n)}`,
-      `${words('debugMemory')}: ${heap ? `JS ${megabytes(heap.usedJSHeapSize)} · ` : ''}${words('debugShapes')} ${megabytes(this.weight.points)} · ${words('debugPictures')} ~${megabytes(this.weight.pictures)}`,
-      `${info.memory.geometries} ${words('debugShapes')} · ${info.memory.textures} ${words('debugPictures')} · ${info.programs.length} shaders · ${words('debugInSight')} ${watched}/${this.sight.things.size}`,
+      `${short(r.triangles)} ${words('debugTriangles')} · ${Math.round(r.draws)} ${words('debugDraws')} · + ${words('debugShadows')} ${short(r.shadows)} · ${words('debugMirrors')} ${short(r.mirrors)}`,
+      `${words('debugMemory')}: ${memory.heap ? `JS ${megabytes(memory.heap)} · ` : ''}${words('debugShapes')} ${megabytes(memory.points)} · ${words('debugPictures')} ~${megabytes(memory.pictures)}`,
+      `${memory.geometries} ${words('debugShapes')} · ${memory.textures} ${words('debugPictures')} · ${memory.shaders} shaders · ${words('debugInSight')} ${r.watched}/${r.things}`,
       `x ${this.me.x.toFixed(0)} · z ${this.me.z.toFixed(0)}`,
     ].join('\n');
     for (const { kind, row, cells } of this.rows) {
-      const { triangles, draws: calls } = this.seen[kind], share = triangles / all * 100;
+      const { triangles, draws, ms, bytes } = r.kinds[kind], share = triangles / (r.triangles || 1) * 100;
       row.classList.toggle('off', this.hidden.has(kind));
       row.style.backgroundSize = `${share}% 100%`;
-      [share.toFixed(share < 10 ? 1 : 0), short(triangles / n), Math.round(calls / n), part(kind), (this.weight.by[kind] / 1048576).toFixed(0), !this.cost ? '–' : this.cost[kind] > this.noise ? this.cost[kind].toFixed(1) : `<${this.noise.toFixed(1)}`].forEach((v, i) => { cells[i].textContent = v; });
+      [share.toFixed(share < 10 ? 1 : 0), short(triangles), Math.round(draws), ms.toFixed(1), (bytes / 1048576).toFixed(0), !this.cost ? '–' : this.cost[kind] > this.noise ? this.cost[kind].toFixed(1) : `<${this.noise.toFixed(1)}`].forEach((v, i) => { cells[i].textContent = v; });
     }
-    this.heavy.textContent = [...this.meshes ?? []].sort((a, b) => b[1] - a[1]).slice(0, HEAVY).map(([o, many]) => `${short(many / this.looked)} · ${words(`kind_${this.kind(o)}`)} · ${this.place(o)}`).join('\n');
+    this.heavy.textContent = r.heavy.map(({ triangles, kind, place }) => `${short(triangles)} · ${words(`kind_${kind}`)} · ${place}`).join('\n');
     this.plot();
   }
 

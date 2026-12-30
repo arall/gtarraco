@@ -110,10 +110,17 @@ const SEATS = { bench: [[-0.45, 0.02, 0, 0.47], [0.45, 0.02, 0, 0.47]], seat: [[
 for (const k of ['benchtube', 'benchwhite', 'benchcorsini', 'benchmosaic']) SEATS[k] = SEATS.bench;
 for (const k of ['redtable', 'darktable', 'canetable', 'steeltable']) SEATS[k] = cafeSeats(0.7, (i) => i * Math.PI / 2 + 0.12 * (i % 3 - 1));
 
+/** Every piece as one shape, and a thinner one of those that are worth it. */
+export function pieceShapes() {
+  const shapes = Object.fromEntries(Object.entries(PIECES).map(([k, make]) => [k, mergeGeometries(make())])), slim = {};
+  thin = true; for (const [k, make] of Object.entries(PIECES)) { const g = mergeGeometries(make()); if (shapes[k].attributes.position.count > 900 && g.attributes.position.count < shapes[k].attributes.position.count * 0.75) slim[k] = g; } thin = false;
+  return { shapes, slim };
+}
+
 export function makeFurniture(list, ground, blocks) {
   ground.busStops=[];
   const group = new THREE.Group(), material = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide });
-  const shapes = Object.fromEntries(Object.entries(PIECES).map(([k, make]) => [k, mergeGeometries(make())])), slim = {}, tiles = new Map(), rnd = random(77), seats = [];
+  const { shapes, slim } = pieceShapes(), tiles = new Map(), rnd = random(77), seats = [];
   // Metres along the Rambla Nova and to its right hand, as in scripts/ground/promenade_things.py
   const along = (x, z) => [(x + 270) * 0.83282 + (z - 28) * 0.55355, (z - 28) * 0.83282 - (x + 270) * 0.55355];
   const put = (kind, x, z, turn, surveyed) => {
@@ -160,7 +167,6 @@ export function makeFurniture(list, ground, blocks) {
     if (kind === 'table' && rnd() < 0.7 && shade !== 0) put('shade', x + 0.1, z + 0.1, turn);
   }
   const m = new THREE.Matrix4(), q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0), all = [], pairs = [], glasses = {}, thinGlasses = {}, last = new THREE.Vector3(NaN, 0, 0);
-  thin = true; for (const [k, make] of Object.entries(PIECES)) { const g = mergeGeometries(make()); if (shapes[k].attributes.position.count > 900 && g.attributes.position.count < shapes[k].attributes.position.count * 0.75) slim[k] = g; } thin = false;
   // Frosted glass, unlit by day
   const glass = new THREE.MeshLambertMaterial({ color: 0xdfe5e6, transparent: true, opacity: 0.62, depthWrite: false });
   const clear = new THREE.MeshLambertMaterial({ color: 0xc4d4d6, transparent: true, opacity: 0.2, depthWrite: false });
@@ -255,7 +261,7 @@ export function makeFurniture(list, ground, blocks) {
     }
   };
   group.userData.seats = seats;
-  const stands = makeStands([...promenade.stands, ...signs], ground, blocks); group.add(stands); group.userData.hang = stands.userData.hang;
+  const stands = makeStands([...promenade.stands, ...signs], ground, blocks); stands.name = 'signs'; group.add(stands); group.userData.hang = stands.userData.hang;
   const plants = makePlants(promenade.plants, promenade.soil, ground);
   group.add(plants);
   group.userData.update = (camera) => { plants.userData.update(camera); for (const i of all) i.visible = i.boundingSphere.center.distanceTo(camera.position) - i.boundingSphere.radius < SEEN; share(camera.position); };

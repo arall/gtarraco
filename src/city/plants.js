@@ -75,7 +75,7 @@ class Leaves {
 }
 
 // Sizes in metres as they were read beside the trunks; an instance stretches them a little.
-const KINDS = {
+export const KINDS = {
   /** New Zealand flax, green with bronze edges */
   flax: (l) => l.tuft(190, 1.5, 0.085, 1.3, 0.7, [58, 76, 54], [92, 110, 76], { edge: [122, 108, 80], spread: 0.55, rare: [146, 112, 84], share: 0.2 }),
   redflax: (l) => l.tuft(46, 1.4, 0.06, 0.5, 0.3, [96, 48, 46], [172, 98, 84], { edge: [196, 124, 104], spread: 0.13, rare: [112, 58, 56], share: 0.4 }),
@@ -210,14 +210,17 @@ function earth(list, ground) {
   return mesh;
 }
 
+/** One kind as a shape, near or far. */
+export const plantShape = (kind, fine) => { const l = new Leaves(Object.keys(KINDS).indexOf(kind) + 31, fine); KINDS[kind](l); return l.build(); };
+
 /** What grows in the beds: [kind, x, z, turn, how much wider, how much taller]. */
 export function makePlants(list, soil, ground, { tile = TILE, reach = NEAR } = {}) {
-  const group = new THREE.Group(), material = leafMaterial(), shapes = {}, tiles = new Map(), all = [];
+  const group = Object.assign(new THREE.Group(), { name: 'plants' }), material = leafMaterial(), shapes = {}, tiles = new Map(), all = [];
   const m = new THREE.Matrix4(), q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0);
   for (const p of list) { const key = `${p[0]},${Math.floor(p[1] / tile)},${Math.floor(p[2] / tile)}`; if (!tiles.has(key)) tiles.set(key, []); tiles.get(key).push(p); }
   for (const [key, spots] of tiles) {
     const kind = key.split(',')[0];
-    shapes[kind] ??= [true, false].map((fine) => { const l = new Leaves(Object.keys(KINDS).indexOf(kind) + 31, fine); KINDS[kind](l); return l.build(); });
+    shapes[kind] ??= [true, false].map((fine) => plantShape(kind, fine));
     const pair = shapes[kind].map((shape) => {
       const inst = new THREE.InstancedMesh(shape, material, spots.length);
       spots.forEach(([, x, z, turn, w, h], i) => inst.setMatrixAt(i, m.compose(new THREE.Vector3(x, ground.top(x, z) - 0.02, z), q.setFromAxisAngle(up, turn), new THREE.Vector3(w, h, w))));

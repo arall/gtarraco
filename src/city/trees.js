@@ -306,7 +306,7 @@ class Block {
     for (const [n, [, size]] of Object.entries(parts[0].points)) { const all = new Float32Array(count * size); parts.forEach((p, i) => all.set(p.points[n][0], starts[i] * size)); points[n] = [all, size]; }
     const List = count < 65536 ? Uint16Array : Uint32Array, ends = [0, 1].map((k) => [0, 1, 2].map((j) => Math[k ? 'max' : 'min'](...parts.map((p) => p.box[k][j]))));
     this.lists = parts.map(({ index, piece }, i) => ({ piece, list: List.from(index, (v) => v + starts[i]) }));
-    this.now = new List(corners); this.mesh = stand({ points, index: this.now, box: ends }, material); this.fill();
+    this.now = new List(corners); this.mesh = stand({ points, index: this.now, box: ends }, material); this.mesh.name = 'surveyed trees'; this.fill();
   }
   fill() {
     const { mesh, now } = this, { index } = mesh.geometry; let n = 0;
@@ -436,19 +436,23 @@ async function ownTrees(list, ground, time) {
   const pieces = grown.map((level, i) => {
     const spots = all[i].map(([t, y]) => [t.at[0], y + 3, t.at[1]]), [x, , z] = spots[0];
     const piece = { centre: new THREE.Vector3(...[0, 1, 2].map((j) => spots.reduce((n, t) => n + t[j], 0) / spots.length)), fine: false, near: level.near.map(([k, p]) => stand(p, cloth(k))), blocks: [] };
-    for (const m of piece.near) m.visible = false;
+    for (const m of piece.near) { m.visible = false; m.name = 'surveyed trees'; }
     for (const [k, p] of level.far) { const key = `${Math.floor(x / BLOCK)},${Math.floor(z / BLOCK)},${k}`; if (!blocks.has(key)) blocks.set(key, []); blocks.get(key).push({ ...p, piece }); }
     return piece;
   });
   return { pieces, blocks: [...blocks].map(([key, parts]) => { const b = new Block(parts, cloth(key.split(',')[2])); for (const p of parts) p.piece.blocks.push(b); return b; }) };
 }
 
+/** The trees that only the map has: three broad ones, each near, far and its wood, and a palm. */
+export function mapShapes() {
+  const trunk = new THREE.CylinderGeometry(0.018, 0.027, 0.94, 9).translate(0, 0.44, 0);
+  return { broad: [11, 29, 47].map((s) => { const [near, wood] = broadleaf(s, 130, 0.2), [far] = broadleaf(s, 36, 0.34); alike(near, far); return { near, far, wood }; }), palm: [fronds(), trunk] };
+}
+
 export function makeTrees(city, ground, mask) {
   const group = new THREE.Group(), time = { value: 0 }, leaves = leafMaterial(leafTexture(), time, false);
   const bark = new THREE.MeshLambertMaterial({ color: 0x75685a }), palm = new THREE.MeshLambertMaterial({ color: 0x55683c, side: THREE.DoubleSide }), stem = new THREE.MeshLambertMaterial({ color: 0x7b6856 });
-  const trunk = new THREE.CylinderGeometry(0.018, 0.027, 0.94, 9).translate(0, 0.44, 0);
-  const shapes = [11, 29, 47].map((s) => { const [near, wood] = broadleaf(s, 130, 0.2), [far] = broadleaf(s, 36, 0.34); alike(near, far); return { near, far, wood }; });
-  const palms = [[fronds(), palm], [trunk, stem]];
+  const { broad: shapes, palm: [crown, trunk] } = mapShapes(), palms = [[crown, palm], [trunk, stem]];
   const tiles = new Map();
   const own = city.trees.filter((t) => t[4]);
   city.trees.filter((t) => !t[4]).forEach((t, i) => {
@@ -477,7 +481,7 @@ export function makeTrees(city, ground, mask) {
       const inst = new THREE.InstancedMesh(g, m, spots.length);
       spots.forEach((s, i) => { inst.setMatrixAt(i, s.m); if (m === leaves) inst.setColorAt(i, color.setRGB(s.v * (0.72 + s.w * 0.2), s.v * 0.76, s.v * 0.62)); });
       inst.castShadow = inst.receiveShadow = true;
-      inst.computeBoundingSphere();
+      inst.computeBoundingSphere(); inst.name = kind === 'p' ? 'palms of the map' : 'trees of the map';
       group.add(inst);
       return inst;
     });
@@ -526,7 +530,7 @@ export function makeTrees(city, ground, mask) {
       slope.set(ground.at(x - 0.6, z) - ground.at(x + 0.6, z), 1.2, ground.at(x, z - 0.6) - ground.at(x, z + 0.6)).normalize();
       inst.setMatrixAt(i, matrix.compose(new THREE.Vector3(x, y, z), q.setFromUnitVectors(UP, slope), new THREE.Vector3(1, 1, 1)));
     });
-    inst.receiveShadow = true; inst.computeBoundingSphere();
+    inst.receiveShadow = true; inst.computeBoundingSphere(); inst.name = 'tree pits';
     group.add(inst); rims.push(inst);
   }
   group.userData.pits = rims;

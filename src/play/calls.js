@@ -54,7 +54,7 @@ export class Calls {
       c.call = null;
       if (!c.turn && !c.holds.size) { c.next = this.traffic.choose(c.lane, c); c.more = []; }
     }
-    if (call.lights) { call.lights.removeFromParent(); call.lights.geometry.dispose(); call.lights.material.dispose(); call.lights.dispose(); }
+    this.dim(call);
     if (this.riding === call) {
       const p = reason === 'cabPaid' ? call.goal.exit : call.origin;
       Object.assign(this.me, { x: p.x, z: p.z, y: this.traffic.ground.top(p.x,p.z), v: 0 });
@@ -89,6 +89,13 @@ export class Calls {
       lamp.frustumCulled = false; lamp.count = 0; t.group.add(lamp);
     }
   }
+  recall(call) {
+    const { car } = call; call.car = null; call.retry = 0; this.traffic.gone(car); this.dim(call);
+  }
+  dim(call) {
+    const { lights } = call; if (!lights) return;
+    lights.removeFromParent(); lights.geometry.dispose(); lights.material.dispose(); lights.dispose(); call.lights = null;
+  }
   flash(call) {
     const { car, lights, name } = call, { cars, time } = this.traffic, k = cars.kinds[name];
     const side = Math.floor(time*5)%2 ? 1 : -1, sem = call.kind === 'ambulance';
@@ -111,9 +118,11 @@ export class Calls {
       if (phase === 'loading') continue;
       call.elapsed += dt;
       if (fare && !this.available()) { this.finish(call,'cabCancelled'); continue; }
-      if (call.elapsed > (phase === 'riding' ? 180 + fare.length / 2 : phase === 'waiting' ? 60 : 120) ||
+      if (call.elapsed > (phase === 'riding' ? 180 + fare.length / 2 : phase === 'waiting' ? 60 : 240) ||
           (car && car.call !== call) || (phase !== 'riding' && distance(this.me,goal) > 340)) { this.finish(call,'callFailed'); continue; }
       if (!car) { if ((call.retry -= dt) <= 0) this.dispatch(call,camera); continue; }
+      // Held up on the way, out of sight: another one comes from elsewhere.
+      if (phase === 'coming' && car.stuck > 20 && !this.traffic.seen(car,camera)) { this.recall(call); continue; }
       if (call.lights) this.flash(call);
       if (phase === 'waiting') { if (!fare && call.elapsed > 15) this.finish(call); continue; }
       if (phase === 'riding') Object.assign(this.me, { x: car.x, y: car.y, z: car.z, yaw: car.yaw, v: 0 });

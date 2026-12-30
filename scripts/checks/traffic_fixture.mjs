@@ -26,6 +26,7 @@ hook.deregister();
 const read = name => JSON.parse(readFileSync(`public/${name}.json`));
 const walks=read('people/walks'), wardrobe=read('people/wardrobe');
 const roads = read('cars/roads');
+const {crossings}=read('city/street');
 const { grid } = read('city/city');
 const ground = new Ground(grid,readFileSync('public/city/ground.bin').buffer);
 const w=(grid.nx-1)*grid.step, h=(grid.nz-1)*grid.step;
@@ -46,9 +47,9 @@ export function city() {
   const traffic=new Traffic(ground,cars,roads);
   traffic.kinds.test=scene('park').traffic.kinds.test;
   traffic.draw=()=>{};
-  const crowd=new Crowd(ground,blocks,wardrobe,walks);
+  const crowd=new Crowd(ground,blocks,wardrobe,{...walks,nodes:walks.nodes.slice()});
   crowd.group.add=()=>{};
-  traffic.meet(crowd);
+  traffic.meet(crowd,crossings);
   crowd.traffic=traffic;
   return {traffic,crowd};
 }

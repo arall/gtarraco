@@ -4,6 +4,7 @@ import { SHADOW } from '../engine/sight.js';
 import { wheel } from './car.js';
 import { roam } from './roam.js';
 import { passing } from './passing.js';
+import { zebras } from './zebras.js';
 import { phase, walkPhase } from './signals.js';
 
 const MOST = 24, REACH = 190, HIDDEN = 95, PER = 130;   // cars at once, metres they are kept, metres from which one may appear in sight, metres of lane for one of them
@@ -116,7 +117,7 @@ export class Traffic {
   show(m) { m.count = 0; m.visible = false; m.frustumCulled = false; m.castShadow = m.receiveShadow = true; m.layers.enable(SHADOW); this.group.add(m); return m; }
 
   /** Notes where the ways of the people cross lanes: both sides look there. */
-  meet(crowd) {
+  meet(crowd, crossings) {
     const cells = new Map(), key = (x, z) => Math.floor(x / CELL) * 4096 + Math.floor(z / CELL);
     for (const q of this.lanes) q.line.p.slice(1).forEach((b, i) => {
       const a = q.line.p[i], n = Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / (CELL / 2)), done = new Set();
@@ -124,19 +125,21 @@ export class Traffic {
       const segment = [q, a, b, q.line.sums[i]];
       for (let j = 0; j <= n; j++) for (const [u, w] of [[0, 0], [CELL / 2, 0], [-CELL / 2, 0], [0, CELL / 2], [0, -CELL / 2]]) { const k = key(a[0] + (b[0] - a[0]) * j / n + u, a[1] + (b[1] - a[1]) * j / n + w); if (done.has(k)) continue; done.add(k); if (!cells.has(k)) cells.set(k, []); cells.get(k).push(segment); }
     });
-    for (const e of crowd.edges) {
-      const [p, r] = [crowd.nodes[e.a], crowd.nodes[e.b]], seen = new Set(), n = Math.ceil(e.l / (CELL / 2)); e.cross = null; if (e.high) { e.zones = []; continue; }
+    const intersect = (e) => {
+      const [p, r] = [crowd.nodes[e.a], crowd.nodes[e.b]], seen = new Set(), n = Math.ceil(e.l / (CELL / 2)); e.cross = null; e.zones = []; if (e.high) return;
       for (let j = 0; j <= n; j++) for (const s of cells.get(key(p[0] + (r[0] - p[0]) * j / n, p[1] + (r[1] - p[1]) * j / n)) || []) {
         if (seen.has(s)) continue; seen.add(s);
         const [q, a, b, from] = s, rx = r[0] - p[0], rz = r[1] - p[1], sx = b[0] - a[0], sz = b[1] - a[1], den = rx * sz - rz * sx; if (Math.abs(den) < 1e-6) continue;
         const t = ((a[0] - p[0]) * sz - (a[1] - p[1]) * sx) / den, u = ((a[0] - p[0]) * rz - (a[1] - p[1]) * rx) / den;
         if (t < 0 || t > 1 || u < 0 || u > 1) continue;
-        const c = { lane: q, s: from + u * Math.hypot(sx, sz), t: t * e.l, e, wide: Math.min(5, 2.1 * e.l * Math.hypot(sx, sz) / Math.abs(den)) }; (e.cross ??= []).push(c); q.cross.push(c);
+        const c = { lane: q, s: from + u * Math.hypot(sx, sz), t: t * e.l, e, wide: Math.min(5, 2.1 * e.l * Math.hypot(sx, sz) / Math.abs(den)) }; (e.cross ??= []).push(c);
       }
       // lanes side by side are crossed in one go; between them and the next ones there is room to stand
-      e.zones = [];
       for (const c of (e.cross || []).sort((u, v) => u.t - v.t)) { let z = e.zones.at(-1); if (!z || c.t - c.wide - z.t1 > 1.8) e.zones.push(z = { t0: c.t - c.wide, t1: c.t + c.wide, list: [], on: 0, wait: 0 }); z.t0 = Math.max(0, Math.min(z.t0, c.t - c.wide)); z.t1 = Math.min(e.l, Math.max(z.t1, c.t + c.wide)); z.list.push(c); c.zone = z; }
-    }
+    };
+    for (const e of crowd.edges) intersect(e);
+    if (crossings?.length) zebras(crowd, crossings, intersect);
+    for (const e of crowd.edges) if (e.cross) for (const c of e.cross) c.lane.cross.push(c);
   }
 
   /** The light of a lane: 0 green, 1 amber, 2 red. */

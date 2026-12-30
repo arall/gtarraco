@@ -45,6 +45,7 @@ import { phone, shed } from './engine/lean.js';
 import { InkUploads } from './engine/ink_uploads.js';
 import { fetchModel } from './engine/packed_model.js';
 import { loadCars } from './street/cars.js';
+import { samples } from './street/door.js';
 import { Crowd, loadWalks } from './street/crowd.js';
 import { Traffic, loadRoads } from './street/traffic.js';
 import { Trains, loadTimes } from './street/trains.js';
@@ -289,6 +290,7 @@ const groundContacts = mapOnly ? null : contacts(scene, cars, traffic, crowd);
 scene.updateMatrixWorld(true);
 performance.mark('ride:visibility');
 compileAhead(renderer, scene, camera, scene);   // people, cars and the station have come since
+if (traffic) compileAhead(renderer, scene, camera, samples(Object.values(cars.kinds)[0]));
 scene.matrixWorldAutoUpdate = false;
 const sight = new Sight(scene);
 sight.wall(city, ground, relief, new Set([...skip, ...city.buildings.filter((b) => buildings.userData.porches.through(b.id)).map((b) => b.id)]));
@@ -308,9 +310,9 @@ if (relief) relief.changed = relief.fronts.changed = (come, gone, distant) => { 
 // ---------------------------------------------------------------- the player: src/player/
 const my = playerState({ scene, camera, renderer, city, ground, blocks, zone, roads, mapOnly, cars, traffic, trains, crowd, under, bike, walker, mine, shade, reflectStreet, debugging }, quick);
 setupPlacing(my); setupMoving(my); setupCamera(my);
-const { me, keys, look, touch, fly, ahead, back, put, go, offer, change, settle, reach, garage, ride, walk, drive, soar, pose, film } = my;
+const { me, keys, look, touch, fly, ahead, back, put, go, offer, change, board, settle, reach, garage, ride, walk, drive, soar, pose, film } = my;
 const clock = { get minute() { return timetable.minute(trains?.time ?? previewTime); }, set minute(m) { if (trains) trains.time = Math.max(0, Math.min(timetable.day, timetable.second(m))); } };
-const play = my.play = await setupPlay({ renderer, scene, city, ground, blocks, me, keys, clock, settle, reach, offer, change, zone, traffic, crowd, cars, garage, walker, street: () => $('#street').textContent });
+const play = my.play = await setupPlay({ renderer, scene, city, ground, blocks, me, keys, clock, settle, reach, offer, change, zone, traffic, crowd, cars, garage, board, heard: (...q) => my.sound?.knock(...q), walker, street: () => $('#street').textContent });
 setupHud(my);
 const { hud, navigation } = my;
 const finisher = my.finisher = new Finisher(renderer, scene, camera, temporal, temporal ? 1.25 : 1.5);

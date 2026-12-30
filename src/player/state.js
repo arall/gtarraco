@@ -11,6 +11,8 @@ export function playerState(world, quick) {
     me: { mode: saddled ? 'bike' : 'foot', stamp: 0, x: 0, z: 0, y: 0, yaw: 0, v: 0, steer: 0, pitch: 0, lean: 0, rolled: 0, pedal: 0 },
     look: { yaw: 0, pitch: 0, held: false }, fly: { on: false, y: 0, rise: 0, vx: 0, vy: 0, vz: 0 },
     third: !saddled, intro: quick || matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : 0, arriving: false, waiting: false, waited: 0,
+    /** Seen from behind now: a car is taken from its driver that way too, for the eye would go through door and roof. */
+    get behind() { return this.third || !!this.play?.jack?.act?.own; },
     car: null, driving: null, knocks: null, tick: 0, play: null, sound: null,
   };
 }

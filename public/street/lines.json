@@ -19,7 +19,14 @@
   "groan": "[groaning in pain, out of breath]",
   "hurt": "[in pain, furious, shouting]",
   "wait": "[impatient, calling out]",
-  "panic": "[scared, breathless, shouting]"
+  "panic": "[scared, breathless, shouting]",
+  "order": "[low, threatening, urgent]",
+  "strain": "[straining, grunting with physical effort]",
+  "grabbed": "[terrified, being grabbed, screaming]",
+  "plead": "[terrified, voice shaking, begging]",
+  "after": "[furious, desperate, shouting into the distance]",
+  "phone": "[agitated, out of breath, speaking on the phone]",
+  "alarm": "[shocked, shouting]"
  },
  "voices": {
   "roger": {
@@ -71,6 +78,11 @@
    "name": "Juan",
    "id": "EAt3u6VYgPo7ic9mWIyI",
    "sex": "man"
+  },
+  "jugador": {
+   "name": "GTArraco · Jugador",
+   "id": "X1UQzAuKZADgmqDaIc00",
+   "sex": "man"
   }
  },
  "cast": {
@@ -96,6 +108,9 @@
    "montserrat",
    "nuria",
    "paloma"
+  ],
+  "player": [
+   "jugador"
   ]
  },
  "lines": [
@@ -935,6 +950,659 @@
      "en": "Let's go! Now!",
      "by": "carmelo",
      "tone": "panic",
+     "language": "es"
+    }
+   ]
+  },
+  {
+   "id": "order",
+   "group": "Robo de coche: el jugador",
+   "who": "player",
+   "when": "The player opens the door of a car somebody drives",
+   "say": [
+    {
+     "text": "Baixa del cotxe! Ara!",
+     "es": "¡Baja del coche! ¡Ya!",
+     "en": "Get out of the car! Now!",
+     "tone": "order",
+     "by": "jugador",
+     "language": "ca"
+    },
+    {
+     "text": "Fora! Vinga, fora!",
+     "es": "¡Fuera! ¡Venga, fuera!",
+     "en": "Out! Come on, out!",
+     "tone": "order",
+     "by": "jugador",
+     "language": "ca"
+    },
+    {
+     "text": "Necessito el cotxe, ho sento!",
+     "es": "¡Necesito el coche, lo siento!",
+     "en": "I need the car, sorry!",
+     "tone": "order",
+     "by": "jugador",
+     "language": "ca"
+    },
+    {
+     "text": "Surt! No ho diré dos cops!",
+     "es": "¡Sal! ¡No lo diré dos veces!",
+     "en": "Get out! I won't say it twice!",
+     "tone": "order",
+     "by": "jugador",
+     "language": "ca"
+    },
+    {
+     "text": "Canvi de conductor! Baixa!",
+     "es": "¡Cambio de conductor! ¡Baja!",
+     "en": "Change of driver! Get out!",
+     "tone": "order",
+     "by": "jugador",
+     "language": "ca"
+    }
+   ]
+  },
+  {
+   "id": "effort",
+   "group": "Robo de coche: el jugador",
+   "who": "player",
+   "when": "The player pulls the driver out",
+   "say": [
+    {
+     "text": "Nnngh! Va!",
+     "es": "¡Nnngh! ¡Va!",
+     "en": "Nnngh! Come on!",
+     "tone": "strain",
+     "by": "jugador",
+     "language": "ca",
+     "sound": true
+    },
+    {
+     "text": "Uuuf! Surt!",
+     "es": "¡Uuuf! ¡Sal!",
+     "en": "Ooof! Out!",
+     "tone": "strain",
+     "by": "jugador",
+     "language": "ca",
+     "sound": true
+    },
+    {
+     "text": "Aaargh!",
+     "es": "¡Aaargh!",
+     "en": "Aaargh!",
+     "tone": "strain",
+     "by": "jugador",
+     "language": "ca",
+     "sound": true
+    }
+   ]
+  },
+  {
+   "id": "pulled",
+   "group": "Robo de coche: el conductor",
+   "who": "driver",
+   "when": "The driver is pulled out",
+   "say": [
+    {
+     "text": "Eh, eh! Què fas? Deixa'm!",
+     "es": "¡Eh, eh! ¿Qué haces? ¡Suéltame!",
+     "en": "Hey, hey! What are you doing? Let go!",
+     "tone": "grabbed",
+     "by": "marc",
+     "language": "ca"
+    },
+    {
+     "text": "Però què fots? Deixa'm anar!",
+     "es": "¿Pero qué haces? ¡Suéltame!",
+     "en": "What the hell? Let me go!",
+     "tone": "grabbed",
+     "by": "jordi",
+     "language": "ca"
+    },
+    {
+     "text": "No em toquis! Socors!",
+     "es": "¡No me toques! ¡Socorro!",
+     "en": "Don't touch me! Help!",
+     "tone": "grabbed",
+     "by": "nuria",
+     "language": "ca"
+    },
+    {
+     "text": "Treu-me les mans de sobre!",
+     "es": "¡Quítame las manos de encima!",
+     "en": "Get your hands off me!",
+     "tone": "grabbed",
+     "by": "mariona",
+     "language": "ca"
+    },
+    {
+     "text": "Ai! Que em fas mal! Deixa'm!",
+     "es": "¡Ay! ¡Que me haces daño! ¡Suéltame!",
+     "en": "Ow! You're hurting me! Let go!",
+     "tone": "grabbed",
+     "by": "montserrat",
+     "language": "ca"
+    },
+    {
+     "text": "Eh! Què fas, tio? Deixa'm!",
+     "es": "¡Eh! ¿Qué haces, tío? ¡Suelta!",
+     "en": "Hey! What are you doing, man? Let go!",
+     "tone": "grabbed",
+     "by": "juan",
+     "language": "es"
+    },
+    {
+     "text": "Deixa'm! Que em deixis, home!",
+     "es": "¡Suéltame! ¡Que me sueltes, hombre!",
+     "en": "Let go! I said let go, man!",
+     "tone": "grabbed",
+     "by": "carmelo",
+     "language": "es"
+    },
+    {
+     "text": "No! No! Ajuda! Que em roben!",
+     "es": "¡No! ¡No! ¡Ayuda! ¡Que me roban!",
+     "en": "No! No! Help! I'm being robbed!",
+     "tone": "grabbed",
+     "by": "paloma",
+     "language": "es"
+    },
+    {
+     "text": "Però què fas? Deixa'm anar!",
+     "es": "¿Pero qué haces? ¡Que me sueltes!",
+     "en": "What are you doing? Let me go!",
+     "tone": "grabbed",
+     "by": "carolina",
+     "language": "es"
+    }
+   ]
+  },
+  {
+   "id": "plead",
+   "group": "Robo de coche: el conductor",
+   "who": "driver",
+   "when": "A timid driver gives the car up",
+   "say": [
+    {
+     "text": "Val, val! Tot teu! No em facis res!",
+     "es": "¡Vale, vale! ¡Todo tuyo! ¡No me hagas nada!",
+     "en": "OK, OK! It's yours! Don't hurt me!",
+     "tone": "plead",
+     "by": "marc",
+     "language": "ca"
+    },
+    {
+     "text": "Tranquil, tranquil! Ja baixo!",
+     "es": "¡Tranquilo, tranquilo! ¡Ya bajo!",
+     "en": "Easy, easy! I'm getting out!",
+     "tone": "plead",
+     "by": "jordi",
+     "language": "ca"
+    },
+    {
+     "text": "Si us plau, no em facis mal!",
+     "es": "¡Por favor, no me hagas daño!",
+     "en": "Please, don't hurt me!",
+     "tone": "plead",
+     "by": "nuria",
+     "language": "ca"
+    },
+    {
+     "text": "Agafa'l! Agafa'l i marxa!",
+     "es": "¡Cógelo! ¡Cógelo y vete!",
+     "en": "Take it! Take it and go!",
+     "tone": "plead",
+     "by": "mariona",
+     "language": "ca"
+    },
+    {
+     "text": "Ai, mare de Déu! Ja surto, ja surto!",
+     "es": "¡Ay, madre de Dios! ¡Ya salgo, ya salgo!",
+     "en": "Oh, dear God! I'm coming out!",
+     "tone": "plead",
+     "by": "montserrat",
+     "language": "ca"
+    },
+    {
+     "text": "Val, val! Emporta-te'l, però no em facis res!",
+     "es": "¡Vale, vale! ¡Llévatelo, pero no me hagas nada!",
+     "en": "OK, OK! Take it, just don't hurt me!",
+     "tone": "plead",
+     "by": "juan",
+     "language": "es"
+    },
+    {
+     "text": "Tranquil, eh? Que ja baixo!",
+     "es": "¡Tranquilo, eh! ¡Que ya bajo!",
+     "en": "Easy, all right? I'm getting out!",
+     "tone": "plead",
+     "by": "carmelo",
+     "language": "es"
+    },
+    {
+     "text": "Si us plau! Tinc fills!",
+     "es": "¡Por favor! ¡Que tengo hijos!",
+     "en": "Please! I have children!",
+     "tone": "plead",
+     "by": "paloma",
+     "language": "es"
+    },
+    {
+     "text": "Té, té! Les claus són posades!",
+     "es": "¡Toma, toma! ¡Las llaves están puestas!",
+     "en": "Here, here! The keys are in it!",
+     "tone": "plead",
+     "by": "carolina",
+     "language": "es"
+    }
+   ]
+  },
+  {
+   "id": "robbed",
+   "group": "Robo de coche: el conductor",
+   "who": "driver",
+   "when": "The driver shouts after his car",
+   "say": [
+    {
+     "text": "El meu cotxe! Atureu-lo!",
+     "es": "¡Mi coche! ¡Paradlo!",
+     "en": "My car! Stop him!",
+     "tone": "after",
+     "by": "marc",
+     "language": "ca"
+    },
+    {
+     "text": "Torna'm el cotxe, fill de puta!",
+     "es": "¡Devuélveme el coche, hijo de puta!",
+     "en": "Give me my car back, you son of a bitch!",
+     "tone": "after",
+     "by": "marc",
+     "language": "ca",
+     "rude": true
+    },
+    {
+     "text": "Et trobaré, malparit! Et trobaré!",
+     "es": "¡Te encontraré, malnacido! ¡Te encontraré!",
+     "en": "I'll find you, you bastard! I'll find you!",
+     "tone": "after",
+     "by": "marc",
+     "language": "ca",
+     "rude": true
+    },
+    {
+     "text": "Lladre! M'ha robat el cotxe!",
+     "es": "¡Ladrón! ¡Me ha robado el coche!",
+     "en": "Thief! He stole my car!",
+     "tone": "after",
+     "by": "jordi",
+     "language": "ca"
+    },
+    {
+     "text": "Baixa d'aquí, cabró! És meu!",
+     "es": "¡Baja de ahí, cabrón! ¡Es mío!",
+     "en": "Get out of there, asshole! It's mine!",
+     "tone": "after",
+     "by": "jordi",
+     "language": "ca",
+     "rude": true
+    },
+    {
+     "text": "Com t'enxampi, et rebento!",
+     "es": "¡Como te pille, te reviento!",
+     "en": "If I catch you, I'll smash your face in!",
+     "tone": "after",
+     "by": "jordi",
+     "language": "ca",
+     "rude": true
+    },
+    {
+     "text": "M'han robat el cotxe! Ajuda!",
+     "es": "¡Me han robado el coche! ¡Ayuda!",
+     "en": "Somebody stole my car! Help!",
+     "tone": "after",
+     "by": "nuria",
+     "language": "ca"
+    },
+    {
+     "text": "Torna aquí, desgraciat! El meu cotxe!",
+     "es": "¡Vuelve aquí, desgraciado! ¡Mi coche!",
+     "en": "Come back here, you scumbag! My car!",
+     "tone": "after",
+     "by": "nuria",
+     "language": "ca",
+     "rude": true
+    },
+    {
+     "text": "Porc! Lladre de merda!",
+     "es": "¡Cerdo! ¡Ladrón de mierda!",
+     "en": "You pig! You fucking thief!",
+     "tone": "after",
+     "by": "nuria",
+     "language": "ca",
+     "rude": true
+    },
+    {
+     "text": "Eh! El cotxe! Que algú l'aturi!",
+     "es": "¡Eh! ¡El coche! ¡Que alguien lo pare!",
+     "en": "Hey! The car! Somebody stop him!",
+     "tone": "after",
+     "by": "mariona",
+     "language": "ca"
+    },
+    {
+     "text": "Malparit! Encara l'estic pagant!",
+     "es": "¡Malnacido! ¡Que aún lo estoy pagando!",
+     "en": "You bastard! I'm still paying for it!",
+     "tone": "after",
+     "by": "mariona",
+     "language": "ca",
+     "rude": true
+    },
+    {
+     "text": "Així t'estavellis, cabró!",
+     "es": "¡Así te estrelles, cabrón!",
+     "en": "I hope you crash, asshole!",
+     "tone": "after",
+     "by": "mariona",
+     "language": "ca",
+     "rude": true
+    },
+    {
+     "text": "Lladre! Lladre! El meu cotxe!",
+     "es": "¡Ladrón! ¡Ladrón! ¡Mi coche!",
+     "en": "Thief! Thief! My car!",
+     "tone": "after",
+     "by": "montserrat",
+     "language": "ca"
+    },
+    {
+     "text": "Poca-vergonya! Torna'm el cotxe, collons!",
+     "es": "¡Sinvergüenza! ¡Devuélveme el coche, coño!",
+     "en": "You crook! Give me my damn car back!",
+     "tone": "after",
+     "by": "montserrat",
+     "language": "ca",
+     "rude": true
+    },
+    {
+     "text": "Fill de mala mare! Ja t'agafaran!",
+     "es": "¡Hijo de mala madre! ¡Ya te cogerán!",
+     "en": "You son of a bitch! They'll get you!",
+     "tone": "after",
+     "by": "montserrat",
+     "language": "ca",
+     "rude": true
+    },
+    {
+     "text": "El meu cotxe! Que s'emporten el meu cotxe!",
+     "es": "¡Mi coche! ¡Que se llevan mi coche!",
+     "en": "My car! They're taking my car!",
+     "tone": "after",
+     "by": "juan",
+     "language": "es"
+    },
+    {
+     "text": "Vine aquí, fill de puta! Baixa!",
+     "es": "¡Ven aquí, hijo de puta! ¡Baja!",
+     "en": "Come here, you son of a bitch! Get out!",
+     "tone": "after",
+     "by": "juan",
+     "language": "es",
+     "rude": true
+    },
+    {
+     "text": "Et mato! Com t'agafi, et mato!",
+     "es": "¡Te mato! ¡Como te coja, te mato!",
+     "en": "I'll kill you! If I catch you, I'll kill you!",
+     "tone": "after",
+     "by": "juan",
+     "language": "es",
+     "rude": true
+    },
+    {
+     "text": "Al lladre! Que m'han robat!",
+     "es": "¡Al ladrón! ¡Que me han robado!",
+     "en": "Stop, thief! I've been robbed!",
+     "tone": "after",
+     "by": "carmelo",
+     "language": "es"
+    },
+    {
+     "text": "Torna, covard! Torna, cabró!",
+     "es": "¡Vuelve, cobarde! ¡Vuelve, cabrón!",
+     "en": "Come back, you coward! Come back, asshole!",
+     "tone": "after",
+     "by": "carmelo",
+     "language": "es",
+     "rude": true
+    },
+    {
+     "text": "Me cago en els teus morts! El cotxe!",
+     "es": "¡Me cago en tus muertos! ¡El coche!",
+     "en": "Goddamn you to hell! My car!",
+     "tone": "after",
+     "by": "carmelo",
+     "language": "es",
+     "rude": true
+    },
+    {
+     "text": "El meu cotxe! Que algú truqui a la policia!",
+     "es": "¡Mi coche! ¡Que alguien llame a la policía!",
+     "en": "My car! Somebody call the police!",
+     "tone": "after",
+     "by": "paloma",
+     "language": "es"
+    },
+    {
+     "text": "Lladre de merda! Torna-me'l!",
+     "es": "¡Ladrón de mierda! ¡Devuélvemelo!",
+     "en": "You fucking thief! Give it back!",
+     "tone": "after",
+     "by": "paloma",
+     "language": "es",
+     "rude": true
+    },
+    {
+     "text": "Fill de puta! Que tinc el bolso a dins!",
+     "es": "¡Hijo de puta! ¡Que tengo el bolso dentro!",
+     "en": "You son of a bitch! My bag's in there!",
+     "tone": "after",
+     "by": "paloma",
+     "language": "es",
+     "rude": true
+    },
+    {
+     "text": "Eh! Eh! El meu cotxe!",
+     "es": "¡Eh! ¡Eh! ¡Mi coche!",
+     "en": "Hey! Hey! My car!",
+     "tone": "after",
+     "by": "carolina",
+     "language": "es"
+    },
+    {
+     "text": "Cabró! Que és de la meva mare!",
+     "es": "¡Cabrón! ¡Que es de mi madre!",
+     "en": "Asshole! That's my mother's car!",
+     "tone": "after",
+     "by": "carolina",
+     "language": "es",
+     "rude": true
+    },
+    {
+     "text": "Et denunciaré, imbècil! T'he vist la cara!",
+     "es": "¡Te voy a denunciar, gilipollas! ¡Te he visto la cara!",
+     "en": "I'm reporting you, dickhead! I saw your face!",
+     "tone": "after",
+     "by": "carolina",
+     "language": "es",
+     "rude": true
+    }
+   ]
+  },
+  {
+   "id": "calls",
+   "group": "Robo de coche: el conductor",
+   "who": "driver",
+   "when": "The driver calls the police",
+   "say": [
+    {
+     "text": "Policia? M'acaben de robar el cotxe!",
+     "es": "¿Policía? ¡Me acaban de robar el coche!",
+     "en": "Police? Somebody just stole my car!",
+     "tone": "phone",
+     "by": "marc",
+     "language": "ca"
+    },
+    {
+     "text": "Sí, escolti, m'han tret del cotxe a la força!",
+     "es": "Sí, oiga, ¡me han sacado del coche a la fuerza!",
+     "en": "Yes, listen, I was dragged out of my car!",
+     "tone": "phone",
+     "by": "jordi",
+     "language": "ca"
+    },
+    {
+     "text": "Vinguin de seguida! M'han pres el cotxe!",
+     "es": "¡Vengan enseguida! ¡Me han quitado el coche!",
+     "en": "Come quickly! They took my car!",
+     "tone": "phone",
+     "by": "nuria",
+     "language": "ca"
+    },
+    {
+     "text": "Un home s'ha endut el meu cotxe! Ara mateix!",
+     "es": "¡Un hombre se ha llevado mi coche! ¡Ahora mismo!",
+     "en": "A man took my car! Just now!",
+     "tone": "phone",
+     "by": "mariona",
+     "language": "ca"
+    },
+    {
+     "text": "Policia? M'han atracat! Al mig del carrer!",
+     "es": "¿Policía? ¡Me han atracado! ¡En plena calle!",
+     "en": "Police? I was robbed! In the middle of the street!",
+     "tone": "phone",
+     "by": "montserrat",
+     "language": "ca"
+    },
+    {
+     "text": "Policia? M'han robat el cotxe, corrin!",
+     "es": "¿Policía? ¡Me han robado el coche, corran!",
+     "en": "Police? They stole my car, hurry!",
+     "tone": "phone",
+     "by": "juan",
+     "language": "es"
+    },
+    {
+     "text": "Escolti, que m'han tret del cotxe a estirades!",
+     "es": "¡Oiga, que me han sacado del coche a tirones!",
+     "en": "Listen, somebody yanked me out of my car!",
+     "tone": "phone",
+     "by": "carmelo",
+     "language": "es"
+    },
+    {
+     "text": "Sí, un robatori! El meu cotxe! Fa un moment!",
+     "es": "Sí, ¡un robo! ¡Mi coche! ¡Hace un momento!",
+     "en": "Yes, a robbery! My car! A moment ago!",
+     "tone": "phone",
+     "by": "paloma",
+     "language": "es"
+    },
+    {
+     "text": "Policia? Un paio m'ha tret del cotxe!",
+     "es": "¿Policía? ¡Un tío me ha sacado del coche!",
+     "en": "Police? Some guy pulled me out of my car!",
+     "tone": "phone",
+     "by": "carolina",
+     "language": "es"
+    }
+   ]
+  },
+  {
+   "id": "theft",
+   "group": "Robo de coche: quien lo ve",
+   "who": "walker",
+   "when": "Passers-by see a driver being robbed",
+   "say": [
+    {
+     "text": "Eh, tu! Què fas? Deixa'l estar!",
+     "es": "¡Eh, tú! ¿Qué haces? ¡Déjalo en paz!",
+     "en": "Hey, you! What are you doing? Leave him alone!",
+     "tone": "alarm",
+     "by": "roger",
+     "language": "ca"
+    },
+    {
+     "text": "Que li estan robant el cotxe!",
+     "es": "¡Que le están robando el coche!",
+     "en": "They're stealing that car!",
+     "tone": "alarm",
+     "by": "mariona",
+     "language": "ca"
+    },
+    {
+     "text": "Ep! Que algú faci alguna cosa!",
+     "es": "¡Eh! ¡Que alguien haga algo!",
+     "en": "Hey! Somebody do something!",
+     "tone": "alarm",
+     "by": "marc",
+     "language": "ca"
+    },
+    {
+     "text": "Hòstia, un atracament!",
+     "es": "¡Hostia, un atraco!",
+     "en": "Shit, it's a robbery!",
+     "tone": "alarm",
+     "by": "jordi",
+     "language": "ca"
+    },
+    {
+     "text": "Truqueu a la policia! De pressa!",
+     "es": "¡Llamad a la policía! ¡Rápido!",
+     "en": "Call the police! Quick!",
+     "tone": "alarm",
+     "by": "nuria",
+     "language": "ca"
+    },
+    {
+     "text": "Mare meva, un lladre! Un lladre!",
+     "es": "¡Madre mía, un ladrón! ¡Un ladrón!",
+     "en": "Oh my God, a thief! A thief!",
+     "tone": "alarm",
+     "by": "montserrat",
+     "language": "ca"
+    },
+    {
+     "text": "Eh! Però què fas, animal?",
+     "es": "¡Eh! ¿Pero qué haces, animal?",
+     "en": "Hey! What are you doing, you animal?",
+     "tone": "alarm",
+     "by": "juan",
+     "language": "es"
+    },
+    {
+     "text": "Que l'està atracant! Mireu!",
+     "es": "¡Que lo está atracando! ¡Mirad!",
+     "en": "He's robbing somebody! Look!",
+     "tone": "alarm",
+     "by": "carmelo",
+     "language": "es"
+    },
+    {
+     "text": "Ai, que s'emporta el cotxe!",
+     "es": "¡Ay, que se lleva el coche!",
+     "en": "Oh no, he's taking the car!",
+     "tone": "alarm",
+     "by": "paloma",
+     "language": "es"
+    },
+    {
+     "text": "Quin fort! Que li roba el cotxe!",
+     "es": "¡Qué fuerte! ¡Que le roba el coche!",
+     "en": "No way! He's stealing the car!",
+     "tone": "alarm",
+     "by": "carolina",
      "language": "es"
     }
    ]

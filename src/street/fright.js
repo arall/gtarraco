@@ -22,10 +22,14 @@ export function scare(crowd, x, z, most = 60) {
 
 /** Who sat is one of those who walk from now on, from the nearest pavement; his seat stays empty for this visit. */
 function rise(crowd, o) {
-  let best = null, least = 25;
+  const { seat, walker, x, z } = o, who = { ...crowd.fresh(walker.look), card: o.card, walker, x, z, yaw: walker.group.rotation.y, v: 0, y: crowd.ground.top(x, z) }; if (!enters(crowd, who)) return;
+  (crowd.fled ??= new Set()).add(seat); crowd.sitting.splice(crowd.sitting.indexOf(o), 1);
+}
+/** Somebody who was elsewhere is one of those who walk, from the nearest pavement within `least` metres; false when there is none. */
+export function enters(crowd, o, least = 25) {
+  let best = null;
   for (const e of crowd.near) { if (e.high) continue; const [p, q] = [crowd.nodes[e.a], crowd.nodes[e.b]], dx = q[0] - p[0], dz = q[1] - p[1], t = Math.max(0, Math.min(1, ((o.x - p[0]) * dx + (o.z - p[1]) * dz) / (e.l * e.l))), d = Math.hypot(p[0] + dx * t - o.x, p[1] + dz * t - o.z); if (d < least) { least = d; best = e; } }
-  if (!best) return; const { seat, walker, x, z } = o; (crowd.fled ??= new Set()).add(seat); crowd.sitting.splice(crowd.sitting.indexOf(o), 1);
-  crowd.all.push({ ...crowd.fresh(walker.look), card: o.card, walker, e: best, from: best.a, to: best.b, x, z, side: 0, yaw: walker.group.rotation.y, v: 0, y: crowd.ground.top(x, z) });
+  if (!best) return false; crowd.all.push(Object.assign(o, { e: best, from: best.a, to: best.b, side: 0, plan: null, zone: null, tries: 0, routine: null })); return true;
 }
 
 /** Every picture, before he moves: true while he runs. */

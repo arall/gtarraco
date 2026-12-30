@@ -11,7 +11,7 @@ New content is data, not code. `python3 scripts/checks/check_missions.py` says w
 | `public/items.json` | things: name, price, `at` the kinds of places that sell them, `here` when they are had at the counter, `effects` on the bars of the player |
 | `public/city/places.json` | shops and services by kind; made by `scripts/city/places.py` from OpenStreetMap. Do not edit it |
 | `public/city/places_own.json` | places and corrections by hand; `door` is where one stands to go in |
-| `src/play/` | `index.js` steps, scenes, shops, screen; `rooms.js` and `boada.js` insides, built with `kit.js`; `cast.js` actors; `state.js` what is kept in the browser; `menu.js` the menu and the counters; `options.js` what the player chose; `jobs.js` work; `police.js` stars and chases; `extras.js` people with a part among those of the street |
+| `src/play/` | `index.js` steps, scenes, shops, screen; `rooms.js` and `boada.js` insides, built with `kit.js`; `cast.js` actors; `state.js` what is kept in the browser; `menu.js` the menu and the counters; `options.js` what the player chose; `jobs.js` work; `police.js` stars and chases; `extras.js` people with a part among those of the street; `carjack.js` taking a car from its driver: [`carjack.md`](carjack.md) |
 
 ## A new mission
 1. Copy `public/missions/pa_boada/`, change `mission.json`, add its name to `index.json`.

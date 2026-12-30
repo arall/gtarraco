@@ -8,6 +8,7 @@ export function setupPlacing(my) {
   /** Out of walls, moving cars and trains. */
   const push = (p, r, y) => { const wall = blocks.push(p, r, y); if (me.mode !== 'foot' && under.well(p.x, p.z)) { const x = me.x - p.x, z = me.z - p.z, l = Math.hypot(x, z) || 1; p.x = me.x; p.z = me.z; return { x: x / l, z: z / l }; } return trains?.push(p, r, y) || traffic?.push(p, r) || wall; };
   function put(x, z, yaw) {
+    my.play?.jack?.stop();
     my.play?.transit?.clear();
     if (fly.on) fly.y += ground.top(x, z) - ground.top(me.x, me.z);   // as high over the new place as over the old one
     Object.assign(me, { x, z, yaw, v: 0, steer: 0, lean: 0, y: ground.top(x, z), low: false });
@@ -21,22 +22,24 @@ export function setupPlacing(my) {
   /** Down from the bike, into a car, out of it. */
   const doors = (x, z) => { my.sound.knock('open', 0.3, x, z); my.sound.knock('shut', 0.45, x, z, 0.62); };
   /** Into a car that stands there. Who takes one that is not his had better not be seen. */
-  function board(c) {
-    my.car = cars.take(c); reflectStreet(my.car.material); mine.add(my.car.group); put(c.x, c.z, c.yaw); me.mode = 'car'; doors(c.x, c.z);
+  function board(c, quiet) {
+    my.car = cars.take(c); reflectStreet(my.car.material); mine.add(my.car.group); put(c.x, c.z, c.yaw); me.mode = 'car'; if (!quiet) doors(c.x, c.z);
     if (!c.taken) { c.taken = true; my.play.wrong('steal'); }
   }
-  /** What one on foot would get on here: { bike } or { car }, or null. */
+  /** What one on foot would get on here: { bike }, { car }, or { jack } for one that somebody drives; or null. */
   function offer() {
     if (mapOnly || me.low || me.mode !== 'foot') return null;
-    const c = cars.nearest(me.x, me.z), b = bike.group.position;
-    if (bike.group.visible && Math.hypot(b.x - me.x, b.z - me.z) < 2 && (!c || Math.hypot(c.x - me.x, c.z - me.z) > 2.4)) return { bike };
+    if (my.play?.jack?.on) return null;
+    const c = cars.nearest(me.x, me.z), b = bike.group.position, jack = my.play?.jack?.near(), far = (o) => (o ? Math.hypot(o.x - me.x, o.z - me.z) : Infinity);
+    if (bike.group.visible && far(b) < 2 && far(c) > 2.4 && far(jack) > 2.4) return { bike };
+    if (jack && far(jack) < far(c)) return { jack };
     return c ? { car: c } : null;
   }
   function change() {
-    if (mapOnly || me.low || my.play?.transit?.trip) return;
+    if (mapOnly || me.low || my.play?.transit?.trip || my.play?.jack?.on) return;
     if (me.mode === 'foot') {
       const to = offer(), b = bike.group.position;
-      if (to?.bike) { put(b.x, b.z, bike.group.rotation.y); me.mode = 'bike'; } else if (to) board(to.car); else return;
+      if (to?.bike) { put(b.x, b.z, bike.group.rotation.y); me.mode = 'bike'; } else if (to?.jack) my.play.jack.begin(to.jack); else if (to) board(to.car); else return;
     } else {
       if (Math.abs(me.v) > 2.5) return;
       const wide = me.mode === 'car' ? my.car.kind.W / 2 + 0.45 : 0.6, yaw = me.yaw, s = Math.sin(yaw), c = Math.cos(yaw);
@@ -70,12 +73,12 @@ export function setupPlacing(my) {
     },
   };
   /** Metres to the nearest thing one could get on. */
-  function reach() { const b = bike.group.position, c = cars?.nearest(me.x, me.z); return Math.min(bike.group.visible ? Math.hypot(b.x - me.x, b.z - me.z) : Infinity, c ? Math.max(0, Math.hypot(c.x - me.x, c.z - me.z) - 0.8) : Infinity); }
+  function reach() { const b = bike.group.position, c = [cars?.nearest(me.x, me.z), my.play?.jack?.near()].filter(Boolean).sort((p, q) => Math.hypot(p.x - me.x, p.z - me.z) - Math.hypot(q.x - me.x, q.z - me.z))[0]; return Math.min(bike.group.visible ? Math.hypot(b.x - me.x, b.z - me.z) : Infinity, c ? Math.max(0, Math.hypot(c.x - me.x, c.z - me.z) - 0.8) : Infinity); }
   /** What a car or train that runs into one costs. */
   const run = (hit) => { if (hit?.into > 2) my.play.hurt((hit.into - 2) * 0.06); };
 
   function callBike() {
-    if (me.mode !== 'foot' || me.low || my.play?.transit?.trip) return;
+    if (me.mode !== 'foot' || me.low || my.play?.transit?.trip || my.play?.jack?.on) return;
     const x = me.x + Math.cos(me.yaw) * 0.9, z = me.z - Math.sin(me.yaw) * 0.9;
     bike.group.visible = true; bike.group.position.set(x, ground.top(x, z), z); bike.group.rotation.set(0, me.yaw, 0, 'YXZ');
   }
@@ -105,7 +108,7 @@ export function setupPlacing(my) {
   }
 
   function takeOff() {
-    if (my.play?.transit?.trip) return;
+    if (my.play?.transit?.trip) return; my.play?.jack?.stop();
     Object.assign(fly, { on: true, y: camera.position.y, rise: 30, vx: 0, vy: 0, vz: 0 });
     Object.assign(me, { yaw: me.yaw + look.yaw, v: 0, steer: 0, lean: 0, low: false });
     look.yaw = 0; look.pitch = Math.min(look.pitch, -0.45); my.intro = 1;
@@ -147,5 +150,5 @@ export function setupPlacing(my) {
     return true;
   }
 
-  Object.assign(my, { push, put, go, offer, change, settle, garage, reach, run, callBike, swap, rescue, takeOff, land, teleport });
+  Object.assign(my, { push, put, go, offer, board, change, settle, garage, reach, run, callBike, swap, rescue, takeOff, land, teleport });
 }

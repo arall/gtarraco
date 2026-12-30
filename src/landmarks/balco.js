@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { fetchModel } from '../engine/packed_model.js';
 import { onApproach } from '../engine/preload.js';
+import { carved as finely } from './carved.js';
 import { Front, Yard } from '../fronts/core.js';
 import { random } from '../city/buildings.js';
 import { makePlants } from '../city/plants.js';
@@ -126,7 +127,7 @@ export class Pairs {
   }
   update({ position }) {
     for (const o of this.shades) { o.frustumCulled = true; o.layers.mask = 1 << SHADOW; } this.shades.length = 0;
-    for (const p of this.list) if (p.far) { const near = p.c.distanceTo(position) - p.r < p.reach + (p.near.visible ? 4 : 0); p.near.visible = near; p.far.visible = !near; }
+    for (const p of this.list) if (p.far) { const d = p.c.distanceTo(position) - p.r, near = !p.near.userData.waits?.(d) && d < p.reach + (p.near.visible ? 4 : 0); p.near.visible = near; p.far.visible = !near; }
   }
 }
 const instances = (g, material, places) => { const m = new THREE.InstancedMesh(g, material, places.length); places.forEach((p, i) => m.setMatrixAt(i, p)); m.computeBoundingSphere(); m.computeBoundingBox(); return m; };
@@ -463,8 +464,8 @@ export function makeBalco(data, ground, blocks, terrain, materials) {
   blocks.add([142.2, 317.4], [149.2, 324.1], 999); blocks.add([149.2, 324.1], s.rail[1], 999);
   // monument, rider kept off the steps
   const ring = s.mound; ring.forEach((a, i) => blocks.add(a, ring[(i + 1) % ring.length], foot + 1));
-  const metal = bronze({ tone: [66, 86, 76], green: 0.6, worn: 0.15 }), statue = (n) => { const m = new THREE.Mesh(s.shapes[n], metal); m.position.set(CENTRE[0], foot + HIGH(9.18) + 0.12, CENTRE[1]); m.rotation.y = TURN + 0.12; return m; };
-  pairs.add(statue('admiral'), statue('admiral_far'), 22);
+  const statue = (n) => { const m = new THREE.Mesh(s.shapes[n], bronze({ tone: [66, 86, 76], green: 0.6, worn: 0.15 })); m.position.set(CENTRE[0], foot + HIGH(9.18) + 0.12, CENTRE[1]); m.rotation.y = TURN + 0.12; return m; };
+  pairs.add(finely(statue('admiral'), 'admiral', 22), statue('admiral_far'), 22);
   const marble = new THREE.MeshStandardMaterial({ color: new THREE.Color(...lin([226, 216, 198])), roughness: 0.7 }), boy = new THREE.Mesh(s.shapes.gooseboy, marble), [bx, bz] = [187.1, 284.7], by = up(bx, bz); boy.position.set(bx, by + 0.42, bz); boy.rotation.y = 0.55; pairs.add(boy, null, 70);
   const water = new THREE.Mesh(new THREE.ShapeGeometry(new THREE.Shape(s.fountain.map(([x, z]) => new THREE.Vector2(x, -z)))).rotateX(-Math.PI / 2).translate(0, by + 0.24, 0), new THREE.MeshStandardMaterial({ color: 0x5d7a72, roughness: 0.08, metalness: 0.1, transparent: true, opacity: 0.86 })); group.add(water);
   const plinth = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.4, 0.75).translate(bx, by + 0.18, bz), marble); group.add(plinth);

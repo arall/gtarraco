@@ -9,6 +9,12 @@ used. The back edge extends into the existing pavement.
 # Corners of the roundabout, its median ends and the two triangular islands
 # on the approaches from Companys. Keep the gap for the cycling connection.
 IMPERIAL = [
+    # The small splitter at the mouth of Prat ends before the dotted
+    # crossing. The planted edge towards Roma tapers to the signal arm.
+    [(-735.6,-243.2),(-732.8,-242.05),(-731.06,-240.3),(-730.92,-237.76),
+     (-732.12,-236.9),(-734.45,-239.4)],
+    [(-803.6,-285.8),(-800.27,-286.7),(-798.66,-286.26),(-797.93,-284.78),
+     (-796.1,-281.05),(-801.75,-281.55)],
     [(-686,-301),(-685,-299),(-676,-295.85),(-674,-299)],
     [(-711,-280),(-707.1,-287.9),(-704.9,-286.4),(-708.7,-279.7)],
     [(-714.8,-268),(-709.3,-265.85),(-707.3,-265.9),(-707,-269.3),(-711,-270.4)],
@@ -29,6 +35,22 @@ IMPERIAL = [
 # East and west ends, the spur to the bus station and the planted walk
 # beside the Rambla. The old plan left asphalt across the median noses.
 CENTRE = [
+    # The tree-lined pedestrian refuge between Rambla Nova and Pare
+    # Palau, and the triangular pavement at Cristòfor Colom. The point
+    # of the refuge is estimated in shade from the two pedestrian posts.
+    [(-596.2,-180.08),(-590.9,-178.4),(-587.3,-176.16),(-582.45,-171.02),
+     (-581.9,-169.35),(-584.5,-167.78),(-593.1,-164.9),(-598.3,-164.2),
+     (-596.0,-171.2)],
+    [(-599.8,125.1),(-591.7,126.7),(-591.01,130.93),(-593.32,134.3),
+     (-596.5,135),(-600,134.4),(-603.5,133.4),(-606,132.2),(-607.17,130.6)],
+    # Ramón y Cajal at Martell and both sides of Prat. Awnings and tree
+    # crowns cover part of the corners; follow the fronts and stop lines.
+    [(-853.45,18.75),(-849.4,19.65),(-845.5,20.18),(-838.4,20.32),
+     (-837.4,15.5),(-846.8,8.8)],
+    [(-654.6,-26.8),(-650.1,-21.7),(-646.85,-19.12),(-643.4,-19.51),
+     (-638.4,-21.33),(-635.6,-25.2),(-638.4,-27.8)],
+    [(-684.4,-12.05),(-680.1,-8.15),(-675.65,-9.15),(-672.6,-10.9),
+     (-670.54,-14.55),(-672.35,-19.8)],
     [(-1092.3,444.2),(-1086,446.1),(-1088.2,451.9),(-1092.1,451.15)],
     [(-1159,-513),(-1153.5,-513.1),(-1147.2,-518.35),(-1144.7,-523),(-1151,-524)],
     [(-151,-123.7),(-145,-121.4),(-144.85,-119.4),(-146.3,-117),(-149,-117.4)],

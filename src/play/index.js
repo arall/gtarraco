@@ -4,6 +4,7 @@ import { dress as equip, rack, initial } from './wardrobe.js';
 import { language, onLanguage, t } from '../ui/i18n.js';
 import { Living } from './cast.js';
 import { CLERK, room } from './rooms.js';
+import { makeCashier } from './cashier.js';
 import { h, makeMenu } from './menu.js';
 import { brief } from '../ui/brief.js';
 import { sign, stamp } from '../ui/icons.js';
@@ -147,13 +148,17 @@ async function begin({ renderer, scene, city, ground, blocks, me, keys, clock, s
   let sheen = null, finish = null, sized = ''; let show = null, near = null, count = 0, busy = false;
   const wait = (s) => new Promise((r) => setTimeout(r, s * 1000)), dim = (v, s = FADE) => { curtain.style.transition = `opacity ${s}s`; curtain.style.opacity = v; return wait(s); };
   const actor = async (who) => (cast[who] ??= await Living.make(who === 'clerk' ? CLERK : await get(`characters/${who}.json`)));
-  async function enter(name, who) {
+  async function enter(name, who, clerk=null) {
     busy = true; keys.clear(); me.v = 0; button.textContent = offered = '';
     try {
-      const actors = await Promise.all(who.map(async (w) => [w, await actor(w)])); await dim(1);
+      const actors = await Promise.all(who.map(async (w) => [w, w==='clerk' && clerk ? clerk : await actor(w)])); await dim(1);
       const r = room(name); if (!sheen) { const p = new THREE.PMREMGenerator(renderer); sheen = p.fromScene(new RoomEnvironment(), 0.04).texture; p.dispose(); } r.scene.environment = sheen; r.scene.environmentIntensity = r.light ?? 0.25; finish ??= new Finisher(renderer, r.scene, camera); finish.scene = r.scene; for (const [k, o] of Object.entries(r.things)) o.visible = r.start[k];
       for (const o of [...r.scene.children]) if (o.userData.actor) o.removeFromParent();
-      for (const [w, a] of actors) { const [x, z, yaw] = r.spots[w]; a.group.position.set(x, 0, z); a.group.rotation.y = yaw; a.group.userData.actor = true; r.scene.add(a.group); }
+      for (const [w, a] of actors) {
+        const [x,z,yaw]=r.spots[w], spot=a.spot ?? a.group;
+        spot.position.set(x,0,z); spot.rotation.y=yaw;
+        a.group.userData.actor=true; r.scene.add(a.group);
+      }
       show = { room: r, actors: Object.fromEntries(actors), shot: 'wide', time: 0, begun: 0, says: null }; play.inside = true; stage.classList.add('on'); document.body.classList.add('indoors');
     } catch (e) { await dim(0); throw e; } finally { busy = false; }
   }
@@ -187,13 +192,22 @@ async function begin({ renderer, scene, city, ground, blocks, me, keys, clock, s
     curtain.style.opacity = 0;
   }
 
+  let cashier;
   async function shop(p, s) {
-    await enter('supermarket', ['clerk']); dim(0); words.textContent = p.name; skip.textContent = t(fingers() ? 'leave' : 'leaveShop');
+    const shift=crowd?.routines?.cashier(p);
+    if (shift) cashier ??= makeCashier(shift.who.look);
+    const clerk=shift && cashier?.start(shift.who);
+    await enter('supermarket', ['clerk'],clerk);
+    if (clerk && shift.actor) {
+      shift.actor.walker.group.visible=false;
+      crowd.leave(shift.actor);
+    }
+    dim(0); words.textContent = p.name; skip.textContent = t(fingers() ? 'leave' : 'leaveShop');
     const wanted = s?.do === 'buy' ? s.items : [], bought = await new Promise((done) => {
       show.end = () => done(null);
       for (const i of sold(p)) {
         const b = document.createElement('button'), small = document.createElement('small'); small.textContent = euro(items[i].price); b.append(say(items[i].name), small); b.dataset.item = i;
-        b.onclick = () => { const how = state.pay(items[i].price); if (!how) { tell(t('noMoney')); return; } state.take(i); tell(`${say(items[i].name)} · ${t(how === 'cash' ? 'paidCash' : 'paidCard')}`); state.save(); purse(); if (wanted.includes(i)) done(i); };
+        b.onclick = () => { const how = state.pay(items[i].price); if (!how) { tell(t('noMoney')); return; } state.take(i); clerk?.sale(); tell(`${say(items[i].name)} · ${t(how === 'cash' ? 'paidCash' : 'paidCard')}`); state.save(); purse(); if (wanted.includes(i)) done(i); };
         shelf.append(b);
       }
       shelf.children[1].focus({ preventScroll: true });
@@ -370,6 +384,7 @@ async function begin({ renderer, scene, city, ground, blocks, me, keys, clock, s
   }
 
   play = {
+    get cashier() { return show?.actors.clerk?.card ?? null; },
     inside: false, flying: false, began: false, volume: null, speaker: null, cry: null, cries, state, places, mark, follow,
     get paused() { return menu.on; }, get agents() { return police.agents; }, get siren() { return police.siren; }, get rotor() { return police.air.on ? police.air : null; }, get skill() { return state.skill; }, police, radio, jobs,
     /** For the map: where the line leads, work first, then what the player marked; where the police look for one. */

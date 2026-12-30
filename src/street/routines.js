@@ -98,6 +98,15 @@ export class Routines {
     return r;
   }
 
+  // A late arrival or an interruption leaves the relief clerk on duty.
+  cashier(place) {
+    const r=this.list.find(r=>r.place.id===place.id && r.job==='cashier');
+    if (!r || this.clock.minute<r.start || this.clock.minute>=r.end) return null;
+    if (!r.actor) this.advance(r,this.clock.minute*SECONDS);
+    if (r.activity!=='work' || r.actor?.fallen || r.actor?.phones || r.actor?.dread) return null;
+    return r;
+  }
+
   reset(r) {
     const travel=r.metres/r.who.look.pace;
     r.out=r.start*SECONDS-travel; r.back=r.end*SECONDS;
@@ -107,8 +116,8 @@ export class Routines {
 
   // Outside the active crowd only the schedule, route and progress survive.
   // The next query advances directly to the right leg without ticking a body.
-  advance(r) {
-    const t=this.time, pace=r.who.look.pace;
+  advance(r,t=this.time) {
+    const pace=r.who.look.pace;
     const returning=t>=r.back, distance=(t-(returning?r.back:r.out))*pace;
     if (distance<0 || distance>=r.metres-1e-6) {
       r.activity=returning || distance<0 ? 'home':'work';

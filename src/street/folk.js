@@ -102,16 +102,18 @@ function shade({ bones, inks }) {
 
 /** All people as one mesh: three.js draws a list of ranges of the buffer in one call. One is for the eye, one, `sun`, for the shadows. */
 class Throng extends THREE.Mesh {
-  constructor(s, sun) {
-    super(s.geometry, sun ? shade(s) : dyed(s)); const n = MOST * SLOTS.length, w = Math.ceil(Math.sqrt(n)); this.isBatchedMesh = true; this.sun = sun; this.frustumCulled = false; this.receiveShadow = !sun; this.name = sun ? 'folk shade' : 'folk'; if (sun) this.layers.set(SHADOW);
+  constructor(s, sun, people=s.people) {
+    super(s.geometry, sun ? shade(s) : dyed(s));
+    this.people=people;
+    const n = MOST * SLOTS.length, w = Math.ceil(Math.sqrt(n)); this.isBatchedMesh = true; this.sun = sun; this.frustumCulled = false; this.receiveShadow = !sun; this.name = sun ? 'folk shade' : 'folk'; if (sun) this.layers.set(SHADOW);
     this._multiDrawStarts = new Int32Array(n); this._multiDrawCounts = new Int32Array(n); this._multiDrawCount = 0; this._colorsTexture = null; this._indirectTexture = new THREE.DataTexture(new Uint32Array(w * w), w, w, THREE.RedIntegerFormat, THREE.UnsignedIntType); this._matricesTexture = new THREE.DataTexture(new Float32Array(16), 2, 2, THREE.RGBAFormat, THREE.FloatType); this._matricesTexture.needsUpdate = true;
     this.lens = new THREE.Frustum(); this.ball = new THREE.Sphere(new THREE.Vector3(), 1.25); this.view = new THREE.Matrix4(); this.stats = { people: 0, pieces: 0, triangles: 0 };
   }
   /** Who is drawn, and how finely. The sun gets the coarser versions. */
   onBeforeRender(renderer, scene, camera) {
     const { sun } = this, ids = this._indirectTexture.image.data; this.lens.setFromProjectionMatrix(this.view.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse)); let n = 0, people = 0, triangles = 0;
-    for (const p of stock.people) {
-      if (!p.group.visible || (sun && !p.casts)) continue; this.ball.center.copy(p.group.position).y += 0.9; if (!this.lens.intersectsSphere(this.ball)) continue; people++; const level = sun ? Math.max(2, p.level) : p.level;
+    for (const p of this.people) {
+      if (!p.group.visible || (sun && !p.casts)) continue; this.ball.center.setFromMatrixPosition(p.group.matrixWorld).y += 0.9; if (!this.lens.intersectsSphere(this.ball)) continue; people++; const level = sun ? Math.max(2, p.level) : p.level;
       for (const [slot, piece] of p.wears) { const l = piece.levels[level]; if (!l || (sun && slot === 7) || (p.own?.value && !sun && ![4, 5].includes(slot))) continue; this._multiDrawStarts[n] = l.i * 4; this._multiDrawCounts[n] = l.count; ids[n++] = p.seat * SLOTS.length + slot; triangles += l.count / 3; }
     }
     this._multiDrawCount = n; this._indirectTexture.needsUpdate = true; this.stats = { people, pieces: n, triangles };
@@ -158,10 +160,23 @@ export class Person extends Human {
   detail(far, shadow, d = far ? 40 : 10) { const l = NEAR.findIndex((m) => d < m * (this.level > NEAR.indexOf(m) ? 0.92 : 1)); this.level = l < 0 ? 3 : l; this.casts = shadow; }
 
   /** After all have moved: bones into the texture. The group and its bones must know where they are. */
-  static write() {
+  static write(people=stock.people) {
     const D = stock.bones.image.data; let any = false;
-    for (const p of stock.people) { if (!p.group.visible) continue; any = true; const o = p.seat * BONES * 12; p.skeleton.bones.forEach((b, i) => { const m = P.multiplyMatrices(b.matrixWorld, p.skeleton.boneInverses[i]).elements, q = o + i * 12; D[q] = m[0]; D[q + 1] = m[4]; D[q + 2] = m[8]; D[q + 3] = m[12]; D[q + 4] = m[1]; D[q + 5] = m[5]; D[q + 6] = m[9]; D[q + 7] = m[13]; D[q + 8] = m[2]; D[q + 9] = m[6]; D[q + 10] = m[10]; D[q + 11] = m[14]; }); }
+    for (const p of people) { if (!p.group.visible) continue; any = true; const o = p.seat * BONES * 12; p.skeleton.bones.forEach((b, i) => { const m = P.multiplyMatrices(b.matrixWorld, p.skeleton.boneInverses[i]).elements, q = o + i * 12; D[q] = m[0]; D[q + 1] = m[4]; D[q + 2] = m[8]; D[q + 3] = m[12]; D[q + 4] = m[1]; D[q + 5] = m[5]; D[q + 6] = m[9]; D[q + 7] = m[13]; D[q + 8] = m[2]; D[q + 9] = m[6]; D[q + 10] = m[10]; D[q + 11] = m[14]; }); }
     if (any) stock.bones.needsUpdate = true;
   }
+}
+// One reusable indoor actor, sharing the street textures and geometry. Its
+// bone slot belongs exclusively to the room, even while the street is paused.
+export function indoorPerson(look) {
+  if (!stock?.free.length) return null;
+  const person=new Person(look), people=[person];
+  stock.people.delete(person);
+  person.level=0;
+  // Bone matrices already contain the actor's world transform. Keep the mesh
+  // at the room origin just as the main crowd mesh stays at the town origin.
+  const group=new THREE.Group();
+  group.add(person.group,new Throng(stock,false,people));
+  return {group,person,write(){group.updateMatrixWorld(true); Person.write(people);}};
 }
 export const folkStats = () => ({ eye: stock.throng?.userData.eye.stats, sun: stock.throng?.userData.sun.stats, known: stock.doc.pieces.length });

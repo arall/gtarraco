@@ -252,6 +252,7 @@ performance.mark('ride:streets');
 const [oldKerbs, oldLines] = [makeKerbs(street, ground, terrain.userData.material), makeLines(city, ground, street)];
 paving.userData.clear(terrain, true);
 for (const old of [oldKerbs, oldLines, ...trees.userData.pits]) paving.userData.clear(old);
+terrain.name = 'terrain'; oldKerbs.name = 'old kerbs'; oldLines.name = 'old paint';   // told apart by scripts/checks/scene_census.mjs
 scene.add(paving, oldKerbs, oldLines);
 const ramp = nearRamp && marketRamp(ground, blocks);
 if (ramp) scene.add(ramp);
@@ -280,7 +281,8 @@ bike.group.visible = false;
 const actors = new THREE.Group(), mine = new THREE.Group();
 if (!mapOnly) {
   mine.add(bike.group, walker.group); actors.add(mine, cars.loose, crowd.group, throng(), trains.group);
-  if (traffic) actors.add(traffic.group);
+  if (traffic) { traffic.group.name = 'traffic'; for (const w of Object.values(traffic.wheels)) w.name = 'wheels of traffic'; actors.add(traffic.group); }
+  cars.group.name = 'parked cars'; for (const w of Object.values(cars.wheels)) w.name = 'wheels of parked cars';
   scene.add(cars.group);
 }
 scene.add(actors);
@@ -382,16 +384,16 @@ function frame(dt) {
 
 /** What the ride costs, and to whom: src/engine/debug.js, fetched when first asked for. */
 let debug = null, debugAsked = null;
-function debugging(act) {
+async function debugging(act) {
   const landmarks = [citySites, scene.getObjectByName('porch'), ...Object.values(placed.all), ramp, monuments], updates = (kind, ...list) => list.map((o) => [o?.userData, 'update', kind]);
   debugAsked ??= import('./engine/debug.js').then(({ Debug }) => {
     debug = new Debug({ renderer, scene, camera, light, relief, finisher, sight, shade, me,
-      roots: [[buildings, 'houses'], [yardWalls, 'houses'], [photos?.group, 'houses'], [relief?.group, 'fronts'], ...landmarks.map((o) => [o, 'landmarks']), [trees, 'trees'], [furniture, 'furniture'], [signals.group, 'furniture'],
-        [crowd?.group, 'people'], [cars?.group, 'cars'], [traffic?.group, 'cars'], [trains?.group, 'rail'], [railway, 'rail'], [station, 'rail'], [mine, 'player']],
+      roots: [[paving, 'paving'], [buildings, 'houses'], [yardWalls, 'houses'], [photos?.group, 'houses'], [relief?.group, 'fronts'], ...landmarks.map((o) => [o, 'landmarks']), [trees, 'trees'], [furniture, 'furniture'], [signals.group, 'furniture'],
+        [crowd?.group, 'people'], [mapOnly ? null : throng(), 'people'], [cars?.group, 'cars'], [cars?.loose, 'cars'], [traffic?.group, 'cars'], [trains?.group, 'rail'], [railway, 'rail'], [station, 'rail'], [mine, 'player']],
       work: [[crowd, 'update', 'people'], [traffic, 'update', 'cars'], [cars, 'update', 'cars'], [trains, 'update', 'rail'], ...updates('rail', station, railway), ...updates('houses', buildings), [photos, 'update', 'houses'], ...updates('trees', trees),
-        ...updates('furniture', furniture), [signals, 'update', 'furniture'], ...updates('ground', paving), ...updates('landmarks', ...landmarks), [relief, 'update', 'fronts'], [relief, 'reflect', 'fronts'], [sight, 'update', 'sight'], [shade, 'update', 'shadows'], [finisher, 'render', 'drawing']] });
+        ...updates('furniture', furniture), [signals, 'update', 'furniture'], ...updates('paving', paving), ...updates('landmarks', ...landmarks), [relief, 'update', 'fronts'], [relief, 'reflect', 'fronts'], [sight, 'update', 'sight'], [shade, 'update', 'shadows'], [finisher, 'render', 'drawing']] });
   });
-  debugAsked.then(() => debug[act]());
+  await debugAsked; return act ? debug[act]() : debug;
 }
 
 // What is drawn for the first time is slow: the mirrors of the panes and the parts of the cathedral are drawn once before the ride.
@@ -437,4 +439,4 @@ performance.mark('ride:loaded');
 $('#loading').classList.add('gone');
 title?.open();
 if (new URLSearchParams(location.search).has('debug')) debugging('toggle');
-if (import.meta.env.DEV || import.meta.env.VITE_RIDE_CHECK === '1') window.game = { radar: () => navigation.follow(), get driving() { return my.driving; }, get car() { return my.car; }, get knocks() { return my.knocks; }, updateAudio, folk: folkStats, play, signals, sight, shade, relief, paving, finisher, scene, city, settle, places: PLACES, cars, crowd, traffic, trains, station, railwayPlan, zone, change, me, fly, look, keys, go: (i) => go(PLACES[i]), put, blocks, ground, camera, renderer, third: (on) => { my.third = on; } };
+if (import.meta.env.DEV || import.meta.env.VITE_RIDE_CHECK === '1') window.game = { debugging, radar: () => navigation.follow(), get driving() { return my.driving; }, get car() { return my.car; }, get knocks() { return my.knocks; }, updateAudio, folk: folkStats, play, signals, sight, shade, relief, paving, finisher, scene, city, settle, places: PLACES, cars, crowd, traffic, trains, station, railwayPlan, zone, change, me, fly, look, keys, go: (i) => go(PLACES[i]), put, blocks, ground, camera, renderer, third: (on) => { my.third = on; } };

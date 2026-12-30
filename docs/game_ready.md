@@ -1,6 +1,6 @@
 # Game-ready town: the plan
 
-**State: nothing of this plan is built yet.** Written on 30 December 2026. Measured at commit `0c9ab55` and checked again at `3a9e4af`: the data the figures come from had not changed, and every file, function and constant named here was still there. Whoever takes a phase needs this file, `AGENTS.md`, `CONTRIBUTING.md` and the docs named here, nothing else.
+**State: Phase 0 is done, nothing else is built yet.** Written on 30 December 2026. Measured at commit `0c9ab55` and checked again at `3a9e4af`: the data the figures come from had not changed, and every file, function and constant named here was still there. Whoever takes a phase needs this file, `AGENTS.md`, `CONTRIBUTING.md` and the docs named here, nothing else.
 
 ## Why
 
@@ -19,7 +19,7 @@ Three things hold throughout: the look of the town and the fidelity of its known
 
 | Phase | State | Pull request |
 |---|---|---|
-| 0 Tools to measure, first figures | not begun | |
+| 0 Tools to measure, first figures | done but for the telephone (#96) | PRLINK |
 | 1 Standards, first version | not begun | |
 | 2 Pilot: levels | not begun | |
 | 3 Pilot: nothing hidden in the ground | not begun | |
@@ -97,7 +97,18 @@ Read from files and counted in memory at commit `0c9ab55`; the game was not runn
 
 Worked out from the constants of the code, not seen in a frame: up to 110 parked cars carry full wheels at any distance (some 445,000 triangles of wheels); the 24 moving cars always wear the near body (some 346,000). A near car is 14,500 triangles for a box of 31 m2 of surface; a train coach 3,386 for 370 m2.
 
-Not counted at all: the 7,909 trees of the map, plants, street furniture, the triangles of a described house.
+Counted in Phase 0 by `scripts/checks/asset_budgets.mjs`, which prints all of this again:
+
+| Asset | Triangles near | Far | Note |
+|---|---|---|---|
+| Trees of the map, 7,909 before the surveys take their share | 512 | 324 | three broad shapes; 252 of them are wood, at any distance |
+| their palm | 920 | none | one level at any distance |
+| Plants, 26 kinds | 252 to 13,392, in the middle 2,350 | 54 to 1,728 | the heaviest: `spire` 13,392, `cone` 8,480, `plume` 7,680, `hedge` 6,520 |
+| Street furniture, 53 pieces | 24 to 17,356, in the middle 548 | 140 to 4,428, only 26 have one | `fountain4` 17,356, `fountain` 14,460, `recycling` 6,860, `recycling3` 4,116, `benchmosaic` 3,408 |
+| Described houses, 1,108 | 10 to 160,538, in the middle 10,237, nine in ten under 27,802 | in the middle 794 | 144 are over 25,000, nearly all of them large: of the 643 with up to 250 m2 of front only 7 are |
+| of them in the pilot, 27 by the place of their parcel | 8,007 to 41,933, in the middle 14,259 | | 3 are over 25,000 |
+
+By its size a house has some 50 triangles a m2 of front in the middle, and nine in ten have under 88. A budget by the square metre would fit large and small ones better than one figure for all. With their wheels, all 36 cars are over the budgets proposed below, near and far.
 
 ### Ground
 
@@ -111,7 +122,45 @@ Not counted at all: the 7,909 trees of the map, plants, street furniture, the tr
 | of them inside surveyed streets | 307,176 | never |
 | Old paint inside surveyed streets | 4,776 | never |
 
-By design, and not counted yet: a bed of mortar 0.2 m under all surveyed paving (`paving.js`, "a floor under it all"); walls of houses and fronts that begin 1 to 1.5 m under the ground so that no gap shows on a slope.
+What of it reaches the card in one picture, counted in Phase 0 by `scripts/checks/scene_census.mjs` at its 15 spots, in thousands of triangles. The census asks for a whole triangle under the paving, so its sums over the town are a little below the table above (51,811 of the terrain, 299,959 of the kerbs).
+
+| In one picture | Sent, all spots | Hidden, all spots | Sent, pilot | Hidden, pilot |
+|---|---|---|---|---|
+| Terrain (under paving within 230 m, in houses, under the sea) | 15 to 106 | 4 to 80 | 64 to 106 | 56 to 80 |
+| Old kerbs in surveyed streets | 1.6 to 28 | 1.5 to 18 | 7 to 19 | 3 to 12 |
+| Old paint in surveyed streets | 0 to 1.1 | 0 to 0.7 | 0.4 to 0.8 | 0.2 to 0.5 |
+| Bed of mortar | | 0 to 3.0 | | 1.5 to 3.0 |
+| Paving wholly under the ground, mortar included | 0 to 100 | 0 to 6.4 | 74 to 100 | 4.5 to 6.4 |
+| Feet of houses and fronts | | 0.3 to 2.2 | | 0.3 to 1.4 |
+| Landmarks wholly under the ground, those that are not moved or repeated | | 0 to 15 | | 13 to 15 |
+
+So on the pilot 69 to 88 % of the terrain in the picture is never seen. The mortar and the feet of the walls hardly weigh.
+
+### One picture
+Phase 0, 1440 x 900 at full size, in thousands of triangles; `shadows` is one redraw of the whole shadow map. Two runs agree to the triangle. `parked` is the street with most parked cars.
+
+| Spot | All | Draws | Shadows | ground | paving | houses | fronts | landmarks | trees | furniture | people | cars | rail | player |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| rambla1 | 1351 | 558 | 1339 | 132 | 86 | 56 | 194 | 135 | 116 | 197 | 45 | 310 | 59 | 20 |
+| rambla2 | 1483 | 633 | 1423 | 136 | 91 | 57 | 309 | 132 | 128 | 198 | 29 | 324 | 59 | 20 |
+| font | 617 | 279 | 1161 | 58 | 21 | 31 | 168 | 44 | 15 | 27 | 50 | 134 | 49 | 20 |
+| major | 490 | 246 | 931 | 50 | 51 | 55 | 234 | 19 | 0 | 1 | 16 | 5 | 38 | 20 |
+| merceria | 407 | 212 | 898 | 56 | 37 | 30 | 202 | 0 | 2 | 10 | 12 | 0 | 37 | 20 |
+| cathedral | 546 | 405 | 777 | 102 | 26 | 38 | 58 | 145 | 86 | 9 | 20 | 5 | 37 | 20 |
+| pilot_220_walk | 1160 | 473 | 1228 | 118 | 78 | 38 | 205 | 130 | 88 | 166 | 44 | 227 | 47 | 20 |
+| pilot_220_road | 1185 | 502 | 1248 | 123 | 77 | 36 | 229 | 130 | 92 | 158 | 35 | 237 | 47 | 20 |
+| pilot_300_walk | 933 | 418 | 1198 | 109 | 98 | 37 | 150 | 122 | 59 | 144 | 15 | 131 | 47 | 20 |
+| pilot_300_road | 937 | 407 | 1093 | 114 | 100 | 37 | 144 | 127 | 59 | 135 | 23 | 130 | 47 | 20 |
+| pilot_380_walk | 930 | 373 | 1179 | 118 | 93 | 22 | 121 | 136 | 60 | 115 | 24 | 173 | 47 | 20 |
+| pilot_380_road | 933 | 369 | 1185 | 114 | 74 | 22 | 146 | 146 | 59 | 90 | 42 | 173 | 47 | 20 |
+| pilot_460_walk | 974 | 337 | 1085 | 137 | 79 | 10 | 83 | 165 | 42 | 24 | 81 | 286 | 47 | 20 |
+| pilot_460_road | 1056 | 409 | 1084 | 159 | 80 | 10 | 125 | 166 | 81 | 20 | 44 | 286 | 64 | 20 |
+| parked | 1809 | 383 | 1838 | 94 | 3 | 96 | 53 | 41 | 64 | 14 | 6 | 1371 | 47 | 20 |
+
+- **Cars** are the heaviest kind at nine of the 15 spots. Where most are parked they send 1,371, of which 453 are wheels of parked cars.
+- **Trees of the map** send 0 to 72, surveyed ones 0 to 108, plants 0 to 73, other furniture 1 to 120. In a redraw of the shadows they weigh more: up to 103, 140, 102 and 220.
+- **Memory** at these spots, worked out from sizes: points 650 to 770 MB, pictures some 1,140 MB. Of the points landmarks hold 174 MB, fronts up to 155, rail 103, trees 86.
+- **Frames**, `ride_check.mjs` on a desktop with an RTX 3090, without a window: Rambla Nova 57 fps in the middle (slowest hundredth 36), Plaça de la Font 56 (43), Carrer Major 61 (46), Merceria 63 (48). The laptop and the telephone wait for #96.
 
 ### Levels
 - The source, `data/dem.asc`: 52.8 % of its land cells are whole metres.
@@ -157,7 +206,7 @@ In the reference view a metre at d metres is 667 / d pixels. Beyond the distance
 | | further levels | by the rule | |
 | Monument of several figures | near | 25,000 and a normal map | the same, for a group |
 | Landmark building | near | 150,000, as `docs/landmark_brief.md` | and always a far level by the rule |
-| Described house, 10 x 20 m | fine | 25,000 until Phase 4 counts them, then what nine in ten keep to | |
+| Described house, 10 x 20 m | fine | 25,000 until Phase 4 changes them, then what nine in ten keep to | today nine in ten keep to 27,802, of all sizes |
 | Surveyed tree | near, far | 700 with wood at most 35 %, 220 | the leaves as today (445), the wood cut from 627 |
 | Named person, player | | levels by the rule, as the crowd has | 36,000 are right within 3 m only |
 | Trees of the map, plants, furniture, signs | | set in Phase 1 from the figures of Phase 0 | not counted yet |

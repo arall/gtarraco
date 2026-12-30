@@ -210,7 +210,8 @@ export function makeFar(far, buffer, photo, ground) {
       .replace('#include <map_fragment>', `if (vW.x > ${ground.x0.toFixed(1)} && vW.x < ${x1.toFixed(1)} && vW.z > ${ground.z0.toFixed(1)} && vW.z < ${z1.toFixed(1)}) discard;
       #include <map_fragment>`);
   };
-  return new THREE.Mesh(g, m);
+  const mesh = new THREE.Mesh(g, m); mesh.name = 'far ground';
+  return mesh;
 }
 
 export function makeSea(ground, sun) {
@@ -252,7 +253,7 @@ export function makeSea(ground, sun) {
       }`,
   });
   const mesh = new THREE.Mesh(new THREE.PlaneGeometry(40000, 40000).rotateX(-Math.PI / 2), material);
-  mesh.renderOrder = 1;
+  mesh.renderOrder = 1; mesh.name = 'sea';
   mesh.onBeforeRender = () => { material.uniforms.time.value = performance.now() / 1000; };
   return mesh;
 }
@@ -279,7 +280,7 @@ export function makeSky(sun) {
   });
   const mesh = new THREE.Mesh(new THREE.SphereGeometry(1, 32, 16), material);
   mesh.frustumCulled = false;
-  mesh.renderOrder = -1;
+  mesh.renderOrder = -1; mesh.name = 'sky';
   mesh.onBeforeRender = () => { material.uniforms.time.value = performance.now() / 1000; };
   return mesh;
 }

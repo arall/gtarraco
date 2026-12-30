@@ -145,6 +145,8 @@ node scripts/checks/radio_rare_check.mjs OUTDIR      # the same on wheels, with 
 node scripts/checks/drive_check.mjs                  # how the driven car behaves, without the game: seconds
 node scripts/checks/car_sound.mjs OUT.wav            # how a drive sounds, as a file to listen to
 node scripts/checks/ride_check.mjs                   # rides the main streets: fps, worst frames with their place, draws and triangles; quiet machine for the fps
+node scripts/checks/scene_census.mjs OUT.json [BEFORE.json]   # triangles and draws by kind at fixed spots, hidden ground; what grew. Any machine
+node scripts/checks/asset_budgets.mjs                # triangles of every model against budgets.json, no browser: half a minute
 scripts/checks/stable_game.sh                        # after a commit: a second game on 5198 that house_check takes, safe from half edited files in src/
 python3 scripts/houses/street_map.py                 # how much is done: the numbers behind mapa.html
 npm run build                                 # must pass; into dist/, with the houses

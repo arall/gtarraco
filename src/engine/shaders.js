@@ -40,5 +40,16 @@ export function askMissing(renderer, scene, camera, materials) {
   return missing.length;
 }
 
+/** During loading a reset invalidates the first requests. Submit the missing
+ * programs after three has restored its tables, while the city is still being built. */
+export function preparePaving(renderer, scene, camera, materials) {
+  const request = () => {
+    if (!renderer.getContext().isContextLost() && canWait(renderer)) askMissing(renderer, scene, camera, materials);
+  };
+  request();
+  renderer.domElement.addEventListener('webglcontextrestored', request);
+  return () => renderer.domElement.removeEventListener('webglcontextrestored', request);
+}
+
 /** Can this material be drawn without waiting? Only for one that was asked for. */
 export const compiled = (renderer, material) => !!renderer.properties.get(material).currentProgram?.isReady();

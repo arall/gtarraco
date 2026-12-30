@@ -29,24 +29,41 @@ MOUTHS = [
     ((-896.08,-258.62),(-.266,-.964),3.6,4,6),
     ((-991.83,549.11),(.969,.247),2.4,6,15),  # Mar at Martell
     ((-946.22,302.43),(.97,.245),4.05,5,5),   # west approach at Martell
-    ((-27.55,-282.08),(-.409,.912),2.05,4,4), # foot of the side road at Catalunya
 ]
 
+# Short approaches outside the paving surveys: point in street.json, centre of
+# the bars halfway between the kerbs, direction along the street, half-width,
+# reach (backwards, forwards) and length of the painted bars.
+APPROACHES = [
+    ((-946.22,302.43),(-946.22,302.43),(.97,.245),4.05,5,5,5.4),    # Manuel de Falla
+    ((-554.64,355.05),(-554.44,356.25),(-.714,.700),3.85,5,5,4.8),  # Doctor Zamenhof
+    ((-392.27,-357.09),(-390.5,-354.75),(.839,.544),3.5,6.7,3,4.2), # Baró de les IV Torres
+    ((-707.55,-622.8),(-707.4,-622.4),(-.951,.308),4.3,5,5,4.7),    # Joana Jugan
+    ((-895.61,240.9),(-895.61,240.9),(-.970,-.244),3.45,4,5,4.1),   # Eivissa
+    ((-1013.95,546.56),(-1013.75,546.02),(.937,.348),4.15,4,5,4.8), # Vidal i Barraquer
+]
+# Foot of the side road at Catalunya. The zebra cuts the corner at an angle.
+SIDE = [(-29.6,-286.2),(-30.6,-283),(-32.3,-276.5),(-27.5,-274.5),(-25.6,-278.3),
+        (-23.6,-278.4),(-22.3,-279.2),(-26,-285)]
+# Colom: the old plan ran the pavement to a point 9 m into the junction. The
+# asphalt and dotted line begin about 3 m from the front. East side in shade.
+COLOM_TIP = [(-607.17,130.6),(-603.1,143.2),(-594.3,130)]
 
-def adjust_plan(road,mask,edges,mar,cristina):
+
+def adjust_plan(road,mask,edges,mar,cristina,pin):
     # Extend the asphalt as far as the outer edge of the observed parking
     # rows. Leave the original corner returns at each pedestrian crossing.
     changes = []
 
     def bay(axis,sections):
         lip = [axis.at(s,t) for s,t in sections]
-        sign = math.copysign(1,sections[0][1]) if axis is cristina else 1
+        sign = math.copysign(1,sections[0][1])
         inside = [axis.at(s,t-sign*2) for s,t in reversed(sections)]
         changes.append(Polygon(lip+inside))
 
     # Reial frame, south kerb of Lleó. The row swaps sides at Vapor.
     for sections in [
-        [(-415,34.2),(-411,34.72),(-327,34.99),(-323,34.35)],
+        [(-415,34.2),(-411,34.72),(-365,34.94),(-327,35.05),(-323,34.35)],
         [(-309,34.37),(-306,35.05),(-240,35.14),(-237,34.47)],
         [(-224,34.48),(-220,35.12),(-174,35.22),(-171,34.55)],
         [(-155,34.58),(-152,35.23),(-103,35.29),(-100,34.69)],
@@ -62,6 +79,12 @@ def adjust_plan(road,mask,edges,mar,cristina):
         [(472,7.28),(475,8.75),(504,8.78),(506,7.14)],
     ]:
         bay(cristina,sections)
+
+    # Pin i Soler: the angled cars extend farther into the tree line than
+    # the old right kerb. Stations use the straight ground axis, not OSM.
+    # Keep the narrower inset with bins and the return before the zebra.
+    bay(pin,[(26,4.96),(30,6.15),(37,6.15),(40,5.01)])
+    bay(pin,[(51,5.03),(54,6.16),(95,6.42),(127,6.71),(134,5.0)])
 
     # Catalunya: two median noses, the church forecourt and the two eastern
     # corners. The former map extended road surface through these islands.
@@ -125,9 +148,10 @@ def adjust_plan(road,mask,edges,mar,cristina):
         [(599,-288),(598.4,-286.1),(602.55,-278.15),(604.7,-275.5),(607,-277)],
     ]
     mouths = []
-    for (x,z),(dx,dz),half,back,forward in MOUTHS:
+    for (x,z),(dx,dz),half,back,forward in MOUTHS+[a[1:6] for a in APPROACHES]:
         line = LineString([(x-back*dx,z-back*dz),(x+forward*dx,z+forward*dz)])
         mouths.append(line.buffer(half,cap_style='flat'))
+    changes.extend([Polygon(SIDE),Polygon(COLOM_TIP)])
     # Take only the *changed* boundary as a kerb. Never connect the back of
     # a pavement cut across a neighbouring street or a survey seam.
     extension = unary_union(changes+mouths)
@@ -139,15 +163,22 @@ def adjust_plan(road,mask,edges,mar,cristina):
     for edge in edges:
         rest = edge.difference(cut) if edge.intersects(cut) else edge
         keep.extend(e for e in getattr(rest,'geoms',[rest]) if e.length>.02)
-    fresh = corrected.boundary.intersection(area.boundary.buffer(.0001))
+    fresh = corrected.boundary.intersection(unary_union([area.boundary,pavement.boundary]).buffer(.0001))
     # Keep only the longitudinal sides of each added approach.
     caps = []
     for mouth in mouths:
         a,b,c,d,_ = mouth.exterior.coords
         caps.extend([LineString([a,b]),LineString([c,d])])
+    caps.append(LineString(SIDE[2:4]))
     fresh = line_merge(fresh.difference(unary_union(caps).buffer(.002)))
     keep.extend(e for e in getattr(fresh,'geoms',[fresh]) if e.length>.02)
-    return corrected,mask.union(unary_union(changes)),keep
+    # Limit the reference surface to the observed stretches.
+    reviewed = mouths[len(MOUTHS):]
+    # Colom: join the two surveyed pavements behind the corner.
+    # Prim: the ramp continues across the seam at the foot of the steps.
+    walks = [Polygon([(-606.3,122),(-590.6,122),(-594.3,130),(-607.17,130.6)]),
+             Polygon([(-339.3,351.6),(-337.1,351.8),(-339.9,356.8),(-341.8,355.6)])]
+    return corrected,mask.union(unary_union(changes+reviewed+walks)),keep
 
 
 def painted_crossings(zones,surveys,road):
@@ -164,12 +195,16 @@ def painted_crossings(zones,surveys,road):
             raise ValueError(f'Invalid crossing on {name} at {item["p"]}')
 
     for key,name,i in [((-883.05,102.54),'martell',6),((-933.32,294.2),'martell',14),
-                       ((868.6,-83.23),'augusta',6)]:
+                       ((868.6,-83.23),'augusta',6),((-72.99,-80.84),'rambla_vella',2),
+                       ((-358.69,232.47),'fortuny_mid',6)]:
         a,b = surveys[name]['dips'][i:i+2]
         span = LineString([a[:2],b[:2]])
         axis = ((b[1]-a[1])/span.length,(a[0]-b[0])/span.length)
         item = by_point[key]
-        apply(item,span.buffer(a[4],cap_style='flat'),name,axis,round(span.length))
+        # The Fortuny side street has four 2.71 m bars; the ramps are
+        # narrower than the paint. The Rambla crossing is bounded by dots.
+        half = 2.71/2 if name=='fortuny_mid' else a[4]
+        apply(item,span.buffer(half,cap_style='flat'),name,axis,round(span.length))
         item.update(sourcePoint=key,p=[round(q,2) for q in span.centroid.coords[0]],dip=i)
 
     # Each set of bars was checked against the corresponding *_ground.py.
@@ -215,6 +250,8 @@ def painted_crossings(zones,surveys,road):
     # dots, measured on the aerial image. Clip the ends to the pavement.
     # The old Rovira point lies between the stop lines. The pedestrian
     # crossing joins the two southern posts; its western end is in shadow.
+    approaches = [(key,'approach',(x+half*dz,z-half*dx),(x-half*dz,z+half*dx),width)
+                  for key,(x,z),(dx,dz),half,_,_,width in APPROACHES]
     by_point[-183.96,-680.18].update(sourcePoint=(-183.96,-680.18),p=[-185.38,-670.4])
     for key,name,a,b,width in [
         ((-183.96,-680.18),'rovira',(-190.5,-671.95),(-180.25,-668.85),2.9),
@@ -235,11 +272,15 @@ def painted_crossings(zones,surveys,road):
         ((-113.45,-120.1),'rambla_vella',(-116.75,-124.15),(-110.9,-120),2.6),
         ((-868.13,127.67),'mallorca',(-868.1,124.2),(-869.9,131.2),3.3),
         ((-1212.22,-196.62),'roma',(-1215.3,-197.15),(-1209.55,-198.35),2.95),
+        ((-27.55,-282.08),'approach',(-29.1,-285.5),(-24.3,-279.6),2.4),
+        *approaches,
     ]:
         line = LineString([a,b])
         axis = ((b[1]-a[1])/line.length,(a[0]-b[0])/line.length)
         apply(by_point[key],line.buffer(width/2,cap_style='flat'),name,axis,round(line.length))
         by_point[key]['aerial'] = True
+        if name=='approach':
+            del by_point[key]['survey']
         if not Polygon(by_point[key]['ring']).covers(Point(key)):
             by_point[key].update(sourcePoint=key,p=[round(v,2) for v in line.centroid.coords[0]])
 
@@ -250,12 +291,12 @@ def surveyed_crossings(zones,surveys,road):
     # carros_ground and cristina_ground. The first 15 Mar pairs are on the
     # side streets. Only include crossings on Lleó and its immediate mouths.
     for name,indices in [('mar',[0,4,8,12,16,20,24,26,28,*range(30,50,2)]),
-                         ('carros',[0]),('cristina',[4])]:
+                         ('carros',[0]),('cristina',[4]),('pin',[2,4,6,8])]:
         dips = surveys[name]['dips']
         for i in indices:
             a,b = dips[i:i+2]
             across = LineString([a[:2],b[:2]])
-            length = 2*(a[4]+.42) if name=='mar' else 2.7 if name=='carros' else 4.4
+            length = 2*(a[4]+.42) if name=='mar' else {'carros':2.7,'cristina':4.4,'pin':4}[name]
             direction = ((b[1]-a[1])/across.length,(a[0]-b[0])/across.length)
             centre = across.centroid.coords[0]
             strip = rect(centre,direction,length,across.length)

@@ -4,6 +4,7 @@ import { tighten } from '../engine/tighten.js';
 import { phone, shedTexture } from '../engine/lean.js';
 import { releasePaint } from '../engine/car_paint.js';
 import { PAINTS, READ, inks, letters, onGlass, patches } from './livery.js';
+import { GATE, gateUniforms } from './door.js';
 
 /**
  * Cars from a description: an entry of public/cars/catalogue.json gives `size` [length, width, height, wheelbase] and `body`, a key of BODIES.
@@ -395,9 +396,9 @@ function picture(d, wide) {
 /** Paint, glass and plastic in one; which of them, the picture says. The four views meet where the skin turns. */
 function coat(d, map, code, reflection = { value: null }, words = null) {
   const f = frame(d), m = new THREE.MeshStandardMaterial({ roughness: 0.35, metalness: 0 });
-  m.userData.cityReflection = reflection;
+  m.userData.cityReflection = reflection; m.userData.door = gateUniforms();
   m.onBeforeCompile = (s) => {
-    s.uniforms.cityReflection = reflection; if (words) Object.assign(s.uniforms, { words: { value: words }, ink: { value: inks(d.livery) } });
+    Object.assign(s.uniforms, m.userData.door); s.uniforms.cityReflection = reflection; if (words) Object.assign(s.uniforms, { words: { value: words }, ink: { value: inks(d.livery) } });
     s.uniforms.arch = { value: new THREE.Vector4(...f.axles, d.wheel, f.arch) };
     Object.assign(s.uniforms, { sheet: { value: map }, size: { value: new THREE.Vector3(f.L, f.W, d.span ?? SPAN) }, screen: { value: new THREE.Vector2(d.profile.cowl[0] * f.L, d.profile.top[0] * f.L) }, plates: { value: new THREE.Vector3(d.plate[0] * f.H, d.plate[1] * f.H, f.H * 0.52) }, own: { value: code || new THREE.Vector2() } });
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute float dark; varying float vDark; varying vec3 vOn, vOut; flat varying vec2 vCode; uniform vec2 own;\n#ifdef DENTED\nattribute vec3 rest, out3; attribute float hurt; varying float vHurt;\n#endif\n#ifdef USE_INSTANCING\nattribute vec2 code;\n#endif').replace('#include <begin_vertex>', '#include <begin_vertex>\nvDark = dark; vOn = position; vOut = normal; vCode = own;\n#ifdef USE_INSTANCING\nvCode = code;\n#endif\n#ifdef DENTED\nvOn = rest; vOut = out3; vHurt = hurt;\n#endif');
@@ -414,7 +415,7 @@ function coat(d, map, code, reflection = { value: null }, words = null) {
       uniform sampler2D sheet; uniform vec3 size; uniform vec2 screen; uniform vec3 plates; flat varying vec2 vCode; varying float vDark; varying vec3 vOn, vOut;
       vec4 look; float glass, dull;
       #ifdef DENTED
-      varying float vHurt;
+      varying float vHurt; ${GATE}
       float grain(vec3 p) { vec3 i = floor(p), f = fract(p); f = f*f*(3.-2.*f);
         #define G(a,b,c) fract(sin(dot(i+vec3(a,b,c),vec3(127.1,311.7,74.7)))*43758.5453)
         return mix(mix(mix(G(0,0,0),G(1,0,0),f.x),mix(G(0,1,0),G(1,1,0),f.x),f.y),mix(mix(G(0,0,1),G(1,0,1),f.x),mix(G(0,1,1),G(1,1,1),f.x),f.y),f.z); }
@@ -448,6 +449,9 @@ function coat(d, map, code, reflection = { value: null }, words = null) {
       }
       vec3 around(vec3 r) { return r.y < 0. ? mix(vec3(.30, .28, .25), vec3(.12, .11, .10), min(1., -r.y * 2.)) : mix(mix(vec3(.42, .37, .31), vec3(.80, .86, .92), smoothstep(.10, .34, r.y)), vec3(.30, .47, .76), smoothstep(.3, 1., r.y)); }`)
       .replace('#include <color_fragment>', `#include <color_fragment>
+      #ifdef DENTED
+      if (gate.w > .5 && gated(vOn) == (gate.w < 1.5)) discard;
+      #endif
       {
         vec3 n = normalize(vOut), a = abs(n); float s = vOn.z + size.x * .5, up = 1.75 / ${SPAN} - vOn.y / size.z;
         vec2 u = vec2(s / size.z, up);
@@ -566,5 +570,5 @@ const tight = (g) => { tighten(g); return g; };
 export function kind(entry, wide = phone ? 512 : 1024) {
   const d = describe(entry), f = frame(d), map = picture(d, wide);
   const words = d.livery ? letters(d, f) : null, material = coat(d, map, undefined, undefined, words);
-  return { ...f, lit: !!d.bar, radius: d.wheel, rim: d.rim, body: tight(skin(d)), distant: () => tight(skin(d,true)), map, material, alone: (code) => coat(d, map, code, material.userData.cityReflection, words) };
+  return { ...f, doors: d.doors, sill: d.floor * f.H + 0.07, lit: !!d.bar, radius: d.wheel, rim: d.rim, body: tight(skin(d)), distant: () => tight(skin(d,true)), map, material, alone: (code) => coat(d, map, code, material.userData.cityReflection, words) };
 }

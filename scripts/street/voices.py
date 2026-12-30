@@ -21,9 +21,9 @@ from voices_key import key
 FADE, LANGUAGE, MODEL = 1.6, 'ca', 'eleven_v4'   # FADE: seconds of silence before a line that comes after a fade
 
 
-def converse(lines, voices, seed):
+def converse(lines, voices, seed, language=LANGUAGE):
     """One conversation in one go: { sound, segments }."""
-    ask = {'model_id': MODEL, 'language_code': LANGUAGE, 'seed': seed, 'settings': {'stability': 0.5}, 'inputs': [{'text': l.get('say') or l['text'][LANGUAGE], 'voice_id': voices[l['who']]['id']} for l in lines]}
+    ask = {'model_id': MODEL, 'language_code': language, 'seed': seed, 'settings': {'stability': 0.5}, 'inputs': [{'text': l.get('say') or l['text'][LANGUAGE], 'voice_id': voices[l['who']]['id']} for l in lines]}
     name = f"local/voices/{hashlib.sha256(json.dumps(ask, sort_keys=True).encode()).hexdigest()[:20]}"
     if not os.path.exists(name + '.json'):
         os.makedirs('local/voices', exist_ok=True)

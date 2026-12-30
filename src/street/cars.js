@@ -30,7 +30,7 @@ export class Cars {
   constructor(ground, blocks, { catalogue, fleet, colours, parking, service = {} }) {
     Object.assign(this, { ground, blocks, paints: colours.paints, group: new THREE.Group(), loose: new THREE.Group(), raised: new Set(), kinds: {}, changed: () => {} });
     const often = Object.entries(fleet.cars).map(([n, c]) => [n, c.weight]);
-    this.round = wheelMaterial(); this.wheels = {};
+    this.round = wheelMaterial(); this.wheels = {}; this.civil = new Set(Object.keys(fleet.cars));   // those of anybody, none on duty
     /** Any car as they are met here. */
     this.some = (dice) => { const name = pick(often, dice()), year = +pick(Object.entries(fleet.cars[name].years), dice()); return { name, year, colour: colour(colours, year, dice(), dice()), code: plate(year, dice(), dice()) }; };
     this.all = parking.map(([x, z, yaw, side = 0]) => {

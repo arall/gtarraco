@@ -149,7 +149,7 @@ CC0 recordings, cut by `scripts/street/sounds.py`, 200 kB, fetched with the phys
 - `src/street/footways.js` uses the raised lawn, ivy and earth polygons of the pavement plans to adjust the two walking rows on Rambla Nova. It excludes remaining edges that intersect planting. At the kerb, the crowd checks the outline of parked cars before entering. A commuter can look for another crossing; if there is no route the pedestrian waits for the car to leave. `playground/paths.html?crossing=parked` lets you remove the car. Checks: `node scripts/checks/footways_check.mjs`, `node scripts/checks/paths_blocked_check.mjs`.
 - Traffic lights: some 31 posts stand on the road as it is drawn outside the surveyed streets; the posts are measured, the kerbs there are not. No light has a phase of its own for turning.
 - Driving: no glass flies, no wheel or bumper comes off, a car cannot be mended (one left some 170 m behind is whole again). A driver knocked out of the traffic does not get out. The arms of large traffic lights stop nobody. Grip, springs, gears and the height of the centre of gravity are guessed, the same rule for every model; the power of hybrids (both motors) is from memory.
-- Moving cars cannot be taken. Now and then two brush each other in a turn. The driven car knocks people down from 16 km/h; they lie a while and get up. The other cars push them aside.
+- Moving cars can be taken when they stand or crawl: `docs/carjack.md`. Now and then two brush each other in a turn. The driven car knocks people down from 16 km/h; they lie a while and get up. The other cars push them aside.
 - Faces are simple, and there are no children, dogs or trolleys.
 
 ## Photographs read for the cars

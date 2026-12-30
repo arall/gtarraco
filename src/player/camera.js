@@ -61,8 +61,8 @@ export function setupCamera(my) {
     }
     if (me.mode !== 'foot' && !look.held && Math.abs(me.v) > 1) { look.yaw *= Math.exp(-dt * 1.2); look.pitch *= Math.exp(-dt * 1.2); }
     drift += ((me.mode === 'car' && my.driving ? my.driving.slip : 0) - drift) * Math.min(1, dt * 4);
-    const yaw = me.yaw + look.yaw + (my.third ? drift * 0.6 : 0);   // in a slide it looks where the car goes
-    if (my.third) {
+    const yaw = me.yaw + look.yaw + (my.behind ? drift * 0.6 : 0);   // in a slide it looks where the car goes
+    if (my.behind) {
       const p = 0.16 - look.pitch * 0.8, r = { bike: 4.6, foot: 3.4, car: 6.6 }[me.mode];
       chase.set(me.x + Math.sin(yaw) * Math.cos(p) * r, 0, me.z + Math.cos(yaw) * Math.cos(p) * r);
       const f = me.low ? behind() : Math.max(0.12, blocks.free(me.x, me.z, chase.x, chase.z, me.y + 1.8) - 0.06);

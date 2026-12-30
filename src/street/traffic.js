@@ -254,7 +254,7 @@ export class Traffic {
     return false;
   }
 
-  gone(c) { for (const t of c.holds) t.held.delete(c); c.holds.clear(); c.lane = c.chase = c.call = c.path = c.front = c.free = null; }
+  gone(c) { for (const t of c.holds) t.held.delete(c); c.holds.clear(); c.lane = c.chase = c.call = c.path = c.front = c.free = c.robbed = null; }
 
   /** Do those who wait for each other stand in a ring, and is it for this one to go first? */
   ring(c) { let o = c.by, first = true; for (let n = 0; o && n < 12; n++) { if (o === c) return first; if (o.v > 0.3) return false; if (this.all.indexOf(o) < this.all.indexOf(c)) first = false; o = o.by; } return false; }
@@ -438,6 +438,7 @@ export class Traffic {
 
   /** `others`: { x, z, yaw, v, long, wide }: the player, and what he left in the road; `people`: those of the crowd. */
   drive(c, dt, others, people) {
+    if (c.robbed) { c.v = c.stuck = 0; return; }   // somebody holds its door (src/play/carjack.js)
     if (c.chase?.hunt) { this.freely(c, dt, others, people); if (c.free) c.free.hunted = true; return; }
     if (c.free) { this.freely(c, dt, others, people); if (c.lane) this.leaves(c); return; }
     // behind somebody slow it does not wait until all stand
@@ -670,7 +671,7 @@ export class Traffic {
     for (const { mesh } of Object.values(this.kinds)) mesh.count = 0;
     for (const w of Object.values(this.wheels)) w.count = 0; this.beams.count = 0;
     for (const c of this.all) {
-      if (!c.lane) continue;
+      if (!c.lane || c.robbed) continue;
       if (c.bus) { c.bus.model?.draw(c); continue; }
       const { mesh, codes, k } = this.kinds[c.name], i = mesh.count, rims = this.wheels[k.rim]; if (i === mesh.instanceMatrix.count) continue;
       mesh.count++; mesh.setMatrixAt(i, this.cars.place(c, m)); mesh.setColorAt(i, c.colour); codes.setXY(i, c.code.x, c.code.y);

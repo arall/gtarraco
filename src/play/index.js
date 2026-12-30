@@ -19,6 +19,7 @@ import { Transit } from '../player/transit.js';
 import { Calls } from './calls.js';
 import { phone } from '../ui/phone.js';
 import { distance } from '../street/calls.js';
+import { Carjack } from './carjack.js';
 import { Cries } from './cries.js';
 import { Dispatch } from './dispatch.js';
 import { Finisher } from '../engine/finish.js';
@@ -44,7 +45,7 @@ export async function setupPlay(game) {
 }
 
 /** From main.js: `clock` { minute }, `settle(x, z, yaw)` puts the player there on foot, `reach()` metres to what one could get on, `offer()` what that is and `change()` gets on it, `street()`; `zone` when only a part is built; `garage` { car, mend(), paint(colour), keep(x, z, yaw), out(kept, x, z) } is about the driven car. */
-async function begin({ renderer, scene, city, ground, blocks, me, keys, clock, settle, reach, offer, change, street, zone, traffic, crowd, cars, garage, walker }) {
+async function begin({ renderer, scene, city, ground, blocks, me, keys, clock, settle, reach, offer, change, street, zone, traffic, crowd, cars, garage, board, heard, walker }) {
   const [listed, own, items, names] = await Promise.all([get('city/places.json'), get('city/places_own.json'), get('items.json'), get('missions/index.json')]);
   const places = new Map([...listed, ...own].filter((p) => !p.gone).map((p) => [p.id, p])), missions = await Promise.all(names.map(async (id) => ({ id, ...await get(`missions/${id}/mission.json`) })));
   const cast = {}, state = new State(), say = (texts) => texts[language()] ?? texts.ca;
@@ -326,6 +327,7 @@ async function begin({ renderer, scene, city, ground, blocks, me, keys, clock, s
   const dyes = Object.entries({ ...cars?.paints, yellow: [PAINTS.yellow] }).flatMap(([name, list]) => list.map((v) => [name, new THREE.Color(v)])), dyed = ({ colour: c }) => dyes.map(([name, d]) => [(c.r - d.r) ** 2 + (c.g - d.g) ** 2 + (c.b - d.b) ** 2, name]).sort((a, b) => a[0] - b[0])[0][1];
   const radio = new Dispatch({ police, me, street, car: () => garage.car, shape: (c) => cars.kinds[c.name]?.shape, colour: dyed, speaker: () => play.speaker, drawn: (list) => { hears = list; subtitles(); } });
   const cries = crowd && new Cries({ crowd, agents: () => police.agents, speaker: () => play.cry, drawn: (list) => { cried = list; subtitles(); } });
+  const jack = crowd && traffic && new Carjack({ me, traffic, cars, crowd, extras, blocks, ground, cries, walker, heard, board: (c) => board(c, true), report: (o) => play.wrong('carjack', 1, o), robbed: (card) => state.remember(card.id, 'robbed'), fails: () => tell(t('jackAway')) });
   /** What the police say, and who of them; what is shouted in the street. */
   let hears = [], cried = []; const CORPS = { gut: 'Guàrdia Urbana', mossos: 'Mossos', arro: 'ARRO', gei: 'GEI' };
   function subtitles() { spoken.replaceChildren(...(options.subtitles ? [...hears, ...cried] : []).map((m) => h('div', {}, h('strong', {}, `${t(`says_${m.who}`, { n: m.n, corps: CORPS[m.force] ?? '' })}: `), say(m.texts)))); }
@@ -341,7 +343,7 @@ async function begin({ renderer, scene, city, ground, blocks, me, keys, clock, s
   if (state.minute !== null) last = clock.minute = state.minute;
   let transit, mobile;
   const calls = traffic && new Calls({ traffic, me, state, reflect: m => play.reflect?.(m),
-    available: () => !busy && !play.flying && !play.inside && !transit?.trip && !jobs.now && me.mode === 'foot' && !me.low,
+    available: () => !busy && !play.flying && !play.inside && !transit?.trip && !jack?.on && !jobs.now && me.mode === 'foot' && !me.low,
     notify(kind,key,fare) {
       if (key === 'cabPaid') { if (state.mark && distance(state.mark,me)<12) mark(null); record(false); purse(); }
       mobile.notify(kind,key,fare);
@@ -396,7 +398,7 @@ async function begin({ renderer, scene, city, ground, blocks, me, keys, clock, s
     if (p.kind === 'supermarket') await shop(p, s); else if (BANKS.includes(p.kind)) machine(p); else if (p.kind === 'hospital') emergency(p); else if (p.kind === 'garage') workshop(p); else if (p.kind === 'home') home(p); else sells(p);
   }
   const drivesIn = (p) => p.kind === 'garage' || p.kind === 'home', serves = (p) => BANKS.includes(p.kind) || p.kind === 'hospital' || drivesIn(p) || sold(p).length > 0, open = (p) => step()?.at === p.id || serves(p);
-  const boards = (o) => (!o ? '' : o.bike ? t('getOnBike') : t('getInCar', { name: cars.kinds[o.car.name]?.title ?? o.car.name })), fingers = () => document.body.classList.contains('touch');
+  const boards = (o) => (!o ? '' : o.bike ? t('getOnBike') : o.jack ? t('jackCar', { name: cars.kinds[o.jack.name]?.title ?? o.jack.name }) : t('getInCar', { name: cars.kinds[o.car.name]?.title ?? o.car.name })), fingers = () => document.body.classList.contains('touch');
   const invites = (p) => t(step()?.at === p.id ? 'goIn' : BANKS.includes(p.kind) ? 'useBank' : p.kind === 'hospital' ? 'useHospital' : 'goIn', { name: p.name });
 
   // ---------------------------------------------------------------- the map
@@ -412,21 +414,21 @@ async function begin({ renderer, scene, city, ground, blocks, me, keys, clock, s
   }
 
   play = {
-    transit, calls,
+    transit, jack, calls,
     get cashier() { return show?.actors.clerk?.card ?? null; },
     inside: false, flying: false, began: false, volume: null, speaker: null, cry: null, cries, state, places, mark, follow,
-    get paused() { return menu.on; }, get agents() { return police.agents; }, get siren() { return calls ? calls.siren(police.siren) : police.siren; }, get rotor() { return police.air.on ? police.air : null; }, get skill() { return state.skill; }, police, radio, jobs,
+    get paused() { return menu.on; }, get agents() { return [...police.agents, ...(jack?.people ?? [])]; }, get siren() { return calls ? calls.siren(police.siren) : police.siren; }, get rotor() { return police.air.on ? police.air : null; }, get skill() { return state.skill; }, police, radio, jobs,
     /** For the map: where the line leads, work first, then what the player marked; where the police look for one. */
     get heading() { return calls?.pickup ?? calls?.riding?.goal.exit ?? jobs.goal ?? state.mark ?? (target && { x: door(target)[0], z: door(target)[1] }); },
     get hunt() { const { hot } = police; return hot ? { x: hot.x, z: hot.z, r: hot.r, seen: false } : police.stars && police.last ? { ...police.last, seen: police.seen, r: 75 } : null; },
     /** Something was done that is not allowed: src/play/police.js. */
-    wrong(kind, much) { if (!busy && !play.inside && !play.flying) police.wrong(kind, much); },
+    wrong(kind, much, victim) { if (!busy && !play.inside && !play.flying) police.wrong(kind, much, victim); },
     /** The driven car struck something with so many m/s. */
     crash(speed) { if (speed < 5 || shaken > 0) return; shaken = 0.7; play.wrong('crash', speed); jobs.knock(speed); },
     rammed(car) { police.rammed(car); },
     /** Before the crowd moves: those of it who have a part here. */
     before(dt, player, camera, flying) {
-      shaken -= dt; if (busy) return; police.update(dt, player, camera, flying); cries?.update(dt, player); jobs.update(dt, camera, flying, !!transit?.trip);
+      shaken -= dt; jack?.update(dt, player, camera); if (busy) return; police.update(dt, player, camera, flying); cries?.update(dt, player); jobs.update(dt, camera, flying, !!transit?.trip);
       if (flying) return; const v = Math.abs(me.v); if (me.mode === 'bike') state.learn('legs', v * dt); else if (me.mode === 'car') state.learn('wheel', v * dt); else if (v > 3) state.learn('breath', dt);
     },
     /** From within a car: the workshop, the place at home. */
@@ -448,6 +450,7 @@ async function begin({ renderer, scene, city, ground, blocks, me, keys, clock, s
     /** The key to go in was pressed; true when it was for us. */
     use() {
       if (busy || play.paused || play.inside) return true;
+      if (jack?.on) { jack.cancel(); return true; }
       if (calls?.use()) { mobile.close(); return true; }
       if (!play.flying && transit?.use()) return true;
       if (!near || me.mode !== 'foot') return false;

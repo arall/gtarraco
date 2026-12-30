@@ -1,3 +1,5 @@
+import { nextArrival } from '../street/arrivals.js';
+
 // A ride uses the player's own body and the same queue, seats and doors as
 // any other passenger. The street remains in charge of driving the bus.
 export class Transit {
@@ -88,11 +90,18 @@ export class Transit {
 
   label(t) {
     const r=this.trip;
-    if (!r) {
-      const stop=this.nearby();
-      return stop?t('busJoin',{stop:stop.name}):'';
+    if (!r?.car) {
+      const stop=r?.from ?? this.nearby();
+      if (!stop) return '';
+      const now=this.service.traffic.time;
+      if (this.forecast?.stop!==stop || now-this.forecast.time>=1 || now<this.forecast.time) {
+        this.forecast={stop,time:now,seconds:nextArrival(this.service,stop.index)};
+      }
+      const {seconds}=this.forecast, action=t(r?'busCancel':'busJoin',{stop:stop.name});
+      if (!Number.isFinite(seconds)) return action;
+      const wait=seconds===0?t('busHere'):seconds<60?t('busSoon'):t('busETA',{minutes:Math.round(seconds/60)});
+      return `${action} · ${wait}`;
     }
-    if (!r.car) return t('busCancel',{stop:r.from.name});
     if (r.phase==='boarding') return t('busBoard');
     if (r.phase==='leaving') return t('busLeave',{stop:r.to.name});
     return t(r.requested?'busRequested':'busNext',{stop:r.next.name});

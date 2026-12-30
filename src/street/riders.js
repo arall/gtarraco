@@ -228,6 +228,11 @@ export class Riders {
     if (this.extras && camera) this.draw(dt,camera);
   }
 
+  hold(stop,arrival) {
+    const gap=arrival-(this.lastVisit.get(stop) ?? -Infinity);
+    return stop===0 ? Math.min(40,Math.max(0,540-gap)) : 0;
+  }
+
   exchange(c,dt) {
     const b=c.bus;
     if (b.wait<=0) { b.visiting=false; return; }
@@ -235,8 +240,7 @@ export class Riders {
       b.visiting=true;
       // A short hold at the terminus helps separate late buses without
       // indefinitely blocking the lane. Keep the doors open during the hold.
-      const gap=this.traffic.time-(this.lastVisit.get(b.stop) ?? -Infinity);
-      b.holdUntil=this.traffic.time+(b.stop===0 ? Math.min(40,Math.max(0,540-gap)) : 0);
+      b.holdUntil=this.traffic.time+this.hold(b.stop,this.traffic.time);
       this.lastVisit.set(b.stop,this.traffic.time);
     }
     if (b.moving) {

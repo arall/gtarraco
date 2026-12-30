@@ -12,7 +12,7 @@ try {
   await page.goto(url,{waitUntil:'domcontentloaded'});
   const text=word=>page.waitForFunction(w=>document.querySelector('#use')?.textContent.includes(w),{timeout:35000},word);
   await page.waitForFunction('window.game && getComputedStyle(document.querySelector("#loading")).opacity==="0"',{timeout:90000});
-  await text('Coger el 21'); await shot('now');
+  await text('Coger el 21'); await text('En la parada'); await shot('now');
   await page.tap('#use'); await text('Salir de la cola');
   await page.tap('#use'); await text('Coger el 21');
   await page.keyboard.press('e'); await text('Subiendo');
@@ -45,6 +45,14 @@ try {
   await page.keyboard.down('w');
   await page.waitForFunction('game.me.mode==="foot" && game.me.v>.6');
   await page.keyboard.up('w');
+  await page.goto(url.replace('-141,552,-149,550','-343,491,-338,490'),{waitUntil:'domcontentloaded'});
+  await page.waitForFunction('window.game && getComputedStyle(document.querySelector("#loading")).opacity==="0"',{timeout:90000});
+  await text('En unos'); await shot('apodaca');
+  await page.tap('#use'); await text('Salir de la cola'); await text(' min'); await shot('queue');
+  for (const [language,word] of [['ca','En uns'],['en','In about']]) {
+    await page.evaluate(code=>document.querySelector(`#language button[lang="${code}"]`).click(),language);
+    await text(word);
+  }
   assert.deepEqual(errors,[]);
   console.log('Touch, keyboard, both cameras, exit onto pavement and walking passed',result);
 } finally {await browser.close();}

@@ -1,4 +1,5 @@
 // node scripts/checks/pool_check.mjs — no browser or graphics card needed.
+throw new Error("on purpose: does a broken check stop the merge?");
 import assert from 'node:assert/strict';
 import { Spares } from '../../src/engine/spares.js';
 

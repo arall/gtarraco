@@ -8,12 +8,19 @@ const loop = [242,467,172,381,482,17,501,0,254,567,171,180,182,184,568,561,263,2
   552,554,480,484,530,514,47,513,432,384,70,503,504,385,386,369,273,275,277,57,55,53,51,642,665,50,52,54,56,299,271,58,276,278,268,
   269,270,623,363,364,365,796,910,820,906,900,929,883,879,875,914,421,423,440,428,416,460,219,221,223,225,306,307,308,309,327,333,324,399,66,64,62,60,547,392,394,195,197,525];
 const stops = [[242,16],[24,133],[554,74],[47,130],[47,-18],[503,46],[275,34],[268,148],[363,41],[364,120],[875,21],[219,56],[225,37],[308,36],[66,26],[547,16]];
+export const stopNames=['Estació','Pilats','Sant Antoni','Pg. Torroja, 52','Pg. Torroja, 1','Cap Muralles','Catalunya','Campus Catalunya','Montoliu','Claret','Pl. Imperial Tàrraco','Rambla Nova','Rambla Nova, 64','Prim','Apodaca, 11','Pl. Carros'];
+export const FRONT=-5.18, EXIT=.74, DOOR_TIME=.85;
+export const dwell=stop=>stop===0 ? 18 : 7;
+export const opening=b=>THREE.MathUtils.smoothstep(Math.min(b.wait,dwell(b.stop)-b.wait),0,DOOR_TIME);
 
-export function service(lanes) {
+// Staggered by travel time on the fitted loop, including stops and lights.
+export const starts=[0,3,8];
+export function service(lanes,stop=0) {
   const turns = loop.map((id,i) => lanes[id]?.turns.find(t => t.to === lanes[loop[(i+1)%loop.length]]));
   if (turns.some(t => !t)) return null;
   const calls = stops.map(([id,s]) => ({ lane: lanes[id], s: s < 0 ? lanes[id].line.l + s : s }));
-  return { name:'emt', bus:{ turns:new Map(turns.map(t=>[t.from,t])), calls, stop:0, wait:0 }, lane:lanes[242], next:turns[0], s:16,
+  const {lane,s}=calls[stop], route=new Map(turns.map(t=>[t.from,t]));
+  return { name:'emt', bus:{ turns:route,calls,stop,wait:0 }, lane,next:route.get(lane),s,
     fear:0, temper:.2, more:[], way:0, calm:0, dodges:0, warned:0, flashes:0, behind:0, alarm:0, noside:0, presses:0,
     v:0, eager:.84, steer:0, rolled:0, waits:0, stuck:0, dare:0, rush:0, yields:new Set(), holds:new Set(), past:new Set() };
 }
@@ -21,19 +28,19 @@ export function service(lanes) {
 export function approach(c,dt) {
   const b = c.bus, call = b.calls[b.stop];
   if (b.wait > 0) {
-    b.wait -= dt;
+    b.wait = Math.max(b.holdDoors ? DOOR_TIME+.1 : 0,b.wait-dt);
     if (b.wait <= 0) b.stop = (b.stop+1)%b.calls.length;
     return 0;
   }
   if (c.turn || c.lane !== call.lane) return Infinity;
   const d = call.s-c.s;
-  if (d < .35 && c.v < .1) b.wait = b.stop ? 7 : 18;
+  if (d < .35 && c.v < .1) b.wait = dwell(b.stop);
   return d;
 }
 
 // Approximate 12 m low-floor body, dimensions and paint estimated.
 export const dimensions = { L:12, W:2.5, H:3.2, axles:[3,9] };
-export function coach() {
+export function coach(number=349) {
   const root = new THREE.Group(), body = new THREE.Group(), parts = [], red=0xcb192d, black=0x171c23, glass=0x304452, white=0xf2f2ee;
   root.add(body);
   const paint = new THREE.MeshStandardMaterial({vertexColors:true});
@@ -99,7 +106,7 @@ export function coach() {
   }
   box(0,2,5.99,2.27,1.1,.04,glass);
   for(let j=0;j<6;j++) box(0,.48+j*.08,6,1.52,.04,.03,black);
-  for(const z of [-5.18,.74,5.18]) {
+  for(const z of [FRONT,EXIT,5.18]) {
     box(1.28,.36,z,.06,.08,1.45,0xffbf32);
   }
   for(const side of [-1,1])for(const z of [-4.2,-2,2,4.2])box(side*1.25,.57,z,.025,.07,.19,0xffaf31);
@@ -117,7 +124,7 @@ export function coach() {
   box(-.04,1.47,.21,.035,1.44,.035,red);
   box(0,1.47,0,.024,1.82,.57,glass);
   const leaf=mergeGeometries(parts.splice(0));
-  for(const z of [-5.18,.74,5.18])for(const side of [-1,1]){
+  for(const z of [FRONT,EXIT,5.18])for(const side of [-1,1]){
     const hinge=new THREE.Group(),door=new THREE.Mesh(leaf,paint);
     hinge.position.set(1.224,0,z+side*.71);door.position.z=-side*.355;
     hinge.add(door);body.add(hinge);doors.push({hinge,side});
@@ -136,15 +143,15 @@ export function coach() {
   const map=new THREE.CanvasTexture(canvas); map.colorSpace=THREE.SRGBColorSpace;
   const sign=new THREE.Mesh(new THREE.PlaneGeometry(2.25,.32),new THREE.MeshBasicMaterial({map}));
   sign.position.set(0,2.73,6); body.add(sign);
-  livery(body);
+  livery(body,number);
   const brakes=new THREE.MeshBasicMaterial({color:0xff2727});
   for(const x of [-1.08,1.08]){
     const lamp=new THREE.Mesh(new THREE.BoxGeometry(.16,.17,.05),brakes);lamp.position.set(x,.87,6.01);body.add(lamp);
   }
   root.traverse(o=>{if(o.isMesh) o.castShadow=o.receiveShadow=true;});
-  return { root, draw(c) {
+  return { root, body, draw(c) {
     root.position.set(c.x,c.y,c.z); root.rotation.set(c.pitch,c.yaw,c.roll,'YXZ');
-    const wait=c.bus.wait, open=THREE.MathUtils.smoothstep(Math.min(wait,(c.bus.stop?7:18)-wait),0,.85);
+    const open=opening(c.bus);
     body.rotation.x=.004*(c.acceleration??0);
     body.rotation.z=-.028*open+THREE.MathUtils.clamp(c.steer*c.v*c.v*.001,-.025,.025);
     body.position.y=-.045*open;

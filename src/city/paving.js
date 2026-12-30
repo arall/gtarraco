@@ -4,6 +4,7 @@ import { phone, shed, shedTexture } from '../engine/lean.js';
 import { ACROSS, PAGE, RIMMED, SHEET, drawClearing, sizeOf } from './clearing.js';
 import * as THREE from 'three';
 import { NOISE } from './ground.js';
+import { planting } from '../street/footways.js';
 import { GROUND_SCANS, stack } from './surfaces.js';
 import { prepareParts } from './paving_prepare.js';
 import { heavyOutline, split } from './paving_parts.js';
@@ -926,6 +927,7 @@ const boxes = new WeakMap(), boxOf = (ring) => { if (!boxes.has(ring)) boxes.set
  * `userData.update(camera)` picks for every tile the version with all its stones or the plain one.
  */
 export async function makePaving(list, ground, cuts = []) {
+  ground.bed=planting(list);
   await tightReady;
   // Porches have floors of their own.
   list = list.map((d) => ({ ...d, cuts }));

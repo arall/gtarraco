@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 
 // Fleet 349. Door side estimated from 358. Canvas units in centimetres.
-export function livery(body) {
+export function livery(body,number=349) {
   const red='#e20c27', dark='#11141d';
   function panel(w,h,x,y,z,yaw,scale,draw,lit=false) {
     const canvas=document.createElement('canvas');canvas.width=w*scale;canvas.height=h*scale;
@@ -28,7 +28,7 @@ export function livery(body) {
         c.fillStyle='white';c.font='bold 11px sans-serif';c.textAlign='center';
         for(const x of [82,526,1118])c.fillText(x>1000?'ENTRADA':'SORTIDA',x,36);
         c.fillStyle='#ffb33c';c.font='bold 22px monospace';c.fillText('21',800,29);
-        c.fillStyle=red;c.fillText('349',1169,22);
+        c.fillStyle=red;c.fillText(String(number),1169,22);
       }
     });
   }
@@ -45,9 +45,9 @@ export function livery(body) {
       c.strokeStyle='#747983';c.lineWidth=1.6;for(const x of [14,30]){c.beginPath();c.arc(x,51.8,6.8,0,2*Math.PI);c.stroke();}
       c.restore();
     }
-    c.fillStyle='white';c.font='bold 17px sans-serif';c.fillText('349',77,27);
+    c.fillStyle='white';c.font='bold 17px sans-serif';c.fillText(String(number),77,27);
     c.fillStyle='#124c9c';c.fillRect(59,11,15,17);c.fillStyle='white';c.font='14px sans-serif';c.fillText('♿',59,24);
-    c.fillRect(96,69,56,12);c.fillStyle=dark;c.font='bold 10px monospace';c.fillText('6436 DBX',101,78);
+    if (number===349) { c.fillRect(96,69,56,12);c.fillStyle=dark;c.font='bold 10px monospace';c.fillText('6436 DBX',101,78); }
     c.font='italic bold 7px sans-serif';c.fillText('CITARO',156,45);
     c.translate(124,44);c.strokeStyle='#cfced3';c.lineWidth=1.6;c.beginPath();c.arc(0,0,13.6,0,Math.PI*2);c.fill();c.stroke();
     for(let i=0;i<3;i++){c.beginPath();c.moveTo(0,0);c.lineTo(0,-13.5);c.stroke();c.rotate(2*Math.PI/3);}

@@ -3,6 +3,7 @@ import { chance } from './cars.js';
 import { card, neighbour } from './card.js';
 import { quarter } from '../city/quarters.js';
 import { preferZebra } from './zebras.js';
+import { pavement, obstructed } from './footways.js';
 import { Person as Walker } from './folk.js';
 import { afraid, flee, mown, pace, scare, shocked } from './fright.js';
 
@@ -14,6 +15,7 @@ const TALK = 0.16, REST = 25;   // how often two who meet stop to talk, seconds 
 /** People on the pavements about the player, along public/people/walks.json. Who leaves the reach comes back as somebody else elsewhere. */
 export class Crowd {
   constructor(ground, blocks, wardrobe, { nodes, edges }) {
+    ({nodes,edges}=pavement(nodes,edges,ground?.bed));
     Object.assign(this, { ground, blocks, wardrobe, nodes, group: new THREE.Group(), all: [], near: [], at: { x: 1e9, z: 0 }, want: 0, seed: 43148, on: true, seats: [], sitting: [], traffic: null, falls: null, marked: new Set(), apart: new Set() });
     this.ways = nodes.map(() => []);
     /** `high`: on a bridge or below the ground, where the nodes say how high; nothing there is asked of the ground. */
@@ -69,7 +71,7 @@ export class Crowd {
       for (e of this.near) if ((at -= e.busy * e.l) < 0) break;
       const back = this.dice() < 0.5, from = back ? e.b : e.a, to = back ? e.a : e.b, t = this.dice(), [p, q] = [this.nodes[from], this.nodes[to]], x = p[0] + (q[0] - p[0]) * t, z = p[1] + (q[1] - p[1]) * t, d = Math.hypot(x - this.at.x, z - this.at.z);
       const way = camera.getWorldDirection(new THREE.Vector3()), ahead = ((x - camera.position.x) * way.x + (z - camera.position.z) * way.z) / (Math.hypot(x - camera.position.x, z - camera.position.z) || 1);
-      if (d > REACH || d < 3 || (!first && d < 55 && ahead > 0.35)) continue;
+      if (d > REACH || d < 3 || (!first && d < 55 && ahead > 0.35) || (!e.high && this.ground.bed?.(x,z))) continue;
       const who = this.meet(x, z, this.dice()), side=(this.dice()*1.4-.4)*e.half;
       const one=this.body(old,who);
       Object.assign(one, {e,from,to,x,z,side,yaw:Math.atan2(p[0]-q[0],p[1]-q[1]),v:one.pace,y:e.high ? p[2]+(q[2]-p[2])*t : this.ground.top(x,z)});
@@ -81,7 +83,7 @@ export class Crowd {
   body(old,who) {
     const one=old || {walker:new Walker(who.look)};
     if (old) old.walker.dress(who.look); else { this.group.add(one.walker.group); this.all.push(one); }
-    Object.assign(one,this.fresh(who.look),{card:who,tries:0,routine:null});
+    Object.assign(one,this.fresh(who.look),{card:who,tries:0,routine:null,retryAt:0});
     one.walker.phase=this.dice()*6; one.walker.group.rotation.x=0; one.walker.group.visible=true;
     return one;
   }
@@ -116,6 +118,21 @@ export class Crowd {
     const see = (e, from, off) => {
       for (const z of e.zones) {
         const [t0, t1] = from === e.a ? [z.t0, z.t1] : [e.l - z.t1, e.l - z.t0], a = off + t0, b = off + t1;
+        if (!o.zone && a>-.9 && a<1.1 && !o.dread?.turned && obstructed(this,e,z)) {
+          if (o.held>1 && (o.retryAt??0)<=this.traffic.time) {
+            o.retryAt=this.traffic.time+2;
+            const n=e===o.e?o.from:o.to;
+            const sidewalk=this.ways[n].find(q=>q!==e && !q.cross && !q.original);
+            const alternate=o.routine?this.routines.avoid(o,e):sidewalk && [sidewalk,sidewalk.a+sidewalk.b-n];
+            if (alternate) {
+              o.held=0; o.plan=alternate;
+              if (e===o.e) { [o.from,o.to]=[o.to,o.from]; o.side=-o.side; }
+              return true;
+            }
+          }
+          o.held+=dt;
+          return true;
+        }
         if (o.zone === z) { if (b < 0) o.zone = null; else { z.on++; this.marked.add(z); return false; } } else if (a > -0.9 && a < 0.45) {
           if (o.zone || o.dread?.turned) { o.zone = z; z.on++; this.marked.add(z); return false; }   // nobody stops between two lanes
           if (o.held < 0.4 ? this.traffic.free(z, (b - a) / o.pace, o.held) && (o.held += dt) > 0.3 : this.traffic.free(z, (b - a) / o.pace, o.held)) { o.zone = z; o.held = 0; z.on++; this.marked.add(z); return false; }
@@ -199,8 +216,8 @@ export class Crowd {
           o.walker.group.visible=false; this.leave(o); continue;
         }
       }
-      if (end && !staying) { this.next(o); continue; }
       const wait = staying || (!o.mate && this.waits(o, along, dt)); o.rest -= dt;
+      if (end && !wait) { this.next(o); continue; }
       // a little ahead on the line, kept to one's side of it
       const s = Math.min(l, along + 2.2); let gx = ax + dx * s - dz * o.side - o.x, gz = az + dz * s + dx * o.side - o.z;
       const g = Math.hypot(gx, gz) || 1; gx /= g; gz /= g;
@@ -241,7 +258,16 @@ export class Crowd {
       o.v += ((runs ? Math.max(pace(o) * (slow < 1 ? 0.7 : 1), o.pace * hurry) : o.pace * slow * hurry) - o.v) * Math.min(1, dt * 6);
       const p = { x: o.x - Math.sin(o.yaw) * o.v * dt, z: o.z - Math.cos(o.yaw) * o.v * dt };
       p.x += pushed[0]; p.z += pushed[1];
-      if (!o.e.high) this.blocks.push(p, 0.24, this.ground.at(p.x, p.z));
+      if (!o.e.high) {
+        this.blocks.push(p, 0.24, this.ground.at(p.x, p.z));
+        if (this.ground.bed?.(p.x,p.z)) {
+          p.x=o.x; p.z=o.z; o.side=0;
+          const centre={x:ax+dx*along,z:az+dz*along};
+          const f=Math.min(1,dt*4);
+          centre.x=o.x+f*(centre.x-o.x); centre.z=o.z+f*(centre.z-o.z);
+          if (!this.ground.bed(centre.x,centre.z) && !this.blocks.push(centre,.24,this.ground.at(centre.x,centre.z))) Object.assign(p,centre);
+        }
+      }
       const step = Math.hypot(p.x - o.x, p.z - o.z); o.x = p.x; o.z = p.z;
       if ((o.stuck = o.v > 0.2 && step < o.v * dt * 0.35 ? o.stuck + dt : Math.max(0, o.stuck - dt)) > 1.2) {
         if (o.routine) o.routine.blocked=o.e;

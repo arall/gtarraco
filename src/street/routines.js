@@ -1,5 +1,6 @@
 import { chance } from './cars.js';
 import { RATE } from './timetable.js';
+import { obstructed } from './footways.js';
 
 // Estimated shifts in game minutes. The endpoints are pavement nodes.
 const shifts = {
@@ -14,7 +15,7 @@ const length = path => path.reduce((d,e)=>d+e.l,0);
 
 // Search outward from a shop. Stop at a home on this connected component.
 // A marked detour is one choice in Crowd.ways, but several actual legs.
-export function walkFrom(crowd, start, accept, limit=240, closed=null) {
+export function walkFrom(crowd, start, accept, limit=240, closed=null, checkCars=false) {
   const open=[[0,start]], cost=new Map([[start,0]]), back=new Map();
   for (let count=0;open.length && count<400;count++) {
     const [d,n]=open.pop();
@@ -33,6 +34,9 @@ export function walkFrom(crowd, start, accept, limit=240, closed=null) {
       if (closed && legs.includes(closed)) continue;
       const next=d+length(legs);
       if (next>limit || next>=(cost.get(to)??Infinity)) continue;
+      // Only check the live kerbs when rerouting. If two crossings are
+      // blocked, sending someone back and forth between them is no help.
+      if (checkCars && legs.some(leg=>leg.zones.some(z=>obstructed(crowd,leg,z)))) continue;
       cost.set(to,next); back.set(to,{from:n,legs});
       let i=open.length;
       while (i && open[i-1][0]<next) i--;
@@ -193,15 +197,22 @@ export class Routines {
     o.routine=null; r.actor=null;
   }
 
-  // Crowd asks for the next leg before reaching the kerb. Looking ahead
-  // must never consume a leg, or a wait could skip the actual crossing.
+  avoid(o,blocked) {
+    const r=o.routine, n=blocked===o.e?o.from:o.to;
+    const route=walkFrom(this.crowd,n,j=>j===r.goal,350,blocked,true);
+    if (!route?.length) return null;
+    r.blocked=blocked;
+    return [route[0],other(route[0],n)];
+  }
+
+  // Looking ahead before a crossing must never consume a leg.
   next(o) {
     const r=o.routine;
     if (o.to===r.goal) return null;
     const index=r.path.indexOf(o.e), step=r.activity==='out'?1:-1;
     const e=index<0?null:r.path[index+step];
     if (e && !r.blocked && (e.a===o.to || e.b===o.to)) return [e,other(e,o.to)];
-    const path=walkFrom(this.crowd,o.to,n=>n===r.goal,350,r.blocked);
+    const path=walkFrom(this.crowd,o.to,n=>n===r.goal,350,r.blocked,!!r.blocked);
     if (!path?.length) return null;
     return [path[0],other(path[0],o.to)];
   }

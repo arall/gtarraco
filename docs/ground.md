@@ -194,6 +194,12 @@ Run `scripts/ground/gasometre_ground.py` after Prim, Soler, Prim Sud and Unió. 
 The camera less 2.12 m lies 0.22 m under the ground of the LiDAR at 355 places of the old town (10 to 90 %: 0.19 to 0.27), so a street stands at camera less 1.90 m.
 `street_levels.py` sets every corner of the cells that a street touches. Compare with the laser before and after; doors that end up sunk or hanging go into `local/reviews/`.
 
+## What the ground is
+`scripts/city/ground_kinds.py` writes `public/city/ground_kinds.png`: carriageway, shared, pavement, promenade, green, crossing, house or other, a number for every 25 cm. The surveys give it wherever there is one (`SURVEYED`);
+elsewhere it is worked out from the open map and is a guess. Crossings are read from the white paint of the surveys, bars and dots. In the game `ground.kinds` (`src/city/ground_kinds.js`) tells the kind of any place.
+Run it after every new or corrected survey, then `scripts/street/walks.py`, which draws the ways of the walkers along the middle of the ground for walkers, over the road only at crossings and never over green.
+`walks_lane_check.mjs`, `zebras_check.mjs` and `shifts_lane_check.mjs` hold it to that.
+
 ## The data
 `areas`: `k` surface, `h` height over the road, `o` and `a` origin and turn of the pattern, `p` rings. They never overlap (but for 3 mm at the seams).
 `kerbs`: `k` granite, lime or coping, `h`, `w`, `p` line with the pavement on its right hand. `dips`: dropped kerbs. `slopes`: fall of the beds.

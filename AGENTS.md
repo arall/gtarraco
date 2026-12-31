@@ -56,6 +56,7 @@ Use a distinct session per agent. If the tool cannot detect your session, prefix
 | `src/fronts/` | houses described one by one: `core.js` (frame, primitives, walls), `openings.js`, `ground.js`, `trims.js`, `materials.js`, `street.js` (near and far versions), `fade.js` (one gives way to the other dot by dot) |
 | `src/city/relief.js` | fronts made by rule for the rest of the centre |
 | `src/city/facades.js` | the oldest system, photographs on walls; also loads the data of `local/` |
+| `src/city/ground_kinds.js`, `scripts/city/ground_kinds.py`, `public/city/ground_kinds.png` | what the ground is at any place: carriageway, pavement, green, crossing...; the ways of the walkers come from it: `docs/ground.md` |
 | `src/city/paving.js` | real paving of the surveyed stretches; `src/city/ground.js` is the terrain elsewhere |
 | `src/street/traffic.js`, `src/street/roam.js`, `scripts/checks/traffic_check.mjs` | cars on the lanes: overtaking, right of way, sirens, fear; cars that leave the lanes, over the pavement or in a chase; a check of all of it without the game |
 | `src/street/`, `public/cars/`, `public/people/` | the player on foot, cars, people, and how often each is seen: `docs/street_life.md` |

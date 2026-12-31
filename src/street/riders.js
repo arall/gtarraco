@@ -15,12 +15,16 @@ function platform(crowd,c,door,nearby) {
   for (const e of nearby) {
     const a=crowd.nodes[e.a], b=crowd.nodes[e.b];
     const dx=b[0]-a[0], dz=b[1]-a[1], den=dx*sin+dz*cos;
-    if (Math.abs(den)<.8*e.l) continue;
+    if (Math.abs(den)<.6*e.l) continue;
     const t=((x-a[0])*sin+(z-a[1])*cos)/den;
     if (t<0 || t>1 || e.zones.some(q=>q.t0-1<t*e.l && q.t1+1>t*e.l)) continue;
     const px=a[0]+dx*t,pz=a[1]+dz*t,edge=(px-x)*cos-(pz-z)*sin;
-    if (edge<2.3 || edge>6 || (best && best.edge<=edge)) continue;
-    const p={x:px,z:pz,edge,e,t};
+    if (edge<2.3 || edge>15 || (best && best.way<=edge)) continue;
+    // On a broad pavement the way runs far from the kerb: one waits this side of it, on the first ground for walkers, and `way` tells how far off the path is.
+    const {kinds}=crowd.ground; let wait=2.3;
+    if (kinds) while (wait<edge && !(kinds.walks(x+cos*wait,z-sin*wait) && kinds.walks(x+cos*(wait-.4),z-sin*(wait-.4)))) wait+=.2;
+    wait=Math.min(edge,Math.max(wait,Math.min(edge,3))); const far=edge-wait;
+    const p={x:px-cos*far,z:pz+sin*far,edge:wait,way:edge,e,t};
     if (accessible(crowd,c,p,door)) best=p;
   }
   return best;
@@ -30,15 +34,16 @@ function accessible({blocks,ground},c,p,door) {
   const cos=Math.cos(c.yaw), sin=Math.sin(c.yaw);
   const x=c.x+sin*door, z=c.z+cos*door;
   if (Math.hypot(x+cos*p.edge-p.x,z-sin*p.edge-p.z)>.6) return false;
-  for (let d=1.45;d<=p.edge+.25;d+=.25) {
+  for (let d=1.45;d<=p.way+.25;d+=.25) {
     const q={x:x+cos*d,z:z-sin*d}, y=ground.top(q.x,q.z);
     if (Math.abs(y-c.y+door*Math.sin(c.pitch))>.45 || ground.bed?.(q.x,q.z) || blocks.push(q,.29,y)) return false;
   }
   return true;
 }
 
+const REACH=17;
 export function stopsFor(crowd,traffic,bus) {
-  // Only index cells containing a stop. Both doors fit within eight metres.
+  // Only index cells containing a stop. Both doors and the broadest pavement fit within REACH metres.
   const cells=new Map(), key=(x,z)=>Math.floor(x/24)*4096+Math.floor(z/24);
   const calls=bus.bus.calls.map(({lane,s})=>{
     if (lane.i!==0 || lane.k==='round') return null;
@@ -50,8 +55,8 @@ export function stopsFor(crowd,traffic,bus) {
   for (const e of crowd.edges) {
     if (e.high || e.original || e.l<1) continue;
     const a=crowd.nodes[e.a], b=crowd.nodes[e.b];
-    for(let i=Math.floor((Math.min(a[0],b[0])-8)/24);i<=Math.floor((Math.max(a[0],b[0])+8)/24);i++)
-      for(let j=Math.floor((Math.min(a[1],b[1])-8)/24);j<=Math.floor((Math.max(a[1],b[1])+8)/24);j++)
+    for(let i=Math.floor((Math.min(a[0],b[0])-REACH)/24);i<=Math.floor((Math.max(a[0],b[0])+REACH)/24);i++)
+      for(let j=Math.floor((Math.min(a[1],b[1])-REACH)/24);j<=Math.floor((Math.max(a[1],b[1])+REACH)/24);j++)
         cells.get(i*4096+j)?.push(e);
   }
   return calls.map((c,index)=>{
@@ -71,7 +76,8 @@ function walk(crowd,p,places) {
     const [x,z]=crowd.nodes[n];
     const end=n===e.a?0:e.l;
     if (e.zones.some(q=>q.t1>=Math.min(end,t*e.l) && q.t0<=Math.max(end,t*e.l))) continue;
-    const points=[p,{x,z}];
+    const [u,v]=crowd.nodes[e.a], [i,j]=crowd.nodes[e.b], on={x:u+(i-u)*t,z:v+(j-v)*t};   // from the kerb to the way
+    const points=p.way>p.edge ? [p,on,{x,z}] : [p,{x,z}], first=points.length;
     let goal=n;
     const route=walkFrom(crowd,n,(j,d)=>{
       if (places ? !places.has(j) : d+Math.abs(end-t*e.l)<14) return false;
@@ -81,7 +87,7 @@ function walk(crowd,p,places) {
       let at=n;
       for (const leg of route) {
         // Only use contiguous pavement for the passenger walks.
-        if (leg.cross) { points.length=2; goal=n; break; }
+        if (leg.cross) { points.length=first; goal=n; break; }
         at=leg.a+leg.b-at;
         const [x,z]=crowd.nodes[at]; points.push({x,z});
       }

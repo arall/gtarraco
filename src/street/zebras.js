@@ -56,6 +56,7 @@ function via(crowd,e,mark,intersect,margin) {
 export function zebras(crowd,marks,intersect) {
   for (const e of crowd.edges) {
     if (!e.cross || e.original) continue;
+    if (e.may) { e.marked=true; continue; }   // scripts/street/walks.py found a crossing there, or a shared street
     const c=e.cross[0], p=c.lane.line.at(c.s,{});
     const nearby=marks.filter(([x,z])=>Math.abs(x-p.x)<RANGE && Math.abs(z-p.z)<RANGE);
     if (e.cross.every(k=>nearby.some(m=>onPaint(k,m)))) { e.marked=true; continue; }

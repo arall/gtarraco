@@ -19,7 +19,7 @@ export class Crowd {
     Object.assign(this, { ground, blocks, wardrobe, nodes, group: new THREE.Group(), all: [], near: [], at: { x: 1e9, z: 0 }, want: 0, seed: 43148, on: true, seats: [], sitting: [], traffic: null, falls: null, marked: new Set(), apart: new Set() });
     this.ways = nodes.map(() => []);
     /** `high`: on a bridge or below the ground, where the nodes say how high; nothing there is asked of the ground. */
-    this.edges = edges.map(([a, b, busy, half]) => { const e = { a, b, busy, half, high: nodes[a].length > 2 && nodes[b].length > 2, l: Math.hypot(nodes[a][0] - nodes[b][0], nodes[a][1] - nodes[b][1]) || 0.01 }; this.ways[a].push(e); this.ways[b].push(e); return e; });
+    this.edges = edges.map(([a, b, busy, half, may = 0]) => { const e = { a, b, busy, half, may: !!may, high: nodes[a].length > 2 && nodes[b].length > 2, l: Math.hypot(nodes[a][0] - nodes[b][0], nodes[a][1] - nodes[b][1]) || 0.01 }; this.ways[a].push(e); this.ways[b].push(e); return e; });
     this.dice = () => { this.seed = (this.seed + 0x6d2b79f5) | 0; let t = Math.imul(this.seed ^ (this.seed >>> 15), 1 | this.seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
   }
 
@@ -260,12 +260,14 @@ export class Crowd {
       p.x += pushed[0]; p.z += pushed[1];
       if (!o.e.high) {
         this.blocks.push(p, 0.24, this.ground.at(p.x, p.z));
-        if (this.ground.bed?.(p.x,p.z)) {
+        // Who is pushed aside comes back before he steps on the road or on green, unless he runs for his life.
+        const {kinds}=this.ground, off=kinds && !runs && !o.e.may && !kinds.walks(p.x,p.z) && kinds.walks(o.x,o.z);
+        if (off || this.ground.bed?.(p.x,p.z)) {
           p.x=o.x; p.z=o.z; o.side=0;
           const centre={x:ax+dx*along,z:az+dz*along};
           const f=Math.min(1,dt*4);
           centre.x=o.x+f*(centre.x-o.x); centre.z=o.z+f*(centre.z-o.z);
-          if (!this.ground.bed(centre.x,centre.z) && !this.blocks.push(centre,.24,this.ground.at(centre.x,centre.z))) Object.assign(p,centre);
+          if (!this.ground.bed?.(centre.x,centre.z) && !this.blocks.push(centre,.24,this.ground.at(centre.x,centre.z))) Object.assign(p,centre);
         }
       }
       const step = Math.hypot(p.x - o.x, p.z - o.z); o.x = p.x; o.z = p.z;

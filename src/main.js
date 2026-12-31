@@ -55,6 +55,7 @@ import { Crowd, loadWalks } from './street/crowd.js';
 import { Traffic, loadRoads } from './street/traffic.js';
 import { Trains, loadTimes } from './street/trains.js';
 import { Timetable } from './street/timetable.js';
+import { loadGroundKinds } from './city/ground_kinds.js';
 import { STATION, makeStation, stationWalks } from './landmarks/station.js';
 import { BRIDGE } from './landmarks/seafront.js';
 import { contacts } from './street/contact.js';
@@ -133,7 +134,7 @@ const facades = loadFacades();
 const SOIL = ['asphalt', 'plaster', 'earth'];
 const [city, heights, houseHeights, farHeights, mask, orto, farPhoto, street, steps, soil, soilBumps, things, noTrees, yards,
   photos, arena, circusGround, balcoPlan, palmeresPlan, ferrersPlan, primPlan, surveys, [walls, wallsPlan],
-  cathedralData, monumentData, wardrobe, walks, roads, lights, railwayPlan, times] = await Promise.all([
+  cathedralData, monumentData, wardrobe, walks, roads, lights, railwayPlan, times, groundKinds] = await Promise.all([
   facades.then(p => p?.city ?? file('city.json', 'json')), file('ground.bin', 'arrayBuffer'), file('ground_houses.bin', 'arrayBuffer'), file('far.bin', 'arrayBuffer'),
   groundPicture('ground.webp', { small: [2500, 1900] }), groundPicture('orto.jpg', { srgb: true, small: [2048] }), groundPicture('far.jpg', { srgb: true }),
   file('street.json', 'json'), file('step.webp', 'blob').then((b) => createImageBitmap(b, { colorSpaceConversion: 'none' })), stack(SOIL, 'c'), stack(SOIL, 'n'), file('furniture.json', 'json'), file('no_trees.json', 'json'), groundPicture('yards_ground.webp'),
@@ -141,7 +142,7 @@ const [city, heights, houseHeights, farHeights, mask, orto, farPhoto, street, st
   Promise.all(pavingNames.map(n => file(`ground/${n}.json`, 'json'))),
   location.search.includes('nowalls') ? [] : import('./landmarks/walls.js').then(async m => [m, await m.loadWalls()]).catch(e => (console.error('no Roman walls', e), [])),
   // Start the large static downloads before geometry construction occupies the main thread.
-  fetchModel(base + 'cathedral.bin'), fetchModel(base + 'monuments.bin'), mapOnly ? null : loadPeople(false), mapOnly ? null : loadWalks(), mapOnly ? null : loadRoads(), loadSignals(), loadRailway(), loadTimes(),
+  fetchModel(base + 'cathedral.bin'), fetchModel(base + 'monuments.bin'), mapOnly ? null : loadPeople(false), mapOnly ? null : loadWalks(), mapOnly ? null : loadRoads(), loadSignals(), loadRailway(), loadTimes(), mapOnly ? null : loadGroundKinds(),
 ]).catch((e) => { failed('failed'); throw e; });
 fetchScans();
 // ?at= builds only what is near one spot: src/engine/zone.js
@@ -155,7 +156,7 @@ const roofPhoto = orto.isCompressedTexture ? orto : turned(orto), packed = [mask
 await loading('ground');
 const ground = new Ground(city.grid, heights);
 ground.houses(houseHeights);
-ground.raise(steps);
+ground.raise(steps); ground.kinds = groundKinds;
 prepare(arena, city, ground);
 // The survey took scaffolding, awnings and balcony plants for trees: scripts/city/false_trees.py lists them.
 const gone = new Set(noTrees.map(String));

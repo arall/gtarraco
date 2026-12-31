@@ -55,10 +55,11 @@ assert.equal(contacts,0);
 
 // Force two arrival orders at the same unsignalled crossing. Keep the full
 // networks and both update loops, but disable unrelated arrivals here.
+const single=(q,k)=>k.e.may && k.zone.list.length===1 && !q.stop && k.s>25 && k.s<q.line.l-6 && k.e.l<14 && q.k==='residential';
 function encounter(distance,reverse=false) {
   const {traffic,crowd}=city(), camera=new PerspectiveCamera();
-  const lane=traffic.lanes.find(q=>q.cross.some(k=>k.e.a===2148 && k.e.b===2149));
-  const {s,e,zone}=lane.cross.find(k=>k.e.a===2148 && k.e.b===2149);
+  const lane=traffic.lanes.find(q=>q.cross.some(k=>single(q,k)));
+  const {s,e,zone}=lane.cross.find(k=>single(lane,k));
   const {lead:c}=scene('park');
   Object.assign(c,{lane,s:s-distance,v:lane.v,next:lane.turns[0]});
   traffic.all=[c]; traffic.pose(c,1);

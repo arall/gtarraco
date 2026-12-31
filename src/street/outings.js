@@ -6,7 +6,7 @@ import { RATE } from './timetable.js';
 // Visits use the path in reverse, once the host has walked back from work.
 const minute=60/RATE;
 
-// Some mapped walks run along the carriageway without being a crossing.
+// Ways lie on ground for walkers, but in streets of one level that can be close to a lane.
 // Metres from the middle of a lane that a path must keep, crossings aside.
 const CLEAR=2, CELL=4;
 const cell=(x,z)=>Math.floor(x/CELL)*65536+Math.floor(z/CELL);

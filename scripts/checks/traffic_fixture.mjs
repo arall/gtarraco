@@ -5,6 +5,7 @@ import { readFileSync } from 'node:fs';
 import { Traffic } from '../../src/street/traffic.js';
 import { Ground } from '../../src/city/ground.js';
 import { Blocks } from '../../src/engine/blocks.js';
+import { readPalette } from '../../src/city/ground_kinds.js';
 import { scene } from '../../playground/passing.js';
 import { registerHooks } from 'node:module';
 import { Cars } from '../../src/street/cars.js';
@@ -35,6 +36,7 @@ import sys
 sys.stdout.buffer.write(Image.open('public/city/step.webp').convert('RGB').getchannel(0).tobytes())`],{maxBuffer:w*h+1024});
 assert.equal(d.length,w*h);
 ground.steps={w,h,d};
+ground.kinds = await readPalette(new Uint8Array(readFileSync('public/city/ground_kinds.png')).buffer);
 const blocks = new Blocks();
 // Approximate each parked car by the same 4.4 by 1.8 m test body.
 for (const [x,z,yaw] of read('cars/parking')) {

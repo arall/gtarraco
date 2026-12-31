@@ -65,6 +65,8 @@ for (const hz of [60, 120]) {
   ready.add(t.asked[0].q); t.answers(1, tell); assert.equal(told.length, 2);   // of a picture of another size
   ready.add(t.asked[0].q); broken = true; t.answers(0, tell); assert.equal(told.length, 2); assert.equal(gone, made);
   open = { panel: true }; assert(t.taken); open = null; assert(!t.taken);
+  frames(25, 0); assert(t.asked.length); const old = gone, were = t.asked.map(({ q }) => q); t.renew();   // a lost card: its questions are forgotten, not asked about nor deleted
+  assert.equal(t.asked.length, 0); broken = false; frames(25, 0); assert(t.asked.length && !were.includes(t.asked[0].q)); ready.add(t.asked[0].q); t.answers(0, tell); assert.equal(told.length, 3); assert.equal(gone, old + 1);
   const b = new FrameBudget(true); b.held = true; for (let i = 0; i < 900; i++) { b.heard(40, 1); b.sample(40); } assert.equal(b.changes, 0);
 }
 console.log('frame budget ok');

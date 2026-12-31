@@ -93,7 +93,10 @@ export class FrameBudget {
 
 /** Asks the card now and then how long a picture took, and never waits for the answer. */
 export class CardTimer {
-  constructor(gl) { this.gl = gl; this.ext = gl.getExtension('EXT_disjoint_timer_query_webgl2'); this.asked = []; this.turn = 0; this.query = null; }
+  constructor(gl) { this.gl = gl; this.turn = 0; this.renew(); }
+
+  /** Also after a lost context: what belonged to the old one is never answered. */
+  renew() { this.ext = this.gl.getExtension('EXT_disjoint_timer_query_webgl2'); this.asked = []; this.query = null; }
 
   /** Only one such question may be open at a time, and the panel of debug.js asks its own. */
   get taken() { return !!this.gl.getQuery(this.ext.TIME_ELAPSED_EXT, this.gl.CURRENT_QUERY); }

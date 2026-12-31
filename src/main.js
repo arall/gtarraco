@@ -11,7 +11,7 @@ import { residenceRear } from './yards/residence_rear.js';
 import { loadFacades } from './city/facades.js';
 import { Relief } from './city/relief.js';
 import { calmScans, fetchScans, houseMaterial, scansReady, stack } from './city/surfaces.js';
-import { renewSheets } from './city/sheets.js';
+import { renewSheets, sheetsReady } from './city/sheets.js';
 import { makeFurniture } from './city/furniture.js';
 import { Finisher } from './engine/finish.js';
 import { makeTrees } from './city/trees.js';
@@ -419,7 +419,7 @@ async function debugging(act) {
 performance.mark('ride:fronts');
 await relief?.fronts.ready();
 stopPreparing?.();
-await Promise.all(packed.map((t) => t.userData.ready));
+await Promise.all([sheetsReady(), ...packed.map((t) => t.userData.ready)]);
 performance.mark('ride:draw');
 frame(0);
 // The first picture uses only a few paving materials. Prepare the rest while the mirrors and scans are still loading.

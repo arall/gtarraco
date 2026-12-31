@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { random } from './buildings.js';
 import { phone } from '../engine/lean.js';
+import { packed, packsPictures } from '../engine/pictures.js';
 
 const WIDE = 4096, TALL = 4096, GAP = 6, SCALE = phone ? 0.5 : 1;
 const SANS = 'Avenir, Helvetica, sans-serif', FAT = '"Arial Black", "Avenir Next", Impact, sans-serif', THIN = '"Avenir Next Condensed", "Arial Narrow", sans-serif', HAND = 'hand';
@@ -405,13 +406,24 @@ const SHEETS = {
   sign_nopark_wheel: [0.62, 0.62, 170, (b) => { ban(b); b.box(0.39, 0.38, 0.61, 0.62, SNOW); b.dot(0.48, 0.43, 0.02, 0.02, INK); b.line([[0.48, 0.46], [0.48, 0.52], [0.55, 0.52], [0.57, 0.58]], INK, 0.022); b.line([[0.45, 0.5], [0.44, 0.59], [0.53, 0.58]], INK, 0.016); b.text('RESERVAT', 0.5, 0.26, 0.1, SNOW, { weight: 700, wide: 0.5 }); b.text('↔', 0.5, 0.91, 0.14, SNOW, { weight: 800 }); }],
 };
 
-let again = null;
+let again = null, ready = null;
+/** The first picture waits for it. */
+export const sheetsReady = () => ready;
 /** The card was lost and is back: the picture, which is not kept, is painted anew. */
 export const renewSheets = () => again?.();
+
+/** The drawing packed for the card, a quarter of the memory. `sheetsReady` tells when it is there. */
+function packedMap(canvas, paint) {
+  const map = new THREE.CompressedTexture([], canvas.width, canvas.height, THREE.RGBA_BPTC_Format); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 8; map.minFilter = THREE.LinearMipmapLinearFilter; map.magFilter = THREE.LinearFilter;
+  const send = async () => { const image = await createImageBitmap(canvas, { imageOrientation: 'flipY' }); canvas.width = canvas.height = 1; map.mipmaps = await packed(image, true); map.needsUpdate = true; map.onUpdate = () => { map.onUpdate = null; map.mipmaps = []; }; };
+  ready = send(); again = () => { map.dispose(); paint(); send().catch((e) => console.error('sheets', e.message)); };
+  return map;
+}
 
 /** All of them painted into one picture. `at(name, u0, u1)` gives the part of it that a sheet takes: [left, foot, right, top]. */
 export function paintSheets() {
   const canvas = document.createElement('canvas'), spots = {}, k = canvas.getContext('2d'), list = Object.entries(SHEETS).map(([name, [w, h, fine, draw]]) => ({ name, draw, w: Math.round(w * fine), h: Math.round(h * fine) })).sort((a, b) => b.h - a.h || (a.name < b.name ? -1 : 1));
+  const at = (name, u0 = 0, u1 = 1) => { const [a, b, c, d] = spots[name] || [0, 0, 0, 0]; return [a + (c - a) * u0, b, a + (c - a) * u1, d]; };
   const paint = () => {
     canvas.width = WIDE * SCALE; canvas.height = TALL * SCALE; k.scale(SCALE, SCALE);
     let x = GAP, y = GAP, row = 0;
@@ -427,9 +439,10 @@ export function paintSheets() {
     });
   };
   paint();
+  if (packsPictures()) return { map: packedMap(canvas, paint), at };
   const map = new THREE.CanvasTexture(canvas);
   map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 8;
   const send = () => { map.needsUpdate = true; map.onUpdate = () => { map.onUpdate = null; canvas.width = canvas.height = 1; }; };   // once it is on the card the drawing is not needed
   send(); again = () => { paint(); send(); };
-  return { map, at: (name, u0 = 0, u1 = 1) => { const [a, b, c, d] = spots[name] || [0, 0, 0, 0]; return [a + (c - a) * u0, b, a + (c - a) * u1, d]; } };
+  return { map, at };
 }

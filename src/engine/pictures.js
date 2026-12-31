@@ -18,6 +18,9 @@ function ask(order) {
   return { told, mipmaps };
 }
 
+/** All sizes of a picture that was made in the game; `image`, an ImageBitmap, is closed. */
+export const packed = (image, srgb) => ask({ image, srgb }).mipmaps.finally(() => image.close());
+
 const GREY = () => [{ data: new Uint8Array([64, 192, 31, 240, 7, 252, 1, 255, 127, 0, 0, 0, 0, 0, 0, 0]), width: 4, height: 4 }];
 
 /**

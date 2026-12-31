@@ -405,25 +405,31 @@ const SHEETS = {
   sign_nopark_wheel: [0.62, 0.62, 170, (b) => { ban(b); b.box(0.39, 0.38, 0.61, 0.62, SNOW); b.dot(0.48, 0.43, 0.02, 0.02, INK); b.line([[0.48, 0.46], [0.48, 0.52], [0.55, 0.52], [0.57, 0.58]], INK, 0.022); b.line([[0.45, 0.5], [0.44, 0.59], [0.53, 0.58]], INK, 0.016); b.text('RESERVAT', 0.5, 0.26, 0.1, SNOW, { weight: 700, wide: 0.5 }); b.text('↔', 0.5, 0.91, 0.14, SNOW, { weight: 800 }); }],
 };
 
+let again = null;
+/** The card was lost and is back: the picture, which is not kept, is painted anew. */
+export const renewSheets = () => again?.();
+
 /** All of them painted into one picture. `at(name, u0, u1)` gives the part of it that a sheet takes: [left, foot, right, top]. */
 export function paintSheets() {
-  const canvas = document.createElement('canvas'), spots = {};
-  canvas.width = WIDE * SCALE; canvas.height = TALL * SCALE;
-  const k = canvas.getContext('2d'), list = Object.entries(SHEETS).map(([name, [w, h, fine, draw]]) => ({ name, draw, w: Math.round(w * fine), h: Math.round(h * fine) })).sort((a, b) => b.h - a.h || (a.name < b.name ? -1 : 1));
-  k.scale(SCALE, SCALE);
-  let x = GAP, y = GAP, row = 0;
-  list.forEach(({ name, draw, w, h }) => {
-    if (x + w + GAP > WIDE) { x = GAP; y += row + GAP * 2; row = 0; }
-    if (y + h + GAP > TALL) { console.error('no room for the sheet', name); return; }
-    row = Math.max(row, h);
-    k.save(); k.translate(x, y); k.beginPath(); k.rect(0, 0, w, h); k.clip();
-    draw(new Brush(k, w, h, [...name].reduce((s, c) => (s * 31 + c.charCodeAt(0)) % 99991, 7)));
-    k.restore();
-    spots[name] = [(x + 1) / WIDE, 1 - (y + h - 1) / TALL, (x + w - 1) / WIDE, 1 - (y + 1) / TALL];
-    x += w + GAP * 2;
-  });
+  const canvas = document.createElement('canvas'), spots = {}, k = canvas.getContext('2d'), list = Object.entries(SHEETS).map(([name, [w, h, fine, draw]]) => ({ name, draw, w: Math.round(w * fine), h: Math.round(h * fine) })).sort((a, b) => b.h - a.h || (a.name < b.name ? -1 : 1));
+  const paint = () => {
+    canvas.width = WIDE * SCALE; canvas.height = TALL * SCALE; k.scale(SCALE, SCALE);
+    let x = GAP, y = GAP, row = 0;
+    list.forEach(({ name, draw, w, h }) => {
+      if (x + w + GAP > WIDE) { x = GAP; y += row + GAP * 2; row = 0; }
+      if (y + h + GAP > TALL) { console.error('no room for the sheet', name); return; }
+      row = Math.max(row, h);
+      k.save(); k.translate(x, y); k.beginPath(); k.rect(0, 0, w, h); k.clip();
+      draw(new Brush(k, w, h, [...name].reduce((s, c) => (s * 31 + c.charCodeAt(0)) % 99991, 7)));
+      k.restore();
+      spots[name] = [(x + 1) / WIDE, 1 - (y + h - 1) / TALL, (x + w - 1) / WIDE, 1 - (y + 1) / TALL];
+      x += w + GAP * 2;
+    });
+  };
+  paint();
   const map = new THREE.CanvasTexture(canvas);
   map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 8;
-  map.onUpdate = () => { map.onUpdate = null; canvas.width = canvas.height = 1; };   // once it is on the card the drawing is not needed
+  const send = () => { map.needsUpdate = true; map.onUpdate = () => { map.onUpdate = null; canvas.width = canvas.height = 1; }; };   // once it is on the card the drawing is not needed
+  send(); again = () => { paint(); send(); };
   return { map, at: (name, u0 = 0, u1 = 1) => { const [a, b, c, d] = spots[name] || [0, 0, 0, 0]; return [a + (c - a) * u0, b, a + (c - a) * u1, d]; } };
 }

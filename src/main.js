@@ -11,6 +11,7 @@ import { residenceRear } from './yards/residence_rear.js';
 import { loadFacades } from './city/facades.js';
 import { Relief } from './city/relief.js';
 import { calmScans, fetchScans, houseMaterial, scansReady, stack } from './city/surfaces.js';
+import { renewSheets } from './city/sheets.js';
 import { makeFurniture } from './city/furniture.js';
 import { Finisher } from './engine/finish.js';
 import { makeTrees } from './city/trees.js';
@@ -313,7 +314,7 @@ for (const o of scene.children) if (o !== actors && o !== cars?.group) shed(o, o
 if (relief) relief.mirrors = (x, z) => sight.mirror(x, z);
 paving.userData.changed = (come, gone) => { if (gone) sight.drop(gone); if (come) sight.add(come); };
 const shade = new Shade(renderer, scene, light, sun, actors);
-$('#view').addEventListener('webglcontextrestored', () => shade.renew());
+$('#view').addEventListener('webglcontextrestored', () => { shade.renew(); renewSheets(); });
 trains?.shadows();
 if (cars) cars.changed = () => shade.soon();
 if (relief) relief.changed = relief.fronts.changed = (come, gone, distant) => { if (gone) sight.drop(gone); if (come) { sight.add(come); shed(come, false); if (!distant) shade.soon(); } };

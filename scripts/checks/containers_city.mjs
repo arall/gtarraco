@@ -2,7 +2,7 @@
 // At most 3 cm in the air and 5 cm sunk. KNOWN are the places where the ground itself is wrong. Also: nobody gets through a row.
 import puppeteer from 'puppeteer-core';
 
-const AIR = 0.03, SUNK = 0.05, KNOWN = {};
+const AIR = 0.03, SUNK = 0.05, KNOWN = { '651,205': 'the terrain has a bank of 1 in 3 there', '845,-453': 'the terrain falls 1 in 2 across the pavement there' };
 const browser = await puppeteer.launch({ protocolTimeout: 600000, executablePath: process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: true, args: process.platform === 'darwin' ? ['--use-angle=metal'] : [] });
 let bad = 0;
 try {

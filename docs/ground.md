@@ -69,6 +69,9 @@ Not all of a kind are alike: `python3 scripts/city/furniture_views.py <kind>` ma
 Look at them, then add a line to `SEEN` (round a point), `LINES` (along a street) or `MORE` (what the map lacks); `''` where nothing stands any more.
 Where no panorama shows a thing it gets the commonest model of its kind: that is a guess, above all for the lamps, most of which `scripts/city/furniture.py` adds by rule.
 
+Containers stand one by one (`src/city/containers.js`): each leans with the ground under it, and a row moves up to 2 m back or 0.6 m forward when a kerb runs under it.
+`scripts/checks/containers_city.mjs` measures every one against the ground and names the places where the terrain itself is too steep.
+
 ## The Rambla east of s 215: outlines read with the furniture
 On the same axis; 0.2 m sure to s 393 (panoramas), about 0.5 m beyond (orthophoto, much of it in shade). As data: `BEDS`, `GRATES`, `HOLES`, `KERBS` in `scripts/ground/rambla_east.py`.
 

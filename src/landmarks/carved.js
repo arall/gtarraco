@@ -7,7 +7,8 @@ const EARLY = 45;   // metres before a figure is shown in full at which its pict
  * version stands in: `waits`. Its material has a stand-in picture from the start, so that no other shader is needed when the true one comes.
  */
 export function carved(mesh, name, reach) {
-  const m = mesh.material, blank = new THREE.DataTexture(new Uint8Array([128, 128, 255, 255]), 1, 1); blank.needsUpdate = true;
+  const m = mesh.material; if (m.normalMap) throw new Error(`${name}: its material has the relief of another figure`);
+  const blank = new THREE.DataTexture(new Uint8Array([128, 128, 255, 255]), 1, 1); blank.needsUpdate = true;
   Object.assign(m, { normalMap: blank, normalMapType: THREE.ObjectSpaceNormalMap }); let asked = false;
   mesh.userData.waits = (distance) => {
     if (m.normalMap !== blank) return false;

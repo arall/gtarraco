@@ -92,10 +92,10 @@ function letters() {
   return t;
 }
 
-/** Pale limestone dressed with the point: `hits` are the marks of bullets, as [x, y, z, radius] in its own frame. */
+/** Pale limestone dressed with the point: `hits` are the marks of bullets, as [x, y, z, radius] in its own frame. `own`: the figure whose picture of relief it takes, for then it is shared with nothing else. */
 const stones = new Map();
-function limestone(hits = [], tone = [0.50, 0.445, 0.35], carved = false) {
-  const key = JSON.stringify([hits, tone, carved]); if (stones.has(key)) return stones.get(key);   // one for all that is of the same stone
+function limestone(hits = [], tone = [0.50, 0.445, 0.35], carved = false, own = '') {
+  const key = JSON.stringify([hits, tone, carved, own]); if (stones.has(key)) return stones.get(key);   // one for all that is of the same stone
   const m = new THREE.MeshStandardMaterial({ color: new THREE.Color().setRGB(...tone), roughness: 0.92 });
   m.onBeforeCompile = (s) => {
     s.uniforms.hits = { value: hits.map((h) => new THREE.Vector4(...h)) };
@@ -213,7 +213,7 @@ function centenari(shapes, ground, blocks, pairs, group) {
   // the four groups, each on the rim with its rough block over the lower wall
   for (const [name, turn, mouth] of SEATS) {
     const w = turn * Math.PI / 180, [px, pz] = at(w, r - 0.02), facing = Math.PI / 2 - w, c = Math.cos(facing), s = Math.sin(facing), put = (g, stone = white) => { const m = new THREE.Mesh(g, stone); m.position.set(px, rim, pz); m.rotation.y = facing; return m; };
-    pairs.add(finely(put(shapes[name], limestone([], [0.66, 0.605, 0.50], true)), name, 24), put(shapes[`${name}_far`]), new THREE.Vector3(px, rim, pz), 24);
+    pairs.add(finely(put(shapes[name], limestone([], [0.66, 0.605, 0.50], true, name)), name, 24), put(shapes[`${name}_far`]), new THREE.Vector3(px, rim, pz), 24);
     const foot = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.75, 0.5), limestone([], [0.30, 0.28, 0.24])), [fx, fz] = at(w, out + 0.12); foot.position.set(fx, rim - 0.92, fz); foot.rotation.y = facing; foot.castShadow = foot.receiveShadow = true; group.add(foot);
     const from = [px + mouth[0] * c + mouth[2] * s, rim + mouth[1], pz - mouth[0] * s + mouth[2] * c], far = 2.1, up = 1.3, t = (up + Math.sqrt(up * up + 2 * G9 * mouth[1])) / G9;
     jets.push({ from, speed: [-Math.cos(w) * far / t, up, -Math.sin(w) * far / t], spread: 0.16, n: 420, size: 0.026, down: rim });

@@ -1,3 +1,5 @@
+import { INK, stroke } from './route.js';
+
 /**
  * The small map: the town laid down before the player and seen aslant, more of it ahead than behind. A patch of the town about the player is painted once
  * and from then on only moved by the browser, every frame; it is painted anew when he nears its edge. The line of the way has a sheet of its own, for it
@@ -25,7 +27,7 @@ export function makeRadar(sheet, { x0, z0 }, me, look, play) {
     if (!middle) return;
     const c = about(line), { hunt } = play;
     if (hunt && !hunt.seen) { c.beginPath(); c.arc(hunt.x, hunt.z, hunt.r, 0, 7); c.fillStyle = '#e8243c55'; c.fill(); c.lineWidth = 3; c.strokeStyle = '#ff7d8c'; c.stroke(); }
-    if (route) { c.beginPath(); for (const p of route.points) c.lineTo(...p); c.lineWidth = 9 / scale; c.strokeStyle = '#14181dc0'; c.stroke(); c.lineWidth = 6 / scale; c.strokeStyle = '#ff4f8b'; c.stroke(); }
+    if (route) stroke(c, route, route.kind, scale, 6);
     pane.classList.toggle('chase', !!hunt?.seen);
   }
 
@@ -33,7 +35,8 @@ export function makeRadar(sheet, { x0, z0 }, me, look, play) {
     /** A few times a second: the way, and where the police look. */
     trace(found) {
       route = found; lines();
-      const says = route ? route.length < 1000 ? `${Math.round(route.length / 5) * 5} m` : `${(route.length / 1000).toFixed(1)} km` : ''; if (says !== told) way.textContent = told = says;
+      const says = route ? route.length < 1000 ? `${Math.round(route.length / 5) * 5} m` : `${(route.length / 1000).toFixed(1)} km` : '', key = `${says} ${route?.kind} ${route?.name}`; if (key === told) return; told = key; way.textContent = says;
+      if (route?.name) { const to = document.createElement('small'); to.textContent = route.name; to.style.color = INK[route.kind]; way.append(to); }
     },
     /** Every frame. Up is where one looks, as in the picture; the arrow shows where one goes. */
     follow() {

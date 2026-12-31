@@ -3,7 +3,7 @@ import './atlas.css';
 import { options, tools } from '../play/options.js';
 import { sign } from './icons.js';
 import { makeRadar } from './radar.js';
-import { makeRoute } from './route.js';
+import { INK as LINE, makeRoute, stroke } from './route.js';
 
 export const sites = [
   [-754,-308,'Plaça Imperial Tàrraco'], [-848,-216,'Estació d’Autobusos'], [-771,211,'Tàrraco Arena Plaça'],
@@ -89,7 +89,7 @@ export function atlas(city, ground, me, look, keys, teleport, play) {
       b.setAttribute('aria-pressed', !options.hidden.includes(l)); return b;
     }));
   }
-  const trace = () => { route = find(me, play.heading, me.mode === 'car'); };
+  const trace = () => { const to = play.heading; route = find(me, to, me.mode === 'car'); if (route) Object.assign(route, { kind: to.kind, name: to.name, to: [to.x, to.z] }); };
   /** The spot or place that was tapped, and what can be done with it. */
   function choose(spot) {
     chosen = spot; card.hidden = !spot; draw(); if (!spot) return;
@@ -132,7 +132,7 @@ export function atlas(city, ground, me, look, keys, teleport, play) {
     const k = Math.min(1.5,devicePixelRatio,Math.sqrt(MOST/(W*H))), c = fresh(land,W,H,k);
     Object.assign(land.style, { width:`${W}px`, height:`${H}px`, left:`${px-side}px`, top:`${py-up}px`, transformOrigin:`${side}px ${up}px`, transform:`perspective(${deep}px) rotateX(${TILT}rad)` });
     c.fillStyle = INK.land; c.fillRect(0,0,W,H); c.translate(side,up); c.scale(zoom,zoom); c.drawImage(sheet,x0-x,z0-z); c.translate(-x,-z); c.lineCap = c.lineJoin = 'round';
-    if (route && mode !== 'title') { c.beginPath(); for (const p of route.points) c.lineTo(...p); c.lineWidth = 11/zoom; c.strokeStyle = '#14181dc0'; c.stroke(); c.lineWidth = 6/zoom; c.strokeStyle = '#ff4f8b'; c.stroke(); }
+    if (route && mode !== 'title') stroke(c,route,route.kind,zoom,7);
 
     const o = fresh(canvas,w,h,Math.min(2,devicePixelRatio)); o.clearRect(0,0,w,h); o.translate(w/2,h/2);
     const at = (a,b) => { const [u,v,k] = over(a,b); return [u-w/2,v-h/2,k]; }, [mx,my] = at(me.x,me.z), boxes = [[mx,my,16]];
@@ -144,6 +144,7 @@ export function atlas(city, ground, me, look, keys, teleport, play) {
       if (u-r<clear || Math.abs(u)+r>w/2 || v<74-h/2 || v>h/2-16 || boxes.some(([a,b,d])=>Math.abs(u-a)<r+d && Math.abs(v-b)<23)) return;
       boxes.push([u,v,r]); o.lineWidth = 4; o.strokeStyle = '#14181dd0'; o.fillStyle = color; o.strokeText(name,u,v+4); o.fillText(name,u,v+4);
     }
+    if (route?.name && mode !== 'title') { const [u,v] = at(...route.to); label(route.name,u,v-24,LINE[route.kind],18); }
     if (zoom<1.4) for (const [id,a,b] of areas) label(names[id].toUpperCase(),...at(a,b).slice(0,2),'#8f9aab',19);
     for (const [a,b,n] of sites) {
       const [u,v] = at(a,b); if (u<clear) continue;

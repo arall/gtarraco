@@ -420,8 +420,11 @@ async function begin({ renderer, scene, city, ground, blocks, me, keys, clock, s
     get cashier() { return show?.actors.clerk?.card ?? null; },
     inside: false, flying: false, began: false, volume: null, speaker: null, cry: null, cries, state, places, mark, follow,
     get paused() { return menu.on; }, get agents() { return [...police.agents, ...(jack?.people ?? [])]; }, get siren() { return calls ? calls.siren(police.siren) : police.siren; }, get rotor() { return police.air.on ? police.air : null; }, get skill() { return state.skill; }, police, radio, jobs,
-    /** For the map: where the line leads, work first, then what the player marked; where the police look for one. */
-    get heading() { return calls?.pickup ?? calls?.riding?.goal.exit ?? jobs.goal ?? state.mark ?? (target && { x: door(target)[0], z: door(target)[1] }); },
+    /** For the map: where the line leads, { x, z, kind, name }: the taxi, what the player marked, work, the mission; where the police look for one. */
+    get heading() {
+      const to = (p, kind, name) => p && { x: p.x, z: p.z, kind, name }, own = to(calls?.pickup, 'mark', t('callTaxi')) ?? to(calls?.riding?.goal.exit, 'mark', calls?.riding?.fare.mark.name) ?? to(state.mark, 'mark', state.mark?.name) ?? to(jobs.goal, 'work', jobs.goal?.name); if (own) return own;
+      return target && { x: door(target)[0], z: door(target)[1], kind: 'mission', name: target.name ?? say(mission().title) };
+    },
     get hunt() { const { hot } = police; return hot ? { x: hot.x, z: hot.z, r: hot.r, seen: false } : police.stars && police.last ? { ...police.last, seen: police.seen, r: 75 } : null; },
     /** Something was done that is not allowed: src/play/police.js. */
     wrong(kind, much, victim) { if (!busy && !play.inside && !play.flying) police.wrong(kind, much, victim); },

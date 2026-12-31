@@ -143,6 +143,7 @@ node scripts/checks/wanted_check.mjs OUTDIR         # the call of a witness, wha
 node scripts/checks/cards_check.mjs [OUTDIR]        # the cards of the neighbours
 node scripts/checks/forces_check.mjs OUTDIR          # which police comes at how many stars, closed street, helicopter
 node scripts/checks/signs_check.mjs OUTDIR x z radius # traffic signs round a place: a picture each, and which are hidden
+node scripts/checks/gaps_city.mjs                    # walks into every wall of every building: where does one end up under a roof?
 node scripts/checks/radio_check.mjs                  # what the police radio says in every situation of a chase
 node scripts/checks/radio_rare_check.mjs OUTDIR      # the same on wheels, with a closed street and the helicopter; the subtitles
 node scripts/checks/drive_check.mjs                  # how the driven car behaves, without the game: seconds
@@ -168,5 +169,5 @@ Aim for 60 fps, and keep to the budgets of `docs/game_standards.md`.
 - Outside the zones the fronts follow rules, and the old panorama reading there still lacks the 1.1 degree turn (`TURN` in `scripts/panos/views.py`).
 - Roofs come from the aerial LiDAR (`src/city/measured.js`); glass roofs, plants on terraces and very broken roofs come out rough, and houses with `bodies` do not use it.
 - Wanted by several reviews and not built yet: curved fins, slanting walls.
-- Some 30 buildings can be ridden into through gaps; one blank dark wall stands in Carrer d'en Ventallols.
+- One blank dark wall stands in Carrer d'en Ventallols.
 - Riding still has frames of 60-100 ms: paving laid all at once when one comes near it, and the collector of the browser clearing memory. The published game has no facade photographs, so these are not the cause there.

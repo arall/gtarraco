@@ -553,6 +553,7 @@ export function makeBuildings(city, ground, orto, blocks, skip, photos, relief) 
     // Houses of the old kind are tiled; blocks since the forties have terraces.
     const year = b.y || relief?.year(k) || 0;
     if (house) {
+      if (!known) for (const wall of house.stops(ground)) blocks.add(...wall);   // a described house says itself where it is open
       const plan = house.plan, foot = (i) => ground.at((plan[i][0] + plan[(i + 1) % plan.length][0]) / 2, (plan[i][1] + plan[(i + 1) % plan.length][1]) / 2);
       const frontOf = (i, x, z) => {
         const [ax, az] = plan[i], [ex, ez] = plan[(i + 1) % plan.length];

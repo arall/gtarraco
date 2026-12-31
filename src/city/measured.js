@@ -105,6 +105,14 @@ export class House {
     this.least = this.walls.map((sides) => (sides.length ? Math.min(...sides.map((q) => Math.min(q.f.y.get(q.a), q.f.y.get(q.e)))) : -Infinity));
   }
 
+  /** Walls that stop who passes over the low end of a front: its higher parts, and those that stand back behind a yard or a low roof. Each [a, e, top]. */
+  stops(ground) {
+    const { v } = this, list = [], low = (f, n) => f.k === 'o' || f.y.get(n) < ground.top(...v[n]) + 1.8;
+    this.walls.forEach((sides, i) => { for (const q of sides) if (q.f.k !== 'o') { const top = Math.max(this.over(q, q.a), this.over(q, q.e)); if (top > (this.top[i] ?? Infinity) + 0.3) list.push([v[q.a], v[q.e], top]); } });
+    for (const q of this.steps) if (q.f.k !== 'o' && (low(q.other, q.a) || low(q.other, q.e))) { const top = Math.max(q.f.y.get(q.a), q.f.y.get(q.e)); if (top > Math.max(q.other.y.get(q.a), q.other.y.get(q.e)) + 0.3) list.push([v[q.a], v[q.e], top]); }
+    return list;
+  }
+
   /** The described fronts stay as they are: the roof comes to them. */
   meet(k, ground, relief) {
     const { b, plan } = this, crown = relief.crown(k, b, ground), found = [], told = plan.map((_, i) => relief.fronts.has(`${b.id}_${i}`));

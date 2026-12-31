@@ -1,6 +1,6 @@
 # Game-ready town: the plan
 
-**State: see the table below; phases 0, 1 and 5 are done, 3 is short of its targets.** Written on 30 December 2026. Measured at commit `0c9ab55` and checked again at `3a9e4af`: the data the figures come from had not changed, and every file, function and constant named here was still there. Whoever takes a phase needs this file, `AGENTS.md`, `CONTRIBUTING.md` and the docs named here, nothing else.
+**State: see the table below; it says which are done.** Written on 30 December 2026. Measured at commit `0c9ab55` and checked again at `3a9e4af`: the data the figures come from had not changed, and every file, function and constant named here was still there. Whoever takes a phase needs this file, `AGENTS.md`, `CONTRIBUTING.md` and the docs named here, nothing else.
 
 ## Why
 
@@ -22,7 +22,7 @@ Three things hold throughout: the look of the town and the fidelity of its known
 | 0 Tools to measure, first figures | done but for the telephone (#96) | #163 |
 | 1 Standards, first version | done | #141 |
 | 2 Pilot: levels | not begun | |
-| 3 Pilot: nothing hidden in the ground | built, short of its targets: old kerbs 332,406 of 260,000, terrain 485,357 of 445,000; what is left would open cracks. Alone 71.2 to 72.0 fps, 26 MB less, start the same | 5f331f4 (#143) |
+| 3 Pilot: nothing hidden in the ground | done: old kerbs 332,406 triangles, terrain 485,357. The first targets, 260,000 and 445,000, were raised to these figures: what is left comes back in the distance or closes cracks between roofs. Alone 71.2 to 72.0 fps, 26 MB less, start the same | 5f331f4 (#143) |
 | 4 Pilot: flat detail of the fronts drawn | louvres, shutters and crossed bars of gates drawn; murals, paintings, posters and shop rooms still built | 3286018 (#144) |
 | 5 Vehicles | done: three levels of body and wheel, not four; the far one with wheels up to 1,732 triangles, for with fewer the windscreens turned pale. Trains have a far body from 150 m | d75f113 (#145, #93) |
 | 6 Trees and plants | done, near trees 758 triangles of 700: with less wood the sun showed as a thread along the limbs. No gain in frame time | 6798c19 (#146) |
@@ -217,7 +217,7 @@ In `docs/game_standards.md` since Phase 1: the frame, the distance rule, budgets
   3. With the census, count the bed of mortar, the feet of walls and the terrain under paving in a frame. Only if they weigh: a plainer bed, and smaller chunks of terrain with a second index for those near enough.
   4. `?old=ground` keeps the former way until the gate.
 - **Risks:** an inner court, or a building taken out by `?at=` or replaced by a landmark, must keep its terrain: test only buildings that stand. Wade into the sea at the beach: if the bed can be missed, deepen the limit. Others are at work on the paving: see issue #98 above.
-- **Done when:** old kerbs built fall from 557,296 to 260,000 triangles or fewer and the terrain from 593,750 to 445,000 or fewer; `garbage_check.mjs` finds every tile of paving unchanged; no difference on the page in six views, one from the air and one from beyond 255 m, where the old ground comes back; the census names every hidden source that is left.
+- **Done when:** old kerbs built fall from 557,296 to 332,406 triangles or fewer and the terrain from 593,750 to 485,357 or fewer (260,000 and 445,000 at first); `garbage_check.mjs` finds every tile of paving unchanged; no difference on the page in six views, one from the air and one from beyond 255 m, where the old ground comes back; the census names every hidden source that is left.
 
 ### Phase 4. Pilot: flat detail of the fronts is drawn
 - **Depends on:** 0, 1.

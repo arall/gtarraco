@@ -22,7 +22,7 @@ Three things hold throughout: the look of the town and the fidelity of its known
 | 0 Tools to measure, first figures | done but for the telephone (#96) | #163 |
 | 1 Standards, first version | done | #141 |
 | 2 Pilot: levels | not begun | |
-| 3 Pilot: nothing hidden in the ground | not begun | |
+| 3 Pilot: nothing hidden in the ground | built, short of its targets: old kerbs 332,406 of 260,000, terrain 485,357 of 445,000; frame time, start and memory still to be compared | 5f331f4 (#143) |
 | 4 Pilot: flat detail of the fronts drawn | not begun | |
 | 5 Vehicles | not begun | |
 | 6 Trees and plants | not begun | |

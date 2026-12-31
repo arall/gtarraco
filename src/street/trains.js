@@ -16,12 +16,13 @@ export class Trains {
     // what stands in the sidings: a unit out of service and a works train
     this.idle = IDLE.map(([route, stock, k], n) => { const track = this.table.tracks[route]; return { t: { n: 900 + n, line: '', for: '', kind: 'still', stock, ...made(stock) }, track, s: track.l * k, v: 0, until: Infinity }; });
     const skin = paint(), can = paint({ roughness: 0.6 }), inside = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide, emissive: 0x20211f });
-    this.glass = new THREE.MeshPhongMaterial({ color: 0x0d1417, specular: 0x9aa4a8, shininess: 90, transparent: true, opacity: 0.8, side: THREE.DoubleSide, reflectivity: 0.2, combine: THREE.MixOperation });
+    // Far side first, then the near one. As one material of two sides three.js would work out its program anew for each, in every picture.
+    this.glass = [THREE.BackSide, THREE.FrontSide].map((side) => new THREE.MeshPhongMaterial({ color: 0x0d1417, specular: 0x9aa4a8, shininess: 90, transparent: true, opacity: 0.8, side, reflectivity: 0.2, combine: THREE.MixOperation }));
     this.kinds = {}; this.lean = {};
     for (const [kind, most] of Object.entries(MOST)) {
       const s = shape(kind), add = (g, m, dark) => { if (!g) return null; const o = new THREE.InstancedMesh(g, m, most); o.count = 0; o.frustumCulled = false; o.receiveShadow = true; o.userData.dark = dark; this.group.add(o); return o; };
       this.kinds[kind] = { skin: add(s.skin, /^can/.test(kind) ? can : skin, true), far: add(shape(kind, true).skin, /^can/.test(kind) ? can : skin, true), inside: add(s.inside, inside), glass: add(s.glass, this.glass) }; this.lean[kind] = s.lean; if (/^can/.test(kind)) for (const n of ['skin', 'far']) this.kinds[kind][n].setColorAt(0, PAINTS[0]);
-      if (this.kinds[kind].glass) this.kinds[kind].glass.renderOrder = 1;
+      const { glass } = this.kinds[kind]; if (glass) { glass.renderOrder = 1; for (const i of [0, 1]) glass.geometry.addGroup(0, Infinity, i); }
     }
     this.marks = paintMarks(); this.words = new Decals(this.marks.canvas, 420, (o) => new THREE.MeshLambertMaterial({ ...o, color: 0xc4c0b8, opacity: 0.92 })); this.words.mesh.renderOrder = 2;
     this.boards = paintBoards([...new Set([...this.table.trains, ...this.idle.map((e) => e.t)].map(boardOf))]); this.shown = new Decals(this.boards.canvas, 80, (o) => new THREE.MeshBasicMaterial(o)); this.shown.mesh.renderOrder = 2;
@@ -30,7 +31,7 @@ export class Trains {
   }
 
   /** The windows mirror what the panes of the houses do. */
-  mirror(texture) { this.glass.envMap = texture; this.glass.needsUpdate = true; }
+  mirror(texture) { for (const m of this.glass) { m.envMap = texture; m.needsUpdate = true; } }
 
   /** What is written on a vehicle and painted on it by night; always the same for the same one. */
   marked(t, i, kind) {

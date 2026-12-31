@@ -8,8 +8,8 @@ export function compileAhead(renderer, scene, camera, root) {
   if (!canWait(renderer)) return;
   const kinds = new Map();
   root.traverse((m) => {
-    if (!m.isMesh || !m.material || Array.isArray(m.material)) return;
-    const key = `${m.material.uuid},${!!m.isInstancedMesh},${!!m.instanceColor},${m.receiveShadow},${Object.keys(m.geometry.attributes)}`;
+    if (!m.isMesh || !m.material) return;
+    const key = `${[m.material].flat().map((q) => q.uuid)},${!!m.isInstancedMesh},${!!m.instanceColor},${m.receiveShadow},${Object.keys(m.geometry.attributes)}`;
     if (!kinds.has(key)) kinds.set(key, m);
   });
   ask(renderer, scene, camera, [...kinds.values()]);

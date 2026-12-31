@@ -222,7 +222,7 @@ export function lettering(names) {
   });
   const map = new THREE.CanvasTexture(c);
   map.anisotropy = 8;
-  const material = new THREE.MeshLambertMaterial({ map, vertexColors: true, transparent: true, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+  const material = new THREE.MeshLambertMaterial({ map, vertexColors: true, transparent: true, side: THREE.DoubleSide, forceSinglePass: true, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
   return { material, place: (i) => places[i % places.length] };
 }
 

@@ -6,13 +6,16 @@ const V = (x, y, z) => new THREE.Vector3(x, y, z);
 const UP = V(0, 1, 0);
 const WHEEL = 0.34;
 
-function tube(a, b, r, r2 = r) {
+/** Sides of a round thing by its radius in metres: what is thin needs few, and light makes the rest round. */
+const sides = (r) => (r < .0015 ? 3 : r < .0065 ? 5 : r < .0125 ? 6 : r < .025 ? 9 : 16);
+/** `open`: without its ends, for those that lie inside something else. */
+function tube(a, b, r, r2 = r, open = r < .0015) {
   const d = b.clone().sub(a);
-  return new THREE.CylinderGeometry(r2, r, d.length(), r<.004?6:20).applyQuaternion(new THREE.Quaternion().setFromUnitVectors(UP, d.clone().normalize())).translate(...a.clone().addScaledVector(d, 0.5).toArray());
+  return new THREE.CylinderGeometry(r2, r, d.length(), sides(Math.max(r, r2)), 1, open).applyQuaternion(new THREE.Quaternion().setFromUnitVectors(UP, d.clone().normalize())).translate(...a.clone().addScaledVector(d, 0.5).toArray());
 }
 
 function saddle() {
-  const shell=new THREE.SphereGeometry(1,32,20), p=shell.attributes.position;
+  const shell=new THREE.SphereGeometry(1,16,9), p=shell.attributes.position;
   for(let i=0;i<p.count;i++) {
     const x=p.getX(i), y=p.getY(i), z=p.getZ(i);
     const flare=THREE.MathUtils.smoothstep(z,-.35,.58);
@@ -40,8 +43,8 @@ export class Bike {
     const leather = new THREE.MeshStandardMaterial({ color: 0x6b4327, roughness: 0.7 });
 
     const rear = V(0, WHEEL, 0.52), bottom = V(0, 0.3, 0.08), seat = V(0, 0.86, 0.26), head = V(0, 0.84, -0.32), neck = V(0, 0.68, -0.37);
-    this.lean.add(mesh([tube(bottom, seat, 0.017), tube(seat, head, 0.016), tube(bottom, neck, 0.021), tube(neck, V(0, 0.92, -0.3), 0.022),
-      ...[-0.06, 0.06].flatMap((x) => [tube(bottom, rear.clone().setX(x), 0.01), tube(seat, rear.clone().setX(x), 0.009)])], red));
+    this.lean.add(mesh([tube(bottom, seat, .017, .017, true), tube(seat, head, .016, .016, true), tube(bottom, neck, .021, .021, true), tube(neck, V(0, 0.92, -0.3), .022, .022, true),
+      ...[-0.06, 0.06].flatMap((x) => [tube(bottom, rear.clone().setX(x), .01, .01, true), tube(seat, rear.clone().setX(x), .009, .009, true)])], red));
     this.lean.add(mesh([tube(seat, V(0, 0.98, 0.3), 0.013)], steel));
     this.lean.add(mesh(saddle(), leather));
 
@@ -60,16 +63,16 @@ export class Bike {
     this.bar.add(mesh([-0.055, 0.055].map((x) => tube(V(x, 0, 0), fork.clone().setX(x), 0.013, 0.009)), red));
     const grip = (s) => [V(0, 0.36, -0.06), V(0.14 * s, 0.38, -0.07), V(0.25 * s, 0.4, 0), V(0.31 * s, 0.4, 0.09)];
     this.bar.add(mesh([tube(V(0, 0.2, 0), V(0, 0.36, 0), 0.014), tube(V(0, 0.35, 0), V(0, 0.36, -0.06), 0.017),
-      ...[-1, 1].map((s) => new THREE.TubeGeometry(new THREE.CatmullRomCurve3(grip(s)), 32, 0.012, 16))], steel));
+      ...[-1, 1].map((s) => new THREE.TubeGeometry(new THREE.CatmullRomCurve3(grip(s)), 12, 0.012, 8))], steel));
     this.bar.add(mesh([-1, 1].map((s) => tube(V(0.262 * s, 0.4, 0.015), V(0.335 * s, 0.4, 0.14), 0.017)), leather));
     this.bar.add(mesh([-1, 1].map(s=>new THREE.TubeGeometry(new THREE.CatmullRomCurve3([
       V(.228*s,.396,-.036),V(.268*s,.385,-.051),V(.309*s,.38,-.019),V(.352*s,.38,.064),V(.36*s,.386,.073)
-    ]),24,.005,10)), steel));
-    this.bar.add(mesh(new THREE.SphereGeometry(0.028, 14, 8, 0, 6.3, 0, 1.6).translate(-0.1, 0.395, -0.065), steel));
+    ]),10,.005,5)), steel));
+    this.bar.add(mesh(new THREE.SphereGeometry(0.028, 12, 5, 0, 6.3, 0, 1.6).translate(-0.1, 0.395, -0.065), steel));
     const lamp = mesh(new THREE.CylinderGeometry(0.04, 0.028, 0.07, 14).rotateX(-Math.PI / 2).translate(0, 0.27, -0.09), black);
     this.bar.add(lamp);
     const trim = new THREE.MeshStandardMaterial({vertexColors:true, roughness:.42, metalness:.34});
-    const cable = (...p) => new THREE.TubeGeometry(new THREE.CatmullRomCurve3(p),56,.0027,8);
+    const cable = (...p) => new THREE.TubeGeometry(new THREE.CatmullRomCurve3(p),22,.0027,3);
     const dark=0x202327, brass=0xd7a559;
     this.bar.add(painted([
       [dark,tube(V(-.06,0,0),V(.06,0,0),.017)],
@@ -98,7 +101,7 @@ export class Bike {
         [0xa5abb1,tube(V(.24*s,.41,-.031),V(.24*s,.412,-.031),.007)],
         [dark,tube(V(.24*s,.412,-.031),V(.24*s,.413,-.031),.003)],
         [dark,tube(V(.26*s,.4,.012),V(.265*s,.4,.021),.018)],
-        ...[.024,.03,.118,.123,.128].map(z=>[0x452713,tube(V((.253+z*.584)*s,.4,z),V((.254+z*.584)*s,.4,z+.002),.0176)]),
+        ...[.024,.03,.118,.123,.128].map(z=>[0x452713,tube(V((.253+z*.584)*s,.4,z),V((.254+z*.584)*s,.4,z+.002),.0176,.0176,true)]),
         [dark,tube(V(.337*s,.4,.143),V(.338*s,.4,.145),.014)],
         [brass,tube(V(.338*s,.4,.145),V(.339*s,.4,.146),.005)],
         [brass,tube(V(.331*s,.4,.133),V(.337*s,.4,.143),.018)],
@@ -132,8 +135,8 @@ export class Bike {
 
     this.crank = new THREE.Group();
     this.crank.position.copy(bottom);
-    this.crank.add(mesh([new THREE.TorusGeometry(.082,.008,8,56).rotateY(Math.PI/2).translate(.06,0,0),
-       ...Array.from({length:5},(_,i)=>tube(V(.06,0,0),V(.06,.082,0).applyAxisAngle(V(1,0,0),i*2*Math.PI/5),.016,.009)),
+    this.crank.add(mesh([new THREE.TorusGeometry(.082,.008,4,24).rotateY(Math.PI/2).translate(.06,0,0),
+       ...Array.from({length:5},(_,i)=>tube(V(.06,0,0),V(.06,.082,0).applyAxisAngle(V(1,0,0),i*2*Math.PI/5),.016,.009,true)),
       tube(V(0.08, 0, 0), V(0.09, 0.17, 0), 0.01), tube(V(-0.08, 0, 0), V(-0.09, -0.17, 0), 0.01),
        ], black));
     this.pedals = [-1,1].map(s=>{
@@ -146,10 +149,10 @@ export class Bike {
 
   wheel(black, steel) {
     const g = new THREE.Group();
-    g.add(mesh(new THREE.TorusGeometry(WHEEL - 0.019, 0.019, 12, 72).rotateY(Math.PI / 2), black));
+    g.add(mesh(new THREE.TorusGeometry(WHEEL - 0.019, 0.019, 7, 40).rotateY(Math.PI / 2), black));
     g.add(painted([-1,1].flatMap(s=>[
-      [0xab7849,new THREE.TorusGeometry(.316,.0045,6,72).rotateY(Math.PI/2).translate(.015*s,0,0)],
-      [0x303134,new THREE.TorusGeometry(.296,.005,6,72).rotateY(Math.PI/2).translate(.006*s,0,0)],
+      [0xab7849,new THREE.RingGeometry(.3125,.3195,40).rotateY(s*Math.PI/2).translate(.0194*s,0,0)],
+      [0x303134,new THREE.TorusGeometry(.296,.005,3,28).rotateY(Math.PI/2).translate(.006*s,0,0)],
       [0x434547,tube(V(.03*s,0,0),V(.035*s,0,0),.022)],
     ])));
     const spokes = Array.from({ length: 28 }, (_, i) => {
@@ -157,7 +160,7 @@ export class Bike {
       return tube(V(i % 2 ? .032 : -.032, .016*Math.cos(b), .016*Math.sin(b)), V(0, Math.cos(a)*.304, Math.sin(a)*.304), .0011);
     });
     spokes.push(tube(V(0,.285,0),V(0,.303,0),.003));
-    g.add(mesh([new THREE.TorusGeometry(WHEEL - 0.036, 0.009, 6, 48).rotateY(Math.PI / 2), new THREE.CylinderGeometry(0.018, 0.018, 0.09, 10).rotateZ(Math.PI / 2), ...spokes], steel));
+    g.add(mesh([new THREE.TorusGeometry(WHEEL - 0.036, 0.009, 4, 32).rotateY(Math.PI / 2), new THREE.CylinderGeometry(0.018, 0.018, 0.09, 10).rotateZ(Math.PI / 2), ...spokes], steel));
     return g;
   }
 

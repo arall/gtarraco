@@ -474,6 +474,7 @@ export function makeTrees(city, ground, mask) {
   const k = c.getContext('2d', { willReadFrequently: true });
   k.drawImage(mask.userData.small ?? mask.image, 0, 0, 2500, 1900); mask.userData.small?.close();
   const paved = k.getImageData(0, 0, 2500, 1900).data, pits = [];
+  ground.pave(paved, 2500);
 
   const rnd = random(5), matrix = new THREE.Matrix4(), q = new THREE.Quaternion(), color = new THREE.Color(), levels = [];
   for (const [key, list] of tiles) {

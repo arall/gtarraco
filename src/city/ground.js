@@ -61,6 +61,12 @@ export class Ground {
     return d + (c - d) * (1 - u) + (b - d) * (1 - v);
   }
 
+  /** Remembers where road or pavement lies, a bit a metre, from the picture of streets: `rgba`, `wide` points a row. */
+  pave(rgba, wide) { const n = rgba.length / 4, bits = new Uint8Array(Math.ceil(n / 8)); for (let i = 0; i < n; i++) if (Math.max(rgba[i * 4], rgba[i * 4 + 1]) > 127 && rgba[i * 4 + 2] < 128) bits[i >> 3] |= 1 << (i & 7); this.paved = { bits, wide }; }
+
+  /** Asphalt, slabs or tiles, not earth, grass or sand. */
+  hard(x, z) { const { bits, wide } = this.paved ?? {}, i = Math.floor(z - this.z0) * wide + Math.floor(x - this.x0); return !!bits && (bits[i >> 3] >> (i & 7) & 1) === 1; }
+
   inside(x, z, pad = 0) {
     return x > this.x0 + pad && z > this.z0 + pad
       && x < this.x0 + (this.nx - 1) * this.step - pad && z < this.z0 + (this.nz - 1) * this.step - pad;

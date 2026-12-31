@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { SHADOW } from '../engine/sight.js';
+import { Skids, rubs } from './skids.js';
 
 const FALLEN = 40, STEAMS = 14;   // things that lie about at most; m/s of knocks at the nose before it smokes
 
@@ -34,7 +35,7 @@ class Smoke {
 
 /** The town as src/street/driving.js sees it, and what becomes of it when a car knocks against it. */
 export class Knocks {
-  constructor(own) { Object.assign(this, own, { fallen: new Map(), smoke: new Smoke(), wait: 0, quiet: 0 }); }
+  constructor(own) { Object.assign(this, own, { fallen: new Map(), smoke: new Smoke(), skids: new Skids(), at: new THREE.Vector3(), wait: 0, quiet: 0 }); }
 
   stand(c) { return this.cars.stand(c); }
   stays(x, z) { return this.ground.inside(x, z, 12) && this.ground.at(x, z) > -0.25 && !this.under.well(x, z); }
@@ -92,6 +93,8 @@ export class Knocks {
       if (car && driving && (Math.abs(driving.slip) > 0.2 || driving.hand) && driving.speed > 4) for (const i of [2, 3]) if (car.sprung?.[i].down) { car.group.localToWorld(at.copy(car.wheels[i].hub.position)); this.smoke.puff(at.x, at.y - 0.2, at.z, { thick: 0.12, size: 0.35, tone: 0.7 }); }
       for (const c of this.cars.raised) if (c.steam > STEAMS && camera.position.distanceTo(c.group.position) < 80) { c.group.localToWorld(at.set(0, c.kind.H * 0.62, -c.kind.L * 0.36)); this.smoke.puff(at.x, at.y, at.z, { life: 2.2, size: 0.35, thick: 0.26, tone: c.steam > STEAMS * 2 ? 0.12 : 0.6, up: 1.1 }); }
     }
-    this.smoke.update(dt, camera);
+    if (car && driving) { const dark = rubs(driving); for (const i of [2, 3]) { const { x, y, z } = car.group.localToWorld(this.at.copy(car.wheels[i].hub.position)); this.skids.touch(i, x, y - car.kind.radius + 0.012, z, dark && car.sprung?.[i].down && (this.ground.hard?.(x, z) ?? true) ? dark : 0); } }
+    else this.skids.last.clear();
+    this.skids.update(dt); this.smoke.update(dt, camera);
   }
 }

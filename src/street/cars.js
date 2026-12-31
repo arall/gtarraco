@@ -90,11 +90,13 @@ export class Cars {
     this.rows.register(name, k); return k;
   }
 
-  /** Sets a car on the ground under its four wheels. */
+  /** Sets a car on the ground under its four wheels; who has not moved stands as before. */
   stand(c) {
+    const was = c.stood; if (was && was.x === c.x && was.z === c.z && was.yaw === c.yaw && was.top === this.ground.top) { c.y = was.y; c.pitch = was.pitch; c.roll = was.roll; return c; }
     const s = Math.sin(c.yaw), k = Math.cos(c.yaw), at = (x, z) => this.ground.top(c.x + x * k + z * s, c.z - x * s + z * k), b = c.bus ? 3 : 1.27, w = c.bus ? 1.1 : 0.75;
     const fl = at(-w, -b), fr = at(w, -b), rl = at(-w, b), rr = at(w, b);
     c.y = (fl + fr + rl + rr) / 4; c.pitch = Math.atan((fl + fr - rl - rr) / 4 / b); c.roll = Math.atan((fr + rr - fl - rl) / 4 / w);
+    const { x, z, yaw, y, pitch, roll } = c; Object.assign(c.stood ??= {}, { x, z, yaw, y, pitch, roll, top: this.ground.top });
     return c;
   }
 

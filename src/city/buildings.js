@@ -13,6 +13,7 @@ import { tightReady } from '../engine/tighten.js';
 import { Porches } from '../fronts/floors.js';
 import { Measured } from './measured.js';
 import { RoofColours, albedo } from './roof_colours.js';
+import { steps } from '../engine/steps.js';
 
 const SIZE = 256;
 const TILE = 200;
@@ -607,7 +608,9 @@ export function makeBuildings(city, ground, orto, blocks, skip, photos, relief) 
       }
     }
   }
+  const gone = steps();
   group.userData.update = (camera) => {
+    if (!gone(camera.position)) return;
     floors?.update(camera);
     for (const m of far) m.visible = m.boundingSphere.center.distanceTo(camera.position) - m.boundingSphere.radius < 380;
   };

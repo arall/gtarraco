@@ -4,6 +4,7 @@ import { isOldTown, random } from './buildings.js';
 import { makeStands } from './stands.js';
 import { makePlants } from './plants.js';
 import { HALF, MORE, makePieces, modelAt, shelterGlass } from './pieces.js';
+import { steps } from '../engine/steps.js';
 
 const TILE = 120, SEEN = 230, FINE = 28, STEP = 2;
 /** While the thin versions are made, for what stands further off than FINE: round things have fewer sides. */
@@ -264,6 +265,12 @@ export function makeFurniture(list, ground, blocks) {
   const stands = makeStands([...promenade.stands, ...signs], ground, blocks); stands.name = 'signs'; group.add(stands); group.userData.hang = stands.userData.hang;
   const plants = makePlants(promenade.plants, promenade.soil, ground);
   group.add(plants);
-  group.userData.update = (camera) => { plants.userData.update(camera); for (const i of all) i.visible = i.boundingSphere.center.distanceTo(camera.position) - i.boundingSphere.radius < SEEN; share(camera.position); };
+  const gone = steps(), close = new Uint8Array(all.length);
+  group.userData.update = (camera) => {
+    plants.userData.update(camera);
+    if (gone(camera.position)) all.forEach((i, n) => { close[n] = +(i.boundingSphere.center.distanceTo(camera.position) - i.boundingSphere.radius < SEEN); });
+    for (let n = 0; n < all.length; n++) all[n].visible = close[n] === 1;
+    share(camera.position);   // which also hides those that have none to draw
+  };
   return group;
 }

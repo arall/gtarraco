@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { random } from './buildings.js';
+import { steps } from '../engine/steps.js';
 
 /** Surveyed trees change their shape by pieces of PIECE metres, and stand in blocks of BLOCK when far: src/engine/sight.js can still hide those behind houses. */
 const NEAR = 75, PITS = 50, PIT = 140, PIECE = 26, BLOCK = 3 * PIECE, UP = new THREE.Vector3(0, 1, 0);
@@ -535,11 +536,12 @@ export function makeTrees(city, ground, mask) {
   }
   group.userData.pits = rims;
 
-  const turned = new Set();
+  const turned = new Set(), gone = steps();
   group.userData.update = (camera) => {
     time.value = performance.now() / 1000;
-    for (const r of rims) r.visible = r.boundingSphere.center.distanceTo(camera.position) - r.boundingSphere.radius < PIT;
-    for (const l of levels) l.mesh.geometry = Math.hypot(l.centre.x - camera.position.x, l.centre.z - camera.position.z) < NEAR + 50 && camera.position.y - l.centre.y < 60 ? l.near : l.far;
+    const look = gone(camera.position);
+    if (look) for (const r of rims) r.visible = r.boundingSphere.center.distanceTo(camera.position) - r.boundingSphere.radius < PIT;
+    if (look) for (const l of levels) l.mesh.geometry = Math.hypot(l.centre.x - camera.position.x, l.centre.z - camera.position.z) < NEAR + 50 && camera.position.y - l.centre.y < 60 ? l.near : l.far;
     for (const p of pieces) {
       const fine = p.centre.distanceToSquared(camera.position) < (p.fine ? 52 : 48) ** 2;
       if (fine === p.fine) continue;

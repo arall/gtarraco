@@ -13,7 +13,7 @@ its people and its trains. In Catalan, Spanish and English.
 
 Made with three.js and Jolt Physics, inspired by [bikenyc](https://bikenyc.netlify.app).
 
-A fan project, not connected with Rockstar Games or Take-Two Interactive.
+An independent fan project, not connected with any game company.
 
 ## Starting
 

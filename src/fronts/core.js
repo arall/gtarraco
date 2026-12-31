@@ -393,11 +393,11 @@ export function drawn(f, strokes, o, ink, ribs) {
   f.yard.words.push({ words: `${wide}${ribs ? `/${n(LATH)},${n(h1 % LATH)}` : ''}:${strokes.map(([pts, w]) => `${w ? n(w) : 'f'}~${pts.map(([x, h]) => `${n(x - x0)},${n(h1 - h)}`).join(' ')}`).join('|')}`, font: STROKES, ink, box: [x0, x0 + wide / k, h0, h1], at: (x, h) => f.world(x, h, o), n: f.turn(0, 0, 1) });
 }
 
-/** Metres: what is higher would have fewer than 128 dots a metre in a page (docs/game_standards.md) and is built. */
-const DRAWN = 2;
+/** Metres: what is higher would have fewer than 128 dots a metre in a page (docs/game_standards.md) and is built. SAVES: triangles that a drawn colour must save, on average; with less, room in the pages is dearer: all drawn, they were 96 % full. */
+const DRAWN = 2, SAVES = 20;
 /**
  * Flat shapes { pts: [[x, h] ...], s: skin } one over the other, from `o` outwards by `step`: built while a colour is a quad or less, and drawn, a quad a colour, from the first
- * that would cost more. `ribbed`: they lie on a shutter, whose laths show.
+ * that would cost more, if that saves enough. `ribbed`: they lie on a shutter, whose laths show.
  */
 export function shapes(f, list, o, step, ribbed) {
   const layers = [];
@@ -408,7 +408,8 @@ export function shapes(f, list, o, step, ribbed) {
     if (at < 0) { layers.push({ key, s, box, list: [pts] }); continue; }
     const l = layers[at]; l.list.push(pts); l.box = [Math.min(l.box[0], box[0]), Math.max(l.box[1], box[1]), Math.min(l.box[2], box[2]), Math.max(l.box[3], box[3])];
   }
-  const cost = (l) => l.list.reduce((n, p) => n + p.length - 2, 0), high = layers.some((l) => l.box[3] - l.box[2] > DRAWN), first = !f.fine || high ? -1 : layers.findIndex((l) => cost(l) > 2);
+  const cost = (l) => l.list.reduce((n, p) => n + p.length - 2, 0), high = layers.some((l) => l.box[3] - l.box[2] > DRAWN); let first = !f.fine || high ? -1 : layers.findIndex((l) => cost(l) > 2); const saved = first < 0 ? 0 : layers.slice(first).reduce((n, l) => n + cost(l) - 2, 0) / (layers.length - first);
+  if (saved < SAVES) first = -1;
   layers.forEach((l, i) => {
     const z = o + i * step; if (first < 0 || i < first) { l.list.forEach((p) => f.plate(p, z, l.s)); return; }
     const [x0, x1, h0, h1] = l.box, e = (h1 - h0) * 0.02, k = PLAIN / (h1 - h0 + 2 * e), n = (v) => +(v * k).toFixed(1), wide = Math.ceil((x1 - x0 + 2 * e) * k), a = x0 - e, top = h1 + e;

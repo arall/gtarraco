@@ -23,13 +23,13 @@ Three things hold throughout: the look of the town and the fidelity of its known
 | 1 Standards, first version | done | #141 |
 | 2 Pilot: levels | not begun | |
 | 3 Pilot: nothing hidden in the ground | done: old kerbs 332,406 triangles, terrain 485,357. The first targets, 260,000 and 445,000, were raised to these figures: what is left comes back in the distance or closes cracks between roofs. Alone 71.2 to 72.0 fps, 26 MB less, start the same | 5f331f4 (#143) |
-| 4 Pilot: flat detail of the fronts drawn | louvres, shutters and crossed bars of gates drawn; murals, paintings, posters and shop rooms still built | 3286018 (#144) |
+| 4 Pilot: flat detail of the fronts drawn | louvres, shutters, crossed bars of gates and graffiti drawn; murals, paintings, posters and shop rooms still built | 3286018, 9bcafcd (#144) |
 | 5 Vehicles | done: three levels of body and wheel, not four; the far one with wheels up to 1,732 triangles, for with fewer the windscreens turned pale. Trains have a far body from 150 m | d75f113 (#145, #93) |
 | 6 Trees and plants | done, near trees 758 triangles of 700: with less wood the sun showed as a thread along the limbs. No gain in frame time | 6798c19 (#146) |
 | 7 A sculpture: Roger de Llúria | done: 7,900 triangles and a picture of its relief; the figures of the Font del Centenari too (#157) | 264fe40 (#147) |
 | 8 Gate | not begun | |
 | 9 Levels of the whole town | not begun | |
-| 10 Other sculptures, landmarks, yards | not begun | |
+| 10 Other sculptures, landmarks, yards | in part: Els Despullats 24,900 triangles, Roman column 7,943, statues of the cathedral 7,900 to 7,990, all within their budget. No gain in frame time. Verdaguer, missing far versions, shared materials, brick courses and gratings are not begun | 4cff140 (#157) |
 | 11 What else a game needs | not begun | |
 
 ## What was decided

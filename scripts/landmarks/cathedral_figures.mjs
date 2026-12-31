@@ -115,8 +115,8 @@ const SAINTS = {
   book: { hold: 'book', side: 1, look: LOOK.left, sway: 0.02 }, hem: { hold: 'hem', side: -1, look: LOOK.ahead, sway: -0.02 }, book2: { hold: 'book', side: -1, look: LOOK.down, hair: 'short' },
   moses: { hold: 'tables', side: 1, look: LOOK.ahead }, scroll: { hold: 'scroll', side: 1, look: LOOK.left }, scroll2: { hold: 'scroll', side: -1, look: LOOK.right, hair: 'short' }, king: { hold: 'hem', side: 1, look: LOOK.right },
 };
-for (const [name, o] of Object.entries(SAINTS)) put(name, saint(o), 0.024, [15000, 4800, 1900]);
-put('virgin', virgin(), 0.022, [16000, 5500, 2100]); put('judge', judge(), 0.026, [4500, 1000]); put('angelL', angel(1), 0.03, [3500, 800]); put('angelR', angel(-1), 0.03, [3500, 800]); put('risen', risen(), 0.05, [420, 120]); put('gargoyle', gargoyle(), 0.05, [600, 240]);
+for (const [name, o] of Object.entries(SAINTS)) put(name, saint(o), 0.024, [7900, 4800, 1900]);
+put('virgin', virgin(), 0.022, [7990, 5500, 2100]); put('judge', judge(), 0.026, [4500, 1000]); put('angelL', angel(1), 0.03, [3500, 800]); put('angelR', angel(-1), 0.03, [3500, 800]); put('risen', risen(), 0.05, [420, 120]); put('gargoyle', gargoyle(), 0.05, [600, 240]);
 const bytes = pack(out);
 writeFileSync('public/city/cathedral.bin', bytes);
 console.log('bytes', bytes.length);

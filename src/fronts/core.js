@@ -356,8 +356,30 @@ export function dressPen(k, font) {
   k.letterSpacing = `${gap || 0}px`;
 }
 
+/** A drawing made of strokes goes into the pages like a word, 80 high: its font is STROKES and its words are `width:thick~x,y x,y ...|thick~...`; `width/pitch,first:` leaves of them only the shade under the laths of a shutter. */
+export const STROKES = 'strokes';
+function drawStrokes(k, words) {
+  k.strokeStyle = k.fillStyle = '#fff'; k.lineCap = k.lineJoin = 'round';
+  for (const one of words.slice(words.indexOf(':') + 1).split('|')) {
+    const [thick, line] = one.split('~'), pts = line.split(' ').map((p) => p.split(',').map(Number));
+    k.lineWidth = +thick; k.beginPath(); pts.forEach((p, i) => (i ? k.lineTo(...p) : k.moveTo(...p))); if (pts.length === 1) k.lineTo(...pts[0]); k.stroke();
+  }
+  const ribs = /^\d+\/([\d.]+),([\d.]+):/.exec(words); if (!ribs) return;
+  const [pitch, first] = [+ribs[1], +ribs[2]], wide = parseFloat(words); k.save(); k.globalCompositeOperation = 'destination-in'; k.fillStyle = 'rgba(255,255,255,.42)'; k.beginPath();
+  for (let y = first; y < PLAIN + pitch; y += pitch) k.rect(-8, y - pitch * 0.16, wide + 16, pitch * 0.16);
+  k.fill(); k.restore();
+}
+
+/** The paint of a stroke beside that of a wall: `seen` of materials.js, for one colour. */
+function seenAs(tint) {
+  const by = (m, v) => [0, 1, 2].map((i) => m[i] * v[0] + m[i + 3] * v[1] + m[i + 6] * v[2]), held = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  const y = by([0.64304, 0.05927, 0.00596, 0.31119, 0.93144, 0.06393, 0.04578, 0.00929, 0.93012], tint).map((v) => held(v, 1e-4, 0.9));
+  const v = y.map((q) => { const a = 1 - 0.983729 * q, b = 0.0245786 - 0.432951 * q, c = -0.000090537 - 0.238081 * q; return (Math.sqrt(b * b - 4 * a * c) - b) / (2 * a); });
+  return by([1.76474, -0.14703, -0.03634, -0.67578, 1.16025, -0.16244, -0.08896, -0.01322, 1.19877], v).map((q, i) => held(q / 1.75 / [1.5, 1.4, 1.24][i], tint[i] * 0.12, 0.95));
+}
+
 /** How high a word is drawn, in pixels: for the distance, as a rule, and for large letters that one may stand before. */
-const SMALL = 28, PLAIN = 80, LARGE = 160, BIG = 0.4;
+const SMALL = 28, PLAIN = 80, LARGE = 160, HUGE = 384, BIG = 0.4;
 
 /**
  * The words of the fronts, as shares of ink on the pages of one texture. Equal words are kept once and counted; what no front uses any
@@ -367,7 +389,7 @@ const SMALL = 28, PLAIN = 80, LARGE = 160, BIG = 0.4;
 export class Letters {
   constructor(size = 2048, pages = size > 1024 ? 8 : 2) {
     Object.assign(this, { size, pages: Array.from({ length: pages }, () => ({ next: 0, shelves: [] })), known: new Map(), wide: new Map(), missing: new Map(), coarse: 0, clock: 0, dirty: new Set() });
-    this.canvas = document.createElement('canvas'); this.canvas.width = size; this.canvas.height = LARGE;
+    this.canvas = document.createElement('canvas'); this.canvas.width = size; this.canvas.height = HUGE;
     this.k = this.canvas.getContext('2d', { willReadFrequently: true });
     this.data = new Uint8Array(size * size * pages);
     this.map = Object.assign(new THREE.DataArrayTexture(this.data, size, size, pages), { format: THREE.RedFormat, minFilter: THREE.LinearMipmapLinearFilter, magFilter: THREE.LinearFilter, generateMipmaps: true, anisotropy: 8, unpackAlignment: 1 });
@@ -377,13 +399,16 @@ export class Letters {
     this.material.onBeforeCompile = (s) => {
       s.uniforms.pages = { value: this.map };
       s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute float page; varying vec3 vInk;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvInk = vec3(uv, page);');
-      s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nprecision highp sampler2DArray;\nuniform sampler2DArray pages; varying vec3 vInk;').replace('#include <map_fragment>', 'diffuseColor.a *= texture(pages, vec3(vInk.xy, floor(vInk.z + .5))).r;');
+      s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nprecision highp sampler2DArray;\nuniform sampler2DArray pages; varying vec3 vInk;').replace('#include <map_fragment>', 'diffuseColor.a *= texture(pages, vec3(vInk.xy, floor(vInk.z + .5))).r;')
+        // strokes of paint, told by a quarter more than their page, shine in the shade as the wall under them does: materials.js
+        .replace('#include <emissivemap_fragment>', 'if (fract(vInk.z) > .1) totalEmissiveRadiance += diffuseColor.rgb * .22 + .01;');
     };
     this.material.customProgramCacheKey = () => 'letters';
   }
 
   /** Width of a word when it is 80 high, 6 clear at both ends. */
   widthOf(words, font) {
+    if (font === STROKES) return parseFloat(words);
     const key = `${font}|${words}`;
     if (!this.wide.has(key)) { this.k.setTransform(1, 0, 0, 1, 0, 0); dressPen(this.k, font); this.wide.set(key, Math.ceil(this.k.measureText(words).width) + 12); }
     return this.wide.get(key);
@@ -428,7 +453,7 @@ export class Letters {
       if (!at) { this.known.set(key, list); this.free([list]); this.known.delete(key); list.forEach((q) => { q.shelf.words = q.shelf.words.filter((v) => v !== q); }); return null; }
       const { page, shelf, x } = at, y = shelf.y;
       k.setTransform(1, 0, 0, 1, 0, 0); k.clearRect(0, 0, w, H); k.setTransform(scale, 0, 0, scale, pad - from, 0);
-      dressPen(k, font); k.fillStyle = '#fff'; k.textBaseline = 'middle'; k.fillText(words, 6, PLAIN / 2 + 3);
+      if (font === STROKES) drawStrokes(k, words); else { dressPen(k, font); k.fillStyle = '#fff'; k.textBaseline = 'middle'; k.fillText(words, 6, PLAIN / 2 + 3); }
       const px = k.getImageData(0, 0, w, H).data;
       for (let r = 0; r < H; r++) for (let c = 0, a = (page * size + y + r) * size + x, b = r * w * 4 + 3; c < w; c++) this.data[a + c] = px[b + c * 4];
       const q = { key, page, shelf, x, w, used: 1, last: ++this.clock, u0: (x + pad) / size, u1: (x + pad + to - from) / size, v0: (y + H) / size, v1: y / size, from: from / whole, to: to / whole };
@@ -451,7 +476,7 @@ export class Letters {
   }
 
   /** How high a word of a front should be drawn. */
-  height({ words, font, box: [x0, x1, h0, h1] }, far) { const long = this.widthOf(words, font) / PLAIN; return far ? SMALL : Math.min(h1 - h0, (x1 - x0) / long) > BIG && long * LARGE < this.size ? LARGE : PLAIN; }
+  height({ words, font, box: [x0, x1, h0, h1] }, far) { const long = this.widthOf(words, font) / PLAIN; return far ? SMALL : font === STROKES ? (h1 - h0 > 1 ? HUGE : LARGE) : Math.min(h1 - h0, (x1 - x0) / long) > BIG && long * LARGE < this.size ? LARGE : PLAIN; }
 
   /** Draws the words of a front that is about to come, for at most `ms`; true when all are there. `made.held` keeps them until `fill` has taken them. */
   prepare(made, ms = 4, far = false) {
@@ -472,13 +497,13 @@ export class Letters {
     for (const { words, font, ink, box: [x0, x1, h0, h1], o, dx, dh, n } of list) {
       const long = this.widthOf(words, font) / PLAIN, tall = Math.min(h1 - h0, (x1 - x0) / long), want = this.height({ words, font, box: [x0, x1, h0, h1] }, far);
       let p = null;
-      for (const H of [LARGE, PLAIN, SMALL]) if (H <= want && (p = this.place(words, font, H))) { if (H < want) this.coarse++; break; }
+      for (const H of [HUGE, LARGE, PLAIN, SMALL]) if (H <= want && (p = this.place(words, font, H))) { if (H < want) this.coarse++; break; }
       if (!p) { const key = `${font}|${words}`; if (!this.missing.has(key)) console.error('no room for the letters of', JSON.stringify(words), this.state()); this.missing.set(key, (this.missing.get(key) || 0) + 1); continue; }
       held.push(p);
-      const w = tall * long, a = (x0 + x1) / 2 - w / 2, h = (h0 + h1) / 2, c = new THREE.Color().setRGB(...ink.map((v) => v / 255), THREE.SRGBColorSpace).toArray();
+      const w = tall * long, a = (x0 + x1) / 2 - w / 2, h = (h0 + h1) / 2, c = new THREE.Color().setRGB(...ink.map((v) => v / 255), THREE.SRGBColorSpace).toArray(), paint = font === STROKES ? seenAs(c) : c;
       for (const s of p) {
         const l = a + w * s.from, r = a + w * s.to, q = [[l, h - tall / 2, s.u0, s.v0], [r, h - tall / 2, s.u1, s.v0], [r, h + tall / 2, s.u1, s.v1], [l, h + tall / 2, s.u0, s.v1]];
-        for (const i of [0, 1, 2, 0, 2, 3]) { part.position.push(...o.map((v, e) => v + dx[e] * q[i][0] + dh[e] * q[i][1])); part.normal.push(...n); part.uv.push(q[i][2], q[i][3]); part.color.push(...c); part.page.push(s.page); }
+        for (const i of [0, 1, 2, 0, 2, 3]) { part.position.push(...o.map((v, e) => v + dx[e] * q[i][0] + dh[e] * q[i][1])); part.normal.push(...n); part.uv.push(q[i][2], q[i][3]); part.color.push(...paint); part.page.push(s.page + (font === STROKES ? 0.25 : 0)); }
       }
     }
     this.send();

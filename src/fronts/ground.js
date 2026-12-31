@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { dressPen, opening, shade, skin } from './core.js';
+import { STROKES, dressPen, opening, shade, skin } from './core.js';
 import { MORE_EXTRAS, discLamp, domeAwning, glazing, porch } from './more.js';
 import { shopSeed } from './materials.js';
 import { ivy } from './ivy.js';
@@ -1361,47 +1361,46 @@ const HAND = Object.fromEntries(Object.entries({
 const SIGNS = ['.95,.9 .3,1 .05,.6 .2,.1 .8,0|.3,.5 .9,.6', '.1,0 .05,.9 .6,1 .9,.7 .3,.45 .95,0', '.05,1 .1,.2 .5,0 .9,.25 .95,1|.5,.9 .5,.4', '.9,1 .1,.9 .75,.55 .1,.4 .2,.02 .95,.1', '.5,1 .05,.5 .5,0 .95,.5 .5,1|.5,.6 .55,.4', '.05,.05 .15,1 .55,.35 .9,1 .95,0', '.05,.95 .95,.9 .45,.5 .9,0|.1,.45 .1,0'].map((v) => v.split('|').map((l) => l.split(' ').map((p) => p.split(',').map(Number))));
 /** Strokes bent round their points, as a hand draws them. */
 const bend = (l) => (l.length < 3 ? l : l.flatMap((p, i) => (i && i < l.length - 1 ? [mix(p, l[i - 1], 0.22), mix(mix(l[i - 1], l[i + 1], 0.5), p, 0.72), mix(p, l[i + 1], 0.22)] : [p])));
-/** A flat stroke `w` wide, in one band: round at its ends and where it turns sharply (`joints` corners a circle, 0 for none), mitred elsewhere, where a disc would lie hidden in the paint. */
-function stroke(f, pts, w, o, s, joints = 6) {
-  const list = pts.filter((p, i) => !i || Math.hypot(p[0] - pts[i - 1][0], p[1] - pts[i - 1][1]) > 1e-5), n = list.length, r = w / 2; if (!n) return;
-  const way = list.slice(1).map((q, i) => { const p = list[i], l = Math.hypot(q[0] - p[0], q[1] - p[1]); return [(q[0] - p[0]) / l, (q[1] - p[1]) / l]; }), side = ([a, b], k = r) => [-b * k, a * k];
-  const round = (p) => { if (!joints) return; const a = arc(p[0], p[1], r, 0, Math.PI * 2 * (joints - 1) / joints, joints - 1); for (let k = 1; k + 1 < joints; k++) f.tri([...a[0], o], [...a[k], o], [...a[k + 1], o], s, [0, 0, 1]); };
-  if (n === 1) { round(list[0]); return; }
-  const sharp = (i) => way[i - 1][0] * way[i][0] + way[i - 1][1] * way[i][1] < 0.7, mitre = (i) => { const a = way[i - 1], b = way[i], l = Math.hypot(a[0] + b[0], a[1] + b[1]), u = [(a[0] + b[0]) / l, (a[1] + b[1]) / l]; return side(u, r / (u[0] * a[0] + u[1] * a[1])); };
-  way.forEach((d, i) => {
-    const p = list[i], q = list[i + 1], a = i && !sharp(i) ? mitre(i) : side(d), b = i + 1 < way.length && !sharp(i + 1) ? mitre(i + 1) : side(d);
-    f.quad([p[0] + a[0], p[1] + a[1], o], [q[0] + b[0], q[1] + b[1], o], [q[0] - b[0], q[1] - b[1], o], [p[0] - a[0], p[1] - a[1], o], s, [0, 0, 1]);
-    if (!i || sharp(i)) round(p);
-  });
-  round(list[n - 1]);
+/** Metres from lath to lath of a shutter: `shutter_metal` of materials.js. */
+const LATH = 0.08;
+/** Strokes [[x, h] points, thick] of one colour as a drawing in the pages of the letters: two triangles, however many strokes. `ribs`: only the shade that the laths of a shutter throw on them. */
+function drawn(f, strokes, o, ink, ribs) {
+  if (!strokes.length) return;
+  let x0 = Infinity, x1 = -Infinity, h0 = Infinity, h1 = -Infinity; for (const [pts, w] of strokes) for (const [x, h] of pts) { x0 = Math.min(x0, x - w); x1 = Math.max(x1, x + w); h0 = Math.min(h0, h - w); h1 = Math.max(h1, h + w); }
+  const k = 80 / (h1 - h0), n = (v) => +(v * k).toFixed(1), wide = Math.ceil((x1 - x0) * k);
+  f.yard.words.push({ words: `${wide}${ribs ? `/${n(LATH)},${n(h1 % LATH)}` : ''}:${strokes.map(([pts, w]) => `${n(w)}~${pts.map(([x, h]) => `${n(x - x0)},${n(h1 - h)}`).join(' ')}`).join('|')}`, font: STROKES, ink, box: [x0, x0 + wide / k, h0, h1], at: (x, h) => f.world(x, h, o), n: f.turn(0, 0, 1) });
 }
 /** Painted by hand, flat: "filled" fat letters with an outline, or a thin "tag"; without words, signs like letters. On a shutter (`ribbed`) its laths show in the paint. */
 function sprayed(f, e, o, st, ribbed) {
-  const { x0, x1, h0, h1 } = e, m = ribbed ? 'shutter_metal' : 'plain', ink = S(m, ...(e.ink || e.skin?.t || [40, 40, 46])), fat = has(st, 'filled'), W = x1 - x0, H = h1 - h0, said = String(e.text || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase(), L = said ? lines(said) : [null], tall = H / L.length;
+  const { x0, x1, h0, h1 } = e, ink = S('plain', ...(e.ink || e.skin?.t || [40, 40, 46])), fat = has(st, 'filled'), W = x1 - x0, H = h1 - h0, said = String(e.text || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase(), L = said ? lines(said) : [null], tall = H / L.length;
+  // A drawing for each colour; of fat letters every other one lies over its neighbours: rim, paint, gleam and the laths of a shutter, twice.
+  const layers = [], lay = (i, line, w, t, ribs) => { (layers[i] ??= { t, ribs, list: [] }).list.push([line, w]); };
   L.forEach((word, row) => {
     const n = word ? word.length : Math.max(2, Math.min(9, Math.round(W / (tall * (fat ? 0.7 : 0.55))))), b = h1 - (row + 1) * tall, narrow = (k) => (word && /[I1!]/.test(word[k]) ? 0.5 : 1), sum = Array.from({ length: n }, (_, k) => narrow(k)).reduce((a, c) => a + c, 0), step = W / sum, w = fat ? Math.min(tall * 0.2, step * 0.3) : Math.max(0.012, Math.min(0.035, tall * 0.07)), rim = fat ? Math.max(0.018, Math.min(0.05, w * 0.3)) : 0, pad = w / 2 + rim;
     let x = x0;
     for (let i = 0; i < n; i++) {
       const own = step * narrow(i), d = (k) => f.dice(x0 + row, i, k + 111), over = fat ? (word ? 0.1 : 0.2) : 0.02, a = Math.max(x0, x - own * over) + pad, c = Math.min(x1, x + own * (1 + over)) - pad, lo = b + pad + tall * 0.08 * d(1), hi = b + tall - pad - tall * 0.12 * d(2), lean = fat ? (d(3) - 0.5) * 0.12 : 0.12 + 0.1 * d(3); x += own;
       if (c - a < 0.01 || hi - lo < 0.01) continue;
-      const shape_ = word ? HAND[word[i]] || [] : SIGNS[(Math.floor(f.dice(x0, row, 109) * 7) + i * 3) % 7], at = ([u, v]) => { const y = lo + (hi - lo) * Math.min(1, Math.max(0, v + (d(4) - 0.5) * 0.1 * u)); return [Math.min(c, Math.max(a, a + (c - a) * (u * (1 - Math.abs(lean)) + (lean > 0 ? lean * v : -lean * (1 - v))))), y]; }, z = o + (i % 2) * 0.004;
-      for (const l of shape_) { const line = bend(l).map(at); if (fat) stroke(f, line, w + 2 * rim, z, ink, 8); else stroke(f, line, w * (0.8 + 0.4 * d(5)), o + 0.001, ink, 5); }
+      const shape_ = word ? HAND[word[i]] || [] : SIGNS[(Math.floor(f.dice(x0, row, 109) * 7) + i * 3) % 7], at = ([u, v]) => { const y = lo + (hi - lo) * Math.min(1, Math.max(0, v + (d(4) - 0.5) * 0.1 * u)); return [Math.min(c, Math.max(a, a + (c - a) * (u * (1 - Math.abs(lean)) + (lean > 0 ? lean * v : -lean * (1 - v))))), y]; }, up = (i % 2) * 5;
+      for (const l of shape_) { const line = bend(l).map(at); if (!fat) { lay(0, line, w * (0.8 + 0.4 * d(5)), ink.t); continue; } lay(up, line, w + 2 * rim, ink.t); if (ribbed) lay(up + 4, line, w + 2 * rim, [0, 0, 0], true); }
       if (!fat) continue;
-      const fill = S(m, ...((i % 2 && e.fill2) || e.fill || mix(ink.t, [236, 236, 230], 0.6))); for (const l of shape_) stroke(f, bend(l).map(at), w, z + 0.002, fill, 8);
-      if (e.fill2 && shape_[0]) { const p = bend(shape_[0]).map(at), k = Math.floor(p.length * 0.3); stroke(f, p.slice(k, k + 3).map(([u, v]) => [u - w * 0.18, v + w * 0.14]), w * 0.18, z + 0.003, S(m, ...mix(fill.t, [250, 250, 246], 0.6)), 5); }   // a gleam
+      const fill = (i % 2 && e.fill2) || e.fill || mix(ink.t, [236, 236, 230], 0.6); for (const l of shape_) lay(up + 1, bend(l).map(at), w, fill);
+      if (e.fill2 && shape_[0]) { const p = bend(shape_[0]).map(at), k = Math.floor(p.length * 0.3); lay(up + 2, p.slice(k, k + 3).map(([u, v]) => [u - w * 0.18, v + w * 0.14]), w * 0.18, mix(fill, [250, 250, 246], 0.6)); }   // a gleam
     }
   });
-  if (!fat && has(st, 'underlined')) stroke(f, bend([[x0, h0 + H * 0.03], [x0 + W * 0.6, h0 + H * 0.08], [x1, h0 + H * 0.02], [x0 + W * 0.7, h0 + 0.01]]), 0.018, o + 0.001, ink, 0);
+  if (!fat && has(st, 'underlined')) lay(0, bend([[x0, h0 + H * 0.03], [x0 + W * 0.6, h0 + H * 0.08], [x1, h0 + H * 0.02], [x0 + W * 0.7, h0 + 0.01]]), 0.018, ink.t);
+  layers.forEach(({ t, ribs, list }, i) => drawn(f, list, o + 0.006 + i * 0.0008, t, ribs));
 }
 /** Sprayed names: loose strokes of paint. */
 function graffiti(f, x0, x1, h0, h1, o, t, seed) {
-  const s = S('plain', ...t), n = Math.max(3, Math.round((x1 - x0) / 0.28)), d = (x1 - x0) / n, H = h1 - h0;
+  const list = [], n = Math.max(3, Math.round((x1 - x0) / 0.28)), d = (x1 - x0) / n, H = h1 - h0;
   for (let i = 0; i < n; i++) {
     const r = (k) => f.dice(seed, i, k), pts = [];
     for (let j = 0; j <= 18; j++) { const a = j / 18; pts.push([x0 + d * (i + 0.5 + Math.sin(a * 7 + r(1) * 6) * 0.42 + a * 0.3 - 0.15), h0 + H * (0.5 + 0.42 * Math.sin(a * (4 + r(2) * 4) + r(3) * 6))]); }
-    stroke(f, pts, 0.03, o + 0.0015, s, 0);
+    list.push([pts, 0.03]);
   }
-  stroke(f, [[x0 - 0.1, h0 + H * 0.1], [(x0 + x1) / 2, h0 + H * 0.2], [x1 + 0.15, h0 + H * 0.05]], 0.028, o + 0.0015, s, 0);
+  list.push([[[x0 - 0.1, h0 + H * 0.1], [(x0 + x1) / 2, h0 + H * 0.2], [x1 + 0.15, h0 + H * 0.05]], 0.028]);
+  drawn(f, list, o + 0.006, t);
 }
 function roller(f, c, g, D) {
   const all = low(g.style), st = all.replace(/sheet[^,]*? to \d+\.?\d* ?m/, ''), s = skin(g.skin, 'shutter_metal', [150, 150, 148]), T = g.h1 - g.h0, seed = seedOf(f, g), room = [g.x0 - 0.6, g.x1 + 0.6, 0, Math.max(2.9, g.h1)], arched = springOf(g) < g.h1 - 0.02;

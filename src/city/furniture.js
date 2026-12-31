@@ -3,6 +3,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { isOldTown, random } from './buildings.js';
 import { makeStands } from './stands.js';
 import { makePlants } from './plants.js';
+import { SHADOW } from '../engine/layers.js';
 import { HALF, MORE, makePieces, modelAt, shelterGlass } from './pieces.js';
 import { steps } from '../engine/steps.js';
 
@@ -182,9 +183,12 @@ export function makeFurniture(list, ground, blocks) {
     for (const [x, z, turn] of spots) for (const [u, v, a, high] of SEATS[key.split(',')[0]] || []) seats.push({ x: x + u * Math.cos(turn) + v * Math.sin(turn), z: z - u * Math.sin(turn) + v * Math.cos(turn), y: foot(x, z) - 0.01, yaw: turn + a + Math.PI, high, table: /table/.test(key) });
     // The same places once more with the thin shape: `update` shares them out.
     const kind = key.split(',')[0], twin = slim[kind] && new THREE.InstancedMesh(slim[kind], material, spots.length);
-    if (twin) { twin.instanceMatrix.copy(inst.instanceMatrix); twin.castShadow = twin.receiveShadow = true; twin.computeBoundingSphere(); group.add(twin); all.push(twin); }
+    if (twin) { inst.castShadow = false; twin.instanceMatrix.copy(inst.instanceMatrix); twin.receiveShadow = true; twin.computeBoundingSphere(); group.add(twin); all.push(twin); }
     const pair = twin && { places: inst.instanceMatrix.array.slice(), fine: [inst], thin: [twin] };
     if (pair) pairs.push(pair);
+    // The thin shape throws the shadow of all of a row, wherever they stand
+    const cast = twin && new THREE.InstancedMesh(slim[kind], material, spots.length);
+    if (cast) { cast.instanceMatrix.copy(inst.instanceMatrix); cast.castShadow = true; cast.userData.only = 1 << SHADOW; cast.computeBoundingSphere(); group.add(cast); all.push(cast); }
     if (kind === 'stop') {
       const panes = new THREE.InstancedMesh(shelterGlass(), clear, spots.length);
       panes.instanceMatrix = inst.instanceMatrix; panes.renderOrder = 3; panes.computeBoundingSphere();
@@ -199,7 +203,7 @@ export function makeFurniture(list, ground, blocks) {
       Object.assign(thing, { y: foot(x, z) - 0.01, high: shapes[kind].boundingBox.max.y, fell() {
         if (thing.stopPanel) thing.stopPanel.visible=false;
         for (const l of thing.lines) l.top = -Infinity;
-        m.makeScale(0, 0, 0).setPosition(x, thing.y, z); if (pair) { m.toArray(pair.places, i * 16); pair.near = null; last.x = NaN; } else { inst.setMatrixAt(i, m); inst.instanceMatrix.needsUpdate = true; }
+        m.makeScale(0, 0, 0).setPosition(x, thing.y, z); if (pair) { m.toArray(pair.places, i * 16); pair.near = null; last.x = NaN; cast.setMatrixAt(i, m); cast.instanceMatrix.needsUpdate = true; } else { inst.setMatrixAt(i, m); inst.instanceMatrix.needsUpdate = true; }
         const o = new THREE.Group(); o.add(new THREE.Mesh(shapes[kind], material)); if (bulbs) o.add(new THREE.Mesh(glasses[bulbs.length], glass)); return o;
       } });
     });

@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { random } from './buildings.js';
 import { steps } from '../engine/steps.js';
+import { SHADOW } from '../engine/layers.js';
 
 /** Surveyed trees change their shape by pieces of PIECE metres, and stand in blocks of BLOCK when far: src/engine/sight.js can still hide those behind houses. */
 const NEAR = 75, PITS = 50, PIT = 140, PIECE = 26, BLOCK = 3 * PIECE, UP = new THREE.Vector3(0, 1, 0);
@@ -42,12 +43,12 @@ function leafTexture() {
 /** Unit tree, 1 m tall: boughs, and sprays about their ends. */
 function broadleaf(seed, cards, size) {
   const rnd = random(seed), wood = [], ends = [];
-  const limb = (a, b, r0, r1) => {
+  const limb = (a, b, r0, r1, sides = 5) => {
     const d = b.clone().sub(a), l = d.length();
-    wood.push(new THREE.CylinderGeometry(r1, r0, l, 6, 1, true).translate(0, l / 2, 0).applyQuaternion(new THREE.Quaternion().setFromUnitVectors(UP, d.divideScalar(l))).translate(a.x, a.y, a.z));
+    wood.push(new THREE.CylinderGeometry(r1, r0, l, sides, 1, true).translate(0, l / 2, 0).applyQuaternion(new THREE.Quaternion().setFromUnitVectors(UP, d.divideScalar(l))).translate(a.x, a.y, a.z));
   };
   const fork = new THREE.Vector3((rnd() - 0.5) * 0.03, 0.33, (rnd() - 0.5) * 0.03);
-  limb(new THREE.Vector3(0, -0.03, 0), fork, 0.021, 0.016);
+  limb(new THREE.Vector3(0, -0.03, 0), fork, 0.021, 0.016, 7);
   for (let i = 0; i < 5; i++) {
     const a = i / 5 * 6.283 + rnd() * 0.7, out = 0.1 + rnd() * 0.07;
     const knee = new THREE.Vector3(Math.cos(a) * out, 0.52 + rnd() * 0.1, Math.sin(a) * out);
@@ -55,7 +56,7 @@ function broadleaf(seed, cards, size) {
     for (let j = 0; j < 3; j++) {
       const b = a + (rnd() - 0.5) * 1.9, far = 0.09 + rnd() * 0.17;
       const end = new THREE.Vector3(knee.x + Math.cos(b) * far, Math.min(0.9, 0.6 + rnd() * 0.32), knee.z + Math.sin(b) * far);
-      limb(knee, end, 0.006, 0.002); ends.push(end);
+      limb(knee, end, 0.0065, 0.002, 3); ends.push(end);
     }
   }
   const pos = [], nor = [], uv = [], index = [], heart = new THREE.Vector3(0, 0.62, 0), m = new THREE.Matrix4(), e = new THREE.Euler();
@@ -292,7 +293,7 @@ class Heap {
 function stand({ points, index, box }, material) {
   const g = new THREE.BufferGeometry();
   for (const [n, [list, size]] of Object.entries(points)) g.setAttribute(n, new THREE.BufferAttribute(list, size));
-  g.setIndex(new THREE.BufferAttribute(points.position[0].length < 65536 * 3 && index instanceof Uint32Array ? Uint16Array.from(index) : index, 1));
+  g.setIndex(new THREE.BufferAttribute(points.position?.[0].length < 65536 * 3 && index instanceof Uint32Array ? Uint16Array.from(index) : index, 1));
   g.boundingBox = new THREE.Box3(new THREE.Vector3(...box[0]), new THREE.Vector3(...box[1]));
   const m = new THREE.Mesh(g, material);
   m.castShadow = m.receiveShadow = true;
@@ -308,6 +309,9 @@ class Block {
     const List = count < 65536 ? Uint16Array : Uint32Array, ends = [0, 1].map((k) => [0, 1, 2].map((j) => Math[k ? 'max' : 'min'](...parts.map((p) => p.box[k][j]))));
     this.lists = parts.map(({ index, piece }, i) => ({ piece, list: List.from(index, (v) => v + starts[i]) }));
     this.now = new List(corners); this.mesh = stand({ points, index: this.now, box: ends }, material); this.mesh.name = 'surveyed trees'; this.fill();
+    // All of them throw the shadow of this version, near by too: a point of the shadow map is 8 cm wide, and so no shadow jumps when a tree changes.
+    this.cast = stand({ points: {}, index: List.from(this.lists.flatMap(({ list }) => Array.from(list))), box: ends }, material); this.cast.geometry.attributes = this.mesh.geometry.attributes;
+    this.cast.name = 'surveyed trees'; this.cast.userData.only = 1 << SHADOW; this.mesh.castShadow = false;
   }
   fill() {
     const { mesh, now } = this, { index } = mesh.geometry; let n = 0;
@@ -347,7 +351,7 @@ function grow(tree, y0, seed, heaps) {
   const thick = Math.max(0.028, s.girth * h), fork = Math.min(low * s.fork, h * 0.6), crook = () => (rnd() - 0.5) * s.bend;
   const foot = [x0, y0 - 0.06, z0, thick * 1.35], knot = [x0 + lean[0] * 0.45 + crook() * 0.7, y0 + fork, z0 + lean[1] * 0.45 + crook() * 0.7, thick * 0.86];
   const stem = [foot, [x0 + lean[0] * 0.06, y0 + 0.3, z0 + lean[1] * 0.06, thick * 1.04], [x0 + lean[0] * 0.24 + crook() * 0.5, y0 + fork * 0.55, z0 + lean[1] * 0.24 + crook() * 0.5, thick * 0.92], knot];
-  bough(near.wood, stem, 9, s.bark); bough(far.wood, [foot, knot], 5, s.bark);
+  bough(near.wood, stem, 6, s.bark); bough(far.wood, [foot, knot], 5, s.bark);
 
   // Where the leaves gather
   const area = 4 * Math.PI * ((r * r) ** 1.6 / 3 + 2 * (r * half) ** 1.6 / 3) ** (1 / 1.6), count = Math.max(7, Math.round(area * s.clumps * (0.4 + 0.6 * full))), clumps = [];
@@ -361,14 +365,17 @@ function grow(tree, y0, seed, heaps) {
     const f = spin + (i + rnd() * 0.5) / s.limbs * 6.283, out = 0.3 + rnd() * 0.16, end = inCrown(Math.cos(f), 0.18 + rnd() * 0.3, Math.sin(f), out + 0.1), t = thick * (0.62 - i * 0.05);
     const way = (q, b) => [knot[0] + (end[0] - knot[0]) * (q + b) + crook() * 0.7, knot[1] + (end[1] - knot[1]) * q, knot[2] + (end[2] - knot[2]) * (q + b) + crook() * 0.7];
     const path = [[knot[0], knot[1] - thick * 0.5, knot[2], t], [...way(0.3, 0.22), t * 0.86], [...way(0.62, 0.1), t * 0.68], [...end, t * 0.42]];
-    bough(near.wood, path, 6, s.bark); bough(far.wood, [path[0], path[1], path[3]], 4, s.bark);
+    bough(near.wood, path, 6, s.bark); bough(far.wood, [path[0], path[1], path[3]], s.closed ? 3 : 4, s.bark);
     return path;
   });
-  for (const c of clumps) {
+  for (const [i, c] of clumps.entries()) {
+    if (i % 3 === 1) { crook(); crook(); crook(); continue; }   // nobody counts them behind the leaves; the dice go on as if it were there, so the leaves stay where they are
     let best = null, d = 1e9;
     for (const l of limbs) for (const p of l.slice(1)) { const e = Math.hypot(p[0] - c.at[0], (p[1] - c.at[1]) * 1.2 + (p[1] > c.at[1] ? 0.6 : 0), p[2] - c.at[2]); if (e < d) { d = e; best = p; } }
     const t = best[3] * 0.55, m = [0, 1, 2].map((i) => (best[i] + c.at[i]) / 2 + crook() * 0.6);
-    bough(near.wood, [[best[0], best[1], best[2], t], [m[0], m[1] + d * 0.06, m[2], t * 0.6], [...[0, 1, 2].map((i) => m[i] + (c.at[i] - m[i]) * 0.7), t * 0.15]], 4, s.bark);
+    const end = [...[0, 1, 2].map((i) => m[i] + (c.at[i] - m[i]) * 0.7), t * 0.15], from = [best[0], best[1], best[2], t * 1.08];
+    // Three sides, and only long ones bent: these run among the leaves
+    bough(near.wood, s.closed || d < 2.2 ? [from, end] : [from, [m[0], m[1] + d * 0.06, m[2], t * 0.66], end], 3, s.bark);
   }
 
   const cards = Math.max(12, Math.round(area * s.cover * full * (small < 1 ? 1.5 : 1))), spread = Math.sqrt(area / count) * 0.62, m = new THREE.Matrix4(), e = new THREE.Euler(), p = new THREE.Vector3(), n = new THREE.Vector3();
@@ -437,7 +444,7 @@ async function ownTrees(list, ground, time) {
   const pieces = grown.map((level, i) => {
     const spots = all[i].map(([t, y]) => [t.at[0], y + 3, t.at[1]]), [x, , z] = spots[0];
     const piece = { centre: new THREE.Vector3(...[0, 1, 2].map((j) => spots.reduce((n, t) => n + t[j], 0) / spots.length)), fine: false, near: level.near.map(([k, p]) => stand(p, cloth(k))), blocks: [] };
-    for (const m of piece.near) { m.visible = false; m.name = 'surveyed trees'; }
+    for (const m of piece.near) { m.visible = m.castShadow = false; m.name = 'surveyed trees'; }
     for (const [k, p] of level.far) { const key = `${Math.floor(x / BLOCK)},${Math.floor(z / BLOCK)},${k}`; if (!blocks.has(key)) blocks.set(key, []); blocks.get(key).push({ ...p, piece }); }
     return piece;
   });
@@ -487,8 +494,11 @@ export function makeTrees(city, ground, mask) {
       return inst;
     });
     if (kind === 'p') raise(palms);
-    else { const { near, far, wood } = shapes[kind], [mesh] = raise([[far, leaves], [wood, bark]]); levels.push({ centre, mesh, near, far }); }
+    else { const { near, far, wood } = shapes[kind], [mesh] = raise([[far, leaves], [wood, bark]]); levels.push({ centre, mesh, near, far }); shadowOf(mesh, far); }
   }
+
+  /** The same places once more, with the light version, for the shadows alone. */
+  function shadowOf(mesh, far) { const cast = new THREE.InstancedMesh(far, mesh.material, mesh.count); cast.instanceMatrix = mesh.instanceMatrix; cast.name = mesh.name; cast.castShadow = true; mesh.castShadow = false; cast.userData.only = 1 << SHADOW; cast.computeBoundingSphere(); group.add(cast); }
 
   // c3431908CF5533A: clumps spilling over the coping beneath the surveyed trees.
   // Distances from the corner and crown sizes estimated from the cadastral photo.
@@ -510,13 +520,13 @@ export function makeTrees(city, ground, mask) {
     crowns.forEach((m, i) => { mesh.setMatrixAt(i, m); mesh.setColorAt(i, color.setRGB(0.48, 0.68, 0.42)); });
     mesh.castShadow = mesh.receiveShadow = true;
     mesh.computeBoundingSphere();
-    group.add(mesh); levels.push({ centre, mesh, near, far });
+    group.add(mesh); levels.push({ centre, mesh, near, far }); shadowOf(mesh, far);
   }
 
   let pieces = []; const growing = ownTrees(own, ground, time);
   for (const [x, z] of own) if (paved[(Math.floor(z - ground.z0) * 2500 + Math.floor(x - ground.x0)) * 4 + 1] > 127) pits.push([x, ground.top(x, z), z]);
   /** Wait for it before the trees are looked after by others. */
-  group.userData.grown = growing.then((made) => { pieces = made.pieces; group.add(...pieces.flatMap((p) => p.near), ...made.blocks.map((b) => b.mesh)); });
+  group.userData.grown = growing.then((made) => { pieces = made.pieces; group.add(...pieces.flatMap((p) => p.near), ...made.blocks.flatMap((b) => [b.mesh, b.cast])); });
 
   // Trees in the pavement stand in a square of earth with a stone rim.
   const paint = (g, tone) => { const c = color.set(tone).toArray(); g.setAttribute('color', new THREE.Float32BufferAttribute(Array.from({ length: g.attributes.position.count }, () => c).flat(), 3)); return g; };

@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { random } from './buildings.js';
+import { SHADOW } from '../engine/layers.js';
 
 const TILE = 40, NEAR = 34, SEEN = 170;
 const lin = (c) => new THREE.Color().setRGB(...c.map((v) => v / 255), THREE.SRGBColorSpace).toArray();
@@ -224,10 +225,12 @@ export function makePlants(list, soil, ground, { tile = TILE, reach = NEAR } = {
     const pair = shapes[kind].map((shape) => {
       const inst = new THREE.InstancedMesh(shape, material, spots.length);
       spots.forEach(([, x, z, turn, w, h], i) => inst.setMatrixAt(i, m.compose(new THREE.Vector3(x, ground.top(x, z) - 0.02, z), q.setFromAxisAngle(up, turn), new THREE.Vector3(w, h, w))));
-      inst.castShadow = inst.receiveShadow = true; inst.computeBoundingSphere(); group.add(inst);
+      inst.receiveShadow = true; inst.computeBoundingSphere(); group.add(inst);
       return inst;
     });
-    all.push({ near: pair[0], far: pair[1], fine: false });
+    // The far one alone throws the shadows of both
+    const cast = new THREE.InstancedMesh(shapes[kind][1], material, spots.length); cast.instanceMatrix = pair[1].instanceMatrix; cast.castShadow = true; cast.userData.only = 1 << SHADOW; cast.computeBoundingSphere(); group.add(cast);
+    all.push({ near: pair[0], far: pair[1], cast, fine: false });
   }
   if (soil.length) group.add(earth(soil, ground));
   group.userData.update = (camera) => {
@@ -235,7 +238,7 @@ export function makePlants(list, soil, ground, { tile = TILE, reach = NEAR } = {
       const { near, far } = bed, s = near.boundingSphere, d = s.center.distanceToSquared(camera.position);
       bed.fine = d < (s.radius + reach - (bed.fine ? 0 : 3)) ** 2;
       near.visible = bed.fine;
-      far.visible = !bed.fine && d < (s.radius + SEEN) ** 2;
+      far.visible = !bed.fine && (bed.cast.visible = d < (s.radius + SEEN) ** 2); if (bed.fine) bed.cast.visible = true;
     }
   };
   return group;

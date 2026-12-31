@@ -1,9 +1,9 @@
 import * as THREE from 'three';
 import { underPorch } from '../city/seu.js';
 import { DrawList } from './drawlist.js';
+import { ALL, SEEN, SHADOW } from './layers.js';
 
-/** Layers: what the rider sees now, what throws shadows, and everything (for the mirrors in the panes). */
-export const SEEN = 0, SHADOW = 1, ALL = 2;
+export { ALL, SEEN, SHADOW };
 const RAYS = 4096, REACH = 220, CELL = 40, STEPS = 24, GROW = 1.23, FIRST = 2, SPARE = 0.4;
 const MASK = RAYS - 1; // ray indices wrap at a power of two
 const EDGE = Array.from({ length: STEPS }, (_, k) => FIRST * GROW ** k);

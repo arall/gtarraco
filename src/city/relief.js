@@ -265,6 +265,9 @@ export class Relief {
 
   blur(cube, old) { return this.pmrem.fromCubemap(cube, old); }
 
+  /** The card was lost and is back: the mirror is drawn anew from its first side, and the shaders for the change of versions are asked for again. */
+  renew(renderer, scene, camera) { this.side = 0; this.seen = null; if (this.fronts.fades.first) this.fronts.fades.prepare(renderer, scene, camera, this.worn); }
+
   /** The panes mirror the street as it stands around the rider: one side of it a frame, the first time all at once. */
   reflect(renderer, scene, x, y, z) {
     if (!this.side && this.seen && Math.hypot(this.seen[0] - x, this.seen[1] - z) < MIRROR) return;

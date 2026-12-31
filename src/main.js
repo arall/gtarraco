@@ -314,7 +314,7 @@ for (const o of scene.children) if (o !== actors && o !== cars?.group) shed(o, o
 if (relief) relief.mirrors = (x, z) => sight.mirror(x, z);
 paving.userData.changed = (come, gone) => { if (gone) sight.drop(gone); if (come) sight.add(come); };
 const shade = new Shade(renderer, scene, light, sun, actors);
-$('#view').addEventListener('webglcontextrestored', () => { shade.renew(); renewSheets(); });
+$('#view').addEventListener('webglcontextrestored', () => { shade.renew(); renewSheets(); relief?.renew(renderer, scene, camera); });
 trains?.shadows();
 if (cars) cars.changed = () => shade.soon();
 if (relief) relief.changed = relief.fronts.changed = (come, gone, distant) => { if (gone) sight.drop(gone); if (come) { sight.add(come); shed(come, false); if (!distant) shade.soon(); } };

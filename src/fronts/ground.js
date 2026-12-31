@@ -1321,6 +1321,8 @@ export function extras(f, c) {
 // ------------------------------------------------ shutters, garages, gates, passages, plain windows
 /** How far something is let down, 0 to 1. */
 const down = (st) => has(st, 'half open', 'half up', 'half down', 'half drawn') ? 0.5 : has(st, 'nearly closed', 'almost closed') ? 0.86 : has(st, 'open') && !has(st, 'closed') ? 0.15 : 1;
+/** A sheet of `n` by `rows` cells whose holes the shader draws (netMaterial): 4 lazy tongs, 5 scales of wire, 6 slots in a lath. */
+const sieve = (f, x0, x1, h0, h1, o, s, n, rows, form) => f.mesh([[x0, h0, o], [x1, h0, o], [x1, h1, o], [x0, h1, o]], [[0, 0], [n, 0], [n, rows], [0, rows]], s, [(x1 - x0) / n, (h1 - h0) / rows, form]);
 /** A roller curtain in its rails under its box, with whatever is behind when it is up or can be seen through. */
 function curtain(f, x0, x1, h0, h1, o, s, st, at, seed = null, room) {
   const box = Math.min(0.28, (h1 - h0) * 0.1), top = h1 - box, foot = h1 - box - (top - h0) * down(st), rail = shade(s, 0.82), sheer = has(st, 'see-through', 'perforated', 'chain', 'grille', 'mesh'), a = x0 + 0.045, b = x1 - 0.045, z = o + 0.045;
@@ -1330,19 +1332,16 @@ function curtain(f, x0, x1, h0, h1, o, s, st, at, seed = null, room) {
   if (sheer) {
     const T = top - foot, low_ = Math.min(T - 0.2, number(st, /sheet[^,]*? to (\d+\.?\d*) ?m/) ? number(st, /sheet[^,]*? to (\d+\.?\d*) ?m/) - h0 : has(st, 'half mesh', 'half sheet', 'half chain') ? T * 0.48 : has(st, 'full mesh', 'no sheet') ? 0.08 : has(st, 'chain', 'mesh', 'grille') ? Math.min(0.42, T * 0.2) : 0.2), sole = foot + Math.max(0.08, low_), sheet = { ...s, m: 'shutter_metal' }, W = b - a;
     f.quad([a, foot, z], [b, foot, z], [b, sole, z], [a, sole, z], sheet, [0, 0, 1]);
-    if (has(st, 'chain', 'mesh', 'grille')) {   // wire rods hooked into each other: rows of scales
-      const H = top - sole, d0 = Math.max(0.13, Math.sqrt(W * H / (f.mid ? 60 : 150))), n = Math.max(2, Math.round(W / d0)), d = W / n, rows = Math.max(1, Math.round(H / (d * 0.62))), p = H / rows, e = 0.0075;
-      for (let j = 0; j < rows; j++) for (let i = 0; i < n + (j % 2); i++) {
-        const x = a + (i - (j % 2) / 2) * d, y = sole + j * p, L = [[0, 1], [0.2, 0.3], [0.5, 0], [0.8, 0.3], [1, 1]].map(([u, v]) => [x + u * d, y + v * p]), q = z - 0.012 + (j % 2) * 0.006;
-        for (let k = 0; k < 4; k++) { if ((L[k][0] + L[k + 1][0]) / 2 < a || (L[k][0] + L[k + 1][0]) / 2 > b) continue; const [u, v] = [L[k], L[k + 1]], l = Math.hypot(v[0] - u[0], v[1] - u[1]), nx = -(v[1] - u[1]) / l * e, nh = (v[0] - u[0]) / l * e; f.quad([u[0] - nx, u[1] - nh, q], [v[0] - nx, v[1] - nh, q], [v[0] + nx, v[1] + nh, q], [u[0] + nx, u[1] + nh, q], s, [0, 0, 1]); }
-      }
+    if (has(st, 'chain', 'mesh', 'grille')) {   // wire rods hooked into each other: rows of scales, drawn
+      const H = top - sole, d0 = Math.max(0.13, Math.sqrt(W * H / 150)), n = Math.max(2, Math.round(W / d0)), d = W / n, rows = Math.max(1, Math.round(H / (d * 0.62)));
+      sieve(f, a, b, sole, top, z - 0.009, s, n, rows, 5);
     } else if (has(st, 'bars', 'rods')) {   // tubes, tied by uprights
       for (let h = sole + 0.03; h < top - 0.02; h += 0.085) f.box(a, b, h, h + 0.045, z - 0.014, z, s, 'lrk');
       const n = Math.max(1, Math.round(W / 0.4)); for (let i = 1; i < n; i++) f.box(a + W * i / n - 0.008, a + W * i / n + 0.008, sole, top, z - 0.004, z + 0.003, shade(s, 0.85), 'tbk');
     } else {   // sheet with a row of slots in every lath
-      const head = top - 0.16, rows = Math.max(1, Math.round((head - sole) / 0.1)), p = (head - sole) / rows, n = Math.max(2, Math.round(W / Math.max(0.13, Math.sqrt(W * (head - sole) / (f.mid ? 60 : 190))))), d = W / n;
+      const head = top - 0.16, rows = Math.max(1, Math.round((head - sole) / 0.1)), n = Math.max(2, Math.round(W / Math.max(0.13, Math.sqrt(W * (head - sole) / 190))));
       f.quad([a, head, z], [b, head, z], [b, top, z], [a, top, z], sheet, [0, 0, 1]);
-      for (let j = 0; j < rows; j++) { const h = sole + j * p; f.quad([a, h + p * 0.4, z], [b, h + p * 0.4, z], [b, h + p, z], [a, h + p, z], s, [0, 0, 1]); f.quad([a, h + p * 0.4, z], [b, h + p * 0.4, z], [b, h + p * 0.4, z - 0.014], [a, h + p * 0.4, z - 0.014], shade(s, 0.6), [0, -1, 0]); for (let i = 0; i <= n; i++) { const x = a + (i + (j % 2) / 2) * d, e = d * 0.13; if (x - e < b) f.quad([Math.max(a, x - e), h, z], [Math.min(b, x + e), h, z], [Math.min(b, x + e), h + p * 0.4, z], [Math.max(a, x - e), h + p * 0.4, z], s, [0, 0, 1]); } }
+      sieve(f, a, b, sole, head, z, s, n, rows, 6);
     }
   } else {
     const c = { ...s, m: has(st, 'panel') ? s.m : 'shutter_metal' }; f.quad([a, foot, z], [b, foot, z], [b, top, z], [a, top, z], c, [0, 0, 1]);
@@ -1362,12 +1361,19 @@ const HAND = Object.fromEntries(Object.entries({
 const SIGNS = ['.95,.9 .3,1 .05,.6 .2,.1 .8,0|.3,.5 .9,.6', '.1,0 .05,.9 .6,1 .9,.7 .3,.45 .95,0', '.05,1 .1,.2 .5,0 .9,.25 .95,1|.5,.9 .5,.4', '.9,1 .1,.9 .75,.55 .1,.4 .2,.02 .95,.1', '.5,1 .05,.5 .5,0 .95,.5 .5,1|.5,.6 .55,.4', '.05,.05 .15,1 .55,.35 .9,1 .95,0', '.05,.95 .95,.9 .45,.5 .9,0|.1,.45 .1,0'].map((v) => v.split('|').map((l) => l.split(' ').map((p) => p.split(',').map(Number))));
 /** Strokes bent round their points, as a hand draws them. */
 const bend = (l) => (l.length < 3 ? l : l.flatMap((p, i) => (i && i < l.length - 1 ? [mix(p, l[i - 1], 0.22), mix(mix(l[i - 1], l[i + 1], 0.5), p, 0.72), mix(p, l[i + 1], 0.22)] : [p])));
-/** A flat stroke `w` wide with round joints. */
+/** A flat stroke `w` wide, in one band: round at its ends and where it turns sharply (`joints` corners a circle, 0 for none), mitred elsewhere, where a disc would lie hidden in the paint. */
 function stroke(f, pts, w, o, s, joints = 6) {
-  for (let i = 0; i < pts.length; i++) {
-    const p = pts[i], q = pts[i + 1]; if (joints) { const a = arc(p[0], p[1], w / 2, 0, Math.PI * 2 * (joints - 1) / joints, joints - 1); for (let k = 1; k + 1 < joints; k++) f.tri([...a[0], o], [...a[k], o], [...a[k + 1], o], s, [0, 0, 1]); }
-    if (!q) continue; const l = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1, x = -(q[1] - p[1]) / l * w / 2, h = (q[0] - p[0]) / l * w / 2; f.quad([p[0] + x, p[1] + h, o], [q[0] + x, q[1] + h, o], [q[0] - x, q[1] - h, o], [p[0] - x, p[1] - h, o], s, [0, 0, 1]);
-  }
+  const list = pts.filter((p, i) => !i || Math.hypot(p[0] - pts[i - 1][0], p[1] - pts[i - 1][1]) > 1e-5), n = list.length, r = w / 2; if (!n) return;
+  const way = list.slice(1).map((q, i) => { const p = list[i], l = Math.hypot(q[0] - p[0], q[1] - p[1]); return [(q[0] - p[0]) / l, (q[1] - p[1]) / l]; }), side = ([a, b], k = r) => [-b * k, a * k];
+  const round = (p) => { if (!joints) return; const a = arc(p[0], p[1], r, 0, Math.PI * 2 * (joints - 1) / joints, joints - 1); for (let k = 1; k + 1 < joints; k++) f.tri([...a[0], o], [...a[k], o], [...a[k + 1], o], s, [0, 0, 1]); };
+  if (n === 1) { round(list[0]); return; }
+  const sharp = (i) => way[i - 1][0] * way[i][0] + way[i - 1][1] * way[i][1] < 0.7, mitre = (i) => { const a = way[i - 1], b = way[i], l = Math.hypot(a[0] + b[0], a[1] + b[1]), u = [(a[0] + b[0]) / l, (a[1] + b[1]) / l]; return side(u, r / (u[0] * a[0] + u[1] * a[1])); };
+  way.forEach((d, i) => {
+    const p = list[i], q = list[i + 1], a = i && !sharp(i) ? mitre(i) : side(d), b = i + 1 < way.length && !sharp(i + 1) ? mitre(i + 1) : side(d);
+    f.quad([p[0] + a[0], p[1] + a[1], o], [q[0] + b[0], q[1] + b[1], o], [q[0] - b[0], q[1] - b[1], o], [p[0] - a[0], p[1] - a[1], o], s, [0, 0, 1]);
+    if (!i || sharp(i)) round(p);
+  });
+  round(list[n - 1]);
 }
 /** Painted by hand, flat: "filled" fat letters with an outline, or a thin "tag"; without words, signs like letters. On a shutter (`ribbed`) its laths show in the paint. */
 function sprayed(f, e, o, st, ribbed) {
@@ -1393,9 +1399,9 @@ function graffiti(f, x0, x1, h0, h1, o, t, seed) {
   for (let i = 0; i < n; i++) {
     const r = (k) => f.dice(seed, i, k), pts = [];
     for (let j = 0; j <= 18; j++) { const a = j / 18; pts.push([x0 + d * (i + 0.5 + Math.sin(a * 7 + r(1) * 6) * 0.42 + a * 0.3 - 0.15), h0 + H * (0.5 + 0.42 * Math.sin(a * (4 + r(2) * 4) + r(3) * 6))]); }
-    strip(f, pts, 0.03, o + 0.001, 0.001, s);
+    stroke(f, pts, 0.03, o + 0.0015, s, 0);
   }
-  strip(f, [[x0 - 0.1, h0 + H * 0.1], [(x0 + x1) / 2, h0 + H * 0.2], [x1 + 0.15, h0 + H * 0.05]], 0.028, o + 0.001, 0.001, s);
+  stroke(f, [[x0 - 0.1, h0 + H * 0.1], [(x0 + x1) / 2, h0 + H * 0.2], [x1 + 0.15, h0 + H * 0.05]], 0.028, o + 0.0015, s, 0);
 }
 function roller(f, c, g, D) {
   const all = low(g.style), st = all.replace(/sheet[^,]*? to \d+\.?\d* ?m/, ''), s = skin(g.skin, 'shutter_metal', [150, 150, 148]), T = g.h1 - g.h0, seed = seedOf(f, g), room = [g.x0 - 0.6, g.x1 + 0.6, 0, Math.max(2.9, g.h1)], arched = springOf(g) < g.h1 - 0.02;
@@ -1440,12 +1446,11 @@ function garage(f, c, g, D) {
 function gate(f, c, g, D) {
   const st = low(g.style), s = skin(g.skin, 'metal_painted', [44, 46, 48]), o = D + 0.03, wide = g.x1 - g.x0, T = g.h1 - g.h0, wall = shade(c.skinAt((g.x0 + g.x1) / 2, g.h1 + 0.05), 0.9);
   if (has(st, 'folding', 'scissor')) {   // a lazy-tongs grille before a closed shop
-    const n = Math.max(4, Math.round(wide / 0.13)), d = wide / n, k = Math.max(2, Math.round(T / 0.62)), t = (T - 0.1) / k, band = t * 0.62, q = band / 2;
+    const n = Math.max(4, Math.round(wide / 0.13)), d = wide / n, k = Math.max(2, Math.round(T / 0.62));
     f.glass(g.x0, g.x1, g.h0, g.h1, D + 0.004, 1, seedOf(f, g), [g.x0 - 0.6, g.x1 + 0.6, 0, Math.max(2.9, g.h1)]);
+    sieve(f, g.x0, g.x1, g.h0 + 0.05, g.h1 - 0.05, o + 0.022, s, n, k, 4);
+    // The uprights stay solid: seen along the wall it is their depth that shows
     for (let i = 0; i <= n; i++) { const x = Math.min(g.x1 - 0.016, g.x0 + i * d + (i ? -0.007 : 0.002)), mid = i === n >> 1 ? 0.016 : 0; f.box(x - mid, x + 0.014 + mid, g.h0 + 0.03, g.h1 - 0.03, o, o + 0.02 + mid, s, 'tb'); }
-    for (let i = 0; i < n; i++) for (let j = 0; j < k; j++) for (const v of [0, 1]) {   // the tongs come in belts of two crossings, bars alone between them
-      const x = g.x0 + i * d, h = g.h0 + 0.05 + j * t + (t - band) / 2 + v * q; for (const [p, r_] of [[0, q], [q, 0]]) f.quad([x, h + p - 0.011, o + 0.024], [x + d, h + r_ - 0.011, o + 0.024], [x + d, h + r_ + 0.011, o + 0.024], [x, h + p + 0.011, o + 0.024], s, [0, 0, 1]);
-    }
     for (const [x, u] of [[g.x0, 1], [g.x1, -1]]) f.quad([x, g.h1 - 0.24, o + 0.03], [x, g.h1 - 0.2, o + 0.03], [x + u * 0.18, g.h1 - 0.04, o + 0.03], [x + u * 0.14, g.h1 - 0.04, o + 0.03], s, [0, 0, 1]);
     f.box(g.x0, g.x1, g.h0, g.h0 + 0.03, o - 0.01, o + 0.04, STEEL, 'lr'); f.box(g.x0, g.x1, g.h1 - 0.05, g.h1, o - 0.02, o + 0.05, shade(s, 0.8), 'lr'); return;
   }

@@ -449,16 +449,11 @@ const wallLeaf = (c, w, a, b) => a > c.x0 + 0.02 && b < c.x1 - 0.02 && [...c.win
 function louvre(f, x0, x1, h0, h1, o, s) {
   const k = Math.min(0.06, (x1 - x0) * 0.2), t = 0.035, under = shade(s, 0.6), parts = h1 - h0 > 1.5 ? 2 : 1, mid = h0 + (h1 - h0) * 0.42;
   sweep(f, rect(x0, x1, h0, h1), [[-k, o + 0.004], [-k, o + t], [0, o + t], [0, o]], s, { closed: true });
-  f.quad([x0 + k, h0 + k, o + 0.004], [x1 - k, h0 + k, o + 0.004], [x1 - k, h1 - k, o + 0.004], [x0 + k, h1 - k, o + 0.004], shade(s, 0.55), [0, 0, 1]);
   f.quad([x0, h0, o], [x1, h0, o], [x1, h1, o], [x0, h1, o], under, [0, 0, -1]);
   if (parts > 1) f.box(x0 + k, x1 - k, mid - 0.035, mid + 0.035, o, o + t, s, 'lr');
-  const n = Math.min(30, Math.round((h1 - h0 - 2 * k) / (f.mid ? 0.16 : [0.075, 0.085, 0.1, 0.12][thrift]))), p = (h1 - h0 - 2 * k) / n, wide = p - Math.min(p * 0.14, 0.0125);
-  for (let i = 0; i < n; i++) {
-    const a = h0 + k + i * p;
-    if (parts > 1 && Math.abs(a + p / 2 - mid) < 0.04) continue;
-    f.quad([x0 + k, a, o + 0.03], [x1 - k, a, o + 0.03], [x1 - k, a + wide, o + 0.008], [x0 + k, a + wide, o + 0.008], s, [0, 1, 1]);
-    if (!f.mid) f.quad([x0 + k, a, o + 0.03], [x1 - k, a, o + 0.03], [x1 - k, a + 0.006, o + 0.004], [x0 + k, a + 0.006, o + 0.004], under, [0, -1, 0]);   // seen from below it lights the gap
-  }
+  // The slats are drawn: modelled ones are no deeper than 2 cm, and shimmer
+  const slats = { ...s, m: 'slats_wood' };
+  for (const [a, b] of parts > 1 ? [[h0 + k, mid - 0.035], [mid + 0.035, h1 - k]] : [[h0 + k, h1 - k]]) f.quad([x0 + k, a, o + 0.018], [x1 - k, a, o + 0.018], [x1 - k, b, o + 0.018], [x0 + k, b, o + 0.018], slats, [0, 0, 1]);
 }
 
 const BLINDS = {

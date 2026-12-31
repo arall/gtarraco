@@ -709,7 +709,26 @@ function netMaterial() {
     s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\nvarying vec2 vAt; varying vec3 vTint, vWeave; ${NOISE}${LINES}${IVY}`)
       .replace('#include <map_fragment>', `vec2 on = (vWeave.z > .5 ? vec2(vAt.x + vAt.y, vAt.x - vAt.y) * .70711 : vAt) / vWeave.x, wide = fwidth(on);
       diffuseColor = vec4(vTint, 1. - (1. - lines(on.x, vWeave.y, wide.x)) * (1. - lines(on.y, vWeave.y, wide.y)));
-      if (vWeave.z > 2.5) {
+      if (vWeave.z > 3.5) {
+        // vAt counts cells of vWeave.x by vWeave.y metres. Coverage is exact, or fades to its mean where a cell is a few pixels.
+        vec2 f = fwidth(vAt), size = vWeave.xy; float a;
+        if (vWeave.z < 4.5) {
+          float s = fract(vAt.x) * .31, fy = f.y + .31 * f.x, w = .022 / size.y, bars = lines(vAt.x, .014 / size.x, f.x);
+          float tongs = max(max(lines(vAt.y - .19 - s, w, fy), lines(vAt.y - .5 - s, w, fy)), max(lines(vAt.y - .5 + s, w, fy), lines(vAt.y - .81 + s, w, fy)));
+          a = 1. - (1. - bars) * (1. - tongs); a = mix(a, .11 + 3.5 * w, smoothstep(.2, .5, max(f.x, f.y)));
+        } else if (vWeave.z < 5.5) {
+          a = 0.; for (int k = -1; k < 2; k++) {
+            float r = floor(vAt.y) + float(k), x = abs(fract(vAt.x + .5 * mod(r, 2.)) - .5), y = x < .3 ? x : .3 + (x - .3) * 3.5, slope = (x < .3 ? 1. : 3.5) * size.y / size.x;
+            a = max(a, clamp((.0075 - abs(vAt.y - r - y) * size.y / sqrt(1. + slope * slope)) / max(max(f.x * size.x, f.y * size.y), 1e-4) + .5, 0., 1.) * step(0., 1.));
+          }
+          a = mix(a, .17 * .1 / size.x + .06, smoothstep(.18, .42, max(f.x, f.y)));
+        } else {
+          float r = floor(vAt.y), y = vAt.y - r, x = abs(fract(vAt.x - .5 * mod(r, 2.)) - .5);
+          float hole = clamp((x - .13) / max(f.x, 1e-4) + .5, 0., 1.) * clamp((.4 - y) / max(f.y, 1e-4) + .5, 0., 1.) * clamp(y / max(f.y, 1e-4) + .5, 0., 1.);
+          a = 1. - mix(hole, .296, smoothstep(.3, .7, max(f.x, f.y))); diffuseColor.rgb *= 1. - .45 * smoothstep(.09, .0, y - .4) * step(.4, y) * (1. - smoothstep(.1, .4, f.y));
+        }
+        diffuseColor.a = a;
+      } else if (vWeave.z > 2.5) {
         vec3 leaf = ivyLeaf(vAt, vWeave.x, vWeave.y); if (leaf.x < 0.) discard;
         vec3 tint = leaf.y > .95 ? vec3(1.48, 1.21, .66) : leaf.y > .6 ? vec3(1.13, 1.12, .94) : vec3(.76, .86, .8);
         diffuseColor = vec4(vTint * (tint + leaf.z), 1.);
@@ -724,9 +743,9 @@ function netMaterial() {
 function netShadowMaterial() {
   const m = new THREE.MeshDepthMaterial({ side: THREE.DoubleSide });
   m.onBeforeCompile = (s) => {
-    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec2 at; attribute vec3 weave; varying vec2 vAt; varying vec3 vWeave; flat varying float vThread;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvAt = at; vWeave = weave; vThread = weave.z > 1.5 ? 0. : 1. - (1. - weave.y) * (1. - weave.y);');
+    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec2 at; attribute vec3 weave; varying vec2 vAt; varying vec3 vWeave; flat varying float vThread;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvAt = at; vWeave = weave; vThread = weave.z > 3.5 ? (weave.z < 5.5 ? .22 : .7) : weave.z > 1.5 ? 0. : 1. - (1. - weave.y) * (1. - weave.y);');
     s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec2 vAt; varying vec3 vWeave; flat varying float vThread; const int SIEVE[16] = int[16](0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5);' + NOISE + IVY)
-      .replace('#include <map_fragment>', 'if (vWeave.z > 2.5) { if (ivyLeaf(vAt, vWeave.x, vWeave.y).x < 0.) discard; } else { ivec2 texel = ivec2(gl_FragCoord.xy) & 3; if ((float(SIEVE[texel.y * 4 + texel.x]) + .5) / 16. > vThread) discard; }');
+      .replace('#include <map_fragment>', 'if (vWeave.z > 2.5 && vWeave.z < 3.5) { if (ivyLeaf(vAt, vWeave.x, vWeave.y).x < 0.) discard; } else { ivec2 texel = ivec2(gl_FragCoord.xy) & 3; if ((float(SIEVE[texel.y * 4 + texel.x]) + .5) / 16. > vThread) discard; }');
   };
   return m;
 }

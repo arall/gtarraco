@@ -356,13 +356,15 @@ export function dressPen(k, font) {
   k.letterSpacing = `${gap || 0}px`;
 }
 
-/** A drawing made of strokes goes into the pages like a word, 80 high: its font is STROKES and its words are `width:thick~x,y x,y ...|thick~...`; `width/pitch,first:` leaves of them only the shade under the laths of a shutter. */
-export const STROKES = 'strokes';
+/** A drawing made of strokes goes into the pages like a word, 80 high: its font is STROKES and its words are `width:thick~x,y x,y ...|thick~...`; `f` in place of `thick` fills the outline; `width/pitch,first:` leaves of them only the shade under the laths of a shutter. */
+export const STROKES = 'strokes', FILLED = 'filled';
+const isDrawn = (font) => font === STROKES || font === FILLED;
 function drawStrokes(k, words) {
   k.strokeStyle = k.fillStyle = '#fff'; k.lineCap = k.lineJoin = 'round';
   for (const one of words.slice(words.indexOf(':') + 1).split('|')) {
     const [thick, line] = one.split('~'), pts = line.split(' ').map((p) => p.split(',').map(Number));
-    k.lineWidth = +thick; k.beginPath(); pts.forEach((p, i) => (i ? k.lineTo(...p) : k.moveTo(...p))); if (pts.length === 1) k.lineTo(...pts[0]); k.stroke();
+    k.beginPath(); pts.forEach((p, i) => (i ? k.lineTo(...p) : k.moveTo(...p))); if (thick === 'f') { k.fill(); continue; }
+    k.lineWidth = +thick; if (pts.length === 1) k.lineTo(...pts[0]); k.stroke();
   }
   const ribs = /^\d+\/([\d.]+),([\d.]+):/.exec(words); if (!ribs) return;
   const [pitch, first] = [+ribs[1], +ribs[2]], wide = parseFloat(words); k.save(); k.globalCompositeOperation = 'destination-in'; k.fillStyle = 'rgba(255,255,255,.42)'; k.beginPath();
@@ -380,6 +382,40 @@ function seenAs(tint) {
 
 /** How high a word is drawn, in pixels: for the distance, as a rule, and for large letters that one may stand before. */
 const SMALL = 28, PLAIN = 80, LARGE = 160, HUGE = 256, BIG = 0.4;
+
+/** Metres from lath to lath of a shutter: `shutter_metal` of materials.js. */
+const LATH = 0.08;
+/** Strokes [[x, h] points, thick] of one colour as a drawing in the pages of the letters: two triangles, however many strokes. `ribs`: only the shade that the laths of a shutter throw on them. */
+export function drawn(f, strokes, o, ink, ribs) {
+  if (!strokes.length) return;
+  let x0 = Infinity, x1 = -Infinity, h0 = Infinity, h1 = -Infinity; for (const [pts, w] of strokes) for (const [x, h] of pts) { x0 = Math.min(x0, x - w); x1 = Math.max(x1, x + w); h0 = Math.min(h0, h - w); h1 = Math.max(h1, h + w); }
+  const k = 80 / (h1 - h0), n = (v) => +(v * k).toFixed(1), wide = Math.ceil((x1 - x0) * k);
+  f.yard.words.push({ words: `${wide}${ribs ? `/${n(LATH)},${n(h1 % LATH)}` : ''}:${strokes.map(([pts, w]) => `${w ? n(w) : 'f'}~${pts.map(([x, h]) => `${n(x - x0)},${n(h1 - h)}`).join(' ')}`).join('|')}`, font: STROKES, ink, box: [x0, x0 + wide / k, h0, h1], at: (x, h) => f.world(x, h, o), n: f.turn(0, 0, 1) });
+}
+
+/** Metres: what is higher would have fewer than 128 dots a metre in a page (docs/game_standards.md) and is built. */
+const DRAWN = 2;
+/**
+ * Flat shapes { pts: [[x, h] ...], s: skin } one over the other, from `o` outwards by `step`: built while a colour is a quad or less, and drawn, a quad a colour, from the first
+ * that would cost more. `ribbed`: they lie on a shutter, whose laths show.
+ */
+export function shapes(f, list, o, step, ribbed) {
+  const layers = [];
+  for (const { pts, s } of list) {
+    if (pts.length < 3) continue;
+    const xs = pts.map((p) => p[0]), hs = pts.map((p) => p[1]), box = [Math.min(...xs), Math.max(...xs), Math.min(...hs), Math.max(...hs)], key = `${s.m} ${s.t}`, meets = (l) => l.box[0] < box[1] && l.box[1] > box[0] && l.box[2] < box[3] && l.box[3] > box[2];
+    let at = -1; for (let i = layers.length - 1; i >= 0; i--) { if (layers[i].key === key) { at = i; break; } if (meets(layers[i])) break; }   // paint goes to its own colour as long as nothing that covers it lies between
+    if (at < 0) { layers.push({ key, s, box, list: [pts] }); continue; }
+    const l = layers[at]; l.list.push(pts); l.box = [Math.min(l.box[0], box[0]), Math.max(l.box[1], box[1]), Math.min(l.box[2], box[2]), Math.max(l.box[3], box[3])];
+  }
+  const cost = (l) => l.list.reduce((n, p) => n + p.length - 2, 0), high = layers.some((l) => l.box[3] - l.box[2] > DRAWN), first = !f.fine || high ? -1 : layers.findIndex((l) => cost(l) > 2);
+  layers.forEach((l, i) => {
+    const z = o + i * step; if (first < 0 || i < first) { l.list.forEach((p) => f.plate(p, z, l.s)); return; }
+    const [x0, x1, h0, h1] = l.box, e = (h1 - h0) * 0.02, k = PLAIN / (h1 - h0 + 2 * e), n = (v) => +(v * k).toFixed(1), wide = Math.ceil((x1 - x0 + 2 * e) * k), a = x0 - e, top = h1 + e;
+    f.yard.words.push({ words: `${wide}:${l.list.map((p) => `f~${p.map(([x, h]) => `${n(x - a)},${n(top - h)}`).join(' ')}`).join('|')}`, font: FILLED, ink: l.s.t, box: [a, a + wide / k, h0 - e, top], at: (x, h) => f.world(x, h, z), n: f.turn(0, 0, 1) });
+  });
+  if (ribbed && first >= 0) drawn(f, layers.slice(first).flatMap((l) => l.list.map((p) => [p, 0])), o + layers.length * step, [0, 0, 0], true);
+}
 
 /**
  * The words of the fronts, as shares of ink on the pages of one texture. Equal words are kept once and counted; what no front uses any
@@ -408,7 +444,7 @@ export class Letters {
 
   /** Width of a word when it is 80 high, 6 clear at both ends. */
   widthOf(words, font) {
-    if (font === STROKES) return parseFloat(words);
+    if (isDrawn(font)) return parseFloat(words);
     const key = `${font}|${words}`;
     if (!this.wide.has(key)) { this.k.setTransform(1, 0, 0, 1, 0, 0); dressPen(this.k, font); this.wide.set(key, Math.ceil(this.k.measureText(words).width) + 12); }
     return this.wide.get(key);
@@ -453,7 +489,7 @@ export class Letters {
       if (!at) { this.known.set(key, list); this.free([list]); this.known.delete(key); list.forEach((q) => { q.shelf.words = q.shelf.words.filter((v) => v !== q); }); return null; }
       const { page, shelf, x } = at, y = shelf.y;
       k.setTransform(1, 0, 0, 1, 0, 0); k.clearRect(0, 0, w, H); k.setTransform(scale, 0, 0, scale, pad - from, 0);
-      if (font === STROKES) drawStrokes(k, words); else { dressPen(k, font); k.fillStyle = '#fff'; k.textBaseline = 'middle'; k.fillText(words, 6, PLAIN / 2 + 3); }
+      if (isDrawn(font)) drawStrokes(k, words); else { dressPen(k, font); k.fillStyle = '#fff'; k.textBaseline = 'middle'; k.fillText(words, 6, PLAIN / 2 + 3); }
       const px = k.getImageData(0, 0, w, H).data;
       const { data } = this; for (let r = 0; r < H; r++) for (let a = (page * size + y + r) * size + x, end = a + w, b = r * w * 4 + 3; a < end; a++, b += 4) data[a] = px[b];
       const q = { key, page, shelf, x, w, used: 1, last: ++this.clock, u0: (x + pad) / size, u1: (x + pad + to - from) / size, v0: (y + H) / size, v1: y / size, from: from / whole, to: to / whole };
@@ -476,7 +512,7 @@ export class Letters {
   }
 
   /** How high a word of a front should be drawn. */
-  height({ words, font, box: [x0, x1, h0, h1] }, far) { const long = this.widthOf(words, font) / PLAIN; return far ? SMALL : font === STROKES ? (h1 - h0 > 1 ? HUGE : LARGE) : Math.min(h1 - h0, (x1 - x0) / long) > BIG && long * LARGE < this.size ? LARGE : PLAIN; }
+  height({ words, font, box: [x0, x1, h0, h1] }, far) { const long = this.widthOf(words, font) / PLAIN; return far ? SMALL : font === STROKES ? (h1 - h0 > 1 ? HUGE : LARGE) : font === FILLED ? [SMALL, PLAIN, LARGE, HUGE].find((H) => H >= (h1 - h0) * 256) ?? HUGE : Math.min(h1 - h0, (x1 - x0) / long) > BIG && long * LARGE < this.size ? LARGE : PLAIN; }
 
   /** Draws the words of a front that is about to come, for at most `ms`; true when all are there. `made.held` keeps them until `fill` has taken them. */
   prepare(made, ms = 4, far = false) {
@@ -500,10 +536,10 @@ export class Letters {
       for (const H of [HUGE, LARGE, PLAIN, SMALL]) if (H <= want && (p = this.place(words, font, H))) { if (H < want) this.coarse++; break; }
       if (!p) { const key = `${font}|${words}`; if (!this.missing.has(key)) console.error('no room for the letters of', JSON.stringify(words), this.state()); this.missing.set(key, (this.missing.get(key) || 0) + 1); continue; }
       held.push(p);
-      const w = tall * long, a = (x0 + x1) / 2 - w / 2, h = (h0 + h1) / 2, c = new THREE.Color().setRGB(...ink.map((v) => v / 255), THREE.SRGBColorSpace).toArray(), paint = font === STROKES ? seenAs(c) : c;
+      const w = tall * long, a = (x0 + x1) / 2 - w / 2, h = (h0 + h1) / 2, c = new THREE.Color().setRGB(...ink.map((v) => v / 255), THREE.SRGBColorSpace).toArray(), paint = isDrawn(font) ? seenAs(c) : c;
       for (const s of p) {
         const l = a + w * s.from, r = a + w * s.to, q = [[l, h - tall / 2, s.u0, s.v0], [r, h - tall / 2, s.u1, s.v0], [r, h + tall / 2, s.u1, s.v1], [l, h + tall / 2, s.u0, s.v1]];
-        for (const i of [0, 1, 2, 0, 2, 3]) { part.position.push(...o.map((v, e) => v + dx[e] * q[i][0] + dh[e] * q[i][1])); part.normal.push(...n); part.uv.push(q[i][2], q[i][3]); part.color.push(...paint); part.page.push(s.page + (font === STROKES ? 0.25 : 0)); }
+        for (const i of [0, 1, 2, 0, 2, 3]) { part.position.push(...o.map((v, e) => v + dx[e] * q[i][0] + dh[e] * q[i][1])); part.normal.push(...n); part.uv.push(q[i][2], q[i][3]); part.color.push(...paint); part.page.push(s.page + (isDrawn(font) ? 0.25 : 0)); }
       }
     }
     this.send();

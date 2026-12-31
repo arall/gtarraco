@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { buildSection, opening, shade, skin } from './core.js';
+import { shapes, buildSection, opening, shade, skin } from './core.js';
 import { floorOf } from './floors.js';
 
 // Words that came later: porches, columns, slanting members, gables, domes, patches and paintings. Every one has a cheap version for the distance.
@@ -407,13 +407,15 @@ function patch(f, e, o) {
 function painting(f, e, o, c, write) {
   const { x0, x1, h0, h1 } = e, W = x1 - x0, H = h1 - h0, step = f.fine ? 0.0025 : 0.012, X = (u) => x0 + W * lim(u, 0, 1), Y = (v) => h0 + H * lim(v, 0, 1), z = o + (e.out ?? 0) + 0.004, m = e.ribbed ? 'shutter_metal' : e.cloth || e.out > 0.1 ? 'fabric' : 'stucco_smooth';
   if (e.skin) { f.quad([x0, h0, z], [x1, h0, z], [x1, h1, z], [x0, h1, z], skin(e.skin), [0, 0, 1]); if (e.out > 0.1) f.quad([x0, h0, z - 0.01], [x1, h0, z - 0.01], [x1, h1, z - 0.01], [x0, h1, z - 0.01], shade(skin(e.skin), 0.7), [0, 0, -1]); }
+  let list = [], from = 0; const paint = () => { if (list.length) shapes(f, list, z + step * (1 + from * 0.6), step * 0.6, e.ribbed); list = []; };
   (e.shapes || []).forEach((q, i) => {
     const s = { m, t: q.t || [120, 120, 120] }, k = z + step * (1 + i * 0.6);
-    if (q.text) { if (f.fine || H * (q.box?.[3] - q.box?.[2] || 1) > 0.5) write(f, q, X(q.box?.[0] ?? 0), X(q.box?.[1] ?? 1), Y(q.box?.[2] ?? 0), Y(q.box?.[3] ?? 1), k); return; }
+    if (q.text) { paint(); from = i + 1; if (f.fine || H * (q.box?.[3] - q.box?.[2] || 1) > 0.5) write(f, q, X(q.box?.[0] ?? 0), X(q.box?.[1] ?? 1), Y(q.box?.[2] ?? 0), Y(q.box?.[3] ?? 1), k); return; }
     const n = f.fine ? 20 : 8; let P = q.points ? q.points : q.circle ? range(n, (j) => [q.circle[0] + cos(TAU * j / n) * q.circle[2], q.circle[1] + sin(TAU * j / n) * (q.circle[3] ?? q.circle[2] * W / H)]) : q.box ? [[q.box[0], q.box[2]], [q.box[1], q.box[2]], [q.box[1], q.box[3]], [q.box[0], q.box[3]]] : [];
     if (P.length < 3) return; if (q.curve && f.fine) P = smooth([...P, P[0]], 4).slice(0, -1);
-    f.plate(P.map(([u, v]) => [X(u), Y(v)]), k, s);
+    list.push({ pts: P.map(([u, v]) => [X(u), Y(v)]), s });
   });
+  paint();
 }
 /** A forged arm with flat white dishes, as along Carrer Major. */
 export function discLamp(f, e, o, s, out) {

@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { STROKES, dressPen, opening, shade, skin } from './core.js';
+import { drawn, dressPen, opening, shade, shapes, skin } from './core.js';
 import { MORE_EXTRAS, discLamp, domeAwning, glazing, porch } from './more.js';
 import { shopSeed } from './materials.js';
 import { ivy } from './ivy.js';
@@ -656,7 +656,7 @@ function display(f, x0, x1, z, h1, o0, o1, inside, st, i) {
   }
 }
 function poster(f, x0, x1, h0, h1, o, t, words, i, ink = inkOn(t), st = '') {
-  const w = x1 - x0, h = h1 - h0, two = mix(t, bright(t) > 120 ? [50, 60, 74] : [240, 232, 214], 0.7), P = (...c) => S('panel', ...c), X = (k) => x0 + w * k, H = (k) => h0 + h * k, z = o + 0.0055, shape = (pts, c, up = 0) => f.plate(pts.map(([a, b]) => [X(a), H(b)]), z + up * 0.001, c), oval = (a, b, ra, rb, c, up, n = 14) => shape(arc(0, 0, 1, 0, Math.PI * 2 * (n - 1) / n, n - 1).map(([p, q]) => [a + p * ra, b + q * rb]), c, up);
+  const w = x1 - x0, h = h1 - h0, two = mix(t, bright(t) > 120 ? [50, 60, 74] : [240, 232, 214], 0.7), P = (...c) => S('panel', ...c), X = (k) => x0 + w * k, H = (k) => h0 + h * k, z = o + 0.0055, list = [], shape = (pts, c, up = 0) => list.push({ pts: pts.map(([a, b]) => [X(a), H(b)]), s: c, up }), paint = () => shapes(f, list.sort((a, b) => a.up - b.up), z, 0.0008), oval = (a, b, ra, rb, c, up, n = 14) => shape(arc(0, 0, 1, 0, Math.PI * 2 * (n - 1) / n, n - 1).map(([p, q]) => [a + p * ra, b + q * rb]), c, up);
   f.box(x0, x1, h0, h1, o, o + 0.004, P(...t));
   const flesh = P(214, 164, 134), dark = P(44, 36, 36);
   if (has(st, 'picture')) {   // a few large soft shapes, near the colour of the sheet: a dish, or things standing in a row
@@ -664,6 +664,7 @@ function poster(f, x0, x1, h0, h1, o, t, words, i, ink = inkOn(t), st = '') {
     oval(0.5, mh, 0.44, (hi - lo) * 0.47, tone(hue(1), 0.16), 0, 24);
     if (has(st, 'product', 'bottle')) for (let k = 0; k < 3; k++) { const a = 0.25 + k * 0.25, u = 0.085 + 0.03 * v(k + 10), top = lo + (hi - lo) * (0.62 + 0.24 * v(k + 14)), c = tone(hue(k + 2), 0.5); shape([[a - u, lo + 0.08], [a + u, lo + 0.08], [a + u, top - 0.09], [a + u * 0.45, top - 0.04], [a + u * 0.45, top], [a - u * 0.45, top], [a - u * 0.45, top - 0.04], [a - u, top - 0.09]], c, 1); oval(a, lo + (top - lo) * 0.42, u * 0.72, (top - lo) * 0.13, tone([246, 242, 232], 0.75), 2, 14); }
     else { const y = lo + (hi - lo) * 0.42, ry = Math.min((hi - lo) * 0.3, 0.38 * w / h); oval(0.5, y, 0.38, ry, tone([250, 248, 242], 0.85), 1, 24); oval(0.5, y, 0.29, ry * 0.74, tone(hue(3), 0.22), 2, 22); for (let k = 0; k < 3; k++) { const a = v(7) * 6.28 + k * 2.1; oval(0.5 + Math.cos(a) * 0.12, y + Math.sin(a) * ry * 0.3, 0.13 + 0.05 * v(k + 20), ry * (0.32 + 0.12 * v(k + 24)), tone(hues[(Math.floor(v(3) * 6) + k * 2 + 1) % 6], 0.55), 3 + k, 18); } }
+    paint();
     if (words) { const n = lines(words).length, tall = Math.min(0.2, n * 0.1); letters(f, words, X(0.08), X(0.92), H(0.95 - tall), H(0.95), o + 0.0125, ink, has(st, 'serif') ? 'serif' : 'sans'); }
     return;
   }
@@ -677,6 +678,7 @@ function poster(f, x0, x1, h0, h1, o, t, words, i, ink = inkOn(t), st = '') {
     const a = 0.3 + 0.14 * f.dice(x0, i), hi = words ? 0.6 : 0.88; shape([[0.08, 0.2], [0.92, 0.2], [0.92, hi], [0.08, hi]], P(...mix(t, two, 0.35))); shape([[0.08, 0.2], [0.92, 0.2], [0.92, a], [0.66, a + 0.1], [0.4, a - 0.02], [0.08, a + 0.06]], P(...mix(t, two, 0.65)), 1);
     if (h > 0.6) for (let k = 0; k < 3; k++) flat(f, X(0.08), X(0.92 - 0.3 * f.dice(k, i)), H(0.06 + k * 0.035), H(0.072 + k * 0.035), z, P(...ink));
   }
+  paint();
   if (words) { const n = lines(words).length, tall = Math.min(0.34, n * 0.13); letters(f, words, X(0.06), X(0.94), H(0.95 - tall), H(0.96), o + 0.0095, ink, has(st, 'serif') ? 'serif' : 'condensed'); }
 }
 function stickers(f, x, h, o) {
@@ -1111,15 +1113,16 @@ Object.assign(EXTRAS, {
     const st = low(e.style) + low(e.text), { x0, x1, h0, h1 } = e, w = x1 - x0, t = h1 - h0, m = (x0 + x1) / 2, P = (...c) => S('stucco_smooth', ...c), z = o + 0.004, step = f.fine ? 0.005 : 0.02;
     if (has(st, 'heart')) {
       if (e.skin) flat(f, x0, x1, h0, h1, z, skin(e.skin)); if (!f.fine) return;
-      const r = Math.min(0.16, t * 0.3, w * 0.3), n = Math.max(1, Math.min(14, Math.round(w * t / (r * r * 9)))), ink = P(...(e.ink || [196, 40, 48]));
-      for (let i = 0; i < n; i++) { const k = r * (0.55 + 0.45 * f.dice(x0, i, 101)); f.plate(heart(x0 + r + (w - 2 * r) * (i + 0.2 + 0.6 * f.dice(x0, i, 102)) / n, h0 + r + (t - 2 * r) * f.dice(x0, i, 103), k), z + step, shade(ink, 0.9 + 0.2 * f.dice(i, 104))); }
+      const r = Math.min(0.16, t * 0.3, w * 0.3), n = Math.max(1, Math.min(14, Math.round(w * t / (r * r * 9)))), list = [], ink = P(...(e.ink || [196, 40, 48]));
+      for (let i = 0; i < n; i++) { const k = r * (0.55 + 0.45 * f.dice(x0, i, 101)); list.push({ pts: heart(x0 + r + (w - 2 * r) * (i + 0.2 + 0.6 * f.dice(x0, i, 102)) / n, h0 + r + (t - 2 * r) * f.dice(x0, i, 103), k), s: shade(ink, 0.9 + 0.2 * f.dice(i, 104)) }); }
+      shapes(f, list, z + step, step / 6);
       return;
     }
     if (has(st, 'flower')) {
       if (e.skin) flat(f, x0, x1, h0, h1, z, skin(e.skin)); if (!f.fine) return;
-      const R = Math.min(w, t) / 2, c = (h0 + h1) / 2, gold = P(...(e.ink || [232, 164, 40]));
-      for (const [k, n, q] of [[1, 12, 0.85], [0.78, 12, 1.08]]) for (let i = 0; i < n; i++) { const a = Math.PI * 2 * (i + (k < 1 ? 0.5 : 0)) / n, u = [Math.cos(a), Math.sin(a)], p = (l, s_) => [m + u[0] * R * l - u[1] * R * s_, c + u[1] * R * l + u[0] * R * s_]; f.plate([p(0.3 * k, -0.09), p(0.7 * k, -0.13), p(k, 0), p(0.7 * k, 0.13), p(0.3 * k, 0.09)], z + (k < 1 ? 2 : 1) * step, shade(gold, q)); }
-      f.plate(arc(m, c, R * 0.34, 0, Math.PI * 1.875, 15), z + 3 * step, P(112, 66, 34)); return;
+      const R = Math.min(w, t) / 2, c = (h0 + h1) / 2, gold = P(...(e.ink || [232, 164, 40])), list = [];
+      for (const [k, n, q] of [[1, 12, 0.85], [0.78, 12, 1.08]]) for (let i = 0; i < n; i++) { const a = Math.PI * 2 * (i + (k < 1 ? 0.5 : 0)) / n, u = [Math.cos(a), Math.sin(a)], p = (l, s_) => [m + u[0] * R * l - u[1] * R * s_, c + u[1] * R * l + u[0] * R * s_]; list.push({ pts: [p(0.3 * k, -0.09), p(0.7 * k, -0.13), p(k, 0), p(0.7 * k, 0.13), p(0.3 * k, 0.09)], s: shade(gold, q) }); }
+      list.push({ pts: arc(m, c, R * 0.34, 0, Math.PI * 1.875, 15), s: P(112, 66, 34) }); shapes(f, list, z + step, step); return;
     }
     // Sky, hills, a row or two of Roman arches, big blocks at the foot.
     const sky = skin(e.skin, 'stucco_smooth', [120, 178, 206]), sand = P(...(e.ink || [206, 158, 98])), hill = (base, amp, p) => Array.from({ length: 13 }, (_, i) => [x1 - w * i / 12, h0 + t * (base + amp * Math.sin(i / 12 * 5 + p + x0))]);
@@ -1361,15 +1364,6 @@ const HAND = Object.fromEntries(Object.entries({
 const SIGNS = ['.95,.9 .3,1 .05,.6 .2,.1 .8,0|.3,.5 .9,.6', '.1,0 .05,.9 .6,1 .9,.7 .3,.45 .95,0', '.05,1 .1,.2 .5,0 .9,.25 .95,1|.5,.9 .5,.4', '.9,1 .1,.9 .75,.55 .1,.4 .2,.02 .95,.1', '.5,1 .05,.5 .5,0 .95,.5 .5,1|.5,.6 .55,.4', '.05,.05 .15,1 .55,.35 .9,1 .95,0', '.05,.95 .95,.9 .45,.5 .9,0|.1,.45 .1,0'].map((v) => v.split('|').map((l) => l.split(' ').map((p) => p.split(',').map(Number))));
 /** Strokes bent round their points, as a hand draws them. */
 const bend = (l) => (l.length < 3 ? l : l.flatMap((p, i) => (i && i < l.length - 1 ? [mix(p, l[i - 1], 0.22), mix(mix(l[i - 1], l[i + 1], 0.5), p, 0.72), mix(p, l[i + 1], 0.22)] : [p])));
-/** Metres from lath to lath of a shutter: `shutter_metal` of materials.js. */
-const LATH = 0.08;
-/** Strokes [[x, h] points, thick] of one colour as a drawing in the pages of the letters: two triangles, however many strokes. `ribs`: only the shade that the laths of a shutter throw on them. */
-function drawn(f, strokes, o, ink, ribs) {
-  if (!strokes.length) return;
-  let x0 = Infinity, x1 = -Infinity, h0 = Infinity, h1 = -Infinity; for (const [pts, w] of strokes) for (const [x, h] of pts) { x0 = Math.min(x0, x - w); x1 = Math.max(x1, x + w); h0 = Math.min(h0, h - w); h1 = Math.max(h1, h + w); }
-  const k = 80 / (h1 - h0), n = (v) => +(v * k).toFixed(1), wide = Math.ceil((x1 - x0) * k);
-  f.yard.words.push({ words: `${wide}${ribs ? `/${n(LATH)},${n(h1 % LATH)}` : ''}:${strokes.map(([pts, w]) => `${n(w)}~${pts.map(([x, h]) => `${n(x - x0)},${n(h1 - h)}`).join(' ')}`).join('|')}`, font: STROKES, ink, box: [x0, x0 + wide / k, h0, h1], at: (x, h) => f.world(x, h, o), n: f.turn(0, 0, 1) });
-}
 /** Painted by hand, flat: "filled" fat letters with an outline, or a thin "tag"; without words, signs like letters. On a shutter (`ribbed`) its laths show in the paint. */
 function sprayed(f, e, o, st, ribbed) {
   const { x0, x1, h0, h1 } = e, ink = S('plain', ...(e.ink || e.skin?.t || [40, 40, 46])), fat = has(st, 'filled'), W = x1 - x0, H = h1 - h0, said = String(e.text || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase(), L = said ? lines(said) : [null], tall = H / L.length;

@@ -93,7 +93,9 @@ function letters() {
 }
 
 /** Pale limestone dressed with the point: `hits` are the marks of bullets, as [x, y, z, radius] in its own frame. */
+const stones = new Map();
 function limestone(hits = [], tone = [0.50, 0.445, 0.35], carved = false) {
+  const key = JSON.stringify([hits, tone, carved]); if (stones.has(key)) return stones.get(key);   // one for all that is of the same stone
   const m = new THREE.MeshStandardMaterial({ color: new THREE.Color().setRGB(...tone), roughness: 0.92 });
   m.onBeforeCompile = (s) => {
     s.uniforms.hits = { value: hits.map((h) => new THREE.Vector4(...h)) };
@@ -111,7 +113,7 @@ function limestone(hits = [], tone = [0.50, 0.445, 0.35], carved = false) {
       { vec3 s = dFdx(-vViewPosition), t = dFdy(-vViewPosition); float h = peck(at) * .005 - pit * .02; vec3 R1 = cross(t, normal), R2 = cross(normal, s); float d = dot(s, R1);
         normal = normalize(abs(d) * normal - sign(d) * (dFdx(h) * R1 + dFdy(h) * R2) * f); }`);
   };
-  m.customProgramCacheKey = () => `limestone${hits.length}${carved}`;
+  m.customProgramCacheKey = () => `limestone${hits.length}${carved}`; stones.set(key, m);
   return m;
 }
 

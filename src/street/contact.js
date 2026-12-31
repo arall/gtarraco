@@ -44,7 +44,7 @@ export function contacts(scene, cars, traffic, crowd) {
       body.getMatrixAt(i,matrix);
       if (near()) vehicle(k);
     }
-    for (const c of raised) if (c !== car) { matrix.copy(c.group.matrixWorld); if (near()) vehicle(c.kind); }
+    for (const c of raised) if (c !== car && c.group.visible) { matrix.copy(c.group.matrixWorld); if (near()) vehicle(c.kind); }
     if (car?.group.visible) { matrix.copy(car.group.matrixWorld); vehicle(car.kind); }
     if (bike?.group.visible) {
       matrix.copy(bike.group.matrixWorld);

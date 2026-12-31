@@ -15,7 +15,7 @@ const body = (look) => { const { bones, joints } = skeletons[look.sex]; return O
 async function stage(temper, { x = 11, z = -2.4, v = 0 } = {}) {
   const { traffic } = scene('open'), c = traffic.all[0], k = { L: 4.1, W: 1.78, H: 1.45, sill: 0.25, doors: [0.285, 0.56, 0.765], axles: [0.8, 3.3], top: () => 1.4, belt: () => 0.9 }, blocks = new Blocks(), ground = { at: () => 0, top: () => 0 };
   traffic.all.length = 1; traffic.kinds.test = { k }; Object.assign(c, { v, temper, name: 'test', code: {}, colour: {} }); c.lane.v = v; if (!v) c.eager = 0;
-  const cars = { kinds: { test: k }, civil: new Set(['test']), all: [], raise(o) { const g = new THREE.Group(); g.position.set(o.x, o.y ?? 0, o.z); g.rotation.y = o.yaw; g.updateMatrixWorld(true); return Object.assign(o, { group: g, kind: k, wheels: [] }); }, fold(o) { this.folded = o; }, stop() {} };
+  const cars = { kinds: { test: k }, civil: new Set(['test']), all: [], raise(o) { const g = new THREE.Group(); g.position.set(o.x, o.y ?? 0, o.z); g.rotation.y = o.yaw; g.updateMatrixWorld(true); return Object.assign(o, { group: g, kind: k, wheels: [] }); }, pose(o) { o.group.position.set(o.x, o.y ?? 0, o.z); o.group.rotation.y = o.yaw; o.group.updateMatrixWorld(true); this.posed = [o.x, o.z]; }, fold(o) { this.folded = o; }, stop() {} };
   const look = { sex: 'woman', age: 40, rhythm: 0.4 }, crowd = { all: [], apart: new Set(), edges: [], near: [{ a: 0, b: 1, l: 80 }], nodes: [[-20, 6], [60, 6]], ground, meet: (a, b, d) => ({ id: Math.floor(d * 1e6), sex: d < 0.5 ? 'woman' : 'man', temper: ['timid', 'normal', 'hot'][Math.floor(d * 30) % 3], voice: null, look: { ...look, sex: d < 0.5 ? 'woman' : 'man' } }), fresh: () => ({ fallen: 0, phones: false, dread: null }), scare() { this.scared = true; return 0; }, struck() {} };
   const got = { freed: 0, told: [], boarded: null, robbed: 0 }, extras = { get: (l, card) => ({ walker: body(l), card, fallen: 0 }), free() { got.freed++; } }, me = { mode: 'foot', x, y: 0, z, yaw: 0, v: 0, low: false };
   const cries = new Cries({ crowd, speaker: () => ({ load() {}, say({ begun }) { begun(1); return true; } }) }); cries.load(); await cries.loading;
@@ -37,6 +37,10 @@ for (const [name, temper] of [['timid', 0.1], ['normal', 0.5], ['hot', 0.9]]) {
 { // broken off before the driver is out: the car goes on, he still sits in it
   const s = await stage(0.5); s.jack.begin(s.c); s.jack.act.runs = false; s.until(() => s.jack.act?.phase === 'pull'); s.step(true);
   assert(!s.jack.on && s.c.lane && !s.c.robbed && s.c.fear > 0 && s.cars.folded && s.door.gone); assert.equal(s.got.freed, 1); assert(!s.got.told.length); }
+{ // the car's own skin and its door are made on the way, out of sight, never both in one frame; shown where the car stands; put away when he turns back
+  const s = await stage(0.5); s.jack.begin(s.c); const a = s.jack.act; a.runs = false; s.step(); assert(a.ready && !a.hung && !a.own); assert.equal(a.ready.group.visible, false); s.step(); assert(a.hung && !a.own && a.phase === 'reach');
+  s.until(() => a.phase === 'open'); assert.equal(a.own, a.ready); assert(a.own.group.visible); assert.deepEqual(s.cars.posed, [s.c.x, s.c.z]);
+  const q = await stage(0.5); q.jack.begin(q.c); const b = q.jack.act; q.step(); q.step(); q.jack.cancel(); assert.equal(q.cars.folded, b.ready); assert(q.door.gone && !q.c.robbed); }
 { // a key still held from walking up does not break it off
   const s = await stage(0.5); s.jack.begin(s.c); s.jack.act.runs = false; for (let i = 0; i < 40; i++) s.step(true); assert(s.jack.on); }
 { // put elsewhere (arrest, hospital) once he is out: told all the same, once

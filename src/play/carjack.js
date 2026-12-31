@@ -65,7 +65,7 @@ export class Carjack {
 
   /** Breaks it off; the driver, if he still sits there, drives away. */
   stop() {
-    const a = this.act; if (!a) return; this.act = null; const { c, o, own, door } = a; door?.end(); this.me.v = 0;
+    const a = this.act; if (!a) return; this.act = null; const { c, o } = a, own = a.own ?? a.ready, door = a.door ?? a.hung; door?.end(); this.me.v = 0;
     if (a.out) { if (!a.told) this.report(o); return; }
     this.extras.free(o); if (own) this.cars.fold(own); if (c.robbed === a) { c.robbed = null; if (c.lane) this.scares(c); }
   }
@@ -89,12 +89,19 @@ export class Carjack {
     // round the nose or the tail, whichever is nearer, when he comes from the other side
     let to = b; const end = Math.sign(z || 1) * (k.L / 2 + 0.55); if (x > -k.W / 2 - 0.2) to = Math.abs(z) < k.L / 2 + 0.35 ? { x, z: end + Math.sign(end) * 0.05 } : { x: b.x - 0.1, z: end };
     const p = this.at(c, to.x, to.z), l = Math.hypot(p.x - me.x, p.z - me.z), there = to === b && l < 0.12;
-    if (!there) { const step = Math.min(l, RUNS * dt + (to === b ? Math.abs(c.v) * dt : 0)), g = { x: me.x + (p.x - me.x) / l * step, z: me.z + (p.z - me.z) / l * step }; if (this.blocks.push(g, 0.24, this.ground.at(g.x, g.z)) && a.t > 1.5 && Math.hypot(g.x - me.x, g.z - me.z) < step * 0.2) { this.stop(); return; } me.yaw = round(me.yaw, Math.atan2(me.x - p.x, me.z - p.z), Math.min(1, dt * 12)); me.x = g.x; me.z = g.z; me.v = Math.min(RUNS, l / Math.max(dt, 1e-3)); return; }
+    if (!there) { const step = Math.min(l, RUNS * dt + (to === b ? Math.abs(c.v) * dt : 0)), g = { x: me.x + (p.x - me.x) / l * step, z: me.z + (p.z - me.z) / l * step }; if (this.blocks.push(g, 0.24, this.ground.at(g.x, g.z)) && a.t > 1.5 && Math.hypot(g.x - me.x, g.z - me.z) < step * 0.2) { this.stop(); return; } me.yaw = round(me.yaw, Math.atan2(me.x - p.x, me.z - p.z), Math.min(1, dt * 12)); me.x = g.x; me.z = g.z; me.v = Math.min(RUNS, l / Math.max(dt, 1e-3)); this.ahead(a, c); return; }
     me.v = 0; if (c.v > STOPS) return;
     // from here on the car stands
-    c.robbed = a; c.v = 0; const { name, year, colour, code, y, pitch, roll } = c; a.own = this.cars.raise({ name, year, colour, code, x: c.x, y, z: c.z, yaw: c.yaw, pitch, roll, edges: [] });
+    while (!this.ahead(a, c)); c.robbed = a; c.v = 0; const { x: X, y, z: Z, yaw, pitch, roll } = c; a.own = Object.assign(a.ready, { x: X, y, z: Z, yaw, pitch, roll }); this.cars.pose(a.own); a.own.group.visible = true;
     for (const w of a.own.wheels) if (w.front) w.hub.rotation.y = c.steer ?? 0; a.own.group.updateMatrixWorld(true);
-    a.door = this.door(a.own); a.k = k; o.walker.group.visible = true; this.cries?.cry('order', 'order', 'player', me, { loud: 0.9 }); this.next('open');
+    a.door = a.hung; a.k = k; o.walker.group.visible = true; this.cries?.cry('order', 'order', 'player', me, { loud: 0.9 }); this.next('open');
+  }
+
+  /** The skin and then the door of the car that will stand there, out of sight, one a frame while he walks up: together they take a frame. True when both are made. */
+  ahead(a, c) {
+    if (!a.ready) { const { name, year, colour, code, x, y, z, yaw, pitch, roll } = c; a.ready = this.cars.raise({ name, year, colour, code, x, y, z, yaw, pitch, roll, edges: [] }); a.ready.group.visible = false; return false; }
+    if (!a.hung) a.hung = this.door(a.ready);
+    return true;
   }
 
   open(a) {

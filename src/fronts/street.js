@@ -1,6 +1,6 @@
 import { Letters, assemble, loadParts } from './core.js';
 import { createMaterials } from './materials.js';
-import { streetSteps } from './floors.js';
+import { readsOf, streetSteps } from './floors.js';
 import { make } from './make.js';
 import { Patch, dropPiece, flat } from './tiles.js';
 import { Fades, meshes } from './fade.js';
@@ -69,7 +69,7 @@ export class StreetFronts {
   /** A part of that, until so many ms on the clock; true when it is measured. */
   treads(f, until) {
     if (f.street !== undefined) return true;
-    f.steps ??= streetSteps(f.spec, f.left, f.right, f.foot, this.ground);
+    f.steps ??= streetSteps(f.spec, f.left, f.right, f.foot, this.ground, readsOf(f.spec, f.left, f.right));
     let step; do step = f.steps.next(); while (!step.done && performance.now() < until);
     if (!step.done) return false;
     f.street = step.value; f.steps = null; return true;

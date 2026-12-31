@@ -95,6 +95,17 @@ export function floorOf({ g, at, F, T, X0, X1, deep, face = 0 }, street) {
 
 /** Which spots of the grid `floorOf` reads: the street 30 cm before the wall, and beyond an open side. */
 export const reads = ({ g, T, X0, X1, L, E, face = 0 }) => { const near = (v, w) => Math.abs(v - w) < 0.2501, len = Math.hypot(E[0] - L[0], E[1] - L[1]), held = (x) => Math.min(-1.5 + Math.ceil((len + 3) / 0.25) * 0.25, Math.max(-1.5, x)), beyond = [g.right === 'open' && held(X1 + T + 0.3), g.left === 'open' && held(X0 - T - 0.3)].filter((v) => v !== false); return (x, o) => near(o, face + 0.3) || beyond.some((v) => near(x, v)); };
+/**
+ * The same for a whole wall that is to be built. Its bands may bring a porch forward, so the street is read from the wall out to beyond the furthest of them;
+ * the builder (more.js) takes the sides of the room from `inner` even where the porch has a plan, `measure` from the plan: both are asked for.
+ */
+export function readsOf(spec, L, E) {
+  const all = porchesOf(spec).map(({ c, g }) => {
+    const outs = [0, ...(c.bands || []).map((b) => (b.out || 0) + 0.004)], open = g.right === 'open' || g.left === 'open', ways = open ? [measure(g, c), ...(g.plan ? [measure({ ...g, plan: undefined }, c)] : [])] : [];
+    return { least: Math.min(...outs) + 0.3 - 0.2501, most: Math.max(...outs) + 0.3 + 0.2501, sides: ways.map((m) => reads({ ...m, L, E })) };
+  });
+  return (x, o) => all.some((q) => (o > q.least && o < q.most) || q.sides.some((side) => side(x, o)));
+}
 /** Measures of a porch, in metres along its wall and out from it. */
 export function measure(g, c) {
   const wide = g.x1 - g.x0, at = (g.openings?.length ? g.openings.map((q) => ({ x0: g.x0, x1: g.x1, h0: g.h0, h1: g.h1, ...q })) : (g.xs?.length ? g.xs : [g.x0]).map((x) => ({ x0: x, x1: x + wide, h0: g.h0, h1: g.h1 }))).sort((p, q) => p.x0 - q.x0), T = g.thick ?? 0.5;

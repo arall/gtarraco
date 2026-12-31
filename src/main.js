@@ -72,9 +72,11 @@ import { makeTitle } from './ui/title.js';
 import { setupPlay } from './play/index.js';
 import { onOption, options, tools } from './play/options.js';
 import { lastPlace } from './play/state.js';
+import { haze } from './engine/haze.js';
 
 const $ = (s) => document.querySelector(s);
 const quick = location.hash.includes('skip') || new URLSearchParams(location.search).has('at');
+haze();
 
 const temporal = new URLSearchParams(location.search).get('aa') === 'taa';   // cheaper, but what stands still trembles a little
 const renderer = new THREE.WebGLRenderer({ canvas: $('#view'), antialias: false, powerPreference: 'high-performance' });

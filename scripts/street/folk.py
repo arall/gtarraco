@@ -239,6 +239,10 @@ def run():
         skeletons[sex] = {'bones': [[n, p, (J[i] - (J[humans.PARENT[i]] if p else 0)).round(5).tolist()] for i, (n, p, _) in enumerate(hb.BONES)], 'joints': J.round(5).tolist()}
         tone = skins(sex)
         mid = lambda f: b.v[[c[0] for c in f]].mean(0)
+        names = [q[0] for q in hb.BONES]
+        legs = b.w[:, [i for i, q in enumerate(names) if q[1:] in ('Thigh', 'Shin', 'Foot', 'Toe')]].sum(1)
+        belly = b.w[:, [names.index('pelvis'), names.index('waist')]].sum(1)
+        of_leg = lambda f: legs[[c[0] for c in f]].mean() > 0.5   # the legs of the base mesh stand as wide as its elbows: only the bones tell
         neck = [f for f in b.faces if mid(f)[1] > NECK and abs(mid(f)[0]) < 1.3]
         rest = [f for f in b.faces if not (mid(f)[1] > NECK and abs(mid(f)[0]) < 1.3)]
         S = f'{hb.PACKS}/makehuman_system_assets'
@@ -289,12 +293,26 @@ def run():
                 arm = lambda m: abs(m[0]) > 2 or m[1] > 0.8
                 where = {'top': (lambda m: arm(m) or (p.get('whole') and m[1] > FOOT)), 'low': lambda m: not arm(m) and m[1] > FOOT, 'shoes': lambda m: m[1] <= FOOT}[p['slot']]
                 under = max(hem + 0.4, -9) if p['slot'] == 'low' or p.get('whole') else None
-                bare = [f for f in rest if where(mid(f)) and (not (p.get('hem')) and not all(c[0] in gone for c in f) if not p.get('hem') else mid(f)[1] < under)]
+                bare = [f for f in rest if (where(mid(f)) or p['slot'] == 'low' and of_leg(f) and mid(f)[1] > FOOT) and not (p['slot'] == 'top' and not p.get('whole') and of_leg(f)) and (not (p.get('hem')) and not all(c[0] in gone for c in f) if not p.get('hem') else mid(f)[1] < under)]
                 if p['slot'] == 'low' and hem < -6.5:
                     bare = []
                 n0 = hb.normals(b.v, [[c[0] for c in f] for f in b.faces])
                 d = cKDTree(pts[used]).query(b.v)[0]
-                into = n0 * (np.clip((0.25 - d) / 0.13, 0, 1) * 0.15)[:, None]
+                deep = np.clip((0.25 - d) / 0.13, 0, 1) * 0.15
+                if p['slot'] == 'low' or p.get('whole'):   # what cloth covers of the thighs stands back further, for it would come through where the hips bend; not near the hem, where one sees in
+                    deep = np.maximum(deep, legs * soft(hem + 0.6, hem + 2.0, b.v[:, 1]) * soft(1.6, 0.6, b.v[:, 1]) * 0.25)
+                # The belly under cloth too, a top brings all of it: only what lies close behind the cloth, so that gaps and necklines keep their skin
+                deep = np.maximum(deep, belly * soft(0.8, 0.4, d) * 0.6)
+                into = n0 * deep[:, None]
+                if p['slot'] == 'top' and not p.get('whole') and b.metres(np.array([0, hem, 0]))[1] > 0.94:
+                    # A top that ends at the waist goes on under the trousers, as if tucked in: when one sits its hem rises, and there is cloth, not skin. Longer ones cover the waist themselves
+                    tucked = [f for f in bare if belly[[c[0] for c in f]].mean() > 0.6 and mid(f)[1] < hem + 0.5]
+                    bare = [f for f in bare if f not in tucked]
+                    if tucked:
+                        near = cKDTree(pts[used]).query(b.v)[1]
+                        at_ = {c[0]: c[1] for t in tris for c in t}
+                        flat = np.array([uvs[at_[used[k]]] for k in near])
+                        g.append(([tuple((c[0], c[0]) for c in t) for t in triangles(tucked)], b.v - n0 * np.minimum(deep, 0.12)[:, None], b.fat - n0 * np.minimum(deep, 0.12)[:, None], flat, b.w, ZONES['top'], g[0][6], g[0][7]))
                 f, uv = skin_uv(b.vt, bare, False) if bare else ([], np.zeros((1, 2)))
                 g.append((triangles(f), b.v - into, b.fat - into, uv, b.w, ZONES['skin'], 0, False))
             save(b, {k: p[k] for k in ('slot', 'as', 'whole') if k in p}, g)

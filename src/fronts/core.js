@@ -379,7 +379,7 @@ function seenAs(tint) {
 }
 
 /** How high a word is drawn, in pixels: for the distance, as a rule, and for large letters that one may stand before. */
-const SMALL = 28, PLAIN = 80, LARGE = 160, HUGE = 384, BIG = 0.4;
+const SMALL = 28, PLAIN = 80, LARGE = 160, HUGE = 256, BIG = 0.4;
 
 /**
  * The words of the fronts, as shares of ink on the pages of one texture. Equal words are kept once and counted; what no front uses any
@@ -455,7 +455,7 @@ export class Letters {
       k.setTransform(1, 0, 0, 1, 0, 0); k.clearRect(0, 0, w, H); k.setTransform(scale, 0, 0, scale, pad - from, 0);
       if (font === STROKES) drawStrokes(k, words); else { dressPen(k, font); k.fillStyle = '#fff'; k.textBaseline = 'middle'; k.fillText(words, 6, PLAIN / 2 + 3); }
       const px = k.getImageData(0, 0, w, H).data;
-      for (let r = 0; r < H; r++) for (let c = 0, a = (page * size + y + r) * size + x, b = r * w * 4 + 3; c < w; c++) this.data[a + c] = px[b + c * 4];
+      const { data } = this; for (let r = 0; r < H; r++) for (let a = (page * size + y + r) * size + x, end = a + w, b = r * w * 4 + 3; a < end; a++, b += 4) data[a] = px[b];
       const q = { key, page, shelf, x, w, used: 1, last: ++this.clock, u0: (x + pad) / size, u1: (x + pad + to - from) / size, v0: (y + H) / size, v1: y / size, from: from / whole, to: to / whole };
       shelf.words.push(q); shelf.words.sort((a, b) => a.x - b.x); list.push(q);
       this.dirty.add(page);

@@ -6,13 +6,14 @@ let on = false;
 export function packPictures(renderer) { on = renderer.extensions.has('EXT_texture_compression_bptc') && renderer.capabilities.maxTextureSize >= 8192; }
 export const packsPictures = () => on;
 
-function ask(order) {
+/** `make`: draws the picture in place of `order.url`; the drawing is handed over, so it is made again if the worker fails. */
+function ask(order, make) {
   let first, bad; const told = new Promise((f, b) => { first = f; bad = b; });
   const mipmaps = new Promise((done, failed) => {
     const say = (m) => { if (m.fault) { failed(new Error(m.fault)); bad(new Error(m.fault)); } else if (m.mipmaps) done(m.mipmaps); else first(m); };
-    const here = () => import('./picture_worker.js').then(({ read }) => read(order, say)).catch((e) => say({ fault: e.message }));
+    const here = async () => import('./picture_worker.js').then(async ({ read }) => read(make ? { ...order, image: await make() } : order, say)).catch((e) => say({ fault: e.message }));
     let w; try { w = new Worker(new URL('./picture_worker.js', import.meta.url), { type: 'module' }); } catch { here(); return; }
-    w.onmessage = ({ data }) => { say(data); if (data.mipmaps || data.fault) w.terminate(); }; w.onerror = () => { w.terminate(); here(); }; w.postMessage(order);
+    w.onmessage = ({ data }) => { say(data); if (data.mipmaps || data.fault) w.terminate(); }; w.onerror = () => { w.terminate(); here(); }; if (make) make().then((image) => w.postMessage({ ...order, image }, [image])).catch((e) => { w.terminate(); say({ fault: e.message }); }); else w.postMessage(order);
   });
   mipmaps.catch(() => {}); told.catch(() => {});
   return { told, mipmaps };
@@ -28,9 +29,9 @@ function packedTexture(width, height, srgb) {
   return { t, fill: (list) => { t.dispose(); t.mipmaps = list; t.image = { width, height }; t.needsUpdate = true; } };
 }
 
-/** The same for a picture made in the game, turned over as three.js does with a canvas. `make` gives an ImageBitmap; it is asked again by `userData.renew`. */
+/** The same for a picture made in the game, turned over as three.js does with a canvas. `make` gives an ImageBitmap each time it is asked; `userData.renew` does so. */
 export function madePicture(width, height, make) {
-  const { t, fill } = packedTexture(width, height, true), renew = async () => { const image = await make(); await ask({ image, srgb: true }).mipmaps.then(fill).finally(() => image.close()); };
+  const { t, fill } = packedTexture(width, height, true), renew = () => ask({ srgb: true }, make).mipmaps.then(fill);
   Object.assign(t.userData, { ready: renew(), renew }); return t;
 }
 

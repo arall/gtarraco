@@ -432,7 +432,7 @@ export function paintSheets() {
   };
   paint();
   if (packsPictures()) {
-    const map = madePicture(canvas.width, canvas.height, async () => { if (canvas.width === 1) paint(); const image = await createImageBitmap(canvas, { imageOrientation: 'flipY' }); canvas.width = canvas.height = 1; return image; });
+    const map = madePicture(canvas.width, canvas.height, async () => { if (canvas.width === 1) paint(); const image = await createImageBitmap(canvas); canvas.width = canvas.height = 1; return image; });
     ready = map.userData.ready; again = () => map.userData.renew().catch((e) => console.error('sheets', e.message));
     return { map, at };
   }

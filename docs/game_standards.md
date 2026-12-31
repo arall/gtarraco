@@ -56,7 +56,7 @@ In the reference view a metre at d metres is 667 / d pixels. Beyond the distance
 - A surface that repeats (wall, paving, roof, slats, mesh, bricks) is a shader: no memory, sharp at any distance.
 - A single drawing or word is a cell of a shared atlas: 128 dots a metre, 256 at the height of the eyes (one dot a pixel from 5.2 and 2.6 m). No atlas grows a page without its room being measured first.
 - A normal map: 1024 for a monument, 512 for one statue, fetched on the way there.
-- The pictures of the whole ground (`orto.jpg` 4096 x 3113, `ground.webp` 6144 x 4669, `far.jpg` 2048 x 2048, `step.webp` and `yards_ground.webp` 2500 x 1900) take about 290 MB if the card keeps them whole with their smaller copies (worked out, not measured; a telephone gets 2048 at most). Phase 11 gives them a packed format.
+- The pictures of the whole ground (`orto.jpg` 4096 x 3113, `ground.webp` 6144 x 4669, `far.jpg` 2048 x 2048, `step.webp` and `yards_ground.webp` 2500 x 1900) take about 290 MB if the card keeps them whole with their smaller copies (worked out, not measured; a telephone gets 2048 at most). Where the card has BC7 they take a quarter of that: `docs/loading.md`.
 - All memory of pictures: measured in Phase 0, frozen at the gate.
 
 ## Geometry or drawn

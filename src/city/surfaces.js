@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { NOISE } from './ground.js';
 import { phone, shedTexture } from '../engine/lean.js';
+import { greyLayers, packs, putLayer, readPacked } from './packed_scans.js';
 
 /** Surfaces of the houses. The first four are scans; the rest is drawn by the shader. */
 export const S = { plaster: 0, stone: 1, brick: 2, wood: 3, slats: 4, plain: 5 };
@@ -27,11 +28,20 @@ export async function scansReady() { release(); await Promise.all(arrivals); }
 /** Scans as the layers of one texture. It can be used at once: the scans follow. */
 export function stack(names, part) {
   const key = `${part}:${names.join(',')}`;
-  if (!stacks.has(key)) stacks.set(key, makeStack(names, part));
+  if (!stacks.has(key)) stacks.set(key, (part === 'c' && packs() ? packedStack : makeStack)(names, part));
   return stacks.get(key);
 }
 
 let line = Promise.resolve();
+function packedStack(names, part) {
+  const t = greyLayers(SIZE, names.length); let onCard = false; t.onUpdate = () => { onCard = true; };
+  const come = async (n, i) => {
+    await released; const mipmaps = await readPacked(`${n}_${part}`);
+    await (line = line.then(turn).then(() => { putLayer(t, i, mipmaps); if (onCard) t.addLayerUpdate(i); t.needsUpdate = true; }));
+  };
+  names.forEach((n, i) => arrivals.push(come(n, i).catch((e) => console.error('scan', e.message))));
+  return t;
+}
 function makeStack(names, part) {
   const layer = SIZE * SIZE * CHANNELS, data = new Uint8Array(layer * names.length);
   names.forEach((name, i) => {

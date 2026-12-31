@@ -43,6 +43,7 @@ import { zoneOf } from './engine/zone.js';
 import { Shade } from './engine/shade.js';
 import { askFor, askMissing, canWait, compileAhead, preparePaving } from './engine/shaders.js';
 import { phone, shed } from './engine/lean.js';
+import { packScans } from './city/packed_scans.js';
 import { InkUploads } from './engine/ink_uploads.js';
 import { fetchModel } from './engine/packed_model.js';
 import { loadCars } from './street/cars.js';
@@ -81,6 +82,8 @@ renderer.shadowMap.type = THREE.PCFShadowMap;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.05;
 renderer.debug.checkShaderErrors = import.meta.env.DEV;   // asking for the log of a shader holds up the page, at the first use of each
+
+if (!phone && new URLSearchParams(location.search).get('scans') !== 'jpg') packScans(renderer);
 
 const scene = new THREE.Scene();
 scene.fog = new THREE.Fog(0xc6cdd0, 120, 6500);

@@ -13,6 +13,7 @@ The aim: a game in the real town. What moves in it follows figures of Tarragona 
 | `public/cars/roads.json` | the lanes, turns, lights and rights of way; made by `scripts/street/roads.py`, `scripts/street/lanes.mjs`, then `scripts/city/signals_build.py` |
 | `public/city/signals.json`, `src/street/signals.js` | the traffic lights: where they stand, their kind, their clock |
 | `src/street/driving.js`, `jolt.js`, `knocks.js` | how the driven car moves: springs, tyres, knocks; the loading of the physics; what a knock does to the town: dents, fallen lamps, smoke |
+| `src/street/skids.js` | tyre marks: only the hand brake and real slides leave them (`rubs`), only on hard ground (`ground.hard`: road and pavement, without the beds of surveyed streets); 480 stretches at most, in one draw, gone after 45 s; `scripts/checks/skids_check.mjs` |
 | `src/street/traffic.js` | cars that drive near the player |
 | `public/city/railway.json` | the ways of the trains and tracks the map of the town lacked; made by `scripts/street/railway.py` from OpenStreetMap |
 | `public/city/timetable.json` | the trains of a day; made by `scripts/street/timetable.mjs` |

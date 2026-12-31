@@ -1,10 +1,11 @@
 """Takes triangles out of a car of leon_car.py where they are not seen, and tells what each part costs before and after.
 
-python3 lighten.py CAR.npz LIGHT.npz [error] [part=error ...] [street]      error: 1 for the driven car, more for lighter ones; street: without what is not seen from the pavement
+python3 lighten.py CAR.npz LIGHT.npz [error] [part=error ...] [driven|street]      error: 1 for the finest car, more for lighter ones; driven: flat detail comes out of a picture (drawn.py); street: also without what is not seen from the pavement
 What touches (skin, glass, frames, gaps) goes through as one mesh, so that no crack opens; one half is done and the other is its mirror. Where three
 parts meet nothing can be taken out: the walls down to sunken panes are left out and built again from the edges that remain. The normals of the skin are
 those of the solid it was cut from: light runs over few triangles as over many. LIGHT.npz holds them as `|n` and can be drawn with through.py like the full car.
 """
+import itertools
 import json
 import subprocess
 import sys
@@ -16,6 +17,7 @@ import numpy as np
 np.seterr(all='ignore')
 sys.path.insert(0, str(Path(__file__).parent))
 import leon
+from drawn import Picture
 from parts import rim_edges
 
 SKIN = {'skin', 'frame', 'gap', 'skirt', 'windscreen', 'side glass', 'rear glass', 'tail pane', 'intake', 'fog', 'edge', 'reflector', 'headlamp'}
@@ -25,8 +27,19 @@ BLUNT = {'wheel': 38, 'badge': 40, 'grille net': 40, 'intake net': 40, 'dipped b
 
 
 # what a car in the street does without: small things of the cabin, what lies behind lamps and grilles, all beneath
-UNSEEN = {'knob', 'dials', 'needle', 'vent', 'glove box', 'cup holder', 'gaiter', 'lever', 'hand brake', 'arm rest', 'pedal', 'speaker', 'door switch', 'door pull', 'door card', 'belt', 'roof console', 'sun visor', 'stalk', 'column', 'console', 'shelf', 'floor', 'silencer', 'exhaust',
-          'sensor', 'edge', 'tail line', 'tail gap', 'lamp line', 'lamp gap', 'lamp seal', 'grille gap', 'grille floor', 'dipped beam bulb', 'main beam bulb', 'indicator', 'tail indicator', 'intake net', 'grille net', 'fog lamp', 'black', 'lining', 'letters'}
+UNSEEN = {'tunnel', 'knob', 'dials', 'needle', 'vent', 'glove box', 'cup holder', 'gaiter', 'lever', 'hand brake', 'arm rest', 'pedal', 'speaker', 'door switch', 'door pull', 'door card', 'belt', 'roof console', 'sun visor', 'stalk', 'column', 'console', 'shelf', 'floor', 'silencer', 'exhaust',
+          'sensor', 'edge', 'tail line', 'tail gap', 'lamp line', 'lamp gap', 'lamp seal', 'grille gap', 'grille floor', 'dipped beam bulb', 'main beam bulb', 'indicator', 'tail indicator', 'intake net', 'grille net', 'fog lamp', 'black', 'lining', 'letters'} - {'grille floor'}
+
+# what the driven car has in its picture, not in its mesh; behind an opaque lamp or door nothing is left
+PICTURED = {'intake net', 'grille net', 'grille gap', 'letters', 'sensor', 'needle', 'glove box', 'cup holder', 'lamp seal', 'lamp gap', 'lamp line', 'lamp wing', 'day light', 'indicator', 'housing', 'dipped beam bulb', 'main beam bulb', 'tail lamp', 'tail light', 'tail line', 'tail gap', 'tail indicator', 'reversing lamp', 'wheel', 'silencer',
+            ('dials', 'white'), ('dials', 'chrome'), ('dials', 'red glow'), ('console', 'white'), ('console', 'button'), ('console', 'red glow'), ('console', 'hole'), ('console', 'chrome'), ('dashboard', 'white'), ('dashboard', 'button'), ('dashboard', 'chrome'), ('vent', 'white'), ('vent', 'button'), ('vent', 'dash'), ('vent', 'chrome'),
+            ('steering wheel', 'hole'), ('steering wheel', 'button'), ('pedal', 'rubber'), ('roof console', 'white'), ('speaker', 'button')} - {'letters'}
+DRIVEN = {'tunnel': 3, 'skin': 1.8, 'light': .2, 'grille chrome': 1.2, 'grille rim': 1.6, 'seat': 3.6, 'rear seat': 5, 'head rest': 3, 'rear head rest': 5, 'lining': 12, 'arch': 8, 'floor': 8, 'belt': 3, 'badge': 1, 'letters': .8, 'knob': 1.6, 'dials': 1, 'console': 1.5, 'dashboard': 2.2, 'vent': 1.5, 'door card': 4, 'door pull': 3, 'steering wheel': 1.5, 'mirror': 1.6, 'mirror foot': 3, 'handle': 1.6,
+          'inside mirror': 2.5, 'arm rest': 4, 'roof console': 4, 'sun visor': 5, 'shelf': 8, 'pedal': 3, 'bezel': 2, 'dipped beam': 5, 'main beam': 5, 'rear wiper': 2, 'wiper': 2, 'spoiler': 2, 'fog frame': 1.6, 'hand brake': 2.5, 'lever': 1.5, 'gaiter': 3, 'column': 4, 'stalk': 2, 'speaker': 2, 'door switch': 2.5, 'grille floor': 2, 'plain wheel': 0}
+
+STREET = {**DRIVEN, 'skin': 4.4, 'light': .1, 'seat': 40, 'head rest': 20, 'rear seat': 45, 'rear head rest': 16, 'steering wheel': 16, 'dashboard': 22, 'badge': 3.5, 'mirror': 7, 'mirror foot': 14, 'handle': 9, 'inside mirror': 12, 'grille chrome': 4, 'grille rim': 6, 'fog frame': 12, 'spoiler': 6, 'rear wiper': 8, 'wiper': 8,
+          'high brake light': 6, 'plate': 4, 'arch': 20, 'grille floor': 4, 'flat lamp': 0, 'flat wheel': 0}
+MADE = {'': {'wheel', 'bezel', 'dipped beam', 'main beam'}, 'driven': {'plain wheel', 'bezel', 'dipped beam', 'main beam'}, 'street': {'flat wheel', 'flat lamp'}}      # which make of wheel and lamp a level has
 
 
 def clean(p, t):
@@ -80,10 +93,13 @@ def load(src):
     return out
 
 
-def lighten(src, scale=1., own={}, street=False):
+def lighten(src, scale=1., own={}, level=''):
     parts, head, blob, meta = load(src), [], [], []
-    if street:
-        parts = [q for q in parts if q[1] not in UNSEEN]
+    picture = Picture([(m, n, p, t) for m, n, p, t, _ in parts]) if level else None
+    own = {**{'': {}, 'driven': DRIVEN, 'street': STREET}[level], **own}
+    other = set().union(*MADE.values()) - MADE[level]
+    cap = lambda q: q[1] == 'badge' and np.abs(q[2][:, 0]).min() > .5      # the badge on a wheel, drawn in the street
+    parts = [q for q in parts if q[1] not in other and not (level and (q[1] in PICTURED or (q[1], q[0]) in PICTURED)) and not (level == 'street' and (q[1] in UNSEEN or cap(q)))]
     told = {}
 
     def give(P, N, T, error, light, what, flags=()):
@@ -120,16 +136,24 @@ def lighten(src, scale=1., own={}, street=False):
         subprocess.run(['node', str(Path(__file__).parent / 'simplify.mjs'), d + '/in', d + '/out'], check=True)
         got = Path(d, 'out').read_bytes()
     line, rest = got.split(b'\n', 1)
-    out, at = {}, 0
+    out, at, number = {}, 0, itertools.count()
+    if picture:
+        out['@colour'], out['@rm'] = picture.images()
 
     def keep(mat, name, p, n, t, twin):
         used, back = np.unique(t, return_inverse=True)
         p, n, t = p[used], n[used], back.reshape(-1, 3)
         for side in (1, -1)[:1 + twin]:
-            k = f'{len(out) // 3}|{mat}|{name}|'
-            out[k + 'p'], out[k + 'n'] = (p * [side, 1, 1]).astype(np.float32), (n * [side, 1, 1]).astype(np.float32)
-            out[k + 't'] = (t if side > 0 else t[:, ::-1]).astype(np.int32)
+            P, N, T = p * [side, 1, 1], n * [side, 1, 1], t if side > 0 else t[:, ::-1]
             told.setdefault(name, [0, 0])[1] += len(t)
+            uv, hit = picture.wear(mat, name, P, T) if picture else (None, np.zeros(len(T), bool))
+            for tone, some, at in ((mat, T[~hit], None), ('drawn', T[hit], uv)):
+                if len(some):
+                    used, back = np.unique(some, return_inverse=True)
+                    k = f'{next(number)}|{tone}|{name}|'
+                    out[k + 'p'], out[k + 'n'], out[k + 't'] = P[used].astype(np.float32), N[used].astype(np.float32), back.reshape(-1, 3).astype(np.int32)
+                    if at is not None:
+                        out[k + 'u'] = at[used].astype(np.float32)
 
     def wall(mat, name, e, p, q):
         """From an edge up in the skin down to `q`."""
@@ -151,7 +175,7 @@ def lighten(src, scale=1., own={}, street=False):
                 wall(sunk[0], sunk[1], e[(p[e][:, :, 0] > 2e-3).any(1)], p, p + sunk[2])
                 p = p + sunk[2]
             keep(mat, name, p, n, t, twin)
-        if len(what) > 1:                                  # edges of arches and sill, where the skin ends, turn inwards
+        if len(what) > 1 and level != 'street':                                  # edges of arches and sill, where the skin ends, turn inwards
             q, t, _ = clean(P, T)
             e = rim_edges(t)
             m = q[e]
@@ -163,7 +187,7 @@ def lighten(src, scale=1., own={}, street=False):
 if __name__ == '__main__':
     src, out, *rest = sys.argv[1:]
     scale = float(rest[0]) if rest else 1.
-    made, told = lighten(src, scale, {k: float(v) for k, v in (q.split('=') for q in rest[1:] if '=' in q)}, 'street' in rest)
+    made, told = lighten(src, scale, {k: float(v) for k, v in (q.split('=') for q in rest[1:] if '=' in q)}, next((q for q in rest if q in ('driven', 'street')), ''))
     np.savez(out, **made)
     print('LIGHT', sum(a for a, _ in told.values()), '->', sum(b for _, b in told.values()), 'triangles')
     print('LIGHT', ', '.join(f'{n} {a}->{b}' for n, (a, b) in sorted(told.items(), key=lambda q: -q[1][1])))

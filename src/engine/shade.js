@@ -26,8 +26,8 @@ export class Shade {
   /** Something was put up: its shadows follow when nothing more has come for some frames. */
   soon() { this.due = 12; }
 
-  /** The card was lost and is back: nothing that was drawn is there any more. */
-  renew() { this.renderer.initRenderTarget(this.kept); this.stale = true; }
+  /** The card was lost and is back: nothing that was drawn is there any more, so this redraw does not wait for its turn. */
+  renew() { this.renderer.initRenderTarget(this.kept); this.stale = this.lost = true; }
 
   /** The shadows lie ahead of the rider, who stands at `at` and looks along `heading`. */
   update(at, heading, fresh) {
@@ -43,7 +43,7 @@ export class Shade {
     const { renderer, light, want, bike } = this, target = light.target.position;
     want.set(at.x + heading.x * AHEAD, at.y, at.z + heading.z * AHEAD);
     if (this.due && !--this.due) this.stale = true;
-    const gone = Math.max(Math.abs(want.x - target.x), Math.abs(want.z - target.z)), town = fresh || gone > LATE || ((this.stale || gone > STEP) && turns.ask('shade'));
+    const gone = Math.max(Math.abs(want.x - target.x), Math.abs(want.z - target.z)), town = fresh || this.lost || gone > LATE || ((this.stale || gone > STEP) && turns.ask('shade'));
     if (town) {
       this.stale = fresh; this.due = 0;   // what is changed by hand is mostly put back at once
       const texel = 170 / light.shadow.mapSize.x * 8;
@@ -57,7 +57,7 @@ export class Shade {
         renderer.setRenderTarget(this.nowhere);
         drawTown(renderer, this.scene, this.nobody);
       } finally { bike.visible = shown; }
-      renderer.copyTextureToTexture(light.shadow.map.depthTexture, this.kept.depthTexture);
+      renderer.copyTextureToTexture(light.shadow.map.depthTexture, this.kept.depthTexture); this.lost = false;
     }
     // The animation stamp already changes on every pose, including when only pedestrians move.
     const pose = bike.visible ? at.stamp : null;

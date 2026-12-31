@@ -49,7 +49,7 @@ for (const [name, parts] of Object.entries(P)) {
 for (const [name, parts] of Object.entries(A)) add(name, () => parts, 0.024, 3300, 500);
 add('crown', crown, 0.024, 8000, 1500);
 for (const [name, make] of Object.entries(GROUPS)) { add(name, make, 0.022, 15000, 2600); if (out[name] && kept[name]) out[name] = kept[name]; }   // near by they come from Blender (sculpture_bake.py), with a picture of their relief: after a change of pose bake them again there
-add('column', column, 0.022, 9000, 900);
+add('column', column, 0.022, 7950, 900);
 add('verdaguer_rock', rock, 0.035, 6500, 800, (p) => p[1] < 0.002);
 add('verdaguer_woman', woman, 0.016, 13500, 1500);
 const bytes = pack(out);

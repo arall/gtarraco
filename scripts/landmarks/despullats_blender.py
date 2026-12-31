@@ -950,7 +950,7 @@ def main():
     fine.data.materials.append(metal)
     if A.draft:
         return shoot(cam, sun, 'fine', views)
-    near = light(fine, 61900, 'near')
+    near = light(fine, 24900, 'near')
     far = light(near, 9000, 'far')
     say('of these about heads and hands', int(sum((np.linalg.norm(points(near.data)[triangles(near.data)[:, 0]] - c, axis=1) < q).sum() for c, q in KEEP)))
     lit(near, fine)      # the rays of the bake follow these

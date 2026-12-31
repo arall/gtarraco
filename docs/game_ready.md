@@ -23,10 +23,10 @@ Three things hold throughout: the look of the town and the fidelity of its known
 | 1 Standards, first version | done | #141 |
 | 2 Pilot: levels | not begun | |
 | 3 Pilot: nothing hidden in the ground | built, short of its targets: old kerbs 332,406 of 260,000, terrain 485,357 of 445,000; what is left would open cracks. Alone 71.2 to 72.0 fps, 26 MB less, start the same | 5f331f4 (#143) |
-| 4 Pilot: flat detail of the fronts drawn | built on a branch, waits for a person's yes | #144 |
+| 4 Pilot: flat detail of the fronts drawn | louvres, shutters and crossed bars of gates drawn; murals, paintings, posters and shop rooms still built | 3286018 (#144) |
 | 5 Vehicles | done: three levels of body and wheel, not four; the far one with wheels up to 1,732 triangles, for with fewer the windscreens turned pale. Trains have a far body from 150 m | d75f113 (#145, #93) |
-| 6 Trees and plants | built on a branch, near trees 758 triangles of 700; no gain in frame time; waits for a person's yes | #146 |
-| 7 A sculpture: Roger de Llúria | built on a branch, waits for a person's yes | #147 |
+| 6 Trees and plants | done, near trees 758 triangles of 700: with less wood the sun showed as a thread along the limbs. No gain in frame time | 6798c19 (#146) |
+| 7 A sculpture: Roger de Llúria | done: 7,900 triangles and a picture of its relief; the figures of the Font del Centenari too (#157) | 264fe40 (#147) |
 | 8 Gate | not begun | |
 | 9 Levels of the whole town | not begun | |
 | 10 Other sculptures, landmarks, yards | not begun | |

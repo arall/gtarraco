@@ -24,6 +24,7 @@ for (let i = 0; i < 3000; i++) { s.touch(2, i * 0.1, slope(i * 0.1), 0, 1); most
 assert.equal(most, 480, 'the ring is full and grows no more');
 for (let i = 0; i < 480; i++) for (const a of [s.parts.from, s.parts.to]) assert.ok(Math.abs(a.getY(i) - slope(a.getX(i))) < 1e-4, 'it lies on the slope');
 { const n = s.next; s.touch(2, 900, 0, 0, 1); s.touch(2, 900.1, 0, 0, 1); assert.equal(s.next, n, 'a car that was moved draws no line across the town'); s.touch(2, 900.2, 0, 0, 0); s.touch(2, 905, 0, 0, 1); assert.equal(s.next, n, 'nor from one slide to the next'); }
+for (const code of [s.mesh.material.vertexShader, s.mesh.material.fragmentShader]) assert.ok(!/\d\.\d+\.|undefined|NaN/.test(code), 'its numbers are written as the card reads them');
 s.update(1); assert.ok(s.mesh.visible); s.update(50); assert.ok(!s.mesh.visible && s.count === 0, 'after its time it is gone and costs nothing');
 
 const g = Object.assign(Object.create(Ground.prototype), { x0: 100, z0: 50 }), px = new Uint8Array([200, 0, 0, 255, 0, 200, 0, 255, 0, 0, 200, 255, 0, 0, 0, 255]); assert.equal(g.hard(100, 50), false, 'unknown ground is not hard'); g.pave(px, 2);

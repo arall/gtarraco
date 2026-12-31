@@ -21,7 +21,7 @@ export class Skids {
         void main() {
           vec4 at = mix(from, to, position.x); vec2 out_ = mix(aside.xy, aside.zw, position.x); at.xz += out_ * position.z; v = position.z;
           float order = next < 0. ? ${MOST}. : mod(float(gl_InstanceID) - next + ${MOST}., ${MOST}.); vec4 e = modelViewMatrix * vec4(at.xyz, 1.);
-          dark = at.w * (1. - smoothstep(${LIFE / 2}., ${LIFE}., now - born)) * smoothstep(0., ${LAST}., order + .5) * (1. - smoothstep(55., 80., -e.z)); gl_Position = projectionMatrix * e;
+          dark = at.w * (1. - smoothstep(${(LIFE / 2).toFixed(1)}, ${LIFE.toFixed(1)}, now - born)) * smoothstep(0., ${LAST}., order + .5) * (1. - smoothstep(55., 80., -e.z)); gl_Position = projectionMatrix * e;
         }`,
       fragmentShader: 'varying float v, dark; void main() { gl_FragColor = vec4(.012, .011, .01, dark * (1. - smoothstep(.55, 1., abs(v)))); }' }));
     this.mesh.frustumCulled = false; this.mesh.visible = false; this.mesh.name = 'skids'; this.mesh.renderOrder = 1;

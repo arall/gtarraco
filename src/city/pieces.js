@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
+import { mergeGeometries, toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
 import { WIDE } from './containers.js';
 
 /**
@@ -77,9 +77,25 @@ export const makePieces = ({ box, rod, turned, paint, thin }) => {
   /** Red-brown planks between bent grey tubes. */
   const tubular = () => [...[0.25, 0.125, 0].map((z) => box(1.8, 0.035, 0.11, 0, 0.44 + z * 0.08, z, WOOD)), ...[[0.55, -0.12], [0.675, -0.16], [0.8, -0.2]].map(([y, z]) => box(1.8, 0.11, 0.035, 0, y, z, WOOD, -0.3)),
     ...ends([-0.86, 0.86], (x) => [tube([[x, 0, 0.36], [x, 0.45, 0.33], [x, 0.62, 0.27], [x, 0.67, 0.1], [x, 0.66, -0.14]], 0.022, STEEL, 16), tube([[x, 0, -0.3], [x, 0.4, -0.1], [x, 0.62, -0.13], [x, 0.86, -0.22]], 0.022, STEEL, 12), tube([[x, 0.42, 0.34], [x, 0.4, 0.1], [x, 0.41, -0.1]], 0.02, STEEL, 6)])];
-  /** White slats that roll over at the top, on cast legs like branches: Via de l'Imperi Romà. */
-  const rolled = () => [...[[0.3, 0.41], [0.25, 0.445], [0.19, 0.45], [0.13, 0.445], [0.07, 0.435], [0.01, 0.43]].map(([z, y]) => box(1.95, 0.022, 0.048, 0, y, z, WHITE)), ...[[0.47, -0.05], [0.53, -0.085], [0.59, -0.115], [0.65, -0.145], [0.71, -0.175], [0.77, -0.21]].map(([y, z]) => box(1.95, 0.05, 0.022, 0, y, z, WHITE, -0.48)), box(1.95, 0.022, 0.05, 0, 0.805, -0.255, WHITE), box(1.95, 0.05, 0.022, 0, 0.78, -0.3, WHITE, 0.5),
-    ...ends([-0.78, 0.78], (x) => [tube([[x, 0.03, 0.3], [x, 0.14, 0.2], [x, 0.26, 0.05], [x, 0.4, -0.03]], 0.027, WHITE, 10), tube([[x, 0.03, -0.33], [x, 0.14, -0.24], [x, 0.26, -0.05], [x, 0.38, 0.12], [x, 0.41, 0.28]], 0.027, WHITE, 12), tube([[x, 0.42, -0.02], [x, 0.6, -0.13], [x, 0.78, -0.23], [x, 0.78, -0.29]], 0.022, WHITE, 10), ball(0.042, x, 0.035, 0.31, WHITE), ball(0.042, x, 0.035, -0.34, WHITE)])];
+  /**
+   * White slats along one curve that rolls over at both ends, on cast legs like branches: the Rambla Nova and Via de l'Imperi Romà.
+   * Measured on the Rambla from four panoramas, 2 cm sure: 2.0 m long, 0.75 high, feet 0.52 apart, the curve and the legs from the side.
+   * Counted to one more or less: 17 slats. Guessed: how thick the slats and the iron are.
+   */
+  const rolled = () => {
+    const curve = new THREE.CatmullRomCurve3([[0.33, 0.35], [0.285, 0.385], [0.2, 0.39], [0.08, 0.37], [0, 0.368], [-0.075, 0.41], [-0.13, 0.5], [-0.175, 0.6], [-0.215, 0.69], [-0.26, 0.735], [-0.31, 0.74], [-0.345, 0.705]].map(([z, y]) => new THREE.Vector3(0, y, z)), false, 'centripetal');
+    const bar = (points, r, n, far, round = 5) => paint(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points.map((p) => new THREE.Vector3(...p)), false, 'centripetal'), thin() ? far : n, r, thin() ? 3 : round), ...WHITE);
+    const foot = (x, z) => paint(new THREE.CylinderGeometry(0.02, 0.04, 0.07, thin() ? 3 : 7, 1, true).translate(x, 0.035, z), ...WHITE);
+    // From afar a slat is its broad side and one edge
+    const slat = (w, h, d) => (thin() ? mergeGeometries([new THREE.PlaneGeometry(w, h).translate(0, 0, d / 2), new THREE.PlaneGeometry(w, d).rotateX(-Math.PI / 2).translate(0, h / 2, 0)]) : new THREE.BoxGeometry(w, h, d));
+    const slats = Array.from({ length: 17 }, (_, i) => { const p = curve.getPointAt(i / 16), t = curve.getTangentAt(i / 16); return paint(slat(i === 0 || i === 16 ? 2.04 : 2, 0.043, 0.03).rotateX(Math.atan2(t.z, t.y)).translate(0, p.y, p.z), ...WHITE); });
+    return [...slats, bar([[0, 0.4, -0.09], [0, 0.5, -0.15], [0, 0.6, -0.195], [0, 0.7, -0.24]], 0.009, 3, 1, 4),
+      ...ends([-0.885, 0.885], (x) => [foot(x, 0.265), foot(x, -0.26),
+        bar([[x, 0.03, 0.262], [x, 0.12, 0.225], [x, 0.21, 0.15], [x, 0.265, 0.06], [x, 0.28, 0.01], [x, 0.3, -0.05], [x, 0.345, -0.13], [x, 0.42, -0.165], [x, 0.58, -0.215], [x, 0.7, -0.26], [x, 0.71, -0.31]], 0.02, 13, 7, 6),
+        bar([[x, 0.03, -0.258], [x, 0.12, -0.205], [x, 0.205, -0.13], [x, 0.255, -0.05], [x, 0.28, 0.01], [x, 0.3, 0.09], [x, 0.345, 0.19], [x, 0.355, 0.27], [x, 0.33, 0.3]], 0.02, 10, 6, 6),
+        bar([[x, 0.2, 0.165], [x, 0.26, 0.168], [x, 0.34, 0.185]], 0.013, 2, 1), bar([[x, 0.2, -0.135], [x, 0.27, -0.14], [x, 0.35, -0.135]], 0.013, 2, 1),
+        ...(thin() ? [] : [bar([[x, 0.35, 0.15], [x, 0.345, 0.05], [x, 0.345, 0], [x, 0.39, -0.08], [x, 0.44, -0.15]], 0.012, 6, 1, 4), ...[[0.02, 0.318, 0.03], [0.255, 0.318, 0.028]].map(([z, y, r]) => paint(new THREE.TorusGeometry(r, 0.008, 3, 9).rotateY(Math.PI / 2).translate(x, y, z), ...WHITE))])])];
+  };
   /** Iron back like a web and a seat of blue tiles. */
   const mosaic = () => [...Array.from({ length: 14 }, (_, i) => box(0.142, 0.035, 0.42, (i - 6.5) * 0.145, 0.45, 0.02, [[88, 104, 130], [122, 134, 142], [76, 88, 112], [132, 136, 124]][(i * 5) % 4])), box(2.08, 0.05, 0.02, 0, 0.44, 0.24, IRON), box(2.08, 0.05, 0.02, 0, 0.44, -0.2, IRON),
     tube([[-1.03, 0.86, -0.24], [-0.5, 0.92, -0.25], [0, 0.94, -0.25], [0.5, 0.92, -0.25], [1.03, 0.86, -0.24]], 0.02, IRON, 16), tube([[-1.02, 0.54, -0.21], [0, 0.54, -0.21], [1.02, 0.54, -0.21]], 0.014, IRON, 4),
@@ -139,7 +155,7 @@ export const makePieces = ({ box, rod, turned, paint, thin }) => {
 
   return { ...Object.fromEntries(Object.keys(WIDE).flatMap((t) => [[`hooded_${t}`, () => hooded(t)], [`rounded_${t}`, () => rounded(t)]])), clothes,
     hoop: () => [...post(3.62), ...hoop(0, 3.66)], hoop2: () => [...post(3.95), ...arms(3.5, 0.5, GREEN), box(0.24, 0.07, 0.08, 0, 3.84, 0, BRASS), ...[-0.5, 0.5].flatMap((x) => hoop(x, 3.5))], globes, imperi, column,
-    bench: barcino, benchtube: tubular, benchwhite: rolled, benchmosaic: mosaic, benchcorsini: corsini, bin: () => barcelona(false), litter: () => barcelona(false), bincorsini: () => barcelona(true),
+    bench: barcino, benchtube: tubular, benchwhite: rolled, seat: rolled, benchmosaic: mosaic, benchcorsini: corsini, bin: () => barcelona(false), litter: () => barcelona(false), bincorsini: () => barcelona(true),
     fountain: () => canaletes(2), fountain4: () => canaletes(4), fountainarch: arched, fountainwall: walled, fountainblue: blue, fountainpillar: pillar, signal, lights: signal, meter, post: letters, stop: shelter, stoppole: pole, rack, pilona: () => pilona(false), pilonaring: () => pilona(true) };
 };
 

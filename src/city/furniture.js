@@ -75,9 +75,7 @@ const PIECES = {
   lamp2: () => [...lampPost(), turned([[0.068, 3.27], [0.08, 3.36], [0.122, 3.42], [0.122, 3.45], [0.07, 3.48], [0.075, 3.52], [0.1, 3.58], [0.1, 3.67], [0.065, 3.73], [0.06, 3.78], [0.092, 3.85], [0.088, 3.9], [0.04, 3.93], [0.03, 3.96], [0.036, 3.98], [0, 4.02]], 0, 0, CAST, 16),
     ...[-1, 1].flatMap((s) => [paint(new THREE.CylinderGeometry(0.024, 0.036, 0.34, 8).rotateZ(-s * Math.PI / 2).translate(s * 0.25, 3.63, 0), ...CAST), paint(new THREE.CylinderGeometry(0.012, 0.03, 0.1, 8).rotateZ(-s * Math.PI / 2).translate(s * 0.55, 3.63, 0), ...CAST),
       turned([[0.006, 3.28], [0.022, 3.42], [0.034, 3.54], [0.058, 3.58], [0.07, 3.63], [0.058, 3.69]], s * 0.45, 0, CAST, 10), ...holder(s * 0.45, 3.95)])],
-  // The Rambla Nova: white slatted seat, old stone bench, blocks of granite
-  seat: () => [...[0.24, 0.13, 0.02, -0.09].map((z) => box(2.06, 0.03, 0.085, 0, 0.44, z, WHITE)), ...[0.53, 0.63, 0.73, 0.83].map((y, i) => box(2.06, 0.075, 0.025, 0, y, -0.19 - i * 0.035, WHITE, -0.33)),
-    ...[-0.86, 0.86].flatMap((x) => [box(0.045, 0.045, 0.5, x, 0.405, 0.05, WHITE), box(0.045, 0.5, 0.045, x, 0.62, -0.25, WHITE, -0.33), box(0.045, 0.44, 0.05, x, 0.2, 0.24, WHITE, -0.2), box(0.045, 0.44, 0.05, x, 0.2, -0.2, WHITE, 0.3), box(0.05, 0.05, 0.36, x, 0.64, 0.08, WHITE)])],
+  // The Rambla Nova: old stone bench, blocks of granite
   slab: () => [box(1.62, 0.13, 0.5, 0, 0.4, 0, OLD), box(1.54, 0.05, 0.42, 0, 0.31, 0, OLD), box(0.26, 0.34, 0.4, -0.52, 0.15, 0, OLD), box(0.26, 0.34, 0.4, 0.52, 0.15, 0, OLD)],
   block: () => [box(1.95, 0.49, 0.5, 0, 0.265, 0, PALE), box(1.8, 0.1, 0.36, 0, 0, 0, IRON)],
   longblock: () => [box(2.5, 0.5, 0.72, 0, 0.3, 0, [150, 154, 152]), box(2.3, 0.1, 0.55, 0, 0.02, 0, IRON)],
@@ -88,7 +86,7 @@ const PIECES = {
   // Blue plastic post in the road
   flex: () => [rod(0.1, 0.1, 0.03, 0, 0, 0, [40, 78, 108], 12), rod(0.045, 0.045, 0.86, 0, 0.02, 0, [44, 96, 134], 10), ...[0.55, 0.72].map((y) => rod(0.047, 0.047, 0.07, 0, y, 0, [206, 212, 212], 10))],
 };
-const WALLED = { clothes: [1.12, 1.12, 1.6], bench: [1.8, 0.6, 0.8], benchtube: [1.8, 0.6, 0.8], benchwhite: [1.95, 0.6, 0.8], benchcorsini: [1.75, 0.6, 0.8], benchmosaic: [2.1, 0.55, 0.9], fountain4: [1.5, 1.5, 2], fountainarch: [0.6, 0.9, 1.2], fountainwall: [1.4, 1, 2], fountainpillar: [0.85, 0.85, 2], fountainblue: [0.4, 0.4, 1.4], meter: [0.32, 0.32, 1.7], seat: [2.06, 0.6, 0.6], slab: [1.62, 0.5, 0.6], block: [1.95, 0.5, 0.6], longblock: [2.5, 0.72, 0.6], cube: [0.5, 0.5, 0.6], chest: [0.65, 0.5, 1.2], fountain: [1.6, 0.8, 2] };
+const WALLED = { clothes: [1.12, 1.12, 1.6], bench: [1.8, 0.6, 0.8], benchtube: [1.8, 0.6, 0.8], benchwhite: [2.04, 0.68, 0.76], benchcorsini: [1.75, 0.6, 0.8], benchmosaic: [2.1, 0.55, 0.9], fountain4: [1.5, 1.5, 2], fountainarch: [0.6, 0.9, 1.2], fountainwall: [1.4, 1, 2], fountainpillar: [0.85, 0.85, 2], fountainblue: [0.4, 0.4, 1.4], meter: [0.32, 0.32, 1.7], seat: [2.04, 0.68, 0.76], slab: [1.62, 0.5, 0.6], block: [1.95, 0.5, 0.6], longblock: [2.5, 0.72, 0.6], cube: [0.5, 0.5, 0.6], chest: [0.65, 0.5, 1.2], fountain: [1.6, 0.8, 2] };
 const SOLID = { hoop: 0.1, hoop2: 0.1, globes: 0.1, imperi: 0.2, column: 0.12, bincorsini: 0.22, pilona: 0.08, pilonaring: 0.08, stoppole: 0.08, flex: 0.05, lamp1: 0.22, lamp2: 0.22, litter: 0.22, lights: 0.1, arrow: 0.05,  globe: 0.2, lantern: 0.12, mast: 0.14, bollard: 0.1, signal: 0.1, bin: 0.2, tap: 0.18, post: 0.24, table: 0.55, redtable: 0.55, darktable: 0.55, canetable: 0.55, steeltable: 0.55 };
 
 /** What a car can knock over: [kg, m/s of the knock that fells it, m/s that it costs the car]. All guessed. Tables and benches stay: people sit there. */
@@ -109,8 +107,9 @@ function oneRow(list) {
 
 /** Where one sits on a piece: [to the right, out, turn against its front, height]. */
 const cafeSeats = (r, a) => [0, 1, 2, 3].map((i) => { const t = a(i); return [Math.sin(t) * r, Math.cos(t) * r, t + Math.PI, 0.47]; });
-const SEATS = { bench: [[-0.45, 0.02, 0, 0.47], [0.45, 0.02, 0, 0.47]], seat: [[-0.55, 0.04, 0, 0.46], [0.55, 0.04, 0, 0.46]], slab: [[-0.4, 0.05, 0, 0.46], [0.4, 0.05, 0, 0.46]], table: cafeSeats(0.74, (i) => i * Math.PI / 2 + 0.4) };
-for (const k of ['benchtube', 'benchwhite', 'benchcorsini', 'benchmosaic']) SEATS[k] = SEATS.bench;
+const SEATS = { bench: [[-0.45, 0.02, 0, 0.47], [0.45, 0.02, 0, 0.47]], seat: [[-0.55, 0.03, 0, 0.385], [0.55, 0.03, 0, 0.385]], slab: [[-0.4, 0.05, 0, 0.46], [0.4, 0.05, 0, 0.46]], table: cafeSeats(0.74, (i) => i * Math.PI / 2 + 0.4) };
+for (const k of ['benchtube', 'benchcorsini', 'benchmosaic']) SEATS[k] = SEATS.bench;
+SEATS.benchwhite = SEATS.seat;
 for (const k of ['redtable', 'darktable', 'canetable', 'steeltable']) SEATS[k] = cafeSeats(0.7, (i) => i * Math.PI / 2 + 0.12 * (i % 3 - 1));
 
 /** Every piece as one shape, and a thinner one of those that are worth it. */

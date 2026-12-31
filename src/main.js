@@ -295,7 +295,7 @@ const groundContacts = mapOnly ? null : contacts(scene, cars, traffic, crowd);
 scene.updateMatrixWorld(true);
 performance.mark('ride:visibility');
 compileAhead(renderer, scene, camera, scene);   // people, cars and the station have come since
-if (traffic) compileAhead(renderer, scene, camera, samples(Object.values(cars.kinds)[0]));
+if (traffic) compileAhead(renderer, scene, camera, samples(Object.values(cars.kinds)[0], cars.round));
 scene.matrixWorldAutoUpdate = false;
 const sight = new Sight(scene);
 sight.wall(city, ground, relief, new Set([...skip, ...city.buildings.filter((b) => buildings.userData.porches.through(b.id)).map((b) => b.id)]));

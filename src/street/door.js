@@ -29,10 +29,10 @@ function set(uniforms, { from, to, sill, over }, mode) {
 /** One door opens at a time, so these serve all; kept, for the card would compile them anew for each. `skin` is worn by nobody. */
 let stuff = null;
 const wear = () => (stuff ??= (() => { const [door, shell] = [gateUniforms(), gateUniforms()]; return { door, inner: lining(door), shell: lining(shell), cloth: new THREE.MeshStandardMaterial({ color: 0x191a1d, roughness: 0.9 }), trim: new THREE.MeshStandardMaterial({ color: 0x141517, roughness: 0.8, side: THREE.DoubleSide }) }; })());
-/** Meshes with all that a door needs, for `compileAhead`; `k` is any kind of car. */
-export function samples(k) {
+/** Meshes with all that a door needs, for `compileAhead`; `k` is any kind of car, `round` the material of wheels: those of the rows are instances, another program. */
+export function samples(k, round) {
   const w = wear(), some = new THREE.Group(); if (!w.skin) { w.skin = k.alone(new THREE.Vector2()); w.skin.defines.DENTED = ''; }
-  for (const m of [w.inner, w.shell, w.cloth, w.trim, w.skin]) { const o = new THREE.Mesh(k.body, m); o.receiveShadow = true; some.add(o); } return some;
+  for (const m of [w.inner, w.shell, w.cloth, w.trim, w.skin, round]) { const o = new THREE.Mesh(k.body, m); o.receiveShadow = true; some.add(o); } return some;
 }
 /** Lining of the doors and the cabin: the skin seen from within. */
 function lining(gate) {

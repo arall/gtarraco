@@ -276,8 +276,8 @@ def build(add, two, aside, over, badge, region, IN, patch):
     # behind it: a low tunnel, hand brake, two cups, arm rest
     f, e = ends(18, 6)
     rows = [[(x, y_, 1.215 + .47 * ff) for x, y_ in ((-.098, .36), (-.098, .575), (-.090, .590), (-.070, .594), (.070, .594), (.090, .590), (.098, .575), (.098, .36))] for ff in f]
-    add('dash', two(sheet(np.array(rows))), False, 'console')
-    add('dash light', two(sheet(np.array([[(q * .100, y_, s) for y_ in (.36, .560)] for q in (-1,) for s in (1.21, 1.69)]))), False, 'console')
+    add('dash', two(sheet(np.array(rows))), False, 'tunnel')
+    add('dash light', two(sheet(np.array([[(q * .100, y_, s) for y_ in (.36, .560)] for q in (-1,) for s in (1.21, 1.69)]))), False, 'tunnel')
     for s in (1.33, 1.42):
         add('hole', two(turn(lathe([(.040, .0012), (.036, .0008), (.0005, .0008)], 32), rz=np.pi / 2, at=(.030, .5945, s))), False, 'cup holder')
         add('chrome', two(turn(lathe([(.0415, 0), (.0415, .003), (.0385, .003)], 32), rz=np.pi / 2, at=(.030, .5945, s))), False, 'cup holder')

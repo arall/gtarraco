@@ -105,7 +105,7 @@ def net(name, deep, wide, high, tone='gloss'):
         add(tone, two(sheet(np.stack([nose.on(r, deep), nose.on(r.mean(0) + (r - r.mean(0)) * [.95, .85], deep + .018)], 1))), name=name + ' net')
 
 
-for name, deep in (('intake', .085), ('fog', .055)):
+for name, deep in (('intake', .056), ('fog', .055)):
     floor, wall = sunk(*bare(name), np.array([0, 0, deep]))
     add('hole', floor, name=name)
     add('black', wall, name=name)
@@ -402,9 +402,23 @@ WHEEL.append(('steel dark', turn(pad((.05, .15, .10), .5), at=(.010, .035, .105)
 WHEEL.append(('under', two(lathe([(RIM - .021, -.075), (.03, -.075)], 48))))
 WHEEL.append(('rubber', two(lathe([(RIM + .002, .080), (RIM + .010, .0935), (.232, .0985), (.236, .1000), (.262, .1035), (.285, .1010), (R - .012, .0920), (R - .003, .0820), (R, .0700), (R, .0360), (R - .007, .0350), (R - .007, .0290), (R, .0280), (R, .0040), (R - .007, .0030), (R - .007, -.0030), (R, -.0040), (R, -.0280), (R - .007, -.0290), (R - .007, -.0350), (R, -.0360), (R, -.0700), (R - .012, -.0920), (.262, -.1035), (RIM + .010, -.0935), (RIM + .002, -.080)], 120))))
 TRACK = .776
+# the same wheel for the light cars: its bolts, cap and tread are drawn, not made
+RING = lambda n: np.array([(RIM * np.cos(b), RIM * np.sin(b)) for b in np.linspace(0, 2 * np.pi, n, endpoint=False)])
+few = [spin(plan_(w), i * 2 * np.pi / 5) for i in range(5) for w in (W1, W2)]
+a, t = fill(RING(40), .2, few)
+PLAIN = [('alloy', two((stand(a, dish(np.hypot(*a.T))), t)))]
+for q in few:
+    q = np.concatenate([q, q[:1]])
+    m = q[:-1].mean(0)
+    PLAIN.append(('alloy', two(sheet(np.stack([stand(q, dish(np.hypot(*q.T))), stand(m + (q - m) * .84, dish(np.hypot(*q.T)) - .042)], 1)))))
+PLAIN += [('alloy', two(lathe([(RIM + .0050, .088), (RIM - .0005, .0705)], 40))), ('alloy dark', two(lathe([(RIM - .002, .070), (RIM - .020, .0), (RIM - .020, -.085)], 28))), ('steel dark', two(lathe([(.140, .008), (.030, .012)], 20))), ('under', two(lathe([(RIM - .021, -.075), (.03, -.075)], 20))),
+          ('rubber', two(lathe([(RIM + .004, .088), (.236, .1000), (.270, .1030), (R - .008, .0880), (R, .0660), (R, -.0660), (R - .012, -.0920), (.262, -.1030), (RIM + .004, -.088)], 40)))]
+# for cars in the street: a dished plate that wears a picture of the wheel
+FLAT = [('alloy', two(lathe([(RIM + .003, .080), (.130, .046), (.001, .052)], 18))), ('rubber', two(lathe([(RIM + .003, .084), (.262, .1020), (R, .0720), (R, -.0720), (RIM + .010, -.090)], 18)))]
 for a in (0, c.BASE):
-    for m, w_ in WHEEL:
-        add(m, turn(w_, at=(TRACK - (.010 if m == 'rubber' else 0), R, a)), name='wheel')
+    for name_, some in (('wheel', WHEEL), ('plain wheel', PLAIN), ('flat wheel', FLAT)):
+        for m, w_ in some:
+            add(m, turn(w_, at=(TRACK - (.010 if m == 'rubber' else 0), R, a)), name=name_)
     for side in (1, -1):                                    # the badge on the cap reads the right way on both sides
         badge(lambda q, a=a, side=side: np.column_stack([side * (TRACK + .0550 + q[:, 2] * .25), R + q[:, 1], a - side * q[:, 0]]), .46, frame=False)
 
@@ -413,7 +427,7 @@ leon_cabin.build(add, two, aside, over, badge, region, IN, patch)
 
 if __name__ == '__main__':
     out, by = {}, {}
-    INSIDE = {'dashboard', 'steering wheel', 'inside mirror', 'seat', 'rear seat', 'head rest', 'rear head rest', 'roof console', 'sun visor', 'shelf', 'console', 'arm rest', 'door pull', 'speaker', 'vent', 'glove box', 'column', 'stalk', 'knob', 'dials', 'needle', 'door card', 'door switch', 'gaiter', 'lever', 'hand brake', 'pedal', 'belt'}
+    INSIDE = {'dashboard', 'steering wheel', 'inside mirror', 'seat', 'rear seat', 'head rest', 'rear head rest', 'roof console', 'sun visor', 'shelf', 'console', 'arm rest', 'door pull', 'speaker', 'vent', 'glove box', 'column', 'stalk', 'knob', 'dials', 'needle', 'door card', 'door switch', 'gaiter', 'lever', 'hand brake', 'pedal', 'belt', 'tunnel'}
     for i, (m, n, (p, t)) in enumerate(PARTS):
         assert np.isfinite(p).all(), (m, n)
         out[f'{i}|{m}|{n}|p'], out[f'{i}|{m}|{n}|t'] = p.astype(np.float32), t.astype(np.int32)

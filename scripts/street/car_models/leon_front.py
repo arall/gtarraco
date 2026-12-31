@@ -106,6 +106,8 @@ for c in cut + [signal]:
     P = np.stack([lens.on(np.concatenate([c, c[:1]]), .017), lens.on(np.concatenate([c, c[:1]]), .030)], 1)
     p, t = sheet(P)
     add('bezel', (p, np.concatenate([t, t[:, ::-1]])), 'bezel')
+# all that lies in the lamp as one plate, for cars in the street, which wear a picture of it
+add('bezel', skin(np.asarray(Polygon(inner).simplify(.002).exterior.coords)[:-1], .05, .020), 'flat lamp')
 # the long bright line below and up the outer side: a light guide
 low = lamp.onto(outline([(165, 528), (350, 499), (600, 466), (740, 456)], [(740, 456), (850, 470), (950, 495), (1030, 506), (1085, 499), (1140, 468), (1250, 362), (1350, 262), (1455, 157)], n=50), lens, .012)
 add('light', band(low, (.0014, .0022, .0050, .0068, .0066, .0040, .0034, .0026), 0, .005), 'day light')

@@ -14,16 +14,11 @@ from mathutils import Matrix, Vector
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import leon
+from looks import LOOK, PANES
 
 parts, cameras, *jobs = sys.argv[sys.argv.index('--') + 1:]      # jobs: OUT.png=PHOTO:l,t,r,b:width or OUT.png=@ex,ey,es:x,y,s:lens
 bpy.ops.wm.read_factory_settings(use_empty=True)
 s = bpy.context.scene
-LOOK = {'paint': ((.78, .79, .80), .25, 0), 'chrome': ((.80,) * 3, .10, 1), 'gloss': ((.006,) * 3, .14, 0), 'black': ((.014,) * 3, .42, 0), 'hole': ((.002,) * 3, .9, 0), 'under': ((.008,) * 3, .9, 0), 'lamp dark': ((.012, .012, .015), .35, 0), 'bezel': ((.010, .010, .016), .16, 0),
-        'mirror': ((.93,) * 3, .05, 1), 'steel': ((.4,) * 3, .25, 1), 'steel dark': ((.12,) * 3, .4, .9), 'light': ((.80, .81, .83), .18, .3), 'fluted': ((.62, .62, .64), .12, .7), 'grey clear': ((.16, .14, .15), .12, .5), 'red': ((.30, .006, .008), .15, 0), 'red dark': ((.12, .003, .006), .3, 0), 'red deep': ((.55, .012, .020), .2, .2),
-        'red light': ((.85, .02, .02), .25, 0), 'red glow': ((.8, .06, .04), .4, 0), 'white': ((.8,) * 3, .5, 0), 'looking glass': ((.75, .78, .80), .02, 1), 'alloy': ((.50, .51, .53), .30, .8), 'alloy dark': ((.16,) * 3, .4, .8), 'rubber': ((.013,) * 3, .72, 0), 'plate': ((.72,) * 3, .35, 0), 'blue': ((.01, .05, .35), .35, 0),
-        'roof lining': ((.50, .49, .46), .95, 0), 'lining light': ((.22, .215, .21), .85, 0), 'lining': ((.035,) * 3, .85, 0), 'dash': ((.040, .040, .042), .60, 0), 'dash light': ((.20, .195, .19), .65, 0), 'carpet': ((.012,) * 3, 1, 0), 'cloth': ((.045, .047, .052), .9, 0), 'cloth grey': ((.23, .225, .22), .85, 0), 'leather': ((.022,) * 3, .45, 0),
-        'screen': ((.008, .010, .014), .08, 0), 'dials': ((.006,) * 3, .25, 0), 'button': ((.075,) * 3, .5, 0)}
-PANES = {'clear': (.96, .97, .98), 'glass': (.80, .87, .85), 'dark glass': (.20, .22, .23), 'red clear': (.95, .30, .30)}
 
 
 def paint(m):
@@ -38,8 +33,25 @@ def paint(m):
         l.new(g_.outputs['Backfacing'], u.inputs['Value']); l.new(u.outputs[0], f.inputs[0])
         l.new(f.outputs[0], x.inputs[0]); l.new(c.outputs[0], x.inputs[1]); l.new(g.outputs[0], x.inputs[2]); l.new(x.outputs[0], n['Material Output'].inputs[0])
         return a
-    tone, rough, metal = LOOK[m]
     b = n['Principled BSDF']
+    if m == 'drawn':                                       # flat detail out of the picture of drawn.py
+        for name, space, to in (('@colour', 'sRGB', 'Base Color'), ('@rm', 'Non-Color', None)):
+            q = D[name]
+            im = bpy.data.images.new(name, q.shape[1], q.shape[0])
+            im.colorspace_settings.name = space
+            v = np.ones((*q.shape[:2], 4), np.float32)
+            v[..., :q.shape[2]] = q / 255
+            im.pixels.foreach_set(v[::-1].ravel())
+            im.pack()
+            x = n.new('ShaderNodeTexImage')
+            x.image = im
+            if to:
+                l.new(x.outputs[0], b.inputs[to])
+            else:
+                y = n.new('ShaderNodeSeparateColor')
+                l.new(x.outputs[0], y.inputs[0]); l.new(y.outputs[0], b.inputs['Roughness']); l.new(y.outputs[1], b.inputs['Metallic'])
+        return a
+    tone, rough, metal = LOOK[m]
     b.inputs['Base Color'].default_value, b.inputs['Roughness'].default_value, b.inputs['Metallic'].default_value = (*tone, 1), rough, metal
     if m in ('rubber', 'under', 'hole'):
         b.inputs['Specular IOR Level'].default_value = .15
@@ -48,10 +60,13 @@ def paint(m):
     return a
 
 
-SOFT = {'steering wheel', 'seat', 'rear seat', 'head rest', 'rear head rest', 'belt', 'gaiter', 'lever', 'hand brake', 'arm rest', 'door card', 'dashboard', 'knob', 'inside mirror', 'column', 'console', 'pedal', 'roof console', 'sun visor', 'wheel', 'handle', 'mirror', 'mirror foot'}
+SOFT = {'tunnel', 'steering wheel', 'seat', 'rear seat', 'head rest', 'rear head rest', 'belt', 'gaiter', 'lever', 'hand brake', 'arm rest', 'door card', 'dashboard', 'knob', 'inside mirror', 'column', 'console', 'pedal', 'roof console', 'sun visor', 'wheel', 'handle', 'mirror', 'mirror foot'}
 D, mats = np.load(parts), {}
+ALL = {q.split('|')[2] for q in D.files if q.endswith('|p')}
 for key in [q[:-2] for q in D.files if q.endswith('|p')]:
     _, mat, part = key.split('|')
+    if part in ('plain wheel', 'flat wheel', 'flat lamp') and 'wheel' in ALL:
+        continue
     p, t = D[key + '|p'], D[key + '|t']
     # triangles given from both sides are kept once
     k = np.sort(t, 1)
@@ -64,6 +79,10 @@ for key in [q[:-2] for q in D.files if q.endswith('|p')]:
         m.validate()
     m.update()
     m.polygons.foreach_set('use_smooth', np.ones(len(m.polygons), bool))
+    if key + '|u' in D.files:
+        at = np.empty(len(m.loops), int)
+        m.loops.foreach_get('vertex_index', at)
+        m.uv_layers.new(name='picture').data.foreach_set('uv', D[key + '|u'][at].astype(np.float32).ravel())
     if given is not None:
         m.normals_split_custom_set_from_vertices([(x, -z, y) for x, y, z in given.tolist()])
     else:

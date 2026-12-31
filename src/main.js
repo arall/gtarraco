@@ -191,6 +191,7 @@ const terrain = makeTerrain(ground, orto, mask, soil, soilBumps, yards);
 digCircus(terrain, ground, circusGround);
 await loading('trees');
 const trees = makeTrees(city, ground, mask);
+for (const { areas } of surveys) for (const a of areas ?? []) if (['lawn', 'ivy', 'earth', 'gravel'].includes(a.k)) ground.soften(a.p);
 trees.name = 'trees';
 const skip = new Set([CATHEDRAL, STATION]);
 const citySites = makeLandmarks(city, ground, blocks, skip, zone);

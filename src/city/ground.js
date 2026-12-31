@@ -64,6 +64,16 @@ export class Ground {
   /** Remembers where road or pavement lies, a bit a metre, from the picture of streets: `rgba`, `wide` points a row. */
   pave(rgba, wide) { const n = rgba.length / 4, bits = new Uint8Array(Math.ceil(n / 8)); for (let i = 0; i < n; i++) if (Math.max(rgba[i * 4], rgba[i * 4 + 1]) > 127 && rgba[i * 4 + 2] < 128) bits[i >> 3] |= 1 << (i & 7); this.paved = { bits, wide }; }
 
+  /** Beds of a surveyed street: `rings` of points on what the picture has as pavement. */
+  soften(rings) {
+    const { bits, wide } = this.paved ?? {}; if (!bits) return;
+    const zs = rings[0].map((p) => p[1]);
+    for (let j = Math.max(0, Math.floor(Math.min(...zs) - this.z0)); j <= Math.max(...zs) - this.z0; j++) {
+      const z = this.z0 + j + 0.5, cross = []; for (const r of rings) r.forEach((a, i) => { const b = r[(i + 1) % r.length]; if (a[1] > z !== b[1] > z) cross.push((b[0] - a[0]) * (z - a[1]) / (b[1] - a[1]) + a[0]); });
+      cross.sort((a, b) => a - b); for (let c = 0; c + 1 < cross.length; c += 2) for (let i = Math.ceil(cross[c] - this.x0 - 0.5); i + 0.5 < cross[c + 1] - this.x0; i++) if (i >= 0 && i < wide) { const n = j * wide + i; bits[n >> 3] &= ~(1 << (n & 7)); }
+    }
+  }
+
   /** Asphalt, slabs or tiles, not earth, grass or sand. */
   hard(x, z) { const { bits, wide } = this.paved ?? {}, i = Math.floor(z - this.z0) * wide + Math.floor(x - this.x0); return !!bits && (bits[i >> 3] >> (i & 7) & 1) === 1; }
 

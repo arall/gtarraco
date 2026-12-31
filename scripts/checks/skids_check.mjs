@@ -1,8 +1,10 @@
 // Marks of sliding tyres: what leaves them and what does not, with the physics of src/street/driving.js; that the ring never grows, and that they follow the ground.
 import assert from 'node:assert/strict';
 import start from 'jolt-physics/wasm-compat';
+import * as THREE from 'three';
 import { Blocks } from '../../src/engine/blocks.js';
 import { Driving } from '../../src/street/driving.js';
+import { Knocks } from '../../src/street/knocks.js';
 import { Skids, rubs } from '../../src/street/skids.js';
 import { Ground } from '../../src/city/ground.js';
 
@@ -27,6 +29,17 @@ for (let i = 0; i < 480; i++) for (const a of [s.parts.from, s.parts.to]) assert
 for (const code of [s.mesh.material.vertexShader, s.mesh.material.fragmentShader]) assert.ok(!/\d\.\d+\.|undefined|NaN/.test(code), 'its numbers are written as the card reads them');
 s.update(1); assert.ok(s.mesh.visible); s.update(50); assert.ok(!s.mesh.visible && s.count === 0, 'after its time it is gone and costs nothing');
 
+// The whole way, from the slide to the mark: `hard` says what lies under the wheels
+globalThis.innerHeight = 720; globalThis.devicePixelRatio = 1;
+for (const [hard, down, wanted] of [[true, true, true], [false, true, false], [true, false, false]]) {
+  const group = new THREE.Object3D(), wheels = [0, 1, 2, 3].map((i) => { const hub = new THREE.Object3D(); hub.position.set(i % 2 ? 0.78 : -0.78, 0.31, i > 1 ? 1.3 : -1.3); return { hub }; });
+  const k = new Knocks({ ground: { hard: () => hard }, cars: { raised: [] } }), car = { group, wheels, kind, sprung: wheels.map(() => ({ down })) };
+  for (let i = 0; i < 60; i++) { group.position.x = i * 0.2; group.updateMatrixWorld(true); k.update(1 / 60, car, { slip: 0.5, hand: true, speed: 12 }, new THREE.PerspectiveCamera()); }
+  assert.equal(k.skids.count > 40, wanted, `hard ground ${hard}, wheels down ${down}: ${k.skids.count}`); if (wanted) assert.ok(Math.abs(k.skids.parts.to.getY(0) - 0.012) < 1e-4, 'at the foot of the wheel');
+}
+
 const g = Object.assign(Object.create(Ground.prototype), { x0: 100, z0: 50 }), px = new Uint8Array([200, 0, 0, 255, 0, 200, 0, 255, 0, 0, 200, 255, 0, 0, 0, 255]); assert.equal(g.hard(100, 50), false, 'unknown ground is not hard'); g.pave(px, 2);
 assert.deepEqual([[100.5, 50.5], [101.5, 50.5], [100.5, 51.5], [101.5, 51.5]].map((p) => g.hard(...p)), [true, true, false, false], 'road and pavement are, grass and earth are not');
+{ const w = 20, q = Object.assign(Object.create(Ground.prototype), { x0: 0, z0: 0 }), all = new Uint8Array(w * w * 4); for (let i = 0; i < all.length; i += 4) all[i + 1] = 255; q.pave(all, w);
+  q.soften([[[4, 4], [14, 4], [14, 12], [4, 12]], [[8, 6], [10, 6], [10, 9], [8, 9]]]); assert.deepEqual([[5, 5], [13.5, 11.5], [9, 7.5], [3.5, 5], [15, 5], [5, 12.6]].map((p) => q.hard(...p)), [false, false, true, true, true, true], 'a bed is soft, but not the paving in its middle nor round it'); q.soften([[[-9, -9], [2, -9], [2, 2], [-9, 2]]]); assert.equal(q.hard(1, 1), false); assert.equal(q.hard(19, 0.5), true, 'a bed that reaches out of the town'); }
 last.end(); console.log('Skids: hand brake and slides leave marks, starts, bends and the foot brake do not; 480 stretches at most, on the slope, gone after their time.');

@@ -371,7 +371,7 @@ function beds(k, s, y, blocks) {
       g.quad(P(0, -0.2, 0), P(1, -0.2, 0), P(1, high - 0.06, 0), P(0, high - 0.06, 0), skin, [0, 0, -side]); g.quad(P(0, high - 0.06, -w), P(1, high - 0.06, -w), P(1, high, -w), P(0, high, -w), skin, [0, 0, -side]);
       g.quad(P(0, high, -w), P(1, high, -w), P(1, high, wide), P(0, high, wide), skin, [0, 1, 0]); g.quad(P(0, soil - 0.1, wide), P(1, soil - 0.1, wide), P(1, high, wide), P(0, high, wide), skin, [0, 0, side]);
     }
-    if (k.fine) blocks?.add(a, b, Math.max(y(...a), y(...b)) + 0.6);
+    if (k.fine) blocks?.add(a, b, Math.max(y(...a), y(...b)) + 0.7);
   });
   for (const r of s.beds) curb(r, 0.42, 0.3, S.rosy, 0.34);
   for (const r of s.lawns) curb(r, 0.2, 0.2, S.kerb, 0.12);

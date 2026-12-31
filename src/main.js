@@ -274,8 +274,10 @@ terrain.name = 'terrain'; oldKerbs.name = 'old kerbs'; oldLines.name = 'old pain
 scene.add(paving, oldKerbs, oldLines);
 const ramp = nearRamp && marketRamp(ground, blocks);
 if (ramp) scene.add(ramp);
-for (const p of paving.userData.walls) p.slice(1).forEach((q, i) => blocks.add(p[i], q, ground.at(...q) + 0.5));
-for (const [x, z] of paving.userData.cubes) for (const e of [0.2, -0.2]) blocks.add([x - 0.2, z - e], [x + 0.2, z + e], ground.at(x, z) + 0.6);
+/** The floor on the outer hand of a coping, where the pavement is: who stands there is stopped by it. */
+const outside = (a, b) => { const dx = b[0] - a[0], dz = b[1] - a[1], l = Math.hypot(dx, dz) || 1, n = Math.ceil(l * 2); let high = -Infinity; for (let i = 0; i <= n; i++) for (const o of [0.28, 0.5]) high = Math.max(high, ground.top(a[0] + dx * i / n + dz / l * o, a[1] + dz * i / n - dx / l * o)); return high; };
+for (const p of paving.userData.walls) p.slice(1).forEach((q, i) => blocks.add(p[i], q, Math.max(ground.at(...q) + 0.5, outside(p[i], q) + 0.35)));
+for (const [x, z] of paving.userData.cubes) for (const e of [0.2, -0.2]) blocks.add([x - 0.2, z - e], [x + 0.2, z + e], ground.at(x, z) + 0.65);
 await Promise.all([trees.userData.grown, buildings.userData.stand, paving.userData.ready]);
 relief?.fronts.fades.prepare(renderer, scene, camera, relief.worn);
 compileAhead(renderer, scene, camera, scene);

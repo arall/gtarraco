@@ -24,7 +24,7 @@ export function setupMoving(my) {
     for (let i = 0; i < steps; i++) {
       const p = { x: me.x - Math.sin(me.yaw) * me.v * dt / steps, z: me.z - Math.cos(me.yaw) * me.v * dt / steps };
       if (!ground.inside(p.x, p.z, 12) || ground.at(p.x, p.z) < -0.25) { me.v = 0; break; }
-      const hit = push(p, 0.5, ground.at(p.x, p.z)), before = me.v; run(hit);
+      const hit = push(p, 0.5, ground.top(p.x, p.z)), before = me.v; run(hit);
       if (hit) {
         const into = -(Math.sin(me.yaw) * hit.x + Math.cos(me.yaw) * hit.z);
         if (into * me.v < 0) me.v *= Math.max(0, 1 + into * Math.sign(me.v) * 0.35);
@@ -53,7 +53,7 @@ export function setupMoving(my) {
       me.yaw += turn; look.yaw -= turn;
     }
     const p = { x: me.x - Math.sin(me.yaw) * me.v * dt, z: me.z - Math.cos(me.yaw) * me.v * dt };
-    if (ground.inside(p.x, p.z, 12) && ground.at(p.x, p.z) > -0.25) { if (me.low) me.low = under.hold(p, 0.28); else { run(push(p, 0.28, ground.at(p.x, p.z))); me.low = under.well(p.x, p.z); } me.x = p.x; me.z = p.z; }
+    if (ground.inside(p.x, p.z, 12) && ground.at(p.x, p.z) > -0.25) { if (me.low) me.low = under.hold(p, 0.28); else { run(push(p, 0.28, ground.top(p.x, p.z))); me.low = under.well(p.x, p.z); } me.x = p.x; me.z = p.z; }
     me.y += ((me.low ? under.space(me.x, me.z).floor : ground.top(me.x, me.z)) - me.y) * Math.min(1, dt * 18);
   }
 

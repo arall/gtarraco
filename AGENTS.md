@@ -134,7 +134,7 @@ node scripts/houses/house_check.mjs <house> ...      # photograph beside the gam
 node scripts/houses/front_shot.mjs <wall>            # one wall alone
 python3 scripts/houses/hidden_doors.py [house ...]   # do bodies of a house cover its own doors and windows?
 node scripts/houses/missing_letters.mjs              # goes past every described wall in the whole game: does every sign have its letters?
-npm run checks                                # every check without a browser, half a minute; also on each pull request
+npm run checks                                # every check without a browser, side by side, half a minute; `npm run checks -- bike skids` only some; also on each pull request
 node scripts/checks/play_basics_check.mjs OUTDIR     # bars, clock, bank, shops, bag, map, saved games, hospital
 node scripts/checks/title_check.mjs OUTDIR          # main menu, flight down, Escape, new game
 node scripts/checks/screen_check.mjs OUTDIR         # what is on the screen, hints, touch controls, on a telephone too

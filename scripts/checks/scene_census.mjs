@@ -67,7 +67,7 @@ async function visit([x, z, tx, tz], picture) {
   census.still = true; put(x, z, Math.atan2(x - tx, z - tz));
   const { fronts } = relief, begun = performance.now(), pending = () => (fronts.asked ?? 0) + fronts.made.length + fronts.come.length + fronts.fades.on.size + !!relief.work + !!fronts.fresh + [...fronts.tiles.values()].filter((t) => t.asked).length;
   let quiet = 0, same = '';
-  while (quiet < 40 && performance.now() - begun < 60000) { await frame(); const now = `${sight.things.size}`; quiet = performance.now() - begun > 5000 && !pending() && now === same ? quiet + 1 : 0; same = now; }
+  while (quiet < 40 && performance.now() - begun < 60000) { await frame(); const now = `${sight.things.size}`; quiet = performance.now() - begun > 1200 && !pending() && now === same ? quiet + 1 : 0; same = now; }
   // People and cars walk on for the same time from the same chance
   census.seed(99); census.still = false; for (let i = 0; i < 240; i++) await frame();
   const seen = await debug.count(120), names = new Map(), old = {}, under = {}, seenAs = new Map(debug.drawn);

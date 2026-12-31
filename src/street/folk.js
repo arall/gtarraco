@@ -72,7 +72,9 @@ function dyed({ cloths, skins, bones, inks }) {
         if (p.z < 0. && x < .15) dye = mix(dye, vec3(.8), police((vec2(-p.x, p.y) - vec2(-.12, 1.29)) / vec2(.24, .048))); else if (p.z > .04) dye = mix(dye, vec3(.8), police((p.xy - vec2(-.13, 1.325)) / vec2(.085, .018)));
         return dye;
       }
-      vec4 ink(int i) { return texelFetch(inks, ivec2(i, vWho), 0); }`)
+      vec4 ink(int i) { return texelFetch(inks, ivec2(i, vWho), 0); }
+      /** The normal of a skin whose height, in metres, grows by d from this point to the next ones across and down. */
+      vec3 raised(vec3 at, vec3 n, vec2 d) { vec3 a = dFdx(at), b = dFdy(at), p = cross(b, n), q = cross(n, a); float k = dot(a, p); return normalize(abs(k) * n - sign(k) * (d.x * p + d.y * q)); }`)
       .replace('#include <color_fragment>', `
         vec4 how = ink(6); int zone = vKind.y; vec3 dye = vec3(1.); float fine = 1. - smoothstep(.004, .02, fwidth(vRest.y));
         if (zone == 0) { diffuseColor = vec4(texture(skins, vec3(vAt, how.x)).rgb * ink(0).rgb, 1.); if (how.y > 5.5 && vRest.y > 1.5 && !(vRest.y > 1.665 && vRest.y < 1.715 && vRest.z > .09)) diffuseColor.rgb = vec3(.012); }
@@ -92,6 +94,22 @@ function dyed({ cloths, skins, bones, inks }) {
             diffuseColor.rgb = dye * mix(1., clamp(fold, .25, 1.7), zone == 5 ? .5 : .85);
           }
         }`)
+      // Folds, seams and pores stand out of the pictures there are: light is taken as high. Close by only, and not where two pieces of a picture meet, for the steps there are none of the cloth.
+      .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
+        float worn = zone == 2 || zone == 3 ? 1. : 0.; {
+          vec2 ax = dFdx(vAt), ay = dFdy(vAt); float close = (1. - smoothstep(.0012, .0045, fwidth(vRest.y) + fwidth(vRest.x))) * step(max(length(ax), length(ay)), .02) * step(how.y, 2.5);
+          if (close > 0. && (worn > 0. || zone == 0)) {
+            vec3 i = vec3(vAt, worn > 0. ? float(vKind.x) : how.x), L = vec3(.3, .59, .11); vec2 d;
+            if (worn > 0.) {   // read over some ten points of the picture: finer than that lies only what packing the pictures left in them
+              float wide = max(1., .02 / max(max(length(ax), length(ay)), 1e-6)); vec2 gx = ax * wide, gy = ay * wide; float h = textureGrad(cloths, i, gx, gy).r;
+              d = (vec2(textureGrad(cloths, i + vec3(gx, 0.), gx, gy).r, textureGrad(cloths, i + vec3(gy, 0.), gx, gy).r) - h) / wide * .03; }
+            else { float h = dot(textureGrad(skins, i, ax, ay).rgb, L); d = vec2(dot(textureGrad(skins, i + vec3(ax, 0.), ax, ay).rgb, L), dot(textureGrad(skins, i + vec3(ay, 0.), ax, ay).rgb, L)) - h; d *= .0022; }
+            normal = normalize(mix(normal, raised(-vViewPosition, normal, d), close));
+          }
+        }`)
+      // Threads that stand up catch the light where one looks along the cloth: more on wool and cotton than on what is printed or smooth.
+      .replace('#include <lights_fragment_end>', `#include <lights_fragment_end>
+        if (worn > 0. && how.y < 2.5) { float edge = 1. - clamp(dot(normal, normalize(vViewPosition)), 0., 1.), nap = 1. + .55 * edge * edge * edge * fine; reflectedLight.directDiffuse *= nap; reflectedLight.indirectDiffuse *= nap; }`)
       .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = zone == 0 ? .58 : zone == 6 ? .12 : zone == 8 ? .25 : zone == 1 ? .62 : zone == 4 ? .6 : .92;');
   };
   m.customProgramCacheKey = () => 'folk'; return m;
@@ -118,7 +136,7 @@ class Throng extends THREE.Mesh {
     const { sun } = this, ids = this._indirectTexture.image.data; this.lens.setFromProjectionMatrix(this.view.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse)); let n = 0, people = 0, triangles = 0;
     for (const p of this.people) {
       if (!p.group.visible || (sun && !p.casts)) continue; this.ball.center.setFromMatrixPosition(p.group.matrixWorld).y += 0.9; if (!this.lens.intersectsSphere(this.ball)) continue; people++; const level = sun ? Math.max(2, p.level) : p.level;
-      for (const [slot, piece] of p.wears) { const l = piece.levels[level]; if (!l || (sun && slot === 7) || (p.own?.value && !sun && ![4, 5].includes(slot))) continue; this._multiDrawStarts[n] = l.i * 4; this._multiDrawCounts[n] = l.count; ids[n++] = p.seat * SLOTS.length + slot; triangles += l.count / 3; }
+      for (const [slot, piece] of p.wears) { const l = (p.whole && !sun && piece.levels[4]) || piece.levels[level]; if (!l || (sun && slot === 7) || (p.own?.value && !sun && ![4, 5].includes(slot))) continue; this._multiDrawStarts[n] = l.i * 4; this._multiDrawCounts[n] = l.count; ids[n++] = p.seat * SLOTS.length + slot; triangles += l.count / 3; }
     }
     this._multiDrawCount = n; this._indirectTexture.needsUpdate = true; this.stats = { people, pieces: n, triangles };
   }
@@ -157,7 +175,7 @@ export class Person extends Human {
       if (!piece) throw new Error(`Missing ${slot}: ${as} ${variant}`);
       this.wears.push([SLOTS.indexOf(slot), piece]);
     }
-    this.level = 0;
+    this.level = 0; this.whole = true;   // his head has a version of its own (folk_pack.mjs)
   }
 
   /** Which version is drawn, and whether it throws a shadow. */

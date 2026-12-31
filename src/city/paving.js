@@ -801,6 +801,13 @@ function familyMaterials(family, scans, bumps) {
       // Stone in the shade: the light there comes off the walls across the street as much as from the sky, and is less blue than the sky's.
       .replace('#include <aomap_fragment>', '#include <aomap_fragment>\nreflectedLight.indirectDiffuse *= vec3(1.16, 1., .84);')
       .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = rough;')
+      // One stone in many throws the sun back: a cell of 9 mm has a facet of its own, and shines while it looks half way between sun and eye. Close by only.
+      .replace('#include <lights_fragment_end>', family ? '#include <lights_fragment_end>' : `#include <lights_fragment_end>
+        #if NUM_DIR_LIGHTS > 0
+        { vec2 cell_ = floor(vW.xz / .009); float size_ = length(fwidth(vW.xz)), there = 1. - smoothstep(.003, .008, size_);
+          if (there > 0. && vKind < 2) { vec2 r_ = vec2(hash21(cell_ + 3.1), hash21(cell_ + 71.7)); vec3 f_ = normalize(vec3((r_.x - .5) * 1.5, 1., (r_.y - .5) * 1.5)), h_ = normalize((vec4(directionalLights[0].direction + normalize(vViewPosition), 0.) * viewMatrix).xyz);
+            float on_ = smoothstep(.985, .999, dot(f_, h_)) * step(.6, hash21(cell_ + 19.3)) * (1. - smoothstep(.25, .5, length(fract(vW.xz / .009) - .5))); reflectedLight.directSpecular += directLight.color * on_ * .05 * there * dot(reflectedLight.directDiffuse, vec3(4.)); } }
+        #endif`)
       .replace('#include <normal_fragment_begin>', `#include <normal_fragment_begin>
       {
         float close = 1. - smoothstep(10., 45., length(vW - cameraPosition));

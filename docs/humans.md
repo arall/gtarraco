@@ -31,3 +31,6 @@ The pictures are those of the packs, smaller and recoloured. No photograph of ou
 - Boada is a likeness by eye. The crowd has no moving faces, and nobody below some 18 years.
 - `src/play/wardrobe.js` dresses the playable `Person` from the men's rack of `folk.json` at its finest level. The fixed face and body now come from the crowd too. The old `player.glb` remains available to the human viewer. Add a sale item by slot, `as` and zero-based variant within that cut, with a stable item key for saved games. Try combinations and police recognition in `playground/wardrobe.html`. Some shorts and sports shoes show skin through the ankle while walking. Hairdressers are still missing.
 - Not measured on telephones, which get pictures of half the size. Beyond 32 m flat pictures might be cheaper still.
+
+## Close by
+The pictures of cloth and skin are also read as height in `src/street/folk.js`: folds, seams and pores turn the light a little, only near the eye and not on uniforms. Folds are read over ten points of the picture, for finer than that lies only what packing left. Threads catch some light at the edge of cloth. The head of the player has a fifth version, whole (`PLAYER` in `scripts/street/folk_pack.mjs`); the crowd never wears it.

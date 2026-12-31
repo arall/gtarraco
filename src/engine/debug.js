@@ -269,11 +269,11 @@ export class Debug {
   /** Points and pictures the scene holds. Pictures are shared, so they are not told by kind. */
   weigh() {
     const seen = new Set(), by = Object.fromEntries(Object.keys(KINDS).map((k) => [k, 0])); let pictures = 0;
-    const SIZE = { [THREE.FloatType]: 4, [THREE.HalfFloatType]: 2, [THREE.UnsignedIntType]: 4 }, PARTS = { [THREE.RedFormat]: 1, [THREE.RGFormat]: 2, [THREE.DepthFormat]: 1 };
+    const SIZE = { [THREE.FloatType]: 4, [THREE.HalfFloatType]: 2, [THREE.UnsignedIntType]: 4 }, PARTS = { [THREE.RedFormat]: 1, [THREE.RGFormat]: 2, [THREE.DepthFormat]: 1, [THREE.RGBA_BPTC_Format]: 1, [THREE.RGBA_S3TC_DXT1_Format]: 0.5 };
     const picture = (t) => {
       if (!t?.isTexture || seen.has(t.source)) return;
       seen.add(t.source); const i = t.image, { width = 0, height = 0, depth = 1 } = (Array.isArray(i) ? i[0] : i) || {};
-      pictures += width * height * (depth || 1) * (Array.isArray(i) ? i.length : 1) * (PARTS[t.format] ?? 4) * (SIZE[t.type] ?? 1) * (t.generateMipmaps ? 4 / 3 : 1);
+      pictures += width * height * (depth || 1) * (Array.isArray(i) ? i.length : 1) * (PARTS[t.format] ?? 4) * (SIZE[t.type] ?? 1) * (t.generateMipmaps || t.isCompressedTexture ? 4 / 3 : 1);
     };
     this.scene.traverse((o) => {
       if (o.geometry) {

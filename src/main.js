@@ -46,6 +46,7 @@ import { turns } from './engine/turns.js';
 import { askFor, askMissing, canWait, compileAhead, preparePaving } from './engine/shaders.js';
 import { phone, shed } from './engine/lean.js';
 import { packScans } from './city/packed_scans.js';
+import { packPictures, packsPictures, picture } from './engine/pictures.js';
 import { InkUploads } from './engine/ink_uploads.js';
 import { fetchModel } from './engine/packed_model.js';
 import { beginCars, loadCars } from './street/cars.js';
@@ -88,6 +89,7 @@ renderer.toneMappingExposure = 1.05;
 renderer.debug.checkShaderErrors = import.meta.env.DEV;   // asking for the log of a shader holds up the page, at the first use of each
 
 if (!phone && new URLSearchParams(location.search).get('scans') !== 'jpg') packScans(renderer);
+if (!phone && new URLSearchParams(location.search).get('pictures') !== 'plain') packPictures(renderer);
 
 const scene = new THREE.Scene();
 scene.fog = new THREE.Fog(0xc6cdd0, 120, 6500);
@@ -120,6 +122,9 @@ const base = import.meta.env.BASE_URL + 'city/';
 const file = (name, kind) => fetch(base + name).then((r) => { if (!r.ok) throw new Error(name); return r[kind](); });
 const limit = Math.min(renderer.capabilities.maxTextureSize, phone ? 2048 : 8192);
 
+/** A picture of the whole ground: packed for the card, or as it is. */
+const groundPicture = (name, how) => (packsPictures() ? picture(base + name, how) : texture(base + name, limit));
+
 await loading('files');
 const mapOnly = import.meta.env.DEV && new URLSearchParams(location.search).has('maponly');
 const cathedralBegun = beginCathedral(), carsBegun = mapOnly ? null : beginCars();
@@ -130,8 +135,8 @@ const [city, heights, houseHeights, farHeights, mask, orto, farPhoto, street, st
   photos, arena, circusGround, balcoPlan, palmeresPlan, ferrersPlan, primPlan, surveys, [walls, wallsPlan],
   cathedralData, monumentData, wardrobe, walks, roads, lights, railwayPlan, times] = await Promise.all([
   facades.then(p => p?.city ?? file('city.json', 'json')), file('ground.bin', 'arrayBuffer'), file('ground_houses.bin', 'arrayBuffer'), file('far.bin', 'arrayBuffer'),
-  texture(base + 'ground.webp', limit), texture(base + 'orto.jpg', limit), texture(base + 'far.jpg', limit),
-  file('street.json', 'json'), file('step.webp', 'blob').then((b) => createImageBitmap(b, { colorSpaceConversion: 'none' })), stack(SOIL, 'c'), stack(SOIL, 'n'), file('furniture.json', 'json'), file('no_trees.json', 'json'), texture(base + 'yards_ground.webp', limit),
+  groundPicture('ground.webp', { small: [2500, 1900] }), groundPicture('orto.jpg', { srgb: true, small: [2048] }), groundPicture('far.jpg', { srgb: true }),
+  file('street.json', 'json'), file('step.webp', 'blob').then((b) => createImageBitmap(b, { colorSpaceConversion: 'none' })), stack(SOIL, 'c'), stack(SOIL, 'n'), file('furniture.json', 'json'), file('no_trees.json', 'json'), groundPicture('yards_ground.webp'),
   facades, loadAmphitheatre(base), file('circus.json', 'json'), loadBalco(), loadPalmeres(), loadFerrers(), loadPrim(),
   Promise.all(pavingNames.map(n => file(`ground/${n}.json`, 'json'))),
   location.search.includes('nowalls') ? [] : import('./landmarks/walls.js').then(async m => [m, await m.loadWalls()]).catch(e => (console.error('no Roman walls', e), [])),
@@ -144,8 +149,8 @@ const zone = zoneOf(city, PLACES), START = zone?.place ?? lastPlace() ?? PLACES[
 if (zone) for (const b of city.buildings) { const [xs, zs] = [0, 1].map((k) => b.r[0].filter((_, i) => i % 2 === k)); if (!zone.meets(Math.min(...xs), Math.max(...xs), Math.min(...zs), Math.max(...zs))) b.gone = 1; }
 orto.colorSpace = farPhoto.colorSpace = THREE.SRGBColorSpace;
 // Bitmaps keep their first row on top: meshes with v pointing up need it turned over.
-const turned = (t) => { const c = t.clone(); c.repeat.y = -1; c.offset.y = 1; c.needsUpdate = true; return c; };
-const roofPhoto = turned(orto);
+const turned = (t) => { const c = t.isCompressedTexture ? t : t.clone(); c.repeat.y = -1; c.offset.y = 1; c.needsUpdate = true; return c; };
+const roofPhoto = orto.isCompressedTexture ? orto : turned(orto), packed = [mask, orto, farPhoto, yards].filter((t) => t.isCompressedTexture);
 
 await loading('ground');
 const ground = new Ground(city.grid, heights);
@@ -317,7 +322,7 @@ for (const o of scene.children) if (o !== actors && o !== cars?.group) shed(o, o
 if (relief) relief.mirrors = (x, z) => sight.mirror(x, z);
 paving.userData.changed = (come, gone) => { if (gone) sight.drop(gone); if (come) sight.add(come); };
 const shade = new Shade(renderer, scene, light, sun, actors);
-$('#view').addEventListener('webglcontextrestored', () => { finisher.timer?.renew(); shade.renew(); renewSheets(); relief?.renew(renderer, scene, camera); });
+$('#view').addEventListener('webglcontextrestored', () => { for (const t of packed) t.userData.renew().catch((e) => console.error('ground', e.message)); finisher.timer?.renew(); shade.renew(); renewSheets(); relief?.renew(renderer, scene, camera); });
 trains?.shadows();
 if (cars) cars.changed = () => shade.soon();
 if (relief) relief.changed = relief.fronts.changed = (come, gone, distant) => { if (gone) sight.drop(gone); if (come) { sight.add(come); shed(come, false); if (!distant) shade.soon(); } };
@@ -414,6 +419,7 @@ async function debugging(act) {
 performance.mark('ride:fronts');
 await relief?.fronts.ready();
 stopPreparing?.();
+await Promise.all(packed.map((t) => t.userData.ready));
 performance.mark('ride:draw');
 frame(0);
 // The first picture uses only a few paving materials. Prepare the rest while the mirrors and scans are still loading.

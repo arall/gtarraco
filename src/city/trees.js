@@ -472,7 +472,7 @@ export function makeTrees(city, ground, mask) {
   const c = document.createElement('canvas');
   c.width = 2500; c.height = 1900;
   const k = c.getContext('2d', { willReadFrequently: true });
-  k.drawImage(mask.image, 0, 0, 2500, 1900);
+  k.drawImage(mask.userData.small ?? mask.image, 0, 0, 2500, 1900); mask.userData.small?.close();
   const paved = k.getImageData(0, 0, 2500, 1900).data, pits = [];
 
   const rnd = random(5), matrix = new THREE.Matrix4(), q = new THREE.Quaternion(), color = new THREE.Color(), levels = [];

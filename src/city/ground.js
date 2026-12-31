@@ -76,6 +76,9 @@ float noise2(vec2 p) {
 float fbm(vec2 p) { float s = 0., a = .5; for (int i = 0; i < 5; i++) { s += a * noise2(p); p = p * 2.03 + 17.; a *= .5; } return s; }
 `;
 
+/** Where the ground at `q` lies in a picture; a packed one is a little larger than what it shows (src/engine/pictures.js). */
+const share = ({ userData: { part } }) => (part?.some((k) => k < 1) ? `q * vec2(${part.map((k) => k.toFixed(8))})` : 'q');
+
 export function makeTerrain(ground, orto, mask, scans, bumps, yards) {
   const { nx, nz, step, x0, z0 } = ground;
   const group = new THREE.Group();
@@ -98,8 +101,8 @@ export function makeTerrain(ground, orto, mask, scans, bumps, yards) {
       float joint(vec2 p, float w) { vec2 g = abs(fract(p - .5) - .5) / fwidth(p); return clamp(min(g.x, g.y) / w, 0., 1.); }`)
       .replace('#include <map_fragment>', `
       vec2 q = (vW.xz - vec2(${x0.toFixed(1)}, ${z0.toFixed(1)})) / vec2(${width.toFixed(1)}, ${depth.toFixed(1)});
-      vec3 photo = texture2D(orto, q).rgb;
-      vec3 m = texture2D(mask, q).rgb;
+      vec3 photo = texture2D(orto, ${share(orto)}).rgb;
+      vec3 m = texture2D(mask, ${share(mask)}).rgb;
       float dist = length(vW - cameraPosition), close = 1. - smoothstep(15., 70., dist);
       float grain = noise2(vW.xz * 38.) * .5 + noise2(vW.xz * 9.) * .5, blot = fbm(vW.xz * .35);
       float patchy = fbm(vW.xz * .09 + 31.);
@@ -138,7 +141,7 @@ export function makeTerrain(ground, orto, mask, scans, bumps, yards) {
       vec3 dirt = scan(2., 1.7);
       vec3 land = photo * vec3(.66, .64, .6) * mix(vec3(1.), dirt, .75 * (1. - smoothstep(40., 130., dist)));
       // Courts, back yards and car parks: quiet floors instead of the smears of the photograph (scripts/ground/yards.py).
-      vec3 yard = texture2D(yards, q).rgb; float some = yard.r + yard.g + yard.b;
+      vec3 yard = texture2D(yards, ${share(yards)}).rgb; float some = yard.r + yard.g + yard.b;
       if (some > .02) {
         vec2 lie = vec2(vW.x * .87 + vW.z * .5, vW.z * .87 - vW.x * .5);
         float own = smoothstep(.42, .58, noise2(vW.xz * .045 + 70.)), seen = 1. - smoothstep(.04, .25, px), flag = hash21(floor(lie / .4));

@@ -30,7 +30,8 @@ function away(x, z, edges) {
 
 /** The colours of the orthophoto, read once. */
 /** The orthophoto as `Seen` wants it; a worker can take it. */
-export function smaller({ image }) {
+export function smaller({ image, userData }) {
+  if (userData.small) return userData.small;   // a worker made it: src/engine/picture_worker.js
   const w = 2048, h = Math.round(w * image.height / image.width), c = new OffscreenCanvas(w, h);
   c.getContext('2d', { willReadFrequently: true }).drawImage(image, 0, 0, w, h);   // the card would blend the points otherwise than before
   return c.transferToImageBitmap();

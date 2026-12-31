@@ -9,7 +9,7 @@ registerHooks({ load(url, context, next) {
   return { format: 'module', source: path.pathname.endsWith('.json') ? `export default ${source}` : source.replaceAll('import.meta.env', "({ BASE_URL: '/' })"), shortCircuit: true };
 } });
 globalThis.window = globalThis.self = globalThis; globalThis.location = { search: '', hash: '' };
-const THREE = await import('three'), { Relief } = await import('../../src/city/relief.js'), { Fades } = await import('../../src/fronts/fade.js');
+const THREE = await import('three'), { Relief } = await import('../../src/city/relief.js'), { Fades } = await import('../../src/fronts/fade.js'), { turns } = await import('../../src/engine/turns.js');
 
 // A card that has its programs as soon as they are asked for, and forgets them when it is lost
 let programs = new Map(), drawn = 0; const lose = () => { programs = new Map(); };
@@ -23,6 +23,6 @@ fades.prepare(renderer, null, null, [glass]); assert.ok(fades.ready(glass));
 relief.reflect(renderer, null, 5, 0, 5); assert.equal(drawn, 0, 'who stays keeps the mirror');
 relief.side = 3; lose(); assert.ok(!fades.ready(glass), 'the programs are gone');
 relief.renew(renderer, null, null); assert.ok(fades.ready(glass), 'and asked for again');
-for (let i = 0; i < 12; i++) relief.reflect(renderer, null, 5, 0, 5);
+for (let i = 0; i < 12; i++) { turns.next(); relief.reflect(renderer, null, 5, 0, 5); }
 assert.equal(drawn, 6, 'all six sides, once'); assert.equal(blurred.length, 1);
 console.log('After a lost card: mirror drawn anew from its first side, programs of the fades asked for again.');

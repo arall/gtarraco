@@ -25,6 +25,9 @@ export class Shade {
   /** Something was put up: its shadows follow when nothing more has come for some frames. */
   soon() { this.due = 12; }
 
+  /** The card was lost and is back: nothing that was drawn is there any more. */
+  renew() { this.renderer.initRenderTarget(this.kept); this.stale = true; }
+
   /** The shadows lie ahead of the rider, who stands at `at` and looks along `heading`. */
   update(at, heading, fresh) {
     const { renderer } = this, back = renderer.getRenderTarget(), clear = renderer.autoClear, pending = renderer.shadowMap.needsUpdate;

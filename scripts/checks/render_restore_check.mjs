@@ -53,6 +53,12 @@ renderer.copyTextureToTexture = () => {};
 renderer.render = s => { if (s === shade.alone) { assert.equal(renderer.autoClear, false); fail(); } renderer.shadowMap.needsUpdate = false; };
 assert.throws(() => shade.update(at, heading, false), /broken picture/);
 restored(); assert.ok(shade.stale);
+{ // The card was lost: the copy of the shadows is made anew before anything is copied into it
+  const made = [], { initRenderTarget, copyTextureToTexture } = renderer; let copies = 0;
+  renderer.initRenderTarget = (t) => made.push(t); renderer.render = () => { renderer.shadowMap.needsUpdate = false; }; renderer.copyTextureToTexture = () => { copies++; assert.deepEqual(made, [shade.kept]); };
+  shade.stale = false; shade.renew(); assert.ok(shade.stale); shade.update(at, heading, false); assert.ok(copies > 0); restored();
+  Object.assign(renderer, { initRenderTarget, copyTextureToTexture }); shade.stale = true;
+}
 const added = new THREE.Group(); scene.add(added);
 let full = 0, poses = 0;
 renderer.render = s => {

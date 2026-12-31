@@ -1,10 +1,11 @@
 import * as THREE from 'three';
-import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { mergeGeometries, mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 import { isOldTown, random } from './buildings.js';
 import { makeStands } from './stands.js';
 import { makePlants } from './plants.js';
 import { SHADOW } from '../engine/layers.js';
-import { HALF, MORE, makePieces, modelAt, shelterGlass } from './pieces.js';
+import { ROWS, layRow } from './containers.js';
+import { MORE, makePieces, modelAt, shelterGlass } from './pieces.js';
 import { steps } from '../engine/steps.js';
 
 const TILE = 120, SEEN = 230, FINE = 28, STEP = 2;
@@ -87,14 +88,14 @@ const PIECES = {
   // Blue plastic post in the road
   flex: () => [rod(0.1, 0.1, 0.03, 0, 0, 0, [40, 78, 108], 12), rod(0.045, 0.045, 0.86, 0, 0.02, 0, [44, 96, 134], 10), ...[0.55, 0.72].map((y) => rod(0.047, 0.047, 0.07, 0, y, 0, [206, 212, 212], 10))],
 };
-const WALLED = { bench: [1.8, 0.6, 0.8], benchtube: [1.8, 0.6, 0.8], benchwhite: [1.95, 0.6, 0.8], benchcorsini: [1.75, 0.6, 0.8], benchmosaic: [2.1, 0.55, 0.9], fountain4: [1.5, 1.5, 2], fountainarch: [0.6, 0.9, 1.2], fountainwall: [1.4, 1, 2], fountainpillar: [0.85, 0.85, 2], fountainblue: [0.4, 0.4, 1.4], meter: [0.32, 0.32, 1.7], seat: [2.06, 0.6, 0.6], slab: [1.62, 0.5, 0.6], block: [1.95, 0.5, 0.6], longblock: [2.5, 0.72, 0.6], cube: [0.5, 0.5, 0.6], chest: [0.65, 0.5, 1.2], fountain: [1.6, 0.8, 2] };
+const WALLED = { clothes: [1.12, 1.12, 1.6], bench: [1.8, 0.6, 0.8], benchtube: [1.8, 0.6, 0.8], benchwhite: [1.95, 0.6, 0.8], benchcorsini: [1.75, 0.6, 0.8], benchmosaic: [2.1, 0.55, 0.9], fountain4: [1.5, 1.5, 2], fountainarch: [0.6, 0.9, 1.2], fountainwall: [1.4, 1, 2], fountainpillar: [0.85, 0.85, 2], fountainblue: [0.4, 0.4, 1.4], meter: [0.32, 0.32, 1.7], seat: [2.06, 0.6, 0.6], slab: [1.62, 0.5, 0.6], block: [1.95, 0.5, 0.6], longblock: [2.5, 0.72, 0.6], cube: [0.5, 0.5, 0.6], chest: [0.65, 0.5, 1.2], fountain: [1.6, 0.8, 2] };
 const SOLID = { hoop: 0.1, hoop2: 0.1, globes: 0.1, imperi: 0.2, column: 0.12, bincorsini: 0.22, pilona: 0.08, pilonaring: 0.08, stoppole: 0.08, flex: 0.05, lamp1: 0.22, lamp2: 0.22, litter: 0.22, lights: 0.1, arrow: 0.05,  globe: 0.2, lantern: 0.12, mast: 0.14, bollard: 0.1, signal: 0.1, bin: 0.2, tap: 0.18, post: 0.24, table: 0.55, redtable: 0.55, darktable: 0.55, canetable: 0.55, steeltable: 0.55 };
 
 /** What a car can knock over: [kg, m/s of the knock that fells it, m/s that it costs the car]. All guessed. Tables and benches stay: people sit there. */
 const LAMP = [110, 7, 2.2], POST = [22, 4.5, 0.7], FALLS = { hoop: LAMP, hoop2: LAMP, globes: LAMP, globe: LAMP, imperi: LAMP, column: LAMP, lamp1: LAMP, lamp2: LAMP, lantern: [70, 6, 1.6], mast: [140, 8, 2.6],
   bollard: POST, pilona: POST, pilonaring: POST, flex: [3, 0.8, 0], arrow: [18, 3.5, 0.4], stoppole: [25, 4, 0.6], litter: [18, 2, 0.3], bin: [18, 2, 0.3], bincorsini: [30, 2.5, 0.4], tap: [90, 5, 1.4], meter: [60, 4.5, 1] };
 
-/** The map and the surveys have a point for every container; a model is a whole row, so points close together make one, in their middle. */
+/** The map and the surveys have a point for every container; here a row is one thing, so points close together make one, in their middle. */
 function oneRow(list) {
   const rows = [], rest = [];
   for (const t of list) {
@@ -122,10 +123,15 @@ export function pieceShapes() {
 export function makeFurniture(list, ground, blocks) {
   ground.busStops=[];
   const group = new THREE.Group(), material = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide });
-  const { shapes, slim } = pieceShapes(), tiles = new Map(), rnd = random(77), seats = [];
+  const { shapes, slim } = pieceShapes(), tiles = new Map(), rnd = random(77), seats = [], rows = [];
   // Metres along the Rambla Nova and to its right hand, as in scripts/ground/promenade_things.py
   const along = (x, z) => [(x + 270) * 0.83282 + (z - 28) * 0.55355, (z - 28) * 0.83282 - (x + 270) * 0.55355];
   const put = (kind, x, z, turn, surveyed) => {
+    if (ROWS[kind]) {
+      const row = layRow(kind, x, z, turn, ground, (a, b) => !blocks.push({ x: a, z: b }, 0.05, ground.top(a, b))); rows.push(row);
+      row.cans.forEach(({ ring: [a, b, c, d], y }, i) => { blocks.add(a, b, y + 1.6); blocks.add(c, d, y + 1.6); if (!i) blocks.add(d, a, y + 1.6); if (i === row.cans.length - 1) blocks.add(b, c, y + 1.6); });
+      return;
+    }
     const key = `${kind},${Math.floor(x / TILE)},${Math.floor(z / TILE)},${surveyed ? 1 : 0}`;
     if (!tiles.has(key)) tiles.set(key, []);
     const r = SOLID[kind], thing = FALLS[kind] && { kind, x, z, turn, r: r ?? WALLED[kind][0] / 2, weight: FALLS[kind], lines: [] }, line = (...q) => { const s = blocks.add(...q); if (thing) { s.thing = thing; thing.lines.push(s); } };
@@ -142,10 +148,6 @@ export function makeFurniture(list, ground, blocks) {
     if (WALLED[kind]) {
       const [w, d, h] = WALLED[kind], c = Math.cos(turn), s = Math.sin(turn), q = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([u, v]) => [x + u * w / 2 * c + v * d / 2 * s, z - u * w / 2 * s + v * d / 2 * c]);
       q.forEach((p, i) => line(p, q[(i + 1) % 4], ground.at(x, z) + h));
-    }
-    if (HALF[kind]) {
-      const [w, d] = HALF[kind], c = Math.cos(turn), s = Math.sin(turn), at = (u, v) => [x + u * c + v * s, z - u * s + v * c], q = [at(-w, -d), at(w, -d), at(w, d), at(-w, d)];
-      q.forEach((p, i) => blocks.add(p, q[(i + 1) % 4], ground.at(x, z) + 1.6));
     }
   };
   const fountains = promenade.things.filter(([kind]) => kind === 'fountain');
@@ -220,6 +222,15 @@ export function makeFurniture(list, ground, blocks) {
       }
     }
   }
+  // Near by every container is a model of its own; from further off, and for the shadow, a row is one shape.
+  for (const row of rows) {
+    const one = (g) => { const o = new THREE.InstancedMesh(g, material, 1); o.setMatrixAt(0, m); return o; }, add = (o) => { o.computeBoundingSphere(); group.add(o); return o; }, y = row.cans[0].y;
+    row.fine = row.cans.map(({ name, matrix }) => { m.fromArray(matrix); const o = one(shapes[name]); o.receiveShadow = true; return add(o); });
+    const whole = mergeVertices(mergeGeometries(row.cans.map(({ name, matrix }) => (slim[name] ?? shapes[name]).clone().applyMatrix4(m.fromArray(matrix)).translate(-row.x, -y, -row.z)))); m.makeTranslation(row.x, y, row.z);
+    row.thin = one(whole); row.thin.receiveShadow = true; add(row.thin); row.cast = one(whole); row.cast.castShadow = true; row.cast.userData.only = 1 << SHADOW; add(row.cast);
+  }
+  const showRows = (eye) => { for (const { x, z, fine, thin, cast } of rows) { const d = Math.hypot(x - eye.x, z - eye.z), near = d < FINE; for (const o of fine) o.visible = near; thin.visible = !near && d < SEEN; cast.visible = d < SEEN; } };
+  group.userData.rows = rows;
   // Every single piece is fine or thin by its own distance.
   let classify, pending = false, ready;
   if (new URLSearchParams(location.search).get('lod') === 'gpu' && navigator.gpu) {
@@ -274,7 +285,7 @@ export function makeFurniture(list, ground, blocks) {
     plants.userData.update(camera);
     if (gone(camera.position)) all.forEach((i, n) => { close[n] = +(i.boundingSphere.center.distanceTo(camera.position) - i.boundingSphere.radius < SEEN); });
     for (let n = 0; n < all.length; n++) all[n].visible = close[n] === 1;
-    share(camera.position);   // which also hides those that have none to draw
+    showRows(camera.position); share(camera.position);   // which also hides those that have none to draw
   };
   return group;
 }

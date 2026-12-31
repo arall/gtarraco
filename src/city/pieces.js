@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
+import { WIDE } from './containers.js';
 
 /**
  * The models of street furniture that are really found in Tarragona, and which of them stands where (`modelAt`).
@@ -9,10 +10,6 @@ import { toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
  */
 const IRON = [44, 48, 50], CAST = [104, 106, 106], POLE = [112, 122, 128], GREEN = [74, 112, 104], BRASS = [178, 142, 74], WOOD = [128, 88, 68], DARKWOOD = [94, 74, 64], WHITE = [228, 228, 224], GLOW = [236, 234, 224], STEEL = [168, 172, 174], BODY = [112, 116, 120], BLACK = [30, 32, 33], RED = [204, 52, 40], STONE = [182, 176, 164], YELLOW = [224, 182, 66];
 const LIDS = { blue: [58, 76, 118], yellow: [212, 180, 84], brown: [112, 80, 70], green: [84, 142, 142], grey: [176, 184, 182] }, PANELS = { ...LIDS, green: [68, 122, 94], grey: [138, 148, 150] };
-/** What stands in a row of containers, and how wide each is. */
-const ROWS = { recycling: ['blue', 'brown', 'green', 'yellow', 'grey'], recyclinground: ['green', 'brown', 'yellow', 'blue', 'grey'], recycling3: ['grey', 'blue', 'yellow'] };
-const WIDE = { blue: 1.82, yellow: 1.82, grey: 1.82, brown: 1.22, green: 1.22 }, GAP = 0.09;
-const rowLength = (row) => row.reduce((n, c) => n + WIDE[c] + GAP, -GAP);
 
 export const makePieces = ({ box, rod, turned, paint, thin }) => {
   /** A bar bent through points. */
@@ -53,7 +50,6 @@ export const makePieces = ({ box, rod, turned, paint, thin }) => {
     return [loft([[0.03, w - 0.03, 0.76, 0.12], [0.16, w, 0.78, 0.14], [0.22, w - 0.04, 0.74, 0.14], ...line.map(([y, z], i) => [y, w - 0.04 - i * i * 0.006, z, 0.16 + i * 0.01]), [1.63, w - 0.26, 0.22, 0.12]], BODY, 0.7),
       ...flap(1), ...flap(-1), rod(0.075, 0.075, 0.03, 0, 1.63, 0, STEEL), rod(0.035, 0.035, 0.1, 0, 1.65, 0, STEEL), rod(0.055, 0.055, 0.03, 0, 1.74, 0, STEEL), ...stickers(w * 2, 0.762, true)];
   };
-  const row = (tints, make) => { let x = -rowLength(tints) / 2; return tints.flatMap((t) => { const at = x + WIDE[t] / 2; x += WIDE[t] + GAP; return make(t).map((g) => g.translate(at, 0, 0)); }); };
   /** For clothes: an orange case with a hatch under a pitched roof. */
   const clothes = () => { const O = [190, 98, 62], D = [120, 46, 26]; return [loft([[0.05, 0.56, 0.56, 0.02], [1.68, 0.56, 0.56, 0.02], [1.86, 0.56, 0.3, 0.02]], O, 0.2), box(0.86, 0.3, 0.03, 0, 1.42, 0.565, D), box(0.7, 0.03, 0.06, 0, 1.3, 0.59, STEEL), ...[-0.26, 0, 0.26].map((x) => disc(0.075, x, 1.08, 0.564, D)), ...[0.92, 0.84, 0.76, 0.6, 0.52].map((y, i) => sheet(0.62 - i % 3 * 0.12, 0.025, 0, y, 0.564, D))]; };
 
@@ -141,7 +137,7 @@ export const makePieces = ({ box, rod, turned, paint, thin }) => {
   const rack = () => [-1.8, -0.9, 0, 0.9, 1.8].flatMap((x) => [tube([[x, 0, 0.38], [x, 0.4, 0.38], [x, 0.7, 0.375], [x, 0.78, 0.3], [x, 0.79, 0], [x, 0.78, -0.3], [x, 0.7, -0.375], [x, 0.4, -0.38], [x, 0, -0.38]], 0.024, STEEL, 28), ...[-0.38, 0.38].map((z) => rod(0.05, 0.05, 0.01, x, 0, z, STEEL, 8))]);
   const pilona = (rings) => [rod(0.075, 0.075, 0.02, 0, 0, 0, BLACK), rod(0.055, 0.055, 0.9, 0, 0, 0, [48, 48, 50], 14), ...(rings ? [0.7, 0.8].map((y) => rod(0.057, 0.057, 0.045, 0, y, 0, WHITE, 14)) : [rod(0.057, 0.057, 0.03, 0, 0.88, 0, [206, 208, 206], 14), ...(thin() ? [] : [0, 1, 2, 3, 4, 5, 6, 7].map((i) => box(0.012, 0.08, 0.004, 0, 0.79, 0.056, [150, 152, 150]).rotateY(i * Math.PI / 4)))])];
 
-  return { recycling: () => row(ROWS.recycling, hooded), recyclinground: () => row(ROWS.recyclinground, rounded), recycling3: () => row(ROWS.recycling3, hooded), clothes,
+  return { ...Object.fromEntries(Object.keys(WIDE).flatMap((t) => [[`hooded_${t}`, () => hooded(t)], [`rounded_${t}`, () => rounded(t)]])), clothes,
     hoop: () => [...post(3.62), ...hoop(0, 3.66)], hoop2: () => [...post(3.95), ...arms(3.5, 0.5, GREEN), box(0.24, 0.07, 0.08, 0, 3.84, 0, BRASS), ...[-0.5, 0.5].flatMap((x) => hoop(x, 3.5))], globes, imperi, column,
     bench: barcino, benchtube: tubular, benchwhite: rolled, benchmosaic: mosaic, benchcorsini: corsini, bin: () => barcelona(false), litter: () => barcelona(false), bincorsini: () => barcelona(true),
     fountain: () => canaletes(2), fountain4: () => canaletes(4), fountainarch: arched, fountainwall: walled, fountainblue: blue, fountainpillar: pillar, signal, lights: signal, meter, post: letters, stop: shelter, stoppole: pole, rack, pilona: () => pilona(false), pilonaring: () => pilona(true) };
@@ -149,9 +145,6 @@ export const makePieces = ({ box, rod, turned, paint, thin }) => {
 
 /** Clear glass between the posts of a shelter. */
 export const shelterGlass = () => new THREE.BoxGeometry(2.76, 1.82, 0.01).translate(0.47, 1.36, -0.5);
-
-/** Half the length and half the depth of what stands in rows. */
-export const HALF = { ...Object.fromEntries(Object.entries(ROWS).map(([k, r]) => [k, [rowLength(r) / 2, 0.75]])), clothes: [0.56, 0.56] };
 
 /** Seen in the panoramas: [kind on the map, x, z, how far round it holds, model]; '' where the photographs show that nothing stands there. */
 const SEEN = [

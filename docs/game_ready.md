@@ -1,6 +1,6 @@
 # Game-ready town: the plan
 
-**State: Phase 0 is done, nothing else is built yet.** Written on 30 December 2026. Measured at commit `0c9ab55` and checked again at `3a9e4af`: the data the figures come from had not changed, and every file, function and constant named here was still there. Whoever takes a phase needs this file, `AGENTS.md`, `CONTRIBUTING.md` and the docs named here, nothing else.
+**State: see the table below; phases 0, 1 and 5 are done, 3 is short of its targets.** Written on 30 December 2026. Measured at commit `0c9ab55` and checked again at `3a9e4af`: the data the figures come from had not changed, and every file, function and constant named here was still there. Whoever takes a phase needs this file, `AGENTS.md`, `CONTRIBUTING.md` and the docs named here, nothing else.
 
 ## Why
 
@@ -22,9 +22,9 @@ Three things hold throughout: the look of the town and the fidelity of its known
 | 0 Tools to measure, first figures | done but for the telephone (#96) | #163 |
 | 1 Standards, first version | done | #141 |
 | 2 Pilot: levels | not begun | |
-| 3 Pilot: nothing hidden in the ground | built, short of its targets: old kerbs 332,406 of 260,000, terrain 485,357 of 445,000; frame time, start and memory still to be compared | 5f331f4 (#143) |
+| 3 Pilot: nothing hidden in the ground | built, short of its targets: old kerbs 332,406 of 260,000, terrain 485,357 of 445,000; what is left would open cracks. Alone 71.2 to 72.0 fps, 26 MB less, start the same | 5f331f4 (#143) |
 | 4 Pilot: flat detail of the fronts drawn | not begun | |
-| 5 Vehicles | not begun | |
+| 5 Vehicles | done: three levels of body and wheel, not four; the far one with wheels up to 1,732 triangles, for with fewer the windscreens turned pale. Trains have a far body from 150 m | d75f113 (#145, #93) |
 | 6 Trees and plants | not begun | |
 | 7 A sculpture: Roger de Llúria | not begun | |
 | 8 Gate | not begun | |
@@ -53,9 +53,7 @@ As they stood on 30 December 2026. Say in the issue what you take before you beg
 | Issue | Touches |
 |---|---|
 | #96 Benchmark on physical phones and a low-end laptop | the reference machines of "What you need" and the targets of "The frame" |
-| #94 Profile GPU time by render pass | Phase 0: both change `src/engine/debug.js` |
 | #92 Measure visible LOD transitions | the check wanted wherever a level changes: phases 5, 6, 7 and 10 |
-| #93 Distant meshes for moving cars and trains | Phase 5 and the far level of trains in Phase 11; it asks to be told before `src/street/car.js` is edited |
 | #97 Fade LOD changes of trees and landmarks | phases 6, 7 and 10 |
 | #98 Fade LOD changes of paving | Phase 3; it asks to be told before the cutting or preparing of the paving is touched |
 | #91 GPU-compressed textures (KTX2) | Phase 11, a packed format for pictures; the issue begins with the scans of surfaces, the plan with the pictures of the ground |
@@ -85,7 +83,7 @@ Read from files and counted in memory at commit `0c9ab55`; the game was not runn
 | Asset | Triangles | Note |
 |---|---|---|
 | Train vehicle, outside (the reference) | 2,056 to 3,386 | 12 to 25 m long; inside 2,304 to 2,868 more, shown within 85 m; drawn to 1,700 m with no far level |
-| Car body, 36 models | 9,752 to 10,748 | far body 1,820 to 1,980 |
+| Car body, 36 models | 9,752 to 10,748 | far body 1,820 to 1,980 at the time of the count; since Phase 5 three levels, at most 4,000, 1,350 and 1,200 |
 | Car wheel, 5 rims | 978 to 1,066 each | no far version |
 | Els Despullats | 61,900 (far 9,000) | has a normal map; the near one shows within 30 m |
 | Roger de Llúria | 24,000 (far 5,000) | `public/city/roger.bin` |

@@ -30,6 +30,8 @@ The aim: a game in the real town. What moves in it follows figures of Tarragona 
 `python3 scripts/street/fleet.py <zip of the DGT>`; the script also lists the models most wanted next. Look at it with
 `cars.html?cars=<name>` or `node scripts/checks/car_shot.mjs out.png "cars=<name>&yaw=35"`.
 
+**Levels of a car:** near to 15 m, light to 39 m, far beyond (`LEVELS` in `src/street/car.js`), each car by its own distance, made from the full body on the same points. The full body is for a car with a skin of its own: driven, dented, or with an open door. `node scripts/checks/vehicle_levels_check.mjs` keeps them within `scripts/checks/budgets.json`. After a change of the shapes look at both distances: panes and lamps are the first to go wrong.
+
 **The face of a car:** `look` in the catalogue; the head of `src/street/car.js` lists what can be said: outline, panes, lamps, `marks`, rims.
 Read it from photographs with a free licence and add them to the list below. Never paste them.
 
@@ -60,7 +62,7 @@ A light less than 7 m behind a junction is left out: those before the junction s
 **Trains:** `python3 scripts/street/railway.py` works out the ways along the tracks; it stops when OpenStreetMap has changed so that a place in `ROUTES` is no longer on a track. Then `node scripts/street/timetable.mjs`
 writes the trains of a working day, drives the day through and stops if two trains meet. A new timetable is an edit of its lists `WEST` and `EAST` and of the calls of `own`. The clock of the station starts at the hour it is in Tarragona and runs
 four times as fast (`RATE` in `src/street/timetable.js`); after the last train it is morning again, and who comes at night finds 8 o'clock. The boards in the hall, on the platforms and on the trains read the same list.
-A new vehicle: a shape in `src/street/rolling.js`, its measures in `SIZE`, a train of them in `STOCK`, room for it in `MOST` (`trains.js`).
+A new vehicle: a shape in `src/street/rolling.js`, its measures in `SIZE`, a train of them in `STOCK`, room for it in `MOST` (`trains.js`). `shape(kind, true)` is its body for afar, from 150 m.
 
 **Over and under the tracks:** `stationWalks` in `src/landmarks/station.js` takes out the stretches of `walks.json` that would lead over the rails and adds the hall, the platforms, the footbridge and the way under the tracks. A node with a third
 number has that height, and between two such nodes people do not ask the ground (`high` in `crowd.js`). The player below the ground has `me.low` and is held by `Under`; one goes down on foot only.

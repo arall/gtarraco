@@ -1,7 +1,7 @@
 """Draws a car through the cameras of its photographs, so that both can be laid over each other, and from anywhere else.
 
 blender --background --factory-startup --python through.py -- CAR.npz CAMERAS.json OUT.png=PHOTO:LEFT,TOP,RIGHT,BOTTOM:WIDTH ... OUT.png=@EYE:AT:LENS ...
-The frame is in pixels of the photograph; EYE and AT are x,y,s of leon_car.py. BLEND=FILE keeps the scene.
+The frame is in pixels of the photograph; EYE and AT are x,y,s in the frame of the car. BLEND=FILE keeps the scene.
 """
 import json
 import math
@@ -13,8 +13,8 @@ import numpy as np
 from mathutils import Matrix, Vector
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import leon
 from looks import LOOK, PANES
+from which import of as car_of
 
 parts, cameras, *jobs = sys.argv[sys.argv.index('--') + 1:]      # jobs: OUT.png=PHOTO:l,t,r,b:width or OUT.png=@ex,ey,es:x,y,s:lens
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -62,6 +62,7 @@ def paint(m):
 
 SOFT = {'tunnel', 'steering wheel', 'seat', 'rear seat', 'head rest', 'rear head rest', 'belt', 'gaiter', 'lever', 'hand brake', 'arm rest', 'door card', 'dashboard', 'knob', 'inside mirror', 'column', 'console', 'pedal', 'roof console', 'sun visor', 'wheel', 'handle', 'mirror', 'mirror foot'}
 D, mats = np.load(parts), {}
+built = car_of(D)
 ALL = {q.split('|')[2] for q in D.files if q.endswith('|p')}
 for key in [q[:-2] for q in D.files if q.endswith('|p')]:
     _, mat, part = key.split('|')
@@ -89,8 +90,8 @@ for key in [q[:-2] for q in D.files if q.endswith('|p')]:
         m.set_sharp_from_angle(angle=math.radians(16 if part.endswith('beam') else 46 if part in SOFT else 30))
         if part in ('skin', 'windscreen', 'rear glass', 'side glass', 'frame', 'gap', 'tail pane', 'headlamp', 'skirt'):   # their light comes from the solid
             q = p.astype(float) * [np.sign(np.median(p[:, 0])) or 1, 1, 1]
-            if np.abs(leon.body(*q.T)).max() < .012 and len(m.vertices) == len(p):
-                n = leon.normal(q) * [np.sign(np.median(p[:, 0])) or 1, 1, 1]
+            if np.abs(built.body(*q.T)).max() < .012 and len(m.vertices) == len(p):
+                n = built.normal(q) * [np.sign(np.median(p[:, 0])) or 1, 1, 1]
                 m.normals_split_custom_set_from_vertices([(x, -z, y) for x, y, z in n.tolist()])
     s.collection.objects.link(bpy.data.objects.new(part, m))
 # a street: road, bright sky, a row of dark houses and trees with gaps between

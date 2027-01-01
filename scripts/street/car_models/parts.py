@@ -91,3 +91,21 @@ def sunk(p, t, move):
     n = len(p)
     walls = np.concatenate([np.stack([e[:, 1], e[:, 0], e[:, 0] + n], 1), np.stack([e[:, 1], e[:, 0] + n, e[:, 1] + n], 1)])
     return (q, t), (np.concatenate([p, q]), walls)
+
+
+def two(part):
+    """The same, to be seen from both sides."""
+    return part[0], np.concatenate([part[1], part[1][:, ::-1]])
+
+
+def band(line, widths, deep, high=.004):
+    """A strip along a line, `widths` metres broad, with a rounded face."""
+    d = np.gradient(line, axis=0)
+    d /= np.linalg.norm(d, axis=1, keepdims=True)
+    side = np.stack([-d[:, 1], d[:, 0], 0 * d[:, 0]], 1)
+    side /= np.linalg.norm(side, axis=1, keepdims=True)
+    w = np.interp(np.linspace(0, 1, len(line)), np.linspace(0, 1, len(widths)), widths)[:, None]
+    rows = [line + side * w * a + np.array([0, 0, deep - high * b]) for a, b in ((-.5, 0), (-.35, .8), (0, 1), (.35, .8), (.5, 0))]
+    P = np.stack(rows, 1)
+    p, t = sheet(P)
+    return p, np.concatenate([t, t[:, ::-1]])

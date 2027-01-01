@@ -6,20 +6,20 @@ Frame: x, the car's left is x < 0; y up; s to the rear. Guessed: under the car, 
 import sys
 
 import numpy as np
-from shapely.geometry import LineString, Point, Polygon
+from shapely.geometry import Point, Polygon
 
 import leon as c
 import leon_cabin
 import leon_front
 from cameras import ray
-from leon_front import band, lens
-from parts import box, circle, lathe, mirror, pad, patch, rim_edges, sheet, sunk, sweep, together, turn
+from leon_front import lens
+from parts import band, circle, lathe, mirror, pad, patch, rim_edges, sheet, sunk, sweep, turn, two
 from shell import Skin, curve, inside, rounded
 from trace import Photo, Solid, dense, fill, outline, smooth
 
 PARTS = []
 CAB = c.CAMS['cabin']
-nose, stern = lens, Solid(c._plain, 3.75, 2.55)
+nose, stern = lens, Solid(c.plain, 3.75, 2.55)
 tail = Photo(leon_front.CAMERAS, 'rear', -1, (1070, 390), 5)
 hatch = Photo(leon_front.CAMERAS, 'rear', -1, (1080, 120), 2.5)
 flat = lambda p: p[:, :2]
@@ -32,15 +32,11 @@ def add(material, part, both=True, name=''):
         PARTS.append((material, name or material, mirror((p, t))))
 
 
-def two(part):
-    return part[0], np.concatenate([part[1], part[1][:, ::-1]])
-
-
 def aside(s, y):
     lo, hi = 1.15, .3
     for _ in range(40):
         m = (lo + hi) / 2
-        lo, hi = (m, hi) if c._plain(m, y, s) > 0 else (lo, m)
+        lo, hi = (m, hi) if c.plain(m, y, s) > 0 else (lo, m)
     return hi
 
 
@@ -48,7 +44,7 @@ def over(x, s):
     lo, hi = 1.7, .5
     for _ in range(40):
         m = (lo + hi) / 2
-        lo, hi = (m, hi) if c._plain(x, m, s) > 0 else (lo, m)
+        lo, hi = (m, hi) if c.plain(x, m, s) > 0 else (lo, m)
     return hi
 
 
@@ -198,7 +194,7 @@ O_ = [rounded([(0, 0), (w, 0), (w, h), (0, h)], .006), rounded([(b, b * .8), (w 
 N_ = [[(0, 0), (b, 0), (b, h * .62), (w - b * 1.3, 0), (w, 0), (w, h), (w - b, h), (w - b, h * .38), (b * 1.3, h), (0, h)]]
 LEON = [[np.asarray(r, float) + [i * .058 - .102, -.012] for r in g] for i, g in enumerate((L_, E_, O_, N_))]
 letters(onto(stern, 0, .823), LEON, h, .003)
-for surface, y in ((nose, .4765), (stern, .538)):
+for surface, y in zip((nose, stern), c.PLATES):
     put = onto(surface, 0, y, -.006)
     r = rounded([(-.26, -.055), (.26, -.055), (.26, .055), (-.26, .055)], .010)
     level = float(surface(.20, y) - surface(0, y)) * surface.way      # a plate is only bent a little
@@ -357,7 +353,7 @@ ss = np.concatenate([np.linspace(-.80, 3.33, 90)])
 wide = []
 for s in ss:
     y = float(sill(s)) + .012
-    x = aside(s, y) - .012 if c._plain(.3, y, s) < 0 else .28
+    x = aside(s, y) - .012 if c.plain(.3, y, s) < 0 else .28
     wide.append(min(x, .505 if min(abs(s), abs(s - c.BASE)) < c.ARCH + .012 else 9))
 P_ = np.array([[(-w, float(sill(s)) + .012, s), (-w * .6, .185 if .4 < s < 2.2 else .205, s), (0, .180 if .4 < s < 2.2 else .200, s), (w * .6, .185 if .4 < s < 2.2 else .205, s), (w, float(sill(s)) + .012, s)] for s, w in zip(ss, wide)])
 add('under', two(sheet(P_)), False, 'floor')
@@ -365,7 +361,7 @@ add('under', turn(pad((.46, .17, .30), .5), at=(-.28, .275, 3.10)), False, 'sile
 add('steel dark', sweep([(-.50, .27, 3.02), (-.52, .262, 3.12), (-.525, .235, 3.20), (-.525, .205, 3.245)], circle(.024, 12), up=(1, 0, 0)), False, 'exhaust')
 
 # ---------------------------------------------------------------- wheels, read off the wheel seen square on: 900 pixels for .68 m, its middle at 450, 447
-R, RIM = c.TYRE, .2095
+R, RIM = c.TYRE, c.RIM
 W1 = [(440, 172), (482, 170), (523, 180), (517, 262), (500, 315), (480, 350), (458, 345), (440, 328), (426, 290), (420, 262), (428, 205)]
 W2 = [(610, 212), (645, 238), (667, 266), (640, 300), (600, 330), (560, 358), (522, 382), (511, 366), (525, 310), (548, 262), (578, 224)]
 plan_ = lambda q: (np.asarray(q, float) - [450, 447]) * [1, -1] * .68 / 900
@@ -426,16 +422,16 @@ for a in (0, c.BASE):
 leon_cabin.build(add, two, aside, over, badge, region, IN, patch)
 
 if __name__ == '__main__':
-    out, by = {}, {}
+    out, by = {'@car': np.array('leon')}, {}
     INSIDE = {'dashboard', 'steering wheel', 'inside mirror', 'seat', 'rear seat', 'head rest', 'rear head rest', 'roof console', 'sun visor', 'shelf', 'console', 'arm rest', 'door pull', 'speaker', 'vent', 'glove box', 'column', 'stalk', 'knob', 'dials', 'needle', 'door card', 'door switch', 'gaiter', 'lever', 'hand brake', 'pedal', 'belt', 'tunnel'}
     for i, (m, n, (p, t)) in enumerate(PARTS):
         assert np.isfinite(p).all(), (m, n)
         out[f'{i}|{m}|{n}|p'], out[f'{i}|{m}|{n}|t'] = p.astype(np.float32), t.astype(np.int32)
         by[n] = by.get(n, 0) + len(t)
         if n in INSIDE:
-            q = c._plain(np.abs(p[:, 0]), p[:, 1], p[:, 2]).max()
+            q = c.plain(np.abs(p[:, 0]), p[:, 1], p[:, 2]).max()
             if q > -.006:
-                w_ = p[c._plain(np.abs(p[:, 0]), p[:, 1], p[:, 2]).argmax()]
+                w_ = p[c.plain(np.abs(p[:, 0]), p[:, 1], p[:, 2]).argmax()]
                 print(f'OUT OF THE CAR: {n} ({m}) by {q * 1000 + 6:.0f} mm at {np.round(w_, 2)}')
     np.savez(sys.argv[1], **out)
     print(sum(by.values()), 'triangles,', len(PARTS), 'parts', dict(sorted(by.items(), key=lambda q: -q[1])))

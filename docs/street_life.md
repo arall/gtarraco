@@ -34,9 +34,9 @@ The aim: a game in the real town. What moves in it follows figures of Tarragona 
 
 **Levels of a car:** near to 15 m, light to 39 m, far beyond (`LEVELS` in `src/street/car.js`), each car by its own distance, made from the full body on the same points. The full body is for a car with a skin of its own: driven, dented, or with an open door. `node scripts/checks/vehicle_levels_check.mjs` keeps them within `scripts/checks/budgets.json`. After a change of the shapes look at both distances: panes and lamps are the first to go wrong.
 
-**A modelled car:** `"modelled": true` in the catalogue; only the León of 2012 has it so far, a trial (issue 227). `scripts/street/car_models/` makes it, in this order: `leon_car.py CAR.npz`, `lighten.py CAR.npz OUT.npz 1 <level>` for each of `driven`, `street`, `light`, `far`,
-`bake.py DRIVEN.npz public/cars/fine <name> STREET.npz LIGHT.npz FAR.npz`. The budget is 30,000 triangles with wheels (`modelled` in `budgets.json`); what is flat (dials, buttons, vents, grille, lamps) is drawn into one picture of 2048 x 1024. Parked ones and those of the traffic wear three lighter levels
-within the budgets of all cars, the near one with a plain cabin. It all comes after the town has loaded; until then, or if it fails, the car goes by the rule. Guessed: backs of the seats, all behind the front seats, the underside.
+**A modelled car:** `"modelled": true` in the catalogue; only the León of 2012 has it so far (issue 227). How one is made from photographs, step by step: [modelled_cars.md](modelled_cars.md), skill `model-car`. The budget is 30,000 triangles with wheels (`modelled` in `budgets.json`);
+parked ones and those of the traffic wear three lighter levels within the budgets of all cars, the near one with a plain cabin. It all comes after the town has loaded; until then, or if it fails, the car goes by the rule.
+`node scripts/checks/modelled_car_check.mjs OUTDIR <name>` tries one in the game.
 
 **The face of a car:** `look` in the catalogue; the head of `src/street/car.js` lists what can be said: outline, panes, lamps, `marks`, rims.
 Read it from photographs with a free licence and add them to the list below. Never paste them.

@@ -49,7 +49,17 @@ const fine = (b) => {
   const size = u32(b, 0), from = 4 + size;
   return Object.values(json(b, 4, size).meshes).map((h) => ({ n: h.n, points: [[from + h.p, 6], [from + h.q, 3], [from + h.t, 4], [from + h.s, 4], [from + h.u, 4]], index: [from + h.i, h.m, 2] }));
 };
-const MODELS = [[/^cars\/fine\/[^/]+\.bin$/, fine], [/^city\/(cathedral|monuments|roger)\.bin$/, figures], [/^people\/pieces\.bin$/, figures], [/^people\/folk\/pieces\.bin$/, folk], [/^city\/amphitheatre\.bin$/, amphitheatre], [/^people\/humans\/[^/]+\.glb$/, glb]];
+// Free Tree interleaves all attributes of each vertex. Pack the whole row once.
+function tree(b) {
+  const size = u32(b, 12), doc = json(b, 20, size), from = 28 + size;
+  return doc.meshes.flatMap(m => m.primitives.map(p => {
+    const a = doc.accessors[p.attributes.POSITION], v = doc.bufferViews[a.bufferView];
+    const i = doc.accessors[p.indices], indices = doc.bufferViews[i.bufferView];
+    if (v.byteStride * a.count !== v.byteLength || i.componentType !== 5123) throw Error('Unexpected tree layout');
+    return { n: a.count, points: [[from + (v.byteOffset || 0), v.byteStride]], index: [from + (indices.byteOffset || 0) + (i.byteOffset || 0), i.count, 2], keep: true };
+  }));
+}
+const MODELS = [[/^city\/sycamore\.glb$/, tree], [/^cars\/fine\/[^/]+\.bin$/, fine], [/^city\/(cathedral|monuments|roger)\.bin$/, figures], [/^people\/pieces\.bin$/, figures], [/^people\/folk\/pieces\.bin$/, folk], [/^city\/amphitheatre\.bin$/, amphitheatre], [/^people\/humans\/[^/]+\.glb$/, glb]];
 
 /** Triangles in the order the card likes best, points in the order they are asked for; nothing is lost. */
 function reorder(b, { n, points, index: [at, count, wide] }) {

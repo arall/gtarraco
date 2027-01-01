@@ -415,7 +415,7 @@ let debug = null, debugAsked = null;
 async function debugging(act) {
   const landmarks = [citySites, scene.getObjectByName('porch'), ...Object.values(placed.all), ramp, monuments], updates = (kind, ...list) => list.map((o) => [o?.userData, 'update', kind]);
   debugAsked ??= import('./engine/debug.js').then(({ Debug }) => {
-    debug = new Debug({ renderer, scene, camera, light, relief, finisher, sight, shade, me,
+    debug = new Debug({ renderer, scene, camera, light, relief, finisher, sight, shade, me, street: { traffic, crowd, agents: () => play.agents },
       roots: [[paving, 'paving'], [buildings, 'houses'], [yardWalls, 'houses'], [photos?.group, 'houses'], [relief?.group, 'fronts'], ...landmarks.map((o) => [o, 'landmarks']), [trees, 'trees'], [furniture, 'furniture'], [signals.group, 'furniture'],
         [crowd?.group, 'people'], [mapOnly ? null : throng(), 'people'], [cars?.group, 'cars'], [cars?.loose, 'cars'], [traffic?.group, 'cars'], [trains?.group, 'rail'], [railway, 'rail'], [station, 'rail'], [mine, 'player']],
       work: [[crowd, 'update', 'people'], [traffic, 'update', 'cars'], [cars, 'update', 'cars'], [trains, 'update', 'rail'], ...updates('rail', station, railway), ...updates('houses', buildings), [photos, 'update', 'houses'], ...updates('trees', trees),

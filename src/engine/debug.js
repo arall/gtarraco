@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { onLanguage, t as words } from '../ui/i18n.js';
+import { Minds } from './minds.js';
 import './debug.css';
 
 /**
@@ -48,13 +49,13 @@ const blank = () => Object.fromEntries(Object.keys(KINDS).map((k) => [k, { trian
 
 export class Debug {
   /** `roots`: [thing of the scene, kind]. `work`: [thing, name of its method, kind or part of the frame]. */
-  constructor({ renderer, scene, camera, light, relief, finisher, sight, shade, me, roots, work }) {
+  constructor({ renderer, scene, camera, light, relief, finisher, sight, shade, me, roots, work, street }) {
     Object.assign(this, { renderer, scene, camera, light, relief, finisher, sight, shade, me, work, open: false, view: 'normal', hidden: new Set(), undo: [], stack: [], cost: null, trial: null });
     this.roots = new Map(roots.filter(([o]) => o)); this.kinds = new WeakMap(); this.areas = new WeakMap(); this.skins = new Map();
     this.gl = renderer.getContext();
     this.lines = this.gl.getExtension('WEBGL_polygon_mode');
     this.timer = this.gl.getExtension('EXT_disjoint_timer_query_webgl2'); this.queries = [];
-    this.build(); onLanguage(() => this.label());
+    this.street = street; this.build(); onLanguage(() => this.label());
   }
 
   // -------------------------------------------------------------- the panel
@@ -76,6 +77,8 @@ export class Debug {
     });
     this.measure = make('button', this.box); this.measure.hidden = !this.timer; this.measure.onclick = () => { this.measure.blur(); this.begun(); };
     this.heavyTitle = make('b', this.box); this.heavy = make('div', this.box, 'heavy');
+    this.thinks = make('button', this.box); this.thinks.onclick = () => { this.minds.turn(!this.minds.on); this.thinks.setAttribute('aria-pressed', this.minds.on); this.thinks.blur(); }; this.thinks.setAttribute('aria-pressed', false);
+    this.minds = new Minds(this.box, { camera: this.camera, me: this.me, ...this.street });
     this.label();
   }
 
@@ -84,7 +87,7 @@ export class Debug {
     this.head.replaceChildren(...['', '%', 'debugTriangles', 'debugDraws', 'JS ms', 'MB', 'GPU ms'].map((k) => { const e = document.createElement('th'); e.textContent = k.startsWith('debug') ? words(k) : k; return e; }));
     for (const { kind, row, label } of this.rows) { label.textContent = words(`kind_${kind}`); row.title = words('debugHide'); }
     this.measure.textContent = words('debugMeasure'); this.measure.title = words('debugMeasureHelp');
-    this.heavyTitle.textContent = words('debugHeavy');
+    this.heavyTitle.textContent = words('debugHeavy'); this.thinks.textContent = words('debugMinds'); this.thinks.title = words('debugMindsHelp');
     this.look(this.view);
   }
 
@@ -117,6 +120,7 @@ export class Debug {
   }
 
   stop() {
+    this.minds.turn(false); this.thinks.setAttribute('aria-pressed', false);
     this.ended(); this.look('normal');
     if (this.hidden.size) { this.hidden.clear(); this.shade.stale = true; }
     for (const f of this.undo.splice(0).reverse()) f();
@@ -147,7 +151,7 @@ export class Debug {
 
   end() {
     if (!this.open || !this.stack.length) return;
-    this.leave(); this.frames++;
+    this.leave(); this.frames++; this.minds.update();
     if (this.query?.of === 'frame') this.endQuery();
     this.answers();
     if (this.trial) this.try();
@@ -334,7 +338,7 @@ export class Debug {
       [share.toFixed(share < 10 ? 1 : 0), short(triangles), Math.round(draws), ms.toFixed(1), (bytes / 1048576).toFixed(0), !this.cost ? '–' : this.cost[kind] > this.noise ? this.cost[kind].toFixed(1) : `<${this.noise.toFixed(1)}`].forEach((v, i) => { cells[i].textContent = v; });
     }
     this.heavy.textContent = r.heavy.map(({ triangles, kind, place }) => `${short(triangles)} · ${words(`kind_${kind}`)} · ${place}`).join('\n');
-    this.plot();
+    this.plot(); this.minds.show();
   }
 
   place(o) {

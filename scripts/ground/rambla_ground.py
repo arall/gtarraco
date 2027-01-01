@@ -11,7 +11,7 @@ from shapely import affinity
 from shapely.geometry import LinearRing, LineString, MultiPolygon, Point, Polygon, box
 from shapely.ops import linemerge, unary_union
 
-from ground_plan import BLEND, bed_line, cleared, houses, plain, polygons, rings as rings_of
+from ground_plan import BLEND, Marks, bed_line, cleared, houses, plain, polygons, rings as rings_of
 from mendez_nord_ground import nord_outline
 
 A, B = np.array([-270.0, 28.0]), np.array([-103.0, 139.0])
@@ -245,9 +245,9 @@ line(white, 12, 1.85, 22.4, 1.85, .12, .9, .6)
 line(white, 131.8, 2, 143.6, 2, .12, .9, .6)
 for s in (51.1, ):
     for t in (-1.05, 2.05):
-        ring = affinity.scale(Point(s, t).buffer(1, quad_segs=8), .92, .56)
-        white.append(ring.difference(affinity.scale(Point(s, t).buffer(1, quad_segs=8), .8, .45)))
-        text(white, '30', s - .22, t - .36, .34, .8, .44, 90, .08)
+        marks = Marks()
+        marks.limit(s, t, 0)
+        white += marks.paint['white']
 line(yellow, 46.2, -26.6, 92, -26.6, .1, 1.1, .35)
 line(yellow, 46.2, -26.4, 92, -26.4, .1, 1.1, .35)
 for s in np.arange(47, 91, 6):

@@ -202,7 +202,8 @@ def lighten(src, scale=1., own={}, level=''):
         w = np.concatenate([np.stack([e[:, 1], e[:, 0], e[:, 0] + m], 1), np.stack([e[:, 1], e[:, 0] + m, e[:, 1] + m], 1)])
         if len(w):
             a, t, _ = clean(np.concatenate([p, q]), w)
-            keep(mat, name, *corners(a, t, 40), True)
+            if len(t):  # An edge with no inward offset leaves only degenerate faces.
+                keep(mat, name, *corners(a, t, 40), True)
     for many, (P, N, what) in zip(json.loads(line), meta):
         T = np.frombuffer(rest, '<u4', many * 3, at).reshape(-1, 3).astype(np.int64)
         at += many * 12

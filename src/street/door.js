@@ -58,6 +58,7 @@ function furnish(k) {
 
 export class Door {
   constructor(car) {
+    if (car.leaf) { Object.assign(this, { car, hinge: car.leaf, parts: [], made: [] }); this.swing(0); return; }   // a modelled car has a door of its own
     const { kind: k, skin, group, material } = car, own = this.own = opening(k), { from, to, sill, over } = own, { rest } = skin.attributes, index = skin.index, some = [];
     const w = wear();
     // all triangles that reach into the outline; the shader cuts them
@@ -93,5 +94,5 @@ export class Door {
   /** 0 shut, 1 wide open. */
   swing(k) { this.open = k; this.hinge.rotation.y = -WIDE * k; this.hinge.updateMatrixWorld(true); }
 
-  end() { this.car.material && (this.car.material.userData.door.gate.value.w = 0); for (const o of this.parts) o.removeFromParent(); for (const o of this.made) o.dispose(); this.parts = this.made = []; }
+  end() { if (this.car.leaf) this.swing(0); else if (this.car.material) this.car.material.userData.door.gate.value.w = 0; for (const o of this.parts) o.removeFromParent(); for (const o of this.made) o.dispose(); this.parts = this.made = []; }
 }

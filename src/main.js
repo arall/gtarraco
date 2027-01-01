@@ -450,6 +450,8 @@ if (phone) {
 }
 // Pictures taken by the scripts start with #skip and want every scan; a rider sees them come during the flight.
 if (quick) await scansReady(); else calmScans();
+// Cars with a cabin come once the town stands: nobody drives before.
+cars?.fetchFine((some) => compileAhead(renderer, scene, camera, some));
 let last = performance.now();
 renderer.setAnimationLoop((now) => {
   const dt = Math.min(0.05, Math.max(0, (now - last) / 1000));   // the first picture may bear a time before `last`

@@ -465,7 +465,7 @@ def build(add, two, aside, over, badge, region, IN, patch):
             e = min(1, np.sqrt(max(1 - ((f - .90) / .10) ** 2, .0004)) if f > .90 else 1, .35 + f * 30)
             side = .046 * np.interp(f, [0, .15, .5, .75, .95], [.55, .9, 1, .5, .05])
             belly = .016 * np.exp(-((f - .30) / .20) ** 2) - .010 * np.exp(-((f - .72) / .16) ** 2)      # stands out at the loins, gives way at the shoulders
-            m = np.array([x, .555, s + .205]) + up * .690 * f
+            m = np.array([x, .490, s + .215]) + up * .700 * f
             rows.append([m + [u, 0, 0] + out * (o + .055 + belly * (abs(u) < W * .75)) for u, o in section(W, S, side, e, .105)])
         strips(rows, TONES, 'seat')
         rows = []
@@ -473,14 +473,14 @@ def build(add, two, aside, over, badge, region, IN, patch):
             n = np.sqrt(max(1 - (1 - min(f / .16, 1)) ** 2, .0004))
             W = np.interp(f, [0, .12, .5, 1], [.214, .240, .252, .240])
             side = .040 * np.interp(f, [0, .10, .30, .8, 1], [0, .35, 1, 1, .8])
-            y_ = .628 - .034 * f - .060 * (1 - n) + .006 * np.sin(np.pi * f)
+            y_ = .622 - .112 * f - .060 * (1 - n)
             rows.append([(x + u, y_ + o, s - .275 + .52 * f + (.020 * (u / W) ** 2 if f < .2 else .020 * (u / W) ** 2 * (1 - f))) for u, o in section(W, .168, side, max(n, .30), .085)])
         strips(rows, TONES, 'seat')
         add('cloth', two((np.array(rows[0]), np.array([[0, i, i + 1] for i in range(1, len(rows[0]) - 1)]))), False, 'seat')
         # head rest: broad, flat before, on two bars
-        soft_(15, 3.2, lambda f, e: [np.array([x, 1.222, s + .462]) + up * .185 * f + [u * (.80 + .20 * e) * (1 - .10 * f), 0, 0] + out * (v * e + .018 * np.sin(np.pi * f)) for u, v in ring_(.272, .100, .62, 26)], 'cloth', 'head rest')
+        soft_(15, 3.2, lambda f, e: [np.array([x, 1.168, s + .452]) + up * .185 * f + [u * (.80 + .20 * e) * (1 - .10 * f), 0, 0] + out * (v * e + .018 * np.sin(np.pi * f)) for u, v in ring_(.272, .100, .62, 26)], 'cloth', 'head rest')
         for q in (-1, 1):
-            a = np.array([x + q * .066, 1.150, s + .438])
+            a = np.array([x + q * .066, 1.096, s + .428])
             add('steel', sweep([a, a + up * .110], circle(.0060, 10), up=(0, 0, 1)), False, 'head rest')
             add('dash', turn(pad((.030, .012, .026), .6, 12, 6), rx=.38, at=a + up * .046), False, 'head rest')
         # below: a frame, covers at the sides, the lever that lifts it, rails

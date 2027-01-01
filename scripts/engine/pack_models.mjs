@@ -44,7 +44,12 @@ const glb = (b) => {
   }
   return out;
 };
-const MODELS = [[/^city\/(cathedral|monuments|roger)\.bin$/, figures], [/^people\/pieces\.bin$/, figures], [/^people\/folk\/pieces\.bin$/, folk], [/^city\/amphitheatre\.bin$/, amphitheatre], [/^people\/humans\/[^/]+\.glb$/, glb]];
+/** Cars of scripts/street/car_models/bake.py. */
+const fine = (b) => {
+  const size = u32(b, 0), from = 4 + size;
+  return Object.values(json(b, 4, size).meshes).map((h) => ({ n: h.n, points: [[from + h.p, 6], [from + h.q, 3], [from + h.t, 4], [from + h.s, 4], [from + h.u, 4]], index: [from + h.i, h.m, 2] }));
+};
+const MODELS = [[/^cars\/fine\/[^/]+\.bin$/, fine], [/^city\/(cathedral|monuments|roger)\.bin$/, figures], [/^people\/pieces\.bin$/, figures], [/^people\/folk\/pieces\.bin$/, folk], [/^city\/amphitheatre\.bin$/, amphitheatre], [/^people\/humans\/[^/]+\.glb$/, glb]];
 
 /** Triangles in the order the card likes best, points in the order they are asked for; nothing is lost. */
 function reorder(b, { n, points, index: [at, count, wide] }) {

@@ -9,6 +9,7 @@ The aim: a game in the real town. What moves in it follows figures of Tarragona 
 | `public/cars/colours.json` | share of colours by year, and the paints |
 | `public/cars/parking.json` | where cars stand; made by `scripts/street/parking.py` from OpenStreetMap, then `scripts/street/parking_fit.mjs` |
 | `src/street/car.js` | builds a car from its description; `BODIES` has the kinds of body |
+| `src/street/fine.js`, `public/cars/fine/` | cars modelled from photographs, with a cabin, for those with a skin of their own |
 | `src/street/cars.js` | all cars of the town: which stands where, drawing, taking one and leaving it |
 | `public/cars/roads.json` | the lanes, turns, lights and rights of way; made by `scripts/street/roads.py`, `scripts/street/lanes.mjs`, then `scripts/city/signals_build.py` |
 | `public/city/signals.json`, `src/street/signals.js` | the traffic lights: where they stand, their kind, their clock |
@@ -32,6 +33,10 @@ The aim: a game in the real town. What moves in it follows figures of Tarragona 
 `cars.html?cars=<name>` or `node scripts/checks/car_shot.mjs out.png "cars=<name>&yaw=35"`.
 
 **Levels of a car:** near to 15 m, light to 39 m, far beyond (`LEVELS` in `src/street/car.js`), each car by its own distance, made from the full body on the same points. The full body is for a car with a skin of its own: driven, dented, or with an open door. `node scripts/checks/vehicle_levels_check.mjs` keeps them within `scripts/checks/budgets.json`. After a change of the shapes look at both distances: panes and lamps are the first to go wrong.
+
+**A modelled car:** `"modelled": true` in the catalogue; only the León of 2012 has it so far, a trial (issue 227). `scripts/street/car_models/` makes it, in this order: `leon_car.py CAR.npz`, `lighten.py CAR.npz LIGHT.npz 1 driven`,
+`bake.py LIGHT.npz public/cars/fine <name>`. The budget is 30,000 triangles with wheels (`modelled` in `budgets.json`); what is flat (dials, buttons, vents, grille, lamps) is drawn into one picture of 2048 x 1024. It is worn only by a car with a skin of its own;
+parked ones and those of the traffic stay as the rule makes them, so the shape changes as one gets in. It comes after the town has loaded, and until then, or if it fails, the car keeps the skin by rule. Guessed: backs of the seats, all behind the front seats, the underside.
 
 **The face of a car:** `look` in the catalogue; the head of `src/street/car.js` lists what can be said: outline, panes, lamps, `marks`, rims.
 Read it from photographs with a free licence and add them to the list below. Never paste them.
@@ -188,6 +193,8 @@ From Wikimedia Commons; only shapes were read from them.
 | `seat_ibiza_5` | [side](https://commons.wikimedia.org/wiki/File:Seat_Ibiza_FR_(2)_-_IAA_2017_%E2%80%93_by_Nicolas_V%C3%B6lcker.jpg) | Nicolas Völcker | CC BY-SA 4.0 |
 | `seat_leon_3` | [front](https://commons.wikimedia.org/wiki/File:Seat_Leon_1.4_TSI_Start%26Stop_Style_(III)_%E2%80%93_Frontansicht,_10._August_2013,_Ratingen.jpg) | M 93 | CC BY-SA 3.0 de |
 | `seat_leon_3` | [rear](https://commons.wikimedia.org/wiki/File:Seat_Leon_1.4_TSI_Start%26Stop_Style_(III)_%E2%80%93_Heckansicht,_10._August_2013,_Ratingen.jpg) | M 93 | CC BY-SA 3.0 de |
+| `seat_leon_3` | [cabin](https://commons.wikimedia.org/wiki/File:Seat-Leon-Style-Sonderausstattung_Leder-Schwarz-Grau.JPG) | Tristram | CC BY-SA 4.0 |
+| `seat_leon_3` | [front seat and door](https://commons.wikimedia.org/wiki/File:Interior_SEAT_Le%C3%B3n.JPG) | Joseluismalaga | CC BY-SA 3.0 |
 | `toyota_yaris_3` | [front](https://commons.wikimedia.org/wiki/File:2015_Toyota_Yaris_(NCP130R)_Ascent_5-door_hatchback_(2015-07-14)_01.jpg) | OSX | Public domain |
 | `toyota_yaris_3` | [rear](https://commons.wikimedia.org/wiki/File:2015_Toyota_Yaris_(NCP130R)_Ascent_5-door_hatchback_(2015-07-14)_02.jpg) | OSX | Public domain |
 | `toyota_yaris_3` | [side](https://commons.wikimedia.org/wiki/File:Toyota_Yaris_1.33_Dual_VVT-i_Trend_(XP130)_%E2%80%93_Seitenansicht,_3._M%C3%A4rz_2013,_Ratingen.jpg) | M 93 | CC BY-SA 3.0 de |

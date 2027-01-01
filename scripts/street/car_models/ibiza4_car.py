@@ -184,7 +184,7 @@ for surface, y, face in zip((nose, stern), c.PLATES, (lambda v: -.8470 - .010 * 
     way = surface.way
     bow = lambda q: np.column_stack([-way * q[:, 0], y + q[:, 1], face(q[:, 1]) - way * q[:, 2]])
     for grow, up, tone in ((.006, 0, 'black'), (0, .002, 'plate')):
-        a, t = fill(ring_of(Polygon(r).buffer(grow)), .02)
+        a, t = fill(ring_of(Polygon(r).buffer(grow)), .02, [ring_of(Polygon(r).buffer(-.004))] if grow else ())      # only a rim behind the plate: a whole sheet would come through it in a dent
         add(tone, two((bow(np.column_stack([a, 0 * a[:, 0] + up])), t)), False, 'plate')
     a, t = fill(rounded([(-.258, -.053), (-.216, -.053), (-.216, .053), (-.258, .053)], .006), .01)
     add('blue', two((bow(np.column_stack([a, 0 * a[:, 0] + .003])), t)), False, 'plate')
@@ -389,7 +389,7 @@ n = len(W_)
 for tone, cols in (('paint', np.arange(0, 23)), ('dash', np.r_[22:n, 0])):      # painted above, bare below
     a, t = sheet(P_[:, cols])
     m = len(cols)
-    add(tone, two((a, np.concatenate([t, [[len(a) - m, len(a) - m + i, len(a) - m + i + 1] for i in range(1, m - 1)]]))), name='mirror')
+    add(tone, two((a, np.concatenate([t, [[len(a) - m, len(a) - m + i, len(a) - m + i + 1] for i in range(1, m - 1)]])[:, ::-1])), name='mirror')      # outwards: the back of paint is dark in the game
 o = np.column_stack([out_, plane(out_)])
 i_ = np.array([met(GLASS_, w) for w in W_])
 i_ = np.column_stack([i_, plane(i_)])

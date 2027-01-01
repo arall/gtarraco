@@ -93,6 +93,7 @@ The lining is made of `body`, `trim` and `gap` laid back onto the solid: without
 ## What went wrong before
 - Blender's Decimate ruined edges, and so do the flags `Permissive` and `RegularizeLight` of meshoptimizer. What touches goes through as one mesh, with the normals of the solid.
 - Cabin lining seen from both sides shows through the metal after a dent. It is one-sided; `bake.py` turns faces to their normals.
-- The back of the paint has to be dark, or light comes through the door gaps.
+- The back of the paint has to be dark, or light comes through the door gaps. So paint whose triangles look inwards is black in the game, though Blender shows it well: the mirrors of the Ibiza were. `make.py` tells.
+- Two sheets close behind one another change places in a dent: behind a plate only its rim is made.
 - Numbers looked good while the car was wrong. Every gate ends with looking at the pictures, and the last one with somebody else looking.
 - Models of other games and shops: to learn how many triangles go where, never to copy a mesh, a texture or a measure.

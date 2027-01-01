@@ -57,6 +57,14 @@ for q, n in count.items():
     if n > most[q]:
         faults.append(f'{q} is {n - most[q]} triangles over its budget')
 
+D = np.load(out / 'driven.npz')
+for key in [q[:-2] for q in D.files if q.endswith('|p') and q.split('|')[1] == 'paint' and q.split('|')[2] in ('skin', 'mirror', 'handle', 'spoiler')]:
+    p, n, t = D[key + '|p'], D[key + '|n'], D[key + '|t']      # the game shows the back of paint dark
+    a = np.linalg.norm(np.cross(p[t[:, 1]] - p[t[:, 0]], p[t[:, 2]] - p[t[:, 0]]), axis=1)
+    inward = ((p[t].mean(1) - (p.min(0) + p.max(0)) / 2) * n[t].sum(1)).sum(1) < 0
+    if a[inward].sum() > a.sum() * .6:
+        faults.append(f'{key.split("|")[2]}: its paint looks inwards and will be dark; turn its triangles round')
+
 views = [(n, f'{n}:{",".join(map(str, box))}:{box[2] - box[0]}') for n, (_, box) in car.VIEWS.items()]
 m, (w, x, y) = car.BASE, car.STEERING[0]
 ROUND = {'nose': f'@-2.4,1.0,-3.0:-.35,.6,-.2:38', 'tail': f'@-2.3,1.1,{m + 2.6}:-.4,.7,{m + .3}:38', 'flank': f'@-5.5,1.1,{m / 2}:0,.72,{m / 2}:38', 'inside_drive': f'@{w},{x + .26},{y + .52}:{w + .22},{x + .04},{y - .5}:20', 'inside_seats': f'@.02,{x + .16},{y}:{w},{x - .10},{y + .72}:17', 'above': f'@-3.2,3.4,-2.2:0,.7,{m / 2}:34'}

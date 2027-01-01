@@ -293,7 +293,7 @@ Run `python3 scripts/ground/street_bumps.py Enrejolat --top 10` with the street 
 The terrain came from a model stepped in whole metres, so streets climb in terraces. `scripts/ground/lidar_levels.py` mends that for surveyed streets, a group of pavings at a time:
 1. `measure POINTS.npy NAME PAVING ...` takes the ground points of the ICGC LiDAR on those pavings, less the height that the survey gives each surface there, and finds the nodes of `ground.bin` that fit them
    best. Nothing is smoothed by eye. Where the laser has no points the ground runs straight between those that do; points more than 12 cm off the fit are left out. It writes `scripts/ground/levels/NAME.json`.
-2. `apply NAME` sets them in `ground.bin`, goes back to the old ground within 20 m beside the paving, and moves `ground_houses.bin` by as much: a house counts its heights from the foot of its walls.
+2. `apply NAME` sets them in `ground.bin`. Beside the paving the ground takes the height the laser tells there (`beside` in the file), so that banks go with their street, and is the old one again 24 m away. It moves `ground_houses.bin` by as much: a house counts its heights from the foot of its walls.
    Landmarks with heights of their own stay. Running it twice changes nothing more.
 3. Look at the street, its doors and the roofs of houses between two streets, whose walls may move by different heights. An eave may then stand a little off its roof.
 
@@ -301,4 +301,5 @@ The height of the camera of the panoramas (less 1.90 m) knows nothing of the las
 A node with fewer than 20 points is taken over by a later group that touches it, so that streets meet. Where the laser saw something under the street (the ramp of a car park), its outline goes into `HOLES`
 and the ground is bridged there: look at every place where the fit moves a node by more than a metre on the orthophoto before believing it.
 
-Done so far (`scripts/ground/levels/`, January 2027): `reding`; `centre_west` (Governador González, Corsini, Colom, Soler, Cervantes, Fortuny, Gasòmetre).
+Done so far (`scripts/ground/levels/`, January 2027): `reding`; `centre_west` (Governador González, Corsini, Colom, Soler, Cervantes, Fortuny, Gasòmetre); `north` (Salut, Cementiri, Nàstic, Ernest Lluch).
+The lane of Camí de la Salut is drawn up to 2.5 m inside the bank south of it at x 283 to 332 and 402 to 459, so it is still uneven there: its survey and its traffic lanes have to move first.

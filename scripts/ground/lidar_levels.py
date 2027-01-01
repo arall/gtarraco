@@ -2,7 +2,7 @@
 
 python3 scripts/ground/lidar_levels.py measure POINTS.npy NAME PAVING ...     writes scripts/ground/levels/NAME.json (numbers only)
 python3 scripts/ground/lidar_levels.py apply NAME                              sets its nodes in public/city/ground.bin, and lets the houses follow
-POINTS.npy: x, z, y of the points of class 2 near the streets, in the metres of the game. PAVING: names of src/city/pavings.json.
+POINTS.npy: x, z, y of the points of class 2 up to 30 m beside the streets, in the metres of the game. PAVING: names of src/city/pavings.json.
 `measure` needs numpy, scipy and shapely. Order of what writes the terrain: build_city.py, street_levels.py, enrejolat_levels.py, prim_sud_levels.py, then `apply`.
 This is the only way in which public/city/ground_houses.bin may change: a described house counts its heights from the foot of its walls, so it goes up or
 down by as much as the street before it. `apply` twice changes nothing more.
@@ -21,13 +21,14 @@ import numpy as np
 sys.path.insert(0, 'scripts/panos')
 
 GROUND, OUT = 'public/city/ground.bin', 'scripts/ground/levels'
-HOUSES, FADE = 'public/city/ground_houses.bin', 20     # metres beside the paving in which the terrain goes back to what it was
+HOUSES, FADE, SIDE = 'public/city/ground_houses.bin', 20, 24     # metres beside the paving in which the terrain goes back to what it was; the same where the laser tells the ground there: a bank moves with its street
 WEAK, STRAIGHT, FAR = 0.02, 0.6, 0.12      # pull to the old height; pull to lie in line with the nodes on both sides; metres off the fit that count as no ground
 TOLD = 20                                # points that settle a node: with fewer, a later group that touches it takes it over
 LANDMARKS = ('balco', 'palmeres', 'ferrers', 'prim')
-# Where the laser saw something under the street: the ground is bridged there. Seen on the orthophoto.
+# Where the laser saw something under or over the street: the ground is bridged there. Seen on the orthophoto.
 HOLES = [
     [(-540, 57), (-534, 60), (-547.5, 80), (-553, 76.5)],      # ramp of the car park of the market, in Cristòfor Colom
+    [(1006, -52), (1018, -52), (1018.5, -40), (1012, -34), (1004, -34)],      # a garden over its wall, at the corner of Ernest Lluch
 ]
 
 
@@ -136,9 +137,24 @@ def fit(g, old, t, still):
     return used, move, off, keep
 
 
-def write(name, pavings, rows):
+def sides(g, points, used, still):
+    """The ground beside the paving, where the laser tells it: [column, row, metres, points]."""
+    from scipy.spatial import cKDTree
+    at, tree = np.array([(k % g['nx'], k // g['nx']) for k in used]), cKDTree(points[:, :2])
+    taken, out = {tuple(q) for q in at}, []
+    for i in range(max(0, at[:, 0].min() - 6), min(g['nx'], at[:, 0].max() + 7)):
+        for j in range(max(0, at[:, 1].min() - 6), min(g['nz'], at[:, 1].max() + 7)):
+            if (i, j) in taken or (j, i) in still or np.hypot(*(at - (i, j)).T).min() * g['step'] >= SIDE:
+                continue
+            near = tree.query_ball_point((g['x0'] + i * g['step'], g['z0'] + j * g['step']), 2)
+            if len(near) >= 8:
+                out.append([i, j, round(float(np.median(points[near, 2])), 2), len(near)])
+    return out
+
+
+def write(name, pavings, rows, beside=()):
     with open(f'{OUT}/{name}.json', 'w') as f:
-        f.write(json.dumps({'pavings': pavings, 'source': 'ICGC LiDAR Territorial v3, CC BY 4.0', 'nodes': '[column, row, metres, points that tell]'})[:-1] + ',\n "levels": [\n' + ',\n'.join(json.dumps(r) for r in rows) + '\n]}\n')
+        f.write(json.dumps({'pavings': pavings, 'source': 'ICGC LiDAR Territorial v3, CC BY 4.0', 'nodes': '[column, row, metres, points that tell]'})[:-1] + ',\n "levels": [\n' + ',\n'.join(json.dumps(r) for r in rows) + ('\n],\n "beside": [\n' + ',\n'.join(json.dumps(r) for r in beside) if beside else '') + '\n]}\n')
 
 
 def measure(path, name, pavings):
@@ -151,14 +167,14 @@ def measure(path, name, pavings):
     count = dict(zip(*np.unique(nodes, return_counts=True)))
     rows = [[int(k % g['nx']), int(k // g['nx']), round(float(old.ravel()[k] + d), 2), int(count.get(k, 0))] for k, d in zip(used, move)]
     os.makedirs(OUT, exist_ok=True)
-    write(name, pavings, rows)
+    write(name, pavings, rows, sides(g, points, used, kept(g, name)))
     mine = {(r[0], r[1]) for r in rows}
     for other in sorted(glob.glob(f'{OUT}/*.json')):
         d = json.load(open(other))
         rest = [r for r in d['levels'] if (r[0], r[1]) not in mine]
         if d['pavings'] != pavings and len(rest) < len(d['levels']):
             print(f"  takes {len(d['levels']) - len(rest)} nodes with few points over from {os.path.basename(other)}")
-            write(os.path.basename(other)[:-5], d['pavings'], rest)
+            write(os.path.basename(other)[:-5], d['pavings'], rest, d.get('beside', ()))
     q = np.abs(off[keep]) * 100
     print(f"{name}: {len(t)} points, {1 - keep.mean():.1%} left out; off the fit: middle {np.median(q):.1f} cm, 9 of 10 under {np.percentile(q, 90):.1f} cm")
     print(f"  {len(rows)} nodes, moved by {move.min():+.2f} to {move.max():+.2f} m, middle {np.median(np.abs(move)) * 100:.0f} cm; {sum(r[3] < 5 for r in rows)} with fewer than 5 points")
@@ -175,13 +191,19 @@ def apply(name):
     step[at[:, 1], at[:, 0]] = [round(r[2] * 100) - first[r[1], r[0]] for r in levels]
     if not step.any():
         return print('nothing to change')
-    fixed = {(r[1], r[0]) for r in levels} | still
+    banks = [r for r in json.load(open(f'{OUT}/{name}.json')).get('beside', []) if (r[1], r[0]) not in still]
+    if banks:
+        b = np.array([r[:2] for r in banks])
+        far = cKDTree(at).query(b)[0] * g['step']
+        step[b[:, 1], b[:, 0]] = [round(r[2] * 100) - first[r[1], r[0]] for r in banks] * np.clip((SIDE - far) / (SIDE / 2), 0, 1)
+        at = np.r_[at, b]
+    fixed = {(r[1], r[0]) for r in levels + banks} | still
     beside = np.array([(j, i) for j in range(at[:, 1].min() - 6, at[:, 1].max() + 7) for i in range(at[:, 0].min() - 6, at[:, 0].max() + 7)
                        if 0 <= j < shape[0] and 0 <= i < shape[1] and (j, i) not in fixed])
     far, near = cKDTree(at).query(beside[:, ::-1], k=4)
     share = 1 / far ** 2
-    fade = np.clip(1 - (far[:, 0] - 1) * g['step'] / FADE, 0, 1)
-    step[beside[:, 0], beside[:, 1]] = (step[at[near][:, :, 1], at[near][:, :, 0]] * share).sum(1) / share.sum(1) * fade
+    moves = (step[at[near][:, :, 1], at[near][:, :, 0]] * share).sum(1) / share.sum(1)
+    step[beside[:, 0], beside[:, 1]] = moves * np.clip(1 - (far[:, 0] - 1) * g['step'] / FADE, 0, 1)
     step = np.round(step)
     (first + step).astype('<i2').tofile(GROUND)
     (houses + step).astype('<i2').tofile(HOUSES)

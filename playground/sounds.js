@@ -52,7 +52,8 @@ function frame(now) {
   requestAnimationFrame(frame); const dt = Math.min(0.05, (now - before) / 1000); before = now; if (!ctx || ctx.state !== 'running') return;
   const state = driven(dt); car.update(state);
   bike({ x: 0, z: 0, speed: value('bikeSpeed') / 3.6, pedaling: on('pedal'), braking: on('brake'), riding: on('bikeOn') });
-  siren(on('sirenOn') ? { x: value('sirenSide') / 100 * value('sirenAway'), z: -Math.sqrt(1 - (value('sirenSide') / 100) ** 2) * value('sirenAway') } : null, { x: 0, z: 0, ...ear });
+  Object.assign(patrol, { name: $('#sirenWho').value, tone: $('#sirenTone').value || undefined, stuck: on('sirenCross') ? 9 : 0, x: value('sirenSide') / 100 * value('sirenAway'), z: -Math.sqrt(1 - (value('sirenSide') / 100) ** 2) * value('sirenAway') });
+  siren(on('sirenOn') ? patrol : null, { x: 0, z: 0, ...ear });
   other.v = value('passSpeed') / 3.6; other.lane = on('passOn') ? {} : null; other.x += other.v * dt; if (other.x > 60) other.x = -60; other.z = -value('passAway'); traffic({ x: 0, z: 0, ...ear, inside: on('inside') }, [other], () => !on('wall'));
   const [x, z] = PLACES[place], t = (now - since) / 1000; city({ x, z, ...ear, trains: place === 'Tren que pasa' ? { near: { x: -89 + (t % 30 - 15) * 9, z: 552, v: 9 } } : place === 'Tren que llega' ? { near: null, stopping: true } : { near: null } });
   // how loud and how high it is
@@ -60,5 +61,5 @@ function frame(now) {
   meter.getByteTimeDomainData(bytes); let most = 0; for (const v of bytes) most = Math.max(most, Math.abs(v - 128) / 128); $('#peak').textContent = `Pico ${most ? (20 * Math.log10(most)).toFixed(0) : '−∞'} dB${most > 0.98 ? ' · satura' : ''}`; if (state && ride !== null) $('#said').textContent = `${Math.round(state.speed * 3.6)} km/h · ${Math.round(state.rpm)} rpm`; else $('#said').textContent = '';
   heard = most;
 }
-let heard = 0; requestAnimationFrame(frame);
+const patrol = {}; let heard = 0; requestAnimationFrame(frame);
 window.playground = { begin, get heard() { return heard; }, get ctx() { return ctx; }, voices: VOICES };

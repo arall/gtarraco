@@ -1,4 +1,24 @@
 [
-{"id": "casa_boada", "kind": "bar", "name": "Casa Boada", "x": -302.6, "z": -278.6, "door": [-304.4, -280.1], "room": "boada", "note": "Carrer Rovira i Virgili, 23. The bar closed in 2018 and stands here as it was. The door is that of wall c3235401CF5533E_7."},
-  {"id": "home", "kind": "home", "name": "Casa", "x": -183.5, "z": 28.2, "note": "Where the player lives: made up, in a house of Rambla Nova. The name on the screen comes from src/i18n.js."}
+{"id": "casa_boada", "kind": "bar", "name": "Casa Boada", "x": -302.6, "z": -278.6, "door": [-304.4, -280.1], "room": "boada", "note": "Carrer Rovira i Virgili, 23. The bar closed in 2018 and stands here as it was. The door is that of wall c3235401CF5533E_7.", "wall": "c3235401CF5533E_7"},
+{"id": "home", "kind": "home", "name": "Casa", "x": -183.5, "z": 28.2, "note": "Where the player lives: made up, in a house of Rambla Nova. The name on the screen comes from src/i18n.js."},
+{"id": "hospital_de_sant_pau_i_santa_2041", "kind": "hospital", "name": "Hospital de Sant Pau i Santa tecla", "x": 17.5, "z": 13.0, "door": [14.2, -12.8], "wall": "c3533802CF5533D_0", "note": "The emergency entrance, for here the player is treated; the main one is on the same front."},
+{"id": "hospital_viamed_monegal_7615", "kind": "hospital", "name": "Hospital Viamed Monegal", "x": -242.8, "z": -276.9, "door": [-255.8, -249.7], "wall": "c3336220CF5533E_21", "note": "The emergency entrance, for here the player is treated."},
+{"id": "saim_7700", "kind": "corner_shop", "name": "Saim", "x": 80.2, "z": -168.6, "door": [80.3, -166.7], "wall": "c3636836CF5533F_4", "note": "Under its sign; the front has no opening there, for its shop was not read."},
+{"id": "la_fonda_1040", "kind": "food", "name": "La Fonda", "x": 56.9, "z": 260.0, "door": [57.5, 257.6], "wall": "c3530701CF5533B_0", "note": "Between its two signs; the front has no openings of its own there."},
+{"id": "pulvinar_5001", "kind": "food", "name": "Pulvinar", "x": 170.5, "z": -83.6, "door": [175.0, -83.0], "wall": "c3634411CF5533D_2", "note": "Under its sign; the front has a stone arch there and no opening."},
+{"id": "farmacia_fullana_fiol_bartom_3917", "kind": "pharmacy", "name": "Farmàcia Fullana Fiol, Bartomeu", "x": -469.8, "z": -60.2, "door": [-470.4, -55.7], "wall": "c3033314CF5533C_1", "note": "Under its sign; the front has no opening there."},
+{"id": "farmacia_mas_cavalle_silvia_2604", "kind": "pharmacy", "name": "Farmàcia Mas Cavallé, Sílvia", "x": 336.4, "z": -165.7, "door": [334.3, -163.8], "wall": "c3835605CF5533F_2", "note": "The shutter of the pharmacy."},
+{"id": "farmacia_oriol_8709", "kind": "pharmacy", "name": "Farmàcia Oriol", "x": 138.5, "z": -35.1, "door": [137.2, -33.1], "wall": "c3733301CF5533D_6", "note": "Its sign says Salazar: the pharmacy at the same spot."},
+{"id": "farmacia_payo_sol_anna_5944", "kind": "pharmacy", "name": "Farmàcia Payo Sol, Anna", "x": 35.9, "z": -21.8, "door": [34.6, -21.2], "wall": "c3533505CF5533D_2", "note": "Under its letters."},
+{"id": "sanrona_2995", "kind": "pharmacy", "name": "Sanronà", "x": -212.3, "z": 156.8, "door": [-210.9, 160.3], "wall": "c3332214CF5533A_1", "note": "The opening beside its sign, which stands square to the wall: a guess."},
+{"id": "twins_5112", "kind": "bar", "name": "Twins", "x": -175.1, "z": 230.8, "door": [-179.6, 243.3], "wall": "c3331807CF5533A_0", "note": "The glazed entrance between the murals; the map has it 18 m away."},
+{"id": "flecaflaque_3688", "kind": "bar", "name": "FlecaFlaqué", "x": 12.9, "z": -48.6, "door": [6.7, -49.3], "wall": "c3533501CF5533D_5", "note": "The nearer of its two openings with a sign."},
+{"id": "par_ici_3795", "kind": "bar", "name": "Par Ici", "x": -421.2, "z": 163.0, "door": [-423.9, 161.4], "wall": "c3131421CF5533A_2", "note": "Under its letters."},
+{"id": "rambla_121_1217", "kind": "bar", "name": "Rambla 121", "x": -616.3, "z": -245.7, "door": [-616.7, -242.8], "wall": "c2935503CF5523F_4", "note": "Under the number 121."},
+{"id": "totem_cafe_1028", "kind": "bar", "name": "Totem Café", "x": 107.2, "z": 21.8, "door": [101.8, 24.0], "wall": "c3633704CF5533D_2", "note": "Under its letters."},
+{"id": "can_peret_7943", "kind": "bar", "name": "Can Peret", "x": 40.2, "z": -100.6, "door": [41.6, -97.1], "wall": "c3634206CF5533D_2", "note": "The nearer of its two openings."},
+{"id": "carrefour_market_9997", "kind": "supermarket", "name": "Carrefour Market", "x": -35.9, "z": 65.0, "door": [-26.8, 75.5], "wall": "c3533814CF5533D_8", "note": "Under its board."},
+{"id": "spar_8222", "kind": "supermarket", "name": "Spar", "x": 141.3, "z": 37.9, "door": [147.7, 55.0], "wall": "c3633709CF5533D_4", "note": "The arcade with its signs; the map has it 18 m away."},
+{"id": "la_pizzetta_paris_i_tarragon_6410", "kind": "food", "name": "La Pizzetta Paris i Tarragona", "x": 87.8, "z": 278.3, "door": [89.0, 278.4], "wall": "c3530703CF5533B_0", "note": "The shop under the awning of the pizzeria: a guess that it is the same one."},
+{"id": "comisaria_policia_nacional_1488", "kind": "police", "name": "Comisaría Policía Nacional", "x": -1067.8, "z": -424.2, "door": [-1047.4, -420.2], "note": "Foot of the right-hand stairs on Plaça d'Orleans, found from two panoramas; the left-hand stairs were fenced off."}
 ]

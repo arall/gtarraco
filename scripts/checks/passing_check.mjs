@@ -75,6 +75,51 @@ for (const crossing of [false,true]) {
   assert(gap>=1.5 && Number.isFinite(gap),`bike clearance: ${gap}`);
 }
 
+// Three cars behind a rider who stands for 60 s, then sets off: at a light and before a crossing they queue, in the open lane they pass with room.
+// Metres between the body of a car and the rider, both as boxes on the ground.
+const apart=(c,o)=>{
+  let least=Infinity; const fx=-Math.sin(c.yaw), fz=-Math.cos(c.yaw);
+  for (let u=-2.2;u<=2.2;u+=.2) for (const v of [-.9,.9]) least=Math.min(least,Math.hypot(Math.max(0,Math.abs(c.x+fx*u+fz*v-o.x)-.9),Math.max(0,Math.abs(c.z+fz*u-fx*v-o.z)-.35)));
+  return least;
+};
+let queues=0, nearest=Infinity;
+for (const where of ['light','crossing','junction','open']) for (const z of [0,.55,1.1,1.35]) for (const eager of [.88,1.08]) for (const brakes of [false,true]) {
+  const { traffic,lead,others,step }=scene('bike',eager), lane=traffic.lanes[0], zone={on:0,wait:0}; let red=true, warned=0;
+  traffic.light=q=>q===lane && lane.stop && red ? 2 : 0; traffic.warns=()=>warned++;
+  if (where==='light') lane.stop=[86.4];
+  if (where==='crossing') { lane.cross.push({s:88.5,zone}); zone.on=1; }
+  if (where==='junction') lane.line.l=88;
+  others[0]={...others[0],x:brakes ? 24 : 60,z,v:brakes ? 5 : 0};
+  const cars=[lead];
+  for (const s of [30,16,2]) {
+    const c=s===30 ? lead : {...lead,yields:new Set(),holds:new Set(),past:new Set(),more:[],path:null};
+    Object.assign(c,{s,v:8}); traffic.pose(c,1);
+    if (c!==lead) { traffic.all.push(c); cars.push(c); }
+  }
+  const what=`${where}, bicycle at ${z}, eager ${eager}, ${brakes ? 'brakes' : 'stands'}`, before=new Set();
+  let stuck=0, off=0;
+  for (let t=0;t<(where==='junction' ? 60 : 74);t+=.05) {   // that lane leads nowhere
+    const o=others[0]={...others[0]};
+    if (t>60) { red=false; zone.on=0; o.v=Math.min(4,o.v+.075); } else if (brakes) o.v=60-o.x<3.2 ? Math.max(0,o.v-.2) : 5;
+    step(.05);
+    for (const [i,c] of cars.entries()) {
+      if (!c.lane) continue;
+      const room=apart(c,o), aside=Math.abs(c.z-o.z)-1.25;
+      nearest=Math.min(nearest,room); assert(room>1.2,`${what}: ${room.toFixed(2)} m from him`);
+      if (Math.abs(c.x-o.x)<3.1) assert(aside>=1.5,`${what}: ${aside.toFixed(2)} m beside him`);
+      if (c.x>o.x) before.add(c);
+      if (i && !before.has(c) && !before.has(cars[i-1]) && t<60) assert(cars[i-1].x-c.x-4.4>1.2,`${what}: too close in the queue`);
+      if (t<60) stuck=Math.max(stuck,c.stuck);
+      if (t>66 && !before.has(c) && c.v>2) off++;
+    }
+  }
+  if (where!=='open') assert(!before.size,`${what}: ${before.size} went past`);
+  if (where==='light') assert(!warned && stuck<1,`${what}: impatient with the light`);
+  if (where==='light' || where==='crossing') assert(off>0,`${what}: nobody set off`);
+  if (where==='open' && z===1.35 && !brakes) assert(before.size>=2,`${what}: nobody passed`);
+  queues++;
+}
+
 // A real pair of straight fitted lines, with the obstacle on the right.
 const roads=JSON.parse(readFileSync('public/cars/roads.json'));
 const game=new Traffic(null,{ kinds:{},wheels:{},stand(){} },roads);
@@ -87,4 +132,4 @@ const point=lane.line.at(37,{});
 const car={x:point.x+.94*Math.cos(lead.yaw),z:point.z-.94*Math.sin(lead.yaw),yaw:lead.yaw,v:0,wide:.9,long:2.15};
 game.drive(lead,.025,[car],[]);
 assert(lead.path?.pass?.offset<0);
-console.log('15 runs, 2 cyclist speed changes, 8 refusals and fitted lane',lane.n,'passed');
+console.log('15 runs, 2 cyclist speed changes, 8 refusals,',queues,`queues behind a bicycle, never nearer than ${nearest.toFixed(2)} m, and`,' fitted lane',lane.n,'passed');

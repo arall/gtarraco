@@ -19,5 +19,5 @@ export function createVoices(ctx, output, base) {
   }
   /** Where the ear is: { x, z, rightX, rightZ }. */
   function move(to) { ear = to; for (const v of now) place(v, 0.06); }
-  return { say, move, load };
+  return { say, move, load, get busy() { return now.size > 0; } };
 }

@@ -1,0 +1,2 @@
+#fps { position: fixed; left: 50%; top: max(4px, env(safe-area-inset-top)); transform: translateX(-50%); color: #fff; opacity: .6; font: 600 13px/1 var(--narrow); font-variant-numeric: tabular-nums; text-shadow: var(--edge); pointer-events: none; }
+#fps[hidden], :is(.titled, body:has(#loading:not(.gone)), body:has(#pause[open])) #fps { display: none; }

@@ -19,6 +19,10 @@ export function setupCamera(my) {
     if (near !== camera.near) { camera.near = near; camera.updateProjectionMatrix(); }
   }
 
+  /** The share of the way back that is free of walls: at once when one comes between, or the eye would stand in it; out again slowly, or it would jump at every corner. */
+  let open = 1;
+  function room(free, dt) { open = free < open || calm.matches || my.intro < 1 ? free : open + (free - open) * (1 - Math.exp(-dt * 3.2)); return open; }
+
   let drift = 0, away = 3.4;
   function film(dt) {
     if (my.play?.calls?.riding) {
@@ -66,7 +70,7 @@ export function setupCamera(my) {
     if (my.behind) {
       const p = 0.16 - look.pitch * 0.8, want = { bike: 4.6, foot: 3.4, car: 6.6 }[me.mode]; if (me.mode === 'car' || away > 5) away = want; else away += (want - away) * Math.min(1, dt * 5); const r = away;   // on and off the bike it does not jump
       chase.set(me.x + Math.sin(yaw) * Math.cos(p) * r, 0, me.z + Math.cos(yaw) * Math.cos(p) * r);
-      const f = me.low ? behind() : Math.max(0.12, blocks.free(me.x, me.z, chase.x, chase.z, me.y + 1.8) - 0.06);
+      const f = room(me.low ? behind() : Math.max(0.12, blocks.free(me.x, me.z, chase.x, chase.z, me.y + 1.8) - 0.06), dt);
       eye.set(me.x + (chase.x - me.x) * f, me.y + 1.45 + lift + Math.sin(p) * r * f, me.z + (chase.z - me.z) * f);
       if (me.low) { const s = under.space(eye.x, eye.z), roof = Math.min(s?.roof ?? Infinity, under.space(me.x, me.z).roof); eye.y = Math.min(Math.max(eye.y, (s?.floor ?? me.y) + 0.5), roof - 0.2); } else eye.y = Math.max(eye.y, ground.at(eye.x, eye.z) + 0.4);
       aim.set(me.x - Math.sin(yaw), me.y + 1.5 + lift, me.z - Math.cos(yaw));
@@ -80,6 +84,7 @@ export function setupCamera(my) {
       const p = me.pitch * 0.75 - 0.27 + look.pitch;
       aim.set(eye.x - Math.sin(yaw) * Math.cos(p), eye.y + Math.sin(p), eye.z - Math.cos(yaw) * Math.cos(p));
     }
+    if (!my.behind) open = 1;
     camera.up.set(0, 1, 0);
     if (my.intro < 1) {
       if (!my.waiting) my.intro = Math.min(1, my.intro + dt / (my.arriving ? 1.65 : 6)); else if (!calm.matches) my.waited += dt;

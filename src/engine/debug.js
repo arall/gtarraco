@@ -96,7 +96,8 @@ export class Debug {
     if (this.open) this.start(); else this.stop();
   }
 
-  next() { if (!this.open) this.toggle(); this.look(VIEWS[(VIEWS.indexOf(this.view) + 1) % VIEWS.length]); }
+  /** The next view; after the last one the panel closes. */
+  next() { if (this.view === VIEWS.at(-1)) { this.toggle(); return; } if (!this.open) this.toggle(); this.look(VIEWS[VIEWS.indexOf(this.view) + 1]); }
 
   look(view) {
     this.view = view; this.finisher.frame = 0;

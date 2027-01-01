@@ -69,7 +69,7 @@ export function makeMenu(game) {
       line(t('picture'), pick(CHOICES.picture.map((v, i) => [v, t(['low', 'middle', 'best'][i])]), options.picture, (v) => choose('picture', Number(v))));
       line(t('fov'), slide(options.fov, CHOICES.fov, (v) => choose('fov', v)));
       line(t('lookSpeed'), slide(options.look, CHOICES.look, (v) => choose('look', v)));
-      line(t('invert'), tick('invert')); line(t('voices'), tick('voices')); line(t('subtitles'), tick('subtitles')); line(t('tools'), tick('tools'));
+      line(t('invert'), tick('invert')); line(t('voices'), tick('voices')); line(t('subtitles'), tick('subtitles')); line(t('clicks'), tick('clicks')); line(t('showFps'), tick('fps')); line(t('tools'), tick('tools'));
     },
     controls() { page.append(h('div', { className: 'keys' }, ...sheet())); },
     credits() { page.append(h('p', { className: 'sources' }, ...[...document.querySelector('#credit').childNodes].map((n) => n.cloneNode(true))), h('p', {}, 'Barlow Condensed: Jeremy Tribby, ', h('a', { href: `${import.meta.env.BASE_URL}fonts/OFL-Barlow.txt`, target: '_blank' }, 'SIL OFL 1.1'))); },

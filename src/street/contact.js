@@ -1,24 +1,27 @@
 import * as THREE from 'three';
 
+/** A dark spot that fades towards its edge, on a plane of 2 by 2; the length of the second column of its matrix is how dark. Gone at 38 m. */
+export const spot = () => new THREE.PlaneGeometry(2, 2).rotateX(-Math.PI / 2);
+export const spotMaterial = () => new THREE.ShaderMaterial({
+  depthWrite: false, transparent: true, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1,
+  vertexShader: `varying vec2 p; varying float strength;
+    void main(){
+      p = position.xz;
+      vec4 at = modelViewMatrix * instanceMatrix * vec4(position,1.);
+      strength = (1.-smoothstep(20.,38.,-at.z))*length(instanceMatrix[1].xyz);
+      gl_Position = projectionMatrix * at;
+    }`,
+  fragmentShader: `varying vec2 p; varying float strength;
+    void main(){
+      vec2 q = p*p;
+      float shade = 1.-smoothstep(.01,1.,dot(q,q));
+      gl_FragColor = vec4(.008,.006,.005,shade*strength);
+    }`,
+});
+
 /** Local occlusion below the chassis and at ground contact, even in the shade. */
 export function contacts(scene, cars, traffic, crowd) {
-  const plane = new THREE.PlaneGeometry(2, 2).rotateX(-Math.PI / 2);
-  const material = new THREE.ShaderMaterial({
-    depthWrite: false, transparent: true, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1,
-    vertexShader: `varying vec2 p; varying float strength;
-      void main(){
-        p = position.xz;
-        vec4 at = modelViewMatrix * instanceMatrix * vec4(position,1.);
-        strength = (1.-smoothstep(20.,38.,-at.z))*length(instanceMatrix[1].xyz);
-        gl_Position = projectionMatrix * at;
-      }`,
-    fragmentShader: `varying vec2 p; varying float strength;
-      void main(){
-        vec2 q = p*p;
-        float shade = 1.-smoothstep(.01,1.,dot(q,q));
-        gl_FragColor = vec4(.008,.006,.005,shade*strength);
-      }`,
-  });
+  const plane = spot(), material = spotMaterial();
   const mesh = new THREE.InstancedMesh(plane, material, 1024);
   mesh.frustumCulled = false; mesh.count = 0;
   mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);

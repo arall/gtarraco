@@ -59,6 +59,7 @@ import { loadGroundKinds } from './city/ground_kinds.js';
 import { STATION, makeStation, stationWalks } from './landmarks/station.js';
 import { BRIDGE } from './landmarks/seafront.js';
 import { contacts } from './street/contact.js';
+import { makeFps } from './ui/fps.js';
 import { Signals, loadSignals } from './street/signals.js';
 import { loadPeople } from './street/walker.js';
 import { makePlayer } from './play/wardrobe.js';
@@ -423,6 +424,7 @@ async function debugging(act) {
   });
   await debugAsked; return act ? debug[act]() : debug;
 }
+onOption(() => { if (!tools() && debug?.open) { debug.toggle(); if (play.paused) finisher.render(); } });   // without the tools no key would close it
 
 // What is drawn for the first time is slow: the mirrors of the panes and the parts of the cathedral are drawn once before the ride.
 performance.mark('ride:fronts');
@@ -457,8 +459,10 @@ if (phone) {
 if (quick) await scansReady(); else calmScans();
 // Cars with a cabin come once the town stands: nobody drives before.
 cars?.fetchFine(async (some, worn) => { compileAhead(renderer, scene, camera, some); for (let i = 0; i < 100 && !worn.every((m) => compiled(renderer, m)); i++) await new Promise((done) => setTimeout(done, 30)); });
+const fps = makeFps();
 let last = performance.now();
 renderer.setAnimationLoop((now) => {
+  fps(now);
   const dt = Math.min(0.05, Math.max(0, (now - last) / 1000));   // the first picture may bear a time before `last`
   last = now;
   if (play.paused || title?.still) return;

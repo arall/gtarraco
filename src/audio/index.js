@@ -9,6 +9,7 @@ import { createSiren } from './siren.js';
 import { createRotor } from './rotor.js';
 import { createRadio } from './radio.js';
 import { createVoices } from './voices.js';
+import { createClick, onChoice } from './click.js';
 import { onOption, options } from '../play/options.js';
 
 export function setupAudio() {
@@ -19,7 +20,7 @@ export function setupAudio() {
     const saved = localStorage.getItem('gtarraco.volume');
     if (saved !== null && levels.includes(Number(saved))) volume = Number(saved);
   } catch { /* Storage is optional. */ }
-  let previous = volume || 50, ctx, master, city, bike, car, traffic, horn, siren, rotor, radio, voices, talk, side = null, next = 0;
+  let previous = volume || 50, ctx, master, city, bike, car, traffic, horn, siren, rotor, radio, voices, talk, click, side = null, next = 0;
   const button = document.createElement('button');
   document.querySelector('#menu').prepend(button);
   const credits = document.createElement('a');
@@ -53,7 +54,7 @@ export function setupAudio() {
         const chance = random(4127), beats = blows(ctx, chance);
         car = createCar(ctx, master, noise, chance, import.meta.env.BASE_URL, beats);
         traffic = createTraffic(ctx, master, noise, beats); horn = createHorn(ctx, master);
-        siren = createSiren(ctx, master); rotor = createRotor(ctx, master, noise); talk = ctx.createGain(); talk.gain.value = options.voices ? 1 : 0; talk.connect(master); radio = createRadio(ctx, talk, noise, import.meta.env.BASE_URL); voices = createVoices(ctx, talk, import.meta.env.BASE_URL);
+        siren = createSiren(ctx, master); rotor = createRotor(ctx, master, noise); talk = ctx.createGain(); talk.gain.value = options.voices ? 1 : 0; talk.connect(master); radio = createRadio(ctx, talk, noise, import.meta.env.BASE_URL); voices = createVoices(ctx, talk, import.meta.env.BASE_URL); click = createClick(ctx, master);
         master.gain.setTargetAtTime(volume / 100, ctx.currentTime, 0.12);
       } catch (error) {
         console.warn('Audio unavailable', error);
@@ -125,6 +126,7 @@ export function setupAudio() {
       g.gain.exponentialRampToValueAtTime(.0001, at + .25); o.start(at); o.stop(at + .56);
     });
   };
+  onChoice(() => { if (options.clicks && ctx && ctx.state === 'running' && volume && !voices.busy && !radio.busy('radio') && !radio.busy('street')) click(); });
   const talks = () => ctx && ctx.state === 'running' && volume && options.voices;
   /** For src/play/dispatch.js: `say` is false when nobody would hear it. */
   update.radio = { say: (message) => { if (!talks()) return false; radio.say(message); return true; }, busy: (line) => !!ctx && !!radio?.busy(line) };

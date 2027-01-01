@@ -7,6 +7,7 @@ import { SHADOW } from '../engine/layers.js';
 import { ROWS, layRow } from './containers.js';
 import { MORE, makePieces, modelAt, shelterGlass } from './pieces.js';
 import { steps } from '../engine/steps.js';
+import { Marks } from './marks.js';
 
 const TILE = 120, SEEN = 230, FINE = 28, STEP = 2;
 /** While the thin versions are made, for what stands further off than FINE: round things have fewer sides. */
@@ -169,7 +170,7 @@ export function makeFurniture(list, ground, blocks) {
     else put(model ?? (kind === 'stop' && shade === 'pole' ? 'stoppole' : kind), x, z, turn);
     if (kind === 'table' && rnd() < 0.7 && shade !== 0) put('shade', x + 0.1, z + 0.1, turn);
   }
-  const m = new THREE.Matrix4(), q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0), all = [], pairs = [], glasses = {}, thinGlasses = {}, last = new THREE.Vector3(NaN, 0, 0);
+  const m = new THREE.Matrix4(), q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0), all = [], marks = new Marks(shapes), pairs = [], glasses = {}, thinGlasses = {}, last = new THREE.Vector3(NaN, 0, 0);
   // Frosted glass, unlit by day
   const glass = new THREE.MeshLambertMaterial({ color: 0xdfe5e6, transparent: true, opacity: 0.62, depthWrite: false });
   const clear = new THREE.MeshLambertMaterial({ color: 0xc4d4d6, transparent: true, opacity: 0.2, depthWrite: false });
@@ -178,6 +179,7 @@ export function makeFurniture(list, ground, blocks) {
     const foot = key.endsWith(',1') && !/^(lamp|mast)/.test(key) ? (x, z) => (along(x, z)[0] < 209.5 ? ground.at(x, z) : ground.top(x, z)) : (x, z) => ground.top(x, z);
     const inst = new THREE.InstancedMesh(shapes[key.split(',')[0]], material, spots.length);
     spots.forEach(([x, z, turn], i) => inst.setMatrixAt(i, m.compose(new THREE.Vector3(x, foot(x, z) - 0.01, z), q.setFromAxisAngle(up, turn), new THREE.Vector3(1, 1, 1))));
+    for (const [x, z, turn, thing] of spots) marks.add(key.split(',')[0], x, z, turn, foot, thing);
     inst.castShadow = inst.receiveShadow = true;
     inst.computeBoundingSphere();
     group.add(inst); all.push(inst);
@@ -202,7 +204,7 @@ export function makeFurniture(list, ground, blocks) {
       if (!thing) return;
       if (!shapes[kind].boundingBox) shapes[kind].computeBoundingBox();
       Object.assign(thing, { y: foot(x, z) - 0.01, high: shapes[kind].boundingBox.max.y, fell() {
-        if (thing.stopPanel) thing.stopPanel.visible=false;
+        if (thing.stopPanel) thing.stopPanel.visible=false; thing.mark?.();
         for (const l of thing.lines) l.top = -Infinity;
         m.makeScale(0, 0, 0).setPosition(x, thing.y, z); if (pair) { m.toArray(pair.places, i * 16); pair.near = null; last.x = NaN; cast.setMatrixAt(i, m); cast.instanceMatrix.needsUpdate = true; } else { inst.setMatrixAt(i, m); inst.instanceMatrix.needsUpdate = true; }
         const o = new THREE.Group(); o.add(new THREE.Mesh(shapes[kind], material)); if (bulbs) o.add(new THREE.Mesh(glasses[bulbs.length], glass)); return o;
@@ -228,6 +230,8 @@ export function makeFurniture(list, ground, blocks) {
     const whole = mergeVertices(mergeGeometries(row.cans.map(({ name, matrix }) => (slim[name] ?? shapes[name]).clone().applyMatrix4(m.fromArray(matrix)).translate(-row.x, -y, -row.z)))); m.makeTranslation(row.x, y, row.z);
     row.thin = one(whole); row.thin.receiveShadow = true; add(row.thin); row.cast = one(whole); row.cast.castShadow = true; row.cast.userData.only = 1 << SHADOW; add(row.cast);
   }
+  for (const { cans } of rows) for (const { name, matrix } of cans) marks.add(name, matrix[12], matrix[14], Math.atan2(matrix[8], matrix[10]), () => matrix[13]);
+  const beneath = marks.build(); group.add(beneath.group);
   const showRows = (eye) => { for (const { x, z, fine, thin, cast } of rows) { const d = Math.hypot(x - eye.x, z - eye.z), near = d < FINE; for (const o of fine) o.visible = near; thin.visible = !near && d < SEEN; cast.visible = d < SEEN; } };
   group.userData.rows = rows;
   // Every single piece is fine or thin by its own distance.
@@ -284,7 +288,7 @@ export function makeFurniture(list, ground, blocks) {
     plants.userData.update(camera);
     if (gone(camera.position)) all.forEach((i, n) => { close[n] = +(i.boundingSphere.center.distanceTo(camera.position) - i.boundingSphere.radius < SEEN); });
     for (let n = 0; n < all.length; n++) all[n].visible = close[n] === 1;
-    showRows(camera.position); share(camera.position);   // which also hides those that have none to draw
+    beneath.update(camera.position); showRows(camera.position); share(camera.position);   // which also hides those that have none to draw
   };
   return group;
 }

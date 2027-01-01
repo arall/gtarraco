@@ -29,6 +29,7 @@ LANDMARKS = ('balco', 'palmeres', 'ferrers', 'prim')
 HOLES = [
     [(-540, 57), (-534, 60), (-547.5, 80), (-553, 76.5)],      # ramp of the car park of the market, in Cristòfor Colom
     [(1006, -52), (1018, -52), (1018.5, -40), (1012, -34), (1004, -34)],      # a garden over its wall, at the corner of Ernest Lluch
+    [(-935, 636), (-887, 650), (-889, 662), (-937, 650)], [(-869, 655), (-820, 668), (-823, 680), (-871, 667)],      # the two mouths of the underpass by the Moll de Costa
 ]
 
 
@@ -106,6 +107,8 @@ def fit(g, old, t, still):
     from scipy.sparse.linalg import spsolve
     nodes, shares = weights(g, t[:, 0], t[:, 1])
     used = np.array(sorted({n for n in np.unique(nodes) if divmod(n, g['nx']) not in still}))
+    if not len(used):
+        sys.exit('every node of these pavings is set already')
     place = np.full(g['nx'] * g['nz'], -1)
     place[used] = np.arange(len(used))
     flat, n = old.ravel(), len(used)
@@ -138,13 +141,21 @@ def fit(g, old, t, still):
 
 
 def sides(g, points, used, still):
-    """The ground beside the paving, where the laser tells it: [column, row, metres, points]."""
+    """The ground beside the paving, where the laser tells it: [column, row, metres, points]. Not by a house: a yard behind it would lift or sink its walls."""
     from scipy.spatial import cKDTree
+    from shapely.geometry import Point, Polygon
+    from shapely.strtree import STRtree
+    houses = [Polygon(list(zip(b['r'][0][::2], b['r'][0][1::2]))).buffer(0) for b in json.load(open('local/city.json'))['buildings'] if not b.get('gone')]
+    town, holes = STRtree(houses), [Polygon(h) for h in HOLES]
     at, tree = np.array([(k % g['nx'], k // g['nx']) for k in used]), cKDTree(points[:, :2])
     taken, out = {tuple(q) for q in at}, []
     for i in range(max(0, at[:, 0].min() - 6), min(g['nx'], at[:, 0].max() + 7)):
         for j in range(max(0, at[:, 1].min() - 6), min(g['nz'], at[:, 1].max() + 7)):
             if (i, j) in taken or (j, i) in still or np.hypot(*(at - (i, j)).T).min() * g['step'] >= SIDE:
+                continue
+            if len(town.query(Point(g['x0'] + i * g['step'], g['z0'] + j * g['step']), predicate='dwithin', distance=1.5 * g['step'])):
+                continue
+            if any(h.distance(Point(g['x0'] + i * g['step'], g['z0'] + j * g['step'])) < 2 for h in holes):
                 continue
             near = tree.query_ball_point((g['x0'] + i * g['step'], g['z0'] + j * g['step']), 2)
             if len(near) >= 8:

@@ -301,5 +301,6 @@ The height of the camera of the panoramas (less 1.90 m) knows nothing of the las
 A node with fewer than 20 points is taken over by a later group that touches it, so that streets meet. Where the laser saw something under the street (the ramp of a car park), its outline goes into `HOLES`
 and the ground is bridged there: look at every place where the fit moves a node by more than a metre on the orthophoto before believing it.
 
-Done so far (`scripts/ground/levels/`, January 2027): `reding`; `centre_west` (Governador González, Corsini, Colom, Soler, Cervantes, Fortuny, Gasòmetre); `north` (Salut, Cementiri, Nàstic, Ernest Lluch).
+Done so far (`scripts/ground/levels/`, January 2027): `reding`; `centre_west` (Governador González, Corsini, Colom, Soler, Cervantes, Fortuny, Gasòmetre); `north` (Salut, Cementiri, Nàstic, Ernest Lluch); `casals` (Pau Casals, Ixart); `moll` (Gremi de Marejants, Moll de Costa).
+Tried and left out: `part_alta` (Carrer Major got better, Pla de la Seu and its steps worse), `roser`, `pons` and `jaume` (whole buildings would move by metres). `side_streets` and `verdaguer` have every node set by `street_levels.py` already.
 The lane of Camí de la Salut is drawn up to 2.5 m inside the bank south of it at x 283 to 332 and 402 to 459, so it is still uneven there: its survey and its traffic lanes have to move first.

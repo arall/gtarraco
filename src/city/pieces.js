@@ -166,14 +166,16 @@ export const shelterGlass = () => new THREE.BoxGeometry(2.76, 1.82, 0.01).transl
 const SEEN = [
   ['bench', 213, -204, 8, 'benchmosaic'], ['bench', -175, -187, 52, 'benchtube'],
   ['tap', -560, -190, 4, 'fountain4'], ['tap', -258, -363, 4, 'fountain4'], ['tap', 391, -178, 4, 'fountainarch'], ['tap', 503, -230, 4, 'fountainwall'], ['tap', -684, -269, 4, 'fountainblue'], ['tap', -290, 355, 4, 'fountainpillar'],
-  ['recycling', -247.5, 8, 4, ''], ['recycling', -633, 90, 4, 'recycling3'], ['recycling', -150, -99, 3, ''], ['recycling', -617, -239, 3, ''], ['recycling', -677, -235, 3, ''], ['recycling', -50, 139, 6, 'recyclinground'], ['recycling', -303, 12, 4, 'recyclinground'], ['recycling', -65, 167, 4, 'recyclinground'],
+  ['recycling', -247.5, 8, 4, ''], ['recycling', -633, 90, 4, 'recycling3'], ['recycling', -150, -99, 3, ''], ['recycling', -617, -239, 3, ''], ['recycling', -677, -235, 3, ''], ['recycling', -50, 139, 6, 'recyclinground'], ['recycling', -303, 12, 4, 'recyclinground'], ['recycling', -65, 167, 4, 'recyclinground'], ['recycling', 650.1, 204.3, 3, ''], ['recycling', 846, -451.9, 3, ''],
   ['bollard', 38, -228, 12, 'pilona'], ['bollard', 228, -158, 6, 'pilona'], ['bollard', -273, -93, 12, 'pilonaring'],
   ['lamp', -196, -137, 25, 'hoop2'], ['lamp', -449, -66, 25, 'column'], ['lamp', -415, 85, 48, 'column'], ['lamp', 278, 114, 25, 'lamp2'], ['lamp', 300, 96, 25, 'lamp2'], ['lamp', -670, -3, 40, 'mast'], ['lamp', -658, -462, 60, 'mast'],
 ];
 /** Along a line: [kind, from, to, how far beside it, model]. */
 const LINES = [['bench', [-84, -152], [16, -222], 14, 'benchwhite'], ['lamp', [-84, -152], [16, -222], 14, 'imperi'], ['lamp', [-40, 440], [215, 318], 26, 'globes'], ['recycling', [-300, 8], [110, 281], 24, 'recyclinground']];
 /** Things the map does not have, their feet read off a panorama. */
-export const MORE = [['fountain4', 115.41, -25.99, -0.57], ['clothes', -248.7, 9.9, -0.57], ['bincorsini', -403.62, 115.41, 0.9], ['benchcorsini', -403.1, 114.0, 0.9], ['meter', -278.61, -93.28, -2.2]];
+export const MORE = [['fountain4', 115.41, -25.99, -0.57], ['clothes', -248.7, 9.9, -0.57], ['bincorsini', -403.62, 115.41, 0.9], ['benchcorsini', -403.1, 114.0, 0.9], ['meter', -278.61, -93.28, -2.2],
+  // The map has these two askew: along the wall, as the orthophoto shows it, and in the parking strip, where the LiDAR has things 1.1 m high
+  ['recycling', 650.4, 204.7, Math.PI], ['recycling', 846.6, -450.94, 0.486]];
 
 export function modelAt(kind, x, z) {
   for (const [k, a, b, r, model] of SEEN) if (k === kind && Math.hypot(x - a, z - b) < r) return model;

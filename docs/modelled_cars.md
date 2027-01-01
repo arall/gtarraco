@@ -83,6 +83,7 @@ Where the search ended without a set, leave `CAR_sources.json` with what was fou
 - Model fully first; what is light comes from `lighten.py`. Dials, buttons, nets, vents, letters, lamp insides and bolts are then drawn into the picture by themselves.
 
 ### Lights
+For small separate lamps outside the head and tail clusters, list the parts in `KEEP_DISTANT` to retain them in `light` and `far`. Count them against both budgets.
 Append `lights` to `modelled_car_check.mjs OUTDIR NAME` (after `times` if used) for three held signals: braking with the left indicator, reversing with the right, and a flash with both. Compare with the ordinary views; check the traffic separately for timing.
 
 Only modelled cars have lights that work; the game does not load one without `NAME_lights.webp`, which `bake.py` writes. What shines is decided by the **name of the part**, so split the lamp by function when you model it:

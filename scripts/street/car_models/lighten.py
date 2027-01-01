@@ -104,14 +104,14 @@ def wall_of(pane, wall):
     return len(wall) == 2 * len(pane) and np.abs(wall[len(pane):] - pane).max() < 1e-6
 
 
-def grown(parts, far):
+def grown(parts, far, extra=()):
     """One half of the skin as a few large pieces, panes back up in the metal; of the rest only what is in LEFT."""
     some, out, j = {}, [], 0
     while j < len(parts):
         mat, name, p, t, twin = parts[j]
         j += 1
         if name not in SKIN:
-            if name in LEFT:
+            if name in LEFT or name in extra:
                 out.append((mat, name, p, t, twin))
             continue
         if name not in GROWN or not twin:
@@ -140,7 +140,8 @@ def lighten(src, scale=1., own={}, level=''):
     gone = lambda q: q[1] in other or (level and (q[1] in pictured or (q[1], q[0]) in pictured)) or (level not in ('', 'driven') and (q[1] in UNSEEN or cap(q)))
     parts = [q for i, q in enumerate(parts) if not gone(parts[i - 1] if i and parts[i - 1][1] in SKIN and wall_of(parts[i - 1][2], q[2]) else q)]      # a wall stays and goes with its pane, or a crack would open
     if level in ('light', 'far'):
-        parts = [(m, n, p + np.outer(np.sign(p[:, 2] - car.BASE / 2), [0, 0, own['skin'] * .0006]) if n in RAISED else p, t, twin) for m, n, p, t, twin in grown(parts, level == 'far')]
+        reduced = grown(parts, level == 'far', getattr(car, 'KEEP_DISTANT', ()))
+        parts = [(m, n, p + np.outer(np.sign(p[:, 2] - car.BASE / 2), [0, 0, own['skin'] * .0006]) if n in RAISED else p, t, twin) for m, n, p, t, twin in reduced]
     told = {}
 
     def give(P, N, T, error, light, what, flags=()):

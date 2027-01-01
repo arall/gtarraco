@@ -12,6 +12,7 @@ import numpy as np
 from PIL import Image
 from scipy.spatial import cKDTree
 
+import folk_seated
 import human_body as hb
 import humans
 
@@ -103,11 +104,11 @@ class Body:
         return (p - [0, self.floor, 0]) * self.scale
 
 
-def save(body, name, groups_):
-    """groups_: [triangles as (point, texture point), points, points of the heavy, texture points, weights, zone, layer, printed]"""
-    A = {k: [] for k in 'PNHUJWK'}
+def save(body, name, groups_, seated=None):
+    """groups_: [triangles as (point, texture point), points, points of the heavy, texture points, weights, zone, layer, printed]; seated: for some of them, how far each point moves when one sits"""
+    A = {k: [] for k in 'PNHUJWKS'}
     index, n = [], 0
-    for tris, pts, fat, uvs, w, zone, lay, printed in groups_:
+    for which, (tris, pts, fat, uvs, w, zone, lay, printed) in enumerate(groups_):
         if not tris:
             continue
         P, Q = body.metres(body.put(pts, w)), body.metres(body.put(fat, w))
@@ -121,8 +122,9 @@ def save(body, name, groups_):
         share[:, 0] += 255 - share.sum(1)
         A['P'].append(P[k[:, 0]]); A['N'].append(N[k[:, 0]]); A['H'].append((Q - P)[k[:, 0]]); A['U'].append(uvs[k[:, 1]] * [1, -1] + [0, 1]); A['J'].append(order); A['W'].append(share)
         A['K'].append(np.tile([lay, zone, 255 if printed else 0, 0], (len(k), 1)))
+        A['S'].append(seated[which][k[:, 0]] if seated and which in seated else np.zeros((len(k), 3)))
         n += len(k)
-    parts = [np.concatenate(A[k]).astype(t).tobytes() for k, t in zip('PNHUJWK', ['f', 'f', 'f', 'f', 'B', 'B', 'B'])] + [np.array(index, 'I').tobytes()]
+    parts = [np.concatenate(A[k]).astype(t).tobytes() for k, t in zip('PNHUJWKS', ['f', 'f', 'f', 'f', 'B', 'B', 'B', 'f'])] + [np.array(index, 'I').tobytes()]
     pieces.append({**name, 'sex': body.sex, 'points': n, 'index': len(index), 'at': sum(len(b) for b in blobs)})
     blobs.extend(parts)
 
@@ -315,7 +317,12 @@ def run():
                         g.append(([tuple((c[0], c[0]) for c in t) for t in triangles(tucked)], b.v - n0 * np.minimum(deep, 0.12)[:, None], b.fat - n0 * np.minimum(deep, 0.12)[:, None], flat, b.w, ZONES['top'], g[0][6], g[0][7]))
                 f, uv = skin_uv(b.vt, bare, False) if bare else ([], np.zeros((1, 2)))
                 g.append((triangles(f), b.v - into, b.fat - into, uv, b.w, ZONES['skin'], 0, False))
-            save(b, {k: p[k] for k in ('slot', 'as', 'whole') if k in p}, g)
+            seated = None
+            if p['as'] == 'shorts' or any(k in p['as'] for k in ('skirt', 'maxi')):
+                cloth, skin = folk_seated.lay(b.metres(b.put(pts, w)), [[c[0] for c in t] for t in tris], w, J, b.metres(b.put(b.v, b.w)), b.w, [[c[0] for c in t] for t in triangles(rest)], 'skirt' in p['as'])
+                seated = {0: cloth, len(g) - 1: skin}
+                print(sex, p['as'], 'cloth moves', np.abs(cloth).max().round(3), 'skin', np.abs(skin).max().round(3))
+            save(b, {k: p[k] for k in ('slot', 'as', 'whole') if k in p}, g, seated)
         bags(b)
     json.dump({'pieces': pieces, 'cloths': len(layers), 'tones': tones, 'skeletons': skeletons}, open(f'{RAW}.json', 'w'))
     open(f'{RAW}.bin', 'wb').write(b''.join(blobs))

@@ -23,6 +23,8 @@ Check with `?wardrobe=4`, which loads everything four times over. Measured on th
 
 ## A new garment
 A line in `scripts/street/folk.json` (`slot`, `as`: the word `wardrobe.json` uses, `from`: folder of a pack), then `python3 scripts/street/folk.py && node scripts/street/folk_pack.mjs`.
+
+Skirts and dresses above the knee have a second shape for whoever sits, for bones alone fold them between the thighs: `scripts/street/folk_seated.py` lets the cloth come down with her once and keeps how far each point moved. Under these, shorts and long skirts the covered skin stands back. The game goes from one shape to the other with `Person.settle`, in the last of the way down. The pose there copies `sit` of `src/street/human.js`: change both together and bake again.
 Tops bring the bare skin of arms, lows that of legs, so any top goes with any low. Pictures are made grey; `wardrobe.json` has the colours and how often each thing is worn.
 
 ## The data

@@ -71,7 +71,7 @@ export class Rows {
   /** `at`: its place; `rolled`, `steer`: of its wheels, in metres and radians. False when there is no room for it. */
   add(c, at, rolled = 0, steer = 0) {
     const { meshes, k, rims: own } = this.kinds[c.name], { level = 0 } = c, m = meshes[level], i = m.count, rims = (own ?? this.rims[k.rim])[level]; if (i === m.instanceMatrix.count) return false;
-    m.count++; m.setMatrixAt(i, at); m.setColorAt(i, c.colour); m.codes.setXYZW(i, c.code.x, c.code.y, c.lit?.x ?? 0, c.lit?.y ?? 0);
+    m.count++; m.setMatrixAt(i, at); m.setColorAt(i, c.colour); m.codes.setXYZW(i, c.code.x, c.code.y, c.lamplight?.x ?? 0, c.lamplight?.y ?? 0);
     for (const q of [-1, 1]) for (const [j, a] of k.axles.entries()) if (rims.count < rims.instanceMatrix.count) rims.setMatrixAt(rims.count++, this.one.makeRotationFromEuler(this.turn.set((q < 0 ? 1 : -1) * rolled / k.radius, (q < 0 ? Math.PI : 0) + (j ? 0 : steer), 0, 'YXZ')).scale(this.size.setScalar(k.radius)).setPosition(q * k.track, k.radius, a - k.L / 2).premultiply(at));
     return true;
   }

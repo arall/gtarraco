@@ -58,7 +58,7 @@ function glow(c, time) {
  * What is lit on a car, in two numbers for the shader of the modelled ones (fine.js); cars by rule have no lamps that light. The part after the point is how
  * bright the indicators are, of the left side in x and of the right in y; the whole part of x adds 1 brake, 2 day light, 4 reverse, 8 full beam.
  */
-export function signs(c, time, { brakes = false, day = true, back = false, beam = false } = {}, out = c.lit ??= { x: 0, y: 0 }) {
+export function signs(c, time, { brakes = false, day = true, back = false, beam = false } = {}, out = c.lamplight ??= { x: 0, y: 0 }) {
   const g = glow(c, time) * 0.99; out.x = brakes + 2 * day + 4 * back + 8 * beam + (c.tells === -1 || c.tells === 2 ? g : 0); out.y = c.tells > 0 ? g : 0; return out;
 }
 /** Does a car of the traffic brake? While it stands its driver keeps his foot there. The lamp stays on a moment, or it would flicker. */

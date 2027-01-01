@@ -19,6 +19,7 @@ The order of the work is in the skill `model-car`; here is how each step is done
 - Beside each photograph, through its own camera: same outline, joints, lamps, grille, badge, wheels. Somebody who owns the car finds no wrong part.
 - One trim and one year, the whole car: no lamps of one and bumpers of another. Only the cabin may be of another trim of the same car, if it is told.
 - Light glides along the flank without waves, seen along the car and not only from the side.
+- Its indicators, brake lights, tail lights, reversing lamp and dipped beam shine, each out of its own chamber of the lamp as in the real car, in all levels (section Lights).
 - Nothing of the cabin comes through the metal; nothing flickers; no cracks at the joints.
 - What no photograph shows is listed as guessed.
 
@@ -78,6 +79,26 @@ Where the search ended without a set, leave `CAR_sources.json` with what was fou
 - Lamps: pane, dark housing, bowls, bright edges. The badge is traced from a sharp picture of it, never by eye from the car, and reads the right way on both sides.
 - Wheel: traced from one seen square on, one blade repeated. Three makes of it: `wheel` full, `plain wheel` driven, `flat wheel` in the street.
 - Model fully first; what is light comes from `lighten.py`. Dials, buttons, nets, vents, letters, lamp insides and bolts are then drawn into the picture by themselves.
+
+### Lights
+Only modelled cars have lights that work; the game does not load one without `NAME_lights.webp`, which `bake.py` writes. What shines is decided by the **name of the part**, so split the lamp by function when you model it:
+
+| Name | Shines |
+|---|---|
+| `indicator`, `tail indicator` | amber, front and rear; everything in the chamber that should light up, its ribs too |
+| `side indicator`, `repeater` | amber, in the mirror or on the wing; the clear cover over it |
+| `brake light`, `high brake light` | red, when he brakes |
+| `tail light` | red, with the full beam, and fuller when he brakes |
+| `reversing lamp` | white, in reverse |
+| `dipped beam`, `dipped beam bulb` | white, when he flashes |
+| `day light` | white, always. Only if the car has one: bright trim is `lamp line` |
+
+`lamp wing`, `lamp line`, `tail lamp`, `tail line`, `tail gap`, `main beam` and `fog lamp` never shine.
+- Read in the photographs which chamber is which: a clear or orange one indicates, a clear one low down and near the middle reverses, what glows red in a photograph with the lights on is the tail light. The León of halogen lamps indicates in the outer corner in front, the Ibiza through the round clear lens behind, not through its orange band. What no photograph settles is guessed and listed.
+- Amber pieces wear the tone `orange`. The colour of the light is not in the part but in `shine` of `src/street/fine.js`, the same for all cars.
+- `SHINES` in `drawn.py` gives the names their colour in the picture, `EVEN` holds light guides, which shine evenly; the rest are brighter in the middle. A piece that no card draws shines too, by itself. `PICTURED` in `CAR.py` names parts that the driven car needs only in its picture.
+- What is lit is told by `signs` in `src/street/indicators.js`, in two numbers a car; when the traffic indicates stands there too.
+- Gate: pictures of every light alone (off, left, right, brake, reverse, full beam) from front, rear and side, and in `near`, `light` and `far`. The right side blinks; amber is not yellow and red not orange; switched off the lenses are dark.
 
 ## 5. Cabin
 `cabin_kit.py`: dashboard and console are sheets s = S(x, y); panels, rails, knobs and vents are traced onto them through the camera of the cabin. Seats, door linings and all that the photograph does not show are guessed from others of the same model and said to be so.

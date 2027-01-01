@@ -27,10 +27,10 @@ Do not pass a gate that does not hold: what is wrong in the body comes back in e
 1. **Photographs.** `commons.py`, the cabin first. Gate: a cabin of the same car, best of the same trim; the same single car from front and rear quarter, both from the same side; one from the side; `CAR_sources.json` written. If one is missing, say which and propose another car. A cabin of another trim is noted as such.
 2. **Cameras.** `side.py`, `cameras.py` with the published measures held. Gate: `cameras.py` prints `GATE holds`; open what it lists as unchecked again and read it twice.
 3. **Body.** `joints.py`, `CAR.py`, `fit.py`, `over.py`, `body.py`; then `inside.py`. Gate: size within 15 mm, edges on the edges of each photograph, every fold there, calm stripes along the flank. Keep the numbers and pictures of each round: a mended place often spoils another. **Show the person the body beside the photographs before going on.**
-4. **Outside parts.** Lamps, grille, badge, plates, mirrors, handles, wheels. `make.py CAR fast` after each; open `pair_*.png` every time and compare part by part, enlarged.
+4. **Outside parts.** Lamps split by function, or its indicators, brake and other lights will not work (`docs/modelled_cars.md`, Lights); grille, badge, plates, mirrors, handles, wheels. `make.py CAR fast` after each; open `pair_*.png` every time and compare part by part, enlarged.
 5. **Cabin.** Gate: nothing is `OUT OF THE CAR`, and it is right from the driver's eyes.
 6. **Levels.** `make.py CAR`. Gate: it ends with `no faults that numbers can tell`, `round.png` shows no cracks, creases or missing parts, and in `levels.png` lamps, grille, plates and openings are whole in all three.
-7. **In the game.** `make.py CAR game`, `"modelled": true`, `asset_budgets.mjs`, `modelled_car_check.mjs`. Open every picture, the three parked distances too.
+7. **In the game.** `make.py CAR game`, `"modelled": true`, `asset_budgets.mjs`, `modelled_car_check.mjs`. Open every picture, the three parked distances too. Gate: each light shines out of its own chamber, on the right side, from near and from afar: `playground/garage.html`, in the console `playground.car.lamps`, whose numbers `signs` in `src/street/indicators.js` explains.
 8. **Review.** A fresh agent that did not make it gets the photographs, the pictures and "What a car must pass", and lists faults with their place. It does not get your opinion. Mend and repeat until it finds none that matters.
 
 ## One that exists

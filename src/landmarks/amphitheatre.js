@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { Letters, MATERIALS, Yard } from '../fronts/core.js';
+import { Letters, MATERIALS, SWING, Yard, bearing } from '../fronts/core.js';
 import { random } from '../city/buildings.js';
 import { GROUND_SCANS, stack } from '../city/surfaces.js';
 import { fetchModel } from '../engine/packed_model.js';
@@ -177,7 +177,7 @@ class Quarry {
       let n = [e[1] * f[2] - e[2] * f[1], e[2] * f[0] - e[0] * f[2], e[0] * f[1] - e[1] * f[0]]; const l = Math.hypot(...n);
       if (l < 1e-6) continue;
       const side = n[0] * H[0] + n[1] * H[1] + n[2] * H[2] < 0 ? -1 : 1; n = n.map((q) => q / l * side);
-      for (const q of side > 0 ? [i, j, k] : [i, k, j]) { t.position.push(...w[q]); t.normal.push(...n); t.at.push(at[q][0] * fine, at[q][1] * fine); t.tint.push(...(typeof tint === 'string' ? lin[tint] : tint)); t.layer.push(layer); t.drip.push(99, 0); }
+      for (const q of side > 0 ? [i, j, k] : [i, k, j]) { t.position.push(...w[q]); t.normal.push(...n); t.at.push(at[q][0] * fine, at[q][1] * fine); t.tint.push(...(typeof tint === 'string' ? lin[tint] : tint)); t.layer.push(layer); t.drip.push(at[q][2] ? 10 * SWING + bearing(H[0], H[2]) : 99, -(at[q][2] || 0)); }
     }
   }
   /** Upright from a to b, with its own height at each end below and above. */
@@ -446,7 +446,7 @@ function borders(q, d, ground, solid) {
   }
   for (const [x, z, w, t] of [[288, 115.9, 13.4, 2.6], [285.6, 120.4, 8, 2.8]]) { box(x, z, w, t, 41.62, 41.78, -0.43, 'metal_painted', 'cloth'); for (const e of [-1, 1]) box(x + Math.cos(-0.43) * e * (w / 2 - 0.2), z + Math.sin(-0.43) * e * (w / 2 - 0.2), 0.14, 0.14, 38.5, 41.62, 0, 'plain', 'cloth'); }
   // The flag on the round square
-  { const [x, z] = [320.4, 135.6], y = ground.at(x, z); box(x, z, 0.13, 0.13, y, y + 14, 0, 'metal_painted', 'white'); for (let i = 0; i < 9; i++) { const P = (a, h) => { const w = Math.sin(a * 2.2) * 0.22 * a; return [...U(x + a * 0.92, z + a * 0.4 + w), y + 13.7 - h - a * 0.35]; }; for (let j = 0; j < 5; j++) { const [a, b, h0, h1] = [j * 0.6, j * 0.6 + 0.6, i * 0.23, i * 0.23 + 0.23]; q.face([P(a, h0), P(b, h0), P(b, h1), P(a, h1)], [[a, h0], [b, h0], [b, h1], [a, h1]], [0, 1, 0], 'fabric', i % 2 ? 'red' : 'gold'); } } solid(U(x - 0.1, z), U(x + 0.1, z), y + 3); }
+  { const [x, z] = [320.4, 135.6], y = ground.at(x, z); box(x, z, 0.13, 0.13, y, y + 14, 0, 'metal_painted', 'white'); for (let i = 0; i < 9; i++) { const P = (a, h) => { const w = Math.sin(a * 2.2) * 0.22 * a; return [...U(x + a * 0.92, z + a * 0.4 + w), y + 13.7 - h - a * 0.35]; }; for (let j = 0; j < 5; j++) { const [a, b, h0, h1] = [j * 0.6, j * 0.6 + 0.6, i * 0.23, i * 0.23 + 0.23]; q.face([P(a, h0), P(b, h0), P(b, h1), P(a, h1)], [[a, h0, 0.26 * a], [b, h0, 0.26 * b], [b, h1, 0.26 * b], [a, h1, 0.26 * a]], [0, 1, 0], 'fabric', i % 2 ? 'red' : 'gold'); } } solid(U(x - 0.1, z), U(x + 0.1, z), y + 3); }
   d.walks.forEach((line, k) => {
     const w = k ? 0.75 : 0.95, L = line.map((p, i) => { const a = line[Math.max(0, i - 1)], b = line[Math.min(line.length - 1, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]), n = [-(b[1] - a[1]) / l * w, (b[0] - a[0]) / l * w]; return [[p[0] + n[0], p[2] + 0.1, p[1] + n[1]], [p[0] - n[0], p[2] + 0.1, p[1] - n[1]]]; });
     for (let i = 0; i + 1 < L.length; i++) { const c = [L[i][0], L[i + 1][0], L[i + 1][1], L[i][1]], v = c.map(([x, y, z]) => [...U(x, z), y]); q.face(v, [[i * 1.5, 0], [i * 1.5 + 1.5, 0], [i * 1.5 + 1.5, 2 * w], [i * 1.5, 2 * w]], [0, 0, 1], k ? 'metal_brushed' : 'wood_old', k ? 'deck' : 'wood'); q.face(v.map(([a, b, y]) => [a, b, y - 0.14]), v.map((p) => [p[0], p[1]]), [0, 0, -1], 'plain', 'iron'); for (const e of [0, 1]) { const [a, b] = [L[i][e], L[i + 1][e]], o = L[i][1 - e]; q.up(U(a[0], a[2]), U(b[0], b[2]), a[1] - 0.14, a[1], b[1] - 0.14, b[1], U(a[0], a[2]).map((t, j) => t - U(o[0], o[2])[j]), 'plain', 'blue'); } if (i % 2 === 0) for (const e of [0, 1]) { const [x, y, z] = L[i][e]; box(x, z, 0.08, 0.08, ground.at(x, z) - 0.3, y, 0, 'plain', 'blue'); } }

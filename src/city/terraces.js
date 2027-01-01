@@ -3,6 +3,7 @@ import { NOISE } from './ground.js';
 import { inset, simple, area } from './roofs.js';
 import { albedo } from './roof_colours.js';
 import { measured, shapeOf } from './packed.js';
+import { WIND, wind } from './wind.js';
 
 /** Flat roofs: drawn floors whose kind and colour follow the orthophoto, and what stands on them. */
 const KIND = { tile: 0, screed: 1, gravel: 2, sheet: 3, paint: 4 };
@@ -167,12 +168,12 @@ export class Floors {
       group.add(m);
     }
     this.far = [];
-    const stuff = new THREE.MeshLambertMaterial({ vertexColors: true }), matrix = new THREE.Matrix4(), q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0), lean = new THREE.Quaternion(), colour = new THREE.Color();
+    const stuff = new THREE.MeshLambertMaterial({ vertexColors: true }), wash = washing(), matrix = new THREE.Matrix4(), q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0), lean = new THREE.Quaternion(), colour = new THREE.Color();
     for (const [name, list] of Object.entries(things)) {
       const { geometry, reach, shadow } = THINGS[name](), cells = new Map(), cell = reach > 300 ? 200 : 120;
       for (const s of list) { const key = `${Math.floor(s[0] / cell)},${Math.floor(s[2] / cell)}`; if (!cells.has(key)) cells.set(key, []); cells.get(key).push(s); }
       for (const own of cells.values()) {
-        const m = new THREE.InstancedMesh(geometry, stuff, own.length);
+        const m = new THREE.InstancedMesh(geometry, name === 'line' ? wash : stuff, own.length);
         own.forEach(([x, y, z, turn, scale, tint, normal], i) => { q.setFromAxisAngle(up, turn); if (normal) q.premultiply(lean.setFromUnitVectors(up, new THREE.Vector3(...normal))); m.setMatrixAt(i, matrix.compose(new THREE.Vector3(x, y, z), q, new THREE.Vector3(...scale))); m.setColorAt(i, colour.setRGB(...tint)); });
         m.castShadow = shadow; m.receiveShadow = true; m.name = `terrace ${name}`;
         m.computeBoundingSphere();
@@ -182,6 +183,18 @@ export class Floors {
   }
 
   update(camera) { for (const [m, reach] of this.far) m.visible = m.boundingSphere.center.distanceTo(camera.position) - m.boundingSphere.radius < reach; }
+}
+
+/** For `line`: what hangs below the cords swings from them, the posts stand still. */
+function washing() {
+  const m = new THREE.MeshLambertMaterial({ vertexColors: true });
+  m.onBeforeCompile = (s) => {
+    s.uniforms.time = wind.time;
+    s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>\n${WIND}`).replace('#include <begin_vertex>', `#include <begin_vertex>
+      if (abs(position.x) < 1.5) { vec2 o = instanceMatrix[3].xz; float hangs = max(0., 1.665 - position.y), side = dot(BLOWS, instanceMatrix[2].xz) < 0. ? -1. : 1.;
+        transformed.z += side * hangs * (.34 * gust(o) + .07 * flap(o, position.x * 4. + position.z * 7.)); transformed.y += hangs * .05 * gust(o); }`);
+  };
+  return m;
 }
 
 function floorMaterial() {

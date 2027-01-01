@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { drawn, dressPen, opening, shade, shapes, skin } from './core.js';
+import { LIFT, OUT, SWING, drawn, dressPen, opening, shade, shapes, skin } from './core.js';
 import { MORE_EXTRAS, discLamp, domeAwning, glazing, porch } from './more.js';
 import { shopSeed } from './materials.js';
 import { ivy } from './ivy.js';
@@ -916,14 +916,18 @@ const EXTRAS = {
     if (has(st, 'closed', 'cassette') || out < 0.25) { f.box(x0, x1, h1 - 0.16, h1, o, o + 0.15, dark); f.box(x0 + 0.02, x1 - 0.02, h1 - 0.21, h1 - 0.16, o + 0.03, o + 0.15, s); f.box(x0 - 0.02, x0, h1 - 0.18, h1 + 0.01, o, o + 0.16, shade(dark, 0.8)); f.box(x1, x1 + 0.02, h1 - 0.18, h1 + 0.01, o, o + 0.16, shade(dark, 0.8)); if (words) letters(f, words, x0 + 0.1, x1 - 0.1, h1 - 0.15, h1, o + 0.152, [60, 60, 62], 'sans'); return; }
     const n = stripe ? Math.max(3, Math.round(w / 0.2) | 1) : Math.max(2, Math.round(w / 0.9)), edge = o + out;
     f.box(x0, x1, H - 0.02, h1 + 0.03, o, o + 0.1, dark);   // the roll
-    for (let i = 0; i < n; i++) {
+    const slope = e.slope?.text ? 0 : Math.min(0.05, 0.03 * out), hem = words ? 0 : Math.min(0.09, v * 0.5), middle = (o + 0.09 + edge) / 2;
+    f.cloth(LIFT, (p) => (Math.abs(p[2] - middle) < 0.01 ? slope : 0), () => { for (let i = 0; i < n; i++) {
       const a = x0 + w * i / n, b = x0 + w * (i + 1) / n, c = stripe && i % 2 ? pale : s, sag = 0.015 + out * 0.012, m = [(H + lip) / 2 - sag, (o + 0.09 + edge) / 2];
       f.quad([a, H, o + 0.09], [b, H, o + 0.09], [b, m[0], m[1]], [a, m[0], m[1]], c, [0, 1, 0.5]); f.quad([a, m[0], m[1]], [b, m[0], m[1]], [b, lip, edge], [a, lip, edge], c, [0, 1, 0.5]);
       const under = shade(c, 0.62), z = 0.006; f.quad([a, H - z, o + 0.09], [b, H - z, o + 0.09], [b, m[0] - z, m[1]], [a, m[0] - z, m[1]], under, [0, -1, -0.5]); f.quad([a, m[0] - z, m[1]], [b, m[0] - z, m[1]], [b, lip - z, edge], [a, lip - z, edge], under, [0, -1, -0.5]);
+    } });
+    f.cloth(SWING, (p) => hem * Math.max(0, lip - p[1]) / v, () => { for (let i = 0; i < n; i++) {
+      const a = x0 + w * i / n, b = x0 + w * (i + 1) / n, c = stripe && i % 2 ? pale : s;
       if (stripe || has(st, 'scallop')) { const k = 5, pts = [[b, lip], [a, lip], ...Array.from({ length: k + 1 }, (_, j) => [a + (b - a) * j / k, h0 + v * 0.3 * (1 - Math.sin(Math.PI * j / k))])]; f.plate(pts, edge + 0.004, c, 0.005); }
       else f.quad([a, h0, edge + 0.004], [b, h0, edge + 0.004], [b, lip, edge + 0.004], [a, lip, edge + 0.004], c, [0, 0, 1]);
       if (i && (stripe || !words)) f.box(a - 0.003, a + 0.003, h0 + (stripe ? v * 0.3 : 0), lip, edge + 0.004, edge + 0.006, shade(c, 0.8), 'tb');
-    }
+    } });
     f.box(x0, x1, lip - 0.03, lip + 0.008, edge - 0.03, edge + 0.003, dark);
     for (const x of [x0 + 0.05, x1 - 0.05]) { const k = x < (x0 + x1) / 2 ? 1 : -1, q = Math.min(w * 0.2, out * 0.35), lo = lip - 0.02; f.box(x - 0.03, x + 0.03, H - 0.12, H, o, o + 0.05, dark); tube(f, [[x, H - 0.07, o + 0.03], [x + k * q, (H + lo) / 2 - 0.05, o + out * 0.5], [x, lo, edge - 0.03]], 0.016, dark, 6); ball(f, x + k * q, (H + lo) / 2 - 0.05, o + out * 0.5, 0.026, dark, 6); }
     if (words && stripe) flat(f, x0 + w * 0.06, x1 - w * 0.06, h0 + v * 0.3, lip - 0.01, edge + 0.0075, s);
@@ -1023,13 +1027,14 @@ const EXTRAS = {
     };
     if (out < 0.4 || words || has(st, 'banner', 'hung')) {   // hung on a railing or the wall
       const soft = words ? 0.004 : 0.012, z = (x) => o + Math.max(0.015, out) + soft * Math.sin(x * 19 + x0) * Math.min(1, t), X = (k) => x0 + w * k, sag = (k, h) => (h < 0.001 ? 0.012 * Math.sin(k * 14 + x0) : 0), at = upright ? (u, v, d) => [X(v), h1 - t * u + sag(v, 1 - u), z(X(v)) + d] : (u, v, d) => [X(u), h1 - t * v + sag(u, 1 - v), z(X(u)) + d], K = Math.max(4, Math.min(40, Math.round(w / 0.07)));
-      weave(at, upright ? 6 : K, bars || spain ? (upright ? 18 : 18) : upright ? K : 4, upright ? t : w, upright ? w : t, [0, 0, 1], [0.007]);
+      const loose = words ? 0 : Math.min(0.2, 0.16 * t);
+      f.cloth(OUT, (p) => loose * Math.min(1, Math.max(0, (h1 - p[1]) / t)), () => weave(at, upright ? 6 : K, bars || spain ? (upright ? 18 : 18) : upright ? K : 4, upright ? t : w, upright ? w : t, [0, 0, 1], [0.007]));
       if (words) { const n = lines(words).length, a = t * 0.12, H = Math.min(t - 2 * a, n * w * 0.45), m = (h0 + h1) / 2; letters(f, words, x0 + w * 0.05, x1 - w * 0.05, m - H / 2, m + H / 2, o + Math.max(0.015, out) + 0.012, e.ink || inkOn(s.t), e.font || 'sans'); }
       return;
     }
     const m = x0 + w * 0.5, foot = [m, h0 + t * 0.35, o], tip = [m, h1, o + out], dir = [tip[1] - foot[1], tip[2] - foot[2]], drop = t * 0.62;   // a pole aslant, the cloth falling from it
     f.box(m - 0.05, m + 0.05, foot[1] - 0.08, foot[1] + 0.08, o, o + 0.015, IRON); tube(f, [foot, tip], 0.016, S('metal_painted', 214, 210, 200), 6); ball(f, tip[0], tip[1] + 0.02, tip[2] + 0.02, 0.032, BRASS, 6);
-    weave((d, v, off) => { const a = 0.98 - 0.68 * v; return [m + Math.sin(a * 17 + x0 * 3) * 0.12 * w * d + (f.dice(x0, 2) - 0.5) * 0.1 * d + off, foot[1] + dir[0] * a - drop * d, foot[2] + dir[1] * (a + (0.62 - a) * 0.5 * d)]; }, 7, 18, drop, 0.68 * Math.hypot(...dir), [1, 0, 0.4], [0.012, -0.012]);
+    f.cloth(SWING, (p) => 0.36 * drop * (p.hangs ?? 0), () => weave((d, v, off) => { const a = 0.98 - 0.68 * v; return Object.assign([m + Math.sin(a * 17 + x0 * 3) * 0.12 * w * d + (f.dice(x0, 2) - 0.5) * 0.1 * d + off, foot[1] + dir[0] * a - drop * d, foot[2] + dir[1] * (a + (0.62 - a) * 0.5 * d)], { hangs: d }); }, 7, 18, drop, 0.68 * Math.hypot(...dir), [1, 0, 0.4], [0.012, -0.012]), [1, 0]);
   },
   cable(f, e, o) {
     if (has(low(e.style), 'bundle', 'thick', 'untidy')) { EXTRAS.cables(f, e, o); return; }

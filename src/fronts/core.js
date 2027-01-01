@@ -90,6 +90,8 @@ export class Yard {
   build(materials, letters, far) { return assemble(this.pack(), materials, letters, far); }
 }
 
+export const OUT = 0, LIFT = 1, SWING = 2, bearing = (x, z) => (Math.atan2(z, x) + 2 * Math.PI) % (2 * Math.PI);
+
 const PRIMES = [12.9898, 78.233, 37.719, 4.1414, 9.77], FLAT = [0, 0, 0];
 
 /** One wall: `left` and `right` are its ends [x, z] seen from the street, `foot` the height of the pavement. */
@@ -131,9 +133,16 @@ export class Front {
       t.normal.push(X[0] * m[0] + O[0] * m[2], m[1], X[1] * m[0] + O[1] * m[2]);
       t.at.push(side ? p[2] : p[0], top ? p[2] : p[1]);
       t.tint.push(lin[0], lin[1], lin[2]); t.layer.push(layer);
-      if (this.under) t.drip.push(this.under - p[1], this.runs); else t.drip.push(99, 0);
+      if (this.under) t.drip.push(this.under - p[1], this.runs); else if (this.blows) t.drip.push(this.blows.how, -this.blows.at(p)); else t.drip.push(99, 0);
     }
   }
+
+  /**
+   * What `make` draws is cloth that moves in the wind, `at(p)` metres at a corner [x, h, o], 0 where it is held; `how`: OUT one way, LIFT up and down, SWING to whichever side the wind blows.
+   * `way`: [x, o] along which it moves, one for the whole cloth, or its seams would open.
+   * It travels in `drip`, which only walls use: no number more for a point. Words on a cloth do not move with it: then leave it still.
+   */
+  cloth(how, at, make, way = [0, 1]) { this.blows = { how: 10 * how + bearing(this.X[0] * way[0] + this.O[0] * way[1], this.X[1] * way[0] + this.O[1] * way[1]), at }; make(); this.blows = null; }
 
   /** Four corners in turn; `hint` is a rough direction [x, h, o] towards the side it is seen from. */
   quad(a, b, c, d, s, hint) { this.tri(a, b, c, s, hint); this.tri(a, c, d, s, hint); }

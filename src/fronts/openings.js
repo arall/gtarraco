@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { opening, shade, skin } from './core.js';
+import { LIFT, SWING, opening, shade, skin } from './core.js';
 import { fanGrille, leaded } from './more.js';
 import { shopSeed } from './materials.js';
 
@@ -520,10 +520,10 @@ const BLINDS = {
     const s = blindSkin(w), b = e.balcony, r = 0.16, x0 = w.x0 - r, x1 = w.x1 + r, o = e.o + about.out + 0.05, top = w.h1 + 0.16, reach = mix(0.35, b ? Math.max(0.8, b.out + 0.15) : 0.85, Math.max(0.2, e.down)), drop = reach * 0.62, metal = { m: 'metal_painted', t: [206, 204, 198] }, fall = 0.2;
     roll(f, x0, x1, top, o, 0.05, s, 8);
     for (const x of [x0 + 0.03, x1 - 0.03]) f.box(x - 0.03, x + 0.03, top - 0.06, top + 0.06, e.o, o + 0.02, metal);
-    cloth(f, [[o, top + 0.05], [o + reach * 0.5, top + 0.02 - drop * 0.52], [o + reach, top + 0.05 - drop]], x0, x1, s);
+    f.cloth(LIFT, (p) => (Math.abs(p[2] - o - reach * 0.5) < 0.01 ? 0.03 * reach : 0), () => cloth(f, [[o, top + 0.05], [o + reach * 0.5, top + 0.02 - drop * 0.52], [o + reach, top + 0.05 - drop]], x0, x1, s));
     roll(f, x0, x1, top + 0.035 - drop, o + reach, 0.02, metal, 6);
     const n = Math.max(4, Math.round((x1 - x0) / 0.2)), q = (x1 - x0) / n, h = top + 0.03 - drop, z = o + reach + 0.02;   // the valance ends in scallops
-    for (let i = 0; i < n; i++) { const a = x0 + i * q; f.plate([[a, h], [a, h - fall * 0.7], [a + q * 0.25, h - fall * 0.94], [a + q * 0.5, h - fall], [a + q * 0.75, h - fall * 0.94], [a + q, h - fall * 0.7], [a + q, h]], z, s); }
+    f.cloth(SWING, (p) => 0.45 * Math.max(0, h - p[1]), () => { for (let i = 0; i < n; i++) { const a = x0 + i * q; f.plate([[a, h], [a, h - fall * 0.7], [a + q * 0.25, h - fall * 0.94], [a + q * 0.5, h - fall], [a + q * 0.75, h - fall * 0.94], [a + q, h - fall * 0.7], [a + q, h]], z, s); } });
     for (const x of [x0 + 0.05, x1 - 0.05]) wire(f, [[x, top - 0.75 * reach - 0.1, e.o], [x, top + 0.02 - drop, o + reach]], 0.011, metal, { b: [1, 0, 0], sides: 4 });
   },
 };

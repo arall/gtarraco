@@ -3,6 +3,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { random } from './buildings.js';
 import { steps } from '../engine/steps.js';
 import { SHADOW } from '../engine/layers.js';
+import { WIND, wind } from './wind.js';
 
 /** Surveyed trees change their shape by pieces of PIECE metres, and stand in blocks of BLOCK when far: src/engine/sight.js can still hide those behind houses. */
 const NEAR = 75, PITS = 50, PIT = 140, PIECE = 26, BLOCK = 3 * PIECE, UP = new THREE.Vector3(0, 1, 0);
@@ -114,12 +115,12 @@ function leafMaterial(map, time, own, fill = 0.28) {
   m.userData.time = time;
   m.onBeforeCompile = (s) => {
     s.uniforms.time = time;
-    s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>\nuniform float time;${own ? ' attribute float sway;' : ''}`)
+    s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>\n${WIND}${own ? ' attribute float sway;' : ''}`)
       .replace('#include <begin_vertex>', own ? `#include <begin_vertex>
-      { float g = time * 1.3 + position.x * .13 + position.z * .11;
-        transformed.xz += (vec2(sin(g), cos(g * .83)) * .05 + vec2(sin(g * 3.7 + position.y * 4.), cos(g * 4.1 + position.x * 4.)) * .018) * sway; }` : `#include <begin_vertex>
-      { vec3 o = instanceMatrix[3].xyz; float g = time * 1.3 + o.x * .13 + o.z * .11;
-        transformed.xz += (vec2(sin(g), cos(g * .83)) * .006 + vec2(sin(g * 3.7 + position.y * 40.), cos(g * 4.1 + position.x * 40.)) * .0022) * smoothstep(.3, .9, position.y); }`);
+      { float g = time * 1.3 + position.x * .13 + position.z * .11, b = gust(position.xz);
+        transformed.xz += (BLOWS * b * .09 + (.5 + b) * vec2(sin(g), cos(g * .83)) * .05 + vec2(sin(g * 3.7 + position.y * 4.), cos(g * 4.1 + position.x * 4.)) * (.010 + .022 * b)) * sway; }` : `#include <begin_vertex>
+      { vec3 o = instanceMatrix[3].xyz; float g = time * 1.3 + o.x * .13 + o.z * .11, b = gust(o.xz);
+        transformed.xz += ((vec3(BLOWS.x, 0., BLOWS.y) * mat3(instanceMatrix)).xz / dot(instanceMatrix[0], instanceMatrix[0]) * b * .09 * 1.2 + (.5 + b) * vec2(sin(g), cos(g * .83)) * .006 + vec2(sin(g * 3.7 + position.y * 40.), cos(g * 4.1 + position.x * 40.)) * (.0012 + .0026 * b)) * smoothstep(.3, .9, position.y); }`);
     s.fragmentShader = s.fragmentShader.replace('#include <map_fragment>', `
       vec4 leaf = texture2D(map, vMapUv);
       // Smaller pictures of the leaves hold less and less of them; give back what is lost, and undo the dark rim.
@@ -458,7 +459,7 @@ export function mapShapes() {
 }
 
 export function makeTrees(city, ground, mask) {
-  const group = new THREE.Group(), time = { value: 0 }, leaves = leafMaterial(leafTexture(), time, false);
+  const group = new THREE.Group(), { time } = wind, leaves = leafMaterial(leafTexture(), time, false);
   const bark = new THREE.MeshLambertMaterial({ color: 0x75685a }), palm = new THREE.MeshLambertMaterial({ color: 0x55683c, side: THREE.DoubleSide }), stem = new THREE.MeshLambertMaterial({ color: 0x7b6856 });
   const { broad: shapes, palm: [crown, trunk] } = mapShapes(), palms = [[crown, palm], [trunk, stem]];
   const tiles = new Map();

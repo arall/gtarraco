@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { NOISE } from '../city/ground.js';
 import { stack } from '../city/surfaces.js';
 import { MATERIALS, STONES, TURNED } from './core.js';
+import { WIND, wind } from '../city/wind.js';
 
 const SCANS = ['fine', 'rough', 'old', 'stone', 'rock', 'travertine', 'marble', 'granite', 'concrete', 'wood', 'oldwood', 'rust', 'metal', 'fabric'];
 const PLAIN = 0, BLOCKS = 1, ROLLER = 2, LOUVRE = 3, LATH = 4, ROOF = 5, RUBBLE = 6;
@@ -446,9 +447,15 @@ const PAINT = /* glsl */`
 function solidMaterial(detail, bumps) {
   const m = new THREE.MeshStandardMaterial({ side: THREE.DoubleSide });
   m.onBeforeCompile = (s) => {
-    Object.assign(s.uniforms, { detail: { value: detail }, bumps: { value: bumps }, skins: row(0), wears: row(4), cuts: row(8), edges: row(12), blocks: row(16) });
-    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec2 at; attribute vec3 tint; attribute float layer; attribute vec2 drip; varying vec2 vAt, vDrip; varying float vUp; flat varying vec3 vTint; flat varying float vLayer;' + SEEN)
-      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvAt = at; vDrip = drip; vTint = seen(tint); vLayer = layer; vUp = normal.y;');
+    Object.assign(s.uniforms, { time: wind.time, detail: { value: detail }, bumps: { value: bumps }, skins: row(0), wears: row(4), cuts: row(8), edges: row(12), blocks: row(16) });
+    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec2 at; attribute vec3 tint; attribute float layer; attribute vec2 drip; varying vec2 vAt, vDrip; varying float vUp; flat varying vec3 vTint; flat varying float vLayer;' + SEEN + WIND)
+      .replace('#include <begin_vertex>', `#include <begin_vertex>\nvAt = at; vDrip = drip; vTint = seen(tint); vLayer = layer; vUp = normal.y; vec3 blown = vec3(0.);
+      if (drip.y < 0.) {   // cloth: Front.cloth in core.js
+        vec3 p = (modelMatrix * vec4(position, 1.)).xyz; float loose = -drip.y * (1. - smoothstep(38., 56., distance(p, cameraPosition))), g = gust(p.xz), f = flap(p.xz, dot(p, vec3(4.1, 3.3, 4.1))), how = floor(drip.x / 10.), a = drip.x - 10. * how; vec2 way = vec2(cos(a), sin(a));
+        if (how == 1.) blown.y = loose * (g - .3 + .4 * f);
+        else blown.xz = way * loose * (how == 0. ? max(0., g + .35 * f) : (dot(way, BLOWS) < 0. ? -1. : 1.) * (g + .35 * f));
+        transformed += blown;
+      }`).replace('#include <worldpos_vertex>', 'transformed -= blown;   // its shadow is drawn still: let it look for it there\n#include <worldpos_vertex>');
     s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\n${NOISE}${STREET}${LINES}${SURFACE}`)
       .replace('#include <map_fragment>', PAINT)
       .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = clamp(rough, .05, 1.);')

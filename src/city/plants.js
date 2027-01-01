@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { random } from './buildings.js';
 import { SHADOW } from '../engine/layers.js';
+import { WIND, wind } from './wind.js';
 
 const TILE = 40, NEAR = 34, SEEN = 170;
 const lin = (c) => new THREE.Color().setRGB(...c.map((v) => v / 255), THREE.SRGBColorSpace).toArray();
@@ -172,6 +173,11 @@ export const KINDS = {
 function leafMaterial() {
   const m = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide });
   m.onBeforeCompile = (s) => {
+    s.uniforms.time = wind.time;
+    s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>\n${WIND}`).replace('#include <begin_vertex>', `#include <begin_vertex>
+      vec3 blown; { vec3 at = (modelMatrix * instanceMatrix * vec4(position, 1.)).xyz; float high = max(position.y, 0.), give = min(high * high, 1.6);
+        vec2 to = BLOWS * (.055 * gust(at.xz) + .012 * flap(at.xz, at.x * 3. + at.z * 2.)) + vec2(-BLOWS.y, BLOWS.x) * .010 * flap(at.zx, at.x * 5. - at.z * 4.);
+        blown = vec3(to.x, 0., to.y) * mat3(instanceMatrix) / dot(instanceMatrix[0].xyz, instanceMatrix[0].xyz) * give; transformed += blown; }`).replace('#include <worldpos_vertex>', 'transformed -= blown;   // shadows are drawn still\n#include <worldpos_vertex>');
     // The tone curve deepens colours; those above are as photographed, so it is taken back beforehand (as in stands.js)
     s.fragmentShader = s.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
       { float g = dot(diffuseColor.rgb, vec3(.3, .59, .11)); diffuseColor.rgb = pow(max(mix(vec3(g), diffuseColor.rgb, .72), 0.), vec3(.86)); }`);

@@ -23,6 +23,7 @@ Run `cols_gap_ground.py` after `part_alta_ground.py` for the west end of Plaça 
 | `scripts/ground/rambla_east_ground.py` | Rambla Nova, s 209.5 to 488, up to the edge of the Balco; beds, gratings and trees from `rambla_east.py`; writes `public/city/ground/rambla_east.json` |
 | `scripts/ground/rambla_west_ground.py` | Rambla Nova, s -350 to -3, with its trees; writes `public/city/ground/rambla_west.json` |
 | `scripts/ground/street_levels.py` | true levels of streets whose 4 m terrain was wrong, set in `public/city/ground.bin`; the houses keep `ground_houses.bin` |
+| `scripts/ground/lidar_levels.py` | true levels from the LiDAR, for whole pavings; the houses follow: see Levels below |
 | `scripts/ground/prim_sud_levels.py STAGING` | After the other levels, copy `public/city/ground.bin` and `local/panos.json` to STAGING. Check `STAGING/candidate/ground.bin` at the glazed entrance, garage and Rebolledo side door before copying it to `public/city/ground.bin`. The grade by the basement grilles is estimated from the sills because the photographs hide the foot of the wall. |
 | `scripts/ground/font_ground.py` | Plaça de la Font, Sant Domènec, Salines, Arcs, Palma, Sant Fructuós, the road at its foot, the mouths of Cuirateries and Trinquet; writes `public/city/ground/font.json` |
 | `scripts/ground/ferrers_ground.py`, `src/landmarks/ferrers.js` | foot of Carrer Major, Plaça dels Sedassos, both ends of Ferrers, with finer heights in `ferrers.bin`; steps, walls and rails |
@@ -287,3 +288,14 @@ Run `python3 scripts/ground/street_bumps.py Enrejolat --top 10` with the street 
 5. New surface: a name in `KINDS`, the same name in one of `FAMILIES` (the one it mostly lies beside) and a branch in the shader of `paving.js`, always written `vKind == K_NAME`: every family has a shader of its own, from which the branches of the others are taken out. New kerb: a cross-section in `STONES`.
 6. Compare with `house_check.mjs`; judge colours in the sun and in the shade. The shader warms the light in the shade (by `aomap_fragment`), measured against
    26 spots in the panoramas; do not make a stone warmer to mend a blue shade.
+
+## Levels
+The terrain came from a model stepped in whole metres, so streets climb in terraces. `scripts/ground/lidar_levels.py` mends that for surveyed streets, a group of pavings at a time:
+1. `measure POINTS.npy NAME PAVING ...` takes the ground points of the ICGC LiDAR on those pavings, less the height that the survey gives each surface there, and finds the nodes of `ground.bin` that fit them
+   best. Nothing is smoothed by eye. Where the laser has no points the ground runs straight between those that do; points more than 12 cm off the fit are left out. It writes `scripts/ground/levels/NAME.json`.
+2. `apply NAME` sets them in `ground.bin`, goes back to the old ground within 20 m beside the paving, and moves `ground_houses.bin` by as much: a house counts its heights from the foot of its walls.
+   Landmarks with heights of their own stay. Running it twice changes nothing more.
+3. Look at the street, its doors and the roofs of houses between two streets, whose walls may move by different heights. An eave may then stand a little off its roof.
+
+The height of the camera of the panoramas (less 1.90 m) knows nothing of the laser: on Reding the two differ by 2 cm (standard deviation), before by 28.
+Done so far: `reding` (January 2027).

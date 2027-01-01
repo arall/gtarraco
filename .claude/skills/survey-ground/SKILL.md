@@ -12,7 +12,7 @@ Read `docs/ground.md` first: "Files", "True levels of streets", "The data", "Hei
 1. **Claim.** Look at `mapa.html`, `src/city/pavings.json` and the open issues: is the street free, and which neighbours are surveyed already?
 2. **Read.** Add the axis to `scripts/panos/ground_views.py` and make the top views (`mosaic`, `ortho`). Terms and downloads: `docs/data.md`; ask the person before the first download.
    Note widths, kerbs, materials with the size of their pieces, crossings, markings and tree pits, each in `s` and `t`.
-3. **Levels.** Compare the street with its true level before you draw. Correct the terrain only through `scripts/ground/street_levels.py`; never touch `public/city/ground_houses.bin`, the houses stand on it.
+3. **Levels.** Compare the street with its true level before you draw. Correct the terrain with `scripts/ground/lidar_levels.py`, which fits it to the ground points of the LiDAR and lets the houses follow (`docs/ground.md`, Levels); never change `public/city/ground_houses.bin` in any other way, the houses stand on it.
 4. **Write the script** on `scripts/ground/ground_plan.py`, with the script of a surveyed street of the same kind as example. Its head says what was measured and what was guessed.
    Where a neighbour is surveyed there is no `end` on either side, and it goes into `beside`.
 5. **Run it** until it says `missing 0.0`. Scripts of neighbours that must run first are named in `docs/ground.md`.

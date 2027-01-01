@@ -84,4 +84,4 @@ Otherwise it is **drawn**: what repeats, by the shader; a single drawing or word
 3. **Real slopes.** The rise between the ends of a stretch is the laser's within 5 cm; nine nodes in ten lie within 3 cm of it.
 4. **Joins.** No step over 1 cm where two surveys meet. The road lies 12 cm (upper town 15) under the pavement, as now. A door more than 5 cm above or below its pavement gets a step, or is listed.
 5. **Nothing hidden.** No old kerb or paint inside a surveyed street; no terrain that can never be seen; nothing under something else but the bed of mortar and the feet of walls, which are counted.
-6. **One way in.** Levels are numbers in `scripts/ground/levels/`, put in by a script that can be run again. `ground_houses.bin` changes only through `scripts/ground/house_levels.py`.
+6. **One way in.** Levels are numbers in `scripts/ground/levels/`, put in by a script that can be run again. `ground_houses.bin` changes only through `scripts/ground/lidar_levels.py`, by as much as the street before the houses.

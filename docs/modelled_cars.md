@@ -8,6 +8,8 @@ The order of the work is in the skill `model-car`; here is how each step is done
 
 ## What a car must pass
 
+Keep one short record in `local/cars/CAR/progress.md`: agreed scope and remaining allowance, source IDs and trim, revision and changed inputs, last gate passed, round count, evidence paths and next visible fault. Pass this record between stages. Keep full logs on disk; extract counts, `FAULTS` and individual exit codes even when the wrapper succeeds. A failed gate stops dependent work. Reuse unchanged evidence during iteration; check all final views on the combined model.
+
 | Level | Seen | Most triangles, with wheels |
 |---|---|---|
 | `modelled` | driven, dented, or with an open door | 30,000 |

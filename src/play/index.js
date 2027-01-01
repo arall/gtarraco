@@ -354,6 +354,7 @@ async function begin({ renderer, scene, city, ground, blocks, me, keys, clock, s
   police.injury = at => calls?.request('ambulance',at,null,true);
   if (crowd && traffic) {
     crowd.routines=new Routines(crowd,clock);
+    for (const p of places.values()) door(p);   // who works there goes to the same door as the player
     crowd.routines.shops(places.values());
     const buses=traffic.fleet();
     if (buses.length) {

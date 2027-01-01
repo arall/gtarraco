@@ -29,6 +29,7 @@ export class Crowd {
   meet(x, z, v) {
     const about = new Set(this.apart); for (const o of this.all) if (o.walker.group.visible) about.add(o.card.id); for (const o of this.sitting) if (o.seat) about.add(o.card.id);
     if (this.routines) for (const id of this.routines.ids) about.add(id);
+    for (const c of this.traffic?.all ?? []) if (c.lane && c.card) about.add(c.card.id);
     return card(this.wardrobe, neighbour(quarter(x, z), v, about));
   }
 

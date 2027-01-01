@@ -52,8 +52,8 @@ export class Carjack {
 
   /** Somebody of the quarter who fits what was already heard of this driver: his temper, and man or woman if he has shouted. */
   driver(c) {
-    const kind = mood(c.temper), sex = c.throat === undefined ? null : c.throat < 0.55 ? 'man' : 'woman'; let card = null;
-    for (let i = 0; i < 40; i++) { const q = this.crowd.meet(c.x, c.z, this.dice()); card ??= q; if (q.temper === kind && (!sex || q.sex === sex)) { card = q; break; } }
+    const kind = mood(c.temper), sex = c.throat === undefined ? null : c.throat < 0.55 ? 'man' : 'woman'; let card = c.card ?? null;
+    for (let i = 0; i < 40 && !c.card; i++) { const q = this.crowd.meet(c.x, c.z, this.dice()); card ??= q; if (q.temper === kind && (!sex || q.sex === sex)) { card = q; break; } }
     const o = this.extras.get({ ...card.look, bag: '', hat: false }, card); if (!o) return null;
     o.walker.group.visible = false; return Object.assign(o, this.crowd.fresh(card.look), { x: c.x, z: c.z, y: c.y, yaw: c.yaw, v: 0, temper: c.temper, mood: kind });
   }

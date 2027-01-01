@@ -66,7 +66,13 @@ export class Cries {
     this.turn[line + by] = q.n; this.when[kind] = this.time + GAP[kind]; return q;
   }
 
-  throat(c) { const t = c.throat ??= this.dice(); return { sex: t < 0.55 ? 'man' : 'woman', rate: 0.93 + 0.14 * ((t * 7) % 1), loud: 0.7 }; }
+  /** How high somebody speaks: always the same, for it follows from his number. */
+  pitch(card, v) { const n = card ? (Math.imul(card.id + 1, 2654435761) >>> 0) / 4294967296 : v; return (card?.age > OLD ? 0.9 : 0.95) + 0.13 * n; }
+  /** The voice of a driver. He is a neighbour from his first word on, so that it is the same man who gets out. */
+  throat(c) {
+    if (!c.card && this.crowd?.meet) for (let i = 0; i < 40; i++) { const q = this.crowd.meet(c.x, c.z, this.dice()); if (q.age >= 18 && (MOODS[q.temper] < 0.25) === (c.temper < 0.25) && (MOODS[q.temper] > 0.75) === (c.temper > 0.75)) { c.card = q; break; } }
+    if (c.card) return { sex: c.card.sex, rate: this.pitch(c.card), loud: 0.7 };
+    const t = c.throat ??= this.dice(); return { sex: t < 0.55 ? 'man' : 'woman', rate: 0.93 + 0.14 * ((t * 7) % 1), loud: 0.7 }; }
   /** A driver who sounds his horn at the player: `kind` of `traffic.warns`, `level` for which time he waits in vain. The timid say less. */
   driver(c, kind, level = 1) {
     this.load(); const more = kind !== 'crash' && level > 1, often = (more ? OFTEN.more : OFTEN[sort(kind)] ?? 0) * (0.5 + (c.temper ?? 0.5));
@@ -98,7 +104,7 @@ export class Cries {
 
   /** Behind a counter or on the telephone, where the town may stand still: `line` in the voice of `who`; `far` through a telephone. */
   aside(kind, line, role, who, far = false) {
-    this.load(); this.loading.then(() => { const { at } = this; if (!at || !this.cry(kind, line, role, who, { sex: who.card?.sex ?? who.sex, far, loud: 0.8 })) return; clearTimeout(this.hush); this.hush = setTimeout(() => { this.shown = null; this.drawn([]); }, 3200); });
+    this.load(); this.loading.then(() => { const { at } = this; if (!at || !this.cry(kind, line, role, who, { sex: who.card?.sex ?? who.sex, rate: who.card ? this.pitch(who.card) : 1, far, loud: 0.8 })) return; clearTimeout(this.hush); this.hush = setTimeout(() => { this.shown = null; this.drawn([]); }, 3200); });
   }
   /** What is said to a customer: 'hi', 'thanks', 'short', 'bye'. `who` is the card of who serves, or null where nobody is seen: then the same place has always the same voice. */
   counter(line, place, who = null) {
@@ -122,6 +128,7 @@ export class Cries {
       if (distance > RANGE[kind] || (!['hit', 'up', 'robbed', 'okay_back'].includes(kind) && this.time < this.quietUntil)) continue;
       const driver = ['crash', 'wait', 'dented'].includes(kind);
       if (!this.cry(driver && kind !== 'dented' ? 'driver' : kind, line, driver || o.robbed ? 'driver' : 'walker', o, voice)) continue;
+      if (kind === 'known') { const k = this.known.get(o); k.met = true; k.last = this.time; if (line === 'known_timid') this.crowd.flees(o, player.x, player.z); else this.crowd.faces(o, 4); }
       if (DRIVERS[kind]) this.drivers.set(o, this.time + DRIVERS[kind]);
       break;
     }
@@ -140,7 +147,7 @@ export class Cries {
     for (const o of new Set([...crowd.all, ...agents])) {
       const { look } = o.walker, agent = agents.includes(o); let k = this.known.get(o);
       if (!o.walker.group.visible) { if (k) this.known.delete(o); continue; }
-      if (k?.look !== look) this.known.set(o, k = { look, down: o.fallen > 0, ran: !!o.dread?.turned, last: -AGAIN, voice: { sex: look.sex === 'woman' ? 'woman' : 'man', rate: (look.age > OLD ? 0.9 : 0.95) + 0.13 * this.dice() } });
+      if (k?.look !== look) this.known.set(o, k = { look, down: o.fallen > 0, ran: !!o.dread?.turned, last: -AGAIN, voice: { sex: look.sex === 'woman' ? 'woman' : 'man', rate: this.pitch(o.card, this.dice()) } });
       const down = o.fallen > 0, ran = !!o.dread?.turned;
       if (down && !k.down) { k.met = true; this.pending.push({ line: 'hit', o, voice: k.voice }); k.last = this.time; }
       else if (!down && k.down && !agent) {
@@ -152,7 +159,7 @@ export class Cries {
       if (o.robbed && o.phones && !o.told) { o.told = true; this.pending.push({ line: 'calls', o, voice: k.voice }); }
       // who was run over or robbed by him, some other day or street
       if (!k.met && !agent && !o.robbed && !down && !ran && !player.strikes && !player.away && o.card && Math.hypot(o.x - player.x, o.z - player.z) < KNOWN) {
-        k.met = true; if (this.knows(o.card)) { const shy = this.part(o, 'walker', k.voice.sex).temper < 0.25; this.pending.push({ line: shy ? 'known_timid' : 'known', o, voice: k.voice }); k.last = this.time; if (shy) crowd.flees(o, player.x, player.z); else crowd.faces(o, 4); }
+        if (!this.knows(o.card)) k.met = true; else this.pending.push({ line: this.part(o, 'walker', k.voice.sex).temper < 0.25 ? 'known_timid' : 'known', o, voice: k.voice });   // again in the next picture, until he gets a word in
       }
       k.down = down; k.ran = ran;
       if (!fast || agent || down || k.due || !(o.alarm > 0) || this.time - k.last < AGAIN || Math.abs((o.y ?? 0) - (player.y ?? 0)) > 1.5) continue;

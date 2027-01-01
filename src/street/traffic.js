@@ -248,7 +248,7 @@ export class Traffic {
       if (q.cross.some((k) => Math.abs(k.s - s) < 5) || (q.stop && s < q.stop[0] + 4 && s > q.stop[0] - 5 - (q.v * 0.7) ** 2 / (2 * BRAKE))) continue;   // with room to stop at a red light
       // temper: 0 for who drives with care, 1 for who is always in a hurry
       const some = this.cars.some(this.dice), temper = own?.temper ?? (own?.chase ? 1 : Math.max(0, Math.min(1, this.dice() + this.mood)));
-      Object.assign(c, some, { chase: null, rush: 0, fear: 0, from: null, gives: null, temper, throat: undefined, irked: 0 }, own, { lane: q, turn: null, before: null, s, next: this.choose(q, own), v: near ? Math.max(q.v, 11) : q.v * 0.7, eager: own?.eager ?? 0.84 + temper * 0.28, rolled: 0, steer: 0, stuck: 0, waits: 0, yields: new Set(), holds: new Set(), by: null, dare: 0, past: new Set(), y: undefined, more: [], way: 0, path: null, front: null, calm: 0, free: null, dodges: 0, dodge: undefined, warned: 0, flashes: 0, behind: 0, alarm: 0, noside: 0, presses: 0 });
+      Object.assign(c, some, { chase: null, rush: 0, fear: 0, from: null, gives: null, temper, throat: undefined, card: null, irked: 0 }, own, { lane: q, turn: null, before: null, s, next: this.choose(q, own), v: near ? Math.max(q.v, 11) : q.v * 0.7, eager: own?.eager ?? 0.84 + temper * 0.28, rolled: 0, steer: 0, stuck: 0, waits: 0, yields: new Set(), holds: new Set(), by: null, dare: 0, past: new Set(), y: undefined, more: [], way: 0, path: null, front: null, calm: 0, free: null, dodges: 0, dodge: undefined, warned: 0, flashes: 0, behind: 0, alarm: 0, noside: 0, presses: 0 });
       c.scanAt=c.roundUntil=0; c.waitAt=c.closure=null; c.considered=false;
       this.pose(c, 1);
       return true;

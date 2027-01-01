@@ -127,7 +127,9 @@ All of these numbers are guessed. `node scripts/checks/traffic_check.mjs` checks
 | who was run over or robbed sees the player again | `known`, or `known_timid` and runs | forgotten after 6 days (`FADES` in `state.js`) |
 | two neighbours stop to talk | `chat_ask` | `chat_back` on the same `topic`; heard within 7 m |
 
-Voice, language and temper are those of the card (`public/people/wardrobe.json`). Who has no recording yet is only read, as a subtitle. The same file speaks for counters (`clerk_*`), the telephone and the taxi (`taxi_*`, `police_*`, `ambulance_*`).
+**A voice for life:** voice, language, temper and pitch follow from the number of the neighbour (`src/street/card.js`), on foot, at the wheel, behind a counter and in another game alike. A driver gets his card with his first word, and that neighbour gets out of the car. A counter where nobody is seen has the voice of the place. So every voice needs at least one sentence in every line of its `cast`; `cries_check.mjs` looks. Changing `card.voices` or the ages there gives neighbours other voices.
+
+**How each was made** is in `public/street/recordings.json`: provider, model, voice, language, settings, direction, seed, date, what a machine heard, and whether a person found it good. Who has no recording yet is only read, as a subtitle. The same file speaks for counters (`clerk_*`), the telephone and the taxi (`taxi_*`, `police_*`, `ambulance_*`).
 
 **How cars feel** is `FEEL` in `src/street/driving.js`; `playground/driving.html` changes it while one drives.
 

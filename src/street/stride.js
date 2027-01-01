@@ -77,13 +77,13 @@ export class Stride {
   /** How far the head turns to where he looks. What lies behind him he does not look at, or the head would jump from one shoulder to the other. */
   gaze({ yaw, look = yaw }) { const a = Math.atan2(Math.sin(look - yaw), Math.cos(look - yaw)); return a * (1 - smooth((Math.abs(a) - 1.5) / 1.1)); }
 
-  /** `at`: { x, y, z, yaw, vx, vz, look } of the player, yaw as the game has it: 0 looks to -z. After his group stands there. */
+  /** `at`: { x, y, z, yaw, vx, vz, look, goal: m/s the keys ask for, rest: `Paces.rests` while he brakes } of the player, yaw as the game has it: 0 looks to -z. After his group stands there. */
   update(dt, at) {
     const now = { x: at.x, z: at.z, yaw: at.yaw + Math.PI, vx: at.vx, vz: at.vz, look: at.yaw + Math.PI + this.gaze(at) };
     if (this.motion && Math.hypot(now.x - this.motion.root.x, now.z - this.motion.root.z) > 1.5) this.motion = null;
     if (!this.motion) this.begin(now);
     if (!(dt > 0)) dt = 1e-3;
-    this.at = now; const { motion, human } = this; motion.crouch = this.wants; human.time += dt; human.pace = Math.hypot(at.vx, at.vz);
+    this.at = now; const { motion, human } = this; motion.crouch = this.wants; motion.goal = at.goal ?? Infinity; motion.rest = at.rest ?? null; human.time += dt; human.pace = Math.hypot(at.vx, at.vz);
     this.way(now, dt); const g = this.grade.x * this.even.x * smooth(human.pace / 1.2);   // up or down a slope the steps are shorter; up he leans into it, down a little back
     motion.style.cadence = 1 + (g > 0 ? 1.1 : -0.9) * g; motion.style.lean = (g > 0 ? 38 : 14) * g;
     const pose = motion.update(dt, now); this.ground(dt, pose, at); this.lay(pose, at, dt);
@@ -160,6 +160,12 @@ export class Paces {
       p.yaw += follow(this.spin, clamp(off / TURNS, -fast, fast), h, 0.03) * h;
     }
     return p;
+  }
+
+  /** Where he will stand if nothing is asked any more; null when he stands or `v` m/s are asked. */
+  rests(me, v, grip = 1) {
+    if (v > 1e-3 || !(this.vx || this.vz)) return null; const t = this.test ??= new Paces(), p = { x: me.x, z: me.z, yaw: me.yaw, v: me.v }; Object.assign(t, { vx: this.vx, vz: this.vz, ax: this.ax, az: this.az }); t.was = { ...p };
+    for (let i = 0; i < 90 && (t.vx || t.vz); i++) { const q = t.go(p, 0, p.yaw, 1 / 60, grip); t.went(p, q.x, q.z, q.yaw); } return { x: p.x, z: p.z };
   }
 
   /** A knock gives him another speed at once. */

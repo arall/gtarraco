@@ -51,7 +51,7 @@ export function setupMoving(my) {
   const tumbles = my.tumbles = stride && new Tumbles({ me, look, walker, stride, paces, ground, crowd: my.crowd, driving: () => my.driving, hurt: (harm) => my.play.hurt(harm), heard: (...q) => my.sound?.knock(...q) });
   const mount = my.mount = stride && new Mount({ me, look, walker, bike, stride, ground, blocks, floor });
   const afoot = () => !tumbles.on && !mount.on && me.mode === 'foot' && !fly.on && my.intro >= 1 && !my.waiting && !my.play.paused && !my.play.jack?.on && !my.play.transit?.trip && !my.play.calls?.riding;
-  let ducks = false;
+  let ducks = false, asks = 0;   // m/s the keys ask for
   function leap() { if (!stride || !afoot()) return; ducks = false; stride.jump(); }
   function duck() { if (stride && afoot()) ducks = !ducks; }
   /** In a jump he gets over a low wall, but not down from a height; the walls of houses are too high for it. */
@@ -69,7 +69,7 @@ export function setupMoving(my) {
     const goes = on || side; if (mount?.on) { me.mode = mount.walk(dt, !!goes) ?? me.mode; return; } if (my.play.jack?.on) { my.play.jack.walk(dt, !!goes); return; }
     const runs = my.play.sprint(goes && down('ShiftLeft', 'ShiftRight'), dt); if (runs) { ducks = false; askDriving(); }   // whoever runs may fall
     // towards where one looks; the eye stays, the body turns
-    const was = me.yaw, p = paces.go(me, (runs ? RUNS : !goes ? 0 : ducks ? CREEPS : WALKS) * (tumbles?.holds ?? 1), goes ? me.yaw + look.yaw - Math.atan2(side, on) : me.yaw, dt, stride?.grip); let hit = null;
+    asks = (runs ? RUNS : !goes ? 0 : ducks ? CREEPS : WALKS) * (tumbles?.holds ?? 1); const was = me.yaw, p = paces.go(me, asks, goes ? me.yaw + look.yaw - Math.atan2(side, on) : me.yaw, dt, stride?.grip); let hit = null;
     if (ground.inside(p.x, p.z, 12) && ground.at(p.x, p.z) > -0.25) { if (me.low) me.low = under.hold(p, 0.28); else { hit = push(p, 0.28, ground.top(p.x, p.z) + over(p)); run(hit); me.low = under.well(p.x, p.z); } } else { p.x = me.x; p.z = me.z; paces.halt(); }
     const { vx, vz } = paces; paces.went(me, p.x, p.z, p.yaw, hit); look.yaw -= me.yaw - was; if (!me.low && tumbles && !tumbles.bump(hit, vx, vz)) tumbles.meets(vx, vz);
     me.y += ((me.low ? under.space(me.x, me.z).floor : ground.top(me.x, me.z)) - me.y) * Math.min(1, dt * 18);
@@ -103,7 +103,7 @@ export function setupMoving(my) {
       if (tumbles?.on) ducks = false; else if (mount?.close) { ducks = false; mount.pose(dt); } else if (walker && !my.play.transit?.trip) { walker.group.position.set(me.x, me.y, me.z); walker.group.rotation.set(0, me.yaw, 0, 'YXZ'); 
         // Taking a car has poses of its own, laid over the plain walk; who flies or rides along is not seen walking.
         if (my.play?.jack?.on || fly.on || my.play?.calls?.riding) walker.move(me.v, dt);
-        else { const gone = Math.hypot(me.x - last.x, me.z - last.z), k = dt > 0 && gone < 1 ? 1 / dt : 0; stride.crouch(ducks); stride.update(dt, { x: me.x, y: me.y, z: me.z, yaw: me.yaw, look: me.yaw + look.yaw, vx: (me.x - last.x) * k, vz: (me.z - last.z) * k }); tumbles.pose(); }
+        else { const gone = Math.hypot(me.x - last.x, me.z - last.z), k = dt > 0 && gone < 1 ? 1 / dt : 0; stride.crouch(ducks); stride.update(dt, { x: me.x, y: me.y, z: me.z, yaw: me.yaw, look: me.yaw + look.yaw, ...(me.v || asks ? { goal: asks, rest: paces.rests(me, asks, stride.grip) } : {}), vx: (me.x - last.x) * k, vz: (me.z - last.z) * k }); tumbles.pose(); }
         my.play?.jack?.pose(dt);
       }
     } else {

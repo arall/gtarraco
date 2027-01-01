@@ -7,7 +7,7 @@ import { LIMITS, RAD, limit } from './limits.js';
 import { BONES } from './pose.js';
 
 // From https://github.com/marginsystems/threejs-game-rendering at 2060127, MIT,
-// see LICENSE. Ours are crouching (SQUAT), a landed foot that turns on its heel, calmer arms in a jump, `rise`, `lift`
+// see LICENSE. Ours are `goal`, the speed asked for, `rest`, where he will stand, crouching (SQUAT), a landed foot that turns on its heel, calmer arms in a jump, `rise`, `lift`
 // and a jump that comes sooner (LEAP.depth, early, patience; windup in leap.js).
 //
 // Code-driven walking, running and jumping for a biped. There are no clips and
@@ -33,6 +33,8 @@ const FEEL = {
   tempo: 0.07, // smoothing of the travel velocity used for the gait
   engage: 0.13, // blending the cycle in from standing still and out again
   facing: 0.07, // the body follows the facing of the game
+  sinks: 0.2, // seconds in which the hips take up the height of the walk
+  ends: [0.45, 0.8], // metres before the place where it will stand at which a foot makes for that place alone, and begins to
   surge: 0.24, // seconds of speeding up the choice of the gait looks ahead
   lead: 0.1, // seconds of turning a foot is placed ahead of the body
   openIn: 42 * RAD, // the pelvis turns this far past a standing foot, over its inside
@@ -228,6 +230,8 @@ export class Locomotion {
       px: 0,
       pz: 0,
       held: 0,
+      ending: false, // a last step, to where he stands
+      closing: { x: 0, v: 0 },
       p: 0,
       hung: false,
       since: 0,
@@ -269,6 +273,9 @@ export class Locomotion {
     this.asked = this.leap = this.bound = this.path = null;
     this.clock = this.low = this.base = 0;
     this.crouch = 0; // what is asked for, 0 to 1
+    this.goal = Infinity; // m/s asked for, where the game knows it
+    this.rest = null; // {x, z} where the body will stand, while it brakes for that
+    this.sunk = { x: 0, v: 0 }; // share of the walk the height of the hips has taken up
     this.squat = { x: 0, v: 0 }; // how far it has got
     this.heights = [0, 0, 0];
     this.over = { x: 0, v: 0 };
@@ -375,7 +382,7 @@ export class Locomotion {
       down = SQUAT.depth * this.scale * this.squat.x,
       deep = Math.max(0, this.base - y) + down,
       low = (deep * deep) / (deep + 0.02),
-      height = this.leg * lerp(0.996, g.hipHeight, set ? 0 : on) + (set ? 0 : this.style.bounce * on * wave) - (this.leap ? 0 : drop) + y - down;
+      height = this.leg * lerp(0.996, g.hipHeight, set ? 0 : this.sunk.x) + (set ? 0 : this.style.bounce * this.sunk.x * wave) - (this.leap ? 0 : drop) + y - down;
     if (later === 0) this.low = low;
     out.yaw = yaw - on * this.style.hips * g.pelvisYaw * RAD * cos(phase - lerp(0, -0.05, g.run));
     out.list = on * this.style.hips * g.pelvisList * RAD * cos(phase - lerp(0.13, half, g.run));
@@ -562,6 +569,21 @@ export class Locomotion {
     out.x = then.x + c * leg.sign * half + s * back + then.vx * stance * g.reach + bx;
     out.z = then.z - s * leg.sign * half + c * back + then.vz * stance * g.reach + bz;
     out.yaw = lerp(idle.yaw, yaw + leg.sign * 5 * RAD + 0.3 * this.sideways.x, moving * on);
+    // Ours: the last steps end beside the place where the body comes to rest, not ahead of it. Not when it
+    // crouches: bent that far the ankle has no room for a foot beside the body, and the heel would jump up.
+    if (this.rest && !this.leap && !this.bound && this.squat.x < 0.3) {
+      const far = Math.hypot(this.rest.x - root.x, this.rest.z - root.z) / this.scale,
+        k = 1 - smooth((far - FEEL.ends[0]) / (FEEL.ends[1] - FEEL.ends[0])),
+        last = this.#neutral(leg, this.rest.x, this.rest.z, yaw, ending);
+      leg.ending = k > 0.5;
+      out.x = lerp(out.x, last.x, k);
+      out.z = lerp(out.z, last.z, k);
+      out.yaw += k * wrapAngle(last.yaw - out.yaw);
+      then.x = lerp(then.x, this.rest.x, k);
+      then.z = lerp(then.z, this.rest.z, k);
+      then.vx *= 1 - k;
+      then.vz *= 1 - k;
+    }
     const other = this.legs[leg === this.legs[0] ? 1 : 0],
       hip = leg.sign * this.body.hip[0];
     under.x = then.x + c * hip + then.vx * stance * g.reach;
@@ -627,7 +649,8 @@ export class Locomotion {
     // Nobody walks into a run. The first step already belongs to the pace the
     // body is speeding up to.
     const surge = Math.hypot(this.vx.x + FEEL.surge * this.vx.v, this.vz.x + FEEL.surge * this.vz.v) - speed;
-    follow(this.surge, Math.max(0, surge, this.bound ? LEAP.pace * Math.sqrt(this.scale) - speed : 0), dt, 0.05);
+    // Ours: and no faster one than is asked for, or the first steps of a walk are those of a run.
+    follow(this.surge, Math.max(0, Math.min(surge, Math.max(0, this.goal - speed)), this.bound ? LEAP.pace * Math.sqrt(this.scale) - speed : 0), dt, 0.05);
     gaitAt(speed + this.surge.x, this.leg, forward, g);
     g.cadence *= 1 + SQUAT.cadence * this.squat.x;
     g.duty += SQUAT.duty * this.squat.x * (1 - g.run);
@@ -664,6 +687,8 @@ export class Locomotion {
     if (this.asked && !this.leap && !this.bound) this.#ready(speed, root, heading);
     if (!this.leap) this.#schedule(dt, root, heading, speed);
     const on = follow(this.engaged, this.active ? 1 : 0, dt, FEEL.engage);
+    // Ours: feet that are still close together need no low hips, so these follow later. At a run at once.
+    follow(this.sunk, on, dt, this.active ? lerp(FEEL.sinks, 0.01, g.run) : 0.06);
     const rest = 1 - on;
     this.idleSway = rest * 0.009 * this.scale * (Math.sin(this.time * 0.61) + 0.5 * Math.sin(this.time * 0.97 + 1));
 
@@ -1361,6 +1386,9 @@ export class Locomotion {
     const [a, b, c] = leg.history;
     leg.swinging = true;
     leg.contact = 'air';
+    leg.ending = this.goal === 0 && !this.rest && !this.leap && !this.bound;
+    leg.closing.x = leg.ending ? 1 : 0;
+    leg.closing.v = 0;
     const [p, q, r] = leg.pitches;
     leg.pitch0 = p;
     leg.push = smooth((-p / RAD - 12) / 24);
@@ -1470,7 +1498,9 @@ export class Locomotion {
       ahead = leg.push * g.forward * moving,
       behind = (1 - leg.late) * g.back * moving,
       wide = smooth(Math.abs(leg.bow.x) / (0.1 * this.scale)),
-      drive = (ahead + behind) * (1 - wide) * (1 - smooth(this.squat.x));
+      // Ours: nor does the hip swing a leg through that only draws up to the other at the end of a walk.
+      toRest = leg.ending ? 1 : 0,
+      drive = (ahead + behind) * (1 - wide) * (1 - smooth(this.squat.x)) * (1 - follow(leg.closing, toRest, dt, 0.05));
     this.#arrive(leg, root, heading);
     if (drive > 0) this.#recover(leg, time, ahead, behind);
     if (drive < 1) {
@@ -1665,7 +1695,7 @@ export class Locomotion {
     // Up fast, down slowly. A short step stays low.
     const far = Math.min(1, Math.hypot(target.x - leg.x, target.z - leg.z) / (0.6 * this.scale)),
       w = Math.pow(s, 0.85),
-      rise = lerp(0.03 + 0.045 * far, 0.1, early) * this.scale;
+      rise = lerp(0.03 + 0.045 * far, 0.1, early) * this.scale * (1 - 0.45 * leg.closing.x * (1 - smooth(this.squat.x * 2)));
     o.ankle.y += rise * (4 * w * (1 - w)) ** (3 - early) + leg.high * (1 - smooth(s / 0.8));
     // The toes straighten in the air. They may not dip below the ball for it.
     const bent = o.toe;
@@ -1890,6 +1920,7 @@ const pelvisNow = { p: new Vector3(), q: new Quaternion(), yaw: 0, drop: 0, tilt
   scratch = { ankle: new Vector3(), foot: new Quaternion(), thigh: new Quaternion(), knee: 0, toe: 0, contact: '' },
   hinge = [[0.3, 0, 2e4, 0]],
   spare = { x: 0, z: 0, yaw: 0 },
+  ending = { x: 0, z: 0, yaw: 0 },
   soon = { x: 0, z: 0, yaw: 0, vx: 0, vz: 0 },
   under = { x: 0, z: 0 },
   wish = { x: 0, z: 0, yaw: 0 },

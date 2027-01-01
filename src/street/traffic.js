@@ -5,6 +5,7 @@ import { Rows } from './cars.js';
 
 import { roam } from './roam.js';
 import { passing } from './passing.js';
+import { Lamps, indicate, lit } from './indicators.js';
 import { zebras } from './zebras.js';
 import { phase, walkPhase } from './signals.js';
 
@@ -83,7 +84,7 @@ export class Traffic {
     }
     this.rows = new Rows(cars, 10, MOST + 6, (m) => this.show(m));
     for (const [name, k] of Object.entries(cars.kinds)) this.register(name, k);
-    this.beams = this.glare();
+    this.beams = this.glare(); this.lamps = new Lamps(this.group);
   }
 
   register(name, k) { const [mesh] = this.rows.register(name, k); this.kinds[name] = { mesh, k }; }
@@ -249,7 +250,7 @@ export class Traffic {
       if (q.cross.some((k) => Math.abs(k.s - s) < 5) || (q.stop && s < q.stop[0] + 4 && s > q.stop[0] - 5 - (q.v * 0.7) ** 2 / (2 * BRAKE))) continue;   // with room to stop at a red light
       // temper: 0 for who drives with care, 1 for who is always in a hurry
       const some = this.cars.some(this.dice), temper = own?.temper ?? (own?.chase ? 1 : Math.max(0, Math.min(1, this.dice() + this.mood)));
-      Object.assign(c, some, { chase: null, rush: 0, fear: 0, from: null, gives: null, temper, throat: undefined, card: null, irked: 0 }, own, { lane: q, turn: null, before: null, s, next: this.choose(q, own), v: near ? Math.max(q.v, 11) : q.v * 0.7, eager: own?.eager ?? 0.84 + temper * 0.28, rolled: 0, steer: 0, stuck: 0, waits: 0, yields: new Set(), holds: new Set(), by: null, dare: 0, past: new Set(), y: undefined, more: [], way: 0, path: null, front: null, calm: 0, free: null, dodges: 0, dodge: undefined, warned: 0, flashes: 0, behind: 0, alarm: 0, noside: 0, presses: 0 });
+      Object.assign(c, some, { chase: null, rush: 0, fear: 0, from: null, gives: null, temper, tells: 0, throat: undefined, card: null, irked: 0 }, own, { lane: q, turn: null, before: null, s, next: this.choose(q, own), v: near ? Math.max(q.v, 11) : q.v * 0.7, eager: own?.eager ?? 0.84 + temper * 0.28, rolled: 0, steer: 0, stuck: 0, waits: 0, yields: new Set(), holds: new Set(), by: null, dare: 0, past: new Set(), y: undefined, more: [], way: 0, path: null, front: null, calm: 0, free: null, dodges: 0, dodge: undefined, warned: 0, flashes: 0, behind: 0, alarm: 0, noside: 0, presses: 0 });
       c.scanAt=c.roundUntil=0; c.waitAt=c.closure=null; c.considered=false;
       this.pose(c, 1);
       return true;
@@ -686,23 +687,24 @@ export class Traffic {
       this.come(c, camera, this.fresh);
     }
     this.fresh = false;
-    this.foresee(player, dt); this.hear(); for (const c of this.all) if (c.lane) this.drive(c, dt, [player, ...still], people);
+    this.foresee(player, dt); this.hear(); for (const c of this.all) if (c.lane) { this.drive(c, dt, [player, ...still], people); if (c.lane) indicate(this, c); }
     this.draw(camera);
     this.riders?.update(dt,camera);
   }
 
   draw({ position: eye } = { position: { x: 0, y: 0, z: 0 } }) {
     const m = new THREE.Matrix4(), one = new THREE.Matrix4();
-    this.rows.begin(); this.beams.count = 0;
+    this.rows.begin(); this.beams.count = 0; this.lamps.begin();
     for (const c of this.all) {
       if (!c.lane || c.robbed) continue;
+      if (lit(c, this.time)) { const { k } = this.kinds[c.name]; if (k.corners) this.lamps.add(c.tells, this.cars.place(c, m), k.corners, Math.hypot(c.x - eye.x, c.y - eye.y, c.z - eye.z)); }
       if (c.bus) { c.bus.model?.draw(c); continue; }
       const { k } = this.kinds[c.name]; Rows.level(c, Math.hypot(c.x - eye.x, c.y - eye.y, c.z - eye.z));
       if (!this.rows.add(c, this.cars.place(c, m), c.rolled, c.steer)) continue;
       if (c.flashes > this.time && Math.floor((c.flashes - this.time) / FLASH) % 2) for (const q of [-1, 1]) if (this.beams.count < 16) this.beams.setMatrixAt(this.beams.count++, one.makeTranslation(q * k.W * 0.37, k.H * 0.46, -k.L / 2 - 0.02).premultiply(m));
     }
     this.beams.visible = this.beams.count > 0; this.beams.instanceMatrix.needsUpdate = true;
-    this.rows.sent();
+    this.lamps.sent(); this.rows.sent();
   }
 }
 

@@ -40,7 +40,7 @@ export function approach(c,dt) {
 }
 
 // Approximate 12 m low-floor body, dimensions and paint estimated.
-export const dimensions = { L:12, W:2.5, H:3.2, axles:[3,9] };
+export const dimensions = { L:12, W:2.5, H:3.2, axles:[3,9], corners:{ front:[1.08,.87,-6.02], rear:[1.08,1.07,6.03] } };
 export function coach(number=349) {
   const root = new THREE.Group(), body = new THREE.Group(), parts = [], red=0xcb192d, black=0x171c23, glass=0x304452, white=0xf2f2ee;
   root.add(body);

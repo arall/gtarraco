@@ -1,5 +1,6 @@
 // Small, repeatable road layouts shared by the view and the headless checks.
 import { Traffic } from '../src/street/traffic.js';
+import { indicate } from '../src/street/indicators.js';
 
 export function scene(name, eager = 1) {
   const lane = (a,b,p,next = []) => ({ a,b,p,next, v:36, k:'residential', i:0,n:1 });
@@ -35,7 +36,7 @@ export function scene(name, eager = 1) {
     traffic.time += dt;
     for (const o of others) o.x += o.v*dt;
     traffic.hear();
-    for (const c of traffic.all) if (c.lane) traffic.drive(c,dt,others,[]);
+    for (const c of traffic.all) if (c.lane) { traffic.drive(c,dt,others,[]); if (c.lane) indicate(traffic,c); }
   }
   return { traffic, lead, others, step };
 }

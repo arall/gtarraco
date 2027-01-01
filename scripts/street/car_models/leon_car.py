@@ -428,7 +428,7 @@ if __name__ == '__main__':
         assert np.isfinite(p).all(), (m, n)
         out[f'{i}|{m}|{n}|p'], out[f'{i}|{m}|{n}|t'] = p.astype(np.float32), t.astype(np.int32)
         by[n] = by.get(n, 0) + len(t)
-        if n in INSIDE:
+        if n in INSIDE or (n == 'floor' and m != 'under'):      # the sheet beneath the car is called `floor` too
             q = c.plain(np.abs(p[:, 0]), p[:, 1], p[:, 2]).max()
             if q > -.006:
                 w_ = p[c.plain(np.abs(p[:, 0]), p[:, 1], p[:, 2]).argmax()]

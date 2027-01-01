@@ -79,7 +79,8 @@ Where the search ended without a set, leave `CAR_sources.json` with what was fou
 
 ## 5. Cabin
 `cabin_kit.py`: dashboard and console are sheets s = S(x, y); panels, rails, knobs and vents are traced onto them through the camera of the cabin. Seats, door linings and all that the photograph does not show are guessed from others of the same model and said to be so.
-The steering wheel turns about its own axis: `STEERING` must be its true middle and lean. Look from the driver's eyes and over the shoulder, not only through the photograph.
+If there is a second photograph of the same cabin, solve both as a pair, with `cameras.py` and its own points: depths are then measured instead of guessed (the Ibiza has one).
+The lining is made of `body`, `trim` and `gap` laid back onto the solid: without the gaps light comes in at the joints of the doors. The steering wheel turns about its own axis: `STEERING` must be its true middle and lean. Look from the driver's eyes and over the shoulder, not only through the photograph.
 
 ## 6. Levels and game
 `python3 scripts/street/car_models/make.py CAR fast` while modelling, without `fast` for what counts, with `game` to write `public/cars/fine/`. `fast` makes false spikes at sharp corners of the skin: judge those without it. It makes all levels and the pictures to look at, and ends with what is over its budget or pokes out.

@@ -108,7 +108,7 @@ class Picture:
         w, h = (size + 7) // 4
         n = np.pad(self.used.cumsum(0).cumsum(1), ((1, 0), (1, 0)))
         free = np.argwhere(n[h:, w:] - n[:-h, w:] - n[h:, :-w] + n[:-h, :-w] == 0)
-        assert len(free), f'no room for {name}, {size}'
+        assert len(free), f'no room for {name}, {size}: give it or a larger card fewer `dots` in CARDS of the car'
         y, x = free[0]
         self.used[y:y + h, x:x + w] = True
         return x * 4, y * 4

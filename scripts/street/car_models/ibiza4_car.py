@@ -1,6 +1,6 @@
 """All of the SEAT Ibiza 6J of 2009: python3 ibiza4_car.py CAR.npz [cell]
 
-The skin comes from ibiza4.py, lamp, grille and nets from ibiza4_front.py, a stand-in for the cabin from ibiza4_cabin.py; the rest is traced through the cameras f09 and r09.
+The skin comes from ibiza4.py, lamp, grille and nets from ibiza4_front.py, the cabin from ibiza4_cabin.py; the rest is traced through the cameras f09 and r09.
 Frame: x, the car's left is x < 0; y up; s to the rear. Lines are pixels of a photograph at 1920 wide. Both photographs show the car's right side, x > 0.
 Guessed: under the car, how deep mirrors, lamps and wheel covers are, length of the aerial, the left side, which no photograph of the pair shows.
 """
@@ -523,7 +523,7 @@ if __name__ == '__main__':
         assert np.isfinite(p).all(), (m, n)
         out[f'{i}|{m}|{n}|p'], out[f'{i}|{m}|{n}|t'] = p.astype(np.float32), t.astype(np.int32)
         by[n] = by.get(n, 0) + len(t)
-        if n in INSIDE:
+        if n in INSIDE or (n == 'floor' and m != 'under'):      # the sheet beneath the car is called `floor` too
             q = c.plain(np.abs(p[:, 0]), p[:, 1], p[:, 2]).max()
             if q > -.006:
                 w_ = p[c.plain(np.abs(p[:, 0]), p[:, 1], p[:, 2]).argmax()]

@@ -184,7 +184,7 @@ SHEET = np.array([*_foot, (.435, .95), (.44, 1.02), (1.475, 1.02), *_rear])
 WHOLE = np.array([*_foot, (.435, .95), (.44, 1.46), (1.505, 1.46), (1.497, 1.38), *_rear])
 DOOR_2 = np.concatenate([[(B_[0, 0], DOOR_FOOT[1])], B_, [(1.48, 1.10), (1.52, 1.42), (2.20, 1.42), (2.30, 1.15)], C_[::-1], TAIL_FOOT[TAIL_FOOT[:, 1] < C_[0, 1] - .006]])
 DOORS = np.concatenate([SHEET[:np.flatnonzero(SHEET[:, 1] == SHEET[:, 1].max())[0] + 1], DOOR_2[len(B_) + 1:], [(B_[0, 0], DOOR_FOOT[1])]])      # both together: their common edge is cut once
-GAME, STEERING, PLATES = 'seat_ibiza_4', ([-.36, .90, .86], .42), (.459, .496)      # the wheel is a first guess: it comes with the cabin
+GAME, STEERING, PLATES = 'seat_ibiza_4', ([-.344, .949, .880], .40), (.459, .496)      # the wheel: where its rim and its seams lie in both photographs of the cabin
 CARDS = {'lamp': dict(tint={'indicator': (.8, 2.9, .7)}, draw=['bezel', 'lamp line', 'lamp wing', 'dipped beam', 'main beam', 'dipped beam bulb', 'main beam bulb', 'indicator', 'day light', 'repeater'], wear=['bezel', 'dipped beam', 'main beam', 'flat lamp', 'repeater']),      # orange, which looks.py lacks, for the indicators
          'grille': dict(draw=['grille net', 'grille floor', 'grille bars']),      # its bars stand upright; seen from afar they are in the picture alone
          'intake': dict(draw=['intake net', ('intake', 'hole'), 'fog lamp']),      # parked cars have the fog lamp in the picture of the net alone

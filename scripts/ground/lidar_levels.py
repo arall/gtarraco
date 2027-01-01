@@ -18,10 +18,17 @@ import sys
 
 import numpy as np
 
+sys.path.insert(0, 'scripts/panos')
+
 GROUND, OUT = 'public/city/ground.bin', 'scripts/ground/levels'
 HOUSES, FADE = 'public/city/ground_houses.bin', 20     # metres beside the paving in which the terrain goes back to what it was
 WEAK, STRAIGHT, FAR = 0.02, 0.6, 0.12      # pull to the old height; pull to lie in line with the nodes on both sides; metres off the fit that count as no ground
+TOLD = 20                                # points that settle a node: with fewer, a later group that touches it takes it over
 LANDMARKS = ('balco', 'palmeres', 'ferrers', 'prim')
+# Where the laser saw something under the street: the ground is bridged there. Seen on the orthophoto.
+HOLES = [
+    [(-540, 57), (-534, 60), (-547.5, 80), (-553, 76.5)],      # ramp of the car park of the market, in Cristòfor Colom
+]
 
 
 def grid():
@@ -34,13 +41,17 @@ def rings(paving, keys):
     return unary_union([Polygon(r[0], r[1:]).buffer(0) for r in keys(paving)])
 
 
-def kept(g):
-    """Nodes under landmarks with heights of their own: whoever made those fitted them by hand."""
-    import shapely
+def kept(g, name):
+    """Nodes that stay: under landmarks with heights of their own, set to true levels by street_levels.py, or well measured with another group."""
     from shapely.geometry import box
-    out = set()
-    for name in LANDMARKS:
-        path = f'public/city/{name}.json'
+    import street_levels
+    import views
+    out = set(street_levels.levels(views.World(real=True)))
+    for path in glob.glob(f'{OUT}/*.json'):
+        if os.path.basename(path) != f'{name}.json':
+            out |= {(r[1], r[0]) for r in json.load(open(path))['levels'] if r[3] >= TOLD}
+    for mark in LANDMARKS:
+        path = f'public/city/{mark}.json'
         shape = rings(json.load(open(path)), lambda d: d.get('outline') or []) if os.path.exists(path) else None
         if shape is None or shape.is_empty:
             continue
@@ -76,7 +87,7 @@ def targets(points, names):
         shapes.append(shape)
         x0, z0, x1, z1 = shape.bounds
         p = points[(points[:, 0] > x0) & (points[:, 0] < x1) & (points[:, 1] > z0) & (points[:, 1] < z1)]
-        p = p[shapely.contains_xy(shape.buffer(-0.35), p[:, 0], p[:, 1])]
+        p = p[shapely.contains_xy(shape.buffer(-0.35).difference(unary_union([Polygon(h) for h in HOLES])), p[:, 0], p[:, 1])]
         by = {}
         for a in d['areas']:
             by.setdefault(a.get('h', 0), []).append(Polygon(a['p'][0], a['p'][1:]).buffer(0))
@@ -125,18 +136,29 @@ def fit(g, old, t, still):
     return used, move, off, keep
 
 
+def write(name, pavings, rows):
+    with open(f'{OUT}/{name}.json', 'w') as f:
+        f.write(json.dumps({'pavings': pavings, 'source': 'ICGC LiDAR Territorial v3, CC BY 4.0', 'nodes': '[column, row, metres, points that tell]'})[:-1] + ',\n "levels": [\n' + ',\n'.join(json.dumps(r) for r in rows) + '\n]}\n')
+
+
 def measure(path, name, pavings):
     g = grid()
     old = np.fromfile(GROUND, '<i2').reshape(g['nz'], g['nx']) / 100
     points = np.load(path).astype(float)
     t, _ = targets(points, pavings)
-    used, move, off, keep = fit(g, old, t, kept(g))
+    used, move, off, keep = fit(g, old, t, kept(g, name))
     nodes, _ = weights(g, t[keep][:, 0], t[keep][:, 1])
     count = dict(zip(*np.unique(nodes, return_counts=True)))
     rows = [[int(k % g['nx']), int(k // g['nx']), round(float(old.ravel()[k] + d), 2), int(count.get(k, 0))] for k, d in zip(used, move)]
     os.makedirs(OUT, exist_ok=True)
-    with open(f'{OUT}/{name}.json', 'w') as f:
-        f.write(json.dumps({'pavings': pavings, 'source': 'ICGC LiDAR Territorial v3, CC BY 4.0', 'nodes': '[column, row, metres, points that tell]'})[:-1] + ',\n "levels": [\n' + ',\n'.join(json.dumps(r) for r in rows) + '\n]}\n')
+    write(name, pavings, rows)
+    mine = {(r[0], r[1]) for r in rows}
+    for other in sorted(glob.glob(f'{OUT}/*.json')):
+        d = json.load(open(other))
+        rest = [r for r in d['levels'] if (r[0], r[1]) not in mine]
+        if d['pavings'] != pavings and len(rest) < len(d['levels']):
+            print(f"  takes {len(d['levels']) - len(rest)} nodes with few points over from {os.path.basename(other)}")
+            write(os.path.basename(other)[:-5], d['pavings'], rest)
     q = np.abs(off[keep]) * 100
     print(f"{name}: {len(t)} points, {1 - keep.mean():.1%} left out; off the fit: middle {np.median(q):.1f} cm, 9 of 10 under {np.percentile(q, 90):.1f} cm")
     print(f"  {len(rows)} nodes, moved by {move.min():+.2f} to {move.max():+.2f} m, middle {np.median(np.abs(move)) * 100:.0f} cm; {sum(r[3] < 5 for r in rows)} with fewer than 5 points")
@@ -148,7 +170,7 @@ def apply(name):
     shape = (g['nz'], g['nx'])
     levels = json.load(open(f'{OUT}/{name}.json'))['levels']
     first, houses = (np.fromfile(p, '<i2').reshape(shape) for p in (GROUND, HOUSES))
-    step, still = np.zeros(shape), kept(g)
+    step, still = np.zeros(shape), kept(g, name)
     at = np.array([r[:2] for r in levels])
     step[at[:, 1], at[:, 0]] = [round(r[2] * 100) - first[r[1], r[0]] for r in levels]
     if not step.any():

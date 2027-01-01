@@ -298,4 +298,7 @@ The terrain came from a model stepped in whole metres, so streets climb in terra
 3. Look at the street, its doors and the roofs of houses between two streets, whose walls may move by different heights. An eave may then stand a little off its roof.
 
 The height of the camera of the panoramas (less 1.90 m) knows nothing of the laser: on Reding the two differ by 2 cm (standard deviation), before by 28.
-Done so far: `reding` (January 2027).
+A node with fewer than 20 points is taken over by a later group that touches it, so that streets meet. Where the laser saw something under the street (the ramp of a car park), its outline goes into `HOLES`
+and the ground is bridged there: look at every place where the fit moves a node by more than a metre on the orthophoto before believing it.
+
+Done so far (`scripts/ground/levels/`, January 2027): `reding`; `centre_west` (Governador González, Corsini, Colom, Soler, Cervantes, Fortuny, Gasòmetre).

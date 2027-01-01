@@ -39,8 +39,8 @@ By the person who asked for this plan, on 30 December 2026. The last two rows we
 | Subject | Decision |
 |---|---|
 | Target | A laptop with integrated graphics at 60 frames a second is the reference. Telephones stay playable at 30, with the smaller pictures `src/engine/lean.js` already gives them |
-| Levels | Streets only, from the LiDAR of the ICGC. Described houses do not move; a door left sunk or hanging gets a step or plinth. Looked at again at the gate, with figures |
-| `public/city/ground_houses.bin` | May follow the levelled ground only at nodes that no described house and no zone touches, and only through one tool. New zones and houses by rule then stand on true ground. The rule of `AGENTS.md` changes from "never change that file" to "only with that tool" |
+| Levels | From the LiDAR of the ICGC. Decided in January 2027 (#210): described houses go up or down with the street before them, for their heights are counted from the foot of the wall. Left where they were, doors sunk by more than 5 cm went from 19 to 42 % in a trial of 21 pavings |
+| `public/city/ground_houses.bin` | Changes only through `scripts/ground/lidar_levels.py`, at every node by as much as `ground.bin` |
 | Flat detail | Whatever does not change the outline and has no real depth is drawn (shader or atlas), also close up. Balcony rails, grilles within reach and cornices stay geometry, with a budget |
 | Sculptures | A lighter mesh and a normal map baked from the present one, as Els Despullats already has. The outline stays |
 | Pictures | Always generated: a shader, or drawn on a canvas in the game. Never a photograph (rules 1 and 2) |

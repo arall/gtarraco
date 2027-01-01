@@ -6,13 +6,11 @@ The picture holds colour (sRGB) and, beside it, roughness and metal. Its lowest 
 import numpy as np
 from scipy.ndimage import distance_transform_edt
 
-from looks import LOOK, PANES
+from looks import LOOK
 
-BASE, TYRE = 2.636, .316
 WIDE, HIGH, SWATCH = 2048, 1024, 8
 unit = lambda v: np.array(v, float) / np.linalg.norm(v)
 sides = lambda p: np.column_stack([np.abs(p[:, 0]), p[:, 1:]])
-hub = lambda p: np.column_stack([np.abs(p[:, 0]), p[:, 1] - TYRE, p[:, 2] - np.where(p[:, 2] > BASE / 2, BASE, 0)])
 same = lambda p: p
 # look: towards the viewer; dots: a metre; fold: brings both sides, or all wheels, to one place; a part is a name or (name, tone)
 CARDS = {
@@ -25,7 +23,7 @@ CARDS = {
     'intake': dict(look=(0, 0, -1), dots=1100, fold=sides, draw=['intake net', ('intake', 'hole')], wear=[('intake', 'hole')]),
     'lamp': dict(look=(.35, 0, -.94), dots=1200, fold=sides, draw=['bezel', 'lamp line', 'lamp wing', 'dipped beam', 'main beam', 'dipped beam bulb', 'main beam bulb', 'indicator', 'day light'], wear=['bezel', 'dipped beam', 'main beam', 'flat lamp']),
     'tail': dict(look=(.55, 0, .84), dots=1000, fold=sides, draw=['tail lamp', 'tail indicator', 'reversing lamp', 'tail light', 'tail line', 'tail gap'], wear=[('tail pane', 'red clear')], tint={'tail lamp': (.95, .40, .40), 'tail light': (.95, .5, .5)}),
-    'wheel': dict(look=(1, 0, 0), dots=800, fold=hub, draw=[('wheel', 'alloy'), ('wheel', 'alloy dark'), ('wheel', 'steel dark'), ('wheel', 'gloss'), ('badge', 'chrome')], wear=[('plain wheel', 'alloy'), ('flat wheel', 'alloy')], only=lambda q: np.hypot(q[:, 1], q[:, 2]).max() < .216),
+    'wheel': dict(look=(1, 0, 0), dots=800, fold='hub', draw=[('wheel', 'alloy'), ('wheel', 'alloy dark'), ('wheel', 'steel dark'), ('wheel', 'gloss'), ('badge', 'chrome')], wear=[('plain wheel', 'alloy'), ('flat wheel', 'alloy')]),
 }
 listed = lambda some, name, tone: name in some or (name, tone) in some
 
@@ -65,11 +63,16 @@ def paint(some, dots, low, size, look, U, V, fine=3):
 
 
 class Picture:
-    def __init__(self, parts):
-        """`parts`: [(tone, name, points, triangles)] of the full car, one side of what is there twice."""
+    def __init__(self, parts, car):
+        """`parts`: [(tone, name, points, triangles)] of the full car, one side of what is there twice; `car` may change cards, which.py."""
+        hub = lambda p: np.column_stack([np.abs(p[:, 0]), p[:, 1] - car.TYRE, p[:, 2] - np.where(p[:, 2] > car.BASE / 2, car.BASE, 0)])
+        rim = lambda q: np.hypot(q[:, 1], q[:, 2]).max() < car.RIM + .0065
         self.colour, self.rm, self.cards = np.zeros((HIGH, WIDE, 3), np.float32), np.zeros((HIGH, WIDE, 2), np.float32), {}
         ready = []
         for name, c in CARDS.items():
+            c = {**c, **car.CARDS.get(name, {})}
+            if c['fold'] == 'hub':
+                c.update(fold=hub, only=rim)
             look = unit(c['look'])
             U = unit(np.cross((0, 1, 0) if abs(look[1]) < .99 else (0, 0, -1), look))
             V = np.cross(look, U)

@@ -62,4 +62,11 @@ for (const q of say('chat_ask')) for (const by of data.cast.walker) assert(say('
 { const o = { x: 1, z: 0, card: { id: 5, sex: 'man', temper: 'normal', voice: 'marc' }, walker: { look: { sex: 'man' }, group: { visible: true } } }, d = new Cries({ crowd: { all: [o], flees() {}, faces() {} }, knows: () => true, speaker: () => ({ say({ begun }) { begun(1); return true; } }) }); await (d.load(), d.loading);
 for (let i = 0; i < 20; i++) d.update(1, { ...p, strikes: false, v: 0 }); assert.deepEqual(d.said.map(q => q.line), ['known']);
   d.known = new WeakMap(); d.said.length = 0; d.quietUntil = d.time + 3; for (let i = 0; i < 40; i++) d.update(1, { ...p, strikes: false, v: 0 }); assert.equal(d.said.length, 1, 'known once, though others spoke first'); }
+// Who is run into at a run reels (src/street/tumble.js): one hard bump, and who was thrown down says nothing of a car
+{
+  const o = { ...walker(), x: 1, alarm: 0, card: { id: 9, sex: 'woman', temper: 'normal', voice: 'nuria' } }, crowd = { all: [o], flees() {}, faces() {} }, d = new Cries({ crowd, speaker: () => ({ say({ begun }) { begun(1); return true; } }) }), on = { ...p, strikes: false, v: 5 }; d.dice = () => 0.1; await (d.load(), d.loading);
+  d.update(3, on); o.shoved = true; d.update(0.1, on); crowd.says('bump', o, 5); d.update(3, on); assert.deepEqual(d.said.map((q) => q.line), ['bump_hard']);
+  o.shoved = true; o.fallen = 3; d.update(5, on); o.fallen = 0; d.update(3, on); assert.equal(d.said.at(-1).line, 'upShoved');
+  assert(d.by.upShoved.length > 10 && ![...d.by.bump, ...d.by.bump_hard, ...d.by.upShoved].some((q) => /cotxe|matr|carnet|frena/i.test(q.text)), 'speaks of a car');
+}
 console.log('Street reactions OK:', lines());

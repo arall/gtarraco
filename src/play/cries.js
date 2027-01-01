@@ -6,17 +6,18 @@ import { random } from '../city/buildings.js';
  */
 const base = import.meta.env?.BASE_URL ?? '/', get = async (n) => (await fetch(`${base}street/${n}.json`)).json();
 const CLOSE = 1.4, FAST = 6, AFTER = 0.35;          // metres beside the car that count as nearly run over; m/s it goes at least; seconds until he finds words
-const GAP = { bump: 1.2, dented: 2.5, known: 6, okay: 2, okay_back: 0, chat: 1, counter: 0, service: 0, order: 0, effort: 0, robbed: 0, theft: 4, calls: 2, near: 2.2, hit: 0.3, up: 1.5, fright: 0.45, driver: 3.5 }, AGAIN = 14;   // seconds between two of a kind; until the same one says something again
+const GAP = { bump: 1.2, dented: 2.5, known: 6, okay: 2, okay_back: 0, chat: 1, counter: 0, service: 0, order: 0, effort: 0, robbed: 0, theft: 4, calls: 2, near: 2.2, hit: 0.3, up: 1.5, upShoved: 1.5, fright: 0.45, driver: 3.5 }, AGAIN = 14;   // seconds between two of a kind; until the same one says something again
 const OFTEN = { near: 0.75, hit: 1, up: 0.85, fright: 0.3, crash: 0.6, wait: 0.8, more: 1 };
 const DRIVERS = { crash: 14, wait: 4 };   // seconds until the same driver says something again
 const HARD = { bump: 2.6, dented: 6 }, BUMPS = { many: 3, within: 25 };   // m/s from which a bump or a knock is a hard one; bumps, and seconds between two of them, until he has had enough
 const KNOWN = 5, CHAT = { heard: 7, often: 0.75, loud: 0.4 }, ANSWERS = 2.4;   // metres at which one is known again; metres small talk is heard, how often, how loud; seconds until who was run over answers
 const MOODS = { timid: 0.1, normal: 0.5, hot: 0.9 }, READ = [1.4, 0.055];   // the temper of a card as a number; seconds to read what has no sound, and more for every letter
 const OLD = 65;
-const PRIORITY = { calls: 7, robbed: 7, hit: 6, up: 5, okay_back: 5, okay: 4, near: 4, dented: 4, crash: 3, known: 3, bump: 2, fright: 2, wait: 1 };
-const RANGE = { okay: 16, okay_back: 16, dented: 30, known: 8, bump: 6, calls: 30, robbed: 45, hit: 45, up: 30, near: 30, crash: 26, fright: 32, wait: 16 };
+const PRIORITY = { calls: 7, robbed: 7, hit: 6, up: 5, upShoved: 5, okay_back: 5, okay: 4, near: 4, dented: 4, crash: 3, known: 3, bump: 2, fright: 2, wait: 1 };
+const RANGE = { okay: 16, okay_back: 16, dented: 30, known: 8, bump: 6, calls: 30, robbed: 45, hit: 45, up: 30, upShoved: 25, near: 30, crash: 26, fright: 32, wait: 16 };
 /** Lines of one kind that grow worse: 'wait_more' is of the kind 'wait'. */
 const sort = (line) => (PRIORITY[line] ? line : line.replace(/_(car|more|hard|again|timid).*$/, ''));
+const CARS = [7, 15];   // sentences of 'up', by number, that speak of a car: not for who was run into on foot
 
 export class Cries {
   pending = [];
@@ -29,6 +30,7 @@ export class Cries {
   load() { this.loading ??= Promise.all([get('lines'), get('recordings')]).then(([{ lines, cast, voices }, { lines: sounds }]) => {
     this.cast = cast; this.voices = voices; this.parts = new WeakMap();
     this.by = Object.fromEntries(lines.map((l) => [l.id, l.say.map((q, n) => ({ ...q, n, file: sounds[`${l.id}_${n}_${q.by}`]?.file }))]));
+    this.by.upShoved = this.by.up.filter((q) => !CARS.includes(q.n));
     for (const q of this.by.hit) if (q.file && q.tone === 'scream' && !this.by.fright.some((f) => f.by === q.by)) this.by.fright.push({ ...q, n: this.by.fright.length });
   }).catch((e) => console.warn('no street voices', e)); }
 
@@ -90,6 +92,7 @@ export class Cries {
     const k = this.known.get(o); if (!this.by || !k) return;
     if (kind === 'chat') { this.chat(o, much); return; }
     if (kind === 'okay') { this.pending.push({ line: 'okay', o, voice: k.voice }); const hurt = o.heed?.to, who = hurt && this.known.get(hurt); if (who && hurt.card) this.later.push({ at: this.time + ANSWERS, line: 'okay_back', o: hurt, voice: who.voice, card: hurt.card }); return; }
+    if (this.time < (k.bumped ?? 0)) return; k.bumped = this.time + 1;   // who reels is also touched: one bump
     k.bumps = this.time < k.calms ? k.bumps + 1 : 1; k.calms = this.time + BUMPS.within;
     const { temper } = this.part(o, 'walker', k.voice.sex), enough = k.bumps >= BUMPS.many, hard = much > HARD.bump;
     this.pending.push({ line: enough ? (temper < 0.25 ? 'bump_timid' : 'bump_again') : hard || k.bumps > 1 ? 'bump_hard' : 'bump', o, voice: k.voice }); k.last = this.time;
@@ -125,7 +128,7 @@ export class Cries {
     for (const e of events) { e.kind = sort(e.line); e.distance = Math.hypot(e.o.x - player.x, e.o.z - player.z); }
     events.sort((a, b) => PRIORITY[b.kind] - PRIORITY[a.kind] || a.distance - b.distance);
     for (const { line, kind, o, voice, distance } of events) {
-      if (distance > RANGE[kind] || (!['hit', 'up', 'robbed', 'okay_back'].includes(kind) && this.time < this.quietUntil)) continue;
+      if (distance > RANGE[kind] || (!['hit', 'up', 'upShoved', 'robbed', 'okay_back'].includes(kind) && this.time < this.quietUntil)) continue;
       const driver = ['crash', 'wait', 'dented'].includes(kind);
       if (!this.cry(driver && kind !== 'dented' ? 'driver' : kind, line, driver || o.robbed ? 'driver' : 'walker', o, voice)) continue;
       if (kind === 'known') { const k = this.known.get(o); k.met = true; k.last = this.time; if (line === 'known_timid') this.crowd.flees(o, player.x, player.z); else this.crowd.faces(o, 4); }
@@ -151,11 +154,12 @@ export class Cries {
       const down = o.fallen > 0, ran = !!o.dread?.turned;
       if (down && !k.down) { k.met = true; this.pending.push({ line: 'hit', o, voice: k.voice }); k.last = this.time; }
       else if (!down && k.down && !agent) {
-        if (o.robbed && !o.shouted) { o.shouted = true; this.pending.push({ line: 'robbed', o, voice: k.voice }); } else if (this.dice() < OFTEN.up) this.pending.push({ line: 'up', o, voice: k.voice });
-        k.last = this.time;
+        if (o.robbed && !o.shouted) { o.shouted = true; this.pending.push({ line: 'robbed', o, voice: k.voice }); } else if (this.dice() < OFTEN.up) this.pending.push({ line: o.shoved ? 'upShoved' : 'up', o, voice: k.voice });
+        o.shoved = false; k.last = this.time;
       } else if (!down && ran && !k.ran && !k.due && this.time - k.last > 2 && this.dice() < OFTEN.fright) {
         this.pending.push({ line: 'fright', o, voice: k.voice }); k.last = this.time;
       }
+      if (o.shoved && !down) { o.shoved = false; this.hears('bump', o, HARD.bump + 1); }   // src/street/tumble.js
       if (o.robbed && o.phones && !o.told) { o.told = true; this.pending.push({ line: 'calls', o, voice: k.voice }); }
       // who was run over or robbed by him, some other day or street
       if (!k.met && !agent && !o.robbed && !down && !ran && !player.strikes && !player.away && o.card && Math.hypot(o.x - player.x, o.z - player.z) < KNOWN) {

@@ -1,6 +1,7 @@
 """Bends the sheets of a car until they pass through the landmarks and just touch the lines of sight along its outline in the photographs.
 
-python3 scripts/street/car_models/fit.py CAMERAS.json OUTLINES.json PHOTODIR FIT.json
+python3 scripts/street/car_models/fit.py CAR CAMERAS.json OUTLINES.json PHOTODIR FIT.json
+CAR: the module of the car, as `leon` (which.py).
 OUTLINES: { PHOTO: { "side": -1 | 1, "lines": [[[px, py], ...], ...] } } read by eye round the car; each point is drawn to the strongest edge near it.
 A point of the outline is right when the line of sight through it neither enters the car nor passes it by. Prints both kinds of error in mm, before and after.
 """
@@ -12,8 +13,8 @@ from PIL import Image
 from scipy.ndimage import gaussian_filter
 from scipy.optimize import least_squares
 
-import leon as c
 from cameras import ray
+from which import car
 
 np.seterr(all='ignore')
 SKIP = ('wheel', 'plate', 'badge', 'handle')
@@ -36,8 +37,10 @@ def drawn(im, line, step=18, reach=7):
 
 
 if __name__ == '__main__':
-    cameras, outlines, photos, target = sys.argv[1:5]
+    c = car(sys.argv[1])
+    cameras, outlines, photos, target = sys.argv[2:6]
     C, O = json.load(open(cameras)), json.load(open(outlines))
+    O.pop('note', None)
     marks = {m: np.abs(np.array(p)) * [1, 1, np.sign(p[2])] for m, p in C['points'].items() if not m.startswith(SKIP)}
     M = np.array(list(marks.values()))
     E, D, of = [], [], []
@@ -52,7 +55,7 @@ if __name__ == '__main__':
     P = E[:, None] + D[:, None] * T[..., None]
     base = {n: np.array(getattr(c, n).points) for n in c.CURVES}
     shape = dict(c.SHAPE)
-    joint = np.concatenate([np.array(v) for v in json.load(open('scripts/street/car_models/leon_joints.json'))['joints'].values()])
+    joint = np.concatenate(list(c.JOINTS.values()))
     keys, sizes = list(shape), [len(v) for v in base.values()]
 
     def put(x):
@@ -65,8 +68,8 @@ if __name__ == '__main__':
 
     def off(x):
         put(x)
-        touch = c._plain(*P.reshape(-1, 3).T).reshape(T.shape).min(1)
-        return c._plain(*M.T), touch
+        touch = c.plain(*P.reshape(-1, 3).T).reshape(T.shape).min(1)
+        return c.plain(*M.T), touch
 
     def ends():
         """The published length, which the photographs, both taken from the side, hardly tell: where nose and tail stand out most."""

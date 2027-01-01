@@ -6,14 +6,15 @@ import numpy as np
 
 np.seterr(all='ignore')          # matmul on this machine warns of nothing
 
-import leon_side as side
 from cameras import project
 from shell import Skin, curve, fair, gradient, inside, join, rounded, soft, surface
+from side import Side
 
+side = Side(Path(__file__).parent / 'leon_side.json')
 L, WIDTH, H = side.D['size']
 BASE = side.D['wheelbase']
 FRONT, REAR = -.845, L - .845          # nose and tail from the front axle; how the overhangs share the true length follows the photograph
-ARCH, TYRE = .366, .316
+ARCH, TYRE, RIM = .366, .316, .2095
 FRONT_END = -.866                      # how far the nose stands before the front axle: the published length shared out as the two number plates lie
 
 
@@ -146,10 +147,19 @@ SKIRT = piece(980, 480, 2.3, [(240, 712), (300, 730), (680, 706), (740, 660), (8
 RECESS = piece(980, 480, 2.3, [(795, 512), (940, 330), (985, 292), (1050, 270), (1400, 228), (1700, 185), (1790, 188), (1830, 220), (1895, 345), (1900, 395), (1500, 440), (1100, 482), (900, 502)])
 side_px = side.D['lines']
 SIDE = side_px['glass'][:-1]
-JOINT = {n: np.array(v)[:, :2] for n, v in json.loads((Path(__file__).parent / 'leon_joints.json').read_text())['joints'].items()}      # (s, y) from below
+JOINTS = {n: np.array(v) for n, v in json.loads((Path(__file__).parent / 'leon_joints.json').read_text())['joints'].items()}
+JOINT = {n: v[:, :2] for n, v in JOINTS.items()}      # (s, y) from below
 DOOR_1 = np.concatenate([[(JOINT['A'][0, 0] + .001, .296)], JOINT['A'], [(.52, 1.05), (1.60, 1.05)], JOINT['B'][::-1], [(JOINT['B'][0, 0], .312)]])
 DOOR_2 = np.concatenate([[(JOINT['B'][0, 0], .312)], JOINT['B'], [(1.62, 1.10), (1.66, 1.40), (2.36, 1.40), (2.452, 1.116), (2.513, 1.070), (2.531, 1.036), (2.542, 1.002), (2.539, 0.972)], JOINT['C'][::-1],
                          [(2.034, .3255), (2.012, .3212), (1.985, .3190), (1.90, .3172)]])
+# for the game (which.py): the driver's door as far as its window, with the frame of its window, and what moves
+GAME, DOOR_FOOT = 'seat_leon_3', (.296, .312)
+_foot, _rear = [(JOINT['A'][0, 0], DOOR_FOOT[0]), *JOINT['A'].tolist()], [*JOINT['B'][::-1].tolist(), (JOINT['B'][0, 0], DOOR_FOOT[1])]
+SHEET = np.array([*_foot, (.50, 1.05), (1.585, 1.05), *_rear])
+WHOLE = np.array([*_foot, (.482, 1.50), (1.640, 1.50), (1.621, 1.367), *_rear])
+STEERING, PLATES = ([-.352, .944, 1.000], .40), (.4765, .538)
+CARDS = {}
+VIEWS = {'front': ('photos/front.jpg', [0, 0, 1920, 987]), 'rear': ('photos/rear.jpg', [0, 0, 1920, 1003]), 'cabin': ('inside/style_leather.jpg', [0, 0, 1920, 1280])}
 WING = [(860, 503), (905, 533), (960, 563), (990, 640), (700, 760), (700, 628), (741, 618), (790, 590)]
 BUMPER = [(1123, 486), (1006, 571), (985, 594), (900, 800), (1500, 900), (1400, 560), (1270, 487)]
 
@@ -175,13 +185,13 @@ HANDLES = ((1.308, 1.529, .822), (2.187, 2.410, .852))        # from, to, height
 CHIN = piece(110, 600, 2.5, [(-60, 425), (20, 452), (400, 528), (800, 575), (1180, 602), (1840, 562), (1990, 545), (1990, 900), (-60, 900)])
 _recess = seen('rear', bend(RECESS, 18), after(3.0))
 _intake = seen('front', bend(INTAKE, 8), before(-.45))
-_plain = body
+plain = body
 
 
 def body(x, y, s):
     """The solid with what is pressed into its bumpers."""
     x, y, s = np.broadcast_arrays(np.asarray(x, float), y, s)
-    f = _plain(x, y, s)
+    f = plain(x, y, s)
     out = np.array(f, float)
     for where, press, deep, wide in (((s > 3.05) & (y < .80), _recess, .034, .045), ((s < -.5) & (y < .56), _intake, .016, .030)):
         if where.any():

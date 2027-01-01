@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { fetchModel } from '../engine/packed_model.js';
 import { SHADOW } from '../engine/sight.js';
-import { Human } from './human.js';
+import { Human, loadGait } from './human.js';
 
 /**
  * The crowd, all of it in one draw. A person is a head, hair, top, low, shoes and so on out of public/people/folk/ (scripts/street/folk.py); all pieces lie in one buffer, all
@@ -15,11 +15,11 @@ const NEAR = [4.5, 13, 32];
 let stock = null;
 
 export async function loadFolk(renderer, { cloth = 512, skin = 1, copies = 1 } = {}) {
-  const bin = await fetchModel(`${base}pieces.bin`), [n, start] = new Uint32Array(bin, 0, 2), doc = JSON.parse(new TextDecoder().decode(new Uint8Array(bin, 8, n))); doc.pieces = Array.from({ length: copies }, (_, c) => structuredClone(doc.pieces).map((p) => ({ ...p, copy: c }))).flat();
+  const [bin] = await Promise.all([fetchModel(`${base}pieces.bin`), loadGait()]), [n, start] = new Uint32Array(bin, 0, 2), doc = JSON.parse(new TextDecoder().decode(new Uint8Array(bin, 8, n))); doc.pieces = Array.from({ length: copies }, (_, c) => structuredClone(doc.pieces).map((p) => ({ ...p, copy: c }))).flat();
   let points = 0, corners = 0; for (const p of doc.pieces) for (const l of p.levels) if (l) { l.v = points; l.i = corners; points += l.points; corners += l.count; }
   const make = (T, k) => new T(points * k), all = [make(Int16Array, 4), make(Int8Array, 4), make(Int16Array, 4), make(Uint16Array, 2), make(Uint8Array, 4), make(Uint8Array, 4), make(Uint8Array, 4)], index = new Uint32Array(corners);
   for (const p of doc.pieces) for (const l of p.levels) if (l) { all.forEach((a, k) => { const w = a.length / points; a.set(new a.constructor(bin, start + l.at[k], l.points * w), l.v * w); }); const own = new Uint16Array(bin, start + l.at[7], l.count); for (let i = 0; i < l.count; i++) index[l.i + i] = own[i] + l.v; if (p.copy) for (let i = 0; i < l.points; i++) all[6][4 * (l.v + i)] += p.copy * doc.cloths; }
-  const g = new THREE.BufferGeometry(); [['position', 4, true], ['normal', 4, true], ['heavy', 4, true], ['uv', 2, true], ['joints', 4, false], ['shares', 4, true], ['kind', 4, false]].forEach(([name, k, unit], i) => g.setAttribute(name, new THREE.BufferAttribute(all[i], k, unit))); g.setIndex(new THREE.BufferAttribute(index, 1));
+  const g = new THREE.BufferGeometry(); [['position', 4, true], ['normal', 4, true], ['heavy', 4, true], ['uv', 2, true], ['joints', 4, false], ['shares', 4, true], ['kind', 4, false]].forEach(([name, k, unit], i) => g.setAttribute(name, new THREE.BufferAttribute(all[i], k, unit))); g.setIndex(new THREE.BufferAttribute(index, 1)); g.setAttribute('placed', g.attributes.position);   // the same numbers, for the shader gets only three of `position`
   g.boundingSphere = new THREE.Sphere(new THREE.Vector3(), Infinity);
   const picture = async (name, w, h) => { const im = await createImageBitmap(await (await fetch(`${base}${name}.webp`)).blob(), { colorSpaceConversion: 'none', premultiplyAlpha: 'none', resizeWidth: w, resizeHeight: h }), c = new OffscreenCanvas(w, h).getContext('2d', { willReadFrequently: true }); c.drawImage(im, 0, 0); im.close(); return c.getImageData(0, 0, w, h).data; };
   // Cloths are light and dark alone, and where there are holes: two numbers a point. `copies` is for measuring what a larger wardrobe costs.
@@ -38,10 +38,12 @@ export async function loadFolk(renderer, { cloth = 512, skin = 1, copies = 1 } =
 }
 
 const COMMON = `
-  uniform highp sampler2D bones, inks; attribute vec4 heavy, joints, shares, kind;
+  uniform highp sampler2D bones, inks; attribute vec4 placed, heavy, joints, shares, kind;
   mat4 bone(float i, int who) { int x = int(i) * 3; vec4 a = texelFetch(bones, ivec2(x, who), 0), b = texelFetch(bones, ivec2(x + 1, who), 0), c = texelFetch(bones, ivec2(x + 2, who), 0); return transpose(mat4(a, b, c, vec4(0., 0., 0., 1.))); }`;
 const POSE = `int who = int(getIndirectIndex(gl_DrawID)) / ${SLOTS.length}; mat4 body = bone(joints.x, who) * shares.x + bone(joints.y, who) * shares.y + bone(joints.z, who) * shares.z + bone(joints.w, who) * shares.w;`;
-const PLACE = `vec4 build = texelFetch(inks, ivec2(${INKS - 1}, who), 0); vec3 transformed = (body * vec4(position * 2. + heavy.xyz * .5 * build.x, 1.)).xyz;`;
+const PLACE = `vec4 build = texelFetch(inks, ivec2(${INKS - 1}, who), 0); vec3 rest = position.xyz * 2. + heavy.xyz * .5 * build.x;
+  if (build.y > 0.) { int a = int(placed.w * 32767. + .5), b = int(heavy.w * 32767. + .5); rest += (vec3(a & 1023, (a >> 10) | ((b & 31) << 5), b >> 5) - 512.) * (1.2 / 1023.) * build.y; }   // clothes laid over the seated body: scripts/street/folk_seated.py
+  vec3 transformed = (body * vec4(rest, 1.)).xyz;`;
 
 /** The only material there is for people met in the street. */
 function dyed({ cloths, skins, bones, inks }) {
@@ -164,6 +166,11 @@ export class Person extends Human {
     set(6, [head.skin, look.pattern === 'stripes' ? 1 : look.pattern === 'print' ? 2 : { police: 3, mossos: 4, arro: 5, gei: 6 }[look.pattern] ?? 0, second[1]], second[2]); set(7, [Math.max(-0.12, Math.min(1, ((look.wide || 1) - 0.98) * 2.6 + (look.build || 0) * 0.5)), 0, 0], 0); stock.inks.needsUpdate = true;
     this.root.scale.setScalar(look.scale || 1); this.meshes = [];
   }
+
+  /** `part`: how far he sits, 0 to 1. Half way the clothes would go through the thighs, so they change as he touches the seat. */
+  settle(part) { part = THREE.MathUtils.smoothstep(part, 0.85, 1); const D = stock.inks.image.data, at = (this.seat * INKS + INKS - 1) * 4 + 1; if (this.seat < 0 || D[at] === Math.fround(part)) return; D[at] = part; stock.inks.needsUpdate = true; }
+  move(...how) { super.move(...how); this.settle(0); }
+  sit(...how) { super.sit(...how); this.settle(1); }
 
   /** Explicit cuts for the player. Keep the head and hair chosen by dress. */
   equip(parts) {

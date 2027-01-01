@@ -61,6 +61,7 @@ Use a distinct session per agent. If the tool cannot detect your session, prefix
 | `src/street/traffic.js`, `src/street/roam.js`, `scripts/checks/traffic_check.mjs` | cars on the lanes: overtaking, right of way, sirens, fear; cars that leave the lanes, over the pavement or in a chase; a check of all of it without the game |
 | `src/street/`, `public/cars/`, `public/people/` | the player on foot, cars, people, and how often each is seen: `docs/street_life.md` |
 | `src/street/human.js`, `src/street/folk.js`, `scripts/street/humans.py`, `scripts/street/folk.py`, `public/people/humans/`, `public/people/folk/` | people with real bodies: those with a name and the player; the crowd in one draw: `docs/humans.md` |
+| `scripts/street/car_models/`, `src/street/fine.js`, `public/cars/fine/` | cars modelled from photographs, with a cabin: `docs/modelled_cars.md` |
 | `src/play/carjack.js`, `src/street/door.js`, `src/street/scuffle.js` | taking a car from its driver, the door that opens, the poses: `docs/carjack.md` |
 | `src/play/`, `public/missions/`, `public/characters/`, `scripts/street/voices.py` | missions, characters with a name, shops, money, health, work, police, home, menu, saved games, insides: `docs/missions.md`; the police, what brings them and who comes: `docs/police.md` |
 | `public/radio/`, `src/play/dispatch.js`, `src/audio/radio.js`, `scripts/street/radio.py`, `playground/radio.html` | the police radio: what is said and when, how it sounds, sentences, recordings and how each was made, what is missing: `docs/radio.md` |
@@ -86,14 +87,15 @@ Use a distinct session per agent. If the tool cannot detect your session, prefix
 | `docs/game_ready.md` | the plan to make the town fit for a game: budgets, levelled streets, nothing hidden in the ground, flat detail drawn; its phases and which are done |
 
 Coordinates are metres: x east, z south, y up; `x = E - 353450`, `z = 4553150 - N` (UTM 31N, ETRS89).
-Heights of houses are metres above the terrain as it was at first, `public/city/ground_houses.bin`: never change that file. Streets are drawn from
-`ground.bin`, which may be corrected (`scripts/ground/street_levels.py`): the houses stay where they were measured.
+Heights of houses are metres above `public/city/ground_houses.bin`, the terrain they were measured on. Streets are drawn from `ground.bin`. Both change only together, through
+`scripts/ground/lidar_levels.py`, which gives streets their true level and lets the houses follow: `docs/ground.md`, Levels. Never write `ground_houses.bin` in any other way.
 A house is `c<first 14 characters of its Catastro reference>`; a wall is `<house>_<edge>`, seen from the street with x from the left.
 
 ## Skills
 The steps of each kind of work, in order, are in `.claude/skills/<name>/SKILL.md`. Claude Code and OpenCode find them by themselves; with any other tool read the file and follow it.
 `new-zone` (choose a street, plates, batches), `describe-house`, `review-house` (by someone else than the author), `survey-ground`,
-[`refine-landmark`](.claude/skills/refine-landmark/SKILL.md) ([landmark brief](docs/landmark_brief.md)), `submit-work` (checks and pull request).
+[`refine-landmark`](.claude/skills/refine-landmark/SKILL.md) ([landmark brief](docs/landmark_brief.md)),
+[`model-car`](.claude/skills/model-car/SKILL.md) (a car of the catalogue with its cabin, from photographs: [modelled cars](docs/modelled_cars.md)), `submit-work` (checks and pull request).
 They only give the order; the method stays in `docs/`. When it changes, change the doc, and the skill only if the order changes.
 
 ## Describing houses
@@ -147,6 +149,7 @@ node scripts/checks/signs_check.mjs OUTDIR x z radius # traffic signs round a pl
 node scripts/checks/gaps_city.mjs                    # walks into every wall of every building: where does one end up under a roof?
 node scripts/checks/radio_check.mjs                  # what the police radio says in every situation of a chase
 node scripts/checks/radio_rare_check.mjs OUTDIR      # the same on wheels, with a closed street and the helicopter; the subtitles
+node scripts/checks/modelled_car_check.mjs OUTDIR NAME  # a modelled car parked, driven, its cabin, door and dents
 node scripts/checks/drive_check.mjs                  # how the driven car behaves, without the game: seconds
 node scripts/checks/car_sound.mjs OUT.wav            # how a drive sounds, as a file to listen to
 node scripts/checks/ride_check.mjs                   # rides the main streets: fps, worst frames with their place, draws and triangles; quiet machine for the fps
@@ -154,6 +157,7 @@ node scripts/checks/scene_census.mjs OUT.json [BEFORE.json]   # triangles and dr
 node scripts/checks/asset_budgets.mjs                # triangles of every model against budgets.json, no browser: half a minute
 node scripts/checks/ride_pairs.mjs OUTDIR before=DIR after=DIR   # two builds on the same ride, frame by frame, in turns; holds or records the clock of the card
 scripts/checks/stable_game.sh                        # after a commit: a second game on 5198 that house_check takes, safe from half edited files in src/
+python3 scripts/ground/level_check.py <paving> ...   # is the ground of a street even and true, and its doors and houses right? after every survey
 python3 scripts/houses/street_map.py                 # how much is done: the numbers behind mapa.html
 npm run build                                 # must pass; into dist/, with the houses
 ```

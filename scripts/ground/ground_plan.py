@@ -123,6 +123,12 @@ class Marks:
         shape = Polygon([(0, -.07), (long - 1.9, -.07), (long - 1.9, -.35), (long, 0), (long - 1.9, .35), (long - 1.9, .07), (0, .07)])
         self.add('white', affinity.translate(affinity.rotate(shape, turn, origin=(0, 0)), s, t))
 
+    def left_arrow(self, s, t, turn, long=3.55):
+        """An arrow for those who turn left. The tail at s, t; turn as in `arrow`."""
+        top = long - 1.05
+        shape = Polygon([(0, -.07), (top - .7, -.07), (top - .45, -.4), (top - .95, -.85), (top, -.85), (top + .3, -.68), (long, -.55), (top, .07), (0, .07)])
+        self.add('white', affinity.translate(affinity.rotate(shape, turn, origin=(0, 0)), s, t))
+
     def zigzag(self, c, s0, s1, half, ta, tb, w=.11):
         n = max(1, round((s1 - s0) / half))
         for k in range(n):
@@ -134,11 +140,12 @@ class Marks:
             self.add(c, affinity.translate(affinity.rotate(affinity.translate(g, k * step, 0), turn, origin=(0, 0)), s, t))
 
     def limit(self, s, t, way):
-        """A 30 in its ring, to be read by who comes along `way`."""
+        """A 30 in its ring with the middle at s, t, to be read by who drives along `way`: 0 towards +s, else towards -s."""
         oval = lambda a, b: affinity.scale(Point(s, t).buffer(1, quad_segs=8), a, b)
         self.add('white', oval(.92, .6).difference(oval(.8, .48)))
         k = 1 if way == 0 else -1
-        self.text('white', '30', s + k * .4, t - k * .38, .32, .8, .44, 90 * k, .08)
+        w, h, step = .25, .84, .36           # the digits grow forwards from their foot, and to the right of the reader
+        self.text('white', '30', s - k * h / 2, t - k * (step + w) / 2, w, h, step, 90 * k, .11)
 
     def lay(self, plan, street, road, order):
         """Colours in `order` lie one over the other, the first on top."""

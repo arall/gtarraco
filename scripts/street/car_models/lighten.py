@@ -1,4 +1,4 @@
-"""Takes triangles out of a car of leon_car.py where they are not seen, and tells what each part costs before and after.
+"""Takes triangles out of a car (CAR.npz, as leon_car.py writes it) where they are not seen, and tells what each part costs before and after.
 
 python3 lighten.py CAR.npz LIGHT.npz [error] [part=error ...] [driven|street|light|far]      error: 1 for the finest car, more for lighter ones; driven: flat detail comes out of a picture (drawn.py); street: also without what is not seen from the pavement; light and far: one closed shell, its panes dark, without a cabin
 What touches (skin, glass, frames, gaps) goes through as one mesh, so that no crack opens; one half is done and the other is its mirror. Where three
@@ -16,9 +16,9 @@ import numpy as np
 
 np.seterr(all='ignore')
 sys.path.insert(0, str(Path(__file__).parent))
-import leon
 from drawn import Picture
 from parts import rim_edges
+from which import of as car_of
 
 SKIN = {'window', 'flat lamp', 'skin', 'frame', 'gap', 'skirt', 'windscreen', 'side glass', 'rear glass', 'tail pane', 'intake', 'fog', 'edge', 'reflector', 'headlamp'}
 # millimetres that a part may leave its place
@@ -123,7 +123,9 @@ def grown(parts, far):
 
 def lighten(src, scale=1., own={}, level=''):
     parts, head, blob, meta = load(src), [], [], []
-    picture = Picture([(m, n, p, t) for m, n, p, t, _ in parts]) if level else None
+    with np.load(src) as D:
+        name_, car = D['@car'], car_of(D)
+    picture = Picture([(m, n, p, t) for m, n, p, t, _ in parts], car) if level else None
     own = {**{'': {}, 'driven': DRIVEN, 'street': STREET, 'light': LIGHT, 'far': FAR}[level], **own}
     other = set().union(*MADE.values()) - MADE[level]
     cap = lambda q: q[1] == 'badge' and np.abs(q[2][:, 0]).min() > .5      # the badge on a wheel, drawn in the street
@@ -151,7 +153,7 @@ def lighten(src, scale=1., own={}, level=''):
                     sunk, p = (wm, wn, p - wp[:len(p)]), wp[:len(p)]
             p = np.where(np.abs(p) < 3e-4, 0, p)
             p, t, source = clean(p, t)
-            P.append(p); N.append(leon.normal(p)); T.append(t + n)
+            P.append(p); N.append(car.normal(p)); T.append(t + n)
             of.append((n, n + len(p), mat, name, True, sunk and (sunk[0], sunk[1], sunk[2][source]))); n += len(p)
             continue
         p, t, _ = clean(p, t)
@@ -166,7 +168,7 @@ def lighten(src, scale=1., own={}, level=''):
         subprocess.run(['node', str(Path(__file__).parent / 'simplify.mjs'), d + '/in', d + '/out'], check=True)
         got = Path(d, 'out').read_bytes()
     line, rest = got.split(b'\n', 1)
-    out, at, number = {}, 0, itertools.count()
+    out, at, number = {'@car': name_}, 0, itertools.count()
     if picture:
         out['@colour'], out['@rm'] = picture.images()
 

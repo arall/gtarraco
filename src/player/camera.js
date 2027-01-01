@@ -19,7 +19,7 @@ export function setupCamera(my) {
     if (near !== camera.near) { camera.near = near; camera.updateProjectionMatrix(); }
   }
 
-  let drift = 0;
+  let drift = 0, away = 3.4;
   function film(dt) {
     if (my.play?.calls?.riding) {
       const yaw = me.yaw + look.yaw, r = my.third ? 7 : 3.6;
@@ -62,15 +62,16 @@ export function setupCamera(my) {
     if (me.mode !== 'foot' && !look.held && Math.abs(me.v) > 1) { look.yaw *= Math.exp(-dt * 1.2); look.pitch *= Math.exp(-dt * 1.2); }
     drift += ((me.mode === 'car' && my.driving ? my.driving.slip : 0) - drift) * Math.min(1, dt * 4);
     const yaw = me.yaw + look.yaw + (my.behind ? drift * 0.6 : 0);   // in a slide it looks where the car goes
+    const lift = me.mode === 'foot' ? (my.stride?.lift ?? 0) * 0.7 - (my.tumbles?.low ?? 0) * 0.5 : 0;   // he jumps or crouches
     if (my.behind) {
-      const p = 0.16 - look.pitch * 0.8, r = { bike: 4.6, foot: 3.4, car: 6.6 }[me.mode];
+      const p = 0.16 - look.pitch * 0.8, want = { bike: 4.6, foot: 3.4, car: 6.6 }[me.mode]; if (me.mode === 'car' || away > 5) away = want; else away += (want - away) * Math.min(1, dt * 5); const r = away;   // on and off the bike it does not jump
       chase.set(me.x + Math.sin(yaw) * Math.cos(p) * r, 0, me.z + Math.cos(yaw) * Math.cos(p) * r);
       const f = me.low ? behind() : Math.max(0.12, blocks.free(me.x, me.z, chase.x, chase.z, me.y + 1.8) - 0.06);
-      eye.set(me.x + (chase.x - me.x) * f, me.y + 1.45 + Math.sin(p) * r * f, me.z + (chase.z - me.z) * f);
+      eye.set(me.x + (chase.x - me.x) * f, me.y + 1.45 + lift + Math.sin(p) * r * f, me.z + (chase.z - me.z) * f);
       if (me.low) { const s = under.space(eye.x, eye.z), roof = Math.min(s?.roof ?? Infinity, under.space(me.x, me.z).roof); eye.y = Math.min(Math.max(eye.y, (s?.floor ?? me.y) + 0.5), roof - 0.2); } else eye.y = Math.max(eye.y, ground.at(eye.x, eye.z) + 0.4);
-      aim.set(me.x - Math.sin(yaw), me.y + 1.5, me.z - Math.cos(yaw));
+      aim.set(me.x - Math.sin(yaw), me.y + 1.5 + lift, me.z - Math.cos(yaw));
     } else if (me.mode !== 'bike') {
-      if (me.mode === 'car') my.car.group.localToWorld(eye.set(-0.36, my.car.kind.H * 0.8, 0.1)); else eye.set(me.x, me.y + 1.64, me.z);
+      if (me.mode === 'car') my.car.group.localToWorld(eye.set(-0.36, my.car.kind.H * 0.8, 0.1)); else eye.set(me.x, me.y + 1.64 + (my.stride?.lift ?? 0) * 1.25 - (me.mode === 'foot' ? my.tumbles?.low ?? 0 : 0), me.z);
       const p = look.pitch + (me.mode === 'car' ? my.car.pitch - 0.04 : 0);
       aim.set(eye.x - Math.sin(yaw) * Math.cos(p), eye.y + Math.sin(p), eye.z - Math.cos(yaw) * Math.cos(p));
     } else {

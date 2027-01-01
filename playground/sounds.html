@@ -32,7 +32,10 @@
       <label><input type="checkbox" id="sirenOn"> Patrulla con sirena</label>
       <label>Distancia <input type="range" id="sirenAway" min="1" max="260" value="60" data-unit="m"></label>
       <label>Izquierda o derecha <input type="range" id="sirenSide" min="-100" max="100" value="0"></label>
-      <p class="help">A menos de 28 m cambia de tono.</p></section>
+      <label>Servicio <select id="sirenWho"><option value="gut_kuga">Guàrdia Urbana</option><option value="mossos_ateca">Mossos y ARRO</option><option value="sem_sprinter">SEM</option></select></label>
+      <label>Tono <select id="sirenTone"><option value="">Como en el juego</option><option value="wail">Largo</option><option value="yelp">Rápido</option><option value="two">Dos notas</option></select></label>
+      <label><input type="checkbox" id="sirenCross"> En un cruce</label>
+      <p class="help">En el juego cambia de tono al acercarse a un cruce o al quedarse parada.</p></section>
     <section><h2>Cláxones</h2>
       <label>Distancia <input type="range" id="hornAway" min="2" max="100" value="6" data-unit="m"></label>
       <label>Duración <input type="range" id="hornLong" min="10" max="150" value="60" data-unit="cs"></label>

@@ -14,21 +14,21 @@ from PIL import Image
 
 np.seterr(all='ignore')
 sys.path.insert(0, str(Path(__file__).parent))
-import leon as car
 from looks import LOOK, PANES
 from shell import inside
+from which import of as car_of
+
+D = np.load(sys.argv[1])
+car = car_of(D)
 
 HIDES = {'clear': .12, 'glass': .30, 'dark glass': .72, 'red clear': .55}
 CABIN = {'dashboard', 'dials', 'console', 'tunnel', 'knob', 'vent', 'glove box', 'cup holder', 'gaiter', 'lever', 'hand brake', 'arm rest', 'pedal', 'speaker', 'door switch', 'door pull', 'door card', 'belt', 'roof console', 'sun visor', 'stalk', 'column', 'shelf', 'lining', 'seat', 'rear seat', 'head rest', 'rear head rest',
          'inside mirror', 'steering wheel', 'floor'}
 LINING = {'lining', 'door card'}
-MID, TRACK, R = car.BASE / 2, 1.816 / 2 - .112, car.TYRE        # track: as `frame` of src/street/car.js works it out
+MID, TRACK, R = car.BASE / 2, car.WIDTH / 2 - .112, car.TYRE        # track: as `frame` of src/street/car.js works it out
 A, B = car.JOINT['A'], car.JOINT['B']
-FOOT = [(A[0, 0], .296), *A.tolist()]
-SHEET = np.array([*FOOT, (.50, 1.05), (1.585, 1.05), *B[::-1].tolist(), (B[0, 0], .312)])                    # the door as far as its window
-WHOLE = np.array([*FOOT, (.482, 1.50), (1.640, 1.50), (1.621, 1.367), *B[::-1].tolist(), (B[0, 0], .312)])    # with the frame of the window
-LEAF = {**{n: SHEET for n in ('skin', 'lining', 'gap', 'edge')}, **{n: WHOLE for n in ('frame', 'side glass', 'door card', 'door pull', 'door switch', 'speaker', 'handle', 'mirror', 'mirror foot')}}
-C0, TILT = np.array([-.352, .944, 1.000]), .40                 # of the steering wheel, as in leon_cabin.py
+LEAF = {**{n: car.SHEET for n in ('skin', 'lining', 'gap', 'edge')}, **{n: car.WHOLE for n in ('frame', 'side glass', 'door card', 'door pull', 'door switch', 'speaker', 'handle', 'mirror', 'mirror foot')}}
+C0, TILT = np.array(car.STEERING[0]), car.STEERING[1]
 
 
 def cut(p, more, t, d):
@@ -65,7 +65,7 @@ def flank(s, y):
     lo, hi = np.full(len(s), .3), np.full(len(s), 1.15)
     for _ in range(40):
         m = (lo + hi) / 2
-        out = car._plain(m, y, s) > 0
+        out = car.plain(m, y, s) > 0
         lo, hi = np.where(out, lo, m), np.where(out, m, hi)
     return lo
 
@@ -118,7 +118,7 @@ def pack(path, about):
 
 if __name__ == '__main__':
     src, out, name_, *levels = sys.argv[1:]
-    D, out = np.load(src), Path(out)
+    out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
     for key in [q[:-2] for q in D.files if q.endswith('|p')]:
         _, tone, name = key.split('|')
@@ -146,6 +146,7 @@ if __name__ == '__main__':
             put('glass' if glass else 'solid', tone, name, place(p), n, t, uv)
     for level, file in zip(('near', 'light', 'far'), levels):
         E = np.load(file)
+        assert str(E['@car']) == str(D['@car']), 'the levels are of different cars'
         assert (E['@colour'] == D['@colour']).all(), 'another picture: run lighten.py again for all levels'
         for key in [q[:-2] for q in E.files if q.endswith('|p')]:
             _, tone, name = key.split('|')
@@ -157,7 +158,7 @@ if __name__ == '__main__':
                 continue
             put('near_glass' if level == 'near' and tone in PANES else level, tone, name, place(p), n, t, uv)
     # how thick the door is: a strip along its edge, and one round the hole, below the window
-    edge = np.array([*B[::-1].tolist(), (B[0, 0], .312), (A[0, 0] + .05, .299), *FOOT])[::2]
+    edge = np.array([*B[::-1].tolist(), (B[0, 0], car.DOOR_FOOT[1]), (A[0, 0] + .05, car.DOOR_FOOT[0] + .003), (A[0, 0], car.DOOR_FOOT[0]), *A.tolist()])[::2]
     x = flank(edge[:, 0], edge[:, 1])
     d = np.gradient(edge, axis=0)
     for mesh, tone, deep in (('leaf', 'paint', .050), ('solid', 'black', .090)):
@@ -168,7 +169,7 @@ if __name__ == '__main__':
         N = np.column_stack([0 * d[:, 0], -d[:, 0], d[:, 1]])
         N = np.tile(N / np.linalg.norm(N, axis=1, keepdims=True), (2, 1))
         put(mesh, tone, 'edge', P, N, T)
-    pack(out / f'{name_}.bin', {'hinge': [round(float(4e-3 - flank(np.array([A[0, 0]]), np.array([.6]))[0]), 4), round(A[0, 0] - MID + .01, 4)], 'steering': [*(C0 - [0, 0, MID]).round(4).tolist(), TILT], 'plates': [.4765, .538]})
+    pack(out / f'{name_}.bin', {'hinge': [round(float(4e-3 - flank(np.array([A[0, 0]]), np.array([.6]))[0]), 4), round(A[0, 0] - MID + .01, 4)], 'steering': [*(C0 - [0, 0, MID]).round(4).tolist(), TILT], 'plates': list(car.PLATES)})
     print('faces turned round', {k: v for k, v in TURNED.items() if v})
     Image.fromarray(D['@colour']).save(out / f'{name_}_colour.webp', lossless=True, method=6)
     Image.fromarray(np.dstack([D['@rm'], np.zeros(D['@rm'].shape[:2], np.uint8)])).save(out / f'{name_}_sheen.webp', lossless=True, method=6)

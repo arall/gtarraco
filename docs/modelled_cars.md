@@ -1,0 +1,93 @@
+# Modelled cars
+
+How a car of `public/cars/catalogue.json` gets a body and a cabin of its own, made from photographs. The SEAT León of 2013 (`seat_leon_3`) is the first and the example for all: `scripts/street/car_models/leon*.py`.
+The order of the work is in the skill `model-car`; here is how each step is done and why.
+
+**For which vehicles:** the cars of the catalogue: four wheels, two axles, a driver's door on the left. Buses, police, taxis and ambulances are drawn elsewhere (`emt.js`, `livery.js`, `working.js`): they would need new code in `src/street/fine.js` first.
+**Which one first:** the most frequent ones in `public/cars/fleet.json` (`weight`), and of those the ones that have the photographs of step 1.
+
+## What a car must pass
+
+| Level | Seen | Most triangles, with wheels |
+|---|---|---|
+| `modelled` | driven, dented, or with an open door | 30,000 |
+| `near` | parked or in traffic, to 15 m | 7,200 |
+| `light` | to 39 m | 2,400 |
+| `far` | beyond | 1,750 |
+
+- Within 15 mm of the published length, width without mirrors, and height. Landmarks within 5 mm in the middle and 15 mm for nine in ten.
+- Beside each photograph, through its own camera: same outline, joints, lamps, grille, badge, wheels. Somebody who owns the car finds no wrong part.
+- One trim and one year, the whole car: no lamps of one and bumpers of another.
+- Light glides along the flank without waves, seen along the car and not only from the side.
+- Nothing of the cabin comes through the metal; nothing flickers; no cracks at the joints.
+- What no photograph shows is listed as guessed.
+
+The León does not pass all of it: its skin is 57 mm too long, 28 mm too narrow and 25 mm too high, and its doors crease a little in `near`. Do not copy its numbers, and do not take its faults for the standard.
+
+## The files of a car
+`scripts/street/car_models/`, with CAR the short name of its module:
+
+| File | Holds |
+|---|---|
+| `CAR_sources.json` | the trim; each photograph with author, licence and page, what it may be used for; those that must not be used and why |
+| `CAR_side.json`, `CAR_points.json`, `CAR_inside.json`, `CAR_doors.json`, `CAR_outlines.json` | pixels read in the photographs: side, landmarks, cabin, joints of the doors, outlines. Input of `side.py`, `cameras.py`, `inside.py`, `joints.py`, `fit.py`, whose heads say what goes in; those of the León are examples |
+| `CAR_cameras.json`, `CAR_joints.json`, `CAR_fit.json` | what these scripts solved |
+| `CAR.py` | the solid and its panels, and all that the shared scripts ask for: the list is the head of `which.py` |
+| `CAR_front.py`, `CAR_car.py`, `CAR_cabin.py` | lamps and grille; the whole car; the cabin |
+
+Shared, and for every car: `cameras.py`, `inside.py`, `side.py`, `joints.py`, `fit.py`, `over.py`, `shell.py`, `parts.py`, `trace.py`, `cabin_kit.py`, `looks.py`, `drawn.py`, `lighten.py`, `simplify.mjs`, `bake.py`, `through.py`, `commons.py`, `make.py`.
+After a change to one of them make the León again, `make.py leon`, and compare `local/cars/leon/out/fine/` with `public/cars/fine/`: they must be equal byte for byte, unless the change was meant for it too.
+Photographs, readings and all pictures live in `local/cars/CAR/`, outside git.
+
+Frame: x across, the car's left is x < 0; y up from the road; s from the front axle to the rear. All is made on the side x > 0 and mirrored.
+Parts carry a name and a tone. The names decide what each level keeps (`lighten.py`), what is drawn (`drawn.py`) and what belongs to the cabin or to the door (`bake.py`): **use the names that the León uses**. A new name has to be entered in those lists. Tones are in `looks.py`.
+
+## 1. Photographs
+`commons.py find CAR "Dacia Sandero II" "Dacia Sandero II interior"`, `commons.py sheet CAR "word"` to see them small, then `commons.py get CAR front="..." rear="..."`. Only free licences; the categories hold more than the search. **Titles mislead**: cabins called after the second Sandero were of the first. Look for, in this order, for the rarest decides:
+- **The cabin**, from between the seats. It must be of the same generation, on the same side of the facelift, with the wheel on the left, and its model told or certain. Of the same trim as the pair; if only another trim of that same car exists, ask the person whether it will do, and write it in `CAR_sources.json` and among the guessed. An estate's will do as far as the front seats. A sister model (a Logan for a Sandero) will not.
+- **The same single car** from the front quarter and from the rear quarter, **both from the same side**, or the doors cannot be measured. Same plate, or same author within a minute, same colour, wheels and place.
+- One straight from the side, from far away; either way round.
+- Close ones of lamp, wheel, badge, if the pair is not sharp enough.
+
+Look at every photograph in full size and write down trim, year, lamps, bumpers and wheels. A facelift, a sports trim or another body counts as another car. Note it in `CAR_sources.json` with what each may be used for.
+Where the search ended without a set, leave `CAR_sources.json` with what was found: nobody has to look again. Commons has no full set for `dacia_sandero_2` and `seat_ibiza_4` (1 January 2027).
+
+## 2. Cameras
+- `side.py` turns lines of the side photograph into metres: first shape of the outline, doors, glass.
+- `cameras.py` solves where the photographs were taken from and where the landmarks lie, both at once; its head says what goes into POINTS. Read 20 to 30 landmarks in each photograph, in pieces enlarged 4 to 9 times: hubs, corners of lamps and glass, feet of the door joints, handles, plates, badge.
+- **Hold what is published.** Photographs leave width and length open: the León came out 9 cm too narrow and was solved again. Give as `known`: both hubs (y the radius, s 0 and the wheelbase), the middle of the car for badges, half the plate (.26 m), and half the width at the handles, less what they stand in from the widest place.
+  If the picture's data tell the lens, give `f`, in pixels of the picture as you read it: lens in 35 mm terms / 36 x width of the uncropped picture in pixels for a 3:2 sensor; for 4:3, where makers mean the diagonal, lens / (43.27 x .8) x width. Then x 1920 / width of the cropped picture in full size.
+- `swing` is needed for every photograph: about 40 from the front quarter, 90 from the side, 140 from the rear quarter. A wrong one gave a car 600 mm off with a miss of 0.8 pixels.
+- Gate, printed by `cameras.py`: a middle miss below 2 pixels at 1920 wide, and ten landmarks a photograph that another one shows too. What only one photograph shows always fits and proves nothing. A landmark far off was read wrongly or is not the same thing in both: look again, do not loosen it.
+- Then `inside.py` for the cabin, from six or more places that the outside gives: corners of windscreen and side windows, top of the dashboard. Run it after every new `cameras.py`, which writes the file afresh.
+
+## 3. Body
+- `joints.py`: the joints of the doors, seen by both cameras of the pair, give the true section of the flank. Do this before the flank is shaped; guessed sections gave the León wavy doors.
+- `CAR.py` describes the body as one smooth solid, less than 0 within, out of a few curves (roof line, nose, tail, plan, belt, widths). Folds are pressed into it. Use `fair` for what light glides along and `curve` for what must not overshoot.
+- `fit.py CAR ...` bends the curves until they meet landmarks, outlines, joints and the published length. Few points a curve: many give lumps.
+- Panels, glass, lamps are cut out of the skin with outlines seen through the cameras (`seen`, `Skin.region`), joints with `Skin.groove`. What is cut away comes last.
+- Gate: `over.py CAR ...` tells what is off the published size and lays edges and outline over every photograph. Look at each picture enlarged, not only at the numbers. **Put this right before any part is added:** every part hangs on the skin.
+
+## 4. Parts
+- Read lines in enlarged pieces and lay them on the body with `Photo.onto`; shapes come from `parts.py`. Glass and lamps are sunk a few millimetres with `sunk`: what lies on the metal flickers.
+- Lamps: pane, dark housing, bowls, bright edges. The badge is traced from a sharp picture of it, never by eye from the car, and reads the right way on both sides.
+- Wheel: traced from one seen square on, one blade repeated. Three makes of it: `wheel` full, `plain wheel` driven, `flat wheel` in the street.
+- Model fully first; what is light comes from `lighten.py`. Dials, buttons, nets, vents, letters, lamp insides and bolts are then drawn into the picture by themselves.
+
+## 5. Cabin
+`cabin_kit.py`: dashboard and console are sheets s = S(x, y); panels, rails, knobs and vents are traced onto them through the camera of the cabin. Seats, door linings and all that the photograph does not show are guessed from others of the same model and said to be so.
+The steering wheel turns about its own axis: `STEERING` must be its true middle and lean. Look from the driver's eyes and over the shoulder, not only through the photograph.
+
+## 6. Levels and game
+`python3 scripts/street/car_models/make.py CAR fast` while modelling, without `fast` for what counts, with `game` to write `public/cars/fine/`. It makes all levels and the pictures to look at, and ends with what is over its budget or pokes out.
+- Over the budget: see in `local/cars/CAR/out/driven.txt` which parts cost most, `name before->after`. Give a part a larger error (millimetres, in the lists of `lighten.py`), or have it drawn (`CARDS` in `CAR.py` changes a card). Do not model coarser.
+- Those lists are shared: a change for one car changes the León. Prefer changing the part.
+- Then `"modelled": true` in the catalogue, `node scripts/checks/asset_budgets.mjs`, and `node scripts/checks/modelled_car_check.mjs OUTDIR <name>`; add `times` on a quiet machine, and compare with the same car by rule.
+- `.bin` and pictures of the León weigh 1.1 MB. Every car adds its own to what the game loads: say how much.
+
+## What went wrong before
+- Blender's Decimate ruined edges, and so do the flags `Permissive` and `RegularizeLight` of meshoptimizer. What touches goes through as one mesh, with the normals of the solid.
+- Cabin lining seen from both sides shows through the metal after a dent. It is one-sided; `bake.py` turns faces to their normals.
+- The back of the paint has to be dark, or light comes through the door gaps.
+- Numbers looked good while the car was wrong. Every gate ends with looking at the pictures, and the last one with somebody else looking.
+- Models of other games and shops: to learn how many triangles go where, never to copy a mesh, a texture or a measure.

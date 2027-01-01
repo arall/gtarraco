@@ -24,7 +24,7 @@ If you hold rights and object to something here, open an issue.
 | ICGC "3D Carrers" panoramas | about 4 MB each; some 8 GB for the streets done so far | **CC BY-NC-ND 4.0** ([record](https://catalegs.ide.cat/geonetwork/srv/api/records/besso-digital-urba-v1r1)): name the ICGC, no commercial use, no passing on of altered versions | describing fronts, surveying ground |
 | plates made from them | about 1.2 GB | altered versions: for yourself only | the same |
 | Catastro, photographs of fronts | about 0.5 GB for the centre | may be looked at, [not published](https://wiki.openstreetmap.org/wiki/File:Autorizacion_fotos_fachadas_catastro.pdf) | reading fronts, optional |
-| LiDAR tiles of the ICGC | some hundred MB a tile | CC BY 4.0 | measuring roofs again |
+| LiDAR tiles of the ICGC | 54 to 325 MB a tile, 1.4 GB the six | CC BY 4.0 | true levels of streets (`lidar_levels.py`), measuring roofs again |
 | INSPIRE buildings, as they come | 5 MB | the original may not be passed on | a new zone |
 
 **These terms bind you, not this project.** Read them before you fetch anything. All of it goes into `local/` or `data/`, where `.gitignore` leaves it out.
@@ -57,5 +57,5 @@ A new open picture must be added to `PICTURES` there, with its source and licenc
 
 ## Making the base of the town again
 Rarely needed; the results are here. `build_city.py`, `shops.py`, `furniture.py`, `walks.py`, `parking.py`, `roads.py` then `lanes.mjs` for the open data; `roofs_lidar.py --tiles <folder of the .laz>`
-(`datacloud.icgc.cat/datacloud/lidar-territorial/laz_unzip/`, tiles 352552, 352553, 353552, 353553) then `roof_colours.py` and `yards.py` for roofs and courts.
+(`datacloud.icgc.cat/datacloud/lidar-territorial/laz_unzip/`, tiles 352552, 352553, 353552, 353553, and for levels also 354552 and 354553; each is `full10km<first two figures>55/lidar-territorial-v3r1-full1km<tile>-2021-2023.laz`, as in `full10km3555/`) then `roof_colours.py` and `yards.py` for roofs and courts.
 Do not run `split_blocks.py` again: walls outside the zones are named by their place in its result.

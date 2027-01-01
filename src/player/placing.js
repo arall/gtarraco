@@ -8,7 +8,7 @@ export function setupPlacing(my) {
   /** Out of walls, moving cars and trains. */
   const push = (p, r, y) => { const wall = blocks.push(p, r, y); if (me.mode !== 'foot' && under.well(p.x, p.z)) { const x = me.x - p.x, z = me.z - p.z, l = Math.hypot(x, z) || 1; p.x = me.x; p.z = me.z; return { x: x / l, z: z / l }; } return trains?.push(p, r, y) || traffic?.push(p, r) || wall; };
   function put(x, z, yaw) {
-    my.play?.jack?.stop();
+    my.play?.jack?.stop(); my.tumbles?.stop(); my.mount?.stop();
     my.play?.transit?.clear();
     const taxi = my.play?.calls?.taxi;
     if (taxi) my.play.calls.finish(taxi);
@@ -30,7 +30,7 @@ export function setupPlacing(my) {
   }
   /** What one on foot would get on here: { bike }, { car }, or { jack } for one that somebody drives; or null. */
   function offer() {
-    if (mapOnly || me.low || me.mode !== 'foot') return null;
+    if (mapOnly || me.low || me.mode !== 'foot' || my.tumbles?.on || my.mount?.on) return null;
     if (my.play?.jack?.on) return null;
     const c = cars.nearest(me.x, me.z), b = bike.group.position, jack = my.play?.jack?.near(), far = (o) => (o ? Math.hypot(o.x - me.x, o.z - me.z) : Infinity);
     if (bike.group.visible && far(b) < 2 && far(c) > 2.4 && far(jack) > 2.4) return { bike };
@@ -39,12 +39,13 @@ export function setupPlacing(my) {
   }
   /** `quick`: at once, without opening a door. */
   function change(quick) {
-    if (mapOnly || me.low || my.play?.transit?.trip || my.play?.jack?.on || my.play?.calls?.riding) return;
+    if (mapOnly || me.low || my.tumbles?.on || my.mount?.on || my.play?.transit?.trip || my.play?.jack?.on || my.play?.calls?.riding) return;
     if (me.mode === 'foot') {
       const to = offer(), b = bike.group.position;
-      if (to?.bike) { put(b.x, b.z, bike.group.rotation.y); me.mode = 'bike'; } else if (to?.jack) my.play.jack.begin(to.jack); else if (to) { if (quick || !my.play?.jack?.parked.begin(to.car)) board(to.car); } else return;
+      if (to?.bike && !quick && my.mount?.begin()) return; if (to?.bike) { put(b.x, b.z, bike.group.rotation.y); me.mode = 'bike'; } else if (to?.jack) my.play.jack.begin(to.jack); else if (to) { if (quick || !my.play?.jack?.parked.begin(to.car)) board(to.car); } else return;
     } else {
       if (Math.abs(me.v) > 2.5) return;
+      if (me.mode === 'bike' && !quick && !fly.on && my.mount?.leave()) { me.mode = 'foot'; return; }
       const wide = me.mode === 'car' ? my.car.kind.W / 2 + 0.45 : 0.6, yaw = me.yaw, s = Math.sin(yaw), c = Math.cos(yaw);
       // on the left as one does, or on the right where a wall is
       const side = [-1, 1].find((q) => blocks.free(me.x, me.z, me.x + q * c * (wide + 0.3), me.z - q * s * (wide + 0.3), me.y + 0.5) === 1) ?? -1;
@@ -84,7 +85,7 @@ export function setupPlacing(my) {
   const run = (hit) => { if (hit?.into > 2) my.play.hurt((hit.into - 2) * 0.06); };
 
   function callBike() {
-    if (me.mode !== 'foot' || me.low || my.play?.transit?.trip || my.play?.jack?.on || my.play?.calls?.riding) return;
+    if (me.mode !== 'foot' || me.low || my.tumbles?.on || my.mount?.on || my.play?.transit?.trip || my.play?.jack?.on || my.play?.calls?.riding) return;
     const x = me.x + Math.cos(me.yaw) * 0.9, z = me.z - Math.sin(me.yaw) * 0.9;
     bike.group.visible = true; bike.group.position.set(x, ground.top(x, z), z); bike.group.rotation.set(0, me.yaw, 0, 'YXZ');
   }

@@ -8,13 +8,13 @@ from pathlib import Path
 import numpy as np
 from shapely.geometry import LineString, Point, Polygon
 
-from parts import circle, lathe, patch, sheet, sunk, sweep, together, turn
+from parts import band, lathe, sheet, sunk, together, turn
 import leon as car
 from shell import rounded
 from trace import Photo, Solid, dense, fill, outline, smooth
 
 CAMERAS = Path(__file__).parent / 'leon_cameras.json'
-lens = Solid(car._plain, -1.05, .02)
+lens = Solid(car.plain, -1.05, .02)
 lamp, whole = Photo(CAMERAS, 'front', -1, (470, 480), 4), Photo(CAMERAS, 'front', -1)
 PARTS = []
 add = lambda material, part, name='': PARTS.append((material, name or material, part))
@@ -24,19 +24,6 @@ flat = lambda p: p[:, :2]
 def skin(poly, step, deep=0, holes=()):
     p, t = fill(poly, step, holes)
     return lens.on(p, deep), t
-
-
-def band(line, widths, deep, high=.004):
-    """A strip along a line, `widths` metres broad, with a rounded face."""
-    d = np.gradient(line, axis=0)
-    d /= np.linalg.norm(d, axis=1, keepdims=True)
-    side = np.stack([-d[:, 1], d[:, 0], 0 * d[:, 0]], 1)
-    side /= np.linalg.norm(side, axis=1, keepdims=True)
-    w = np.interp(np.linspace(0, 1, len(line)), np.linspace(0, 1, len(widths)), widths)[:, None]
-    rows = [line + side * w * a + np.array([0, 0, deep - high * b]) for a, b in ((-.5, 0), (-.35, .8), (0, 1), (.35, .8), (.5, 0))]
-    P = np.stack(rows, 1)
-    p, t = sheet(P)
-    return p, np.concatenate([t, t[:, ::-1]])
 
 
 # ---------------------------------------------------------------- the pane and its seal

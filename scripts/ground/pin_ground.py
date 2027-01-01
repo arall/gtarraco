@@ -71,7 +71,7 @@ def build():
         for t, back in [(lo, -1), (hi, 1)]:
             dips.append([*P.at(s, t), *(P.n * back), 2, 1.4, .02])
     m.line('white', 150.7, -4.3, 164.5, -4.3, .28)
-    m.text('white', 'STOP', 156.5, -6.3, .65, 1.3, .9, 0, .13)
+    m.text('white', 'STOP', 159.75, -6.7, .6, 1.05, .95, 180, .13)
     m.line('white', 171.7, -3.1, 171.7, 3.8, .26)
     m.line('white', 189, 1.6, 224, 1.4, .12, 1.2, 1.7)
     m.lay(plan, P, road, ['white'])

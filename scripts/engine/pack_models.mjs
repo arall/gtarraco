@@ -8,8 +8,8 @@ import { gzipSync } from 'node:zlib';
 import { MeshoptEncoder as E } from 'meshoptimizer';
 import { MAGIC, openModel } from '../../src/engine/packed_model.js';
 
-/** Heights in rows, not models: the server's gzip is enough for them. */
-const GRIDS = /^city\/(ground|ground_houses|far|balco|ferrers|palmeres|prim|prim_base|prim_plot|seafront|walls)\.bin$/;
+/** Heights in rows and turns of bones, not models: the server's gzip is enough for them. */
+const GRIDS = /^(city\/(ground|ground_houses|far|balco|ferrers|palmeres|prim|prim_base|prim_plot|seafront|walls)|people\/folk\/gait)\.bin$/;
 const json = (b, at, size) => JSON.parse(new TextDecoder().decode(b.subarray(at, at + size)));
 const u32 = (b, at) => new DataView(b.buffer, b.byteOffset).getUint32(at, true);
 

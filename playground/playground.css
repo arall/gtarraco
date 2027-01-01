@@ -33,3 +33,6 @@ main.wide { max-width: 1300px; margin: 20px auto; }
 #results td { padding: 2px 4px; border-top: 1px solid #454e56; }
 .bad { color: #ff8f8f; }
 #spoken { position: fixed; left: 50%; bottom: 40px; max-width: 46vw; transform: translateX(-50%); font-size: 20px; text-align: center; text-shadow: 0 0 3px #000, 0 0 6px #000; pointer-events: none; }
+#reporting { position: fixed; right: 12px; top: 12px; width: min(300px, calc(100vw - 24px)); box-sizing: border-box; padding: 12px; border-radius: 10px; background: rgb(24 28 32 / .92); }
+#reporting[hidden] { display: none; }
+#reporting textarea { display: block; width: 100%; box-sizing: border-box; margin-bottom: 8px; padding: 8px; border: 1px solid #59626b; border-radius: 6px; font: inherit; color: inherit; background: #343c44; resize: vertical; }

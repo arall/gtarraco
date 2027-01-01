@@ -1,4 +1,8 @@
 /** How the player moves, a step at a time: riding, walking, driving, flying; `pose` puts bike, body or car in its place. */
+import { Paces, Stride } from '../street/stride.js';
+
+const WALKS = 1.55, RUNS = 5.2, CREEPS = 1.1, FALLS = 1.5;   // m/s on foot; metres of drop behind a wall over which he does not jump
+
 export function setupMoving(my) {
   const { scene, ground, blocks, cars, traffic, trains, under, bike, walker, mine, shade, me, look, touch, fly, down, ahead, back, push, run } = my;
 
@@ -40,20 +44,29 @@ export function setupMoving(my) {
     me.pitch += (Math.atan(slope) - me.pitch) * Math.min(1, dt * 8);
   }
 
+  const floor = (x, z) => (me.low ? under.space(x, z)?.floor ?? me.y : ground.top(x, z));
+  const stride = my.stride = walker && new Stride(walker, floor), paces = new Paces(), last = { x: 0, z: 0 };
+  const afoot = () => me.mode === 'foot' && !fly.on && my.intro >= 1 && !my.waiting && !my.play.paused && !my.play.jack?.on && !my.play.transit?.trip && !my.play.calls?.riding;
+  let ducks = false;
+  function leap() { if (!stride || !afoot()) return; ducks = false; stride.jump(); }
+  function duck() { if (stride && afoot()) ducks = !ducks; }
+  /** In a jump he gets over a low wall, but not down from a height; the walls of houses are too high for it. */
+  function over(p) {
+    const clears = stride?.clears ?? 0, l = Math.hypot(p.x - me.x, p.z - me.z); if (!clears || l < 1e-4) return 0;
+    const x = p.x + (p.x - me.x) / l * 0.8, z = p.z + (p.z - me.z) / l * 0.8, free = { ...p }; if (!blocks.push(free, 0.28, me.y)) return 0;
+    return ground.top(x, z) > me.y - FALLS ? clears : 0;
+  }
+
   function walk(dt) {
     if (!drivingAsked && cars?.nearest(me.x, me.z, 20)) askDriving();
     my.driving?.prepare(me.x, me.z);   // he may get into a car here
     const on = (down('KeyW', 'ArrowUp') ? 1 : 0) - (down('KeyS', 'ArrowDown') ? 1 : 0) + touch.y, side = (down('KeyD', 'ArrowRight') ? 1 : 0) - (down('KeyA', 'ArrowLeft') ? 1 : 0) + touch.x;
     const goes = on || side; if (my.play.jack?.on) { my.play.jack.walk(dt, !!goes); return; }
-    const want = my.play.sprint(goes && down('ShiftLeft', 'ShiftRight'), dt) ? 5.2 : goes ? 1.55 : 0;
-    me.v += (want - me.v) * Math.min(1, dt * 8);
-    if (!goes && me.v < 0.05) me.v = 0;
-    if (goes) {   // towards where one looks; the eye stays, the body turns
-      const turn = Math.atan2(Math.sin(look.yaw - Math.atan2(side, on)), Math.cos(look.yaw - Math.atan2(side, on))) * Math.min(1, dt * 10);
-      me.yaw += turn; look.yaw -= turn;
-    }
-    const p = { x: me.x - Math.sin(me.yaw) * me.v * dt, z: me.z - Math.cos(me.yaw) * me.v * dt };
-    if (ground.inside(p.x, p.z, 12) && ground.at(p.x, p.z) > -0.25) { if (me.low) me.low = under.hold(p, 0.28); else { run(push(p, 0.28, ground.top(p.x, p.z))); me.low = under.well(p.x, p.z); } me.x = p.x; me.z = p.z; }
+    const runs = my.play.sprint(goes && down('ShiftLeft', 'ShiftRight'), dt); if (runs) ducks = false;
+    // towards where one looks; the eye stays, the body turns
+    const was = me.yaw, p = paces.go(me, runs ? RUNS : !goes ? 0 : ducks ? CREEPS : WALKS, goes ? me.yaw + look.yaw - Math.atan2(side, on) : me.yaw, dt, stride?.grip); let hit = null;
+    if (ground.inside(p.x, p.z, 12) && ground.at(p.x, p.z) > -0.25) { if (me.low) me.low = under.hold(p, 0.28); else { hit = push(p, 0.28, ground.top(p.x, p.z) + over(p)); run(hit); me.low = under.well(p.x, p.z); } } else { p.x = me.x; p.z = me.z; paces.halt(); }
+    paces.went(me, p.x, p.z, p.yaw, hit); look.yaw -= me.yaw - was;
     me.y += ((me.low ? under.space(me.x, me.z).floor : ground.top(me.x, me.z)) - me.y) * Math.min(1, dt * 18);
   }
 
@@ -75,12 +88,17 @@ export function setupMoving(my) {
 
   /** Puts what the player moves in its place. */
   function pose(dt) {
-    mine.visible = !fly.on; me.stamp++;
+    mine.visible = !fly.on; me.stamp++; if (!(me.mode === 'foot' && !fly.on && !my.play?.jack?.on && !my.play?.transit?.trip && !my.play?.calls?.riding)) { stride?.drop(); ducks = false; }
     if (me.mode === 'bike') {
       bike.group.position.set(me.x, me.y, me.z); bike.group.rotation.set(me.pitch, me.yaw, 0, 'YXZ'); bike.group.updateMatrixWorld(true);
       bike.pose(me.rolled, me.pedal, me.steer, me.lean); walker?.ride(bike, me, dt);
     } else if (me.mode === 'foot') {
-      if (walker && !my.play.transit?.trip) { walker.group.position.set(me.x, me.y, me.z); walker.group.rotation.set(0, me.yaw, 0, 'YXZ'); walker.move(me.v, dt); my.play.jack?.pose(dt); }
+      if (walker && !my.play.transit?.trip) { walker.group.position.set(me.x, me.y, me.z); walker.group.rotation.set(0, me.yaw, 0, 'YXZ'); 
+        // Taking a car has poses of its own, laid over the plain walk; who flies or rides along is not seen walking.
+        if (my.play?.jack?.on || fly.on || my.play?.calls?.riding) walker.move(me.v, dt);
+        else { const gone = Math.hypot(me.x - last.x, me.z - last.z), k = dt > 0 && gone < 1 ? 1 / dt : 0; stride.crouch(ducks); stride.update(dt, { x: me.x, y: me.y, z: me.z, yaw: me.yaw, look: me.yaw + look.yaw, vx: (me.x - last.x) * k, vz: (me.z - last.z) * k }); }
+        my.play?.jack?.pose(dt);
+      }
     } else {
       my.car.group.position.set(me.x, my.car.y, me.z); my.car.group.rotation.set(my.car.pitch, me.yaw, my.car.roll, 'YXZ');
       my.car.wheels.forEach(({ hub, w, q, front }, i) => {
@@ -89,6 +107,7 @@ export function setupMoving(my) {
         w.rotation.set((q < 0 ? 1 : -1) * (s?.turned ?? me.rolled / my.car.kind.radius), q < 0 ? Math.PI : 0, 0.13 * (my.car.harm?.bent[i] ?? 0), 'YXZ');   // one that is bent wobbles
       });
     }
+    last.x = me.x; last.z = me.z;
     // From the saddle one sees one's arms and legs, on foot nothing of oneself.
     const own = !my.behind && my.intro >= 1; if (walker) { walker.group.visible = me.mode !== 'car' && !(own && me.mode === 'foot'); walker.headless(own); } if (me.mode === 'bike') bike.group.visible = true;
     if (walker && my.play.calls?.riding) walker.group.visible = false;
@@ -112,5 +131,5 @@ export function setupMoving(my) {
     fly.y = Math.min(900, Math.max(me.y + 1.6, fly.y + fly.vy * dt));
   }
 
-  Object.assign(my, { ride, walk, drive, soar, pose, condition });
+  Object.assign(my, { leap, duck, ride, walk, drive, soar, pose, condition });
 }

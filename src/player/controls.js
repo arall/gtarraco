@@ -25,7 +25,8 @@ export function setupControls(my) {
     if (e.code === 'KeyZ') peek();
     if (e.code === 'KeyC') my.third = !my.third;
     if (e.code === 'KeyE' && !fly.on && my.intro >= 1 && !my.play.use()) { if (me.mode === 'bike') my.third = true; change(); }
-    if (e.code === 'KeyQ' && !fly.on) my.play.serve();
+    if (e.code === 'Space') my.leap();
+    if (e.code === 'KeyQ' && !fly.on) { if (me.mode === 'foot') my.duck(); else my.play.serve(); }
     if (e.code === 'KeyB' && !fly.on) callBike();
     if (e.code === 'KeyR') rescue();
     if (e.code === 'KeyF' && fly.on) { land(); return; }

@@ -31,6 +31,7 @@ function colour({ years, paints }, year, a, b) {
 /** Cars drawn together: a row of instances for each kind and each of its levels, and for each kind of wheel. `show` puts a mesh in its place. */
 export class Rows {
   constructor(cars, each, most, show) {
+    (cars.drawn ??= []).push(this);   // all rows there are
     Object.assign(this, { cars, each, show, kinds: {}, one: new THREE.Matrix4(), size: new THREE.Vector3(), turn: new THREE.Euler() });
     this.rims = Object.fromEntries(Object.entries(cars.wheels).map(([rim, shapes]) => [rim, shapes.slice(1).map((g) => show(new THREE.InstancedMesh(g, cars.round, most * 4)))]));
   }
@@ -46,7 +47,20 @@ export class Rows {
     this.kinds[name] = { meshes, k }; return meshes;
   }
 
-  begin() { for (const { meshes } of Object.values(this.kinds)) for (const m of meshes) m.count = 0; for (const l of Object.values(this.rims)) for (const m of l) m.count = 0; }
+  /** From now on this kind wears its model in all levels (fine.js); the meshes stay, for others hold them. */
+  remodel(name) {
+    const kind = this.kinds[name], { levels, body, pane, round } = kind.k.fine.rows(kind.k); kind.panes = [];
+    const dress = (shape, codes) => { const g = new THREE.BufferGeometry(); for (const [n, a] of Object.entries(shape.attributes)) g.setAttribute(n, a); g.setIndex(shape.index); g.setAttribute('code', codes); return g; };
+    kind.rims = levels.map((level, i) => {
+      const m = kind.meshes[i], wheel = this.show(new THREE.InstancedMesh(level.wheel, round, this.each * 4)); m.geometry = dress(level.body, m.codes); m.material = body; wheel.layers.mask = m.layers.mask; wheel.name = this.rims[kind.k.rim][0].name;
+      if (level.glass) { const q = this.show(new THREE.InstancedMesh(dress(level.glass, m.codes), pane, this.each)); q.instanceMatrix = m.instanceMatrix; q.castShadow = false; q.layers.mask = m.layers.mask & ~(1 << SHADOW); kind.panes.push([q, m]); }
+      return wheel;
+    });
+  }
+  /** Every row of wheels: those by rule, and each model's own. */
+  *wheels() { for (const l of Object.values(this.rims)) yield* l; for (const { rims } of Object.values(this.kinds)) if (rims) yield* rims; }
+
+  begin() { for (const { meshes } of Object.values(this.kinds)) for (const m of meshes) m.count = 0; for (const m of this.wheels()) m.count = 0; }
 
   /** Tells which levels a car `far` metres away wears; it goes to a coarser one a little later than it came. */
   static level(c, far) {
@@ -56,15 +70,15 @@ export class Rows {
 
   /** `at`: its place; `rolled`, `steer`: of its wheels, in metres and radians. False when there is no room for it. */
   add(c, at, rolled = 0, steer = 0) {
-    const { meshes, k } = this.kinds[c.name], { level = 0 } = c, m = meshes[level], i = m.count, rims = this.rims[k.rim][level]; if (i === m.instanceMatrix.count) return false;
+    const { meshes, k, rims: own } = this.kinds[c.name], { level = 0 } = c, m = meshes[level], i = m.count, rims = (own ?? this.rims[k.rim])[level]; if (i === m.instanceMatrix.count) return false;
     m.count++; m.setMatrixAt(i, at); m.setColorAt(i, c.colour); m.codes.setXY(i, c.code.x, c.code.y);
     for (const q of [-1, 1]) for (const [j, a] of k.axles.entries()) if (rims.count < rims.instanceMatrix.count) rims.setMatrixAt(rims.count++, this.one.makeRotationFromEuler(this.turn.set((q < 0 ? 1 : -1) * rolled / k.radius, (q < 0 ? Math.PI : 0) + (j ? 0 : steer), 0, 'YXZ')).scale(this.size.setScalar(k.radius)).setPosition(q * k.track, k.radius, a - k.L / 2).premultiply(at));
     return true;
   }
 
   sent() {
-    for (const l of Object.values(this.rims)) for (const m of l) if (m.visible = m.count > 0) m.instanceMatrix.needsUpdate = true;
-    for (const { meshes } of Object.values(this.kinds)) for (const m of meshes) if (m.visible = m.count > 0) m.codes.needsUpdate = m.instanceMatrix.needsUpdate = m.instanceColor.needsUpdate = true;
+    for (const m of this.wheels()) if (m.visible = m.count > 0) m.instanceMatrix.needsUpdate = true;
+    for (const { meshes, panes = [] } of Object.values(this.kinds)) { for (const m of meshes) if (m.visible = m.count > 0) m.codes.needsUpdate = m.instanceMatrix.needsUpdate = m.instanceColor.needsUpdate = true; for (const [q, m] of panes) { q.count = m.count; q.visible = m.visible; } }
   }
 }
 
@@ -158,10 +172,10 @@ export class Cars {
     skin.setIndex(k.body.index); return { material, skins: [skin] };
   }
 
-  /** Models with a cabin for cars with a skin of their own; until they are here, and where one fails, that skin is the one by rule. `warm`: has the card compile what they wear. */
+  /** Cars modelled from photographs; until they are here, and where one fails, all go by the rule. `warm`: has the card compile what they wear, and waits for it. */
   async fetchFine(warm) {
     await Promise.all(Object.entries(this.kinds).filter(([, k]) => k.modelled).map(async ([name, k]) => {
-      try { k.fine = await fetchFine(name); warm?.(k.fine.samples(k)); } catch (e) { console.warn('no model of', name, e); }
+      try { const fine = await fetchFine(name), { some, worn } = fine.samples(k); await warm?.(some, worn); k.fine = fine; for (const rows of this.drawn) if (rows.kinds[name]) rows.remodel(name); this.eye.x = 1e9; } catch (e) { console.warn('no model of', name, e); }
     }));
   }
 
@@ -181,10 +195,13 @@ export class Cars {
   /** Takes a parked car to drive it. */
   take(c) { this.all.splice(this.all.indexOf(c), 1); this.free(c); return this.raise(c); }
 
-  /** Leaves the driven car where it is. One without a dent is drawn with the others again. */
-  leave(c) {
+  /** Without a dent it is drawn with the others again. */
+  rest(c) { if (!c.group || c.hurt) return; this.fold(c); this.stand(c); }
+
+  /** Leaves the driven car where it is, drawn with the others again unless it has a dent or somebody still holds its door (`open`). */
+  leave(c, open = false) {
     c.left = true;   // it may stand in the road
-    if (c.hurt) { this.loose.add(c.group); this.pose(c); } else { this.fold(c); this.stand(c); }
+    if (c.hurt || open) { this.loose.add(c.group); this.pose(c); } else this.rest(c);
     this.stop(c); this.all.push(c); this.eye.x = 1e9;
     return c;
   }

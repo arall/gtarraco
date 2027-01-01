@@ -3,9 +3,10 @@ import { fetchModel } from '../engine/packed_model.js';
 import { AROUND, GLYPHS, GRAIN, SIGNS } from './car.js';
 
 /**
- * Cars modelled from photographs, with a cabin: worn by those with a skin of their own (`Cars.raise`), for all others go by the rule of car.js. An entry of the catalogue with `modelled` has
+ * Cars modelled from photographs, with a cabin. An entry of the catalogue with `modelled` has
  * public/cars/fine/<name>.bin and two pictures, made by scripts/street/car_models/bake.py; its head says what a point holds. Forward is -z, 0 midway between the axles.
- * One draw for the body, one for its glass, two for the driver's door, one for the steering wheel, one for each wheel.
+ * With a skin of its own (`Cars.raise`): one draw for the body, one for its glass, two for the driver's door, one for the steering wheel, one for each wheel. In rows (`Rows.remodel`) three
+ * lighter levels: the near one in two draws, body and glass, the others in one, their panes dark; and one draw for the wheels of each.
  */
 const TURNS = 9;   // radians of the steering wheel for one of the front wheels (guessed: a turn and a half to the end)
 
@@ -20,7 +21,7 @@ export function unpackFine(buffer) {
   return { meshes: out, about };
 }
 
-/** `uniforms`: sheet, gloss, signs, code, plates, cityReflection. */
+/** `uniforms`: sheet, gloss, signs, own (the number of the plate; in rows each has its `code`), plates, cityReflection. */
 function stuff(uniforms, glass, dented) {
   const m = new THREE.MeshStandardMaterial({ side: glass ? THREE.FrontSide : THREE.DoubleSide, transparent: glass, depthWrite: !glass });
   if (dented) m.defines.DENTED = '';
@@ -28,31 +29,38 @@ function stuff(uniforms, glass, dented) {
   m.onBeforeCompile = (s) => {
     Object.assign(s.uniforms, uniforms);
     s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>
-      attribute vec4 tone, sheen; attribute vec2 place; varying vec4 vTone, vSheen; varying vec2 vPlace; varying vec3 vOn;
+      attribute vec4 tone, sheen; attribute vec2 place; varying vec4 vTone, vSheen; varying vec2 vPlace; varying vec3 vOn; flat varying vec2 vCode; uniform vec2 own;
+      #ifdef USE_INSTANCING
+      attribute vec2 code;
+      #endif
       #ifdef DENTED
       attribute vec3 rest; attribute float hurt; varying float vHurt;
       #endif`).replace('#include <begin_vertex>', `#include <begin_vertex>
-      vTone = tone; vSheen = sheen; vPlace = place; vOn = position;
+      vTone = tone; vSheen = sheen; vPlace = place; vOn = position; vCode = own;
+      #ifdef USE_INSTANCING
+      vCode = code;
+      #endif
       #ifdef DENTED
       vOn = rest; vHurt = hurt;
       #endif`);
     s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
-      varying vec4 vTone, vSheen; varying vec2 vPlace; varying vec3 vOn; uniform sampler2D sheet, gloss, signs; uniform vec2 code, plates; uniform samplerCube cityReflection; vec2 sheenHere;
+      varying vec4 vTone, vSheen; varying vec2 vPlace; varying vec3 vOn; flat varying vec2 vCode; uniform sampler2D sheet, gloss, signs; uniform vec2 plates; uniform samplerCube cityReflection; vec2 sheenHere;
       #ifdef DENTED
       varying float vHurt;
       ${GRAIN}
       #endif
-      ${AROUND}`).replace('#include <color_fragment>', `{
+      ${AROUND}`).replace('#include <color_fragment>', `#include <color_fragment>
+      {
         if (vSheen.w > .95 && !gl_FrontFacing) discard;
         float kind = floor(vSheen.z * 255. / 64. + .5); vec2 ax = dFdx(vPlace), ay = dFdy(vPlace), px = dFdx(vOn.xy), py = dFdy(vOn.xy);
-        vec3 own = diffuseColor.rgb; diffuseColor = vec4(pow(vTone.rgb, vec3(2.2)), vTone.a); sheenHere = vSheen.xy;
-        if (kind == 1.) { if (gl_FrontFacing) diffuseColor.rgb = own; else { diffuseColor.rgb = vec3(.012); sheenHere = vec2(.95, 0.); } }   // the back of the metal is in the dark
+        vec3 dye = diffuseColor.rgb; diffuseColor = vec4(pow(vTone.rgb, vec3(2.2)), vTone.a); sheenHere = vSheen.xy;
+        if (kind == 1.) { if (gl_FrontFacing) diffuseColor.rgb = dye; else { diffuseColor.rgb = vec3(.012); sheenHere = vec2(.95, 0.); } }   // the back of the metal is in the dark
         else if (kind == 2.) { diffuseColor.rgb = textureGrad(sheet, vPlace, ax, ay).rgb; sheenHere = textureGrad(gloss, vPlace, ax, ay).rg; }
         else if (kind == 3.) { // the number of this very car, as in car.js
           vec2 q = vec2(vOn.z < 0. ? -vOn.x : vOn.x, vOn.y - (vOn.z < 0. ? plates.x : plates.y)); float cell = (q.x + .205) / .062, i = floor(cell);
           if (i > 3.) { cell -= .35; i = floor(cell); }
           if (abs(q.y) < .042 && i >= 0. && i < 7. && cell < 7. && dot(px, px) < .0009) {
-            float many = ${SIGNS.length}., v = i < 4. ? code.x : code.y, g = mod(floor(v / pow(many, i < 4. ? 3. - i : 6. - i) + .002), many);
+            float many = ${SIGNS.length}., v = i < 4. ? vCode.x : vCode.y, g = mod(floor(v / pow(many, i < 4. ? 3. - i : 6. - i) + .002), many);
             diffuseColor.rgb = textureGrad(signs, vec2((g + fract(cell)) / many, ${GLYPHS.at} + (.5 - q.y / .084) * ${GLYPHS.high}), px * vec2(16. / many, 0.), vec2(0., py.x * .1 + px.y * .1)).rgb;
           }
         }
@@ -78,7 +86,7 @@ function stuff(uniforms, glass, dented) {
 export class Fine {
   constructor({ meshes, about }, sheet, gloss) { Object.assign(this, { meshes, about, sheet, gloss, plain: null }); }
 
-  uniforms(k, code) { return { sheet: { value: this.sheet }, gloss: { value: this.gloss }, signs: { value: k.map }, code: { value: code }, plates: { value: new THREE.Vector2(...this.about.plates) }, cityReflection: k.material.userData.cityReflection }; }
+  uniforms(k, code) { return { sheet: { value: this.sheet }, gloss: { value: this.gloss }, signs: { value: k.map }, own: { value: code }, plates: { value: new THREE.Vector2(...this.about.plates) }, cityReflection: k.material.userData.cityReflection }; }
 
   /** All that one car wears; its wheels come from `wheel`. */
   wear(c, k) {
@@ -98,8 +106,17 @@ export class Fine {
 
   wheel() { return new THREE.Mesh(this.meshes.wheel, this.plain); }
 
-  /** For `compileAhead`. */
-  samples(k) { const some = new THREE.Group(), w = this.wear({ code: new THREE.Vector2() }, k); some.add(...w.parts); some.traverse((m) => { m.receiveShadow = true; }); return some; }
+  /** What cars wear in rows, level by level. */
+  rows(k) {
+    const { meshes } = this; this.many ??= Object.fromEntries([['body', false], ['pane', true], ['round', false]].map(([n, glass]) => [n, stuff(this.uniforms(k, new THREE.Vector2()), glass, false)]));
+    return { ...this.many, levels: ['near', 'light', 'far'].map((n) => ({ body: meshes[n], glass: meshes[`${n}_glass`], wheel: meshes[`${n}_wheel`] })) };
+  }
+
+  /** For `compileAhead`: meshes with all that is worn, and what that is. */
+  samples(k) {
+    const some = new THREE.Group(), w = this.wear({ code: new THREE.Vector2() }, k), { levels: [near], body, pane, round } = this.rows(k), row = (g, m, dyed) => { const q = new THREE.InstancedMesh(g, m, 1); if (dyed) q.setColorAt(0, new THREE.Color()); return q; };
+    some.add(...w.parts, row(near.body, body, true), row(near.glass, pane), row(near.wheel, round)); const worn = new Set(); some.traverse((m) => { m.receiveShadow = true; if (m.material) worn.add(m.material); }); return { some, worn: [...worn] };
+  }
 }
 
 export async function fetchFine(name) {

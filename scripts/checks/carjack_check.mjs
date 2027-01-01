@@ -22,7 +22,7 @@ async function stage(temper, { x = 11, z = -2.4, v = 0 } = {}) {
   const door = { hinge: new THREE.Group(), swing(v) { this.open = v; }, end() { this.gone = true; } }, walker = body({ sex: 'man', rhythm: 0.5 }), camera = { position: new THREE.Vector3() };
   const jack = new Carjack({ me, traffic, cars, crowd, extras, blocks, ground, cries, walker, door: () => door, board(o) { got.boarded = o; me.mode = 'car'; }, report: (o) => got.told.push(o), fails: () => { got.lost = true; }, robbed: () => got.robbed++ });
   const step = (goes = false) => { traffic.time += DT; const player = { x: me.x, z: me.z, y: 0, yaw: me.yaw, v: 0, long: 0.25, wide: 0.3 }; if (jack.on) { jack.walk(DT, goes); walker.group.position.set(me.x, me.y, me.z); walker.move(me.v, DT); jack.pose(DT); } cries.update(DT, player); jack.update(DT, player, camera); if (c.lane) traffic.drive(c, DT, [], []);
-    for (const w of [walker, jack.act?.o.walker]) if (w) for (const b of Object.values(w.bones)) assert(Number.isFinite(b.quaternion.x + b.quaternion.w + b.position.y), 'a bone without a place'); };
+    for (const w of [walker, jack.act?.o?.walker]) if (w) for (const b of Object.values(w.bones)) assert(Number.isFinite(b.quaternion.x + b.quaternion.w + b.position.y), 'a bone without a place'); };
   return { jack, traffic, c, cars, me, got, crowd, step, door, cries, until(f, most = 12) { let t = 0; while (!f() && t < most) { step(); t += DT; } assert(f(), `not reached after ${most} s: ${f}`); return t; } };
 }
 
@@ -56,4 +56,19 @@ for (const [name, temper] of [['timid', 0.1], ['normal', 0.5], ['hot', 0.9]]) {
 { // every line is spoken, by everybody who may have to say it
   const { lines, cast } = read('street/lines'), { lines: done } = read('street/recordings'), by = Object.fromEntries(lines.map((l) => [l.id, l]));
   for (const id of ['order', 'effort', 'pulled', 'plead', 'robbed', 'calls', 'theft']) { by[id].say.forEach((q, n) => { assert(q.es && q.en && existsSync(`public/street/${done[`${id}_${n}_${q.by}`]?.file}`), `${id} ${n}`); }); for (const v of cast[by[id].who]) assert(by[id].say.some((q) => q.by === v), `${id}: nothing for ${v}`); } }
+// ---- a parked car: in and out through its door (src/play/parked.js)
+async function beside(x, z) {
+  const s = await stage(0.5), c = { name: 'test', x: 30, y: 0, z: 30, yaw: 0 }; s.cars.all.push(c); s.rested = 0; s.cars.rest = (o) => { s.rested++; delete o.group; }; Object.assign(s.me, { x: 30 + x, z: 30 + z, yaw: 0 }); return { ...s, p: c, parked: s.jack.parked, rested: () => s.rested };
+}
+{ // in: reach, open, enter, aboard; the door is put away
+  const s = await beside(-2, 1), seen = new Set(); assert(s.parked.begin(s.p)); assert(s.jack.on && !s.parked.begin(s.p)); const t = s.until(() => { seen.add(s.jack.act?.phase); return s.got.boarded; }); assert.equal(s.got.boarded, s.p); assert(t < 2.2, `quick: ${t}`); assert(seen.has('open') && seen.has('enter')); assert(s.door.gone && !s.jack.on); assert(!s.got.told.length); }
+{ // from the other side he goes round it
+  const s = await beside(2, 1); assert(s.parked.begin(s.p)); s.until(() => s.jack.act?.phase === 'open', 5); assert(s.me.x < 30); }
+{ // a wall along the driver's side: no scene, he is simply in
+  const s = await beside(2, 1); s.jack.blocks.add([28.7, 20], [28.7, 40], 3); assert(!s.parked.begin(s.p)); assert(!s.jack.on); assert(!s.parked.lets(s.p)); }
+{ // he walks off, or is put elsewhere: the car stands as before
+  const s = await beside(-2, 3); s.parked.begin(s.p); s.until(() => s.p.group); s.step(); s.step(true); assert(!s.jack.on && !s.got.boarded && !s.p.group); assert.equal(s.rested(), 1);
+  const q = await beside(-2, 1); q.parked.begin(q.p); q.until(() => q.jack.act?.phase === 'enter'); q.jack.stop(); assert(!q.jack.on && !q.got.boarded && !q.p.group && q.door.gone); }
+{ // out: beside the car, and the door falls shut behind him
+  const s = await beside(0, 0); s.cars.raise(s.p); assert(s.parked.lets(s.p)); s.parked.out(s.p); s.until(() => !s.jack.on, 1.5); assert(s.me.x < 30 - 0.89 - 0.2); assert(s.p.group, 'still open'); s.until(() => !s.p.group, 1); assert(s.door.gone); assert.equal(s.rested(), 1); }
 console.log('Carjack OK');

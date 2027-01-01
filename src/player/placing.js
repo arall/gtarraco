@@ -37,17 +37,21 @@ export function setupPlacing(my) {
     if (jack && far(jack) < far(c)) return { jack };
     return c ? { car: c } : null;
   }
-  function change() {
+  /** `quick`: at once, without opening a door. */
+  function change(quick) {
     if (mapOnly || me.low || my.play?.transit?.trip || my.play?.jack?.on || my.play?.calls?.riding) return;
     if (me.mode === 'foot') {
       const to = offer(), b = bike.group.position;
-      if (to?.bike) { put(b.x, b.z, bike.group.rotation.y); me.mode = 'bike'; } else if (to?.jack) my.play.jack.begin(to.jack); else if (to) board(to.car); else return;
+      if (to?.bike) { put(b.x, b.z, bike.group.rotation.y); me.mode = 'bike'; } else if (to?.jack) my.play.jack.begin(to.jack); else if (to) { if (quick || !my.play?.jack?.parked.begin(to.car)) board(to.car); } else return;
     } else {
       if (Math.abs(me.v) > 2.5) return;
       const wide = me.mode === 'car' ? my.car.kind.W / 2 + 0.45 : 0.6, yaw = me.yaw, s = Math.sin(yaw), c = Math.cos(yaw);
       // on the left as one does, or on the right where a wall is
       const side = [-1, 1].find((q) => blocks.free(me.x, me.z, me.x + q * c * (wide + 0.3), me.z - q * s * (wide + 0.3), me.y + 0.5) === 1) ?? -1;
-      if (me.mode === 'car') { my.driving?.remove(); cars.leave(Object.assign(my.car, { x: me.x, z: me.z, yaw })); my.car = null; doors(me.x, me.z); }
+      const parked = !quick && me.mode === 'car' && side < 0 && !fly.on ? my.play?.jack?.parked : null, own = my.car;
+      if (me.mode === 'car') Object.assign(own, { x: me.x, z: me.z, yaw });
+      if (parked?.lets(own)) { my.driving?.remove(); cars.leave(own, true); my.car = null; me.mode = 'foot'; const [x, z] = [me.x, me.z]; put(x, z, yaw); parked.out(own); return; }
+      if (me.mode === 'car') { my.driving?.remove(); cars.leave(own); my.car = null; doors(me.x, me.z); }
       put(me.x + side * c * wide, me.z - side * s * wide, yaw);
       me.mode = 'foot';
     }

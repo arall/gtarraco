@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { random } from '../city/buildings.js';
 import { Door, opening, seat } from '../street/door.js';
 import { enters } from '../street/fright.js';
+import { Parked } from './parked.js';
 import { dragged, drives, ducks, grabs, hauls, points, telephones, threatens, yields } from '../street/scuffle.js';
 
 /**
@@ -27,7 +28,7 @@ export class Carjack {
    * `board(car)` puts the player into a car of his own; `report(victim)` tells the police; `heard(kind, strength, x, z)` is for the ear; `fails()` when the car got away;
    * `robbed(card)`: who will remember it.
    */
-  constructor(own) { Object.assign(this, { door: (c) => new Door(c), heard() {}, fails() {}, robbed() {} }, own, { act: null, people: [], dice: random(4811), time: 0 }); }
+  constructor(own) { Object.assign(this, { door: (c) => new Door(c), heard() {}, fails() {}, robbed() {} }, own, { act: null, people: [], dice: random(4811), time: 0, parked: new Parked(this) }); }
 
   get on() { return !!this.act; }
 
@@ -65,18 +66,19 @@ export class Carjack {
 
   /** Breaks it off; the driver, if he still sits there, drives away. */
   stop() {
-    const a = this.act; if (!a) return; this.act = null; const { c, o } = a, own = a.own ?? a.ready, door = a.door ?? a.hung; door?.end(); this.me.v = 0;
+    const a = this.act; if (!a) return; if (a.parked) { this.parked.stop(); return; } this.act = null; const { c, o } = a, own = a.own ?? a.ready, door = a.door ?? a.hung; door?.end(); this.me.v = 0;
     if (a.out) { if (!a.told) this.report(o); return; }
     this.extras.free(o); if (own) this.cars.fold(own); if (c.robbed === a) { c.robbed = null; if (c.lane) this.scares(c); }
   }
   /** He may still think better of it: until the driver is out. */
-  cancel() { if (this.act && !this.act.out) this.stop(); }
+  cancel() { if (this.act?.parked) this.parked.cancel(); else if (this.act && !this.act.out) this.stop(); }
   scares(c) { c.fear = 9; c.from = { x: this.me.x, z: this.me.z }; }
 
   next(phase) { Object.assign(this.act, { phase, t: 0, start: { x: this.me.x, z: this.me.z, yaw: this.me.yaw } }); }
 
   /** The player's part, instead of walking; `goes`: he pushes a key to go somewhere. */
   walk(dt, goes) {
+    if (this.act.parked) { this.parked.walk(dt, goes); return; }
     const a = this.act, { me } = this, { c, o } = a; a.t += dt;
     if (!a.out) { if (!c.lane || (a.own && c.robbed !== a)) { this.stop(); return; } if (!goes) a.still = true; else if (a.still) { this.stop(); return; } }
     this[a.phase](a, dt, c, o); if (this.act === a) me.y += (this.ground.top(me.x, me.z) - me.y) * Math.min(1, dt * 18);
@@ -147,9 +149,9 @@ export class Carjack {
 
   /** Everybody but the player, before the crowd moves; `player` as the crowd knows him. */
   update(dt, player, camera) {
-    this.time += dt; const { act: a, shouts } = this;
+    this.time += dt; this.parked.update(dt); const { act: a, shouts } = this;
     if (shouts && this.time > shouts.at) { this.shouts = null; if (!shouts.o.fallen) this.cries?.cry('theft', 'theft', 'walker', shouts.o, { sex: shouts.o.card?.sex }); }
-    if (a?.own && !a.out) { if (!a.c.lane || a.c.robbed !== a) this.stop(); else this.seated(a, dt, camera); }
+    if (a?.own && !a.out && !a.parked) { if (!a.c.lane || a.c.robbed !== a) this.stop(); else this.seated(a, dt, camera); }
     this.people = this.people.filter((o) => this.mind(o, dt, player, camera));
   }
 
@@ -180,6 +182,7 @@ export class Carjack {
 
   /** The player's body, after it has been put in its place and has walked. */
   pose(dt) {
+    if (this.act?.parked) { this.parked.pose(); return; }
     const a = this.act, { walker: w, me } = this; if (!a?.own || !w) return; const { own, o, k } = a, { group } = w, P = new THREE.Vector3();
     if (a.phase === 'open') {
       const way = opening(k), handle = own.group.localToWorld(P.set(-k.W / 2 - 0.03, k.belt(k.doors[1]) - 0.1, way.to - 0.14)); if (a.t > 0.24) a.door.hinge.localToWorld(handle.set(-0.05, k.belt(k.doors[1]) - 0.1, way.to - way.from - 0.12));

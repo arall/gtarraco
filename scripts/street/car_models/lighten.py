@@ -1,6 +1,6 @@
 """Takes triangles out of a car of leon_car.py where they are not seen, and tells what each part costs before and after.
 
-python3 lighten.py CAR.npz LIGHT.npz [error] [part=error ...] [driven|street]      error: 1 for the finest car, more for lighter ones; driven: flat detail comes out of a picture (drawn.py); street: also without what is not seen from the pavement
+python3 lighten.py CAR.npz LIGHT.npz [error] [part=error ...] [driven|street|light|far]      error: 1 for the finest car, more for lighter ones; driven: flat detail comes out of a picture (drawn.py); street: also without what is not seen from the pavement; light and far: one closed shell, its panes dark, without a cabin
 What touches (skin, glass, frames, gaps) goes through as one mesh, so that no crack opens; one half is done and the other is its mirror. Where three
 parts meet nothing can be taken out: the walls down to sunken panes are left out and built again from the edges that remain. The normals of the skin are
 those of the solid it was cut from: light runs over few triangles as over many. LIGHT.npz holds them as `|n` and can be drawn with through.py like the full car.
@@ -20,7 +20,7 @@ import leon
 from drawn import Picture
 from parts import rim_edges
 
-SKIN = {'skin', 'frame', 'gap', 'skirt', 'windscreen', 'side glass', 'rear glass', 'tail pane', 'intake', 'fog', 'edge', 'reflector', 'headlamp'}
+SKIN = {'window', 'flat lamp', 'skin', 'frame', 'gap', 'skirt', 'windscreen', 'side glass', 'rear glass', 'tail pane', 'intake', 'fog', 'edge', 'reflector', 'headlamp'}
 # millimetres that a part may leave its place
 ERROR = {'lining': 4, 'arch': 4, 'floor': 4, 'wheel': 1.1, 'belt': 1, 'seat': 1.6, 'rear seat': 3, 'rear head rest': 3, 'badge': .25, 'letters': .3, 'dials': .2, 'intake net': 1.5, 'grille net': .8, 'vent': .5, 'knob': .3, 'console': .5, 'dashboard': .8, 'door card': 1.5, 'steering wheel': .5, 'silencer': 5, 'mirror': .5, 'handle': .5}
 BLUNT = {'wheel': 38, 'badge': 40, 'grille net': 40, 'intake net': 40, 'dipped beam': 16, 'main beam': 16}      # corners sharper than so many degrees stay corners; else 46
@@ -39,7 +39,12 @@ DRIVEN = {'tunnel': 3, 'skin': 1.8, 'light': .2, 'grille chrome': 1.2, 'grille r
 
 STREET = {**DRIVEN, 'skin': 4.4, 'light': .1, 'seat': 40, 'head rest': 20, 'rear seat': 45, 'rear head rest': 16, 'steering wheel': 16, 'dashboard': 22, 'badge': 3.5, 'mirror': 7, 'mirror foot': 14, 'handle': 9, 'inside mirror': 12, 'grille chrome': 4, 'grille rim': 6, 'fog frame': 12, 'spoiler': 6, 'rear wiper': 8, 'wiper': 8,
           'high brake light': 6, 'plate': 4, 'arch': 20, 'grille floor': 4, 'flat lamp': 0, 'flat wheel': 0}
-MADE = {'': {'wheel', 'bezel', 'dipped beam', 'main beam'}, 'driven': {'plain wheel', 'bezel', 'dipped beam', 'main beam'}, 'street': {'flat wheel', 'flat lamp'}}      # which make of wheel and lamp a level has
+LIGHT = {**STREET, 'skin': 12, 'light': .05, 'mirror': 14, 'badge': 9, 'grille chrome': 9, 'grille rim': 20, 'plate': 6, 'spoiler': 14, 'grille floor': 8, 'flat wheel': 7}
+FAR = {**LIGHT, 'skin': 24, 'light': .03, 'mirror': 22, 'flat wheel': 16}
+# Far off the parts of the skin grow together: joints are paint, a lamp is the picture of a lamp on the metal, all panes one dark band
+GROWN = {**{n: ('paint', 'skin') for n in ('skin', 'gap', 'reflector')}, **{n: ('black', 'skirt') for n in ('skirt', 'fog', 'intake')}, 'headlamp': ('bezel', 'flat lamp'), 'tail pane': ('red clear', 'tail pane'), **{n: ('window', 'window') for n in ('side glass', 'windscreen', 'rear glass')}, 'frame': ('black', 'frame')}
+LEFT = {'mirror', 'badge', 'grille chrome', 'grille floor', 'plate', 'flat wheel'}
+MADE = {'light': {'flat wheel'}, 'far': {'flat wheel'}, '': {'wheel', 'bezel', 'dipped beam', 'main beam'}, 'driven': {'plain wheel', 'bezel', 'dipped beam', 'main beam'}, 'street': {'flat wheel', 'flat lamp'}}      # which make of wheel and lamp a level has
 
 
 def clean(p, t):
@@ -93,13 +98,38 @@ def load(src):
     return out
 
 
+def grown(parts, far):
+    """One half of the skin as a few large pieces, panes back up in the metal; of the rest only what is in LEFT."""
+    some, out, j = {}, [], 0
+    while j < len(parts):
+        mat, name, p, t, twin = parts[j]
+        j += 1
+        if name not in SKIN:
+            if name in LEFT:
+                out.append((mat, name, p, t, twin))
+            continue
+        if name not in GROWN or not twin:
+            continue
+        if j < len(parts) and len(parts[j][2]) == 2 * len(p) and np.abs(parts[j][2][len(p):] - p).max() < 1e-6:
+            p = parts[j][2][:len(p)]
+            j += 1
+        key = ('window', 'window') if far and name == 'frame' else GROWN[name]
+        some.setdefault(key, []).append((p, t))
+    for (mat, name), list_ in some.items():
+        n = np.cumsum([0] + [len(p) for p, _ in list_])
+        out.append((mat, name, np.concatenate([p for p, _ in list_]), np.concatenate([t + k for (_, t), k in zip(list_, n)]), True))
+    return out
+
+
 def lighten(src, scale=1., own={}, level=''):
     parts, head, blob, meta = load(src), [], [], []
     picture = Picture([(m, n, p, t) for m, n, p, t, _ in parts]) if level else None
-    own = {**{'': {}, 'driven': DRIVEN, 'street': STREET}[level], **own}
+    own = {**{'': {}, 'driven': DRIVEN, 'street': STREET, 'light': LIGHT, 'far': FAR}[level], **own}
     other = set().union(*MADE.values()) - MADE[level]
     cap = lambda q: q[1] == 'badge' and np.abs(q[2][:, 0]).min() > .5      # the badge on a wheel, drawn in the street
-    parts = [q for q in parts if q[1] not in other and not (level and (q[1] in PICTURED or (q[1], q[0]) in PICTURED)) and not (level == 'street' and (q[1] in UNSEEN or cap(q)))]
+    parts = [q for q in parts if q[1] not in other and not (level and (q[1] in PICTURED or (q[1], q[0]) in PICTURED)) and not (level not in ('', 'driven') and (q[1] in UNSEEN or cap(q)))]
+    if level in ('light', 'far'):
+        parts = grown(parts, level == 'far')
     told = {}
 
     def give(P, N, T, error, light, what, flags=()):
@@ -175,7 +205,7 @@ def lighten(src, scale=1., own={}, level=''):
                 wall(sunk[0], sunk[1], e[(p[e][:, :, 0] > 2e-3).any(1)], p, p + sunk[2])
                 p = p + sunk[2]
             keep(mat, name, p, n, t, twin)
-        if len(what) > 1 and level != 'street':                                  # edges of arches and sill, where the skin ends, turn inwards
+        if len(what) > 1 and level in ('', 'driven'):                                  # edges of arches and sill, where the skin ends, turn inwards
             q, t, _ = clean(P, T)
             e = rim_edges(t)
             m = q[e]
@@ -187,7 +217,7 @@ def lighten(src, scale=1., own={}, level=''):
 if __name__ == '__main__':
     src, out, *rest = sys.argv[1:]
     scale = float(rest[0]) if rest else 1.
-    made, told = lighten(src, scale, {k: float(v) for k, v in (q.split('=') for q in rest[1:] if '=' in q)}, next((q for q in rest if q in ('driven', 'street')), ''))
+    made, told = lighten(src, scale, {k: float(v) for k, v in (q.split('=') for q in rest[1:] if '=' in q)}, next((q for q in rest if q in ('driven', 'street', 'light', 'far')), ''))
     np.savez(out, **made)
     print('LIGHT', sum(a for a, _ in told.values()), '->', sum(b for _, b in told.values()), 'triangles')
     print('LIGHT', ', '.join(f'{n} {a}->{b}' for n, (a, b) in sorted(told.items(), key=lambda q: -q[1][1])))

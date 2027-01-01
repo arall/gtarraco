@@ -9,7 +9,7 @@ The aim: a game in the real town. What moves in it follows figures of Tarragona 
 | `public/cars/colours.json` | share of colours by year, and the paints |
 | `public/cars/parking.json` | where cars stand; made by `scripts/street/parking.py` from OpenStreetMap, then `scripts/street/parking_fit.mjs` |
 | `src/street/car.js` | builds a car from its description; `BODIES` has the kinds of body |
-| `src/street/fine.js`, `public/cars/fine/` | cars modelled from photographs, with a cabin, for those with a skin of their own |
+| `src/street/fine.js`, `public/cars/fine/` | cars modelled from photographs, with a cabin, driven, parked and in the traffic |
 | `src/street/cars.js` | all cars of the town: which stands where, drawing, taking one and leaving it |
 | `public/cars/roads.json` | the lanes, turns, lights and rights of way; made by `scripts/street/roads.py`, `scripts/street/lanes.mjs`, then `scripts/city/signals_build.py` |
 | `public/city/signals.json`, `src/street/signals.js` | the traffic lights: where they stand, their kind, their clock |
@@ -34,9 +34,9 @@ The aim: a game in the real town. What moves in it follows figures of Tarragona 
 
 **Levels of a car:** near to 15 m, light to 39 m, far beyond (`LEVELS` in `src/street/car.js`), each car by its own distance, made from the full body on the same points. The full body is for a car with a skin of its own: driven, dented, or with an open door. `node scripts/checks/vehicle_levels_check.mjs` keeps them within `scripts/checks/budgets.json`. After a change of the shapes look at both distances: panes and lamps are the first to go wrong.
 
-**A modelled car:** `"modelled": true` in the catalogue; only the León of 2012 has it so far, a trial (issue 227). `scripts/street/car_models/` makes it, in this order: `leon_car.py CAR.npz`, `lighten.py CAR.npz LIGHT.npz 1 driven`,
-`bake.py LIGHT.npz public/cars/fine <name>`. The budget is 30,000 triangles with wheels (`modelled` in `budgets.json`); what is flat (dials, buttons, vents, grille, lamps) is drawn into one picture of 2048 x 1024. It is worn only by a car with a skin of its own;
-parked ones and those of the traffic stay as the rule makes them, so the shape changes as one gets in. It comes after the town has loaded, and until then, or if it fails, the car keeps the skin by rule. Guessed: backs of the seats, all behind the front seats, the underside.
+**A modelled car:** `"modelled": true` in the catalogue; only the León of 2012 has it so far, a trial (issue 227). `scripts/street/car_models/` makes it, in this order: `leon_car.py CAR.npz`, `lighten.py CAR.npz OUT.npz 1 <level>` for each of `driven`, `street`, `light`, `far`,
+`bake.py DRIVEN.npz public/cars/fine <name> STREET.npz LIGHT.npz FAR.npz`. The budget is 30,000 triangles with wheels (`modelled` in `budgets.json`); what is flat (dials, buttons, vents, grille, lamps) is drawn into one picture of 2048 x 1024. Parked ones and those of the traffic wear three lighter levels
+within the budgets of all cars, the near one with a plain cabin. It all comes after the town has loaded; until then, or if it fails, the car goes by the rule. Guessed: backs of the seats, all behind the front seats, the underside.
 
 **The face of a car:** `look` in the catalogue; the head of `src/street/car.js` lists what can be said: outline, panes, lamps, `marks`, rims.
 Read it from photographs with a free licence and add them to the list below. Never paste them.

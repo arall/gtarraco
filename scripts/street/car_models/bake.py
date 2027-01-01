@@ -1,7 +1,8 @@
-"""Writes a light car for the game: python3 bake.py LIGHT.npz OUTDIR NAME       makes OUTDIR/NAME.bin, NAME_colour.webp and NAME_sheen.webp; src/street/fine.js reads them.
+"""Writes a light car for the game: python3 bake.py LIGHT.npz OUTDIR NAME NEAR.npz MIDDLE.npz FAR.npz       makes OUTDIR/NAME.bin, NAME_colour.webp and NAME_sheen.webp; src/street/fine.js reads them.
 
-LIGHT.npz comes from lighten.py, level `driven`. Frame of the game: x to the right, y up, z to the rear, 0 midway between the axles.
+They come from lighten.py, levels `driven`, `street`, `light` and `far`. Frame of the game: x to the right, y up, z to the rear, 0 midway between the axles.
 Meshes: `solid` and `glass` are the car; `leaf` and `pane` the driver's door, cut out along its joints; `steering` the wheel in the driver's hands, about its own axis; `wheel` one road wheel, its radius 1.
+For cars in rows: `near` with `near_glass` and `near_wheel`, `light` and `far` each with a wheel; their panes are not seen through.
 Each point: place, normal, tone (sRGB and, for glass, how much it hides), sheen (roughness, metal, kind, and 0 outside, .9 in the cabin, 1 for its lining, which has no back), place in the picture. Kinds: 0 a plain tone, 1 the paint of the car, 2 drawn, 3 number plate.
 """
 import json
@@ -69,7 +70,7 @@ def flank(s, y):
     return lo
 
 
-MESH = {n: [[], [], [], [], [], [], 0] for n in ('solid', 'glass', 'leaf', 'pane', 'steering', 'wheel')}
+MESH = {n: [[], [], [], [], [], [], 0] for n in ('solid', 'glass', 'leaf', 'pane', 'steering', 'wheel', 'near', 'near_glass', 'near_wheel', 'light', 'light_wheel', 'far', 'far_wheel')}
 srgb = lambda c: np.where(np.array(c) <= .0031308, np.array(c) * 12.92, 1.055 * np.power(np.maximum(c, 1e-9), 1 / 2.4) - .055)
 
 
@@ -89,7 +90,7 @@ def put(mesh, tone, name, p, n, t, uv=None):
     m, k = MESH[mesh], len(used)
     kind = {'paint': 1, 'drawn': 2, 'plate': 3}.get(tone, 0)
     if tone in PANES:
-        rgb, hides, rough, metal = ((.45, .01, .012) if tone == 'red clear' else np.array(PANES[tone]) * .12), HIDES[tone], .04, 0
+        rgb, hides, rough, metal = ((.45, .01, .012) if tone == 'red clear' else np.array(PANES[tone]) * .12), HIDES[tone] if mesh.split('_')[-1] in ('glass', 'pane') else 1, .04, 0
     else:
         (rgb, rough, metal), hides = ((1, 1, 1), 0, 0) if tone == 'drawn' else LOOK[tone], 1
         rough = max(rough, .65) if name == 'frame' else rough
@@ -112,11 +113,11 @@ def pack(path, about):
     line = json.dumps({'meshes': head, 'about': about}).encode()
     line += b' ' * (-len(line) % 4)
     path.write_bytes(np.uint32(len(line)).tobytes() + line + blob)
-    print(path, {n: h['m'] // 3 for n, h in head.items()}, 'triangles with four wheels', sum(h['m'] // 3 * (4 if n == 'wheel' else 1) for n, h in head.items()), len(blob) // 1024, 'KB')
+    print(path, {n: h['m'] // 3 for n, h in head.items()}, 'triangles with four wheels: driven', sum(h['m'] // 3 * (4 if n == 'wheel' else 1) for n, h in head.items() if n.split('_')[0] not in ('near', 'light', 'far')), *(f'{q} ' + str(sum(h['m'] // 3 * (4 if n.endswith('wheel') else 1) for n, h in head.items() if n.split('_')[0] == q)) for q in ('near', 'light', 'far')), len(blob) // 1024, 'KB')
 
 
 if __name__ == '__main__':
-    src, out, name_ = sys.argv[1:]
+    src, out, name_, *levels = sys.argv[1:]
     D, out = np.load(src), Path(out)
     out.mkdir(parents=True, exist_ok=True)
     for key in [q[:-2] for q in D.files if q.endswith('|p')]:
@@ -143,6 +144,18 @@ if __name__ == '__main__':
             t = t[~door]
         if len(t):
             put('glass' if glass else 'solid', tone, name, place(p), n, t, uv)
+    for level, file in zip(('near', 'light', 'far'), levels):
+        E = np.load(file)
+        assert (E['@colour'] == D['@colour']).all(), 'another picture: run lighten.py again for all levels'
+        for key in [q[:-2] for q in E.files if q.endswith('|p')]:
+            _, tone, name = key.split('|')
+            p, n, t = (E[key + q].astype(float if q != '|t' else int) for q in ('|p', '|n', '|t'))
+            uv = E[key + '|u'].astype(float) if key + '|u' in E.files else None
+            if name == 'flat wheel':
+                if p[:, 0].min() > 0 and p[:, 2].mean() < MID:
+                    put(level + '_wheel', tone, name, (p - [TRACK, R, 0]) / R, n, t, uv)
+                continue
+            put('near_glass' if level == 'near' and tone in PANES else level, tone, name, place(p), n, t, uv)
     # how thick the door is: a strip along its edge, and one round the hole, below the window
     edge = np.array([*B[::-1].tolist(), (B[0, 0], .312), (A[0, 0] + .05, .299), *FOOT])[::2]
     x = flank(edge[:, 0], edge[:, 1])

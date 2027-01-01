@@ -82,9 +82,10 @@ Where the search ended without a set, leave `CAR_sources.json` with what was fou
 The steering wheel turns about its own axis: `STEERING` must be its true middle and lean. Look from the driver's eyes and over the shoulder, not only through the photograph.
 
 ## 6. Levels and game
-`python3 scripts/street/car_models/make.py CAR fast` while modelling, without `fast` for what counts, with `game` to write `public/cars/fine/`. It makes all levels and the pictures to look at, and ends with what is over its budget or pokes out.
+`python3 scripts/street/car_models/make.py CAR fast` while modelling, without `fast` for what counts, with `game` to write `public/cars/fine/`. `fast` makes false spikes at sharp corners of the skin: judge those without it. It makes all levels and the pictures to look at, and ends with what is over its budget or pokes out.
 - Over the budget: see in `local/cars/CAR/out/driven.txt` which parts cost most, `name before->after`. Give a part a larger error (millimetres, in the lists of `lighten.py`), or have it drawn (`CARDS` in `CAR.py` changes a card). Do not model coarser.
-- Those lists are shared: a change for one car changes the León. Prefer changing the part.
+- Look at `levels.png`: the numbers say nothing of a lamp cut off or a plate that sinks into the metal. Where `light` and `far` stay under their budget, spend it: `ERRORS` in `CAR.py` sets the millimetres of one car, `skin` first. Lamps on a round corner need it.
+- The lists of `lighten.py` are shared: a change there changes every car. `ERRORS` and `CARDS` are for one.
 - Then `"modelled": true` in the catalogue, `node scripts/checks/asset_budgets.mjs`, and `node scripts/checks/modelled_car_check.mjs OUTDIR <name>`; add `times` on a quiet machine, and compare with the same car by rule.
 - `.bin` and pictures of the León weigh 1.1 MB. Every car adds its own to what the game loads: say how much.
 

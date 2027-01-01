@@ -2,7 +2,7 @@
 
 python3 scripts/street/car_models/make.py CAR [fast] [game]      CAR: its module, as `leon` (which.py)
 fast: coarse, 20 mm in place of 12, for a look while modelling. game: also writes public/cars/fine/; without it all stays in local/cars/CAR/out/.
-Pictures: pair_<photo>.png, above the photograph and below the car through the same camera, full and driven; round.png, from around and within; picture.png, what drawn.py drew. They show photographs: never commit them.
+Pictures: pair_<photo>.png, above the photograph and below the car through the same camera, full and driven; round.png, from around and within; levels.png, `near`, `light` and `far` through the cameras of the photographs, larger than they are ever seen; picture.png, what drawn.py drew. They show photographs: never commit them.
 BLENDER: its path, when not on a Mac. The last lines tell what is over its budget and what pokes out of the skin: both have to be empty.
 """
 import json
@@ -74,7 +74,19 @@ s = Image.new('RGB', (1920, 1620))
 for i, n in enumerate(ROUND):
     s.paste(Image.open(out / f'driven_{n}.png').convert('RGB').resize((960, 540)), (i % 2 * 960, i // 2 * 540))
 s.save(out / 'round.png')
+os.environ.pop('BLEND')
+outside = [(n, f'{job.rsplit(":", 1)[0]}:960') for n, job in views if n != 'cabin'][:2]
+pictures = []
+for level in ('street', 'light', 'far'):
+    draw(level, level, outside)
+    pictures.append([Image.open(out / f'{level}_{n}.png').convert('RGB') for n, _ in outside])
+high = max(im.size[1] for im in pictures[0])
+s = Image.new('RGB', (960 * len(outside), high * 3))
+for i, row in enumerate(pictures):
+    for j, im in enumerate(row):
+        s.paste(im, (j * 960, i * high))
+s.save(out / 'levels.png')
 Image.fromarray(np.load(out / 'driven.npz')['@colour']).save(out / 'picture.png')
-print('look at', *(f'{out}/{q}.png' for q in ('round', 'picture', *(f'pair_{n}' for n in car.VIEWS))))
+print('look at', *(f'{out}/{q}.png' for q in ('round', 'levels', 'picture', *(f'pair_{n}' for n in car.VIEWS))))
 print('\n'.join(['FAULTS', *faults]) if faults else 'no faults that numbers can tell')
 sys.exit(bool(faults))

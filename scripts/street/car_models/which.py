@@ -11,6 +11,7 @@ SHEET, WHOLE   outline (s, y) of the driver's door as far as its window, and wit
 DOOR_FOOT      heights at which the front and the rear edge of that door end below
 STEERING       ([x, y, s], lean) of the steering wheel; PLATES: heights of the front and the rear number plate
 CARDS          what differs from the cards of drawn.py: { card: { key: value } }
+ERRORS         may be left out: what differs from the millimetres of lighten.py, { level: { part: mm } }; `skin` in `light` and `far` as small as the budget lets it
 VIEWS          { photo: (file in local/cars/<name>/, [left, top, right, bottom]) } that make.py draws the car beside
 """
 import importlib

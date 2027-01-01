@@ -35,14 +35,15 @@ PICTURED = {'intake net', 'grille net', 'grille gap', 'letters', 'sensor', 'need
             ('dials', 'white'), ('dials', 'chrome'), ('dials', 'red glow'), ('console', 'white'), ('console', 'button'), ('console', 'red glow'), ('console', 'hole'), ('console', 'chrome'), ('dashboard', 'white'), ('dashboard', 'button'), ('dashboard', 'chrome'), ('vent', 'white'), ('vent', 'button'), ('vent', 'dash'), ('vent', 'chrome'),
             ('steering wheel', 'hole'), ('steering wheel', 'button'), ('pedal', 'rubber'), ('roof console', 'white'), ('speaker', 'button')} - {'letters'}
 DRIVEN = {'tunnel': 3, 'skin': 1.8, 'light': .2, 'grille chrome': 1.2, 'grille rim': 1.6, 'seat': 3.6, 'rear seat': 5, 'head rest': 3, 'rear head rest': 5, 'lining': 12, 'arch': 8, 'floor': 8, 'belt': 3, 'badge': 1, 'letters': .8, 'knob': 1.6, 'dials': 1, 'console': 1.5, 'dashboard': 2.2, 'vent': 1.5, 'door card': 4, 'door pull': 3, 'steering wheel': 1.5, 'mirror': 1.6, 'mirror foot': 3, 'handle': 1.6,
-          'inside mirror': 2.5, 'arm rest': 4, 'roof console': 4, 'sun visor': 5, 'shelf': 8, 'pedal': 3, 'bezel': 2, 'dipped beam': 5, 'main beam': 5, 'rear wiper': 2, 'wiper': 2, 'spoiler': 2, 'fog frame': 1.6, 'hand brake': 2.5, 'lever': 1.5, 'gaiter': 3, 'column': 4, 'stalk': 2, 'speaker': 2, 'door switch': 2.5, 'grille floor': 2, 'plain wheel': 0}
+          'inside mirror': 2.5, 'arm rest': 4, 'roof console': 4, 'sun visor': 5, 'shelf': 8, 'pedal': 3, 'bezel': 2, 'dipped beam': 5, 'main beam': 5, 'rear wiper': 2, 'wiper': 2, 'spoiler': 2, 'fog frame': 1.6, 'hand brake': 2.5, 'lever': 1.5, 'gaiter': 3, 'column': 4, 'stalk': 2, 'speaker': 2, 'door switch': 2.5, 'grille floor': 2, 'plain wheel': 0, 'grille bars': 1, 'repeater': 1, 'aerial': .6}
 
 STREET = {**DRIVEN, 'skin': 4.4, 'light': .1, 'seat': 40, 'head rest': 20, 'rear seat': 45, 'rear head rest': 16, 'steering wheel': 16, 'dashboard': 22, 'badge': 3.5, 'mirror': 7, 'mirror foot': 14, 'handle': 9, 'inside mirror': 12, 'grille chrome': 4, 'grille rim': 6, 'fog frame': 12, 'spoiler': 6, 'rear wiper': 8, 'wiper': 8,
-          'high brake light': 6, 'plate': 4, 'arch': 20, 'grille floor': 4, 'flat lamp': 0, 'flat wheel': 0}
+          'high brake light': 6, 'plate': 4, 'arch': 20, 'grille floor': 4, 'flat lamp': 0, 'flat wheel': 0, 'grille bars': 4, 'repeater': 4, 'aerial': 2}
 LIGHT = {**STREET, 'skin': 12, 'light': .05, 'mirror': 14, 'badge': 9, 'grille chrome': 9, 'grille rim': 20, 'plate': 6, 'spoiler': 14, 'grille floor': 8, 'flat wheel': 7}
 FAR = {**LIGHT, 'skin': 24, 'light': .03, 'mirror': 22, 'flat wheel': 16}
 # Far off the parts of the skin grow together: joints are paint, a lamp is the picture of a lamp on the metal, all panes one dark band
-GROWN = {**{n: ('paint', 'skin') for n in ('skin', 'gap', 'reflector')}, **{n: ('black', 'skirt') for n in ('skirt', 'fog', 'intake')}, 'headlamp': ('bezel', 'flat lamp'), 'tail pane': ('red clear', 'tail pane'), **{n: ('window', 'window') for n in ('side glass', 'windscreen', 'rear glass')}, 'frame': ('black', 'frame')}
+GROWN = {**{n: ('paint', 'skin') for n in ('skin', 'gap')}, 'reflector': ('red', 'reflector'), **{n: ('black', 'skirt') for n in ('skirt', 'fog', 'intake')}, 'headlamp': ('bezel', 'flat lamp'), 'tail pane': ('red clear', 'tail pane'), **{n: ('window', 'window') for n in ('side glass', 'windscreen', 'rear glass')}, 'frame': ('black', 'frame')}
+RAISED = {'plate', 'badge'}                                # a skin of few triangles would stand before them
 LEFT = {'mirror', 'badge', 'grille chrome', 'grille floor', 'plate', 'flat wheel'}
 MADE = {'light': {'flat wheel'}, 'far': {'flat wheel'}, '': {'wheel', 'bezel', 'dipped beam', 'main beam'}, 'driven': {'plain wheel', 'bezel', 'dipped beam', 'main beam'}, 'street': {'flat wheel', 'flat lamp'}}      # which make of wheel and lamp a level has
 
@@ -98,6 +99,11 @@ def load(src):
     return out
 
 
+def wall_of(pane, wall):
+    """The wall of a sunk pane holds its points twice: up in the skin and down at the pane."""
+    return len(wall) == 2 * len(pane) and np.abs(wall[len(pane):] - pane).max() < 1e-6
+
+
 def grown(parts, far):
     """One half of the skin as a few large pieces, panes back up in the metal; of the rest only what is in LEFT."""
     some, out, j = {}, [], 0
@@ -125,13 +131,15 @@ def lighten(src, scale=1., own={}, level=''):
     parts, head, blob, meta = load(src), [], [], []
     with np.load(src) as D:
         name_, car = D['@car'], car_of(D)
-    picture = Picture([(m, n, p, t) for m, n, p, t, _ in parts], car) if level else None
-    own = {**{'': {}, 'driven': DRIVEN, 'street': STREET, 'light': LIGHT, 'far': FAR}[level], **own}
+    given, picture = own, Picture([(m, n, p, t) for m, n, p, t, _ in parts], car) if level else None
+    own = {**{'': {}, 'driven': DRIVEN, 'street': STREET, 'light': LIGHT, 'far': FAR}[level]}
+    own = {**own, **getattr(car, 'ERRORS', {}).get(level, {}), **given}
     other = set().union(*MADE.values()) - MADE[level]
     cap = lambda q: q[1] == 'badge' and np.abs(q[2][:, 0]).min() > .5      # the badge on a wheel, drawn in the street
-    parts = [q for q in parts if q[1] not in other and not (level and (q[1] in PICTURED or (q[1], q[0]) in PICTURED)) and not (level not in ('', 'driven') and (q[1] in UNSEEN or cap(q)))]
+    gone = lambda q: q[1] in other or (level and (q[1] in PICTURED or (q[1], q[0]) in PICTURED)) or (level not in ('', 'driven') and (q[1] in UNSEEN or cap(q)))
+    parts = [q for i, q in enumerate(parts) if not gone(parts[i - 1] if i and parts[i - 1][1] in SKIN and wall_of(parts[i - 1][2], q[2]) else q)]      # a wall stays and goes with its pane, or a crack would open
     if level in ('light', 'far'):
-        parts = grown(parts, level == 'far')
+        parts = [(m, n, p + np.outer(np.sign(p[:, 2] - car.BASE / 2), [0, 0, own['skin'] * .0006]) if n in RAISED else p, t, twin) for m, n, p, t, twin in grown(parts, level == 'far')]
     told = {}
 
     def give(P, N, T, error, light, what, flags=()):

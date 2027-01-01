@@ -3,7 +3,7 @@
 python3 scripts/street/car_models/make.py CAR [fast] [game]      CAR: its module, as `leon` (which.py)
 fast: coarse, 20 mm in place of 12, for a look while modelling. game: also writes public/cars/fine/; without it all stays in local/cars/CAR/out/.
 Pictures: pair_<photo>.png, above the photograph and below the car through the same camera, full and driven; round.png, from around and within; levels.png, `near`, `light` and `far` through the cameras of the photographs, larger than they are ever seen; picture.png, what drawn.py drew. They show photographs: never commit them.
-BLENDER: its path, when not on a Mac. The last lines tell what is over its budget and what pokes out of the skin: both have to be empty.
+OUT: another folder for all this, needed when several work on one car at once. BLENDER: its path, when not on a Mac. The last lines tell what is over its budget and what pokes out of the skin: both have to be empty.
 """
 import json
 import os
@@ -21,7 +21,7 @@ from which import car as load
 
 name, *how = sys.argv[1:]
 car, home = load(name), Path('local/cars') / name
-out = home / 'out'
+out = Path(os.environ.get('OUT') or home / 'out')
 out.mkdir(parents=True, exist_ok=True)
 blender = os.environ.get('BLENDER', '/Applications/Blender.app/Contents/MacOS/Blender')
 faults = []

@@ -1,4 +1,4 @@
-"""The body alone, before any part is made: python3 scripts/street/car_models/body.py CAR [cell]      BLENDER: its path, when not on a Mac
+"""The body alone, before any part is made: python3 scripts/street/car_models/body.py CAR [cell]      BLENDER: its path, when not on a Mac; OUT: another folder than local/cars/CAR/out
 
 Writes local/cars/CAR/out/body.png: each photograph of VIEWS above the body through the same camera, then the flank in black paint from before and behind; white hides waves.
 And stripes.png: bands of light on the flank from the normals of the solid, seen from the side, from before and from behind: they have to run on calmly, a wriggle is a wave.
@@ -57,7 +57,7 @@ def stripes(c):
 if __name__ == '__main__':
     c, cell = car(sys.argv[1]), float(sys.argv[2]) if len(sys.argv) > 2 else .014
     home, here = Path('local/cars') / sys.argv[1], Path(__file__).parent
-    out = home / 'out'
+    out = Path(os.environ.get('OUT') or home / 'out')
     out.mkdir(parents=True, exist_ok=True)
     stripes(c).save(out / 'stripes.png')
     s = np.linspace(c.ARCH + .12, c.BASE - c.ARCH - .12, 148)

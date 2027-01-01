@@ -3,6 +3,7 @@ import { Ragdoll, rise } from './ragdoll.js';
 
 /**
  * What becomes of the player on foot, and of whom he runs into, when he knocks against something: he reels, or falls by the physics (ragdoll.js) and gets up.
+ * Nobody calls the police for it: a knock is no attack. Whom he ran into is marked `shoved`, for who shouts after him (src/play/cries.js), and looks at him for a while (`glare`).
  * Things no higher than the knee trip him. All numbers are our own, set by eye.
  */
 const FALLS = 4.3, TRIPS = 3.2, REELS = 2.3, STRUCK = 2.5;   // m/s into a wall or post that throw him down; into what is no higher than KNEE; that make him reel; of a car that comes at him
@@ -51,7 +52,7 @@ export class Tumbles {
       const dx = o.x - me.x, dz = o.z - me.z, d = Math.hypot(dx, dz) || 1e-3; if (d > TOUCH) continue;
       const nx = dx / d, nz = dz / d, into = (vx + Math.sin(o.yaw) * o.v) * nx + (vz + Math.cos(o.yaw) * o.v) * nz; if (into < REELS) continue;
       this.heard?.('soft', 0.35, o.x, o.z); crowd.part(o); const square = (vx * nx + vz * nz) / Math.hypot(vx, vz);
-      if (into > FALLS && square > 0.8 && this.room(o.x, o.z) && crowd.falls?.take(o, true)) { o.fallen = 3; o.time = 0; o.doll.hit('chest', [nx * into * 16, 12, nz * into * 16]); } else { o.reel = { t: 0, x: nx, z: nz }; o.v *= 0.3; }
+      if (into > FALLS && square > 0.8 && this.room(o.x, o.z) && crowd.falls?.take(o, true)) { o.fallen = 3; o.time = 0; o.shoved = true; o.doll.hit('chest', [nx * into * 16, 12, nz * into * 16]); } else { o.reel = { t: 0, x: nx, z: nz }; o.v *= 0.3; o.shoved = true; o.glare = 2.2; }
       if (into > FALLS + 1.6 && square > 0.9 && this.fall(vx * 0.7, vz * 0.7, 0.02)) return;
       this.reels(-nx, -nz, 0.8); this.paces.kick(me, o.fallen ? -nx * 1.6 : vx * 0.4, o.fallen ? -nz * 1.6 : vz * 0.4); return;   // back from whom he threw down
     }
@@ -64,7 +65,7 @@ export class Tumbles {
 
   fall(vx, vz, harm, back) {
     const { me, walker, stride } = this, driving = this.room(me.x, me.z); if (!driving) return false;
-    this.rest = this.hips(); walker.group.updateMatrixWorld(true); this.doll = new Ragdoll(driving, walker, { v: [vx, 0.4, vz], stiff: 18 }); stride.leave(); this.time = 0; this.reel = null;
+    this.rest = this.hips(); walker.group.updateMatrixWorld(true); this.doll = new Ragdoll(driving, walker, { v: [vx, 0.4, vz], stiff: 18, braces: true }); stride.leave(); this.time = 0; this.reel = null;
     const l = Math.hypot(vx, vz) || 1; this.doll.hit('chest', back ? [back.x * 30, 0, back.z * 30] : [vx / l * 22, 0, vz / l * 22]); this.paces.halt(); me.v = 0; this.heard?.('soft', 0.6, me.x, me.z); this.hurt?.(harm); return true;
   }
 

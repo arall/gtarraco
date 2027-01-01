@@ -6,11 +6,13 @@ import { random } from '../city/buildings.js';
  */
 const base = import.meta.env?.BASE_URL ?? '/', get = async (n) => (await fetch(`${base}street/${n}.json`)).json();
 const CLOSE = 1.4, FAST = 6, AFTER = 0.35;          // metres beside the car that count as nearly run over; m/s it goes at least; seconds until he finds words
-const GAP = { order: 0, effort: 0, robbed: 0, theft: 4, calls: 2, near: 2.2, hit: 0.3, up: 1.5, fright: 0.45, driver: 3.5 }, AGAIN = 14;   // seconds between two of a kind; until the same one says something again
-const OFTEN = { near: 0.75, hit: 1, up: 0.85, fright: 0.3, crash: 0.6, wait: 0.25 };
+const GAP = { order: 0, effort: 0, robbed: 0, theft: 4, calls: 2, near: 2.2, hit: 0.3, up: 1.5, shoved: 0.6, upShoved: 1.5, fright: 0.45, driver: 3.5 }, AGAIN = 14;   // seconds between two of a kind; until the same one says something again
+const OFTEN = { near: 0.75, hit: 1, up: 0.85, shoved: 0.9, fright: 0.3, crash: 0.6, wait: 0.25 };
 const OLD = 65;
-const PRIORITY = { calls: 7, robbed: 7, hit: 6, up: 5, near: 4, crash: 3, fright: 2, wait: 1 };
-const RANGE = { calls: 30, robbed: 45, hit: 45, up: 30, near: 30, crash: 26, fright: 32, wait: 16 };
+/** For who is run into on foot: sentences of other lines, by number, that speak of no car. */
+const SHOVED = { near: [1, 2, 4, 6, 7, 10, 11, 12, 13, 14, 16], up: [11] }, CARS = [7, 15];
+const PRIORITY = { calls: 7, robbed: 7, hit: 6, up: 5, upShoved: 5, shoved: 5, near: 4, crash: 3, fright: 2, wait: 1 };
+const RANGE = { calls: 30, robbed: 45, hit: 45, up: 30, shoved: 20, upShoved: 25, near: 30, crash: 26, fright: 32, wait: 16 };
 
 export class Cries {
   pending = [];
@@ -23,6 +25,8 @@ export class Cries {
   load() { this.loading ??= Promise.all([get('lines'), get('recordings')]).then(([{ lines, cast, voices }, { lines: sounds }]) => {
     this.cast = cast; this.voices = voices; this.parts = new WeakMap();
     this.by = Object.fromEntries(lines.map((l) => [l.id, l.say.map((q, n) => ({ ...q, n, file: sounds[`${l.id}_${n}_${q.by}`]?.file })).filter((q) => q.file)]));
+    const as = (list) => list.filter((q) => q).map((q, n) => ({ ...q, n })), nth = (id, n) => this.by[id].find((q) => q.n === n);
+    this.by.shoved = as(Object.entries(SHOVED).flatMap(([id, list]) => list.map((n) => nth(id, n)))); this.by.upShoved = as(this.by.up.filter((q) => !CARS.includes(q.n)));
     for (const q of this.by.hit) if (q.tone === 'scream' && !this.by.fright.some((f) => f.by === q.by)) this.by.fright.push({ ...q, n: this.by.fright.length });
   }).catch((e) => console.warn('no street voices', e)); }
 
@@ -71,7 +75,7 @@ export class Cries {
     for (const e of events) e.distance = Math.hypot(e.o.x - player.x, e.o.z - player.z);
     events.sort((a, b) => PRIORITY[b.line] - PRIORITY[a.line] || a.distance - b.distance);
     for (const { line, o, voice, distance } of events) {
-      if (distance > RANGE[line] || (!['hit', 'up', 'robbed'].includes(line) && this.time < this.quietUntil)) continue;
+      if (distance > RANGE[line] || (!['hit', 'up', 'robbed', 'shoved', 'upShoved'].includes(line) && this.time < this.quietUntil)) continue;
       const driver = line === 'crash' || line === 'wait';
       if (!this.cry(driver ? 'driver' : line, line, driver || o.robbed ? 'driver' : 'walker', o, voice)) continue;
       if (driver) this.drivers.set(o, this.time + AGAIN);
@@ -95,11 +99,12 @@ export class Cries {
       const down = o.fallen > 0, ran = !!o.dread?.turned;
       if (down && !k.down) { this.pending.push({ line: 'hit', o, voice: k.voice }); k.last = this.time; }
       else if (!down && k.down && !agent) {
-        if (o.robbed && !o.shouted) { o.shouted = true; this.pending.push({ line: 'robbed', o, voice: k.voice }); } else if (this.dice() < OFTEN.up) this.pending.push({ line: 'up', o, voice: k.voice });
-        k.last = this.time;
+        if (o.robbed && !o.shouted) { o.shouted = true; this.pending.push({ line: 'robbed', o, voice: k.voice }); } else if (this.dice() < OFTEN.up) this.pending.push({ line: o.shoved ? 'upShoved' : 'up', o, voice: k.voice });
+        o.shoved = false; k.last = this.time;
       } else if (!down && ran && !k.ran && !k.due && this.time - k.last > 2 && this.dice() < OFTEN.fright) {
         this.pending.push({ line: 'fright', o, voice: k.voice }); k.last = this.time;
       }
+      if (o.shoved && !down) { o.shoved = false; if (this.time - k.last > 2 && this.dice() < OFTEN.shoved) { this.pending.push({ line: 'shoved', o, voice: k.voice }); k.last = this.time; } }
       if (o.robbed && o.phones && !o.told) { o.told = true; this.pending.push({ line: 'calls', o, voice: k.voice }); }
       k.down = down; k.ran = ran;
       if (!fast || agent || down || k.due || !(o.alarm > 0) || this.time - k.last < AGAIN || Math.abs((o.y ?? 0) - (player.y ?? 0)) > 1.5) continue;

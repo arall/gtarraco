@@ -19,7 +19,7 @@ export function setupCamera(my) {
     if (near !== camera.near) { camera.near = near; camera.updateProjectionMatrix(); }
   }
 
-  let drift = 0;
+  let drift = 0, away = 3.4;
   function film(dt) {
     if (my.play?.calls?.riding) {
       const yaw = me.yaw + look.yaw, r = my.third ? 7 : 3.6;
@@ -64,7 +64,7 @@ export function setupCamera(my) {
     const yaw = me.yaw + look.yaw + (my.behind ? drift * 0.6 : 0);   // in a slide it looks where the car goes
     const lift = me.mode === 'foot' ? (my.stride?.lift ?? 0) * 0.7 - (my.tumbles?.low ?? 0) * 0.5 : 0;   // he jumps or crouches
     if (my.behind) {
-      const p = 0.16 - look.pitch * 0.8, r = { bike: 4.6, foot: 3.4, car: 6.6 }[me.mode];
+      const p = 0.16 - look.pitch * 0.8, want = { bike: 4.6, foot: 3.4, car: 6.6 }[me.mode]; if (me.mode === 'car' || away > 5) away = want; else away += (want - away) * Math.min(1, dt * 5); const r = away;   // on and off the bike it does not jump
       chase.set(me.x + Math.sin(yaw) * Math.cos(p) * r, 0, me.z + Math.cos(yaw) * Math.cos(p) * r);
       const f = me.low ? behind() : Math.max(0.12, blocks.free(me.x, me.z, chase.x, chase.z, me.y + 1.8) - 0.06);
       eye.set(me.x + (chase.x - me.x) * f, me.y + 1.45 + lift + Math.sin(p) * r * f, me.z + (chase.z - me.z) * f);

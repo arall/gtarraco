@@ -1,6 +1,7 @@
 /** How the player moves, a step at a time: riding, walking, driving, flying; `pose` puts bike, body or car in its place. */
 import { Paces, Stride } from '../street/stride.js';
 import { Tumbles } from '../street/tumble.js';
+import { Mount } from '../street/mount.js';
 
 const WALKS = 1.55, RUNS = 5.2, CREEPS = 1.1, FALLS = 1.5;   // m/s on foot; metres of drop behind a wall over which he does not jump
 
@@ -48,7 +49,8 @@ export function setupMoving(my) {
   const floor = (x, z) => (me.low ? under.space(x, z)?.floor ?? me.y : ground.top(x, z));
   const stride = my.stride = walker && new Stride(walker, floor), paces = new Paces(), last = { x: 0, z: 0 };
   const tumbles = my.tumbles = stride && new Tumbles({ me, look, walker, stride, paces, ground, crowd: my.crowd, driving: () => my.driving, hurt: (harm) => my.play.hurt(harm), heard: (...q) => my.sound?.knock(...q) });
-  const afoot = () => !tumbles.on && me.mode === 'foot' && !fly.on && my.intro >= 1 && !my.waiting && !my.play.paused && !my.play.jack?.on && !my.play.transit?.trip && !my.play.calls?.riding;
+  const mount = my.mount = stride && new Mount({ me, look, walker, bike, stride, ground, blocks, floor });
+  const afoot = () => !tumbles.on && !mount.on && me.mode === 'foot' && !fly.on && my.intro >= 1 && !my.waiting && !my.play.paused && !my.play.jack?.on && !my.play.transit?.trip && !my.play.calls?.riding;
   let ducks = false;
   function leap() { if (!stride || !afoot()) return; ducks = false; stride.jump(); }
   function duck() { if (stride && afoot()) ducks = !ducks; }
@@ -64,7 +66,7 @@ export function setupMoving(my) {
     if (!drivingAsked && cars?.nearest(me.x, me.z, 20)) askDriving();
     my.driving?.prepare(me.x, me.z);   // he may get into a car here
     const on = (down('KeyW', 'ArrowUp') ? 1 : 0) - (down('KeyS', 'ArrowDown') ? 1 : 0) + touch.y, side = (down('KeyD', 'ArrowRight') ? 1 : 0) - (down('KeyA', 'ArrowLeft') ? 1 : 0) + touch.x;
-    const goes = on || side; if (my.play.jack?.on) { my.play.jack.walk(dt, !!goes); return; }
+    const goes = on || side; if (mount?.on) { me.mode = mount.walk(dt, !!goes) ?? me.mode; return; } if (my.play.jack?.on) { my.play.jack.walk(dt, !!goes); return; }
     const runs = my.play.sprint(goes && down('ShiftLeft', 'ShiftRight'), dt); if (runs) { ducks = false; askDriving(); }   // whoever runs may fall
     // towards where one looks; the eye stays, the body turns
     const was = me.yaw, p = paces.go(me, (runs ? RUNS : !goes ? 0 : ducks ? CREEPS : WALKS) * (tumbles?.holds ?? 1), goes ? me.yaw + look.yaw - Math.atan2(side, on) : me.yaw, dt, stride?.grip); let hit = null;
@@ -93,11 +95,12 @@ export function setupMoving(my) {
   function pose(dt) {
     mine.visible = !fly.on; me.stamp++; if (!(me.mode === 'foot' && !fly.on && !my.play?.jack?.on && !my.play?.transit?.trip && !my.play?.calls?.riding)) { if (tumbles?.on || tumbles?.reel) tumbles.stop(); stride?.drop(); ducks = false; }
     tumbles?.update(dt);
+    if (me.mode !== 'foot' || fly.on) mount?.stop();
     if (me.mode === 'bike') {
       bike.group.position.set(me.x, me.y, me.z); bike.group.rotation.set(me.pitch, me.yaw, 0, 'YXZ'); bike.group.updateMatrixWorld(true);
       bike.pose(me.rolled, me.pedal, me.steer, me.lean); walker?.ride(bike, me, dt);
     } else if (me.mode === 'foot') {
-      if (tumbles?.on) ducks = false; else if (walker && !my.play.transit?.trip) { walker.group.position.set(me.x, me.y, me.z); walker.group.rotation.set(0, me.yaw, 0, 'YXZ'); 
+      if (tumbles?.on) ducks = false; else if (mount?.close) { ducks = false; mount.pose(dt); } else if (walker && !my.play.transit?.trip) { walker.group.position.set(me.x, me.y, me.z); walker.group.rotation.set(0, me.yaw, 0, 'YXZ'); 
         // Taking a car has poses of its own, laid over the plain walk; who flies or rides along is not seen walking.
         if (my.play?.jack?.on || fly.on || my.play?.calls?.riding) walker.move(me.v, dt);
         else { const gone = Math.hypot(me.x - last.x, me.z - last.z), k = dt > 0 && gone < 1 ? 1 / dt : 0; stride.crouch(ducks); stride.update(dt, { x: me.x, y: me.y, z: me.z, yaw: me.yaw, look: me.yaw + look.yaw, vx: (me.x - last.x) * k, vz: (me.z - last.z) * k }); tumbles.pose(); }

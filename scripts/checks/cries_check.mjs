@@ -33,4 +33,11 @@ for (const temper of [0, 1]) {
     assert.equal(!!c.by[line][c.said.at(-1).n].rude, temper === 1);
   }
 }
+// Who is run into on foot says something that fits, and nothing of a car.
+{
+  const o = { ...walker(), alarm: 0, temper: 0.5 }, d = new Cries({ crowd: { all: [o] }, speaker: () => ({ say({ begun }) { begun(1); return true; } }) }), on = { ...p, strikes: false, v: 5 }; d.dice = () => 0.1; d.load(); await d.loading; d.time = 50; d.update(0.1, on);
+  assert(d.by.shoved.length >= 10 && new Set(d.by.shoved.map((q) => q.by)).size >= 8, 'few voices for a knock'); assert(![...d.by.shoved, ...d.by.upShoved].some((q) => /cotxe|matr|carnet|frena/i.test(q.text)), 'speaks of a car');
+  o.card = { voice: d.by.shoved[0].by, sex: d.voices[d.by.shoved[0].by].sex }; o.walker.look = { sex: o.card.sex }; d.update(3, on); o.shoved = true; d.update(3, on); assert.equal(d.said.at(-1)?.line, 'shoved');
+  o.card = { voice: d.by.upShoved[0].by, sex: d.voices[d.by.upShoved[0].by].sex }; o.walker.look = { sex: o.card.sex }; d.update(20, on); o.shoved = true; o.fallen = 3; d.update(1, on); o.fallen = 0; d.update(3, on); assert.equal(d.said.at(-1)?.line, 'upShoved');
+}
 console.log('Street reactions OK:', lines());

@@ -14,8 +14,8 @@ try {
   await page.waitForFunction('window.game', { timeout: 300000 }); await wait(4);
   let r = await me(); await hold(['KeyW'], 2.5); let q = await me(); check('rides', Math.hypot(r.x - q.x, r.z - q.z) > 2, `${Math.hypot(r.x - q.x, r.z - q.z).toFixed(1)} m`); await shot('0_bike');
   await page.keyboard.press('KeyF'); await wait(3); check('flies', await page.evaluate(() => game.fly.on && game.fly.y - game.me.y > 5)); await page.keyboard.press('KeyF'); await wait(1); check('lands', await page.evaluate(() => !game.fly.on));
-  await page.keyboard.press('KeyE'); await wait(1); await page.keyboard.press('KeyE'); await wait(1); check('up on the bike again', (await me()).mode === 'bike');
-  await page.keyboard.press('KeyE'); await wait(1); await page.evaluate(() => game.go(1)); await wait(1); let a = await me(); check('on foot', a.mode === 'foot'); await shot('1_foot');
+  await page.keyboard.press('KeyE'); await wait(1.6); await page.keyboard.press('KeyE'); await wait(2.6); check('up on the bike again', (await me()).mode === 'bike');
+  await page.keyboard.press('KeyE'); await wait(1.6); await page.evaluate(() => game.go(1)); await wait(1); let a = await me(); check('on foot', a.mode === 'foot'); await shot('1_foot');
   await hold(['KeyW'], 2.5); let b = await me(); check('walks', Math.hypot(a.x - b.x, a.z - b.z) > 1.5, Math.hypot(a.x - b.x, a.z - b.z).toFixed(1) + ' m');
   await page.keyboard.down('KeyD'); await wait(1.2); await shot('2_walk'); await page.keyboard.up('KeyD');
   const spot = await page.evaluate(() => { const c = game.cars.all.map((c) => [Math.hypot(c.x + 204, c.z - 56), c]).sort((p, q) => p[0] - q[0])[0][1]; game.put(c.x - Math.cos(c.yaw) * 1.6, c.z + Math.sin(c.yaw) * 1.6, c.yaw - 0.6); return c.name; });

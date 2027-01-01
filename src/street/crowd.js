@@ -90,7 +90,7 @@ export class Crowd {
   }
 
   /** How somebody is who has just come. */
-  fresh(look) { return { pace: look.pace, stuck: 0, plan: null, zone: null, mate: null, fallen: 0, lies: false, up: null, phones: false, dread: null, alarm: 0, nerve: STARTLED[0] + this.dice() * (STARTLED[1] - STARTLED[0]), rest: this.dice() * REST, held: 0, pause: 0, stroll: 18 + 48 * (look.rhythm ?? 0.5) }; }
+  fresh(look) { return { pace: look.pace, stuck: 0, plan: null, zone: null, mate: null, fallen: 0, lies: false, up: null, shoved: false, glare: 0, phones: false, dread: null, alarm: 0, nerve: STARTLED[0] + this.dice() * (STARTLED[1] - STARTLED[0]), rest: this.dice() * REST, held: 0, pause: 0, stroll: 18 + 48 * (look.rhythm ?? 0.5) }; }
   /** Something terrible happens there, a shot: src/street/fright.js. */
   scare(x, z, most) { return scare(this, x, z, most); }
 
@@ -162,7 +162,7 @@ export class Crowd {
     if (!p.strikes || Math.abs(p.v) < 4.5 || Math.abs(o.y - p.y) > 1.5) return;
     const rx = o.x - p.x, rz = o.z - p.z, s = Math.sin(p.yaw), c = Math.cos(p.yaw), ahead = -(rx * s + rz * c) * Math.sign(p.v), soon = this.falls ? 0.25 + Math.abs(p.v) * 0.03 : 0.3;   // the physics need him before the car is in him
     if (Math.abs(rx * c - rz * s) > p.wide + 0.15 || ahead > p.long + soon || ahead < -p.long - 0.3) return;
-    o.fallen = 9 + this.dice() * 5; o.time = 0; o.v = Math.min(7, Math.abs(p.v) * 0.45); o.way = p.yaw + (p.v < 0 ? Math.PI : 0); this.part(o); const own = o.v; o.v = Math.min(own, 1.5); if (!this.falls?.take(o)) o.v = own; o.dread = null; this.hit?.(o, Math.abs(p.v)); shocked(this, o);
+    o.fallen = 9 + this.dice() * 5; o.time = 0; o.shoved = false; o.v = Math.min(7, Math.abs(p.v) * 0.45); o.way = p.yaw + (p.v < 0 ? Math.PI : 0); this.part(o); const own = o.v; o.v = Math.min(own, 1.5); if (!this.falls?.take(o)) o.v = own; o.dread = null; this.hit?.(o, Math.abs(p.v)); shocked(this, o);
   }
 
   /** He is thrown a little, lies, and gets up again. */
@@ -254,6 +254,9 @@ export class Crowd {
         const p=o.routine.place, [x,z]=p.door ?? [p.x,p.z];
         if (Number.isFinite(x) && Number.isFinite(z)) { gx=x-o.x; gz=z-o.z; }
       }
+      if (o.glare > 0) {   // at who ran into him
+        o.glare -= dt; const dx = player.x - o.x, dz = player.z - o.z; if (!runs && !danger && Math.hypot(dx, dz) < 12) { gx = dx; gz = dz; slow = hurry = 0; } else o.glare = 0;
+      }
       hurry ||= 1;
       const turn = Math.atan2(-gx, -gz) - o.yaw; o.yaw += Math.atan2(Math.sin(turn), Math.cos(turn)) * Math.min(1, dt * (hurry > 2 ? 14 : runs ? 9 : 5));
       if (o.reel) slow *= 0.3; o.v += ((runs ? Math.max(pace(o) * (slow < 1 ? 0.7 : 1), o.pace * hurry) : o.pace * slow * hurry) - o.v) * Math.min(1, dt * 6);
@@ -280,7 +283,7 @@ export class Crowd {
       }
       const [ya, yb] = [this.nodes[o.from][2], this.nodes[o.to][2]], t = Math.min(1, Math.max(0, along / l)); o.y += ((o.e.high ? ya + (yb - ya) * t : this.ground.top(o.x, o.z)) - o.y) * Math.min(1, dt * 14);
       const far = Math.hypot(o.x - camera.position.x, o.z - camera.position.z), w = o.walker;
-      w.group.position.set(o.x, o.y, o.z); w.group.rotation.y = o.yaw; w.detail(far > NEAR, far < SHADOWS, far); w.move(step > 1e-5 ? o.v : 0, dt); if (o.reel) { reels(w, o.reel.t += dt, o.reel); if (o.reel.t > 1) o.reel = null; } if (o.phones) { const { rArm, rFore } = w.bones; rArm.rotation.set(-0.75, 0, -0.35); rFore.rotation.set(-2.25, 0, 0); } else if (o.mate && o.v < 0.3) w.talk(o.says);
+      w.group.position.set(o.x, o.y, o.z); w.group.rotation.y = o.yaw; w.detail(far > NEAR, far < SHADOWS, far); w.move(step > 1e-5 ? o.v : 0, dt); if (o.reel) { reels(w, o.reel.t += dt, o.reel); if (o.reel.t > 1) o.reel = null; } else if (o.glare > 0) w.talk(true); if (o.phones) { const { rArm, rFore } = w.bones; rArm.rotation.set(-0.75, 0, -0.35); rFore.rotation.set(-2.25, 0, 0); } else if (o.mate && o.v < 0.3) w.talk(o.says);
     }
     this.group.updateMatrixWorld(true);
     Walker.write();

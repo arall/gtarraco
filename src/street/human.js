@@ -129,8 +129,18 @@ export class Human {
     for (const [e, s] of [['l', -1], ['r', 1]]) {   // the left of the body is where x < 0 on the bike
       const a = -pedal + (s > 0 ? 0 : Math.PI), foot = bike.lean.localToWorld(V(0.125 * s, 0.3 + Math.cos(a) * 0.17 + 0.012 + this.leg[2], 0.19 + Math.sin(a) * 0.17));
       this.reach(`${e}Thigh`, `${e}Shin`, `${e}Foot`, inBody(foot), V(-0.12 * s, 0.3, 1)); b[`${e}Foot`].quaternion.copy(b[`${e}Foot`].parent.getWorldQuaternion(Q).premultiply(this.back).invert()).multiply(E1.setFromEuler(new THREE.Euler(0.12 + 0.16 * Math.sin(a), 0, 0))); b[`${e}Toe`].rotation.x = 0;
-      const grip = inBody(bike.bar.localToWorld(V(0.272 * s, 0.418, 0.03))), wrist = inBody(bike.bar.localToWorld(V(0.302 * s, 0.452, 0.118))); this.reach(`${e}Arm`, `${e}Fore`, `${e}Hand`, wrist, V(-0.75 * s, -0.8, -0.25));
-      this.aim(`${e}Hand`, `${e}Grip`, grip.sub(wrist).normalize()); b[`${e}Hand`].quaternion.multiply(E1.setFromAxisAngle(D.copy(b[`${e}Grip`].position).normalize(), s * -1.05)); b[`${e}Grip`].rotation.set(0, 0, s * 1.25);
+    }
+    this.grips(bike);
+  }
+
+  /** Hands on the handlebar, the left and the right by so much of the way from where they are. */
+  grips(bike, left = 1, right = 1) {
+    const { bones: b } = this, V = (x, y, z) => new THREE.Vector3(x, y, z), inBody = (p) => this.root.worldToLocal(p);
+    for (const [e, s, k] of [['l', -1, left], ['r', 1, right]]) {
+      if (k <= 0) continue; const hand = b[`${e}Hand`], fist = b[`${e}Grip`], was = [hand.quaternion.clone(), fist.quaternion.clone()];
+      const grip = inBody(bike.bar.localToWorld(V(0.272 * s, 0.418, 0.03))), wrist = inBody(bike.bar.localToWorld(V(0.302 * s, 0.452, 0.118))), goal = k < 1 ? inBody(hand.getWorldPosition(V())).lerp(wrist, k) : wrist; this.reach(`${e}Arm`, `${e}Fore`, `${e}Hand`, goal, V(-0.75 * s, -0.8, -0.25));
+      this.aim(`${e}Hand`, `${e}Grip`, grip.sub(wrist).normalize()); hand.quaternion.multiply(E1.setFromAxisAngle(D.copy(fist.position).normalize(), s * -1.05)); fist.rotation.set(0, 0, s * 1.25);
+      if (k < 1) { hand.quaternion.copy(was[0].slerp(hand.quaternion, k)); fist.quaternion.copy(was[1].slerp(fist.quaternion, k)); }
     }
   }
 

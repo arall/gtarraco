@@ -21,6 +21,7 @@ try {
     const o = game.crowd.all.filter((p) => p.walker.group.visible && !p.fallen && !p.e?.high).sort((p, q) => Math.hypot(p.x - game.me.x, p.z - game.me.z) - Math.hypot(q.x - game.me.x, q.z - game.me.z))[0]; if (!o) { done(null); return; }
     const yaw = o.yaw + Math.PI; game.put(o.x + Math.sin(yaw) * 5, o.z + Math.cos(yaw) * 5, yaw); window.who = o; const t0 = performance.now(), f = () => { game.me.yaw = Math.atan2(game.me.x - o.x, game.me.z - o.z); game.look.yaw = 0; if (o.fallen || o.reel) done(o.fallen ? 'falls' : 'reels'); else if (performance.now() - t0 > 6000) done('nothing'); else requestAnimationFrame(f); }; f(); game.keys.add('KeyW'); game.keys.add('ShiftLeft');
   })); await wait(0.5); await shot('somebody'); await page.evaluate(() => game.keys.clear()); check('whom he runs into loses his step', met === 'falls' || met === 'reels', met);
-  await wait(7); check('and is up again', await page.evaluate(() => !who.fallen)); await shot('after');
+  check('nobody calls the police for it', await page.evaluate(() => !game.play.police.call && !game.play.police.stars));
+  await wait(7); check('and is up again', await page.evaluate(() => !who.fallen)); check('and says something', await page.evaluate(() => (game.play.cries?.said ?? []).length > 0), JSON.stringify(await page.evaluate(() => game.play.cries?.said))); check('still no police', await page.evaluate(() => !game.play.police.call && !game.play.police.stars)); await shot('after');
 } finally { await browser.close(); }
 process.exit(bad ? 1 : 0);

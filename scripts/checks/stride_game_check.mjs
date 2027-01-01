@@ -26,6 +26,6 @@ try {
   };
   let d; for (let i = 0; i < 3; i++) { d = await over(0.5, true); check('over a low wall', d > 7.5, d.toFixed(1)); } d = await over(0.5, false); check('without jumping he falls over it', await page.evaluate(() => game.me.v < 1), d.toFixed(1)); await wait(4); d = await over(2, true); check('not over a high one', d < 7, d.toFixed(1));
   await wait(4);   // he lies before the high one, and has to get up
-  await page.keyboard.press('KeyB'); await wait(0.5); await page.keyboard.press('KeyE'); await wait(1); check('on the bike', (await me()).mode === 'bike'); await shot('bike'); await page.keyboard.press('KeyE'); await wait(1); check('on foot again', (await me()).mode === 'foot' && Math.abs((await head()) - stands) < 0.06); await shot('foot');
+  await page.keyboard.press('KeyB'); await wait(0.5); await page.keyboard.press('KeyE'); await wait(1.3); await shot('mount'); await wait(1.5); check('on the bike', (await me()).mode === 'bike'); await shot('bike'); await page.keyboard.press('KeyE'); await wait(1.8); check('on foot again', (await me()).mode === 'foot' && Math.abs((await head()) - stands) < 0.06); await shot('foot');
 } finally { await browser.close(); }
 process.exit(bad ? 1 : 0);

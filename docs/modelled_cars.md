@@ -17,7 +17,7 @@ The order of the work is in the skill `model-car`; here is how each step is done
 
 - Within 15 mm of the published length, width without mirrors, and height. Landmarks within 5 mm in the middle and 15 mm for nine in ten.
 - Beside each photograph, through its own camera: same outline, joints, lamps, grille, badge, wheels. Somebody who owns the car finds no wrong part.
-- One trim and one year, the whole car: no lamps of one and bumpers of another.
+- One trim and one year, the whole car: no lamps of one and bumpers of another. Only the cabin may be of another trim of the same car, if it is told.
 - Light glides along the flank without waves, seen along the car and not only from the side.
 - Nothing of the cabin comes through the metal; nothing flickers; no cracks at the joints.
 - What no photograph shows is listed as guessed.
@@ -44,13 +44,13 @@ Parts carry a name and a tone. The names decide what each level keeps (`lighten.
 
 ## 1. Photographs
 `commons.py find CAR "Dacia Sandero II" "Dacia Sandero II interior"`, `commons.py sheet CAR "word"` to see them small, then `commons.py get CAR front="..." rear="..."`. Only free licences; the categories hold more than the search. **Titles mislead**: cabins called after the second Sandero were of the first. Look for, in this order, for the rarest decides:
-- **The cabin**, from between the seats. It must be of the same generation, on the same side of the facelift, with the wheel on the left, and its model told or certain. Of the same trim as the pair; if only another trim of that same car exists, ask the person whether it will do, and write it in `CAR_sources.json` and among the guessed. An estate's will do as far as the front seats. A sister model (a Logan for a Sandero) will not.
+- **The cabin**, from between the seats. It must be of the same generation, on the same side of the facelift, with the wheel on the left, and its model told or certain. Of the same trim as the pair if there is one; else another trim of that same car will do: write it in `CAR_sources.json` and among the guessed. An estate's will do as far as the front seats. A sister model (a Logan for a Sandero) will not.
 - **The same single car** from the front quarter and from the rear quarter, **both from the same side**, or the doors cannot be measured. Same plate, or same author within a minute, same colour, wheels and place.
 - One straight from the side, from far away; either way round.
 - Close ones of lamp, wheel, badge, if the pair is not sharp enough.
 
 Look at every photograph in full size and write down trim, year, lamps, bumpers and wheels. A facelift, a sports trim or another body counts as another car. Note it in `CAR_sources.json` with what each may be used for.
-Where the search ended without a set, leave `CAR_sources.json` with what was found: nobody has to look again. Commons has no full set for `dacia_sandero_2` and `seat_ibiza_4` (1 January 2027).
+Where the search ended without a set, leave `CAR_sources.json` with what was found: nobody has to look again. Commons has no cabin for `dacia_sandero_2` (1 January 2027).
 
 ## 2. Cameras
 - `side.py` turns lines of the side photograph into metres: first shape of the outline, doors, glass.

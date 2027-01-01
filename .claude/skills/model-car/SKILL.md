@@ -17,7 +17,7 @@ Read [docs/modelled_cars.md](../../../docs/modelled_cars.md) completely first: i
 
 ## A new car
 Do not pass a gate that does not hold: what is wrong in the body comes back in every part, and mending it later means doing the parts again.
-1. **Photographs.** `commons.py`, the cabin first. Gate: a cabin of the same trim; the same single car from front and rear quarter, both from the same side; one from the side; `CAR_sources.json` written. If one is missing, say which and propose another car. A cabin of another trim of the same car: ask, do not decide.
+1. **Photographs.** `commons.py`, the cabin first. Gate: a cabin of the same car, best of the same trim; the same single car from front and rear quarter, both from the same side; one from the side; `CAR_sources.json` written. If one is missing, say which and propose another car. A cabin of another trim is noted as such.
 2. **Cameras.** `side.py`, `cameras.py` with the published measures held, `inside.py`. Gate: `cameras.py` prints `GATE holds`; open what it lists as unchecked again and read it twice.
 3. **Body.** `joints.py`, `CAR.py`, `fit.py`, `over.py`. Gate: size within 15 mm, edges on the edges of each photograph, no waves along the flank. **Show the person the body beside the photographs before going on.**
 4. **Outside parts.** Lamps, grille, badge, plates, mirrors, handles, wheels. `make.py CAR fast` after each; open `pair_*.png` every time and compare part by part, enlarged.

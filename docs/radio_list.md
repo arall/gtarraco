@@ -2,11 +2,13 @@
 
 Written by `python3 scripts/street/radio.py`; do not edit it by hand. How to help: [`radio.md`](radio.md).
 
+Voices: elevenlabs, model `eleven_v4`. Language, voice, settings, direction, seed and date of each recording: `public/radio/recordings.json`.
+
 | Recordings | |
 |---|---|
 | good | 78 |
-| recorded, to be listened to | 4 |
-| **all** | **82** |
+| recorded, to be listened to | 22 |
+| **all** | **100** |
 
 ## Avisos
 
@@ -106,6 +108,29 @@ Written by `python3 scripts/street/radio.py`; do not edit it by hand. How to hel
 | `halt_foot_3` |  |  | Eh, tu! Atura't ara mateix! | [Artur](../public/radio/audio/halt_foot_3_artur.mp3): good |
 | `halt_foot_4` |  |  | No et moguis! | [Joan Ferrer](../public/radio/audio/halt_foot_4_joan.mp3): good |
 | `halt_foot_5` |  |  | A terra! Ensenya'm les mans! | [Àlex](../public/radio/audio/halt_foot_5_alex.mp3): good |
+
+## Agentes a pie que te buscan
+
+| Line | When | Who | Sentence | Voice and state |
+|---|---|---|---|---|
+| `foot_gone_0` | Agents on foot lose him | foot | Ha girat per allà! Correu! | [Artur](../public/radio/audio/foot_gone_0_artur.mp3): recorded, to be listened to |
+| `foot_gone_1` |  |  | Se'ns ha escapat! Per aquell costat! | [Joan Ferrer](../public/radio/audio/foot_gone_1_joan.mp3): recorded, to be listened to |
+| `foot_gone_2` |  |  | On s'ha ficat? Cap allà, cap allà! | [Àlex](../public/radio/audio/foot_gone_2_alex.mp3): recorded, to be listened to |
+| `foot_ask_0` | One asks the others | foot | El veieu? | [Artur](../public/radio/audio/foot_ask_0_artur.mp3): recorded, to be listened to |
+| `foot_ask_1` |  |  | Teniu alguna cosa? | [Joan Ferrer](../public/radio/audio/foot_ask_1_joan.mp3): recorded, to be listened to |
+| `foot_ask_2` |  |  | Algú l'ha vist? | [Àlex](../public/radio/audio/foot_ask_2_alex.mp3): recorded, to be listened to |
+| `foot_ask_3` |  |  | Per la teva banda, què? | [Artur](../public/radio/audio/foot_ask_3_artur.mp3): recorded, to be listened to |
+| `foot_ask_4` |  |  | Mira darrere dels cotxes! | [Joan Ferrer](../public/radio/audio/foot_ask_4_joan.mp3): recorded, to be listened to |
+| `foot_ask_5` |  |  | I en aquell portal? | [Àlex](../public/radio/audio/foot_ask_5_alex.mp3): recorded, to be listened to |
+| `foot_none_0` | Another answers | foot | Aquí no hi és! | [Artur](../public/radio/audio/foot_none_0_artur.mp3): recorded, to be listened to |
+| `foot_none_1` |  |  | Res, ni rastre. | [Joan Ferrer](../public/radio/audio/foot_none_1_joan.mp3): recorded, to be listened to |
+| `foot_none_2` |  |  | No, per aquí no ha passat. | [Àlex](../public/radio/audio/foot_none_2_alex.mp3): recorded, to be listened to |
+| `foot_none_3` |  |  | Res de res. Seguim. | [Artur](../public/radio/audio/foot_none_3_artur.mp3): recorded, to be listened to |
+| `foot_none_4` |  |  | No el veig. Obrim-nos més! | [Joan Ferrer](../public/radio/audio/foot_none_4_joan.mp3): recorded, to be listened to |
+| `foot_none_5` |  |  | Res. No pot ser gaire lluny. | [Àlex](../public/radio/audio/foot_none_5_alex.mp3): recorded, to be listened to |
+| `foot_found_0` | They see him again | foot | Allà! És allà! | [Artur](../public/radio/audio/foot_found_0_artur.mp3): recorded, to be listened to |
+| `foot_found_1` |  |  | El tinc! Veniu cap aquí! | [Joan Ferrer](../public/radio/audio/foot_found_1_joan.mp3): recorded, to be listened to |
+| `foot_found_2` |  |  | Ja el veig! Que no s'escapi! | [Àlex](../public/radio/audio/foot_found_2_alex.mp3): recorded, to be listened to |
 
 ## Pieces
 

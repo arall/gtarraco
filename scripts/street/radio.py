@@ -61,7 +61,7 @@ def converse(who, tone, text, voice, seed, language=SPEECH['language']):
 
 def made(tone, by, seed, language=SPEECH['language']):
     """How something was spoken, all that is needed to do it again."""
-    return {'by': by, 'voice_id': DATA['voices'][by]['id'], 'model': SPEECH['model'], 'language': language, 'settings': SPEECH['settings'], 'direction': DATA['tones'][tone], 'seed': seed, 'date': str(datetime.date.today())}
+    return {'by': by, 'provider': SPEECH['provider'], 'voice_id': DATA['voices'][by]['id'], 'model': SPEECH['model'], 'language': language, 'settings': SPEECH['settings'], 'direction': DATA['tones'][tone], 'seed': seed, 'date': str(datetime.date.today())}
 
 
 def wanted():
@@ -76,6 +76,8 @@ def load():
 
 
 def save(found):
+    for v in found['lines'].values():   # cards written before they named it
+        v.setdefault('provider', SPEECH['provider'])
     found['lines'] = {n: v for n, v in found['lines'].items() if n in wanted()}
     (HOME / 'recordings.json').write_text(json.dumps(found, ensure_ascii=False, indent=1) + '\n')
 
@@ -119,7 +121,7 @@ def report(found):
     want, count = wanted(), {}
     for n, w in want.items():
         count[state(w, found['lines'].get(n))] = count.get(state(w, found['lines'].get(n)), 0) + 1
-    text = [{'radio': '# Police radio: the list', 'street': '# What people in the street shout: the list'}[SET], '', 'Written by `python3 scripts/street/radio.py`; do not edit it by hand. How to help: [`radio.md`](radio.md).', '', '| Recordings | |', '|---|---|', *(f'| {WORDS[k]} | {count[k]} |' for k in WORDS if k in count), f'| **all** | **{len(want)}** |']
+    text = [{'radio': '# Police radio: the list', 'street': '# What people in the street shout: the list'}[SET], '', 'Written by `python3 scripts/street/radio.py`; do not edit it by hand. How to help: [`radio.md`](radio.md).', '', f"Voices: {SPEECH['provider']}, model `{SPEECH['model']}`. Language, voice, settings, direction, seed and date of each recording: `{HOME}/recordings.json`.", '', '| Recordings | |', '|---|---|', *(f'| {WORDS[k]} | {count[k]} |' for k in WORDS if k in count), f'| **all** | **{len(want)}** |']
     group = None
     for l in DATA['lines']:
         if l['group'] != group:

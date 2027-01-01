@@ -159,6 +159,9 @@ export class StreetFronts {
     f.fade = this.fades.start(list, meshes(gone), () => { f.fade = null; if (old) this.clear(old); else dropPiece(gone); });
   }
 
+  /** Is a front within so many metres still to come in its near version? */
+  lacks(x, z, most) { return this.all.some((f) => !f.near && !f.failed && Math.hypot(f.x - x, f.z - z) < 200 && away(f, x, z) < most); }
+
   /** Puts up at most one front or tile every few frames, those in sight first; tells whether near ones are still to come. */
   update(x, z) {
     let next = null, tile = null;

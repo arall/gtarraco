@@ -13,6 +13,7 @@ const STALE = 7, SLOW = { carjack: 15, steal: 15, person: 15, crash: 15, thing: 
 const GAP = 0.9, CALM = 4;                       // seconds of silence between two messages; before one that matters little
 const ANSWER = { police: 'police_back', lost: 'lost_back', caught: 'caught_back' }, SUPPORT = { 2: 'mossos', 4: 'arro', 5: 'gei' };
 const READ = [1.4, 0.055], STAYS = 0.4;          // seconds to read what is not heard, and more for every letter; that a subtitle stays after the voice
+const CALLS = 45;                                 // metres from the player that agents are heard who look for him
 const LOST = 2.5, FAST = 60 / 3.6, NEAR = 260;   // seconds unseen until they say so; m/s; metres about a place that has a name of its own
 
 const OURS = /^(gut|mossos|arro|gei)_/;          // cars of the police
@@ -21,7 +22,7 @@ export class Dispatch {
   /** `car()` is the driven one or null, `street()` the name of the street, `shape(car)` a body of the catalogue, `colour(car)` a name of `pieces.colour`, `speaker()` { say, busy } or nothing; `drawn([message ...])` shows what is being said, that of the radio first. */
   constructor(own) { Object.assign(this, own, { dice: random(5511), chases: 0, time: 0, said: [], turn: {}, shows: {}, mute: {} }); this.reset(); }
 
-  reset() { Object.assign(this, { queue: [], stars: 0, seen: null, unseen: 0, told: null, known: null, mode: null, place: null, when: {}, after: 0, through: null, air: false, high: null, shout: 3, shouts_: 0, shouter: null, look: 0 }); }
+  reset() { Object.assign(this, { queue: [], stars: 0, seen: null, unseen: 0, told: null, known: null, mode: null, place: null, when: {}, after: 0, through: null, air: false, high: null, shout: 3, shouts_: 0, sought: 0, asked: null, shouter: null, look: 0 }); }
 
   load() { this.loading ??= Promise.all([get('lines'), get('recordings')]).then(([lines, { lines: sounds, pieces }]) => { this.data = { ...lines, by: Object.fromEntries(lines.lines.map((l) => [l.id, l])), sounds, sets: pieces }; }).catch((e) => console.warn('no police radio', e)); }
 
@@ -100,8 +101,8 @@ export class Dispatch {
   sentence(id, values, own) {
     const { data } = this, line = data.by[id], cast = data.cast[line.who]; let list = line.say.map((q, n) => ({ ...q, n })); if (own) list = list.filter(own);
     if (list.length > 1) list = list.filter((q) => q.n !== this.turn[id]); const q = list[Math.floor(this.dice() * list.length)]; if (!q) return null; this.turn[id] = q.n;
-    const by = q.by ?? cast[this.chases % cast.length], r = data.sounds[`${id}_${q.n}_${by}`]; if (!r) return null;   // one voice of the control room for each chase
-    const texts = this.texts(q, values), n = cast.indexOf(by) + 1; if (!r.parts) return { who: line.who, by, n, text: q.text, texts, parts: [[r.file, 0]] };
+    const by = q.by ?? cast[this.chases % cast.length], r = data.sounds[`${id}_${q.n}_${by}`]; if (!r && q.text.includes('{')) return null;   // one voice of the control room for each chase
+    const texts = this.texts(q, values), n = cast.indexOf(by) + 1; if (!r?.parts) return { who: line.who, by, n, text: q.text, texts, parts: r && [[r.file, 0]] };
     const parts = r.parts.map((f, i) => [f.startsWith('{') ? data.sets[by][f.slice(1, -1)][values?.[f.slice(1, -1)]]?.file : f, Math.max(0, r.rest[i])]);
     return parts.every(([f]) => f) ? { who: line.who, by, n, text: texts.ca, texts, parts } : null;
   }
@@ -117,20 +118,35 @@ export class Dispatch {
   speak(id, message) {
     if (!message) return false; const line = message.who === 'foot' || message.who === 'megaphone' ? 'street' : 'radio';
     const begun = (heard) => { const long = READ[0] + READ[1] * message.text.length; this.shows[line] = { message, until: heard ? Infinity : this.time + long }; if (!heard) this.mute[line] = this.time + long; this.changed = true; };
-    const heard = !!this.speaker()?.say({ ...message, begun }); if (!heard) begun(false); this.said.push({ time: this.time, id, who: message.who, by: message.by, text: message.text, heard }); if (this.said.length > 60) this.said.shift(); return heard;
+    const heard = !!message.parts && !!this.speaker()?.say({ ...message, begun }); if (!heard) begun(false); this.said.push({ time: this.time, id, who: message.who, by: message.by, text: message.text, heard }); if (this.said.length > 60) this.said.shift(); return heard;
   }
   captions() {
     for (const [line, q] of Object.entries(this.shows)) { if (q.until === Infinity && !this.speaker()?.busy(line)) q.until = this.time + STAYS; if (this.time >= q.until) { delete this.shows[line]; this.changed = true; } }
     if (this.changed) { this.changed = false; this.drawn?.(['radio', 'street'].flatMap((l) => this.shows[l]?.message ?? [])); }
   }
 
+  throat(a, foot = this.data.cast.foot) { return a.voice ??= foot.find((v) => !this.police.agents.some((o) => o.voice === v)) ?? foot[Math.floor(this.dice() * foot.length)]; }
+  /** One of the agents on foot near by calls to the others; `but` is not him. Gives who. */
+  calls(id, but = null) {
+    const { me } = this, d = (a) => Math.hypot(a.x - me.x, a.z - me.z), a = this.police.agents.filter((q) => q !== but && !q.fallen && q.walker.look.sex === 'man' && d(q) < CALLS).sort((p, q) => d(p) - d(q))[0]; if (!a) return null;
+    const by = this.throat(a), m = this.sentence(id, null, (q) => q.by === by); if (!m) return null; this.speak(id, { ...m, at: a, force: a.force }); return a;
+  }
+  /** They have lost him and look for him on foot: one says where he went, then they ask each other. */
+  seeks() {
+    if (!this.police.stars || !this.police.eyed || this.unseen < 1.2) return;
+    if (this.asked) { const a = this.asked; this.asked = null; this.calls('foot_none', a); this.shout = 6 + 4 * this.dice() + Math.min(8, this.sought); return; }
+    const first = !this.sought++; if (first) { this.calls('foot_gone'); this.shout = 4 + 2 * this.dice(); return; }
+    this.asked = this.calls('foot_ask'); this.shout = this.asked ? 0.5 : 4;
+  }
+
   /** In the street: agents who run after him, and the loudspeaker of a car behind him. */
   shouts(dt) {
-    const { police, me } = this; if ((this.shout -= dt) > 0 || !police.seen || this.busy('street')) return;
+    const { police, me } = this; if ((this.shout -= dt) > 0 || this.busy('street')) return; if (!police.seen) { this.seeks(); return; }
+    if (this.sought) { this.sought = 0; this.asked = null; if (this.calls('foot_found')) { this.shout = 2.5; return; } }
     const near = (o) => Math.hypot(o.x - me.x, o.z - me.z), pick = (l, most) => l.map((o) => [near(o), o]).filter(([d]) => d < most).sort((a, b) => a[0] - b[0])[0];
     if (me.mode === 'foot') {
       const men = police.agents.filter((a) => !a.fallen && a.walker.look.sex === 'man'), close = men.filter((a) => near(a) < 16), one = pick(close.length > 1 ? close.filter((a) => a !== this.shouter) : close, 16); if (!one) return; const [d, a] = one, { foot } = this.data.cast;   // all these voices are men's; each agent keeps his
-      a.voice ??= foot.find((v) => !police.agents.some((o) => o.voice === v)) ?? foot[Math.floor(this.dice() * foot.length)];
+      this.throat(a, foot);
       const mine = this.data.by.halt_foot.say.map((q, n) => ({ ...q, n })).filter((q) => q.by === a.voice && q.n !== this.turn.halt_foot), fits = mine.some((q) => !!q.near === d < 4); const m = this.sentence('halt_foot', null, (q) => q.by === a.voice && (!fits || !!q.near === d < 4)); this.speak('halt_foot', m && { ...m, at: a, force: a.force }); this.shouter = a; this.shout = 5 + 3 * this.dice() + Math.min(8, this.shouts_++);   // the longer it lasts, the less they shout
     } else if (Math.abs(me.v) > 2) { const one = pick(police.units.map((u) => u.car).filter((c) => police.cars.kinds[c.name].lit), 32); if (one) { const m = this.sentence('halt_car'); this.speak('halt_car', m && { ...m, at: one[1], force: police.units.find((u) => u.car === one[1]).force }); this.shout = 11 + 6 * this.dice(); } }
   }

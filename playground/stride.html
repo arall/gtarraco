@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Pruebas de andar, saltar y agacharse</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="playground.css">
+<canvas id="view"></canvas>
+<p id="wait">Cargando…</p>
+<aside id="panel">
+  <a href="./">← Pruebas</a>
+  <p class="help">WASD: andar · Mayúsculas: correr · Espacio: saltar · Q: agacharse · E: subir y bajar de la bici · Arrastrar: girar la cámara</p>
+  <div id="zones"></div>
+  <p id="note"><span id="state"></span></p>
+  <label><input type="checkbox" id="before"> Al lado, el andar de la gente de la calle</label>
+  <label><input type="checkbox" id="slow"> Cámara lenta (L)</label>
+  <div class="row"><button id="report">Reportar un fallo (R)</button></div>
+  <div id="language" hidden></div>
+</aside>
+<script type="module" src="stride.js"></script>
+</html>

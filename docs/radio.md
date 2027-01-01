@@ -49,6 +49,7 @@ A sentence, voice or tone that is changed in `lines.json` is recorded again by i
 - Who is lost for less than 2.5 s was not lost. "Seen", "lost" and the street that were not said in time are dropped, so that nothing contradicts itself.
 - The same is not said again for a while (`AGAIN`), nor the same sentence twice in a row.
 - Shouts and the loudspeaker come from where the agent or the car is, up to 70 m, and do not wait for the radio. Each agent keeps his voice.
+- Agents on foot who have lost him call to each other: where he went (`foot_gone`), a question and its answer by two of them (`foot_ask`, `foot_none`), and `foot_found` when they see him again.
 - **Subtitles** (`#spoken`) say who speaks and what, in the language of the game: that of the radio, and under it that of the street. They stay as long as the voice; with the sound off, as long as it takes to read. Options, "Subtitles", turns them off, also those of the missions, unless a scene has no voice.
 - A new `id` in `lines.json` is recorded by the scripts, but only said once `dispatch.js` calls it with `add('id')`.
 - Sounds are fetched when they are first needed. `game.play.radio.said` in the console lists what was said.

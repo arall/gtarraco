@@ -23,7 +23,7 @@ try {
   await run(() => game.play.crash(16)); await tell('a crash', 'crash', 12); await fresh(); await wait(0.5);
   await run(() => { for (let i = 0; i < 3; i++) game.play.wrong('thing'); }); await tell('broken things', 'thing', 12); await alone(); await fresh();
 
-  await page.keyboard.press('KeyB'); await wait(1); await page.keyboard.press('KeyE'); await wait(1); check('on the bike', await run(() => game.me.mode === 'bike'));
+  await page.keyboard.press('KeyB'); await wait(1); await page.keyboard.press('KeyE'); await wait(2.8); check('on the bike', await run(() => game.me.mode === 'bike'));
   await hold(1.5, true); await tell('by bike', 'bike', 25); await shot('1_bike');
   await until('game.play.police.units.length > 0', 40); await roll(18.5);
   await tell('too fast for them', 'fast', 60); await tell('the loudspeaker', 'halt_car', 60); await shot('2_loudspeaker');

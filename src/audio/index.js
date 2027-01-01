@@ -112,13 +112,17 @@ export function setupAudio() {
     car.knock(kind, strength / (1 + (d / 18) ** 2), 0.8 * (dx * side.rightX + dz * side.rightZ) / Math.hypot(d, 5), wait);
   };
   onOption(() => { if (talk) talk.gain.setTargetAtTime(options.voices ? 1 : 0, ctx.currentTime, 0.03); });
+  /** Dialled: one tone of a Spanish telephone, 425 Hz for a second and a half; `null` stops it. Else a message has come. */
+  let calling = null;
   update.ring = (dial) => {
-    if (!ctx || ctx.state !== 'running' || !volume) return;
-    (dial ? [440, 480] : [740, 988]).forEach((frequency, i) => {
-      const o = ctx.createOscillator(), g = ctx.createGain(), at = ctx.currentTime + (dial ? 0 : i * .105);
+    if (calling) { calling.stop(); calling = null; }
+    if (dial === null || !ctx || ctx.state !== 'running' || !volume) return;
+    if (dial) { const o = ctx.createOscillator(), g = ctx.createGain(), at = ctx.currentTime; o.frequency.value = 425; g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(0.05, at + 0.02); g.gain.setValueAtTime(0.05, at + 1.48); g.gain.linearRampToValueAtTime(0, at + 1.5); o.connect(g).connect(master); o.start(at); o.stop(at + 1.5); calling = o; return; }
+    [740, 988].forEach((frequency, i) => {
+      const o = ctx.createOscillator(), g = ctx.createGain(), at = ctx.currentTime + i * .105;
       o.frequency.value = frequency; o.connect(g).connect(master);
       g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(.06, at + .012);
-      g.gain.exponentialRampToValueAtTime(.0001, at + (dial ? .55 : .25)); o.start(at); o.stop(at + .56);
+      g.gain.exponentialRampToValueAtTime(.0001, at + .25); o.start(at); o.stop(at + .56);
     });
   };
   const talks = () => ctx && ctx.state === 'running' && volume && options.voices;

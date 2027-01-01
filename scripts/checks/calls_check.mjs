@@ -44,6 +44,22 @@ for(const [x,z] of [[-141,552],[-204,56],[-750,50],[-150,450]]) {
   console.log(x,z,Math.round(fare.length),fare.price);
   for(const c of traffic.all) if(c.lane) traffic.gone(c);
 }
+{ // the rest of a ride left out: the same place, paid once, and not while a bus stands there
+  Object.assign(me,{x:-141,z:552}); traffic.look(me.x,me.z); camera.position.set(me.x,2,me.z);
+  const fare=calls.offer(); await calls.request('taxi',me,fare); run('taxi','waiting');
+  Object.assign(me,fare.pickup.exit); assert.ok(calls.use());
+  const call=calls.taxi, {goal}=call, before=state.cash, rest=calls.rest;
+  assert.ok(rest>fare.length/5 && rest<fare.length/2,`${rest} s for ${fare.length} m`);
+  const at=goal.lane.line.at(goal.s,{}), bus={lane:goal.lane,bus:{},x:at.x,z:at.z}; traffic.all.push(bus);
+  assert.equal(calls.skip(),false); assert.equal(calls.riding,call); traffic.all.splice(traffic.all.indexOf(bus),1);
+  call.car.holds.add({held:new Set([call.car])});
+  assert.ok(calls.skip()); assert.ok(!call.car.holds.size && calls.rest<1);
+  for(let i=0;i<50;i++) { traffic.time+=.08; for(const c of traffic.all) if(c.lane) traffic.drive(c,.08,[],[]); calls.update(.08,camera); }
+  assert.ok(calls.riding===call && state.cash===before,'it waits for the picture');
+  call.held=false; for(let i=0;i<50;i++) calls.update(.08,camera);
+  assert.ok(!calls.taxi && distance(me,goal.exit)<.1 && state.cash===before-fare.price);
+  for(const c of traffic.all) if(c.lane) traffic.gone(c);
+}
 traffic.look(me.x,me.z); camera.position.set(me.x,2,me.z);
 for(const kind of ['ambulance','police']) {
   await calls.request(kind);

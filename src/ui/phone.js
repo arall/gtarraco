@@ -1,11 +1,11 @@
 import { h } from '../play/menu.js';
-import { options, onOption } from '../play/options.js';
-import { language, onLanguage, t } from './i18n.js';
+import { onLanguage, t } from './i18n.js';
 import { sign } from './icons.js';
 import { distance } from '../street/calls.js';
 import './phone.css';
 
 const contacts = { taxi: ['callTaxi','977 22 14 14'], police: ['callPolice','092'], ambulance: ['callAmbulance','112'] };
+const RINGS = 1700;   // ms from dialling until somebody answers
 const title = kind => t(contacts[kind][0]);
 const button = (onclick, ...content) => h('button', { type: 'button', onclick }, ...content);
 
@@ -15,7 +15,7 @@ export function phone({ calls, play, me, hour, euro, tell, keys }) {
   const hide = button(close,'×'), panel = h('section', { id:'mobile', hidden:true },
     h('header',{},time,h('span',{},'Tarragona'), hide),view);
   document.body.append(opener,panel);
-  let tab = 'contacts', status, last = '', refresh = 0, utterance;
+  let tab = 'contacts', status, last = '', refresh = 0, waiting = 0, dialled = -1e9;
   function close() { panel.hidden = true; opener.setAttribute('aria-expanded','false'); opener.blur(); }
   function toggle() {
     if (!panel.hidden) return close();
@@ -53,7 +53,7 @@ export function phone({ calls, play, me, hour, euro, tell, keys }) {
       else {
         if (!taxi) view.append(h('p',{},t('callLocation')));
         const dial = button(() => {
-          close(); play.sound?.ring?.(true); calls.request(kind, me, fare);
+          close(); play.sound?.ring?.(true); dialled = performance.now(); calls.request(kind, me, fare);
         },sign('phone'),t(taxi?'cabAsk':'callNow'));
         dial.className = 'dial'; view.append(dial);
       }
@@ -72,23 +72,16 @@ export function phone({ calls, play, me, hour, euro, tell, keys }) {
     if (a.car && a.phase !== 'waiting') text += ` · ${Math.round(distance(a.car,a.goal))} m`;
     if (text !== last) status.textContent = last = text;
   }
-  function silence() { if (utterance) { window.speechSynthesis?.cancel(); utterance = null; } }
+  function silence() { clearTimeout(waiting); }
   function notify(kind,key,fare) {
     const args = fare ? { name:fare.mark.name,price:euro(fare.price) } : {};
     const text = t(key,args);
     history.unshift({ kind,key,args,when:hour().slice(-5) }); history.length = Math.min(20,history.length);
     if (!panel.hidden) render(tab);
-    tell(`${title(kind)} · ${text}`,5); play.sound?.ring?.(false);
-    // Only on-device voices; never send the destination to a remote service.
-    const synth = window.speechSynthesis, volume = play.volume?.();
-    if (!synth || !options.voices || !volume || !['callSent','callHere','cabGo','cabPaid'].includes(key)) return;
-    const voice = synth.getVoices().find(v => v.localService && v.lang.split(/[-_]/)[0] === language());
-    if (!voice) return;
-    silence(); const u = utterance = new SpeechSynthesisUtterance(text);
-    u.voice = voice; u.lang = voice.lang; u.volume = volume / 100; u.rate = 1.04;
-    u.onend = u.onerror = () => { if (utterance === u) utterance = null; }; synth.speak(u);
+    tell(`${title(kind)} · ${text}`,5); if (performance.now() - dialled > RINGS) play.sound?.ring?.(false);
+    const said = { callSent: 'sent', callHere: 'here', cabGo: 'go', cabPaid: 'paid', callFailed: 'fail', callRoad: 'fail' }[key]; if (!said) return;
+    silence(); const wait = Math.max(0, dialled + RINGS - performance.now()); waiting = setTimeout(() => { if (wait) play.sound?.ring?.(null); play.cries?.service(kind, said); }, wait);
   }
-  onOption(() => { if (!options.voices) silence(); });
   const translate = () => {
     opener.title = `${t('mobile')} · H`; opener.setAttribute('aria-label',opener.title);
     panel.setAttribute('aria-label',t('mobile')); hide.setAttribute('aria-label',t('callClose'));
@@ -102,5 +95,5 @@ export function phone({ calls, play, me, hour, euro, tell, keys }) {
     } else if (!panel.hidden && (e.code === 'Space' || e.code === 'Enter') && panel.contains(e.target)) e.stopImmediatePropagation();
     else if (!panel.hidden && /^(Key[MEIJT]|Digit)/.test(e.code)) close();
   },true);
-  return { tick, notify, close, reset() { close(); silence(); history.length = 0; } };
+  return { tick, notify, close, reset() { close(); silence(); play.sound?.ring?.(null); history.length = 0; } };
 }

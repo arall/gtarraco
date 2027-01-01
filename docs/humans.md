@@ -6,6 +6,10 @@
 | `scripts/street/folk.json`, `scripts/street/folk.py`, `scripts/street/folk_pack.mjs` | the crowd: 18 heads, hair, hats, tops, lows, shoes, bags and glasses that all go together; bakes `public/people/folk/` |
 | `scripts/street/human_body.py` | shape from the targets of MakeHuman, clothes that fit, bones, weights |
 | `src/street/human.js` | `Human`: walks, sits, talks, rides the bike, moves its face |
+| `src/street/stride.js`, `src/street/locomotion/` | the player on foot, and only he: walks, runs, turns, jumps (space) and crouches (Q) without clips; each foot stays where it stands and takes the height of its kerb or step. `locomotion/` comes from [threejs-game-rendering](https://github.com/marginsystems/threejs-game-rendering) (MIT, its `LICENSE` stays with it); what is ours is said at its head. `node scripts/checks/stride_check.mjs` measures it, `playground/stride.html` shows it beside the walk of the crowd |
+| `scripts/street/gait.mjs`, `public/people/folk/gait.bin` | the same movement for everybody else, baked: one stride at each of nineteen speeds, for man and woman. `Human.move` mixes them for some 2 µs a person. Run it again after a change in `locomotion/`; `gait_check.mjs` measures it |
+| `src/street/tumble.js` | running into things: the player reels or falls by the physics (`ragdoll.js`) and gets up, and so does whom he runs into. Hands go before him. Who was run into looks at him and complains, but calls no police: that is for an attack. Who falls at which speed stands at its head. `tumble_check.mjs` |
+| `src/street/mount.js` | on the bike and off it, from its left side: the right leg goes over the back wheel. Where a wall is in the way he is simply on it. `mount_check.mjs` |
 | `src/street/folk.js` | `Person`, with the calls of the old `Walker`; draws the whole crowd at once |
 | `scripts/street/lips.py` | when every letter of a scene is heard, for the lips |
 
@@ -19,6 +23,8 @@ Check with `?wardrobe=4`, which loads everything four times over. Measured on th
 
 ## A new garment
 A line in `scripts/street/folk.json` (`slot`, `as`: the word `wardrobe.json` uses, `from`: folder of a pack), then `python3 scripts/street/folk.py && node scripts/street/folk_pack.mjs`.
+
+Skirts and dresses above the knee have a second shape for whoever sits, for bones alone fold them between the thighs: `scripts/street/folk_seated.py` lets the cloth come down with her once and keeps how far each point moved. Under these, shorts and long skirts the covered skin stands back. The game goes from one shape to the other with `Person.settle`, in the last of the way down. The pose there copies `sit` of `src/street/human.js`: change both together and bake again.
 Tops bring the bare skin of arms, lows that of legs, so any top goes with any low. Pictures are made grey; `wardrobe.json` has the colours and how often each thing is worn.
 
 ## The data

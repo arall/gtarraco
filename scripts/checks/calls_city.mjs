@@ -48,6 +48,28 @@ try {
   await page.waitForFunction('game.play.calls.riding'); await shot('aboard');
   assert.equal(await advance('riding'),undefined);
   assert.ok(await page.evaluate(({exit,price,cash})=>Math.hypot(game.me.x-exit.x,game.me.z-exit.z)<.4 && Math.abs(cash-game.play.state.cash-price)<.001,{...fare,cash}));
+  // The rest of a ride left out: refused while the police are after him, then the same place and price, and the clock goes on.
+  await page.evaluate(()=>{ game.put(-141,552,0); game.play.mark({name:'Rambla Nova',x:41,z:15}); });
+  await new Promise(r=>setTimeout(r,500));
+  await open(); await page.tap('[data-contact=taxi]'); await page.tap('.dial'); await page.waitForFunction('game.play.calls.taxi?.car');
+  assert.equal(await advance('coming'),'waiting');
+  const second=await page.evaluate(()=>{
+    const a=game.play.calls.taxi, p=a.goal.exit;
+    Object.assign(game.me,p,{y:game.ground.top(p.x,p.z),yaw:Math.atan2(p.x-a.car.x,p.z-a.car.z)});
+    return {price:a.fare.price,exit:a.fare.ride.goal.exit,length:a.fare.length,cash:game.play.state.cash,time:game.trains.time};
+  });
+  await page.waitForFunction('game.play.calls.canBoard && document.querySelector("#use").textContent.includes("Subir al taxi")'); await page.tap('#use'); await page.waitForFunction('game.play.calls.riding');
+  await new Promise(r=>setTimeout(r,1500)); await shot('skip');
+  await page.evaluate(()=>game.play.police.report(1.2,'person',{x:game.me.x,z:game.me.z},true)); await page.waitForFunction('game.play.police.stars');
+  await page.keyboard.press('e'); await new Promise(r=>setTimeout(r,700));
+  assert.ok(await page.evaluate('!!game.play.calls.riding && document.querySelector("#told").textContent.includes("policía")'));
+  await page.evaluate('game.play.police.clear()'); await page.keyboard.press('e'); const begun=Date.now();
+  await page.waitForFunction('!game.play.calls.taxi',{timeout:30000});
+  const end=await page.evaluate(({exit})=>({off:Math.hypot(game.me.x-exit.x,game.me.z-exit.z),cash:game.play.state.cash,time:game.trains.time,near:game.crowd.all.filter(o=>o.walker.group.visible && Math.hypot(o.x-exit.x,o.z-exit.z)<.6).length}),second);
+  console.log('skipped',{...end,metres:Math.round(second.length),seconds:Math.round(end.time-second.time),took:(Date.now()-begun)/1000});
+  assert.ok(end.off<.4 && Math.abs(second.cash-end.cash-second.price)<.001 && !end.near);
+  assert.ok(end.time-second.time>second.length/5 && end.time-second.time<second.length/2);
+  await new Promise(r=>setTimeout(r,800)); await shot('skipped'); assert.equal(await page.evaluate('game.play.state.cash'),end.cash);
   await page.evaluate(()=>game.put(-141,552,0));
   for(const kind of ['police','ambulance']) {
     await open(); await page.tap(`[data-contact=${kind}]`); await page.tap('.dial');

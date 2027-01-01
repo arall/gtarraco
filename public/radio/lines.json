@@ -788,6 +788,168 @@
      "near": true
     }
    ]
+  },
+  {
+   "id": "foot_gone",
+   "group": "Agentes a pie que te buscan",
+   "when": "Agents on foot lose him",
+   "when_es": "Los agentes a pie te pierden",
+   "who": "foot",
+   "say": [
+    {
+     "text": "Ha girat per allà! Correu!",
+     "es": "¡Ha girado por allí! ¡Corred!",
+     "en": "He turned that way! Run!",
+     "tone": "shout",
+     "by": "artur"
+    },
+    {
+     "text": "Se'ns ha escapat! Per aquell costat!",
+     "es": "¡Se nos ha escapado! ¡Por ese lado!",
+     "en": "He's got away! On that side!",
+     "tone": "shout",
+     "by": "joan"
+    },
+    {
+     "text": "On s'ha ficat? Cap allà, cap allà!",
+     "es": "¿Dónde se ha metido? ¡Para allá, para allá!",
+     "en": "Where did he go? That way, that way!",
+     "tone": "shout",
+     "by": "alex"
+    }
+   ]
+  },
+  {
+   "id": "foot_ask",
+   "group": "Agentes a pie que te buscan",
+   "when": "One asks the others",
+   "when_es": "Uno pregunta a los demás",
+   "who": "foot",
+   "say": [
+    {
+     "text": "El veieu?",
+     "es": "¿Lo veis?",
+     "en": "Can you see him?",
+     "tone": "tense",
+     "by": "artur"
+    },
+    {
+     "text": "Teniu alguna cosa?",
+     "es": "¿Tenéis algo?",
+     "en": "Have you got anything?",
+     "tone": "tense",
+     "by": "joan"
+    },
+    {
+     "text": "Algú l'ha vist?",
+     "es": "¿Alguien lo ha visto?",
+     "en": "Has anyone seen him?",
+     "tone": "tense",
+     "by": "alex"
+    },
+    {
+     "text": "Per la teva banda, què?",
+     "es": "¿Por tu lado, qué?",
+     "en": "What about your side?",
+     "tone": "tense",
+     "by": "artur"
+    },
+    {
+     "text": "Mira darrere dels cotxes!",
+     "es": "¡Mira detrás de los coches!",
+     "en": "Look behind the cars!",
+     "tone": "tense",
+     "by": "joan"
+    },
+    {
+     "text": "I en aquell portal?",
+     "es": "¿Y en ese portal?",
+     "en": "What about that doorway?",
+     "tone": "tense",
+     "by": "alex"
+    }
+   ]
+  },
+  {
+   "id": "foot_none",
+   "group": "Agentes a pie que te buscan",
+   "when": "Another answers",
+   "when_es": "Otro contesta",
+   "who": "foot",
+   "say": [
+    {
+     "text": "Aquí no hi és!",
+     "es": "¡Aquí no está!",
+     "en": "He's not here!",
+     "tone": "tense",
+     "by": "artur"
+    },
+    {
+     "text": "Res, ni rastre.",
+     "es": "Nada, ni rastro.",
+     "en": "Nothing, not a trace.",
+     "tone": "tense",
+     "by": "joan"
+    },
+    {
+     "text": "No, per aquí no ha passat.",
+     "es": "No, por aquí no ha pasado.",
+     "en": "No, he didn't come this way.",
+     "tone": "tense",
+     "by": "alex"
+    },
+    {
+     "text": "Res de res. Seguim.",
+     "es": "Nada de nada. Seguimos.",
+     "en": "Nothing at all. Keep going.",
+     "tone": "tense",
+     "by": "artur"
+    },
+    {
+     "text": "No el veig. Obrim-nos més!",
+     "es": "No lo veo. ¡Abrámonos más!",
+     "en": "I can't see him. Spread out!",
+     "tone": "tense",
+     "by": "joan"
+    },
+    {
+     "text": "Res. No pot ser gaire lluny.",
+     "es": "Nada. No puede andar muy lejos.",
+     "en": "Nothing. He can't be far.",
+     "tone": "tense",
+     "by": "alex"
+    }
+   ]
+  },
+  {
+   "id": "foot_found",
+   "group": "Agentes a pie que te buscan",
+   "when": "They see him again",
+   "when_es": "Te vuelven a ver",
+   "who": "foot",
+   "say": [
+    {
+     "text": "Allà! És allà!",
+     "es": "¡Allí! ¡Está allí!",
+     "en": "There! He's over there!",
+     "tone": "shout",
+     "by": "artur"
+    },
+    {
+     "text": "El tinc! Veniu cap aquí!",
+     "es": "¡Lo tengo! ¡Venid aquí!",
+     "en": "I've got him! Over here!",
+     "tone": "shout",
+     "by": "joan"
+    },
+    {
+     "text": "Ja el veig! Que no s'escapi!",
+     "es": "¡Ya lo veo! ¡Que no se escape!",
+     "en": "I see him! Don't let him get away!",
+     "tone": "shout",
+     "by": "alex"
+    }
+   ]
   }
  ],
  "pieces": {

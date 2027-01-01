@@ -45,6 +45,7 @@ function pose(w,sit,speed,dt) {
   w.sit(.49,.5,0);
   bones.forEach((b,i)=>b.quaternion.slerp(cache[i],1-sit));
   w.bones.pelvis.position.lerp(hip,1-sit);
+  w.settle?.(sit);
 }
 
 export function aboard(w,body,local,ground,dt) {

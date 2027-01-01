@@ -336,7 +336,12 @@ const my = playerState({ scene, camera, renderer, city, ground, blocks, zone, ro
 setupPlacing(my); setupMoving(my); setupCamera(my);
 const { me, keys, look, touch, fly, ahead, back, put, go, offer, change, board, settle, reach, garage, ride, walk, drive, soar, pose, film } = my;
 const clock = { get minute() { return timetable.minute(trains?.time ?? previewTime); }, set minute(m) { if (trains) trains.time = Math.max(0, Math.min(timetable.day, timetable.second(m))); } };
-const play = my.play = await setupPlay({ renderer, scene, city, ground, blocks, me, keys, clock, settle, reach, offer, change, zone, traffic, crowd, cars, garage, board, heard: (...q) => my.sound?.knock(...q), walker, street: () => $('#street').textContent });
+/** Until the fronts round the player stand, 6 seconds at most. What is farther away comes while one looks. */
+async function arrived() {
+  const begun = performance.now(), frame = () => new Promise((r) => setTimeout(() => requestAnimationFrame(r)));
+  for (let n = 0; n < 15 || (relief?.fronts.lacks(me.x, me.z, 30) && performance.now() - begun < 6000); n++) await frame();
+}
+const play = my.play = await setupPlay({ renderer, scene, city, ground, blocks, me, keys, clock, settle, arrived, reach, offer, change, zone, traffic, crowd, cars, garage, board, heard: (...q) => my.sound?.knock(...q), walker, street: () => $('#street').textContent });
 setupHud(my);
 const { hud, navigation } = my;
 const finisher = my.finisher = new Finisher(renderer, scene, camera, temporal, temporal ? 1.25 : 1.5);
@@ -359,7 +364,7 @@ go(START);
 onOption(() => { document.body.classList.toggle('tools', tools()); if (play.paused) { resize(); finisher.render(); } });
 
 const updateAudio = my.sound = setupAudio();
-if (traffic) traffic.warns = (c, kind, how) => { updateAudio.horn(c, how); play.cries?.driver(c, kind); };
+if (traffic) traffic.warns = (c, kind, how) => { updateAudio.horn(c, how); play.cries?.driver(c, kind, how.level); };
 play.reflect = reflectStreet; play.sound = updateAudio; play.volume = updateAudio.volume; play.speaker = updateAudio.radio; play.cry = updateAudio.cry;
 { const b = document.createElement('button'), label = () => b.setAttribute('aria-label', b.title = words('menu')); b.id = 'pages'; b.textContent = '☰'; b.onclick = () => { b.blur(); play.menu(); }; label(); onLanguage(label); $('#menu').append(b); }
 const heading = new THREE.Vector3();
@@ -410,7 +415,7 @@ let debug = null, debugAsked = null;
 async function debugging(act) {
   const landmarks = [citySites, scene.getObjectByName('porch'), ...Object.values(placed.all), ramp, monuments], updates = (kind, ...list) => list.map((o) => [o?.userData, 'update', kind]);
   debugAsked ??= import('./engine/debug.js').then(({ Debug }) => {
-    debug = new Debug({ renderer, scene, camera, light, relief, finisher, sight, shade, me,
+    debug = new Debug({ renderer, scene, camera, light, relief, finisher, sight, shade, me, street: { traffic, crowd, agents: () => play.agents },
       roots: [[paving, 'paving'], [buildings, 'houses'], [yardWalls, 'houses'], [photos?.group, 'houses'], [relief?.group, 'fronts'], ...landmarks.map((o) => [o, 'landmarks']), [trees, 'trees'], [furniture, 'furniture'], [signals.group, 'furniture'],
         [crowd?.group, 'people'], [mapOnly ? null : throng(), 'people'], [cars?.group, 'cars'], [cars?.loose, 'cars'], [traffic?.group, 'cars'], [trains?.group, 'rail'], [railway, 'rail'], [station, 'rail'], [mine, 'player']],
       work: [[crowd, 'update', 'people'], [traffic, 'update', 'cars'], [cars, 'update', 'cars'], [trains, 'update', 'rail'], ...updates('rail', station, railway), ...updates('houses', buildings), [photos, 'update', 'houses'], ...updates('trees', trees),
@@ -465,4 +470,4 @@ performance.mark('ride:loaded');
 $('#loading').classList.add('gone');
 title?.open();
 if (new URLSearchParams(location.search).has('debug')) debugging('toggle');
-if (import.meta.env.DEV || import.meta.env.VITE_RIDE_CHECK === '1') window.game = { debugging, radar: () => navigation.follow(), get driving() { return my.driving; }, get car() { return my.car; }, get knocks() { return my.knocks; }, updateAudio, folk: folkStats, play, signals, sight, shade, relief, paving, finisher, scene, city, settle, places: PLACES, cars, crowd, traffic, trains, station, railwayPlan, zone, change: () => change(true), me, fly, look, keys, go: (i) => go(PLACES[i]), put, blocks, ground, camera, renderer, third: (on) => { my.third = on; } };
+if (import.meta.env.DEV || import.meta.env.VITE_RIDE_CHECK === '1') window.game = { debugging, radar: () => navigation.follow(), get driving() { return my.driving; }, get car() { return my.car; }, get knocks() { return my.knocks; }, updateAudio, folk: folkStats, play, signals, sight, shade, relief, paving, finisher, scene, city, settle, places: PLACES, cars, crowd, traffic, trains, station, railwayPlan, zone, change: () => change(true), me, walker, fly, look, keys, go: (i) => go(PLACES[i]), put, blocks, ground, camera, renderer, third: (on) => { my.third = on; } };

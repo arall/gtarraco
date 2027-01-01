@@ -52,7 +52,7 @@ export class Knocks {
 
   /** A car of the traffic leaves its lane for good and is one like the parked ones. */
   knocked(c) {
-    const { name, year, colour, code, x, y, z, yaw, pitch, roll } = c, own = { name, year, colour, code, x, y, z, yaw, pitch, roll, left: true, edges: [] }, { chase } = c;
+    const { name, year, colour, code, x, y, z, yaw, pitch, roll, temper, throat, card } = c, { chase } = c, own = { name, year, colour, code, x, y, z, yaw, pitch, roll, left: true, edges: [], ...(!chase && !c.bus && { temper, throat, card }) };
     this.traffic.gone(c); this.cars.all.push(own); this.cars.raise(own); if (chase) this.rammed?.(own); return own;
   }
 

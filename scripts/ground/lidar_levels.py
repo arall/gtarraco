@@ -1,8 +1,10 @@
 """True levels for surveyed streets: fits the nodes of the 4 m terrain to the ground points of the ICGC LiDAR.
 
-python3 scripts/ground/lidar_levels.py measure POINTS.npy NAME PAVING ...     writes scripts/ground/levels/NAME.json (numbers only)
+python3 scripts/ground/lidar_levels.py points FOLDER                           once: the ground points of the tiles (*.laz) in FOLDER, into local/lidar/ground.npy; needs laspy
+python3 scripts/ground/lidar_levels.py measure NAME PAVING ...                 writes scripts/ground/levels/NAME.json (numbers only)
 python3 scripts/ground/lidar_levels.py apply NAME                              sets its nodes in public/city/ground.bin, and lets the houses follow
-POINTS.npy: x, z, y of the points of class 2 up to 30 m beside the streets, in the metres of the game. PAVING: names of src/city/pavings.json.
+Then scripts/ground/level_check.py. PAVING: names of src/city/pavings.json; the surveys must be written first, for they say how high each surface lies.
+local/lidar/ground.npy: x, z, y of the points of class 2 up to 30 m beside every street, in the metres of the game.
 `measure` needs numpy, scipy and shapely. Order of what writes the terrain: build_city.py, street_levels.py, enrejolat_levels.py, prim_sud_levels.py, then `apply`.
 This is the only way in which public/city/ground_houses.bin may change: a described house counts its heights from the foot of its walls, so it goes up or
 down by as much as the street before it. `apply` twice changes nothing more.
@@ -20,7 +22,8 @@ import numpy as np
 
 sys.path.insert(0, 'scripts/panos')
 
-GROUND, OUT = 'public/city/ground.bin', 'scripts/ground/levels'
+GROUND, OUT, POINTS = 'public/city/ground.bin', 'scripts/ground/levels', 'local/lidar/ground.npy'
+TILES, BESIDE = ('352552', '352553', '353552', '353553', '354552', '354553'), 30     # those of the ICGC that hold the town; metres beside a street that are kept
 HOUSES, FADE, SIDE = 'public/city/ground_houses.bin', 20, 24     # metres beside the paving in which the terrain goes back to what it was; the same where the laser tells the ground there: a bank moves with its street
 WEAK, STRAIGHT, FAR = 0.02, 0.6, 0.12      # pull to the old height; pull to lie in line with the nodes on both sides; metres off the fit that count as no ground
 TOLD = 20                                # points that settle a node: with fewer, a later group that touches it takes it over
@@ -29,6 +32,7 @@ LANDMARKS = ('balco', 'palmeres', 'ferrers', 'prim')
 HOLES = [
     [(-540, 57), (-534, 60), (-547.5, 80), (-553, 76.5)],      # ramp of the car park of the market, in Cristòfor Colom
     [(1006, -52), (1018, -52), (1018.5, -40), (1012, -34), (1004, -34)],      # a garden over its wall, at the corner of Ernest Lluch
+    [(-935, 636), (-887, 650), (-889, 662), (-937, 650)], [(-869, 655), (-820, 668), (-823, 680), (-871, 667)],      # the two mouths of the underpass by the Moll de Costa
 ]
 
 
@@ -106,6 +110,8 @@ def fit(g, old, t, still):
     from scipy.sparse.linalg import spsolve
     nodes, shares = weights(g, t[:, 0], t[:, 1])
     used = np.array(sorted({n for n in np.unique(nodes) if divmod(n, g['nx']) not in still}))
+    if not len(used):
+        sys.exit('every node of these pavings is set already')
     place = np.full(g['nx'] * g['nz'], -1)
     place[used] = np.arange(len(used))
     flat, n = old.ravel(), len(used)
@@ -138,13 +144,21 @@ def fit(g, old, t, still):
 
 
 def sides(g, points, used, still):
-    """The ground beside the paving, where the laser tells it: [column, row, metres, points]."""
+    """The ground beside the paving, where the laser tells it: [column, row, metres, points]. Not by a house: a yard behind it would lift or sink its walls."""
     from scipy.spatial import cKDTree
+    from shapely.geometry import Point, Polygon
+    from shapely.strtree import STRtree
+    houses = [Polygon(list(zip(b['r'][0][::2], b['r'][0][1::2]))).buffer(0) for b in json.load(open('local/city.json'))['buildings'] if not b.get('gone')]
+    town, holes = STRtree(houses), [Polygon(h) for h in HOLES]
     at, tree = np.array([(k % g['nx'], k // g['nx']) for k in used]), cKDTree(points[:, :2])
     taken, out = {tuple(q) for q in at}, []
     for i in range(max(0, at[:, 0].min() - 6), min(g['nx'], at[:, 0].max() + 7)):
         for j in range(max(0, at[:, 1].min() - 6), min(g['nz'], at[:, 1].max() + 7)):
             if (i, j) in taken or (j, i) in still or np.hypot(*(at - (i, j)).T).min() * g['step'] >= SIDE:
+                continue
+            if len(town.query(Point(g['x0'] + i * g['step'], g['z0'] + j * g['step']), predicate='dwithin', distance=1.5 * g['step'])):
+                continue
+            if any(h.distance(Point(g['x0'] + i * g['step'], g['z0'] + j * g['step'])) < 2 for h in holes):
                 continue
             near = tree.query_ball_point((g['x0'] + i * g['step'], g['z0'] + j * g['step']), 2)
             if len(near) >= 8:
@@ -157,10 +171,45 @@ def write(name, pavings, rows, beside=()):
         f.write(json.dumps({'pavings': pavings, 'source': 'ICGC LiDAR Territorial v3, CC BY 4.0', 'nodes': '[column, row, metres, points that tell]'})[:-1] + ',\n "levels": [\n' + ',\n'.join(json.dumps(r) for r in rows) + ('\n],\n "beside": [\n' + ',\n'.join(json.dumps(r) for r in beside) if beside else '') + '\n]}\n')
 
 
-def measure(path, name, pavings):
+def read(folder):
+    """Keeps the ground points of the tiles that lie beside streets and pavings."""
+    import laspy
+    from PIL import Image, ImageDraw
+    from shapely.geometry import LineString, Polygon
+    city = json.load(open('public/city/city.json'))
+    im = Image.new('1', (5000, 3800))
+    d = ImageDraw.Draw(im)
+    near = [LineString(s['p']).buffer(BESIDE) for s in city['streets'] if len(s['p']) > 1]
+    for n in json.load(open('src/city/pavings.json')):
+        near += [Polygon(r[0], r[1:]).buffer(0).buffer(BESIDE) for r in json.load(open(f'public/city/ground/{n}.json'))['outline']]
+    for q in near:
+        for part in getattr(q, 'geoms', [q]):
+            d.polygon([((x + 1250) * 2, (z + 950) * 2) for x, z in part.exterior.coords], fill=1)
+    mask, out = np.asarray(im), []
+    for t in TILES:
+        path = next(iter(glob.glob(f'{folder}/*{t}*.laz')), None)
+        if not path:
+            print('no tile', t, '- streets there get no levels')
+            continue
+        with laspy.open(path) as f:
+            for c in f.chunk_iterator(5_000_000):
+                m = np.asarray(c.classification) == 2
+                x, z, y = np.asarray(c.x)[m] - 353450, 4553150 - np.asarray(c.y)[m], np.asarray(c.z)[m]
+                i, j = np.floor((x + 1250) * 2).astype(int), np.floor((z + 950) * 2).astype(int)
+                k = (i >= 0) & (j >= 0) & (i < 5000) & (j < 3800)
+                k[k] = mask[j[k], i[k]]
+                out.append(np.c_[x[k], z[k], y[k]].astype('f4'))
+    os.makedirs(os.path.dirname(POINTS), exist_ok=True)
+    np.save(POINTS, np.concatenate(out))
+    print(sum(map(len, out)), 'points of the ground in', POINTS)
+
+
+def measure(name, pavings):
+    if not os.path.exists(POINTS):
+        sys.exit(f'{POINTS} is missing: get the tiles (docs/data.md), then `lidar_levels.py points FOLDER`')
     g = grid()
     old = np.fromfile(GROUND, '<i2').reshape(g['nz'], g['nx']) / 100
-    points = np.load(path).astype(float)
+    points = np.load(POINTS).astype(float)
     t, _ = targets(points, pavings)
     used, move, off, keep = fit(g, old, t, kept(g, name))
     nodes, _ = weights(g, t[keep][:, 0], t[keep][:, 1])
@@ -178,6 +227,11 @@ def measure(path, name, pavings):
     q = np.abs(off[keep]) * 100
     print(f"{name}: {len(t)} points, {1 - keep.mean():.1%} left out; off the fit: middle {np.median(q):.1f} cm, 9 of 10 under {np.percentile(q, 90):.1f} cm")
     print(f"  {len(rows)} nodes, moved by {move.min():+.2f} to {move.max():+.2f} m, middle {np.median(np.abs(move)) * 100:.0f} cm; {sum(r[3] < 5 for r in rows)} with fewer than 5 points")
+    far = sorted(((round(float(d), 1), int(g['x0'] + k % g['nx'] * g['step']), int(g['z0'] + k // g['nx'] * g['step'])) for k, d in zip(used, move) if abs(d) > 1), key=lambda t: -abs(t[0]))
+    spots = [t for n, t in enumerate(far) if not any(np.hypot(t[1] - o[1], t[2] - o[2]) < 20 for o in far[:n])]
+    if spots:
+        print(f'  LOOK: {len(far)} nodes move by more than a metre. Is it the street, or a ramp, an underpass, a garden over a wall? See each on the orthophoto, and put what is no street into HOLES:')
+        print('   python3 scripts/ground/level_check.py look ' + ' '.join(f'{x},{z}' for _, x, z in spots[:12]))
 
 
 def apply(name):
@@ -213,7 +267,9 @@ def apply(name):
 if __name__ == '__main__':
     if sys.argv[1:2] == ['apply'] and len(sys.argv) == 3:
         apply(sys.argv[2])
-    elif sys.argv[1:2] == ['measure'] and len(sys.argv) > 4:
-        measure(sys.argv[2], sys.argv[3], sys.argv[4:])
+    elif sys.argv[1:2] == ['measure'] and len(sys.argv) > 3:
+        measure(sys.argv[2], sys.argv[3:])
+    elif sys.argv[1:2] == ['points'] and len(sys.argv) == 3:
+        read(sys.argv[2])
     else:
         sys.exit(__doc__)

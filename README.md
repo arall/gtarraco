@@ -35,7 +35,7 @@ Open **http://localhost:5199**.
 - `Z`: shows health, money, mission and street, which else come only when they change.
 - `M`: toggle the map. `V`: mute or restore sound.
 - `G`: opens Street View at the same place, to compare by eye. `N`: tells of a fault: on the public page it opens an issue on GitHub, on your own machine it writes to `local/notes/`.
-- `P`: performance (frames, memory, what each kind of thing costs; click one to hide it). `X`: mesh, X-ray, density and overdraw views. `?debug` begins with it.
+- `P`: performance (frames, memory, what each kind of thing costs; click one to hide it). A button there shows what each car and person near by is doing, and why. `X`: mesh, X-ray, density and overdraw views. `?debug` begins with it.
 - On a telephone: the left half of the picture moves, the right half looks round, and the buttons change with what you do.
 - `1` to `8`: places, also on the map. `#skip` at the end of the address leaves out the main menu and the opening flight.
 

@@ -4,7 +4,7 @@ Each card is a look straight at some parts of the full car, `draw`; the parts of
 The picture holds colour (sRGB) and, beside it, roughness and metal. Its lowest row are plain tones for all that wears no card.
 """
 import numpy as np
-from scipy.ndimage import distance_transform_edt
+from scipy.ndimage import distance_transform_edt, gaussian_filter
 
 from looks import LOOK
 
@@ -27,7 +27,7 @@ CARDS = {
 }
 # what shines, in a picture of its own: red the indicators, green the beams in front and the brake light behind, blue the day light in front and the tail light behind, all three the reversing lamp
 SHINES = {'indicator': (1, 0, 0), 'tail indicator': (1, 0, 0), 'side indicator': (1, 0, 0), 'repeater': (1, 0, 0), 'dipped beam': (0, 1, 0), 'dipped beam bulb': (0, 1, 0), 'brake light': (0, 1, 0), 'high brake light': (0, 1, 0), 'day light': (0, 0, 1), 'tail light': (0, 0, 1), 'reversing lamp': (1, 1, 1)}
-EVEN = {'day light', 'tail light'}       # light guides; the others have a bulb in their middle and are darker at the edge
+EVEN = {'day light', 'tail light', 'reversing lamp'}       # light guides; the others have a bulb in their middle and are darker at the edge
 listed = lambda some, name, tone: name in some or (name, tone) in some
 
 
@@ -38,7 +38,7 @@ def shining(part, q, t):
         return [(t, c)]
     m = q[t].mean(1)
     mid = (q.min(0) + q.max(0)) / 2
-    k = .35 + .65 * np.exp(-((m - mid) ** 2).sum(1) / (.30 * np.linalg.norm(np.ptp(q, 0))) ** 2)
+    k = .5 + .5 * np.exp(-((m - mid) ** 2).sum(1) / (.30 * np.linalg.norm(np.ptp(q, 0))) ** 2)
     step = np.round(k * 12) / 12
     return [(t[step == v], c * v) for v in np.unique(step)]
 
@@ -114,7 +114,9 @@ class Picture:
             a, b, near = paint(some, c['dots'], low, size, look, U, V)
             self.colour[y:y + size[1], x:x + size[0]], self.rm[y:y + size[1], x:x + size[0]] = a, b
             if any(v.any() for _, _, v, _, _ in lit):
-                self.lights[y:y + size[1], x:x + size[0]] = paint(lit, c['dots'], low, size, look, U, V)[0]
+                m = paint(lit, c['dots'], low, size, look, U, V)[0]
+                own = m * (m.min(-1, keepdims=True) < .5)            # the reversing lamp keeps to itself: three colours that meet would be taken for it
+                self.lights[y:y + size[1], x:x + size[0]] = np.maximum(m, np.minimum(.45, .8 * gaussian_filter(own, (.016 * c['dots'], .016 * c['dots'], 0))))      # the glass round a lamp takes some of its light
             self.cards[name] = dict(c, look=look, U=U, V=V, low=low, size=size, at=(x, y), near=near)
         self.tones = {}
         for i, (tone, (rgb, rough, metal)) in enumerate(LOOK.items()):

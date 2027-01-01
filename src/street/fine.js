@@ -54,10 +54,10 @@ function stuff(uniforms, glass, dented) {
       vec3 shine(float kind) {
         vec3 m = kind == 2. ? texture2D(lights, vPlace).rgb : kind == 0. && vPlace.y == 0. && vPlace.x > .2 ? vec3(abs(vPlace.x - .25) < .05, abs(vPlace.x - .5) < .05, abs(vPlace.x - .75) < .05) : vec3(0.);
         if (m.r + m.g + m.b < .01) return vec3(0.);
-        float back = min(m.r, min(m.g, m.b)), on = floor(vLit.x), turn = vOn.x < 0. ? fract(vLit.x) : fract(vLit.y); m -= back; bool rear = vOn.z > 0.; if (rear) unlit = max(m.g, m.b);
+        float back = smoothstep(.55, .95, min(m.r, min(m.g, m.b))), on = floor(vLit.x), turn = vOn.x < 0. ? fract(vLit.x) : fract(vLit.y); m *= 1. - back; bool rear = vOn.z > 0.; if (rear) unlit = max(m.g, m.b);
         bvec4 is = bvec4(mod(on, 2.) > .5, mod(floor(on / 2.), 2.) > .5, mod(floor(on / 4.), 2.) > .5, mod(floor(on / 8.), 2.) > .5);   // brake, day light, reverse, full beam
-        vec3 c = mix(vec3(.9, .09, 0.), vec3(1.35, .19, 0.), m.r * m.r) * m.r * turn;
-        if (rear) { if (is.x) c += mix(vec3(.7, 0., .004), vec3(1.4, 0., .012), m.g * m.g) * m.g + vec3(.9, 0., .006) * m.b; else if (is.w) c += vec3(.6, 0., .004) * m.b; if (is.z) c += vec3(4.2, 4., 3.6) * back; }
+        vec3 hot = kind == 2. ? m * m * m * m : vec3(0.), c = (vec3(1.7, .2, 0.) * m.r + vec3(1.5, .34, .02) * hot.r) * turn;   // a pale core, full colour round it; a strip that is not drawn has no core
+        if (rear) { if (is.x) c += vec3(1.5, 0., .01) * m.g + vec3(1.7, .12, .2) * hot.g + vec3(1.3, 0., .01) * m.b; else if (is.w) c += vec3(.6, 0., .004) * m.b; if (is.z) c += vec3(4.2, 4., 3.6) * back; }
         else { if (is.y) c += vec3(6., 6.3, 6.8) * m.b * (1. - .7 * turn); if (is.w) c += vec3(7., 6.8, 6.2) * m.g; }
         return c;
       }`).replace('#include <color_fragment>', `#include <color_fragment>

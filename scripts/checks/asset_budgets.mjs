@@ -50,6 +50,13 @@ const { LEVELS, RIMS, kind, wheels: rimsOf } = await load('street/car.js'), cata
 const STEPS = ['own skin', 'near', 'light', 'far'];   // the first: driven, dented, with an open door
 for (const rim of Object.keys(RIMS)) wheels[rim] = rimsOf(rim).map((g, i) => { add('wheel', rim, STEPS[i], count(g), boxOf(g).map((v) => v * 0.31)); return count(g); });
 for (const [id, entry] of Object.entries(catalogue)) { const k = kind(entry, 64); [k.body, ...k.levels].forEach((g, i) => add('car with wheels', id, STEPS[i], count(g) + 4 * wheels[k.rim][i], [k.L, k.W, k.H], { body: count(g), shown: LEVELS.to[i - 1] })); }
+{
+  const { unpackFine } = await load('street/fine.js'), sum = (meshes, names) => names.reduce((n, name) => n + (meshes[name] ? count(meshes[name]) * (name.endsWith('wheel') ? 4 : 1) : 0), 0);
+  for (const [id, entry] of Object.entries(catalogue)) if (entry.modelled) {
+    const { meshes } = unpackFine(buffer(`public/cars/fine/${id}.bin`)); add('car with wheels', id, 'modelled', sum(meshes, ['solid', 'glass', 'leaf', 'pane', 'steering', 'wheel']), entry.size);
+    for (const level of ['near', 'light', 'far']) add('car with wheels', `${id} modelled`, level, sum(meshes, [level, `${level}_glass`, `${level}_wheel`]), entry.size);
+  }
+}
 await load('city/railway.js');
 const { SIZE } = await load('street/timetable.js'), { shape } = await load('street/rolling.js');
 for (const id of Object.keys(SIZE)) { const s = shape(id), size = boxOf(s.skin), out = count(s.skin) + (s.glass ? count(s.glass) : 0); add('train vehicle', id, 'outside', out, size); add('train vehicle', id, 'far', count(shape(id, true).skin) + (s.glass ? count(s.glass) : 0), size); if (s.inside) add('train vehicle', id, 'with inside', out + count(s.inside), size); }

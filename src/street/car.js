@@ -232,7 +232,8 @@ function skin(d) {
 
 // ---------------------------------------------------------------- the picture
 export const SPAN = 4.7;   // metres that the picture is wide, unless a body says more
-const ROWS = { side: 0, top: 0.375, end: 0.585 }, GLYPHS = { at: 0.96, high: 0.04 }, SIGNS = '0123456789BCDFGHJKLMNPRSTVWXYZA';
+const ROWS = { side: 0, top: 0.375, end: 0.585 };
+export const GLYPHS = { at: 0.96, high: 0.04 }, SIGNS = '0123456789BCDFGHJKLMNPRSTVWXYZA';
 
 /** The last plate of every year from 2000 on, from memory: right to some weeks. Before September 2000 plates named the province. */
 const SERIES = { 2000: 'BHZ', 2001: 'BTZ', 2002: 'CDV', 2003: 'CRV', 2004: 'DFZ', 2005: 'DVW', 2006: 'FKZ', 2007: 'FYY', 2008: 'GJV', 2009: 'GTC', 2010: 'HBP', 2011: 'HJR', 2012: 'HRG', 2013: 'HXD', 2014: 'JDR', 2015: 'JMZ', 2016: 'JXF', 2017: 'KGR', 2018: 'KTG', 2019: 'LDR', 2020: 'LKJ', 2021: 'LTG', 2022: 'MBW', 2023: 'MKZ', 2024: 'MXC', 2025: 'NKS' };
@@ -392,6 +393,12 @@ function picture(d, wide) {
   return shedTexture(t);
 }
 
+/** Smooth noise, 0 to 1, for scraped paint. */
+export const GRAIN = `float grain(vec3 p) { vec3 i = floor(p), f = fract(p); f = f*f*(3.-2.*f);
+        #define G(a,b,c) fract(sin(dot(i+vec3(a,b,c),vec3(127.1,311.7,74.7)))*43758.5453)
+        return mix(mix(mix(G(0,0,0),G(1,0,0),f.x),mix(G(0,1,0),G(1,1,0),f.x),f.y),mix(mix(G(0,0,1),G(1,0,1),f.x),mix(G(0,1,1),G(1,1,1),f.x),f.y),f.z); }`;
+/** What a shiny thing mirrors where the street has no picture of its own: ground, houses, sky. */
+export const AROUND = 'vec3 around(vec3 r) { return r.y < 0. ? mix(vec3(.30, .28, .25), vec3(.12, .11, .10), min(1., -r.y * 2.)) : mix(mix(vec3(.42, .37, .31), vec3(.80, .86, .92), smoothstep(.10, .34, r.y)), vec3(.30, .47, .76), smoothstep(.3, 1., r.y)); }';
 /** Paint, glass and plastic in one; which of them, the picture says. The four views meet where the skin turns. */
 function coat(d, map, code, reflection = { value: null }, words = null) {
   const f = frame(d), m = new THREE.MeshStandardMaterial({ roughness: 0.35, metalness: 0 });
@@ -415,9 +422,7 @@ function coat(d, map, code, reflection = { value: null }, words = null) {
       vec4 look; float glass, dull;
       #ifdef DENTED
       varying float vHurt; ${GATE}
-      float grain(vec3 p) { vec3 i = floor(p), f = fract(p); f = f*f*(3.-2.*f);
-        #define G(a,b,c) fract(sin(dot(i+vec3(a,b,c),vec3(127.1,311.7,74.7)))*43758.5453)
-        return mix(mix(mix(G(0,0,0),G(1,0,0),f.x),mix(G(0,1,0),G(1,1,0),f.x),f.y),mix(mix(G(0,0,1),G(1,0,1),f.x),mix(G(0,1,1),G(1,1,1),f.x),f.y),f.z); }
+      ${GRAIN}
       #endif
       // Two rows seen through tinted panes. Project onto the seat backs from the eye,
       // keeping parallax without sorting transparent instances or drawing another mesh.
@@ -446,7 +451,7 @@ function coat(d, map, code, reflection = { value: null }, words = null) {
         if(mirror>0. && mirror<size.x) col=mix(col,vec3(.006),max(cushion(mount,vec2(.123,.045)),step(abs(mount.x),.012)*step(.0,mount.y)*step(mount.y,.08)));
         return col;
       }
-      vec3 around(vec3 r) { return r.y < 0. ? mix(vec3(.30, .28, .25), vec3(.12, .11, .10), min(1., -r.y * 2.)) : mix(mix(vec3(.42, .37, .31), vec3(.80, .86, .92), smoothstep(.10, .34, r.y)), vec3(.30, .47, .76), smoothstep(.3, 1., r.y)); }`)
+      ${AROUND}`)
       .replace('#include <color_fragment>', `#include <color_fragment>
       #ifdef DENTED
       if (gate.w > .5 && gated(vOn) == (gate.w < 1.5)) discard;

@@ -43,7 +43,7 @@ import { ALL, Sight } from './engine/sight.js';
 import { zoneOf } from './engine/zone.js';
 import { Shade } from './engine/shade.js';
 import { turns } from './engine/turns.js';
-import { askFor, askMissing, canWait, compileAhead, preparePaving } from './engine/shaders.js';
+import { askFor, askMissing, canWait, compileAhead, compiled, preparePaving } from './engine/shaders.js';
 import { phone, shed } from './engine/lean.js';
 import { packScans } from './city/packed_scans.js';
 import { packPictures, packsPictures, picture } from './engine/pictures.js';
@@ -450,6 +450,8 @@ if (phone) {
 }
 // Pictures taken by the scripts start with #skip and want every scan; a rider sees them come during the flight.
 if (quick) await scansReady(); else calmScans();
+// Cars with a cabin come once the town stands: nobody drives before.
+cars?.fetchFine(async (some, worn) => { compileAhead(renderer, scene, camera, some); for (let i = 0; i < 100 && !worn.every((m) => compiled(renderer, m)); i++) await new Promise((done) => setTimeout(done, 30)); });
 let last = performance.now();
 renderer.setAnimationLoop((now) => {
   const dt = Math.min(0.05, Math.max(0, (now - last) / 1000));   // the first picture may bear a time before `last`
@@ -463,4 +465,4 @@ performance.mark('ride:loaded');
 $('#loading').classList.add('gone');
 title?.open();
 if (new URLSearchParams(location.search).has('debug')) debugging('toggle');
-if (import.meta.env.DEV || import.meta.env.VITE_RIDE_CHECK === '1') window.game = { debugging, radar: () => navigation.follow(), get driving() { return my.driving; }, get car() { return my.car; }, get knocks() { return my.knocks; }, updateAudio, folk: folkStats, play, signals, sight, shade, relief, paving, finisher, scene, city, settle, places: PLACES, cars, crowd, traffic, trains, station, railwayPlan, zone, change, me, fly, look, keys, go: (i) => go(PLACES[i]), put, blocks, ground, camera, renderer, third: (on) => { my.third = on; } };
+if (import.meta.env.DEV || import.meta.env.VITE_RIDE_CHECK === '1') window.game = { debugging, radar: () => navigation.follow(), get driving() { return my.driving; }, get car() { return my.car; }, get knocks() { return my.knocks; }, updateAudio, folk: folkStats, play, signals, sight, shade, relief, paving, finisher, scene, city, settle, places: PLACES, cars, crowd, traffic, trains, station, railwayPlan, zone, change: () => change(true), me, fly, look, keys, go: (i) => go(PLACES[i]), put, blocks, ground, camera, renderer, third: (on) => { my.third = on; } };

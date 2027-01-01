@@ -91,6 +91,17 @@ def frame(m, n):
 
 
 def build(add, two, aside, over, badge, region, IN, patch):
+    raw = add
+
+    def add(tone, part, both=True, name=''):
+        """Sheets round the cabin turn their face to it: bake.py shows the lining from there alone, and with its light from behind it would shine as if it lay outside."""
+        if name in ('door card', 'floor', 'tunnel'):
+            p, t = np.asarray(part[0], float), np.asarray(part[1])
+            h = len(t) // 2
+            a, b, d = (p[t[:h, i]] for i in range(3))
+            if (np.cross(b - a, d - a) * ([0, .85, 0] - (a + b + d) / 3 * [1, 1, 0])).sum() < 0:
+                part = p, np.concatenate([t[h:], t[:h]])
+        raw(tone, part, both, name)
     K, E = kit(add, two, CAB, near=1.60, far=.35), kit(add, two, SIDE, near=1.40, far=.35)
     meet, panel, rail = K.meet, K.panel, K.rail
     ring_ = lambda r, n: np.array([(r * np.cos(a), r * np.sin(a)) for a in np.linspace(0, 2 * np.pi, n, endpoint=False)])
@@ -502,18 +513,15 @@ def build(add, two, aside, over, badge, region, IN, patch):
 
     # ------------------------------------------------------------ floor and pedals
     ss = np.linspace(.44, 2.10, 13)
-    P = np.array([[(-(w := aside(s, .36) - .030), .43, s), (-w + .01, .335, s), (-.13, .325, s), (-.10, .40, s), (.10, .40, s), (.13, .325, s), (w - .01, .335, s), (w, .43, s)] for s in ss])
-    add('button', two(sheet(P)), False, 'floor')
-    add('button', two(sheet(inner([[(x, y_, s) for x in (-.80, -.72, 0, .72, .80)] for s, y_ in ((.62, .325), (.47, .42), (.42, .60), (.46, .86))], .030))), False, 'floor')
-    add('button', two(sheet(np.array([[(x, y_, s) for x in (-.48, 0, .48)] for s, y_ in ((1.85, .33), (2.05, .39), (2.30, .55), (2.92, .56))]))), False, 'floor')
+    P = np.array([[(-(w := aside(s, .36) - .030), .43, s), (-w + .01, .335, s), (-.13, .325, s), (-.10, .325 + .075 * (s > .75), s), (.10, .325 + .075 * (s > .75), s), (.13, .325, s), (w - .01, .335, s), (w, .43, s)] for s in ss])
+    add('lining', two(sheet(P)), False, 'floor')
+    add('lining', two(sheet(inner([[(x, y_, s) for x in (-.80, -.72, 0, .72, .80)] for s, y_ in ((.62, .325), (.47, .42), (.42, .60), (.46, .86))], .030))), False, 'floor')
+    add('lining', two(sheet(np.array([[(x, y_, s) for x in (-.48, 0, .48)] for s, y_ in ((1.85, .33), (2.05, .39), (2.30, .55), (2.92, .56))]))), False, 'floor')
     for (x, y_), w_, h_ in (((-.368, .497), .046, .064), ((-.258, .498), .048, .064), ((-.150, .490), .036, .110)):
         add('dash light', turn(pad((w_, h_, .010), .25, 12, 6), rx=.45, at=(x, y_, .500)), False, 'pedal')
         for q in (-1, 0, 1):
             add('rubber', turn(pad((.004, h_ * .86, .004), .2, 8, 4), rx=.45, at=(x + q * w_ * .28, y_, .506)), False, 'pedal')
         add('steel dark', sweep([(x, y_ + h_ * .3, .492), (x, y_ + .12, .455), (x, y_ + .20, .44)], box(.016, .010), up=(1, 0, 0)), False, 'pedal')
-    for x in (-.345, .335):                                     # mats
-        q = np.array([(-.19, .66), (.19, .66), (.19, .92), (.15, .98), (-.15, .98), (-.19, .92)]) + [x, 0]
-        add('lining', two((np.column_stack([q[:, 0], 0 * q[:, 0] + .342, q[:, 1]]), np.array([[0, i, i + 1] for i in range(1, 5)]))), False, 'floor')
 
     # ------------------------------------------------------------ lining and doors
     P, T, n = [], [], 0                                  # metal, joints and frames as one piece, or one could look out between them
@@ -527,18 +535,24 @@ def build(add, two, aside, over, badge, region, IN, patch):
     p, t = P[first], back[T]
     off = .022 + .012 * ease(1.0, .90, p[:, 1])
     m = p[t][:, :, :3].mean(1)
-    door = ((m[:, 2] > .48) & (m[:, 2] < 1.40) | (m[:, 2] > 1.53) & (m[:, 2] < 1.93)) & (m[:, 1] < c.belt(m[:, 2]) - .02)      # behind the door cards, where the hollows of the handles would come through
-    seen = (m[:, 2] > .30) & (m[:, 2] < 3.00) & (m[:, 1] > .30) & ((m[:, 1] > .93) | (m[:, 0] > .5)) & ~((m[:, 2] < .75) & (m[:, 1] > .9) & (m[:, 0] < .58) & (m[:, 1] < 1.1)) & ~((m[:, 2] > 2.74) & (m[:, 0] < .55) & (m[:, 1] < .95)) & ~door
+    seen = (m[:, 2] > .30) & (m[:, 2] < 3.00) & (m[:, 1] > .30) & ((m[:, 1] > .93) | (m[:, 0] > .5)) & ~((m[:, 2] < .75) & (m[:, 1] > .9) & (m[:, 0] < .58) & (m[:, 1] < 1.1)) & ~((m[:, 2] > 2.74) & (m[:, 0] < .55) & (m[:, 1] < .95))
     q, w, _ = patch(p[:, :3] + p[:, 3:] * off[:, None], t[seen])
     k = Skin(q, w)
+    k.region('gone', lambda q: np.maximum(np.maximum(.44 - q[:, 2], q[:, 2] - 1.93), q[:, 1] - c.belt(q[:, 2]) + .02))      # behind door cards and pillar, where the hollows of the handles would come through
     edge_y = lambda q: q[:, 1] - at_(q[:, 2], [.55, .78], [.93, 1.02])      # the pillars of the windscreen are pale down to the dashboard
     k.split(edge_y(k.p))
     e_ = edge_y(k.middle())
     for tone, hit in (('roof lining', e_ > 0), ('button', e_ <= 0)):
-        add(tone, (k.p, k.t[hit][:, ::-1]), name='lining')
+        add(tone, (k.p, k.t[hit & (k.of == 0)][:, ::-1]), name='lining')
     # Doors, measured on the right one: a light shoulder, under a rising joint a dark field that swells into the arm rest, before it a light bar to pull by, a light foot with speaker and pocket.
+    # Along the joints of the driver's door bake.py lays a painted strip 54 mm deep: what covers it has to stand further in, or paint shows there, above all after a dent.
+    rows = []
+    for s, far_ in ((1.390, .020), (1.402, .060), (1.465, .062), (1.528, .060), (1.540, .020)):      # the post between the doors
+        top_y = float(c.belt(s))
+        rows.append([(aside(s, max(y, .40)) - min(d, far_) if d > .03 else aside(s, y) - d, y, s) for y, d in ((top_y + .020, .044), (top_y - .020, .056), (top_y - .060, .060), (.86, .060), (.70, .060), (.55, .060), (.345, .060))])
+    add('button', two(sheet(np.array(rows))), name='door card')
     JOIN = lambda s: at_(s, [.44, .78, .86, .96, 1.10, 1.30, 1.50], [.775, .800, .838, .860, .873, .880, .884])
-    for a, b in ((.455, 1.425), (1.505, 2.185)):
+    for a, b in ((.372, 1.425), (1.505, 2.185)):              # the front one runs on behind the dashboard, past the edge of the door
         L_ = b - a
         ss = np.linspace(a, b, 37)
         rows = []
@@ -553,7 +567,7 @@ def build(add, two, aside, over, badge, region, IN, patch):
             line_ = [(top_y, .016), (top_y - .003, .036), (top_y - .012, .048), (top_y - .035, .052), ((top_y + join) / 2, .050), (join + .012, .048), (join + .001, .046),      # shoulder
                      (join - .002, .040), (join * .55 + arm * .45, .036 + .006 * out_), (arm + .022, .038 + .018 * out_), (arm + .005, .042 + .040 * out_), (arm - .002, .044 + .056 * out_), (arm - .012, .045 + .062 * out_), (arm - thick, .044 + .056 * out_),      # field and arm rest
                      (arm - thick - .018, .042 + .030 * out_), (.57, .040), (.47, .042), (foot_ + .03, .046), (foot_, .040)]
-            line_ = [(max(y_, foot_), d_) for y_, d_ in line_]
+            line_ = [(max(y_, foot_), max(d_, .060 * float(ease(.52, .46, s)))) for y_, d_ in line_]
             rows.append([(aside(s, max(y_, .40)) - d_, y_, s) for y_, d_ in line_])
         P = np.array(rows)
         for tone, i, j in (('button', 0, 6), ('hole', 6, 7), ('dash', 7, 13), ('button', 13, 18)):
@@ -606,10 +620,10 @@ def build(add, two, aside, over, badge, region, IN, patch):
         if a < 1:
             m = on_card([(.640, .520)], .002)[0]
             add('dash', two(turn(lathe([(.078, 0), (.076, .006), (.066, .008), (.0005, .006)], 28), ry=np.pi, at=m)), name='speaker')
-        z = np.linspace(a + .34 * L_, b - .07, 14)
+        z = np.linspace(.785 if a < 1 else 1.736, b - .07, 14)
         z = z[z < 1.95]
-        g_ = np.sin(np.linspace(.12, np.pi - .12, len(z))) ** .5
-        add('button', two(sheet(np.array([[(aside(s, .42) - .044 - w * g, y_, s) for w, y_ in ((0, .375), (.036, .390), (.046, .43), (.046, .500), (.040, .502), (.036, .45))] for s, g in zip(z, g_)]))), name='door card')
+        g_ = np.sin(np.linspace(0, np.pi, len(z))) ** .5
+        add('button', two(sheet(np.array([[(aside(s, .42) - .044 - w * g, y_, s) for w, y_ in ((-.006, .372), (.030, .390), (.040, .43), (.038, .490), (.026, .506), (-.006, .512))] for s, g in zip(z, g_)]))), name='door card')
 
     # ------------------------------------------------------------ seats: dark cloth, in the middle of cushion and back a light mesh, rounded in front
     def seat(x, s, high=0.):
@@ -700,7 +714,7 @@ def build(add, two, aside, over, badge, region, IN, patch):
         add('dash', turn(lathe([(.032, 0), (.030, .014), (.0005, .016)], 16), at=(x + way * .240, .530, s + .215), ry=0 if way > 0 else np.pi), False, 'seat')
         # belt: down the post, its buckle beside the seat
         post = [(y_, 1.475 + .030 * (1.17 - y_)) for y_ in np.linspace(1.16, .46, 8)]
-        belt_ = np.array([(way * (aside(z, y_) - .052 - .020 * (y_ < .95)), y_, z) for y_, z in post])
+        belt_ = np.array([(way * (aside(z, y_) - .052 - .020 * float(ease(1.05, .99, y_))), y_, z) for y_, z in post])
         add('lining', two(sheet(np.stack([belt_ - [0, 0, .023], belt_ + [0, 0, .023]], 1))), False, 'belt')
         add('dash', turn(pad((.020, .070, .050), .5, 10, 6), at=belt_[0] + [way * .004, .010, 0]), False, 'belt')
         k = np.array([x - way * .258, .525, s + .165])

@@ -15,6 +15,13 @@ Read [docs/modelled_cars.md](../../../docs/modelled_cars.md) completely first: i
 - Needed: `python3` with numpy, scipy, shapely and Pillow; Blender (`BLENDER` is its path when not on a Mac); `npm install` done.
 - No car was named: propose the most frequent in `public/cars/fleet.json` that has the photographs of step 1. A `*_sources.json` that says NOT BEGUN was looked for in vain: read it before you search again.
 
+## What it may cost
+The Ibiza took well over 100 million tokens, nearly all of them long conversations read again at every step, and its builds brought the computer of the person to a halt. So:
+- Before you start tell the person what it will take, and agree how far to go.
+- A fresh agent for each of body, outside parts and cabin, with a short brief; never one that goes on for hours. At most three rounds each; what is left then is listed, not mended.
+- Judge by what a player sees in the game. Small crops, few pictures, no whole sheets again and again.
+- One build at a time, whoever runs it. `make.py`, `fit.py`, Blender and the checks in the game are heavy: if `local/dev.md` names another machine for such work, run them there; if it cannot be reached, ask before you run them here.
+
 ## A new car
 Do not pass a gate that does not hold: what is wrong in the body comes back in every part, and mending it later means doing the parts again.
 1. **Photographs.** `commons.py`, the cabin first. Gate: a cabin of the same car, best of the same trim; the same single car from front and rear quarter, both from the same side; one from the side; `CAR_sources.json` written. If one is missing, say which and propose another car. A cabin of another trim is noted as such.

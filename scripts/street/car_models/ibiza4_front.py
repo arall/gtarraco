@@ -158,7 +158,7 @@ near = lambda a, b, f: a + (b - a) * f
 rows = [lens.on(near(O, I, f), d) for f, d in ((0, .010), (.02, -.0010), (.10, -.0040), (.40, -.0054), (.80, -.0050), (.95, -.0030), (1, .0004), (1, .020))]
 rows = np.stack([np.concatenate([r, r[:1]]) for r in rows], 1)
 add('chrome', two(sheet(rows)), 'grille chrome')
-add('hole', skin(ring_of(mesh.buffer(.002)), .020, .024), 'grille floor')
+add('hole', skin(ring_of(mesh.buffer(.002).intersection(box(0, 0, 1, 2))), .020, .024), 'grille floor')      # one half, to be mirrored: its picture is folded in the middle
 add('black', two(sheet(np.stack([np.concatenate([(v := lens.on(near(O, I, 1.0), .018)), v[:1]]), np.concatenate([(v := lens.on(near(O, I, 1.0), .025)), v[:1]])], 1))), 'grille gap')
 # fourteen upright bars; the two in the middle stop above and below the badge
 AT = np.array([.0168, .0503, .0838, .1173, .1508, .1843, .2178])
@@ -170,12 +170,12 @@ for x, y1, y0 in zip(AT, TOP, FOOT):
         for side in (1, -1):
             f = lambda w, d: np.column_stack([np.full(len(y), side * (x + w)), y, nose(np.full(len(y), x), y) + deep_(y) + d])
             P = np.stack([f(-.0027, .014), f(-.0021, 0), f(.0021, 0), f(.0027, .014)], 1)
-            add('black', two(sheet(P[:, :2])), 'grille bars')
-            add('black', two(sheet(P[:, 2:])), 'grille bars')
-            add('dash', two(sheet(P[:, 1:3])), 'grille bars')      # not `grille net`, which would be drawn flat: these bars are what one knows the car by
+            add('black', two(sheet(P[:, :2])), 'exhaust')
+            add('black', two(sheet(P[:, 2:])), 'exhaust')
+            add('dash', two(sheet(P[:, 1:3])), 'exhaust')      # the bars. `exhaust` is the name of what only the driven car has as a mesh: parked cars have them in the picture on the floor of the grille, for lighten.py made them crooked
             for i, up_ in ((0, -.004), (-1, .004)):      # the ends slope back
                 e = P[i][1:3]
-                add('dash', two(sheet(np.stack([e, e + [0, up_, .012]], 1))), 'grille bars')
+                add('dash', two(sheet(np.stack([e, e + [0, up_, .012]], 1))), 'exhaust')
 
 
 # ---------------------------------------------------------------- nets of the bumper: flat hexagons, in rows; side by side they measure .065 along the metal

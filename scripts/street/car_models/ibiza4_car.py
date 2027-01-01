@@ -103,7 +103,10 @@ for name, deep in (('intake', .050), ('fog', .030), ('fog lamp', .075)):      # 
     add('hole', floor, name='intake')
     add('black', wall, name='intake')
 for m, n, part in ibiza4_front.PARTS:
-    add(m, part, not n.startswith('grille'), n)
+    add(m, part, n == 'grille floor' or not n.startswith('grille'), n)
+a = np.linspace(0, 2 * np.pi, 15)[:-1]                       # the fog lamp of parked cars: a disc that wears the picture of it
+q = np.concatenate([ibiza4_front.LAMP_AT + .0545 * np.column_stack([np.cos(a), np.sin(a)]), [ibiza4_front.LAMP_AT]])
+DISC = (nose.on(q, -.0015), np.array([[i, (i + 1) % 14, 14] for i in range(14)]))
 loop = front.onto([(1190 + 20.5 * np.cos(a), 1029 + 17.5 * np.sin(a)) for a in np.linspace(0, 2 * np.pi, 25)], lens)      # cover of the towing eye, on the right side alone
 mid_ = loop[:-1].mean(0)
 add('hole', two(sheet(np.stack([mid_ + (loop - mid_) * f + [0, 0, -.0018] for f in (.965, 1.035)], 1))), False, 'gap')
@@ -120,7 +123,7 @@ RIM_B = Polygon(see(smooth([(487, 614.5), (503, 613.7), (520, 615.5), (534, 618.
 W, H = .0385, .0325
 
 
-def badge(place, size=1., high=.0050, frame=True, tone='chrome'):
+def badge(place, size=1., high=.0050, frame=True, tone='chrome', both=False, name='badge'):
     """`place` puts points (right, up, out) as the viewer sees them onto the car."""
     for q in STROKES:
         P = Polygon(q * size).buffer(0)
@@ -128,10 +131,10 @@ def badge(place, size=1., high=.0050, frame=True, tone='chrome'):
         face = max(getattr(face, 'geoms', [face]), key=lambda v: v.area)
         swell = lambda v: high * size + .0020 * size * (1 - (v[:, 0] / (W * size)) ** 2 / 2 - (v[:, 1] / (H * size)) ** 2 / 2)
         a, t = fill(ring_of(face), .003 * size)
-        add(tone, two((place(np.column_stack([a, swell(a)])), t)), False, 'badge')
+        add(tone, two((place(np.column_stack([a, swell(a)])), t)), both, name)
         r = np.asarray(face.exterior.coords)
         o = np.array([P.exterior.interpolate(P.exterior.project(Point(v))).coords[0] for v in r])
-        add(tone, two(sheet(np.stack([place(np.column_stack([o, 0 * o[:, 0]])), place(np.column_stack([o, 0 * o[:, 0] + high * .72 * size])), place(np.column_stack([r, swell(r)]))], 1))), False, 'badge')
+        add(tone, two(sheet(np.stack([place(np.column_stack([o, 0 * o[:, 0]])), place(np.column_stack([o, 0 * o[:, 0] + high * .72 * size])), place(np.column_stack([r, swell(r)]))], 1))), both, name)
     if frame:                                                # a dark field and round it a rim
         base = RIM_B.buffer(-.0024 * size)
         a, t = fill(ring_of(base), .006 * size)
@@ -140,6 +143,16 @@ def badge(place, size=1., high=.0050, frame=True, tone='chrome'):
         line = np.array([o.exterior.interpolate(f, True).coords[0] for f in np.linspace(0, 1, 80)])
         near = np.array([i.exterior.interpolate(i.exterior.project(Point(v))).coords[0] for v in line])
         add('gloss', two(sheet(np.stack([place(np.column_stack([line, 0 * line[:, 0] - .001])), place(np.column_stack([line, 0 * line[:, 0] + .0022 * size])), place(np.column_stack([near, 0 * line[:, 0] + .0022 * size])), place(np.column_stack([near, 0 * line[:, 0]]))], 1))), False, 'badge')
+
+
+def street(tone, p, t, out, both=True):
+    """A simple make for cars parked near. `flat lamp` is the name of what only they have and lighten.py leaves as it is; both sides in one part, or it would go through with the skin. `out`: a direction, or a point within."""
+    p, t = np.asarray(p, float), np.asarray(t)
+    n, m = np.cross(p[t[:, 1]] - p[t[:, 0]], p[t[:, 2]] - p[t[:, 0]]), p[t].mean(1)
+    t = np.where(((n * (m - out if both == 'point' else out)).sum(1) < 0)[:, None], t[:, ::-1], t)
+    if both:
+        p, t = np.concatenate([p, p * [-1, 1, 1]]), np.concatenate([t, t[:, ::-1] + len(p)])
+    add(tone, (p, t), False, 'flat lamp')
 
 
 def onto(surface, x0, y0, deep=0):
@@ -159,6 +172,7 @@ e = np.concatenate([(r := ring_of(ALL.buffer(.002))), r[:1]])
 add('black', two((on_nose(np.column_stack([a * .93, 0 * a[:, 0] + .0002])), t)), False, 'badge')
 add('black', two(sheet(np.stack([on_nose(np.column_stack([e * .93, 0 * e[:, 0] + .0002])), on_nose(np.column_stack([e * .90, 0 * e[:, 0] - .028]))], 1))), False, 'badge')
 badge(onto(stern, *MID), 1.)
+street('gloss', *DISC, np.array([0, 0, -1.]))
 
 
 # ---------------------------------------------------------------- letters and plates
@@ -179,6 +193,10 @@ Z_ = [[(0, 0), (w, 0), (w, .0062), (.0165, .0062), (w, h - .0078), (w, h), (.000
 A_ = [rounded([(0, 0), (.0098, 0), (.0098, .0088), (.0312, .0088), (.0312, 0), (.0405, 0), (.0405, h), (0, h)], (0, 0, 0, 0, 0, 0, .002, .009)), [(.0098, .0136), (.0098, .0188), (.0312, .0188), (.0312, .0136)]]
 WORD = [[np.asarray(r, float) + [x, -.0126] for r in g] for g, x in ((I_, -.1415), (B_, -.0975), (I_, -.0235), (Z_, .0225), (A_, .0980))]
 letters(onto(stern, 0, .7488), WORD, h, .003)
+bars = {'I': [(0, 0, .0122, h)], 'B': [(0, 0, .0092, h), (.0305, 0, w, h), (.0092, 0, .0305, .005), (.0092, .0094, .0305, .0146), (.0092, .0194, .0305, h)], 'A': [(0, 0, .0098, h), (.0312, 0, .0405, h), (.0098, .0088, .0312, .0136), (.0098, .0188, .0312, h)], 'Z': [(0, 0, w, .0062), (0, h - .0064, w, h)]}
+quads = [[(x + a, b), (x + d, b), (x + d, e), (x + a, e)] for q, x in zip('IBIZA', (-.1415, -.0975, -.0235, .0225, .0980)) for a, b, d, e in bars[q]] + [[(.0225, .0062), (.0390, .0062), (.0225 + w, h - .0064), (.0457, h - .0064)]]
+q = np.array(quads).reshape(-1, 2) - [0, .0126]
+street('chrome', onto(stern, 0, .7488)(np.column_stack([q, 0 * q[:, 0] + .0055])), np.concatenate([[[i, i + 1, i + 2], [i, i + 2, i + 3]] for i in range(0, len(q), 4)]), np.array([0, 0, 1.]), False)
 for surface, y, face in zip((nose, stern), c.PLATES, (lambda v: -.8470 - .010 * v, lambda v: 3.2075 - .225 * v)):      # where the landmarks of its corners lie in cameras.py; the rear one leans
     r = rounded([(-.26, -.055), (.26, -.055), (.26, .055), (-.26, .055)], .010)
     way = surface.way
@@ -347,6 +365,12 @@ for (a, b_, y), lean in zip(c.HANDLES, (.0063, .0170)):      # their rear ends l
     m = len(rows)
     caps = [[0, i, i + 1] for i in range(1, 13)] + [[(m - 1) * 14, (m - 1) * 14 + i + 1, (m - 1) * 14 + i] for i in range(1, 13)]
     add('paint', two((p, np.concatenate([t, caps]))), name='handle')
+    P_ = []                                                  # for parked cars a plain bar that holds the crushed one within
+    for s, x1, x2 in ((a, .016, .0195), (a + .022, .0205, .0268), (b_ - .022, .0205, .0268), (b_, .016, .0195)):
+        P_.append([(aside(s, y) + x, y + lean * ((s - a) / (b_ - a) - .5) + v, s) for x, v in ((-.004, -.019), (x1, -.019), (x2, -.0115), (x2, .0115), (x1, .019), (-.004, .019))])
+    p, t = sheet(np.array(P_))
+    t = np.concatenate([t, [[i, i + j, i + j + 1] for i in (0, 18) for j in range(1, 5)]])
+    street('paint', p, t, p.mean(0), 'point')
     s = b_ - .045                                            # the joint before its rear foot, which holds the lock
     ring = np.array([(aside(s, y) + .001 + .0166 + .0090 * np.sign(np.cos(w)) * np.abs(np.cos(w)) ** .7, y + lean * .26 + .0187 * np.sign(np.sin(w)) * np.abs(np.sin(w)) ** .8, s) for w in np.linspace(0, 2 * np.pi, 15)])
     add('hole', two(sheet(np.stack([ring, ring + [0, 0, .0022]], 1))), name='sensor')
@@ -412,16 +436,17 @@ for a in (0, c.BASE):
     add('under', two(sheet(P_)), name='arch')
     add('under', two((np.concatenate([[(.48, c.TYRE, a)], P_[:, 0]]), np.array([[0, i + 1, i + 2] for i in range(len(arc) - 1)]))), name='arch')
 sill = curve([(-.86, .196), (-.45, .191), (.35, .249), (2.1, .243), (2.85, .226), (3.25, .253)])      # where the skin is cut off, as in ibiza4.py
-ss = np.linspace(-.70, 3.06, 90)
+ss = np.linspace(-.70, 2.98, 90)
 wide = []
 for s in ss:
     y = float(sill(s)) + .012
     x = aside(s, y) - .012 if c.plain(.3, y, s) < 0 else .28
     wide.append(min(x, .485 if min(abs(s), abs(s - c.BASE)) < c.ARCH + .012 else 9))
 lift = lambda s: .075 * np.clip((s - 2.80) / .20, 0, 1) + .05 * np.clip((-.52 - s) / .15, 0, 1)      # out of sight behind the bumpers
-P_ = np.array([[(-w, float(sill(s)) + .012 + lift(s), s), (-w * .6, .190 if .4 < s < 2.1 else .215, s), (0, .185 if .4 < s < 2.1 else .215, s), (w * .6, .190 if .4 < s < 2.1 else .215, s), (w, float(sill(s)) + .012 + lift(s), s)] for s, w in zip(ss, wide)])
+deep_ = lambda s, y: (y if .4 < s < 2.1 else .215) + .115 * np.clip((s - 2.35) / .35, 0, 1)      # rises to the rear: seen from there only the exhaust hangs below the bumper
+P_ = np.array([[(-w, float(sill(s)) + .012 + lift(s), s), (-w * .6, deep_(s, .190), s), (0, deep_(s, .185), s), (w * .6, deep_(s, .190), s), (w, float(sill(s)) + .012 + lift(s), s)] for s, w in zip(ss, wide)])
 add('under', two(sheet(P_)), False, 'floor')
-add('under', turn(pad((.50, .13, .24), .5), at=(.08, .315, 2.90)), False, 'silencer')
+add('under', turn(pad((.50, .13, .24), .5), at=(.08, .385, 2.86)), False, 'silencer')
 add('steel dark', sweep([(.30, .262, 2.84), (.305, .250, 2.90), (.300, .222, 2.935), (.292, .196, 2.945)], circle(.027, 12), up=(1, 0, 0)), False, 'exhaust')
 
 # ---------------------------------------------------------------- wheels: a silver cover on a steel wheel, unrolled out of f09; twelve channels, each with a hole, and between them twelve fans, each with a hole nearer to the rim
@@ -507,11 +532,11 @@ for a in (0, c.BASE):
     for name_, some in (('wheel', WHEEL), ('plain wheel', PLAIN), ('flat wheel', FLAT)):
         for m, w_ in some:
             add(m, turn(w_, at=(TRACK, R, a)), name=name_)
-    for side in (1, -1):                                     # the S on the cap reads the right way on both sides, turned as on the wheel of f09
-        def place(q, a=a, side=side):
-            u, v = q[:, 0] * np.cos(TILT) - q[:, 1] * np.sin(TILT), q[:, 0] * np.sin(TILT) + q[:, 1] * np.cos(TILT)
-            return np.column_stack([side * (TRACK + .0754 + q[:, 2] * .35), R + v, a - side * u])
-        badge(place, .87, frame=False, tone='roof lining')
+
+    def place(q, a=a):                                       # the S on the cap, turned as on the wheel of f09. Part of the wheel, so in its picture alone; the game turns the right wheel round for the left side, Blender shows it there mirrored
+        u, v = q[:, 0] * np.cos(TILT) - q[:, 1] * np.sin(TILT), q[:, 0] * np.sin(TILT) + q[:, 1] * np.cos(TILT)
+        return np.column_stack([TRACK + .0754 + q[:, 2] * .35, R + v, a - u])
+    badge(place, .87, frame=False, tone='roof lining', both=True, name='wheel')
 
 # ---------------------------------------------------------------- cabin
 ibiza4_cabin.build(add, two, aside, over, badge, region, IN, patch)

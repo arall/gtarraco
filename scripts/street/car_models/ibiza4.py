@@ -14,7 +14,7 @@ HERE = Path(__file__).parent
 side = Side(HERE / 'ibiza4_side.json')
 L, WIDTH, H = side.D['size']
 BASE = side.D['wheelbase']
-FRONT_END = -.827                      # the rear plate lies at 3.215 in its hollow, the bumper a little behind it; the rest of the published length is in front
+FRONT_END = -.842                      # chrome of the grille on both halves of f09 crosses at -.841, the step of the rear bumper in r09 at 3.18 beside the middle: the published length lies between
 FRONT, REAR = FRONT_END, FRONT_END + L
 ARCH, TYRE, RIM = .362, .288, .2075       # TYRE: of the loaded wheel, hub over road; free it is .3015 (185/60 R15)
 
@@ -26,15 +26,15 @@ def glide(a, b, v):
 
 top = curve([(-1, .491), (-.86, .631), (-.78, .743), (-.68, .799), (-.55, .849), (-.38, .909), (-.19, .953), (0, .986), (.14, 1.004), (.22, 1.026), (.38, 1.109), (.6, 1.223), (.82, 1.318), (.94, 1.358), (1.06, 1.388), (1.28, 1.421), (1.64, 1.436),
              (2.05, 1.424), (2.42, 1.393), (2.51, 1.379), (2.565, 1.325), (2.72, 1.258), (2.93, 1.121), (3.06, 1.021), (3.12, .946), (3.24, .691)])
-nose = curve([(.141, -.76), (.211, -.8), (.291, -.82), (.411, -.827), (.511, -.826), (.611, -.815), (.691, -.8), (.791, -.73)])
+nose = fair([(.141, -.765), (.25, -.812), (.37, -.832), (.49, -.840), (.60, -.836), (.70, -.805), (.791, -.735)])
 stern_ = curve([(.191, 3.18), (.291, 3.212), (.411, 3.225), (.511, 3.225), (.591, 3.205), (.671, 3.16), (.751, 3.135), (.841, 3.125), (.911, 3.11), (.991, 3.075), (1.091, 3)])
 belt = fair([(-.9, .640), (-.38, .790), (-.1, .850), (.30, .901), (.62, .925), (.98, .949), (1.47, .981), (1.95, 1.022), (2.13, 1.046), (2.35, 1.078), (2.60, 1.085), (2.9, 1.050), (3.2, .985)])      # the foot of the glass as `side` shows it: the metal bends there, so fit.py leaves it alone
-crown = curve([(-.9, .12), (-.4, .12), (.3, .07), (.9, .09), (1.5, .16), (2.4, .17), (2.9, .14), (3.2, .10)])
-bow = curve([(-.9, .10), (-.2, .05), (.35, .08), (.9, .05), (1.4, 0), (2.2, -.10), (2.6, -.30), (3.2, -.34)])
+crown = fair([(-.9, .12), (-.4, .12), (.3, .07), (.9, .09), (1.5, .16), (2.4, .17), (2.9, .14), (3.2, .10)])
+bow = fair([(-.9, .10), (-.2, .05), (.35, .08), (.9, .05), (1.4, 0), (2.2, -.10), (2.6, -.30), (3.2, -.34)])
 wide_belt = fair([(-.9, .58), (-.38, .690), (.216, .723), (.43, .738), (1.0, .750), (1.47, .751), (2.0, .735), (2.35, .695), (2.7, .660), (3.2, .54)])
 wide_roof = curve([(-.9, .48), (.3, .55), (.94, .566), (1.5, .588), (2.1, .575), (2.5, .535), (2.9, .47), (3.2, .40)])
 RAIL = 1.331                                               # height at which wide_roof is told
-SHAPE = {'nose 2': .33, 'nose 4': .50, 'tail 2': .20, 'tail 4': .48, 'tail low': .10, 'ledge': .035, 'bulge': .10}      # tail low: how the corners of the rear bumper are drawn in below
+SHAPE = {'nose 2': .33, 'nose 4': .40, 'beak': .05, 'brow': .10, 'eye': .02, 'tail 2': .20, 'tail 4': .48, 'tail low': .10, 'ledge': .035, 'bulge': .10}      # tail low: how the corners of the rear bumper are drawn in below
 
 # The flank below its edges, as the joints tell: widest at MIDDLE, drawn in above and below it by so much in .2 m
 MIDDLE = .661
@@ -78,19 +78,19 @@ def half(s, y):
     w = w - .030 * soft(FOOT, .18, y)
     for a in (0, BASE):                                    # the wings swell towards the wheels up to an edge, and turn in from there
         r = np.hypot(s - a, y - TYRE) - ARCH
-        w = w + (.008 * glide(.20, .045, r) - .003 * np.clip((.045 - r) / .045, 0, 1)) * glide(TYRE, TYRE + .26, y) * glide(.82, .60, y)
+        w = w + (.005 * glide(.40, .045, r) - .003 * np.clip((.045 - r) / .045, 0, 1)) * glide(TYRE, TYRE + .26, y) * glide(.82, .60, y)
     e = .04 + .50 * glide(.42, .05, s) + .40 * glide(2.00, 2.45, s)      # the bend at the foot of the glass is sharp along the doors and runs out over both wings
     up = .5 * (y - b + np.sqrt((y - b) ** 2 + (.10 * e) ** 2))
     glass = wide_belt(s) + (wide_roof(s) - wide_belt(s)) * up / np.maximum(RAIL - b, .15) + SHAPE['bulge'] * up * (RAIL - y)
 
-    def over(h, bent):
+    def over(h, bent, lip):
         at = flank_(s) - k * (np.maximum(h - MIDDLE, 0) / .2) ** 2 - lean(s) * glide(.48, .82, h)
-        v = 1 - np.maximum(y - h, 0) / np.maximum(b - h, .03)
+        v = 1 - np.maximum(y - h, 0) / (.5 * (b - h + np.sqrt((b - h) ** 2 + .0009)))      # never nothing, and without a jump where belt and edge come together over the front wheel
         u = 1 - (v + np.sqrt(v * v + e * e)) / (1 + np.sqrt(1 + e * e))
         t = bent(np.clip(u, 0, 1))
-        return np.where(y > h, at * (1 - t) + glass * t, w)
+        return np.where(y > h, (at + lip) * (1 - t) + glass * t, w + lip * np.exp(-np.maximum(h - y, 0) / .014))
     m = glide(1.15, 2.20, s)
-    return over(upper(s), lambda u: u ** turn(s)) * (1 - m) + over(back(s), lambda u: 1 - (1 - u) ** 1.55) * m
+    return over(upper(s), lambda u: u ** turn(s), .0038 * glide(-.40, -.10, s)) * (1 - m) + over(back(s), lambda u: 1 - (1 - u) ** 1.55, .0038 * glide(2.95, 2.70, s)) * m
 
 
 def body(x, y, s):
@@ -100,17 +100,23 @@ def body(x, y, s):
     e = 1e-3
     slope = (top(q + e) - top(q - e)) / (2 * e)
     above = (y - top(q) + crown(s) * a * a + .05 * a ** 4) / np.sqrt(1 + slope * slope)
-    front = (nose(y) + SHAPE['nose 2'] * a * a + SHAPE['nose 4'] * a ** 4 - s) * .95
-    fade = ledge(y) * glide(.25, .70, a)                   # towards the corners the step dies out
+    eye = SHAPE['eye'] * glide(.08, .33, a) * glide(.72, .42, a) * glide(.50, .64, y) * glide(.84, .70, y)      # the lamps lie a little hollow
+    front = (nose(y) + eye + SHAPE['beak'] * (np.sqrt(a * a + .0064) - .08) + SHAPE['brow'] * a * a * glide(.48, .74, y) + SHAPE['nose 2'] * a * a + SHAPE['nose 4'] * a ** 4 - s) * .95
+    fade = ledge(y) * glide(.40, .78, a)                   # towards the corners the step dies out
     behind = (s - tail(y) + fade + SHAPE['tail 2'] * a * a + SHAPE['tail 4'] * a ** 4 + SHAPE['tail low'] * a * a * soft(.60, .36, y)) * .95
-    f = join(sides, above, np.where(s < .2, .06, .09))
+    f = join(sides, above, .06 + .03 * glide(-.10, .55, s))
     f = join(f, front, .035)
     return join(f, behind, .09)
 
 
 def normal(p):
     g, l = gradient(body, p, 4e-3)                         # wide enough to run smooth over the grid
-    return g / l
+    n, q = g / l, np.asarray(p, float) * [1, 1, 1]
+    sharp = np.max([c.out(q) / c.high for c in CREASES], axis=0) > .5
+    if sharp.any():                                        # but not over a crease, which it would blunt
+        g, l = gradient(body, q[sharp], 1.2e-3)
+        n[sharp] = g / l
+    return n
 
 
 CAMS = json.loads((HERE / 'ibiza4_cameras.json').read_text())['cameras']
@@ -142,9 +148,10 @@ after = lambda s0: (lambda p: s0 - p[:, 2])
 flank = lambda p: .40 - p[:, 0]
 
 SCREEN = [(488, 160), (502, 161.5), (600, 150), (700, 142), (820, 135.5), (950, 135), (1060, 139), (1131, 144), (1200, 192), (1300, 277), (1400, 370), (1445, 403), (1410, 419), (1300, 425), (1150, 440), (950, 455), (800, 466), (690, 467), (643, 459), (621, 445), (598, 413), (568, 354), (545, 289), (518, 225)]
-BONNET = [(643, 460), (622, 464), (603, 480), (592, 497), (584, 521), (640, 545), (710, 578), (800, 632), (880, 680), (934, 713), (960, 719), (1019, 733), (1100, 749), (1180, 768), (1330, 801), (1420, 790), (1701, 742), (1740, 700), (1790, 630), (1700, 520), (1460, 401), (1300, 425), (1150, 440), (950, 455), (800, 466), (690, 467)]
+BONNET = [(643, 460), (622, 464), (603, 480), (592, 497), (584, 521), (640, 545), (710, 578), (800, 632), (880, 680), (934, 713), (960, 719), (1019, 733), (1100, 749), (1180, 768), (1330, 801), (1420, 790), (1701, 742), (1740, 700), (1790, 630), (1700, 520), (1460, 401), (1410, 412), (1300, 419), (1150, 434), (950, 449), (800, 460), (690, 461)]      # its rear edge runs under the seal of the windscreen, or both would be cut twice
 LAMP = piece(800, 680, 3.2, [(40, 50), (65, 35), (120, 50), (300, 95), (500, 135), (700, 185), (960, 235), (1130, 270), (1230, 310), (1330, 400), (1440, 520), (1540, 610), (1562, 645), (1545, 672), (1500, 682), (1300, 684), (1000, 668), (760, 632), (640, 597), (560, 560), (450, 490), (330, 400), (200, 285), (90, 185), (35, 145)])
-FRAME = piece(1300, 730, 2.8, [(80, 180), (90, 160), (110, 150), (300, 115), (600, 65), (900, 30), (1100, 18), (1125, 35), (1128, 70), (1110, 250), (1085, 370), (1050, 430), (990, 480), (800, 530), (560, 570), (470, 572), (400, 560), (350, 530), (290, 465), (200, 345), (120, 240), (85, 200)])
+FRAME = piece(1310, 720, 3.6, [(72, 285), (74, 262), (92, 240), (330, 190), (640, 135), (1000, 85), (1370, 62), (1395, 70), (1413, 100), (1415, 150), (1400, 300), (1365, 440), (1320, 540), (1270, 600), (1200, 645), (1000, 705), (800, 745), (600, 762), (520, 750), (450, 710), (380, 650), (280, 530), (150, 390), (85, 310)])
+MESH = piece(1310, 720, 3.6, [(98, 290), (110, 275), (250, 248), (640, 175), (1000, 118), (1380, 88), (1392, 100), (1393, 170), (1370, 300), (1325, 430), (1280, 510), (1230, 565), (1150, 605), (1000, 645), (800, 685), (600, 710), (520, 705), (440, 670), (370, 600), (280, 490), (150, 335)])      # within its chrome
 INTAKE = [(1158, 1055), (1250, 1050), (1355, 1046), (1540, 1010), (1732, 968), (1815, 932), (1800, 975), (1775, 1030), (1745, 1080), (1715, 1105), (1650, 1130), (1550, 1153), (1400, 1178), (1340, 1180), (1310, 1168), (1260, 1130)]
 FOG = piece(620, 780, 2, [(500, 462), (525, 458), (640, 475), (780, 495), (860, 520), (930, 565), (1050, 660), (1190, 755), (1000, 765), (760, 750), (560, 725), (412, 698), (430, 620), (455, 530), (480, 480)])
 CHIN = [(735, 1132), (790, 1172), (880, 1198), (1060, 1219), (1250, 1216), (1290, 1200), (1340, 1198), (1500, 1178), (1650, 1143), (1740, 1103), (1900, 1000), (1900, 1400), (600, 1400)]
@@ -152,7 +159,8 @@ TAIL = piece(880, 560, 3, [(95, 300), (120, 275), (200, 235), (470, 155), (700, 
 WINDOW = [(1070, 543), (1000, 548), (900, 552), (760, 548), (600, 540), (450, 527), (300, 510), (230, 500), (190, 485), (215, 440), (270, 375), (330, 310), (375, 262), (415, 238), (435, 240), (560, 224), (700, 222), (850, 228), (1000, 240), (1104, 257), (1127, 265), (1145, 277), (1156, 295), (1158, 310), (1150, 345), (1125, 405), (1100, 465)]
 HATCH = [(421, 214), (600, 192), (750, 188), (900, 190), (1050, 203), (1147, 215), (1120, 230), (1104, 257), (1127, 265), (1145, 277), (1156, 295), (1158, 310), (1150, 345), (1125, 405), (1100, 465), (1070, 543), (1035, 613), (950, 764), (918, 815), (882, 860), (840, 873), (720, 872), (550, 857), (400, 840), (300, 825), (215, 800), (185, 775), (172, 730), (165, 686), (100, 600), (187, 484), (300, 340), (415, 238)]
 RECESS = [(160, 980), (190, 940), (225, 922), (290, 925), (500, 950), (720, 985), (800, 1000), (850, 1040), (880, 1100), (870, 1135), (700, 1130), (400, 1090), (240, 1060), (150, 1020)]
-REFLECTOR = piece(60, 880, 1.3, [(1033, 283), (1150, 285), (1300, 296), (1332, 305), (1332, 314), (1300, 317), (1055, 320)])
+REFLECTOR = piece(850, 820, 3, [(8, 828), (150, 840), (450, 855), (610, 862), (680, 878), (718, 900), (600, 908), (300, 922), (60, 915)])
+FLAP = piece(1220, 520, 7, [(170, 310), (180, 250), (215, 205), (280, 192), (350, 200), (450, 240), (560, 315), (660, 385), (690, 430), (715, 530), (725, 650), (715, 800), (700, 930), (670, 1030), (620, 1095), (540, 1135), (470, 1110), (400, 1040), (340, 930), (285, 790), (245, 610), (235, 490)])      # of the fuel, on the car's right side only
 SKIRT = [(100, 1000), (160, 1018), (250, 1045), (500, 1092), (700, 1125), (880, 1142), (1060, 1142), (1180, 1130), (1260, 1100), (1300, 1085), (1300, 1400), (60, 1400)]
 UNDER = [(40, 1038), (113, 1038), (140, 1062), (165, 1076), (250, 1101), (400, 1137), (560, 1163), (700, 1178), (800, 1190), (900, 1201), (1000, 1210), (1130, 1210), (1180, 1195), (1215, 1165), (1240, 1130), (1400, 1130), (1400, 1500), (40, 1500)]
 SIDE = side.D['lines']['glass'][:-1]
@@ -175,6 +183,7 @@ _foot, _rear = [(A_[0, 0], DOOR_FOOT[0]), *A_.tolist()], [*B_[::-1].tolist(), (B
 SHEET = np.array([*_foot, (.435, .95), (.44, 1.02), (1.475, 1.02), *_rear])
 WHOLE = np.array([*_foot, (.435, .95), (.44, 1.46), (1.505, 1.46), (1.497, 1.38), *_rear])
 DOOR_2 = np.concatenate([[(B_[0, 0], DOOR_FOOT[1])], B_, [(1.48, 1.10), (1.52, 1.42), (2.20, 1.42), (2.30, 1.15)], C_[::-1], TAIL_FOOT[TAIL_FOOT[:, 1] < C_[0, 1] - .006]])
+DOORS = np.concatenate([SHEET[:np.flatnonzero(SHEET[:, 1] == SHEET[:, 1].max())[0] + 1], DOOR_2[len(B_) + 1:], [(B_[0, 0], DOOR_FOOT[1])]])      # both together: their common edge is cut once
 GAME, STEERING, PLATES, CARDS = 'seat_ibiza_4', ([-.36, .90, .86], .42), (.459, .496), {}      # the wheel is a first guess: it comes with the cabin
 VIEWS = {'f09': ('wide/f09.jpg', [0, 0, 1920, 1348]), 'r09': ('wide/r09.jpg', [0, 0, 1920, 1415]), 'cabin': ('photos/in_6j.jpg', [0, 0, 1920, 1440])}
 
@@ -198,6 +207,61 @@ _intake = seen('f09', bend(INTAKE, 8), before(-.45))
 plain = body
 
 
+def traced(photo, line, step=6):
+    """Where the lines of sight along a line of a photograph first meet the solid, on the side x > 0."""
+    p = np.asarray(line, float)
+    p = np.concatenate([a + (b - a) * np.linspace(0, 1, max(2, int(np.hypot(*(b - a)) / step)), endpoint=False)[:, None] for a, b in zip(p, p[1:])] + [p[-1:]])
+    e, d = ray(CAMS[photo], p)
+    way = np.array([SIDES[photo], 1, 1])
+    e, d = e * way, d * way
+    t = np.linspace(1.5, 9, 1501)
+    v = np.stack([plain(*(e + d * q).T) for q in t])
+    hit = (v[:-1] > 0) & (v[1:] <= 0)
+    d, i = d[hit.any(0)], hit.argmax(0)[hit.any(0)]
+    lo, hi = t[i], t[i + 1]
+    for _ in range(20):
+        m = (lo + hi) / 2
+        free = plain(*(e + d * m[:, None]).T) > 0
+        lo, hi = np.where(free, m, lo), np.where(free, hi, m)
+    return e + d * hi[:, None]
+
+
+class Crease:
+    """A sharp edge in the metal along a line in space: it stands out by `high` and runs out over `wide` on either side; it dies out over `ends` of its length."""
+
+    def __init__(self, line, high, wide, ends):
+        self.p, self.high, self.wide, self.ends = line, high, wide, ends
+        self.at = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(line, axis=0), axis=1))])
+        self.low, self.top = line.min(0) - wide, line.max(0) + wide
+
+    def near(self, p):
+        """Distance to the line and how far along it."""
+        best, along = np.full(len(p), 9.), np.zeros(len(p))
+        for a, b, t0 in zip(self.p, self.p[1:], self.at):
+            w = b - a
+            t = np.clip((p - a) @ w / (w @ w), 0, 1)
+            d = np.linalg.norm(p - a - t[:, None] * w, axis=1)
+            k = d < best
+            best[k], along[k] = d[k], t0 + t[k] * np.linalg.norm(w)
+        return best, along
+
+    def out(self, p):
+        """How far it pushes the metal out at points with x > 0."""
+        o = np.zeros(len(p))
+        k = ((p > self.low) & (p < self.top)).all(1)
+        if k.any():
+            d, t = self.near(p[k])
+            o[k] = self.high * np.maximum(1 - d / self.wide, 0) ** 2 * glide(0, self.ends[0], t) * glide(self.at[-1], self.at[-1] - self.ends[1], t)
+        return o
+
+
+FOLD = [(842, 767), (880, 807), (926, 854.5), (988, 917), (1038, 963), (1101, 1015), (1159, 1061), (1201, 1094), (1251, 1136), (1301, 1167), (1334, 1180), (1380, 1183), (1450, 1174), (1525, 1161), (1590, 1147)]      # from under the headlamp down across the bumper and round the intake
+RIDGE = [(660, 478), (700, 499), (800, 544), (900, 594), (980, 638), (1060, 682), (1100, 710), (1132, 736), (1165, 756)]      # on the bonnet
+STEP = [(400, 900), (500, 914), (600, 926), (700, 935), (800, 939), (850, 940), (950, 938), (1000, 930), (1050, 917), (1090, 897), (1123, 870), (1150, 840), (1167, 820)]      # of the rear bumper over its plate
+LIP = [(735, 192), (850, 200), (950, 210), (1050, 222), (1120, 230)]      # of the spoiler
+CREASES = [Crease(traced('f09', FOLD), .0100, .060, (.08, .005)), Crease(traced('f09', RIDGE), .0060, .070, (.20, .15)), Crease(traced('r09', STEP), .0070, .055, (.005, .15)), Crease(traced('r09', LIP), .0120, .045, (.02, .05))]
+
+
 def body(x, y, s):
     """The solid with what is pressed into its bumpers and behind its handles."""
     x, y, s = np.broadcast_arrays(np.asarray(x, float), y, s)
@@ -207,6 +271,10 @@ def body(x, y, s):
         if where.any():
             p = np.stack([np.abs(x[where]), y[where], s[where]], 1)
             out[where] += deep * soft(.004, -wide, press(p)) * .9
+    near = np.abs(f) < .06
+    if near.any():
+        p = np.stack([np.abs(x[near]), y[near], s[near]], 1)
+        out[near] -= sum(c.out(p) for c in CREASES)
     for a, b, h in HANDLES:
         r = ((s - (a + b) / 2) / .062) ** 2 + ((y - h + .002) / .042) ** 2
         out += np.where((r < 1) & (np.abs(x) > .6), .022 * (1 - np.minimum(r, 1)) ** 2, 0)
@@ -222,7 +290,38 @@ def lay(p):
     return p
 
 
-def build(cell=.012):
+def refine(k, where, size):
+    """Halves the edges longer than `size` near a place, all triangles of an edge at once so that none opens: thin tips come out clean."""
+    for _ in range(4):
+        e = np.sort(np.concatenate([k.t[:, [0, 1]], k.t[:, [1, 2]], k.t[:, [2, 0]]]), 1)
+        u, back_ = np.unique(e, axis=0, return_inverse=True)
+        back_ = back_.reshape(3, -1).T
+        cut = (np.linalg.norm(k.p[u[:, 0]] - k.p[u[:, 1]], axis=1) > size) & where(k.p[u].mean(1))
+        if not cut.any():
+            return
+        new = np.full(len(u), -1)
+        new[cut] = len(k.p) + np.arange(cut.sum())
+        k.p = np.concatenate([k.p, lay(k.p[u[cut]].mean(1))])
+        m, tri, of = new[back_], [], []
+        keep = (m < 0).all(1)
+        for (a, b, c), (ab, bc, ca), o in zip(k.t[~keep], m[~keep], k.of[~keep]):
+            ring = [q for q in (a, ab, b, bc, c, ca) if q >= 0]
+            if len(ring) == 6:
+                new_ = [[a, ab, ca], [ab, b, bc], [ca, bc, c], [ab, bc, ca]]
+            else:                                          # begin at a new point, so that no flat triangle comes out
+                i = next(j for j, q in enumerate(ring) if q in (ab, bc, ca) and q >= 0)
+                ring = ring[i:] + ring[:i]
+                new_ = [[ring[0], ring[j], ring[j + 1]] for j in range(1, len(ring) - 1)]
+            tri += new_
+            of += [o] * len(new_)
+        k.t, k.of = np.concatenate([k.t[keep], tri]), np.concatenate([k.of[keep], of])
+
+
+TIPS = (('f09', [(1287, 885), (1215, 800), (816, 692), (1158, 1056), (1207, 1157), (1332, 793), (1338, 798), (643, 460), (600, 480), (934, 714)]), ('r09', [(1089, 1120), (853, 1096), (870, 1125), (1119, 231), (1147, 215), (1104, 257), (1190, 749), (918, 660)]))
+
+
+def build(cell=.012, right=False):
+    """`right`: with the flap of the fuel, which only the car's right side has; the left is the mirror of the half without.""" 
     p, t = surface(body, (-.03, .12, FRONT - .10), (.93, 1.50, REAR + .10), cell)
     k = Skin(p, t)
     k.split(-k.p[:, 0])
@@ -233,12 +332,19 @@ def build(cell=.012):
         k.score(lambda p: p[:, 1] - line(p[:, 2]), .0045, lay, where=lambda p: side_(p) & (p[:, 2] > a) & (p[:, 2] < b))
     for a in (0, BASE):
         k.score(lambda p: np.hypot(p[:, 2] - a, p[:, 1] - TYRE) - ARCH - .045, .0045, lay, where=lambda p: side_(p) & (p[:, 1] < .78) & (p[:, 1] > TYRE + .05))
+    for c, photo, line in zip(CREASES, ('f09', 'f09', 'r09', 'r09'), (FOLD, RIDGE, STEP, LIP)):      # edges of triangles along every crease, or it would come out blunt
+        (x0, _), (x1, _) = line[0], line[-1]
+        k.score(seen(photo, [*line, (x1, 2400), (x0, 2400)]), .0035, lay, where=lambda p, c=c: (c.out(p) > c.high * .45) & (p[:, 0] > 0))
+    grips = np.array([(half((a + b) / 2, h), h, (a + b) / 2) for a, b, h in HANDLES], float)
+    refine(k, lambda p: np.linalg.norm(p[:, None] - grips[None], axis=2).min(1) < .075, .008)
+    tips = np.concatenate([traced(n, np.repeat(q, 2, 0)) for n, q in TIPS])
+    refine(k, lambda p: np.linalg.norm(p[:, None] - tips[None], axis=2).min(1) < .022, .004)
     nose_, stern = before(-.25), after(2.70)
     lid = lambda p: np.maximum.reduce([p[:, 2] - 1.4, .05 - p[:, 2], .88 - p[:, 1]])
     lift = lambda p: np.maximum(2.35 - p[:, 2], .9 - p[:, 1])
     grow = lambda f, m: (lambda p: f(p) + m)
     k.region('chrome', seen('f09', bend(FRAME, 4), nose_))
-    k.region('grille', grow(seen('f09', bend(FRAME, 4), nose_), .013))
+    k.region('grille', seen('f09', bend(MESH, 3), nose_))
     k.region('intake', seen('f09', bend(INTAKE, 5), nose_))
     k.region('fog', seen('f09', bend(FOG, 3), nose_))
     k.region('headlamp', seen('f09', bend(LAMP, 2), nose_))
@@ -260,11 +366,14 @@ def build(cell=.012):
     k.region('gone', seen('r09', UNDER, after(2.78)))
     painted = lambda m: k.of == 0
     out = lambda m, n: painted(m) & (m[:, 0] > .5) & (m[:, 1] < np.where(m[:, 2] < 1, .945, 1.16))
-    for photo, line, where in ((None, SHEET, out), (None, DOOR_2, out), ('f09', BONNET, lambda m, n: painted(m) & (m[:, 2] < .6) & (m[:, 1] > .60)),
+    for photo, line, where in ((None, DOORS, out), ('f09', BONNET, lambda m, n: painted(m) & (m[:, 2] < .6) & (m[:, 1] > .60)),
                                ('f09', [(811, 726), (650, 807), (641, 822), (600, 900), (1000, 1000), (1000, 800)], lambda m, n: painted(m) & (m[:, 2] < -.12) & (m[:, 2] > -.42) & (m[:, 1] > .55) & (m[:, 0] > .65)),
                                ('r09', HATCH, lambda m, n: painted(m) & (m[:, 2] > 2.35)),
                                ('r09', [(1190, 749), (1322, 862), (1430, 954), (1200, 1100), (900, 900), (1100, 760)], lambda m, n: painted(m) & (m[:, 2] > 2.60) & (m[:, 2] < 2.90) & (m[:, 1] > .60) & (m[:, 0] > .6))):
         k.groove(seen(photo, line) if photo else (lambda p, line=line: inside(line, p[:, [2, 1]])), normal, where=where)
+    k.groove(lambda p: p[:, 2] - np.interp(p[:, 1], B_[:, 1], B_[:, 0]), normal, where=lambda m, n: out(m, n) & (m[:, 1] > DOOR_FOOT[1] + .0017) & (np.abs(m[:, 2] - 1.44) < .1))      # between the doors, one line down to their foot
+    if right:
+        k.groove(seen('r09', bend(FLAP, 2)), normal, where=lambda m, n: painted(m) & (m[:, 0] > .6) & (m[:, 2] > 2.3) & (m[:, 2] < 2.85))
     keep = k.of != k.names.index('gone')
     k.t, k.of = k.t[keep], k.of[keep]
     return k

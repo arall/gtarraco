@@ -1,3 +1,4 @@
+import { aside } from './aside.js';
 import { reels } from './tumble.js';
 import * as THREE from 'three';
 import { chance } from './cars.js';
@@ -93,7 +94,7 @@ export class Crowd {
   }
 
   /** How somebody is who has just come. */
-  fresh(look) { return { pace: look.pace, stuck: 0, plan: null, zone: null, mate: null, heed: null, touch: 0, fallen: 0, lies: false, up: null, shoved: false, glare: 0, phones: false, dread: null, alarm: 0, nerve: STARTLED[0] + this.dice() * (STARTLED[1] - STARTLED[0]), rest: this.dice() * REST, held: 0, pause: 0, stroll: 18 + 48 * (look.rhythm ?? 0.5) }; }
+  fresh(look) { return { pace: look.pace, stuck: 0, plan: null, zone: null, mate: null, heed: null, aside: null, touch: 0, fallen: 0, lies: false, up: null, shoved: false, glare: 0, phones: false, dread: null, alarm: 0, nerve: STARTLED[0] + this.dice() * (STARTLED[1] - STARTLED[0]), rest: this.dice() * REST, held: 0, pause: 0, stroll: 18 + 48 * (look.rhythm ?? 0.5) }; }
   /** Something terrible happens there, a shot: src/street/fright.js. */
   scare(x, z, most) { return scare(this, x, z, most); }
   flees(o, x, z) { flees(this, o, x, z); }
@@ -166,7 +167,7 @@ export class Crowd {
     const time = 8 + this.dice() * 22; Object.assign(o, { mate: p, chat: time, says: true, leads: true, turns: 0 }); Object.assign(p, { mate: o, chat: time, says: false, leads: false }); this.says?.('chat', o, 0);
   }
   /** Out of the street: nothing holds him any more. */
-  leave(o) { this.routines?.release(o); this.part(o); this.falls?.free(o); o.fallen = 0; o.lies = false; o.up = o.heed = o.reel = null; }
+  leave(o) { this.routines?.release(o); this.part(o); this.falls?.free(o); o.fallen = 0; o.lies = false; o.up = o.heed = o.aside = o.reel = null; }
   part(o) { if (o.mate) { o.mate.mate = null; o.mate = null; } }
 
   /** Is this one struck by what the player drives? Then he falls; `hit` is told. */
@@ -247,7 +248,8 @@ export class Crowd {
         if (c.y === undefined ? o.e.high : Math.abs(c.y - o.y) > 1.8) continue;
         const rx = o.x - c.x, rz = o.z - c.z; if (Math.abs(rx) > 24 || Math.abs(rz) > 24) continue;
         const cs = Math.sin(c.yaw), cc = Math.cos(c.yaw), side = rx * cc - rz * cs, ahead = -(rx * cs + rz * cc), reach = c.long + 0.7 + Math.max(0, c.v) * 1.1, wide = c.wide + 0.5, q = side < 0 ? -1 : 1;
-        if (ahead > -c.long - 0.4 && ahead < reach && Math.abs(side) < wide + 0.3 && !(o.zone && c.yields?.has(o.zone)) && !(wait && Math.abs(side) > c.wide + 0.3) && !(c.strikes && Math.abs(c.v) > 4.5 && (danger = true) && o.alarm < o.nerve * Math.min(1, Math.abs(c.v) / ALARM))) { gx = q * cc + gx * 0.3; gz = -q * cs + gz * 0.3; hurry = Math.max(hurry, Math.abs(c.v) > 3 ? 2.6 : 1.1); }
+        const afoot = c === player && !c.strikes && c.long > 0 && c.long < 0.5;   // for him there is aside.js
+        if (!afoot && ahead > -c.long - 0.4 && ahead < reach && Math.abs(side) < wide + 0.3 && !(o.zone && c.yields?.has(o.zone)) && !(wait && Math.abs(side) > c.wide + 0.3) && !(c.strikes && Math.abs(c.v) > 4.5 && (danger = true) && o.alarm < o.nerve * Math.min(1, Math.abs(c.v) / ALARM))) { gx = q * cc + gx * 0.3; gz = -q * cs + gz * 0.3; hurry = Math.max(hurry, Math.abs(c.v) > 3 ? 2.6 : 1.1); }
         if (Math.abs(side) < c.wide + 0.25 && Math.abs(ahead) < c.long + 0.25) {
           const d = q * (c.wide + 0.27 - Math.abs(side)); pushed[0] += d * cc; pushed[1] -= d * cs;
           if (c === player && !c.strikes && c.long > 0) { if (o.touch <= 0 && Math.abs(c.v) > BUMP && !o.dread) this.says?.('bump', o, Math.abs(c.v)); o.touch = APART; }
@@ -277,6 +279,7 @@ export class Crowd {
         const p=o.routine.place, [x,z]=p.door ?? [p.x,p.z];
         if (Number.isFinite(x) && Number.isFinite(z)) { gx=x-o.x; gz=z-o.z; }
       }
+      if (!runs && !hurry && !player.strikes && player.long > 0 && player.long < 0.5) { const way = aside(this, o, player, gx, gz, slow * o.pace, dt); if (way) { gx = way.x; gz = way.z; slow = way.slow; } } else o.aside = null;
       if (o.glare > 0) {   // at who ran into him
         o.glare -= dt; const dx = player.x - o.x, dz = player.z - o.z; if (!runs && !danger && Math.hypot(dx, dz) < 12) { gx = dx; gz = dz; slow = hurry = 0; } else o.glare = 0;
       }

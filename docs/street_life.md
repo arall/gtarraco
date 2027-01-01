@@ -22,7 +22,8 @@ The aim: a game in the real town. What moves in it follows figures of Tarragona 
 | `src/street/timetable.js`, `rolling.js`, `trains.js` | which train is where; the shapes of the vehicles, words and graffiti; what is drawn |
 | `src/landmarks/station.js` | the station: building, hall, platforms, roofs, boards |
 | `src/street/walker.js` | a person put together from pieces and hung on bones; `someone()` makes people as they are met in the town |
-| `src/street/crowd.js` | who is about near the player, where they go, how they step aside |
+| `src/street/crowd.js` | who is about near the player, where they go, how they step aside from cars and bikes |
+| `src/street/aside.js` | how they make way for the player on foot: by as much as is lacking, at a walk |
 | `src/street/card.js` | who somebody is: number, language, voice, temper, money; all from the number |
 | `public/people/wardrobe.json` | who lives here by age and sex, what they wear and how often, colours |
 | `public/people/pieces.bin` | bodies, heads, garments, bags; baked by `scripts/street/people.mjs` |

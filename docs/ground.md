@@ -291,11 +291,22 @@ Run `python3 scripts/ground/street_bumps.py Enrejolat --top 10` with the street 
 
 ## Levels
 The terrain came from a model stepped in whole metres, so streets climb in terraces. `scripts/ground/lidar_levels.py` mends that for surveyed streets, a group of pavings at a time:
-1. `measure POINTS.npy NAME PAVING ...` takes the ground points of the ICGC LiDAR on those pavings, less the height that the survey gives each surface there, and finds the nodes of `ground.bin` that fit them
-   best. Nothing is smoothed by eye. Where the laser has no points the ground runs straight between those that do; points more than 12 cm off the fit are left out. It writes `scripts/ground/levels/NAME.json`.
+0. Once on each machine: `points FOLDER` reads the six LiDAR tiles (`docs/data.md`) into `local/lidar/ground.npy`. The survey of the street must be written and registered first: it says how high each surface lies.
+1. `measure NAME PAVING ...` takes the ground points of the ICGC LiDAR on those pavings, less the height that the survey gives each surface there, and finds the nodes of `ground.bin` that fit them
+   best. Nothing is smoothed by eye. Where the laser has no points the ground runs straight between those that do; points more than 12 cm off the fit are left out. It writes `scripts/ground/levels/NAME.json`,
+   and names the places that move by more than a metre.
 2. `apply NAME` sets them in `ground.bin`. Beside the paving the ground takes the height the laser tells there (`beside` in the file), so that banks go with their street, and is the old one again 24 m away. It moves `ground_houses.bin` by as much: a house counts its heights from the foot of its walls.
    Landmarks with heights of their own stay. Running it twice changes nothing more.
-3. Look at the street, its doors and the roofs of houses between two streets, whose walls may move by different heights. An eave may then stand a little off its roof.
+3. `python3 scripts/ground/level_check.py PAVING ...` compares with the last commit: bumps, laser, cameras, doors and houses. Mend what is `BAD`, or name it here with its reason:
+
+   | It says | Mostly it is | Do |
+   |---|---|---|
+   | nodes move by more than a metre | a street that is truly sunk, or the laser on a ramp, an underpass, a garden over a wall | `level_check.py look x,z`; what is no street goes into `HOLES`, then measure again |
+   | over 10 % of the points off one paving | the survey lies in a bank or over a wall | correct the edges in the survey, and the traffic lanes if they then lie outside; not the levels |
+   | houses move or tilt by a metre | a large building between two levels | leave the street out and say so; never push it through |
+   | a street gets worse | hand-made ground beside it: great steps, a landmark | measure a smaller group that stays away from it |
+   | doors sank | a long wall described with the old slope | correct `h0` of those openings |
+4. Look at the street, its doors and the roofs of houses between two streets, whose walls may move by different heights. An eave may then stand a little off its roof.
 
 The height of the camera of the panoramas (less 1.90 m) knows nothing of the laser: on Reding the two differ by 2 cm (standard deviation), before by 28.
 A node with fewer than 20 points is taken over by a later group that touches it, so that streets meet. Where the laser saw something under the street (the ramp of a car park), its outline goes into `HOLES`

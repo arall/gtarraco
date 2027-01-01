@@ -87,8 +87,8 @@ Use a distinct session per agent. If the tool cannot detect your session, prefix
 | `docs/game_ready.md` | the plan to make the town fit for a game: budgets, levelled streets, nothing hidden in the ground, flat detail drawn; its phases and which are done |
 
 Coordinates are metres: x east, z south, y up; `x = E - 353450`, `z = 4553150 - N` (UTM 31N, ETRS89).
-Heights of houses are metres above the terrain as it was at first, `public/city/ground_houses.bin`: never change that file. Streets are drawn from
-`ground.bin`, which may be corrected (`scripts/ground/street_levels.py`): the houses stay where they were measured.
+Heights of houses are metres above `public/city/ground_houses.bin`, the terrain they were measured on. Streets are drawn from `ground.bin`. Both change only together, through
+`scripts/ground/lidar_levels.py`, which gives streets their true level and lets the houses follow: `docs/ground.md`, Levels. Never write `ground_houses.bin` in any other way.
 A house is `c<first 14 characters of its Catastro reference>`; a wall is `<house>_<edge>`, seen from the street with x from the left.
 
 ## Skills
@@ -157,6 +157,7 @@ node scripts/checks/scene_census.mjs OUT.json [BEFORE.json]   # triangles and dr
 node scripts/checks/asset_budgets.mjs                # triangles of every model against budgets.json, no browser: half a minute
 node scripts/checks/ride_pairs.mjs OUTDIR before=DIR after=DIR   # two builds on the same ride, frame by frame, in turns; holds or records the clock of the card
 scripts/checks/stable_game.sh                        # after a commit: a second game on 5198 that house_check takes, safe from half edited files in src/
+python3 scripts/ground/level_check.py <paving> ...   # is the ground of a street even and true, and its doors and houses right? after every survey
 python3 scripts/houses/street_map.py                 # how much is done: the numbers behind mapa.html
 npm run build                                 # must pass; into dist/, with the houses
 ```

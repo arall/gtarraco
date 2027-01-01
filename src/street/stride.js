@@ -27,6 +27,9 @@ export class Stride {
   /** Another way of moving takes over; the next `update` begins from standing where he is then. */
   drop() { if (!this.motion) return; this.motion = null; this.wants = 0; for (const b of Object.values(this.human.bones)) b.quaternion.identity(); }
 
+  /** The same, but the bones stay as they are: somebody else takes them from there. */
+  leave() { this.motion = null; this.wants = 0; }
+
   get grip() { return this.motion?.grip ?? 1; }
   get airborne() { return !!this.motion && this.motion.airborne && !!(this.motion.leap || this.motion.bound); }
   get jumps() { return !!(this.motion?.leap || this.motion?.bound || this.motion?.asked); }
@@ -159,6 +162,8 @@ export class Paces {
     return p;
   }
 
+  /** A knock gives him another speed at once. */
+  kick(me, vx, vz) { this.vx = vx; this.vz = vz; this.ax = this.az = 0; me.v = this.was.v = Math.hypot(vx, vz); }
   halt() { this.vx = this.vz = this.ax = this.az = 0; }
 
   /** He came to (x, z); a wall takes the speed that goes into it. `hit`: the way it pushed. */

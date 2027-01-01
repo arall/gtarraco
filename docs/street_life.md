@@ -35,7 +35,7 @@ The aim: a game in the real town. What moves in it follows figures of Tarragona 
 
 **Levels of a car:** near to 15 m, light to 39 m, far beyond (`LEVELS` in `src/street/car.js`), each car by its own distance, made from the full body on the same points. The full body is for a car with a skin of its own: driven, dented, or with an open door. `node scripts/checks/vehicle_levels_check.mjs` keeps them within `scripts/checks/budgets.json`. After a change of the shapes look at both distances: panes and lamps are the first to go wrong.
 
-**A modelled car:** `"modelled": true` in the catalogue; only the León of 2012 has it so far (issue 227). How one is made from photographs, step by step: [modelled_cars.md](modelled_cars.md), skill `model-car`. The budget is 30,000 triangles with wheels (`modelled` in `budgets.json`);
+**A modelled car:** `"modelled": true` in the catalogue; the León of 2012 and the Ibiza of 2008 have it so far (issue 227). How one is made from photographs, step by step: [modelled_cars.md](modelled_cars.md), skill `model-car`. The budget is 30,000 triangles with wheels (`modelled` in `budgets.json`);
 parked ones and those of the traffic wear three lighter levels within the budgets of all cars, the near one with a plain cabin. It all comes after the town has loaded; until then, or if it fails, the car goes by the rule.
 `node scripts/checks/modelled_car_check.mjs OUTDIR <name>` tries one in the game.
 

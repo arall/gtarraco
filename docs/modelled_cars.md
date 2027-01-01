@@ -24,6 +24,8 @@ The order of the work is in the skill `model-car`; here is how each step is done
 
 The León does not pass all of it: its skin is 57 mm too long, 28 mm too narrow and 25 mm too high, and its doors crease a little in `near`. Do not copy its numbers, and do not take its faults for the standard.
 
+The SEAT Ibiza 6J (`seat_ibiza_4`) is the second car and nearer to it: size within 4 mm. Left open after its review: folds of bonnet and front bumper too soft, straight ribs on the wheel covers, arches without a lip, milky headlamps, thick plates, cabin darker than in the photograph, a hair line under the corner of the hatch.
+
 ## The files of a car
 `scripts/street/car_models/`, with CAR the short name of its module:
 

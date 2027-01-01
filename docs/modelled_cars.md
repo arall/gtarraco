@@ -35,7 +35,7 @@ The León does not pass all of it: its skin is 57 mm too long, 28 mm too narrow 
 | `CAR.py` | the solid and its panels, and all that the shared scripts ask for: the list is the head of `which.py` |
 | `CAR_front.py`, `CAR_car.py`, `CAR_cabin.py` | lamps and grille; the whole car; the cabin |
 
-Shared, and for every car: `cameras.py`, `inside.py`, `side.py`, `joints.py`, `fit.py`, `over.py`, `shell.py`, `parts.py`, `trace.py`, `cabin_kit.py`, `looks.py`, `drawn.py`, `lighten.py`, `simplify.mjs`, `bake.py`, `through.py`, `commons.py`, `make.py`.
+Shared, and for every car: `cameras.py`, `inside.py`, `side.py`, `joints.py`, `fit.py`, `over.py`, `body.py`, `shell.py`, `parts.py`, `trace.py`, `cabin_kit.py`, `looks.py`, `drawn.py`, `lighten.py`, `simplify.mjs`, `bake.py`, `through.py`, `commons.py`, `make.py`.
 After a change to one of them make the León again, `make.py leon`, and compare `local/cars/leon/out/fine/` with `public/cars/fine/`: they must be equal byte for byte, unless the change was meant for it too.
 Photographs, readings and all pictures live in `local/cars/CAR/`, outside git.
 
@@ -46,7 +46,7 @@ Parts carry a name and a tone. The names decide what each level keeps (`lighten.
 `commons.py find CAR "Dacia Sandero II" "Dacia Sandero II interior"`, `commons.py sheet CAR "word"` to see them small, then `commons.py get CAR front="..." rear="..."`. Only free licences; the categories hold more than the search. **Titles mislead**: cabins called after the second Sandero were of the first. Look for, in this order, for the rarest decides:
 - **The cabin**, from between the seats. It must be of the same generation, on the same side of the facelift, with the wheel on the left, and its model told or certain. Of the same trim as the pair if there is one; else another trim of that same car will do: write it in `CAR_sources.json` and among the guessed. An estate's will do as far as the front seats. A sister model (a Logan for a Sandero) will not.
 - **The same single car** from the front quarter and from the rear quarter, **both from the same side**, or the doors cannot be measured. Same plate, or same author within a minute, same colour, wheels and place.
-- One straight from the side, from far away; either way round.
+- One straight from the side, from 10 m or more; either way round. From near (a phone, a fair) it leads astray: one from 3.8 m put the edge of a wing 17 to 44 mm wrong. It shows another car than the pair: where the two differ the pair is right.
 - Close ones of lamp, wheel, badge, if the pair is not sharp enough.
 
 Look at every photograph in full size and write down trim, year, lamps, bumpers and wheels. A facelift, a sports trim or another body counts as another car. Note it in `CAR_sources.json` with what each may be used for.
@@ -54,19 +54,22 @@ Where the search ended without a set, leave `CAR_sources.json` with what was fou
 
 ## 2. Cameras
 - `side.py` turns lines of the side photograph into metres: first shape of the outline, doors, glass.
-- `cameras.py` solves where the photographs were taken from and where the landmarks lie, both at once; its head says what goes into POINTS. Read 20 to 30 landmarks in each photograph, in pieces enlarged 4 to 9 times: hubs, corners of lamps and glass, feet of the door joints, handles, plates, badge.
-- **Hold what is published.** Photographs leave width and length open: the León came out 9 cm too narrow and was solved again. Give as `known`: both hubs (y the radius, s 0 and the wheelbase), the middle of the car for badges, half the plate (.26 m), and half the width at the handles, less what they stand in from the widest place.
+- `cameras.py` solves where the photographs were taken from and where the landmarks lie, both at once; its head says what goes into POINTS. Read 20 to 30 landmarks in each photograph, in pieces enlarged 4 to 9 times: hubs, corners of lamps and glass, feet of the door joints, plates, badge. Only what is one and the same place from everywhere: not a round corner, nor the end of a handle.
+- **Hold what is published.** Photographs leave width and length open: the León came out 9 cm too narrow and was solved again. Give as `known`: both hubs (s 0 and the wheelbase; y the radius of the loaded tyre, some 3 % less than the free one, so that the feet of the tyres stand on the road in the photographs), the middle of the car for badges, half the plate (.26 m), and half the width at the handles, less what they stand in from the widest place.
   If the picture's data tell the lens, give `f`, in pixels of the picture as you read it: lens in 35 mm terms / 36 x width of the uncropped picture in pixels for a 3:2 sensor; for 4:3, where makers mean the diagonal, lens / (43.27 x .8) x width. Then x 1920 / width of the cropped picture in full size.
 - `swing` is needed for every photograph: about 40 from the front quarter, 90 from the side, 140 from the rear quarter. A wrong one gave a car 600 mm off with a miss of 0.8 pixels.
 - Gate, printed by `cameras.py`: a middle miss below 2 pixels at 1920 wide, and ten landmarks a photograph that another one shows too. What only one photograph shows always fits and proves nothing. A landmark far off was read wrongly or is not the same thing in both: look again, do not loosen it.
-- Then `inside.py` for the cabin, from six or more places that the outside gives: corners of windscreen and side windows, top of the dashboard. Run it after every new `cameras.py`, which writes the file afresh.
+- After the body, `inside.py` for the cabin, from six or more places that the outside gives: corners of windscreen and side windows, top of the dashboard. Run it after every new `cameras.py`, which writes the file afresh.
 
 ## 3. Body
 - `joints.py`: the joints of the doors, seen by both cameras of the pair, give the true section of the flank. Do this before the flank is shaped; guessed sections gave the León wavy doors.
 - `CAR.py` describes the body as one smooth solid, less than 0 within, out of a few curves (roof line, nose, tail, plan, belt, widths). Folds are pressed into it. Use `fair` for what light glides along and `curve` for what must not overshoot.
 - `fit.py CAR ...` bends the curves until they meet landmarks, outlines, joints and the published length. Few points a curve: many give lumps.
+- The joints tell nothing of wings, nose and tail. There other lines that two photographs show can go through `joints.py` too (foot of the bonnet, edge of the glass). Where one photograph shows both halves, a line and its twin on the other side, mirrored, cross in space: that gave the true nose of the Ibiza, which was up to 30 mm off. Not for a line that runs across the car: both lines of sight slide along it, and the answer is wrong by centimetres.
+- Folds are what makes a car recognisable: press every one in, with edges of triangles along it (`Skin.score`), or it comes out blunt.
+- What only one side has (the fuel flap) is a part laid on the metal with `both=False`, not a joint cut into the skin: the skin has to stay the same on both sides, for `lighten.py` makes one half and mirrors it.
 - Panels, glass, lamps are cut out of the skin with outlines seen through the cameras (`seen`, `Skin.region`), joints with `Skin.groove`. What is cut away comes last.
-- Gate: `over.py CAR ...` tells what is off the published size and lays edges and outline over every photograph. Look at each picture enlarged, not only at the numbers. **Put this right before any part is added:** every part hangs on the skin.
+- Gate: `over.py CAR ...` tells what is off the published size and lays edges and outline over every photograph. `body.py CAR` draws it beside the photographs, in black too, and its stripes: white paint hides waves. Look at each picture enlarged, not only at the numbers. **Put this right before any part is added:** every part hangs on the skin.
 
 ## 4. Parts
 - Read lines in enlarged pieces and lay them on the body with `Photo.onto`; shapes come from `parts.py`. Glass and lamps are sunk a few millimetres with `sunk`: what lies on the metal flickers.

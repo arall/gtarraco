@@ -14,6 +14,7 @@ from scipy.ndimage import gaussian_filter
 from scipy.optimize import least_squares
 
 from cameras import ray
+from trace import Solid
 from which import car
 
 np.seterr(all='ignore')
@@ -45,7 +46,7 @@ if __name__ == '__main__':
     M = np.array(list(marks.values()))
     E, D, of = [], [], []
     for n, o in O.items():
-        im = Image.open(f'{photos}/{n}.jpg')
+        im = Image.open(f'{photos}/{n}.jpg').resize(C['cameras'][n]['size'])      # the pixels in which it was read
         for line in o['lines']:
             e, d = ray(C['cameras'][n], drawn(im, line))
             E.append(np.repeat(e[None], len(d), 0)); D.append(d); of += [n] * len(d)
@@ -72,9 +73,10 @@ if __name__ == '__main__':
         return c.plain(*M.T), touch
 
     def ends():
-        """The published length, which the photographs, both taken from the side, hardly tell: where nose and tail stand out most."""
-        y = np.linspace(.30, .75, 24)
-        return np.array([c.nose(y).min() - c.FRONT_END, c.tail(y).max() - c.FRONT_END - c.L])
+        """The published length, which the photographs, both taken from the side, hardly tell: where nose and tail of the solid itself stand out most."""
+        x, y = np.meshgrid(np.linspace(0, .75, 16), np.linspace(.30, .75, 24))
+        back = c.FRONT_END + c.L
+        return np.array([Solid(c.plain, c.FRONT_END - .15, c.FRONT_END + .5)(x, y).min() - c.FRONT_END, Solid(c.plain, back + .15, back - .5)(x, y).max() - back])
 
     def miss(x):
         a, b = off(x)
@@ -88,8 +90,15 @@ if __name__ == '__main__':
     tell = lambda v: f'{np.median(np.abs(v)) * 1000:.0f} mm in the middle, {np.percentile(np.abs(v), 90) * 1000:.0f} for nine in ten, {np.abs(v).max() * 1000:.0f} at most'
     a, b = off(x0)
     print('before: landmarks', tell(a), '| outline', tell(b))
-    s = least_squares(miss, x0, loss='soft_l1', f_scale=2.5, max_nfev=40)
-    a, b = off(s.x)
+    was, x = np.inf, x0
+    for turn in range(6):                                  # one search stops early: begun again where it ended it goes on
+        s = least_squares(miss, x, loss='soft_l1', f_scale=2.5, max_nfev=40)
+        x = s.x
+        print(f'search {turn + 1}: {s.cost:.1f}', flush=True)
+        if s.cost > was * .99:
+            break
+        was = s.cost
+    a, b = off(x)
     print('after:  landmarks', tell(a), '| outline', tell(b))
     print('nose and tail off the published length:', np.round(ends() * 1000), 'mm')
     print('joints of the doors:', tell(c.half(joint[:, 0], joint[:, 1]) - joint[:, 2]))

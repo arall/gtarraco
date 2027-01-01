@@ -11,15 +11,15 @@ Read [docs/modelled_cars.md](../../../docs/modelled_cars.md) completely first: i
 
 ## Before you start
 - Only cars of the catalogue. For a bus, police car, taxi or motorcycle stop and say that the game cannot wear such a model yet.
-- Somebody may be at it: `python3 scripts/agents.py status`, open pull requests, issue 227. Claim `car:<name>` and your files one by one, `scripts/street/car_models/<CAR>.py` and so on, never the folder; `local/cars/` need not be claimed. The shared scripts only when you change them.
+- Somebody may be at it: `python3 scripts/agents.py status`, open pull requests, issue 227. Claim `car:<name>` and your files one by one, `scripts/street/car_models/<CAR>.py` and so on, never the folder; `local/cars/` need not be claimed. The shared scripts only when you change them. Run `status` after every round, or the claims lapse.
 - Needed: `python3` with numpy, scipy, shapely and Pillow; Blender (`BLENDER` is its path when not on a Mac); `npm install` done.
 - No car was named: propose the most frequent in `public/cars/fleet.json` that has the photographs of step 1. A `*_sources.json` that says NOT BEGUN was looked for in vain: read it before you search again.
 
 ## A new car
 Do not pass a gate that does not hold: what is wrong in the body comes back in every part, and mending it later means doing the parts again.
 1. **Photographs.** `commons.py`, the cabin first. Gate: a cabin of the same car, best of the same trim; the same single car from front and rear quarter, both from the same side; one from the side; `CAR_sources.json` written. If one is missing, say which and propose another car. A cabin of another trim is noted as such.
-2. **Cameras.** `side.py`, `cameras.py` with the published measures held, `inside.py`. Gate: `cameras.py` prints `GATE holds`; open what it lists as unchecked again and read it twice.
-3. **Body.** `joints.py`, `CAR.py`, `fit.py`, `over.py`. Gate: size within 15 mm, edges on the edges of each photograph, no waves along the flank. **Show the person the body beside the photographs before going on.**
+2. **Cameras.** `side.py`, `cameras.py` with the published measures held. Gate: `cameras.py` prints `GATE holds`; open what it lists as unchecked again and read it twice.
+3. **Body.** `joints.py`, `CAR.py`, `fit.py`, `over.py`, `body.py`; then `inside.py`. Gate: size within 15 mm, edges on the edges of each photograph, every fold there, calm stripes along the flank. Keep the numbers and pictures of each round: a mended place often spoils another. **Show the person the body beside the photographs before going on.**
 4. **Outside parts.** Lamps, grille, badge, plates, mirrors, handles, wheels. `make.py CAR fast` after each; open `pair_*.png` every time and compare part by part, enlarged.
 5. **Cabin.** Gate: nothing is `OUT OF THE CAR`, and it is right from the driver's eyes.
 6. **Levels.** `make.py CAR`. Gate: it ends with `no faults that numbers can tell`, and `round.png` shows no cracks, creases or missing parts.

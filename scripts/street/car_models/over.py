@@ -33,7 +33,7 @@ border = np.concatenate([line[k.of[a] != k.of[b]], e[once]])
 for n, cam in C['cameras'].items():
     if not Path(f'{photos}/{n}.jpg').exists():             # that of the cabin, or one not fetched
         continue
-    im = Image.open(f'{photos}/{n}.jpg').convert('RGB')
+    im = Image.open(f'{photos}/{n}.jpg').convert('RGB').resize(cam['size'])      # the pixels in which it was read
     g = ImageDraw.Draw(im)
     for q, tone in ((1, '#ff8800'), (-1, '#00e5ff')):          # -1: the side the photographs show
         p, nn = k.p * [q, 1, 1], N * [q, 1, 1]

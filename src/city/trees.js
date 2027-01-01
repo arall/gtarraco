@@ -1,4 +1,6 @@
 import * as THREE from 'three';
+import sycamore from './sycamore.json';
+import { fetchModel } from '../engine/packed_model.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { random } from './buildings.js';
 import { steps } from '../engine/steps.js';
@@ -145,7 +147,7 @@ function leafMaterial(map, time, own, fill = 0.28) {
  */
 const SPECIES = {
   orange: { leaf: 'orange', card: 0.6, cover: 12, fork: 0.93, limbs: 4, bend: 0.1, girth: 0.0125, hang: 0, top: 0, clumps: 0.95, closed: true, shade: 0.72, bark: [0.13, 0.108, 0.087], tone: [1.12, 1, 1] },
-  tipuana: { leaf: 'tipuana', card: 1.5, cover: 2.1, fork: 0.72, limbs: 3, bend: 0.95, girth: 0.0132, hang: 0.88, top: 0.3, clumps: 0.3, bark: [0.26, 0.2, 0.155], tone: [1.1, 0.95, 0.95] },
+  tipuana: { crown: sycamore, leaf: 'tipuana', card: 1.85, cover: 2.1, fork: 0.72, limbs: 3, bend: 0.95, girth: 0.0132, hang: 0.76, top: 0.3, clumps: 0.3, shade: 0.68, bark: [0.68, 0.51, 0.31], tone: [1.75, 2.15, 2.8] },
   elm: { leaf: 'elm', card: 1.35, cover: 1.75, fork: 0.85, limbs: 5, bend: 0.22, girth: 0.02, hang: 0.25, top: 0.1, clumps: 0.26, bark: [0.22, 0.18, 0.14], tone: [1.1, 0.92, 0.9] },
   kurrajong: { leaf: 'broad', card: 1.05, cover: 1.6, fork: 0.95, limbs: 4, bend: 0.3, girth: 0.02, hang: 0.4, top: 0, clumps: 0.42, bark: [0.25, 0.2, 0.15], tone: [1.12, 0.95, 0.85] },
   orchid: { leaf: 'broad', card: 1.05, cover: 2.1, fork: 0.7, limbs: 4, bend: 0.3, girth: 0.017, hang: 0.5, top: 0, clumps: 0.42, bark: [0.2, 0.155, 0.125], tone: [1.2, 0.92, 0.85] },
@@ -357,7 +359,14 @@ function grow(tree, y0, seed, heaps) {
   // Where the leaves gather
   const area = 4 * Math.PI * ((r * r) ** 1.6 / 3 + 2 * (r * half) ** 1.6 / 3) ** (1 / 1.6), count = Math.max(7, Math.round(area * s.clumps * (0.4 + 0.6 * full))), clumps = [];
   const spin = rnd() * 6.283;
-  for (let i = 0; i < count; i++) {
+  if (s.crown) {
+    // Rotate the Free Tree sprays into the measured crown. Both levels share the same centres.
+    const cos = Math.cos(spin), sin = Math.sin(spin);
+    for (const [x, y, z] of s.crown) {
+      const scale = 0.98 + rnd() * 0.12;
+      clumps.push({ at: [x0 + lean[0] + (x * cos - z * sin) * r * scale, y0 + mid + y * half * scale, z0 + lean[1] + (x * sin + z * cos) * r * scale] });
+    }
+  } else for (let i = 0; i < count; i++) {
     const dy = 1 - 2 * (i + 0.5) / count + (rnd() - 0.5) * 0.12, c = Math.min(0.97, Math.max(-0.9, dy)), f = spin + i * 2.39996 + (rnd() - 0.5) * 0.5, o = Math.sqrt(1 - c * c);
     clumps.push({ d: [Math.cos(f) * o, c, Math.sin(f) * o], at: inCrown(Math.cos(f) * o, c, Math.sin(f) * o, 0.76 + rnd() * 0.24), swell: rnd() });
   }
@@ -370,19 +379,19 @@ function grow(tree, y0, seed, heaps) {
     return path;
   });
   for (const [i, c] of clumps.entries()) {
-    if (i % 3 === 1) { crook(); crook(); crook(); continue; }   // nobody counts them behind the leaves; the dice go on as if it were there, so the leaves stay where they are
+    if (s.crown ? i >= 16 : i % 3 === 1) { crook(); crook(); crook(); continue; }   // nobody counts them behind the leaves; the dice go on as if it were there, so the leaves stay where they are
     let best = null, d = 1e9;
     for (const l of limbs) for (const p of l.slice(1)) { const e = Math.hypot(p[0] - c.at[0], (p[1] - c.at[1]) * 1.2 + (p[1] > c.at[1] ? 0.6 : 0), p[2] - c.at[2]); if (e < d) { d = e; best = p; } }
     const t = best[3] * 0.55, m = [0, 1, 2].map((i) => (best[i] + c.at[i]) / 2 + crook() * 0.6);
     const end = [...[0, 1, 2].map((i) => m[i] + (c.at[i] - m[i]) * 0.7), t * 0.15], from = [best[0], best[1], best[2], t * 1.08];
     // Three sides, and only long ones bent: these run among the leaves
-    bough(near.wood, s.closed || d < 2.2 ? [from, end] : [from, [m[0], m[1] + d * 0.06, m[2], t * 0.66], end], 3, s.bark);
+    bough(near.wood, s.crown || s.closed || d < 2.2 ? [from, end] : [from, [m[0], m[1] + d * 0.06, m[2], t * 0.66], end], 3, s.bark);
   }
 
-  const cards = Math.max(12, Math.round(area * s.cover * full * (small < 1 ? 1.5 : 1))), spread = Math.sqrt(area / count) * 0.62, m = new THREE.Matrix4(), e = new THREE.Euler(), p = new THREE.Vector3(), n = new THREE.Vector3();
+  const cards = Math.min(s.crown ? 230 : Infinity, Math.max(12, Math.round(area * s.cover * full * (small < 1 ? 1.5 : 1)))), spread = Math.sqrt(area / clumps.length) * 0.62, m = new THREE.Matrix4(), e = new THREE.Euler(), p = new THREE.Vector3(), n = new THREE.Vector3();
   const middle = new THREE.Vector3(x0 + lean[0], y0 + mid - half * 0.25, z0 + lean[1]);
   for (let i = 0; i < cards; i++) {
-    let c = clumps[i % count], q;
+    let c = clumps[i % clumps.length], q;
     if (s.closed) {
       // Evenly over the whole crown, with boughs that stand out, hollows between them and a few loose shoots; every fifth fills the inside
       const y = 1 - 2 * (i + rnd()) / cards, f = spin + i * 2.39996, o = Math.sqrt(1 - y * y), d = [Math.cos(f) * o, y, Math.sin(f) * o];
@@ -431,21 +440,62 @@ const growBeside = (tiles) => new Promise((done) => {
   } catch { done(growAll(tiles)); }
 });
 
+async function closeTrees() {
+  const { GLTFLoader } = await import('three/addons/loaders/GLTFLoader.js');
+  const bytes = await fetchModel(`${import.meta.env.BASE_URL}city/sycamore.glb`);
+  const { scene } = await new GLTFLoader().parseAsync(bytes, '');
+  const size = new THREE.Box3().setFromObject(scene).getSize(new THREE.Vector3()), parts = [];
+  scene.traverse((m) => {
+    if (!m.isMesh) return;
+    parts.push(m);
+    const leaves = !m.material.name.endsWith('_static');
+    m.material.customProgramCacheKey = () => `sycamore-${leaves}`;
+    m.material.onBeforeCompile = (shader) => {
+      // Keep the export's colours up close, then match the shaded sprays and bark at the handover.
+      shader.fragmentShader = shader.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
+        diffuseColor.rgb *= mix(vec3(1.), ${leaves ? 'vec3(.74, .75, .68)' : 'vec3(.66, .64, .62)'}, smoothstep(9., 21., length(vViewPosition)));`);
+      if (!leaves) return;
+      shader.uniforms.time = wind.time;
+      shader.vertexShader = WIND + shader.vertexShader.replace('#include <project_vertex>', `
+        vec3 worldLeaf = (instanceMatrix * vec4(transformed, 1.)).xyz;
+        transformed.xz += BLOWS * (.22 * gust(worldLeaf.xz) + .09 * flap(worldLeaf.xz, position.x)) * smoothstep(7., 20., position.y);
+        #include <project_vertex>`);
+    };
+  });
+  return (trees) => {
+    const matrices = trees.map(([t, y, seed]) => {
+      const m = new THREE.Matrix4().makeRotationY(seed * 2.4);
+      m.scale(new THREE.Vector3(t.w / size.x, t.h / 22.915, t.w / size.z));
+      m.elements[4] = t.lean[0] / 22.915; m.elements[6] = t.lean[1] / 22.915;
+      return m.setPosition(t.at[0], y - 0.08, t.at[1]);
+    });
+    return parts.map(({ geometry, material }) => {
+      const mesh = new THREE.InstancedMesh(geometry, material, trees.length);
+      matrices.forEach((m, i) => mesh.setMatrixAt(i, m));
+      mesh.name = 'Free Tree'; mesh.visible = false; mesh.receiveShadow = true; mesh.computeBoundingSphere();
+      return mesh;
+    });
+  };
+}
+
 /** The surveyed trees, every one with a shape of its own, in pieces of the street. They grow in a worker while the rest is built. */
 async function ownTrees(list, ground, time) {
   if (!list.length) return { pieces: [], blocks: [] };
   const leaves = Object.fromEntries(Object.entries(SPRAYS).map(([k, draw], i) => [k, leafMaterial(picture(draw, 7 + i, false, k === 'tipuana' ? 1024 : 512), time, true, k === 'tipuana' ? 0.1 : 0.28)]));
   const wood = new THREE.MeshLambertMaterial({ map: picture(furrows, 3, true), vertexColors: true }), tiles = new Map();
   list.forEach((t, i) => {
-    const key = `${Math.floor(t[0] / PIECE)},${Math.floor(t[1] / PIECE)}`;
+    const detailed = t[4].k === 'tipuana', span = detailed ? 10 : PIECE;
+    const key = `${span}:${Math.floor(t[0] / span)},${Math.floor(t[1] / span)}`;
     if (!tiles.has(key)) tiles.set(key, []);
     tiles.get(key).push([t[4], ground.top(t[0], t[1]), 100 + i * 7]);
   });
-  const all = [...tiles.values()], grown = await growBeside(all), blocks = new Map(), cloth = (k) => (k === 'wood' ? wood : leaves[k]);
+  const all = [...tiles.values()], blocks = new Map(), cloth = (k) => (k === 'wood' ? wood : leaves[k]);
+  const [grown, detail] = await Promise.all([growBeside(all), list.some(t => t[4].k === 'tipuana') && closeTrees().catch(console.warn)]);
   const pieces = grown.map((level, i) => {
     const spots = all[i].map(([t, y]) => [t.at[0], y + 3, t.at[1]]), [x, , z] = spots[0];
     const piece = { centre: new THREE.Vector3(...[0, 1, 2].map((j) => spots.reduce((n, t) => n + t[j], 0) / spots.length)), fine: false, near: level.near.map(([k, p]) => stand(p, cloth(k))), blocks: [] };
     for (const m of piece.near) { m.visible = m.castShadow = false; m.name = 'surveyed trees'; }
+    if (detail && all[i][0][0].k === 'tipuana') piece.close = detail(all[i]);
     for (const [k, p] of level.far) { const key = `${Math.floor(x / BLOCK)},${Math.floor(z / BLOCK)},${k}`; if (!blocks.has(key)) blocks.set(key, []); blocks.get(key).push({ ...p, piece }); }
     return piece;
   });
@@ -528,7 +578,7 @@ export function makeTrees(city, ground, mask) {
   let pieces = []; const growing = ownTrees(own, ground, time);
   for (const [x, z] of own) if (paved[(Math.floor(z - ground.z0) * 2500 + Math.floor(x - ground.x0)) * 4 + 1] > 127) pits.push([x, ground.top(x, z), z]);
   /** Wait for it before the trees are looked after by others. */
-  group.userData.grown = growing.then((made) => { pieces = made.pieces; group.add(...pieces.flatMap((p) => p.near), ...made.blocks.flatMap((b) => [b.mesh, b.cast])); });
+  group.userData.grown = growing.then((made) => { pieces = made.pieces; group.add(...pieces.flatMap((p) => p.near.concat(p.close || [])), ...made.blocks.flatMap((b) => [b.mesh, b.cast])); });
 
   // Trees in the pavement stand in a square of earth with a stone rim.
   const paint = (g, tone) => { const c = color.set(tone).toArray(); g.setAttribute('color', new THREE.Float32BufferAttribute(Array.from({ length: g.attributes.position.count }, () => c).flat(), 3)); return g; };
@@ -555,10 +605,18 @@ export function makeTrees(city, ground, mask) {
     if (look) for (const r of rims) r.visible = r.boundingSphere.center.distanceTo(camera.position) - r.boundingSphere.radius < PIT;
     if (look) for (const l of levels) l.mesh.geometry = Math.hypot(l.centre.x - camera.position.x, l.centre.z - camera.position.z) < NEAR + 50 && camera.position.y - l.centre.y < 60 ? l.near : l.far;
     for (const p of pieces) {
-      const fine = p.centre.distanceToSquared(camera.position) < (p.fine ? 52 : 48) ** 2;
+      const distance = p.centre.distanceToSquared(camera.position), fine = distance < (p.fine ? 52 : 48) ** 2;
+      if (p.close) {
+        const close = distance < (p.detailed ? 23 : 20) ** 2;
+        if (close !== p.detailed) {
+          p.detailed = close;
+          for (const m of p.close) m.visible = close;
+          for (const m of p.near) m.visible = fine && !close;
+        }
+      }
       if (fine === p.fine) continue;
       p.fine = fine;
-      for (const m of p.near) m.visible = fine;
+      for (const m of p.near) m.visible = fine && !p.detailed;
       for (const b of p.blocks) turned.add(b);
     }
     for (const b of turned) b.fill();

@@ -1,4 +1,4 @@
-// A modelled car in the game itself: node scripts/checks/modelled_car_check.mjs OUTDIR NAME [times|before]      NAME as in the catalogue, `seat_leon_3`
+// A modelled car in the game itself: node scripts/checks/modelled_car_check.mjs OUTDIR NAME [times|before] [lights]      NAME as in the catalogue, `seat_leon_3`
 // Parked at the three distances, driven, its cabin, its door, dented, mended and dyed: a picture each. `times`: also frame times beside the same car by rule, in turns; only on a quiet machine.
 // Needs a server; PORT (5199) picks it. Ends with an error if the model did not come, a level is not worn, or the page complains.
 import { mkdirSync } from 'node:fs';
@@ -35,6 +35,21 @@ try {
   const look = (yaw, pitch, third = true) => page.evaluate((y, p, t) => { game.third(t); game.look.held = true; game.look.yaw = y; game.look.pitch = p; }, yaw, pitch, third);
   for (const [n, yaw] of [['back', 0.5], ['side', 1.5], ['front', 2.6], ['right', -2.3]]) { await look(yaw, -0.02); await shot(`driven_${n}`); }
   for (const [n, yaw, pitch] of [['ahead', 0, -0.12], ['right', -0.7, -0.35], ['left', 1.1, -0.1], ['behind', 2.6, -0.1]]) { await look(yaw, pitch, false); await shot(`cabin_${n}`); }
+  if (!before && process.argv.includes('lights')) {
+    // Hold each signal for the screenshot while the player continues to drive.
+    for (const [label, yaw, tells, flags] of [['brake', .5, -1, { brakes: true }], ['reverse', -.5, 1, { back: true }], ['beam', 2.6, 2, { beam: true }]]) {
+      await look(yaw, -.02);
+      await page.evaluate(async (tells, flags) => {
+        const { signs } = await import('/src/street/indicators.js');
+        const car = game.car;
+        window.restoreLights ??= car.lamps;
+        car.lamps = { x: 0, y: 0 };
+        signs({ tells, told: 0 }, .2, flags, window.restoreLights);
+      }, tells, flags);
+      await shot(`lights_${label}`);
+    }
+    await page.evaluate(() => { game.car.lamps = window.restoreLights; delete window.restoreLights; });
+  }
   if (!before) {
   await look(-2.2, 0); await page.evaluate(() => { game.car.leaf.matrixAutoUpdate = true; game.car.leaf.rotation.y = -1.1; }); await shot('door');
   await page.evaluate(() => {   // one blow on the nose, one on the driver's door

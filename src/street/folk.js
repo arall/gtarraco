@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { fetchModel } from '../engine/packed_model.js';
 import { SHADOW } from '../engine/sight.js';
-import { Human } from './human.js';
+import { Human, loadGait } from './human.js';
 
 /**
  * The crowd, all of it in one draw. A person is a head, hair, top, low, shoes and so on out of public/people/folk/ (scripts/street/folk.py); all pieces lie in one buffer, all
@@ -15,7 +15,7 @@ const NEAR = [4.5, 13, 32];
 let stock = null;
 
 export async function loadFolk(renderer, { cloth = 512, skin = 1, copies = 1 } = {}) {
-  const bin = await fetchModel(`${base}pieces.bin`), [n, start] = new Uint32Array(bin, 0, 2), doc = JSON.parse(new TextDecoder().decode(new Uint8Array(bin, 8, n))); doc.pieces = Array.from({ length: copies }, (_, c) => structuredClone(doc.pieces).map((p) => ({ ...p, copy: c }))).flat();
+  const [bin] = await Promise.all([fetchModel(`${base}pieces.bin`), loadGait()]), [n, start] = new Uint32Array(bin, 0, 2), doc = JSON.parse(new TextDecoder().decode(new Uint8Array(bin, 8, n))); doc.pieces = Array.from({ length: copies }, (_, c) => structuredClone(doc.pieces).map((p) => ({ ...p, copy: c }))).flat();
   let points = 0, corners = 0; for (const p of doc.pieces) for (const l of p.levels) if (l) { l.v = points; l.i = corners; points += l.points; corners += l.count; }
   const make = (T, k) => new T(points * k), all = [make(Int16Array, 4), make(Int8Array, 4), make(Int16Array, 4), make(Uint16Array, 2), make(Uint8Array, 4), make(Uint8Array, 4), make(Uint8Array, 4)], index = new Uint32Array(corners);
   for (const p of doc.pieces) for (const l of p.levels) if (l) { all.forEach((a, k) => { const w = a.length / points; a.set(new a.constructor(bin, start + l.at[k], l.points * w), l.v * w); }); const own = new Uint16Array(bin, start + l.at[7], l.count); for (let i = 0; i < l.count; i++) index[l.i + i] = own[i] + l.v; if (p.copy) for (let i = 0; i < l.points; i++) all[6][4 * (l.v + i)] += p.copy * doc.cloths; }

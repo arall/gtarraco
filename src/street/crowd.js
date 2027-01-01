@@ -1,3 +1,4 @@
+import { reels } from './tumble.js';
 import * as THREE from 'three';
 import { chance } from './cars.js';
 import { card, neighbour } from './card.js';
@@ -153,7 +154,7 @@ export class Crowd {
     const time = 8 + this.dice() * 22; Object.assign(o, { mate: p, chat: time, says: true }); Object.assign(p, { mate: o, chat: time, says: false });
   }
   /** Out of the street: nothing holds him any more. */
-  leave(o) { this.routines?.release(o); this.part(o); this.falls?.free(o); o.fallen = 0; o.lies = false; o.up = null; }
+  leave(o) { this.routines?.release(o); this.part(o); this.falls?.free(o); o.fallen = 0; o.lies = false; o.up = o.reel = null; }
   part(o) { if (o.mate) { o.mate.mate = null; o.mate = null; } }
 
   /** Is this one struck by what the player drives? Then he falls; `hit` is told. */
@@ -255,7 +256,7 @@ export class Crowd {
       }
       hurry ||= 1;
       const turn = Math.atan2(-gx, -gz) - o.yaw; o.yaw += Math.atan2(Math.sin(turn), Math.cos(turn)) * Math.min(1, dt * (hurry > 2 ? 14 : runs ? 9 : 5));
-      o.v += ((runs ? Math.max(pace(o) * (slow < 1 ? 0.7 : 1), o.pace * hurry) : o.pace * slow * hurry) - o.v) * Math.min(1, dt * 6);
+      if (o.reel) slow *= 0.3; o.v += ((runs ? Math.max(pace(o) * (slow < 1 ? 0.7 : 1), o.pace * hurry) : o.pace * slow * hurry) - o.v) * Math.min(1, dt * 6);
       const p = { x: o.x - Math.sin(o.yaw) * o.v * dt, z: o.z - Math.cos(o.yaw) * o.v * dt };
       p.x += pushed[0]; p.z += pushed[1];
       if (!o.e.high) {
@@ -279,7 +280,7 @@ export class Crowd {
       }
       const [ya, yb] = [this.nodes[o.from][2], this.nodes[o.to][2]], t = Math.min(1, Math.max(0, along / l)); o.y += ((o.e.high ? ya + (yb - ya) * t : this.ground.top(o.x, o.z)) - o.y) * Math.min(1, dt * 14);
       const far = Math.hypot(o.x - camera.position.x, o.z - camera.position.z), w = o.walker;
-      w.group.position.set(o.x, o.y, o.z); w.group.rotation.y = o.yaw; w.detail(far > NEAR, far < SHADOWS, far); w.move(step > 1e-5 ? o.v : 0, dt); if (o.phones) { const { rArm, rFore } = w.bones; rArm.rotation.set(-0.75, 0, -0.35); rFore.rotation.set(-2.25, 0, 0); } else if (o.mate && o.v < 0.3) w.talk(o.says);
+      w.group.position.set(o.x, o.y, o.z); w.group.rotation.y = o.yaw; w.detail(far > NEAR, far < SHADOWS, far); w.move(step > 1e-5 ? o.v : 0, dt); if (o.reel) { reels(w, o.reel.t += dt, o.reel); if (o.reel.t > 1) o.reel = null; } if (o.phones) { const { rArm, rFore } = w.bones; rArm.rotation.set(-0.75, 0, -0.35); rFore.rotation.set(-2.25, 0, 0); } else if (o.mate && o.v < 0.3) w.talk(o.says);
     }
     this.group.updateMatrixWorld(true);
     Walker.write();

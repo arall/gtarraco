@@ -23,7 +23,7 @@ export class Blocks {
         for (const s of this.cells.get(i * 4096 + j) || []) if (s.seen !== mark) { s.seen = mark; yield s; }
   }
 
-  /** Moves the point `p` {x, z} out of the walls; returns the push direction, or null. */
+  /** Moves the point `p` {x, z} out of the walls; returns the push direction and the height of that wall, or null. */
   push(p, r, y) {
     let hit = null;
     for (let turn = 0; turn < 3; turn++) {
@@ -35,7 +35,7 @@ export class Blocks {
         const ox = p.x - a[0] - dx * t, oz = p.z - a[1] - dz * t, d = Math.hypot(ox, oz);
         if (d >= r || d < 1e-6) continue;
         p.x += ox / d * (r - d); p.z += oz / d * (r - d);
-        hit = { x: ox / d, z: oz / d }; moved = true;
+        hit = { x: ox / d, z: oz / d, top }; moved = true;
       }
       if (!moved) break;
     }

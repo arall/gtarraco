@@ -85,13 +85,25 @@ export class Ragdoll {
   end() { const { driving } = this; driving.dolls.delete(this); for (const c of this.joints) driving.system.RemoveConstraint(c); this.joints = []; for (const e of Object.values(this.parts)) driving.forget(e); this.parts = {}; }
 }
 
-/** From where he lies back onto his feet, once the ragdoll has ended: call the function it gives every frame, until it says true. */
-export function rise(person, ground, seconds = 1.1) {
-  const { bones, group, root } = person, from = Object.entries(bones).map(([n, b]) => [n, b.quaternion.clone()]), hip = bones.pelvis.getWorldPosition(V()); let t = 0;
-  group.position.set(hip.x, ground.top(hip.x, hip.z), hip.z); group.updateMatrixWorld(true); const low = root.worldToLocal(hip.clone());
+/** Squatting, on the way up: [bone, about x, about z to his side]. */
+const SQUAT = { pelvis: [0.45], waist: [0.35], chest: [0.25], neck: [-0.2], head: [-0.3], Thigh: [-2.0, 0.14], Shin: [2.15], Foot: [-0.55], Toe: [0], Clav: [0], Arm: [-0.55, 0.12], Fore: [-0.35], Hand: [0], Grip: [-0.25] };
+const E = new THREE.Euler(), ease = (t) => { const k = Math.min(1, Math.max(0, t)); return k * k * (3 - 2 * k); };
+/** From where he lies back onto his feet, once the ragdoll has ended: gathers his legs under him, then stands up. Call the function it gives every frame, until it says true. He is turned the way he gets up. */
+export function rise(person, ground, seconds = 1.5) {
+  const { bones, group, root } = person, pelvis = bones.pelvis, hip = pelvis.getWorldPosition(V()), whole = pelvis.getWorldQuaternion(new THREE.Quaternion()), head = V(0, 1, 0).applyQuaternion(whole), up = V(0, 0, 1).applyQuaternion(whole).y > 0; let t = 0;
+  // Face down he gets up towards his head, from his back towards his feet
+  if (Math.hypot(head.x, head.z) > 0.3) group.rotation.set(0, Math.atan2(-head.x, -head.z) + (up ? Math.PI : 0), 0);
+  group.position.set(hip.x, ground.top(hip.x, hip.z), hip.z); group.updateMatrixWorld(true); pelvis.quaternion.copy(root.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(whole));
+  const from = Object.entries(bones).map(([n, b]) => { const s = n[0] === 'l' && /[A-Z]/.test(n[1]) ? 1 : n[0] === 'r' && /[A-Z]/.test(n[1]) ? -1 : 0, [x, z = 0] = SQUAT[s ? n.slice(1) : n] ?? [0]; return [n, b.quaternion.clone(), new THREE.Quaternion().setFromEuler(E.set(x, 0, s * z))]; }), low = root.worldToLocal(hip.clone()), sole = person.leg?.[2] ?? 0.08, P = V(), Q = new THREE.Quaternion();
+  pelvis.position.copy(low); group.updateMatrixWorld(true);
   return (dt) => {
-    t = Math.min(1, t + dt / seconds); const k = t * t * (3 - 2 * t); person.move(0, dt);
-    for (const [n, q] of from) bones[n].quaternion.copy(q.clone().slerp(bones[n].quaternion, k)); bones.pelvis.position.lerpVectors(low, bones.pelvis.position.clone(), k); return t === 1;
+    t = Math.min(1, t + dt / seconds); const a = ease(t / 0.55), b = ease((t - 0.45) / 0.55); person.move(0, dt); const stands = pelvis.position.clone();
+    for (const [n, lies, squats] of from) bones[n].quaternion.copy(Q.copy(lies).slerp(squats, a).slerp(bones[n].quaternion, b));
+    // the lower foot bears him as soon as he has it under him
+    pelvis.position.copy(stands); group.updateMatrixWorld(true); const feet = ['l', 'r'].map((e) => root.worldToLocal(bones[`${e}Foot`].getWorldPosition(P).clone())), bears = V(stands.x, stands.y - Math.min(feet[0].y, feet[1].y) + sole, stands.z - (feet[0].z + feet[1].z) / 2 * (1 - b));
+    pelvis.position.lerpVectors(low, bears, a).lerp(stands, b);
+    // no foot goes into the ground on the way
+    const under = Math.min(feet[0].y, feet[1].y) + pelvis.position.y - stands.y - sole * 0.6; if (under < 0) pelvis.position.y -= under * ease(t / 0.1); return t === 1;
   };
 }
 
@@ -100,9 +112,9 @@ const DOLLS = 6, STILL = 1.5, LONGEST = 12, SINKS = 1.5;   // who fall by the ph
 export class Falls {
   constructor(driving, ground) { Object.assign(this, { driving, ground }); }
 
-  /** Can he fall by the physics? Then he does. */
-  take(o) {
-    const { driving } = this; if (driving.dolls.size >= DOLLS || !driving.body || o.e?.high || !driving.holds(o.x, o.z)) return false;
+  /** Can he fall by the physics? Then he does. `afoot`: nobody need sit in a car for it, whoever asks has seen to the ground. */
+  take(o, afoot = false) {
+    const { driving } = this; if (driving.dolls.size >= DOLLS || !(driving.body || afoot) || o.e?.high || !driving.holds(o.x, o.z)) return false;
     o.doll = new Ragdoll(driving, o.walker, { v: [-Math.sin(o.yaw) * o.v, 0, -Math.cos(o.yaw) * o.v] }); o.lies = true; return true;
   }
   /** `o.fallen` is the time until he gets up. */
@@ -112,7 +124,7 @@ export class Falls {
       o.doll.update(dt); const { x, y, z } = o.doll.parts.pelvis.p; o.x = x; o.z = z; o.y = this.ground.top(x, z);
       if (o.doll.calm > STILL || o.time > LONGEST || !this.driving.holds(x, z) || y < o.y - SINKS) this.free(o); o.fallen = Math.max(o.fallen, 0.5); return;
     }
-    if (!o.up) { if (o.fallen > 0) return; o.up = rise(o.walker, this.ground); }
+    if (!o.up) { if (o.fallen > 0) return; o.up = rise(o.walker, this.ground); o.yaw = o.walker.group.rotation.y; }
     o.fallen = 0.01; if (o.up(dt)) { o.up = null; o.lies = false; o.fallen = o.v = 0; }
   }
   free(o) { o.doll?.end(); o.doll = null; }

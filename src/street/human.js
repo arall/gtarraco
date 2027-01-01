@@ -6,9 +6,19 @@ import { fetchModel } from '../engine/packed_model.js';
  * People with real bodies and faces, baked by scripts/street/humans.py. They move as those of walker.js do: same calls, same bones, so either can stand in for the other.
  * `human(name)` gives one; bodies, pictures and materials are shared by all who look alike.
  */
-const Q = new THREE.Quaternion(), E1 = new THREE.Quaternion(), D = new THREE.Vector3(), loader = new GLTFLoader(), known = new Map(), soft = (a, b, v) => { const t = Math.min(1, Math.max(0, (v - a) / (b - a))); return t * t * (3 - 2 * t); };
+const EULER = new THREE.Euler(), Q = new THREE.Quaternion(), E1 = new THREE.Quaternion(), D = new THREE.Vector3(), loader = new GLTFLoader(), known = new Map(), soft = (a, b, v) => { const t = Math.min(1, Math.max(0, (v - a) / (b - a))); return t * t * (3 - 2 * t); };
 const HUMANS = `${import.meta.env?.BASE_URL ?? '/'}people/humans/`;
 const load = (name) => { if (!known.has(name)) known.set(name, fetchModel(`${HUMANS}${name}.glb`).then((b) => loader.parseAsync(b, HUMANS)).then(prepare)); return known.get(name); };
+
+/** One stride at each of some speeds, baked by scripts/street/gait.mjs. Without it `move` works a plainer walk out. */
+let gait = null;
+export function readGait(bin) {
+  const n = new Uint32Array(bin, 0, 1)[0], head = JSON.parse(new TextDecoder().decode(new Uint8Array(bin, 4, n))), data = new Int16Array(bin, 4 + n); let at = 0;
+  for (const k of Object.values(head.kinds)) { k.wide = k.names.length * 4 + 3; k.at = at; at += head.speeds.length * head.phases * k.wide; }
+  gait = { ...head, data };
+}
+let asked = null;
+export const loadGait = () => (asked ??= fetch(`${import.meta.env?.BASE_URL ?? '/'}people/folk/gait.bin`).then((r) => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).then(readGait).catch((e) => console.error('gait', e.message)));
 
 /** Light goes a little into skin: red comes round the edge of the shade. */
 function flesh(m) {
@@ -56,8 +66,26 @@ export class Human {
     for (const n of Object.keys(this.faces[0].morphTargetDictionary)) { const v = n === 'blink' ? Math.max(shut, want.blink || 0) : want[n] || 0, k = this.now[n] = (this.now[n] || 0) + (v - (this.now[n] || 0)) * Math.min(1, dt * (n === 'blink' ? 40 : 18)); for (const m of this.faces) m.morphTargetInfluences[m.morphTargetDictionary[n]] = k; }
   }
 
+  /** The stride of the table that fits his speed, laid on his bones. */
+  strides(v, dt) {
+    const { speeds, phases, kinds, data } = gait, K = kinds[this.look.sex] ?? kinds.man, { bones: b } = this, { old = 0, rhythm = 0.5 } = this.look; this.time += dt; this.pace += (Math.abs(v) - this.pace) * (1 - Math.exp(-12 * dt));
+    // Longer legs make longer steps; who is old makes shorter ones
+    const size = this.leg[0] + this.leg[1] + this.leg[2], scale = size / 0.948, p = Math.min(speeds.at(-1), this.pace / Math.sqrt(scale * this.root.scale.y)); let i = 0; while (i < speeds.length - 2 && speeds[i + 1] < p) i++;
+    const s = (p - speeds[i]) / (speeds[i + 1] - speeds[i]), long = (i ? K.strides[i] + (K.strides[i + 1] - K.strides[i]) * s : K.strides[1]) * scale * this.root.scale.y;
+    this.phase = (this.phase + 2 * Math.PI * dt * this.pace / long) % (2 * Math.PI); const at = (this.phase / (2 * Math.PI) % 1 + 1) % 1 * phases, k = Math.floor(at) % phases, t = at - Math.floor(at), base = (row, col) => K.at + (row * phases + col) * K.wide;
+    const from = [base(i, k), base(i, (k + 1) % phases), base(i + 1, k), base(i + 1, (k + 1) % phases)], share = [(1 - s) * (1 - t), (1 - s) * t, s * (1 - t), s * t];
+    for (let n = 0; n < K.names.length; n++) {
+      let x = 0, y = 0, z = 0, w = 0; for (let j = 0; j < 4; j++) { const o = from[j] + n * 4, X = data[o], Y = data[o + 1], Z = data[o + 2], W = data[o + 3], f = j && X * x + Y * y + Z * z + W * w < 0 ? -share[j] : share[j]; x += X * f; y += Y * f; z += Z * f; w += W * f; }
+      b[K.names[n]]?.quaternion.set(x, y, z, w).normalize();
+    }
+    const end = K.names.length * 4, go = soft(0, 0.6, p), rest = (1 - go) * Math.sin(0.85 * this.time), put = [0, 1, 2].map((c) => from.reduce((sum, o, j) => sum + data[o + end + c] * share[j], 0) / 32767 * scale); b.pelvis.position.set(this.rest.x + put[0], this.rest.y + put[1], this.rest.z + put[2]);
+    const glance = Math.sin(this.time * (0.54 + 0.21 * rhythm)) ** 7, add = (n, x, y, z) => b[n].quaternion.multiply(E1.setFromEuler(EULER.set(x, y, z)));
+    add('chest', 0.012 * Math.sin(this.time * 1.7) + 0.16 * old, 0, -0.02 * rest); add('neck', -0.05 * old, 0.15 * (1 - go) * glance, 0); add('head', -0.1 * old + 0.02 * rest, 0.28 * (1 - 0.7 * go) * glance, 0.02 * rest);
+  }
+
   /** `v` metres a second: feet that stand still on the ground while they bear, hips and knees that follow them. */
   move(v, dt) {
+    if (gait) { this.strides(v, dt); return; }
     const { bones: b } = this, rhythm = this.look.rhythm ?? 0.5, old = this.look.old ?? 0; this.time += dt; this.pace += (Math.abs(v) - this.pace) * (1 - Math.exp(-12 * dt));
     const [up, low, sole] = this.leg, size = (up + low + sole) / 0.9, p = this.pace / size, run = soft(1.85, 3.45, p), go = soft(0, 0.85, p), step = (Math.min(0.69, 0.34 + 0.235 * p) * (0.96 + 0.08 * rhythm - 0.09 * old) + 0.46 * run) * size;
     this.phase += Math.PI * dt * this.pace / step; const cycle = this.phase / (2 * Math.PI), swing = go * Math.cos(this.phase), sway = go * Math.sin(this.phase), t = this.time, rest = (1 - go) * Math.sin(0.85 * t);
@@ -120,4 +148,4 @@ export class Human {
   }
 }
 /** `close`: seen from near, with teeth and lashes. */
-export const human = async (name, look, close = true) => { const h = new Human(await load(name), look); if (!close) for (const m of h.meshes) if (['teeth', 'lashes'].includes(m.name)) m.visible = false; return h; };
+export const human = async (name, look, close = true) => { const [kind] = await Promise.all([load(name), loadGait()]), h = new Human(kind, look); if (!close) for (const m of h.meshes) if (['teeth', 'lashes'].includes(m.name)) m.visible = false; return h; };

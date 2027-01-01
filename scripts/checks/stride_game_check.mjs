@@ -24,7 +24,8 @@ try {
     await page.keyboard.down('ShiftLeft'); await page.keyboard.down('KeyW'); await page.waitForFunction(() => -(game.me.x - at.x) * at.s - (game.me.z - at.z) * at.c > 4.4, { timeout: 6000 }).catch(() => {}); if (jumps) await page.keyboard.press('Space'); await wait(1); await page.keyboard.up('KeyW'); await page.keyboard.up('ShiftLeft'); await wait(0.8);
     return page.evaluate(() => { wall.top = -999; return -(game.me.x - at.x) * at.s - (game.me.z - at.z) * at.c; });
   };
-  let d; for (let i = 0; i < 3; i++) { d = await over(0.5, true); check('over a low wall', d > 7.5, d.toFixed(1)); } d = await over(0.5, false); check('not without jumping', d < 7, d.toFixed(1)); d = await over(2, true); check('not over a high one', d < 7, d.toFixed(1));
+  let d; for (let i = 0; i < 3; i++) { d = await over(0.5, true); check('over a low wall', d > 7.5, d.toFixed(1)); } d = await over(0.5, false); check('without jumping he falls over it', await page.evaluate(() => game.me.v < 1), d.toFixed(1)); await wait(4); d = await over(2, true); check('not over a high one', d < 7, d.toFixed(1));
+  await wait(4);   // he lies before the high one, and has to get up
   await page.keyboard.press('KeyB'); await wait(0.5); await page.keyboard.press('KeyE'); await wait(1); check('on the bike', (await me()).mode === 'bike'); await shot('bike'); await page.keyboard.press('KeyE'); await wait(1); check('on foot again', (await me()).mode === 'foot' && Math.abs((await head()) - stands) < 0.06); await shot('foot');
 } finally { await browser.close(); }
 process.exit(bad ? 1 : 0);

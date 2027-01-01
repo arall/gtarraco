@@ -190,7 +190,7 @@ CARDS = {'lamp': dict(tint={'indicator': (.8, 2.9, .7)}, draw=['bezel', 'lamp li
          'intake': dict(draw=['intake net', ('intake', 'hole'), 'fog lamp'], wear=[('intake', 'hole'), ('flat lamp', 'gloss')]),      # parked cars have the fog lamp in the picture of the net alone
          'tail': dict(tint={'tail lamp': (1.3, .5, .5), 'tail light': (1.05, .6, .6), 'tail gap': (1.25, 3.6, .9)}),
          'wheel': dict(draw=[('wheel', 'roof lining'), ('wheel', 'dash light'), ('wheel', 'hole')], wear=[('plain wheel', 'roof lining'), ('flat wheel', 'roof lining')])}      # its cover is pale and dull: no alloy; black behind its holes
-ERRORS = {'driven': {'light': .4}, 'light': {'skin': 8.5, 'light': .09}, 'far': {'skin': 12, 'light': .08}}      # its lamps lie on a round corner, which the usual ones cut off
+ERRORS = {'driven': {'light': .4}, 'light': {'skin': 8.5, 'light': .09}, 'far': {'skin': 12.5, 'light': .075}}      # its lamps lie on a round corner, which the usual ones cut off
 VIEWS = {'f09': ('wide/f09.jpg', [0, 0, 1920, 1348]), 'r09': ('wide/r09.jpg', [0, 0, 1920, 1415]), 'cabin': ('photos/in_6j.jpg', [0, 0, 1920, 1440])}
 
 

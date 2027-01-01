@@ -30,11 +30,12 @@ The León does not pass all of it: its skin is 57 mm too long, 28 mm too narrow 
 | File | Holds |
 |---|---|
 | `CAR_sources.json` | the trim; each photograph with author, licence and page, what it may be used for; those that must not be used and why |
-| `CAR_side.json`, `CAR_cameras.json`, `CAR_joints.json`, `CAR_fit.json` | what was read and solved; written by the steps below |
+| `CAR_side.json`, `CAR_points.json`, `CAR_inside.json`, `CAR_doors.json`, `CAR_outlines.json` | pixels read in the photographs: side, landmarks, cabin, joints of the doors, outlines. Input of `side.py`, `cameras.py`, `inside.py`, `joints.py`, `fit.py`, whose heads say what goes in; those of the León are examples |
+| `CAR_cameras.json`, `CAR_joints.json`, `CAR_fit.json` | what these scripts solved |
 | `CAR.py` | the solid and its panels, and all that the shared scripts ask for: the list is the head of `which.py` |
 | `CAR_front.py`, `CAR_car.py`, `CAR_cabin.py` | lamps and grille; the whole car; the cabin |
 
-Shared, and for every car: `cameras.py`, `side.py`, `joints.py`, `fit.py`, `over.py`, `shell.py`, `parts.py`, `trace.py`, `cabin_kit.py`, `looks.py`, `drawn.py`, `lighten.py`, `simplify.mjs`, `bake.py`, `through.py`, `commons.py`, `make.py`.
+Shared, and for every car: `cameras.py`, `inside.py`, `side.py`, `joints.py`, `fit.py`, `over.py`, `shell.py`, `parts.py`, `trace.py`, `cabin_kit.py`, `looks.py`, `drawn.py`, `lighten.py`, `simplify.mjs`, `bake.py`, `through.py`, `commons.py`, `make.py`.
 After a change to one of them make the León again, `make.py leon`, and compare `local/cars/leon/out/fine/` with `public/cars/fine/`: they must be equal byte for byte, unless the change was meant for it too.
 Photographs, readings and all pictures live in `local/cars/CAR/`, outside git.
 
@@ -42,22 +43,23 @@ Frame: x across, the car's left is x < 0; y up from the road; s from the front a
 Parts carry a name and a tone. The names decide what each level keeps (`lighten.py`), what is drawn (`drawn.py`) and what belongs to the cabin or to the door (`bake.py`): **use the names that the León uses**. A new name has to be entered in those lists. Tones are in `looks.py`.
 
 ## 1. Photographs
-`commons.py find CAR "Dacia Sandero II" "Dacia Sandero II interior"`, then `commons.py get CAR front="..." rear="..."`. Only free licences; the categories hold more than the search.
-Needed:
-- **The same single car** from the front quarter and from the rear quarter, from the same side. This pair decides everything; without it take another car of the list.
-- One straight from the side, from far away.
-- The cabin from between the seats, of the same trim. Look for it before anything else is made: it is the rarest.
+`commons.py find CAR "Dacia Sandero II" "Dacia Sandero II interior"`, `commons.py sheet CAR "word"` to see them small, then `commons.py get CAR front="..." rear="..."`. Only free licences; the categories hold more than the search. **Titles mislead**: cabins called after the second Sandero were of the first. Look for, in this order, for the rarest decides:
+- **The cabin**, from between the seats. It must be of the same generation, on the same side of the facelift, with the wheel on the left, and its model told or certain. Of the same trim as the pair; if only another trim of that same car exists, ask the person whether it will do, and write it in `CAR_sources.json` and among the guessed. An estate's will do as far as the front seats. A sister model (a Logan for a Sandero) will not.
+- **The same single car** from the front quarter and from the rear quarter, **both from the same side**, or the doors cannot be measured. Same plate, or same author within a minute, same colour, wheels and place.
+- One straight from the side, from far away; either way round.
 - Close ones of lamp, wheel, badge, if the pair is not sharp enough.
 
 Look at every photograph in full size and write down trim, year, lamps, bumpers and wheels. A facelift, a sports trim or another body counts as another car. Note it in `CAR_sources.json` with what each may be used for.
+Where the search ended without a set, leave `CAR_sources.json` with what was found: nobody has to look again. Commons has no full set for `dacia_sandero_2` and `seat_ibiza_4` (1 January 2027).
 
 ## 2. Cameras
 - `side.py` turns lines of the side photograph into metres: first shape of the outline, doors, glass.
 - `cameras.py` solves where the photographs were taken from and where the landmarks lie, both at once; its head says what goes into POINTS. Read 20 to 30 landmarks in each photograph, in pieces enlarged 4 to 9 times: hubs, corners of lamps and glass, feet of the door joints, handles, plates, badge.
 - **Hold what is published.** Photographs leave width and length open: the León came out 9 cm too narrow and was solved again. Give as `known`: both hubs (y the radius, s 0 and the wheelbase), the middle of the car for badges, half the plate (.26 m), and half the width at the handles, less what they stand in from the widest place.
-  If the lens is told in the picture's data, give `f`; a cropped picture has another one.
-- Gate: a middle miss below 2 pixels at 1920 wide. A landmark far off was read wrongly or is not the same thing in both: look again, do not loosen it.
-- The camera of the cabin is solved from points of the inside that the outside gives: corners of windscreen and windows, top of the dashboard.
+  If the picture's data tell the lens, give `f`, in pixels of the picture as you read it: lens in 35 mm terms / 36 x width of the uncropped picture in pixels for a 3:2 sensor; for 4:3, where makers mean the diagonal, lens / (43.27 x .8) x width. Then x 1920 / width of the cropped picture in full size.
+- `swing` is needed for every photograph: about 40 from the front quarter, 90 from the side, 140 from the rear quarter. A wrong one gave a car 600 mm off with a miss of 0.8 pixels.
+- Gate, printed by `cameras.py`: a middle miss below 2 pixels at 1920 wide, and ten landmarks a photograph that another one shows too. What only one photograph shows always fits and proves nothing. A landmark far off was read wrongly or is not the same thing in both: look again, do not loosen it.
+- Then `inside.py` for the cabin, from six or more places that the outside gives: corners of windscreen and side windows, top of the dashboard. Run it after every new `cameras.py`, which writes the file afresh.
 
 ## 3. Body
 - `joints.py`: the joints of the doors, seen by both cameras of the pair, give the true section of the flank. Do this before the flank is shaped; guessed sections gave the León wavy doors.

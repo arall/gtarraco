@@ -40,6 +40,7 @@ if __name__ == '__main__':
     c = car(sys.argv[1])
     cameras, outlines, photos, target = sys.argv[2:6]
     C, O = json.load(open(cameras)), json.load(open(outlines))
+    O.pop('note', None)
     marks = {m: np.abs(np.array(p)) * [1, 1, np.sign(p[2])] for m, p in C['points'].items() if not m.startswith(SKIP)}
     M = np.array(list(marks.values()))
     E, D, of = [], [], []

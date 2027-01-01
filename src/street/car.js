@@ -594,18 +594,10 @@ export function openShapes({ points, lists }) {
   return lists.map((list) => { const g = new THREE.BufferGeometry(); for (const [name, a] of own) g.setAttribute(name, a); g.setIndex(new THREE.BufferAttribute(list, 1)); return g; });
 }
 /** Wait for `tightReady` and `lighterReady` before. All that is needed to draw one kind of car any number of times. `wide`: pixels of its picture; `made`: its shapes, if somebody has them. */
-/** Where the indicator sits at one end: on the skin, in the outer part of the lamp: [x, y, z] of the right side. */
-function corner(p, { shape, wrap: [, high] }, end, { W, H, L }) {
-  const x = W / 2 * (shape[0][0] * 0.4 + shape[1][0] * 0.6), y = (high + shape[1][1]) / 2 * H; let z = end * L / 2, least = Infinity;
-  for (let i = 0; i < p.count; i++) if (p.getZ(i) * end > L * 0.3 && p.getZ(i) * end <= L / 2 + 0.01) {   // not on a bull bar
-      const d = Math.hypot(p.getX(i) - x, p.getY(i) - y) - p.getZ(i) * end * 0.15; if (d < least) { least = d; z = p.getZ(i); } }
-  return [x, y, z + end * 0.02];
-}
 export function kind(entry, wide = phone ? 512 : 1024, made = shapes(entry)) {
   const d = describe(entry), f = frame(d), map = picture(d, wide);
   const [body, ...levels] = made;
   const words = d.livery ? letters(d, f) : null; if (words && !phone) releasePaint(words, () => letters(d, f).image.data);
   const material = coat(d, map, undefined, undefined, words);
-  const corners = { front: corner(levels[0].attributes.position, d.lamps, -1, f), rear: corner(levels[0].attributes.position, d.tails, 1, f) };
-  return { ...f, corners, doors: d.doors, sill: d.floor * f.H + 0.07, lit: !!d.bar, radius: d.wheel, rim: d.rim, body, levels, map, material, alone: (code) => coat(d, map, code, material.userData.cityReflection, words) };
+  return { ...f, doors: d.doors, sill: d.floor * f.H + 0.07, lit: !!d.bar, radius: d.wheel, rim: d.rim, body, levels, map, material, alone: (code) => coat(d, map, code, material.userData.cityReflection, words) };
 }

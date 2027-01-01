@@ -42,7 +42,7 @@ export class Rows {
   register(name, k) {
     const meshes = k.levels.map((shape) => {
       const g = new THREE.BufferGeometry(), m = new THREE.InstancedMesh(g, k.material, this.each); for (const [n, a] of Object.entries(shape.attributes)) g.setAttribute(n, a);
-      g.setIndex(shape.index); g.setAttribute('code', m.codes = new THREE.InstancedBufferAttribute(new Float32Array(this.each * 2), 2)); m.setColorAt(0, new THREE.Color()); return this.show(m);
+      g.setIndex(shape.index); g.setAttribute('code', m.codes = new THREE.InstancedBufferAttribute(new Float32Array(this.each * 4), 4)); m.setColorAt(0, new THREE.Color()); return this.show(m);
     });
     this.kinds[name] = { meshes, k }; return meshes;
   }
@@ -71,7 +71,7 @@ export class Rows {
   /** `at`: its place; `rolled`, `steer`: of its wheels, in metres and radians. False when there is no room for it. */
   add(c, at, rolled = 0, steer = 0) {
     const { meshes, k, rims: own } = this.kinds[c.name], { level = 0 } = c, m = meshes[level], i = m.count, rims = (own ?? this.rims[k.rim])[level]; if (i === m.instanceMatrix.count) return false;
-    m.count++; m.setMatrixAt(i, at); m.setColorAt(i, c.colour); m.codes.setXY(i, c.code.x, c.code.y);
+    m.count++; m.setMatrixAt(i, at); m.setColorAt(i, c.colour); m.codes.setXYZW(i, c.code.x, c.code.y, c.lit?.x ?? 0, c.lit?.y ?? 0);
     for (const q of [-1, 1]) for (const [j, a] of k.axles.entries()) if (rims.count < rims.instanceMatrix.count) rims.setMatrixAt(rims.count++, this.one.makeRotationFromEuler(this.turn.set((q < 0 ? 1 : -1) * rolled / k.radius, (q < 0 ? Math.PI : 0) + (j ? 0 : steer), 0, 'YXZ')).scale(this.size.setScalar(k.radius)).setPosition(q * k.track, k.radius, a - k.L / 2).premultiply(at));
     return true;
   }
@@ -160,7 +160,7 @@ export class Cars {
     }));
     fine?.steers(wheels[0].hub);
     group.traverse((m) => { m.castShadow = !m.material?.transparent; m.receiveShadow = true; m.layers.enable(SHADOW); });
-    Object.assign(c, { kind: k, group, wheels, material, skins, skin: skins[0], leaf: fine?.leaf ?? null }); this.raised.add(c); this.loose.add(group); this.pose(c); this.eye.x = 1e9;
+    Object.assign(c, { kind: k, group, wheels, material, skins, skin: skins[0], leaf: fine?.leaf ?? null, lamps: fine?.lit ?? null }); this.raised.add(c); this.loose.add(group); this.pose(c); this.eye.x = 1e9;
     return c;
   }
 
@@ -189,7 +189,7 @@ export class Cars {
   fold(c) {
     c.group.removeFromParent(); c.group.traverse((m) => { if (m.material && m.material !== this.round && !m.material.userData.shared) m.material.dispose(); });
     for (const skin of c.skins) { for (const n of SHARED) skin.deleteAttribute(n); skin.setIndex(null); skin.dispose(); } this.raised.delete(c); this.eye.x = 1e9;
-    for (const n of ['kind', 'group', 'wheels', 'material', 'skin', 'skins', 'leaf', 'sprung', 'hurt', 'steam', 'harm']) delete c[n];
+    for (const n of ['kind', 'group', 'wheels', 'material', 'skin', 'skins', 'leaf', 'lamps', 'sprung', 'hurt', 'steam', 'harm']) delete c[n];
   }
 
   /** Takes a parked car to drive it. */

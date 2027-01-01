@@ -1,4 +1,4 @@
-"""Writes a light car for the game: python3 bake.py LIGHT.npz OUTDIR NAME NEAR.npz MIDDLE.npz FAR.npz       makes OUTDIR/NAME.bin, NAME_colour.webp and NAME_sheen.webp; src/street/fine.js reads them.
+"""Writes a light car for the game: python3 bake.py LIGHT.npz OUTDIR NAME NEAR.npz MIDDLE.npz FAR.npz       makes OUTDIR/NAME.bin, NAME_colour.webp, NAME_sheen.webp and NAME_lights.webp; src/street/fine.js reads them.
 
 They come from lighten.py, levels `driven`, `street`, `light` and `far`. Frame of the game: x to the right, y up, z to the rear, 0 midway between the axles.
 Meshes: `solid` and `glass` are the car; `leaf` and `pane` the driver's door, cut out along its joints; `steering` the wheel in the driver's hands, about its own axis; `wheel` one road wheel, its radius 1.
@@ -14,6 +14,7 @@ from PIL import Image
 
 np.seterr(all='ignore')
 sys.path.insert(0, str(Path(__file__).parent))
+from drawn import SHINES
 from looks import LOOK, PANES
 from shell import inside
 from which import of as car_of
@@ -27,7 +28,7 @@ CABIN = {'dashboard', 'dials', 'console', 'tunnel', 'knob', 'vent', 'glove box',
 LINING = {'lining', 'door card'}
 MID, TRACK, R = car.BASE / 2, car.WIDTH / 2 - .112, car.TYRE        # track: as `frame` of src/street/car.js works it out
 A, B = car.JOINT['A'], car.JOINT['B']
-LEAF = {**{n: car.SHEET for n in ('skin', 'lining', 'gap', 'edge')}, **{n: car.WHOLE for n in ('frame', 'side glass', 'door card', 'door pull', 'door switch', 'speaker', 'handle', 'mirror', 'mirror foot')}}
+LEAF = {**{n: car.SHEET for n in ('skin', 'lining', 'gap', 'edge')}, **{n: car.WHOLE for n in ('frame', 'side glass', 'door card', 'door pull', 'door switch', 'speaker', 'handle', 'mirror', 'side indicator', 'mirror foot')}}
 C0, TILT = np.array(car.STEERING[0]), car.STEERING[1]
 
 
@@ -95,7 +96,8 @@ def put(mesh, tone, name, p, n, t, uv=None):
         (rgb, rough, metal), hides = ((1, 1, 1), 0, 0) if tone == 'drawn' else LOOK[tone], 1
         rough = max(rough, .65) if name == 'frame' else rough
     m[0].append(p[used]); m[1].append(n[used]); m[2].append(np.tile([*srgb(rgb), hides], (k, 1))); m[3].append(np.tile([rough, metal, kind * 64 / 255, 1 if name in LINING else .9 if name in CABIN else 0], (k, 1)))
-    m[4].append(uv[used] if uv is not None else np.zeros((k, 2))); m[5].append(back.reshape(-1, 3) + m[6]); m[6] += k
+    alone = tuple(SHINES.get(name, ())) if kind == 0 else ()          # not drawn: a plain piece that shines says so by its place in the picture, which it has no use for
+    m[4].append(uv[used] if uv is not None and not alone else np.tile([{(1, 0, 0): .25, (0, 1, 0): .5, (0, 0, 1): .75}.get(alone, 0), 0], (k, 1))); m[5].append(back.reshape(-1, 3) + m[6]); m[6] += k
 
 
 def pack(path, about):
@@ -173,4 +175,5 @@ if __name__ == '__main__':
     print('faces turned round', {k: v for k, v in TURNED.items() if v})
     Image.fromarray(D['@colour']).save(out / f'{name_}_colour.webp', lossless=True, method=6)
     Image.fromarray(np.dstack([D['@rm'], np.zeros(D['@rm'].shape[:2], np.uint8)])).save(out / f'{name_}_sheen.webp', lossless=True, method=6)
+    Image.fromarray(D['@lights']).save(out / f'{name_}_lights.webp', lossless=True, method=6)
     print({f.name: f.stat().st_size // 1024 for f in sorted(out.glob(name_ + '*'))}, 'KB')

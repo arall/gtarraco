@@ -223,7 +223,7 @@ def shape(pts, deep, tone, name, step=.008):
     add(tone, two((stern.on(p, deep), t)), name=name)
 
 
-shape([(315, 180), (750, 165), (850, 300), (480, 420)], .022, 'red deep', 'tail lamp')
+shape([(315, 180), (750, 165), (850, 300), (480, 420)], .022, 'red deep', 'brake light')
 shape([(850, 168), (1640, 185), (1520, 285), (945, 300)], .022, 'red deep', 'tail lamp')
 shape([(560, 437), (865, 318), (930, 420)], -.0012, 'grey clear', 'tail indicator')
 shape([(965, 312), (1160, 308), (1205, 402), (1022, 416)], -.0012, 'fluted', 'reversing lamp')
@@ -311,7 +311,7 @@ for name_, w in (('white', WHITE[0]), ('white', WHITE[1]), ('strip', STRIP)):
 for i, n_ in enumerate(cap_.names):
     if (cap_.of == i).any():
         a, u, _ = patch(cap_.p, cap_.t[cap_.of == i])
-        add({'body': 'black', 'white': 'paint', 'strip': 'gloss'}[n_], (a, u), name='mirror')
+        add({'body': 'black', 'white': 'paint', 'strip': 'gloss'}[n_], (a, u), name='side indicator' if n_ == 'strip' else 'mirror')
 ring = np.asarray(P.exterior.coords)
 z = plane(ring[:, 0], ring[:, 1])
 px = back_to_px(ring[:-1])

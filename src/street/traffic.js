@@ -5,7 +5,7 @@ import { Rows } from './cars.js';
 
 import { roam } from './roam.js';
 import { passing } from './passing.js';
-import { Lamps, indicate, lit } from './indicators.js';
+import { braking, indicate, signs } from './indicators.js';
 import { zebras } from './zebras.js';
 import { phase, walkPhase } from './signals.js';
 
@@ -84,7 +84,7 @@ export class Traffic {
     }
     this.rows = new Rows(cars, 10, MOST + 6, (m) => this.show(m));
     for (const [name, k] of Object.entries(cars.kinds)) this.register(name, k);
-    this.beams = this.glare(); this.lamps = new Lamps(this.group);
+    this.beams = this.glare();
   }
 
   register(name, k) { const [mesh] = this.rows.register(name, k); this.kinds[name] = { mesh, k }; }
@@ -694,17 +694,17 @@ export class Traffic {
 
   draw({ position: eye } = { position: { x: 0, y: 0, z: 0 } }) {
     const m = new THREE.Matrix4(), one = new THREE.Matrix4();
-    this.rows.begin(); this.beams.count = 0; this.lamps.begin();
+    this.rows.begin(); this.beams.count = 0;
     for (const c of this.all) {
       if (!c.lane || c.robbed) continue;
-      if (lit(c, this.time)) { const { k } = this.kinds[c.name]; if (k.corners) this.lamps.add(c.tells, this.cars.place(c, m), k.corners, Math.hypot(c.x - eye.x, c.y - eye.y, c.z - eye.z)); }
+      signs(c, this.time, { brakes: braking(c, this.time), beam: c.flashes > this.time && Math.floor((c.flashes - this.time) / FLASH) % 2 > 0 });
       if (c.bus) { c.bus.model?.draw(c); continue; }
       const { k } = this.kinds[c.name]; Rows.level(c, Math.hypot(c.x - eye.x, c.y - eye.y, c.z - eye.z));
       if (!this.rows.add(c, this.cars.place(c, m), c.rolled, c.steer)) continue;
       if (c.flashes > this.time && Math.floor((c.flashes - this.time) / FLASH) % 2) for (const q of [-1, 1]) if (this.beams.count < 16) this.beams.setMatrixAt(this.beams.count++, one.makeTranslation(q * k.W * 0.37, k.H * 0.46, -k.L / 2 - 0.02).premultiply(m));
     }
     this.beams.visible = this.beams.count > 0; this.beams.instanceMatrix.needsUpdate = true;
-    this.lamps.sent(); this.rows.sent();
+    this.rows.sent();
   }
 }
 

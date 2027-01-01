@@ -12,6 +12,7 @@ DOOR_FOOT      heights at which the front and the rear edge of that door end bel
 STEERING       ([x, y, s], lean) of the steering wheel; PLATES: heights of the front and the rear number plate
 CARDS          what differs from the cards of drawn.py: { card: { key: value } }
 ERRORS         may be left out: what differs from the millimetres of lighten.py, { level: { part: mm } }; `skin` in `light` and `far` as small as the budget lets it
+PICTURED       may be left out: parts that the driven car has in its picture, not in its mesh, besides those of lighten.py
 VIEWS          { photo: (file in local/cars/<name>/, [left, top, right, bottom]) } that make.py draws the car beside
 """
 import importlib

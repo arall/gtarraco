@@ -31,10 +31,10 @@ UNSEEN = {'tunnel', 'knob', 'dials', 'needle', 'vent', 'glove box', 'cup holder'
           'sensor', 'edge', 'tail line', 'tail gap', 'lamp line', 'lamp gap', 'lamp seal', 'grille gap', 'grille floor', 'dipped beam bulb', 'main beam bulb', 'indicator', 'tail indicator', 'intake net', 'grille net', 'fog lamp', 'black', 'lining', 'letters'} - {'grille floor'}
 
 # what the driven car has in its picture, not in its mesh; behind an opaque lamp or door nothing is left
-PICTURED = {'intake net', 'grille net', 'grille gap', 'letters', 'sensor', 'needle', 'glove box', 'cup holder', 'lamp seal', 'lamp gap', 'lamp line', 'lamp wing', 'day light', 'indicator', 'housing', 'dipped beam bulb', 'main beam bulb', 'tail lamp', 'tail light', 'tail line', 'tail gap', 'tail indicator', 'reversing lamp', 'wheel', 'silencer',
+PICTURED = {'intake net', 'grille net', 'grille gap', 'letters', 'sensor', 'needle', 'glove box', 'cup holder', 'lamp seal', 'lamp gap', 'lamp line', 'lamp wing', 'day light', 'housing', 'dipped beam bulb', 'main beam bulb', 'tail lamp', 'brake light', 'tail light', 'tail line', 'tail gap', 'tail indicator', 'reversing lamp', 'wheel', 'silencer',
             ('dials', 'white'), ('dials', 'chrome'), ('dials', 'red glow'), ('console', 'white'), ('console', 'button'), ('console', 'red glow'), ('console', 'hole'), ('console', 'chrome'), ('dashboard', 'white'), ('dashboard', 'button'), ('dashboard', 'chrome'), ('vent', 'white'), ('vent', 'button'), ('vent', 'dash'), ('vent', 'chrome'),
             ('steering wheel', 'hole'), ('steering wheel', 'button'), ('pedal', 'rubber'), ('roof console', 'white'), ('speaker', 'button')} - {'letters'}
-DRIVEN = {'tunnel': 3, 'skin': 1.8, 'light': .2, 'grille chrome': 1.2, 'grille rim': 1.6, 'seat': 3.6, 'rear seat': 5, 'head rest': 3, 'rear head rest': 5, 'lining': 12, 'arch': 8, 'floor': 8, 'belt': 3, 'badge': 1, 'letters': .8, 'knob': 1.6, 'dials': 1, 'console': 1.5, 'dashboard': 2.2, 'vent': 1.5, 'door card': 4, 'door pull': 3, 'steering wheel': 1.5, 'mirror': 1.6, 'mirror foot': 3, 'handle': 1.6,
+DRIVEN = {'tunnel': 3, 'skin': 1.8, 'light': .2, 'grille chrome': 1.2, 'grille rim': 1.6, 'seat': 3.6, 'rear seat': 5, 'head rest': 3, 'rear head rest': 5, 'lining': 12, 'arch': 8, 'floor': 8, 'belt': 3, 'badge': 1, 'letters': .8, 'knob': 1.6, 'dials': 1, 'console': 1.5, 'dashboard': 2.2, 'vent': 1.5, 'door card': 4, 'door pull': 3, 'steering wheel': 1.5, 'mirror': 1.6, 'side indicator': 1, 'indicator': 2.5, 'mirror foot': 3, 'handle': 1.6,
           'inside mirror': 2.5, 'arm rest': 4, 'roof console': 4, 'sun visor': 5, 'shelf': 8, 'pedal': 3, 'bezel': 2, 'dipped beam': 5, 'main beam': 5, 'rear wiper': 2, 'wiper': 2, 'spoiler': 2, 'fog frame': 1.6, 'hand brake': 2.5, 'lever': 1.5, 'gaiter': 3, 'column': 4, 'stalk': 2, 'speaker': 2, 'door switch': 2.5, 'grille floor': 2, 'plain wheel': 0, 'grille bars': 1, 'repeater': 1, 'aerial': .6}
 
 STREET = {**DRIVEN, 'skin': 4.4, 'light': .1, 'seat': 40, 'head rest': 20, 'rear seat': 45, 'rear head rest': 16, 'steering wheel': 16, 'dashboard': 22, 'badge': 3.5, 'mirror': 7, 'mirror foot': 14, 'handle': 9, 'inside mirror': 12, 'grille chrome': 4, 'grille rim': 6, 'fog frame': 12, 'spoiler': 6, 'rear wiper': 8, 'wiper': 8,
@@ -136,7 +136,8 @@ def lighten(src, scale=1., own={}, level=''):
     own = {**own, **getattr(car, 'ERRORS', {}).get(level, {}), **given}
     other = set().union(*MADE.values()) - MADE[level]
     cap = lambda q: q[1] == 'badge' and np.abs(q[2][:, 0]).min() > .5      # the badge on a wheel, drawn in the street
-    gone = lambda q: q[1] in other or (level and (q[1] in PICTURED or (q[1], q[0]) in PICTURED)) or (level not in ('', 'driven') and (q[1] in UNSEEN or cap(q)))
+    pictured = PICTURED | getattr(car, 'PICTURED', set())
+    gone = lambda q: q[1] in other or (level and (q[1] in pictured or (q[1], q[0]) in pictured)) or (level not in ('', 'driven') and (q[1] in UNSEEN or cap(q)))
     parts = [q for i, q in enumerate(parts) if not gone(parts[i - 1] if i and parts[i - 1][1] in SKIN and wall_of(parts[i - 1][2], q[2]) else q)]      # a wall stays and goes with its pane, or a crack would open
     if level in ('light', 'far'):
         parts = [(m, n, p + np.outer(np.sign(p[:, 2] - car.BASE / 2), [0, 0, own['skin'] * .0006]) if n in RAISED else p, t, twin) for m, n, p, t, twin in grown(parts, level == 'far')]
@@ -178,7 +179,7 @@ def lighten(src, scale=1., own={}, level=''):
     line, rest = got.split(b'\n', 1)
     out, at, number = {'@car': name_}, 0, itertools.count()
     if picture:
-        out['@colour'], out['@rm'] = picture.images()
+        out['@colour'], out['@rm'], out['@lights'] = picture.images()
 
     def keep(mat, name, p, n, t, twin):
         used, back = np.unique(t, return_inverse=True)

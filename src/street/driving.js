@@ -332,7 +332,7 @@ export class Driving {
     const stops = (gas && v < -0.5) || (back && v > 0.5), rests = !gas && !back && this.speed < 0.5;
     // A broken engine pulls less, and misses now and then; bent wheels steer to their side and hold it back
     const lost = h?.engine ?? 0, misses = lost > 0.3 && Math.sin(this.ticks * 0.05) + Math.sin(this.ticks * 0.131) > 2.4 - 1.6 * lost, power = misses ? 0 : 1 - lost, pull = h ? PULLS * (h.bent[0] - h.bent[1]) : 0, bends = h ? h.bent.reduce((s, b) => s + b, 0) : 0;
-    this.hand = hand; this.controller.SetDriverInput(stops ? 0 : gas ? power : back ? -0.7 * power : 0, clamp(-(me.steer + pull) / FEEL.lock, -1, 1), stops || rests ? 1 : 0, hand ? 1 : 0);
+    this.stops = stops || rests; this.hand = hand; this.controller.SetDriverInput(stops ? 0 : gas ? power : back ? -0.7 * power : 0, clamp(-(me.steer + pull) / FEEL.lock, -1, 1), stops || rests ? 1 : 0, hand ? 1 : 0);
     let m = this.body.GetLinearVelocity(); const drag = this.speed < 0.5 ? 0 : 0.163 * k.W * k.H * this.speed + (0.142 * (k.kg ?? MASS) + 260 * bends) / this.speed;   // of the air, of rolling
     this.bodies.AddForce(this.body.GetID(), this.vec(-m.GetX() * drag, -m.GetY() * drag, -m.GetZ() * drag), this.Jolt.EActivation_Activate);
     this.world.Step(dt, 1); this.settle();

@@ -233,11 +233,11 @@ shape(dense([(930, 719), (972, 719), (958, 742), (950, 745)], 8), .015, 'red', '
 SWIRL = [(986, 706), (1000, 690), (1036, 655), (1100, 631), (1190, 606), (1197, 612), (1194, 634), (1172, 645), (1162, 672), (1140, 702), (1110, 724), (1075, 735), (1045, 736), (1015, 728)]
 shape(smooth([(1197, 612), (1206, 604), (1204, 640), (1196, 690), (1184, 742), (1120, 748), (1032, 750), (1014, 732), (1045, 741), (1085, 739), (1122, 724), (1152, 698), (1172, 664), (1183, 642)], 70, True), .010, 'red light', 'tail light')
 shape(smooth(SWIRL, 70, True), .024, 'red', 'tail lamp')
-shape(ellipse(1060, 668, 76, 52, -.22), .020, 'red deep', 'tail lamp')
-shape(ellipse(1058, 666, 60, 41, -.18), .016, 'red light', 'tail lamp')
+shape(ellipse(1060, 668, 76, 52, -.22), .020, 'red deep', 'brake light')      # which chamber brakes is guessed: no photograph shows it lit
+shape(ellipse(1058, 666, 60, 41, -.18), .016, 'red light', 'brake light')
 for w_ in np.radians(np.arange(20, 175, 13)):              # ribs of the bowl under the round lamp
     u_, v_ = np.array([np.cos(w_), np.sin(w_)]), np.array([-np.sin(w_), np.cos(w_)])
-    shape([np.array([1058, 666]) + u_ * [a_, a_ * .70] + v_ * q_ for a_, q_ in ((40, -.9), (58, -.9), (58, .9), (40, .9))], .0155, 'red dark', 'tail lamp', .02)
+    shape([np.array([1058, 666]) + u_ * [a_, a_ * .70] + v_ * q_ for a_, q_ in ((40, -.9), (58, -.9), (58, .9), (40, .9))], .0155, 'red dark', 'brake light', .02)
 shape(dense([(1158, 612), (1188, 606), (1190, 628), (1170, 644), (1160, 660), (1157, 640)], 8), .0095, 'red deep', 'tail lamp')
 shape(BAND, .009, 'red glow', 'tail gap', .005)              # orange: CARDS of ibiza4.py
 ROUND = np.array(ellipse(1057.5, 664, 34.5, 28.5, -.12))
@@ -342,7 +342,7 @@ def plate_(line, up, tone, name, step=.008, both=True, dome=0.):
 
 plate_(REP, .0025, 'light', 'repeater', dome=.0035)
 m_ = np.array([REP[:, 0].min(), REP[:, 1].mean()])
-plate_(np.array([(.0125, -.0115), (.030, -.0125), (.037, -.004), (.037, .006), (.031, .0125), (.016, .0125), (.0115, .004)]) + m_, .0066, 'red glow', 'indicator', .02)
+plate_(np.array([(.0125, -.0115), (.030, -.0125), (.037, -.004), (.037, .006), (.031, .0125), (.016, .0125), (.0115, .004)]) + m_, .0066, 'orange', 'side indicator', .02)
 FLAP = c.traced('r09', smooth(c.FLAP, 40, True), 1e6)[:-1]
 FLAP = np.concatenate([FLAP, FLAP[:1]])
 d = np.gradient(FLAP, axis=0)

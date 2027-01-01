@@ -4,7 +4,7 @@ import { AROUND, GLYPHS, GRAIN, SIGNS } from './car.js';
 
 /**
  * Cars modelled from photographs, with a cabin. An entry of the catalogue with `modelled` has
- * public/cars/fine/<name>.bin and two pictures, made by scripts/street/car_models/bake.py; its head says what a point holds. Forward is -z, 0 midway between the axles.
+ * public/cars/fine/<name>.bin and three pictures, made by scripts/street/car_models/bake.py; its head says what a point holds. Forward is -z, 0 midway between the axles.
  * With a skin of its own (`Cars.raise`): one draw for the body, one for its glass, two for the driver's door, one for the steering wheel, one for each wheel. In rows (`Rows.remodel`) three
  * lighter levels: the near one in two draws, body and glass, the others in one, their panes dark; and one draw for the wheels of each.
  */
@@ -29,27 +29,38 @@ function stuff(uniforms, glass, dented) {
   m.onBeforeCompile = (s) => {
     Object.assign(s.uniforms, uniforms);
     s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>
-      attribute vec4 tone, sheen; attribute vec2 place; varying vec4 vTone, vSheen; varying vec2 vPlace; varying vec3 vOn; flat varying vec2 vCode; uniform vec2 own;
+      attribute vec4 tone, sheen; attribute vec2 place; varying vec4 vTone, vSheen; varying vec2 vPlace; varying vec3 vOn; flat varying vec2 vCode, vLit; uniform vec2 own, lit;
       #ifdef USE_INSTANCING
-      attribute vec2 code;
+      attribute vec4 code;
       #endif
       #ifdef DENTED
       attribute vec3 rest; attribute float hurt; varying float vHurt;
       #endif`).replace('#include <begin_vertex>', `#include <begin_vertex>
-      vTone = tone; vSheen = sheen; vPlace = place; vOn = position; vCode = own;
+      vTone = tone; vSheen = sheen; vPlace = place; vOn = position; vCode = own; vLit = lit;
       #ifdef USE_INSTANCING
-      vCode = code;
+      vCode = code.xy; vLit = code.zw;
       #endif
       #ifdef DENTED
       vOn = rest; vHurt = hurt;
       #endif`);
     s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
-      varying vec4 vTone, vSheen; varying vec2 vPlace; varying vec3 vOn; flat varying vec2 vCode; uniform sampler2D sheet, gloss, signs; uniform vec2 plates; uniform samplerCube cityReflection; vec2 sheenHere;
+      varying vec4 vTone, vSheen; varying vec2 vPlace; varying vec3 vOn; flat varying vec2 vCode, vLit; uniform sampler2D sheet, gloss, signs, lights; uniform vec2 plates; uniform samplerCube cityReflection; vec2 sheenHere; float lost = 0.; vec3 given = vec3(0.); float unlit = 0.;
       #ifdef DENTED
       varying float vHurt;
       ${GRAIN}
       #endif
-      ${AROUND}`).replace('#include <color_fragment>', `#include <color_fragment>
+      ${AROUND}
+      /** The light out of the lamps themselves. vLit: see signs() in indicators.js. */
+      vec3 shine(float kind) {
+        vec3 m = kind == 2. ? texture2D(lights, vPlace).rgb : kind == 0. && vPlace.y == 0. && vPlace.x > .2 ? vec3(abs(vPlace.x - .25) < .05, abs(vPlace.x - .5) < .05, abs(vPlace.x - .75) < .05) : vec3(0.);
+        if (m.r + m.g + m.b < .01) return vec3(0.);
+        float back = min(m.r, min(m.g, m.b)), on = floor(vLit.x), turn = vOn.x < 0. ? fract(vLit.x) : fract(vLit.y); m -= back; bool rear = vOn.z > 0.; if (rear) unlit = max(m.g, m.b);
+        bvec4 is = bvec4(mod(on, 2.) > .5, mod(floor(on / 2.), 2.) > .5, mod(floor(on / 4.), 2.) > .5, mod(floor(on / 8.), 2.) > .5);   // brake, day light, reverse, full beam
+        vec3 c = mix(vec3(.9, .09, 0.), vec3(1.35, .19, 0.), m.r * m.r) * m.r * turn;
+        if (rear) { if (is.x) c += mix(vec3(.7, 0., .004), vec3(1.4, 0., .012), m.g * m.g) * m.g + vec3(.9, 0., .006) * m.b; else if (is.w) c += vec3(.6, 0., .004) * m.b; if (is.z) c += vec3(4.2, 4., 3.6) * back; }
+        else { if (is.y) c += vec3(6., 6.3, 6.8) * m.b * (1. - .7 * turn); if (is.w) c += vec3(7., 6.8, 6.2) * m.g; }
+        return c;
+      }`).replace('#include <color_fragment>', `#include <color_fragment>
       {
         if (vSheen.w > .95 && !gl_FrontFacing) discard;
         float kind = floor(vSheen.z * 255. / 64. + .5); vec2 ax = dFdx(vPlace), ay = dFdy(vPlace), px = dFdx(vOn.xy), py = dFdy(vOn.xy);
@@ -67,8 +78,11 @@ function stuff(uniforms, glass, dented) {
         diffuseColor.rgb *= 1. - .45 * vSheen.w;   // the roof keeps the sky from the cabin
         #ifdef DENTED
         float worn = smoothstep(.3, .75, vHurt * (.3 + .9 * grain(vOn * vec3(9., 26., 9.)))) * (1. - vSheen.w);
-        diffuseColor = mix(diffuseColor, vec4(vec3(${glass ? '.42' : '.09'}), ${glass ? '.8' : '1.'}), worn * .8); sheenHere = mix(sheenHere, vec2(.8, .1), worn);
+        diffuseColor = mix(diffuseColor, vec4(vec3(${glass ? '.42' : '.09'}), ${glass ? '.8' : '1.'}), worn * .8); sheenHere = mix(sheenHere, vec2(.8, .1), worn); lost = smoothstep(.3, .7, vHurt);
         #endif
+        // what gives light of its own shows that, not the sky in it
+        if (gl_FrontFacing || vSheen.w < .5) given = shine(kind) * (1. - lost);
+        diffuseColor.rgb *= 1. - max(.55 * unlit, .9 * min(1., max(given.r, max(given.g, given.b))));   // a red lens is dark while nothing burns behind it
       }`)
       .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = max(.05, sheenHere.x);').replace('#include <metalnessmap_fragment>', 'float metalnessFactor = sheenHere.y;')
       .replace('#include <lights_fragment_maps>', `#include <lights_fragment_maps>
@@ -76,7 +90,7 @@ function stuff(uniforms, glass, dented) {
         vec3 v = normalize(vViewPosition), r = inverseTransformDirection(reflect(-v, normal), viewMatrix), city = textureCube(cityReflection, r).rgb; float edge = pow(1. - saturate(dot(normal, v)), 5.), even = 1. - sheenHere.x;
         vec3 probe = mix(around(r), city, .86 * even * step(.0001, dot(city, city)));
         ${glass ? 'float seen = max(diffuseColor.a, edge * .7); totalEmissiveRadiance += probe * mix(.06, .7, edge) / seen; diffuseColor.a = seen;'
-    : 'totalEmissiveRadiance += probe * mix(mix(vec3(.05), diffuseColor.rgb * .55, sheenHere.y), vec3(.6), edge) * even * even * (1. - .75 * vSheen.w) * (gl_FrontFacing ? 1. : .25);'}
+    : 'totalEmissiveRadiance += given; totalEmissiveRadiance += (1. - .9 * min(1., max(given.r, max(given.g, given.b)))) * probe * mix(mix(vec3(.05), diffuseColor.rgb * .55, sheenHere.y), vec3(.6), edge) * even * even * (1. - .75 * vSheen.w) * (gl_FrontFacing ? 1. : .25);'}
       }`);
   };
   m.customProgramCacheKey = () => `modelled car ${glass}`;
@@ -84,9 +98,9 @@ function stuff(uniforms, glass, dented) {
 }
 
 export class Fine {
-  constructor({ meshes, about }, sheet, gloss) { Object.assign(this, { meshes, about, sheet, gloss, plain: null }); }
+  constructor({ meshes, about }, sheet, gloss, lights) { Object.assign(this, { meshes, about, sheet, gloss, lights, plain: null }); }
 
-  uniforms(k, code) { return { sheet: { value: this.sheet }, gloss: { value: this.gloss }, signs: { value: k.map }, own: { value: code }, plates: { value: new THREE.Vector2(...this.about.plates) }, cityReflection: k.material.userData.cityReflection }; }
+  uniforms(k, code) { return { sheet: { value: this.sheet }, gloss: { value: this.gloss }, lights: { value: this.lights }, lit: { value: new THREE.Vector2() }, signs: { value: k.map }, own: { value: code }, plates: { value: new THREE.Vector2(...this.about.plates) }, cityReflection: k.material.userData.cityReflection }; }
 
   /** All that one car wears; its wheels come from `wheel`. */
   wear(c, k) {
@@ -99,7 +113,7 @@ export class Fine {
     });
     leaf.position.set(x, 0, z); hung.position.set(-x, 0, -z); hung.add(door, window); leaf.add(hung);
     const wheel = new THREE.Mesh(this.meshes.steering, this.plain), turned = new THREE.Matrix4();
-    return { material, skins: [solid, glass, door, window].map((m) => m.geometry), leaf, parts: [solid, glass, leaf, wheel],
+    return { material, lit: own.lit.value, skins: [solid, glass, door, window].map((m) => m.geometry), leaf, parts: [solid, glass, leaf, wheel],
       /** The steering wheel follows a front wheel. */
       steers(hub) { wheel.updateMatrix = () => { wheel.matrix.makeRotationX(-lean).multiply(turned.makeRotationZ(hub.rotation.y * TURNS)).setPosition(sx, sy, sz); wheel.matrixWorldNeedsUpdate = true; }; } };
   }
@@ -121,6 +135,6 @@ export class Fine {
 
 export async function fetchFine(name) {
   const at = `${import.meta.env.BASE_URL}cars/fine/${name}`, picture = async (n, space) => { const t = await new THREE.TextureLoader().loadAsync(`${at}_${n}.webp`); return Object.assign(t, { colorSpace: space, anisotropy: 8 }); };
-  const [model, sheet, gloss] = await Promise.all([fetchModel(`${at}.bin`), picture('colour', THREE.SRGBColorSpace), picture('sheen', THREE.NoColorSpace)]);
-  return new Fine(unpackFine(model), sheet, gloss);
+  const [model, sheet, gloss, lights] = await Promise.all([fetchModel(`${at}.bin`), picture('colour', THREE.SRGBColorSpace), picture('sheen', THREE.NoColorSpace), picture('lights', THREE.NoColorSpace)]);
+  return new Fine(unpackFine(model), sheet, gloss, lights);
 }

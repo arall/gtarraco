@@ -85,21 +85,21 @@ def tile(line, deep, tone, name, step=.006, bulge=0.):
     add(tone, two((q, t)), name)
 
 
-# indicator: a fluted bowl, orange in its chambers. No tone of looks.py is orange: `red glow`, which CARDS of ibiza4.py tints in the picture that the game wears
+# indicator: a fluted bowl, orange in its chambers; all of it shines
 p, t = fill(flat(front.onto(SIGNAL, lens, .014)), .0032)
 q = lens.on(p, .0135)
 q[:, 2] += .0012 * np.sin(p[:, 0] * 1100) * np.sin(p[:, 1] * 900)
-add('fluted', (q, t), 'lamp wing')
+add('fluted', (q, t), 'indicator')
 for line in ([(834, 720), (843, 713), (857, 713), (866, 721), (865, 738), (857, 747), (845, 746), (835, 736)], [(864, 744), (873, 734), (888, 735), (899, 746), (899, 762), (886, 765), (872, 760)], [(884, 770), (895, 768), (900, 781), (900, 793), (891, 785)]):
-    tile(smooth(line, 30, True), .0118, 'red glow', 'indicator', .005)
+    tile(smooth(line, 30, True), .0118, 'orange', 'indicator', .005)
 for (x, y), r in (((846, 733), 7), ((876, 749), 6.5)):
-    tile([(x + r * np.cos(w), y + r * np.sin(w)) for w in np.linspace(0, 2 * np.pi, 20, endpoint=False)], .0108, 'steel dark', 'lamp wing', .005, .002)
+    tile([(x + r * np.cos(w), y + r * np.sin(w)) for w in np.linspace(0, 2 * np.pi, 20, endpoint=False)], .0108, 'steel dark', 'indicator', .005, .002)
 for x in np.arange(831, 903, 5.):                            # its flutes, over the orange too
     q = Polygon(SIGNAL).buffer(-1.5).intersection(box(x, 690, x + 1.5, 810))
     if q.geom_type == 'Polygon' and q.area > 8:
-        tile(ring_of(q), .0104, 'light', 'lamp wing', .02)
+        tile(ring_of(q), .0104, 'light', 'indicator', .02)
 tile([(815, 699), (827, 699), (826, 733), (813, 722)], .0120, 'light', 'lamp wing', .006)
-add('light', band(front.onto(smooth([(818, 698), (860, 706.5), (950, 727), (1050, 750.5), (1130, 772), (1172, 783), (1196, 795)], 50), lens, .005), (.0024, .0030, .0024), 0, .002), 'day light')
+add('light', band(front.onto(smooth([(818, 698), (860, 706.5), (950, 727), (1050, 750.5), (1130, 772), (1172, 783), (1196, 795)], 50), lens, .005), (.0024, .0030, .0024), 0, .002), 'lamp line')
 # the chamber beside the main beam
 tile(INNER, .0150, 'light', 'lamp wing', .006)
 tile([(1126, 790), (1133, 800), (1131, 812), (1136, 826), (1120, 829), (1127, 808)], .0143, 'steel', 'lamp wing', .006)
@@ -107,7 +107,7 @@ tile([(1103, 850), (1120, 831), (1143, 824), (1146, 838), (1139, 848), (1123, 85
 # the spear that runs to the inner tip, a bright wedge above it and one below
 tile([(1169, 790), (1205, 805), (1232, 826), (1262, 859), (1210, 841), (1152, 818), (1158, 803)], .0135, 'light', 'lamp wing', .006, .004)
 tile([(1156, 802), (1168, 791), (1186, 799), (1180, 823), (1158, 815)], .0125, 'steel', 'lamp wing', .006)
-tile([(1149, 826), (1190, 838), (1232, 857), (1281, 879), (1268, 882), (1215, 863), (1150, 833)], .0095, 'light', 'day light', .005, .004)
+tile([(1149, 826), (1190, 838), (1232, 857), (1281, 879), (1268, 882), (1215, 863), (1150, 833)], .0095, 'light', 'lamp line', .005, .004)
 tile([(1187, 868), (1203, 861), (1222, 867), (1268, 882), (1214, 883), (1196, 876)], .0135, 'light', 'lamp wing', .006, .003)
 tile([(1152, 840), (1200, 860), (1186, 867), (1195, 882), (1150, 880), (1128, 872), (1148, 856)], .0150, 'steel dark', 'lamp wing', .008)
 # below the bowls
@@ -132,9 +132,9 @@ for x, y in ((931.5, 744), (1056, 763)):
     loop = front.onto([(x + 7 * np.cos(w), y + 7 * np.sin(w)) for w in np.linspace(0, 2 * np.pi, 22)], lens, .0135)
     add('chrome', band(loop, (.0020, .0020), 0, .0015), 'lamp line')
 low = front.onto(outline([(831, 735), (864, 763.5), (904, 796.5), (951, 834.5), (977, 849.5)], [(977, 849.5), (1010, 862.5), (1060, 872.5), (1120, 877.5), (1200, 881), (1277, 880)], n=40), lens, .006)
-add('light', band(low, (.0022, .0026, .0030, .0026), 0, .0025), 'day light')
+add('light', band(low, (.0022, .0026, .0030, .0026), 0, .0025), 'lamp line')
 up = front.onto(smooth([(1282, 878), (1262, 853), (1236, 825), (1214, 806), (1190, 794)], 40), lens, .006)
-add('light', band(up, (.0045, .0040, .0015), 0, .0025), 'day light')
+add('light', band(up, (.0045, .0040, .0015), 0, .0025), 'lamp line')
 
 # ---------------------------------------------------------------- grille: both halves alike
 half_of = lambda px, grow=0: Polygon(flat(front.onto(dense(px, 5), lens))).buffer(0).intersection(box(0, 0, 1, 2))

@@ -1,13 +1,11 @@
-import * as THREE from 'three';
-import { SHADOW } from '../engine/sight.js';
 import { chance } from './cars.js';
 
 /**
- * When the traffic indicates, and the lamps of it. Sides: -1 left, 1 right, 2 both. All numbers are guessed.
+ * When the traffic indicates. The lamps are part of the modelled cars: `shine` in fine.js. Sides: -1 left, 1 right, 2 both. All numbers are guessed.
  * A driver tells the turn he has chosen, not that the lane bends: only where he has a choice or others join him.
  */
 const AHEAD = 30, SECONDS = 3, BEND = 0.5, ASIDE = 0.6, LEAST = 0.7;   // metres or seconds before a turn; radians that count as one; metres aside that one tells; seconds it stays on at least
-const BEAT = 60 / 90, LIT = 0.55, SEEN = 110, MOST = 64;                // seconds between two flashes, share of that it is lit; metres it is drawn; lamps at once
+const BEAT = 60 / 90, LIT = 0.55;   // seconds between two flashes, share of that it is lit
 
 /** The side of a turn that one tells, or 0. Into a roundabout nobody tells anything, out of it to the right. */
 function side(traffic, { from, to, turn }) {
@@ -50,28 +48,22 @@ export function indicate(traffic, c) {
   if (want === (c.tells ?? 0) || (!want && time - c.told < LEAST)) return;
   c.tells = want; c.told = time;
 }
-export const lit = (c, time) => !!c.tells && ((time - c.told) / BEAT) % 1 < LIT;
-
-/** The lamps that are lit, all in one draw: `begin`, `add` for each car, `sent`. */
-export class Lamps {
-  constructor(group) {
-    const m = this.mesh = new THREE.InstancedMesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ transparent: true, depthWrite: false,
-      vertexShader: `varying vec2 at; varying float lit; void main() { at = position.xy;
-        vec4 e = modelViewMatrix * instanceMatrix * vec4(0., 0., 0., 1.); vec3 way = normalize(mat3(modelViewMatrix) * mat3(instanceMatrix) * vec3(0., 0., -1.));
-        lit = smoothstep(-.35, .1, dot(way, normalize(-e.xyz))); float d = length(e.xyz); e.xyz *= 1. - .2 / max(d, 1.);
-        gl_Position = projectionMatrix * (e + vec4(position.xy * (.12 + d * .0045), 0., 0.)); }`,
-      fragmentShader: `varying vec2 at; varying float lit; void main() { float r = length(at), core = smoothstep(.5, .34, r), halo = pow(max(0., 1. - r), 2.) * .55;
-        gl_FragColor = vec4(mix(vec3(1., .3, .01), vec3(1.5, .72, .12), core), max(core, halo) * lit); }` }), MOST);
-    m.count = 0; m.visible = m.frustumCulled = false; m.renderOrder = 5; m.name = 'indicators'; m.layers.disable(SHADOW); group.add(m);
-    this.one = new THREE.Matrix4(); this.turns = [[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([x, z]) => new THREE.Matrix4().makeRotationY(Math.atan2(-x, -z)));
-  }
-  begin() { this.mesh.count = 0; }
-  /** `at`: where the car stands; `corners`: { front, rear }, each [x, y, z] of the lamp on its right. */
-  add(tells, at, corners, far) {
-    const { mesh, one, turns } = this; if (far > SEEN) return;
-    for (const [i, x] of [-1, 1].entries()) if (tells === 2 || tells === x) for (const [j, [side, y, z]] of [corners.front, corners.rear].entries()) {
-      if (mesh.count < MOST) mesh.setMatrixAt(mesh.count++, one.copy(turns[2 * j + i]).setPosition(x * side, y, z).premultiply(at));
-    }
-  }
-  sent() { const { mesh } = this; mesh.visible = mesh.count > 0; mesh.instanceMatrix.needsUpdate = true; }
+/** How bright his indicators are now, 0 to 1: a filament warms up and cools down. */
+function glow(c, time) {
+  if (!c.tells) return 0;
+  const t = ((time - c.told) / BEAT) % 1 * BEAT, on = LIT * BEAT;
+  return t < on ? Math.min(1, t / 0.07) : Math.max(0, 1 - (t - on) / 0.11);
+}
+/**
+ * What is lit on a car, in two numbers for the shader of the modelled ones (fine.js); cars by rule have no lamps that light. The part after the point is how
+ * bright the indicators are, of the left side in x and of the right in y; the whole part of x adds 1 brake, 2 day light, 4 reverse, 8 full beam.
+ */
+export function signs(c, time, { brakes = false, day = true, back = false, beam = false } = {}, out = c.lit ??= { x: 0, y: 0 }) {
+  const g = glow(c, time) * 0.99; out.x = brakes + 2 * day + 4 * back + 8 * beam + (c.tells === -1 || c.tells === 2 ? g : 0); out.y = c.tells > 0 ? g : 0; return out;
+}
+/** Does a car of the traffic brake? While it stands its driver keeps his foot there. The lamp stays on a moment, or it would flicker. */
+export function braking(c, time) {
+  const dt = time - (c.seenAt ?? time), slows = dt > 0 ? ((c.seenV ?? c.v) - c.v) / dt : 0; c.seenAt = time; c.seenV = c.v;
+  if (slows > 0.9 || Math.abs(c.v) < 0.15) c.brakesTo = time + 0.25;
+  return c.brakesTo > time;
 }

@@ -1,4 +1,5 @@
 /** How the player moves, a step at a time: riding, walking, driving, flying; `pose` puts bike, body or car in its place. */
+import { signs } from '../street/indicators.js';
 import { Paces, Stride } from '../street/stride.js';
 import { Tumbles } from '../street/tumble.js';
 import { Mount } from '../street/mount.js';
@@ -89,6 +90,7 @@ export function setupMoving(my) {
     const goes = condition(my.car) > 0;   // a dead engine still lets one brake
     my.driving.skill = my.play.skill.wheel;
     my.driving.update(me, my.car, { dead: !goes, gas: goes && ahead(), back: back() && (goes || me.v > 0.5), hand: down('Space'), want: (down('KeyA', 'ArrowLeft') ? 1 : 0) - (down('KeyD', 'ArrowRight') ? 1 : 0) - (touch.on ? touch.x : 0) }, dt);
+    if (my.car.lamps) signs(my.car, 0, { brakes: !!my.driving.stops || down('Space'), back: me.v < -0.3 }, my.car.lamps);
   }
 
   /** Puts what the player moves in its place. */

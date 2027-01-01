@@ -69,6 +69,6 @@ function lift() { const { camera } = stage; if ($('#compare').hidden) camera.cle
 addEventListener('resize', lift); lift();
 addEventListener('keydown', (e) => { if (e.metaKey || e.ctrlKey || ['SELECT', 'INPUT'].includes(e.target.tagName)) return; if (e.code === 'ArrowRight') step(1); if (e.code === 'ArrowLeft') step(-1); if (e.code === 'KeyC' && !e.repeat) sound({ long: 0.6 }); });
 show(MODELS[ask] ? ask : 'seat_ibiza_5'); $('#wait').remove(); stage.run(() => { orbit.autoRotate = $('#turn').checked; });
-window.playground = { stage, MODELS, show, sound, cars, get shown() { return shown; } };
+window.playground = { stage, MODELS, show, sound, cars, get shown() { return shown; }, get car() { return car; } };
 // The others one after the other, so that all can be compared
 let last = performance.now(); for (const id of ids) { await test(MODELS[id]); if (performance.now() - last > 400) { last = performance.now(); table(); } await new Promise((r) => setTimeout(r)); } tell();

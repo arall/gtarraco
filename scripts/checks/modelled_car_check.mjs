@@ -1,4 +1,4 @@
-// A modelled car in the game itself: node scripts/checks/modelled_car_check.mjs OUTDIR NAME [times]      NAME as in the catalogue, `seat_leon_3`
+// A modelled car in the game itself: node scripts/checks/modelled_car_check.mjs OUTDIR NAME [times|before]      NAME as in the catalogue, `seat_leon_3`
 // Parked at the three distances, driven, its cabin, its door, dented, mended and dyed: a picture each. `times`: also frame times beside the same car by rule, in turns; only on a quiet machine.
 // Needs a server; PORT (5199) picks it. Ends with an error if the model did not come, a level is not worn, or the page complains.
 import { mkdirSync } from 'node:fs';
@@ -14,7 +14,9 @@ try {
   await page.setViewport({ width: 1440, height: 900 });
   await page.evaluateOnNewDocument(() => { window.WebSocket = class extends EventTarget { send() {} close() {} }; });
   await page.goto(`http://localhost:${process.env.PORT || 5199}/?plaza&tools&aa=msaa&lod=cpu#skip`); await page.waitForFunction('window.game', { timeout: 240000 });
-  await page.waitForFunction((n) => game.cars.kinds[n]?.fine, { timeout: 60000 }, name).catch(() => { throw new Error(`the model of ${name} did not come: "modelled" in the catalogue, files in public/cars/fine/?`); });
+  // 'before' takes matching views of a catalogue car before its first detailed model.
+  const before = times === 'before';
+  if (!before) await page.waitForFunction((n) => game.cars.kinds[n]?.fine, { timeout: 60000 }, name).catch(() => { throw new Error(`the model of ${name} did not come: "modelled" in the catalogue, files in public/cars/fine/?`); });
   const shot = async (n) => { await wait(900); await page.screenshot({ path: `${OUT}${n}.png` }); };
   await page.evaluate((n) => {
     const { cars, me } = game, T = cars.all[0].colour.constructor;
@@ -29,10 +31,11 @@ try {
     const worn = await page.evaluate(() => one.level); if (worn !== ['near', 'light', 'far'].indexOf(level)) faults.add(`parked ${level}: wears level ${worn}`);
   }
   await page.evaluate(() => { away(); game.put(-204, 56, Math.atan2(-100, -66)); place(); game.change(); }); await wait(3500);
-  const state = await page.evaluate(() => ({ mode: game.me.mode, modelled: !!game.car?.leaf })); if (state.mode !== 'car' || !state.modelled) throw new Error(`not in the modelled car: ${JSON.stringify(state)}`);
+  const state = await page.evaluate(() => ({ mode: game.me.mode, modelled: !!game.car?.leaf })); if (state.mode !== 'car' || state.modelled === before) throw new Error(`unexpected car: ${JSON.stringify(state)}`);
   const look = (yaw, pitch, third = true) => page.evaluate((y, p, t) => { game.third(t); game.look.held = true; game.look.yaw = y; game.look.pitch = p; }, yaw, pitch, third);
   for (const [n, yaw] of [['back', 0.5], ['side', 1.5], ['front', 2.6], ['right', -2.3]]) { await look(yaw, -0.02); await shot(`driven_${n}`); }
   for (const [n, yaw, pitch] of [['ahead', 0, -0.12], ['right', -0.7, -0.35], ['left', 1.1, -0.1], ['behind', 2.6, -0.1]]) { await look(yaw, pitch, false); await shot(`cabin_${n}`); }
+  if (!before) {
   await look(-2.2, 0); await page.evaluate(() => { game.car.leaf.matrixAutoUpdate = true; game.car.leaf.rotation.y = -1.1; }); await shot('door');
   await page.evaluate(() => {   // one blow on the nose, one on the driver's door
     const c = game.car, g = c.group, [L, W, , base] = [c.kind.L, c.kind.W, 0, c.kind.base], V = g.position.constructor; c.leaf.rotation.y = 0;
@@ -40,7 +43,8 @@ try {
   }); await look(-2.5, 0); await shot('dented');
   await look(0, -0.12, false); await shot('dented_cabin');
   await page.evaluate(() => { game.cars.mend(game.car); game.cars.paint(game.car, 0x27466f); }); await look(-2.5, 0); await shot('mended');
-  if (times) {
+  }
+  if (times === 'times') {
     const rows = {};
     for (let i = 0; i < 4; i++) for (const fine of i % 2 ? [true, false] : [false, true]) {
       await page.evaluate((n, f) => { const k = game.cars.kinds[n]; away(); window.kept ??= k.fine; k.fine = f ? kept : null; game.put(-204, 56, Math.atan2(-100, -66)); place(); game.change(); game.look.held = false; game.look.yaw = 0; }, name, fine); await wait(2500);

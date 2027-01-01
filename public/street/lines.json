@@ -26,7 +26,18 @@
   "plead": "[terrified, voice shaking, begging]",
   "after": "[furious, desperate, shouting into the distance]",
   "phone": "[agitated, out of breath, speaking on the phone]",
-  "alarm": "[shocked, shouting]"
+  "alarm": "[shocked, shouting]",
+  "brushed": "[mildly surprised, casual]",
+  "shoved": "[annoyed, raising voice]",
+  "fedup": "[fed up, firm, warning]",
+  "worried": "[worried, caring, hurried]",
+  "wary": "[wary, tense, recognising someone]",
+  "furious": "[angry, shouting from a car window]",
+  "dent": "[startled, annoyed, calling out]",
+  "friendly": "[friendly, casual, quick]",
+  "desk": "[professional, calm, on the phone]",
+  "chatty": "[relaxed, chatting with a neighbour]",
+  "timid": "[frightened, quiet, backing away]"
  },
  "voices": {
   "roger": {
@@ -111,6 +122,28 @@
   ],
   "player": [
    "jugador"
+  ],
+  "clerk": [
+   "montserrat",
+   "nuria",
+   "marc",
+   "carolina",
+   "paloma",
+   "juan"
+  ],
+  "cabbie": [
+   "jordi",
+   "carmelo",
+   "juan"
+  ],
+  "taxi_desk": [
+   "carolina"
+  ],
+  "police_desk": [
+   "roger"
+  ],
+  "ambulance_desk": [
+   "mariona"
   ]
  },
  "lines": [
@@ -1604,6 +1637,2296 @@
      "tone": "alarm",
      "by": "carolina",
      "language": "es"
+    }
+   ]
+  },
+  {
+   "id": "bump",
+   "group": "Empujones a pie",
+   "when": "You brush against somebody",
+   "when_es": "Rozas a alguien",
+   "who": "walker",
+   "say": [
+    {
+     "text": "Ep, compte.",
+     "es": "Eh, cuidado.",
+     "en": "Hey, careful.",
+     "tone": "brushed",
+     "by": "roger",
+     "language": "ca"
+    },
+    {
+     "text": "Perdona, eh?",
+     "es": "Perdona, ¿eh?",
+     "en": "Excuse me, hey?",
+     "tone": "brushed",
+     "by": "mariona",
+     "language": "ca"
+    },
+    {
+     "text": "Ui, perdó.",
+     "es": "Uy, perdón.",
+     "en": "Oh, sorry.",
+     "tone": "brushed",
+     "by": "marc",
+     "language": "ca"
+    },
+    {
+     "text": "Passa, passa.",
+     "es": "Pasa, pasa.",
+     "en": "Go on, go on.",
+     "tone": "brushed",
+     "by": "jordi",
+     "language": "ca"
+    },
+    {
+     "text": "Ai! Vigila, maco.",
+     "es": "¡Ay! Cuidado, majo.",
+     "en": "Oh! Careful, dear.",
+     "tone": "brushed",
+     "by": "montserrat",
+     "language": "ca"
+    },
+    {
+     "text": "Ei, que hi soc.",
+     "es": "Eh, que estoy aquí.",
+     "en": "Hey, I'm standing here.",
+     "tone": "brushed",
+     "by": "nuria",
+     "language": "ca"
+    },
+    {
+     "text": "Compte, home.",
+     "es": "Cuidado, hombre.",
+     "en": "Careful, man.",
+     "tone": "brushed",
+     "by": "carmelo",
+     "language": "es"
+    },
+    {
+     "text": "Perdona, no t'havia vist.",
+     "es": "Perdona, no te había visto.",
+     "en": "Sorry, I didn't see you.",
+     "tone": "brushed",
+     "by": "juan",
+     "language": "es"
+    },
+    {
+     "text": "Ui! Perdona.",
+     "es": "¡Uy! Perdona.",
+     "en": "Oops! Sorry.",
+     "tone": "brushed",
+     "by": "carolina",
+     "language": "es"
+    },
+    {
+     "text": "Amb compte, eh?",
+     "es": "Con cuidado, ¿eh?",
+     "en": "Careful, all right?",
+     "tone": "brushed",
+     "by": "paloma",
+     "language": "es"
+    }
+   ]
+  },
+  {
+   "id": "bump_hard",
+   "group": "Empujones a pie",
+   "when": "You run into somebody",
+   "when_es": "Chocas corriendo con alguien",
+   "who": "walker",
+   "say": [
+    {
+     "text": "Ep! Que jo també camino!",
+     "es": "¡Eh! ¡Que yo también camino!",
+     "en": "Hey! I'm walking here too!",
+     "tone": "shoved",
+     "by": "roger",
+     "language": "ca"
+    },
+    {
+     "text": "Però on vas tan de pressa?",
+     "es": "¿Pero adónde vas tan deprisa?",
+     "en": "Where are you off to in such a rush?",
+     "tone": "shoved",
+     "by": "mariona",
+     "language": "ca"
+    },
+    {
+     "text": "Hòstia, quina empenta!",
+     "es": "¡Hostia, qué empujón!",
+     "en": "Damn, what a shove!",
+     "tone": "shoved",
+     "by": "marc",
+     "language": "ca",
+     "rude": true
+    },
+    {
+     "text": "Ei! Mira endavant!",
+     "es": "¡Eh! ¡Mira hacia delante!",
+     "en": "Hey! Look ahead!",
+     "tone": "shoved",
+     "by": "marc",
+     "language": "ca"
+    },
+    {
+     "text": "Que no hi veus, tu?",
+     "es": "¿Tú no ves o qué?",
+     "en": "Can't you see, or what?",
+     "tone": "shoved",
+     "by": "jordi",
+     "language": "ca"
+    },
+    {
+     "text": "Ai, que em tires a terra!",
+     "es": "¡Ay, que me tiras al suelo!",
+     "en": "Oh, you'll knock me over!",
+     "tone": "shoved",
+     "by": "montserrat",
+     "language": "ca"
+    },
+    {
+     "text": "Ei! Una mica de respecte!",
+     "es": "¡Eh! ¡Un poco de respeto!",
+     "en": "Hey! A bit of respect!",
+     "tone": "shoved",
+     "by": "nuria",
+     "language": "ca"
+    },
+    {
+     "text": "Les curses, a l'estadi!",
+     "es": "¡Las carreras, al estadio!",
+     "en": "Go and race in the stadium!",
+     "tone": "shoved",
+     "by": "carmelo",
+     "language": "es"
+    },
+    {
+     "text": "Però bueno! I aquest cop?",
+     "es": "¡Pero bueno! ¿Y este golpe?",
+     "en": "Excuse me! What was that for?",
+     "tone": "shoved",
+     "by": "juan",
+     "language": "es"
+    },
+    {
+     "text": "Mira per on vas, collons!",
+     "es": "¡Mira por dónde vas, cojones!",
+     "en": "Look where you're going, damn it!",
+     "tone": "shoved",
+     "by": "juan",
+     "language": "es",
+     "rude": true
+    },
+    {
+     "text": "Ai! Quin mal, tu!",
+     "es": "¡Ay! ¡Qué daño, tú!",
+     "en": "Ow! That hurt!",
+     "tone": "shoved",
+     "by": "carolina",
+     "language": "es"
+    },
+    {
+     "text": "Que el carrer és ample, eh!",
+     "es": "¡Que la calle es ancha, eh!",
+     "en": "The street's wide enough, you know!",
+     "tone": "shoved",
+     "by": "paloma",
+     "language": "es"
+    }
+   ]
+  },
+  {
+   "id": "bump_again",
+   "group": "Empujones a pie",
+   "when": "You bump into the same one again and again",
+   "when_es": "Empujas al mismo una y otra vez",
+   "who": "walker",
+   "say": [
+    {
+     "text": "Una altra vegada i la tenim, eh?",
+     "es": "Otra vez y la tenemos, ¿eh?",
+     "en": "Once more and we'll have words.",
+     "tone": "fedup",
+     "by": "roger",
+     "language": "ca"
+    },
+    {
+     "text": "Ja n'hi ha prou! Deixa'm en pau!",
+     "es": "¡Ya está bien! ¡Déjame en paz!",
+     "en": "That's enough! Leave me alone!",
+     "tone": "fedup",
+     "by": "mariona",
+     "language": "ca"
+    },
+    {
+     "text": "Què et passa amb mi, a tu?",
+     "es": "¿Qué te pasa a ti conmigo?",
+     "en": "What's your problem with me?",
+     "tone": "fedup",
+     "by": "marc",
+     "language": "ca"
+    },
+    {
+     "text": "Toca'm un altre cop i veuràs.",
+     "es": "Tócame otra vez y verás.",
+     "en": "Touch me again and you'll see.",
+     "tone": "fedup",
+     "by": "jordi",
+     "language": "ca"
+    },
+    {
+     "text": "Que no tens res més a fer, tu?",
+     "es": "¿Tú no tienes nada mejor que hacer?",
+     "en": "Have you got nothing better to do?",
+     "tone": "fedup",
+     "by": "montserrat",
+     "language": "ca"
+    },
+    {
+     "text": "Para ja! Que crido la policia!",
+     "es": "¡Para ya! ¡Que llamo a la policía!",
+     "en": "Stop it! I'll call the police!",
+     "tone": "fedup",
+     "by": "nuria",
+     "language": "ca"
+    },
+    {
+     "text": "T'estàs buscant un problema, xaval.",
+     "es": "Te estás buscando un problema, chaval.",
+     "en": "You're asking for trouble, kid.",
+     "tone": "fedup",
+     "by": "carmelo",
+     "language": "es"
+    },
+    {
+     "text": "Prou! Què vols, brega?",
+     "es": "¡Basta! ¿Qué quieres, pelea?",
+     "en": "Enough! What do you want, a fight?",
+     "tone": "fedup",
+     "by": "juan",
+     "language": "es"
+    },
+    {
+     "text": "Una altra? Ja és a posta, oi?",
+     "es": "¿Otra? Ya es aposta, ¿no?",
+     "en": "Again? You're doing it on purpose, aren't you?",
+     "tone": "fedup",
+     "by": "carolina",
+     "language": "es"
+    },
+    {
+     "text": "Mira, no em toquis més.",
+     "es": "Mira, no me toques más.",
+     "en": "Look, don't touch me again.",
+     "tone": "fedup",
+     "by": "paloma",
+     "language": "es"
+    }
+   ]
+  },
+  {
+   "id": "bump_timid",
+   "group": "Empujones a pie",
+   "when": "You push a timid one again and again",
+   "when_es": "Empujas a un tímido una y otra vez",
+   "who": "walker",
+   "say": [
+    {
+     "text": "Deixa'm, sisplau. Ja me'n vaig.",
+     "es": "Déjame, por favor. Ya me voy.",
+     "en": "Leave me, please. I'm going.",
+     "tone": "timid",
+     "by": "roger",
+     "language": "ca"
+    },
+    {
+     "text": "No vull problemes, eh?",
+     "es": "No quiero problemas, ¿eh?",
+     "en": "I don't want any trouble.",
+     "tone": "timid",
+     "by": "mariona",
+     "language": "ca"
+    },
+    {
+     "text": "Val, val, ja m'aparto.",
+     "es": "Vale, vale, ya me aparto.",
+     "en": "Okay, okay, I'm moving.",
+     "tone": "timid",
+     "by": "marc",
+     "language": "ca"
+    },
+    {
+     "text": "D'acord, d'acord... Ja marxo.",
+     "es": "De acuerdo, de acuerdo... Ya me voy.",
+     "en": "All right, all right... I'm off.",
+     "tone": "timid",
+     "by": "jordi",
+     "language": "ca"
+    },
+    {
+     "text": "Ai, deixa'm estar, sisplau!",
+     "es": "¡Ay, déjame en paz, por favor!",
+     "en": "Oh, leave me alone, please!",
+     "tone": "timid",
+     "by": "montserrat",
+     "language": "ca"
+    },
+    {
+     "text": "Per favor, no em facis res.",
+     "es": "Por favor, no me hagas nada.",
+     "en": "Please don't hurt me.",
+     "tone": "timid",
+     "by": "nuria",
+     "language": "ca"
+    },
+    {
+     "text": "Ja me'n vaig, ja me'n vaig.",
+     "es": "Ya me voy, ya me voy.",
+     "en": "I'm going, I'm going.",
+     "tone": "timid",
+     "by": "carmelo",
+     "language": "es"
+    },
+    {
+     "text": "Perdona, perdona. No volia molestar.",
+     "es": "Perdona, perdona. No quería molestar.",
+     "en": "Sorry, sorry. I didn't mean to bother you.",
+     "tone": "timid",
+     "by": "juan",
+     "language": "es"
+    },
+    {
+     "text": "Sisplau, deixa'm passar.",
+     "es": "Por favor, déjame pasar.",
+     "en": "Please, let me through.",
+     "tone": "timid",
+     "by": "carolina",
+     "language": "es"
+    },
+    {
+     "text": "No, no... Ja me'n vaig jo.",
+     "es": "No, no... Ya me voy yo.",
+     "en": "No, no... I'll go.",
+     "tone": "timid",
+     "by": "paloma",
+     "language": "es"
+    }
+   ]
+  },
+  {
+   "id": "okay",
+   "group": "Después de un atropello",
+   "when": "Somebody goes to one who was run over",
+   "when_es": "Alguien se acerca al atropellado",
+   "who": "walker",
+   "say": [
+    {
+     "text": "Ei, em sents? No et moguis.",
+     "es": "Eh, ¿me oyes? No te muevas.",
+     "en": "Hey, can you hear me? Don't move.",
+     "tone": "worried",
+     "by": "roger",
+     "language": "ca"
+    },
+    {
+     "text": "Ai, mare! Estàs bé?",
+     "es": "¡Ay, madre! ¿Estás bien?",
+     "en": "Oh my God! Are you all right?",
+     "tone": "worried",
+     "by": "mariona",
+     "language": "ca"
+    },
+    {
+     "text": "T'has fet mal? Espera, espera.",
+     "es": "¿Te has hecho daño? Espera, espera.",
+     "en": "Are you hurt? Wait, wait.",
+     "tone": "worried",
+     "by": "marc",
+     "language": "ca"
+    },
+    {
+     "text": "Calma, que ja ve algú.",
+     "es": "Calma, que ya viene alguien.",
+     "en": "Easy, somebody's coming.",
+     "tone": "worried",
+     "by": "jordi",
+     "language": "ca"
+    },
+    {
+     "text": "Ai, Senyor! On et fa mal?",
+     "es": "¡Ay, Señor! ¿Dónde te duele?",
+     "en": "Oh Lord! Where does it hurt?",
+     "tone": "worried",
+     "by": "montserrat",
+     "language": "ca"
+    },
+    {
+     "text": "No t'aixequis encara, eh?",
+     "es": "No te levantes todavía, ¿eh?",
+     "en": "Don't get up yet, all right?",
+     "tone": "worried",
+     "by": "nuria",
+     "language": "ca"
+    },
+    {
+     "text": "Em sents? Respira tranquil.",
+     "es": "¿Me oyes? Respira tranquilo.",
+     "en": "Can you hear me? Breathe slowly.",
+     "tone": "worried",
+     "by": "carmelo",
+     "language": "es"
+    },
+    {
+     "text": "Ei, ei! Com estàs?",
+     "es": "¡Eh, eh! ¿Cómo estás?",
+     "en": "Hey, hey! How are you?",
+     "tone": "worried",
+     "by": "juan",
+     "language": "es"
+    },
+    {
+     "text": "Ai, pobre! Pots moure les cames?",
+     "es": "¡Ay, pobre! ¿Puedes mover las piernas?",
+     "en": "Oh, poor thing! Can you move your legs?",
+     "tone": "worried",
+     "by": "carolina",
+     "language": "es"
+    },
+    {
+     "text": "Estic aquí, d'acord? No et moguis.",
+     "es": "Estoy aquí, ¿vale? No te muevas.",
+     "en": "I'm here, okay? Don't move.",
+     "tone": "worried",
+     "by": "paloma",
+     "language": "es"
+    }
+   ]
+  },
+  {
+   "id": "okay_back",
+   "group": "Después de un atropello",
+   "when": "Who was run over answers",
+   "when_es": "El atropellado contesta",
+   "who": "walker",
+   "say": [
+    {
+     "text": "Em fa mal tot...",
+     "es": "Me duele todo...",
+     "en": "Everything hurts...",
+     "tone": "groan",
+     "by": "roger",
+     "language": "ca"
+    },
+    {
+     "text": "No ho sé... Estic marejada.",
+     "es": "No lo sé... Estoy mareada.",
+     "en": "I don't know... I feel dizzy.",
+     "tone": "groan",
+     "by": "mariona",
+     "language": "ca"
+    },
+    {
+     "text": "Crec que sí... Quin cop.",
+     "es": "Creo que sí... Vaya golpe.",
+     "en": "I think so... What a knock.",
+     "tone": "groan",
+     "by": "marc",
+     "language": "ca"
+    },
+    {
+     "text": "La cama... Ai, la cama.",
+     "es": "La pierna... Ay, la pierna.",
+     "en": "My leg... Oh, my leg.",
+     "tone": "groan",
+     "by": "jordi",
+     "language": "ca"
+    },
+    {
+     "text": "Ai... ajuda'm, sisplau.",
+     "es": "Ay... ayúdame, por favor.",
+     "en": "Oh... help me, please.",
+     "tone": "groan",
+     "by": "montserrat",
+     "language": "ca"
+    },
+    {
+     "text": "Has vist qui ha estat?",
+     "es": "¿Has visto quién ha sido?",
+     "en": "Did you see who it was?",
+     "tone": "groan",
+     "by": "nuria",
+     "language": "ca"
+    },
+    {
+     "text": "Estic bé... més o menys.",
+     "es": "Estoy bien... más o menos.",
+     "en": "I'm fine... more or less.",
+     "tone": "groan",
+     "by": "carmelo",
+     "language": "es"
+    },
+    {
+     "text": "Uf... deixa'm un moment.",
+     "es": "Uf... déjame un momento.",
+     "en": "Ugh... give me a moment.",
+     "tone": "groan",
+     "by": "juan",
+     "language": "es"
+    },
+    {
+     "text": "Em costa respirar...",
+     "es": "Me cuesta respirar...",
+     "en": "It's hard to breathe...",
+     "tone": "groan",
+     "by": "carolina",
+     "language": "es"
+    },
+    {
+     "text": "L'esquena... no, no em toquis.",
+     "es": "La espalda... no, no me toques.",
+     "en": "My back... no, don't touch me.",
+     "tone": "groan",
+     "by": "paloma",
+     "language": "es"
+    }
+   ]
+  },
+  {
+   "id": "known",
+   "group": "Te reconocen",
+   "when": "Somebody you ran over or robbed sees you again",
+   "when_es": "Te vuelve a ver alguien a quien atropellaste o robaste",
+   "who": "walker",
+   "say": [
+    {
+     "text": "A tu et conec. Tu em vas fer mal.",
+     "es": "A ti te conozco. Tú me hiciste daño.",
+     "en": "I know you. You hurt me.",
+     "tone": "wary",
+     "by": "roger",
+     "language": "ca"
+    },
+    {
+     "text": "Ets tu! No t'acostis, eh!",
+     "es": "¡Eres tú! ¡No te acerques, eh!",
+     "en": "It's you! Stay back!",
+     "tone": "wary",
+     "by": "mariona",
+     "language": "ca"
+    },
+    {
+     "text": "Mira qui hi ha. Encara em fa mal.",
+     "es": "Mira quién hay aquí. Todavía me duele.",
+     "en": "Look who it is. It still hurts.",
+     "tone": "wary",
+     "by": "marc",
+     "language": "ca"
+    },
+    {
+     "text": "Tu! Tens molta barra de passar per aquí!",
+     "es": "¡Tú! ¡Qué cara tienes de pasar por aquí!",
+     "en": "You! You've got a nerve coming round here!",
+     "tone": "wary",
+     "by": "jordi",
+     "language": "ca"
+    },
+    {
+     "text": "Ai, no... Una altra vegada aquest.",
+     "es": "Ay, no... Otra vez este.",
+     "en": "Oh, no... Him again.",
+     "tone": "wary",
+     "by": "montserrat",
+     "language": "ca"
+    },
+    {
+     "text": "La teva cara no se m'oblida, saps?",
+     "es": "Tu cara no se me olvida, ¿sabes?",
+     "en": "I don't forget your face, you know.",
+     "tone": "wary",
+     "by": "nuria",
+     "language": "ca"
+    },
+    {
+     "text": "Home... Tu i jo ja ens coneixem.",
+     "es": "Hombre... Tú y yo ya nos conocemos.",
+     "en": "Well, well... We've already met.",
+     "tone": "wary",
+     "by": "carmelo",
+     "language": "es"
+    },
+    {
+     "text": "Ei! Tu ets el de l'altre dia!",
+     "es": "¡Eh! ¡Tú eres el del otro día!",
+     "en": "Hey! You're the one from the other day!",
+     "tone": "wary",
+     "by": "juan",
+     "language": "es"
+    },
+    {
+     "text": "Tu? No, no, ni t'acostis.",
+     "es": "¿Tú? No, no, ni te acerques.",
+     "en": "You? No, no, don't come near me.",
+     "tone": "wary",
+     "by": "carolina",
+     "language": "es"
+    },
+    {
+     "text": "Em deus una disculpa, tu.",
+     "es": "Me debes una disculpa, tú.",
+     "en": "You owe me an apology.",
+     "tone": "wary",
+     "by": "paloma",
+     "language": "es"
+    },
+    {
+     "text": "Tu, malparit! Encara vaig coix!",
+     "es": "¡Tú, malnacido! ¡Aún voy cojo!",
+     "en": "You bastard! I'm still limping!",
+     "tone": "wary",
+     "by": "roger",
+     "language": "ca",
+     "rude": true
+    },
+    {
+     "text": "Hòstia, el cabró de l'altre dia!",
+     "es": "¡Hostia, el cabrón del otro día!",
+     "en": "Damn, the bastard from the other day!",
+     "tone": "wary",
+     "by": "juan",
+     "language": "es",
+     "rude": true
+    }
+   ]
+  },
+  {
+   "id": "known_timid",
+   "group": "Te reconocen",
+   "when": "A timid one you ran over or robbed sees you again",
+   "when_es": "Te vuelve a ver un tímido a quien atropellaste o robaste",
+   "who": "walker",
+   "say": [
+    {
+     "text": "Tu no... Un altre cop no.",
+     "es": "Tú no... Otra vez no.",
+     "en": "Not you... Not again.",
+     "tone": "timid",
+     "by": "roger",
+     "language": "ca"
+    },
+    {
+     "text": "Ai, no! És ell!",
+     "es": "¡Ay, no! ¡Es él!",
+     "en": "Oh no! It's him!",
+     "tone": "timid",
+     "by": "mariona",
+     "language": "ca"
+    },
+    {
+     "text": "Hòstia, aquest... Jo marxo.",
+     "es": "Hostia, este... Yo me voy.",
+     "en": "Damn, him... I'm off.",
+     "tone": "timid",
+     "by": "marc",
+     "language": "ca"
+    },
+    {
+     "text": "No, no, no. Amb tu no vull res.",
+     "es": "No, no, no. Contigo no quiero nada.",
+     "en": "No, no, no. I want nothing to do with you.",
+     "tone": "timid",
+     "by": "jordi",
+     "language": "ca"
+    },
+    {
+     "text": "Verge santa, l'home aquell!",
+     "es": "¡Virgen santa, el hombre aquel!",
+     "en": "Good heavens, that man!",
+     "tone": "timid",
+     "by": "montserrat",
+     "language": "ca"
+    },
+    {
+     "text": "No t'acostis, sisplau!",
+     "es": "¡No te acerques, por favor!",
+     "en": "Don't come near me, please!",
+     "tone": "timid",
+     "by": "nuria",
+     "language": "ca"
+    },
+    {
+     "text": "Un altre cop tu no, sisplau.",
+     "es": "Otra vez tú no, por favor.",
+     "en": "Not you again, please.",
+     "tone": "timid",
+     "by": "carmelo",
+     "language": "es"
+    },
+    {
+     "text": "Ostres, és aquell! Me'n vaig.",
+     "es": "¡Ostras, es aquel! Me voy.",
+     "en": "Oh no, it's that one! I'm leaving.",
+     "tone": "timid",
+     "by": "juan",
+     "language": "es"
+    },
+    {
+     "text": "No, no... Aquest és el que em va fer mal.",
+     "es": "No, no... Este es el que me hizo daño.",
+     "en": "No, no... That's the one who hurt me.",
+     "tone": "timid",
+     "by": "carolina",
+     "language": "es"
+    },
+    {
+     "text": "Deixa'm en pau, eh? Deixa'm en pau.",
+     "es": "Déjame en paz, ¿eh? Déjame en paz.",
+     "en": "Leave me alone, all right? Leave me alone.",
+     "tone": "timid",
+     "by": "paloma",
+     "language": "es"
+    }
+   ]
+  },
+  {
+   "id": "wait_more",
+   "group": "Conductores que esperan",
+   "when": "You still stand before his car",
+   "when_es": "Sigues a pie delante de su coche",
+   "who": "driver",
+   "say": [
+    {
+     "text": "Et vols apartar d'una vegada?",
+     "es": "¿Te quieres apartar de una vez?",
+     "en": "Will you move, for once?",
+     "tone": "furious",
+     "by": "mariona",
+     "language": "ca"
+    },
+    {
+     "text": "Que no et penses moure o què?",
+     "es": "¿No piensas moverte o qué?",
+     "en": "Aren't you going to move, or what?",
+     "tone": "furious",
+     "by": "marc",
+     "language": "ca"
+    },
+    {
+     "text": "Surt del mig, collons!",
+     "es": "¡Quítate de en medio, cojones!",
+     "en": "Get out of the way, damn it!",
+     "tone": "furious",
+     "by": "jordi",
+     "language": "ca",
+     "rude": true
+    },
+    {
+     "text": "Vinga, home, que no tinc tot el dia!",
+     "es": "¡Venga, hombre, que no tengo todo el día!",
+     "en": "Come on, man, I haven't got all day!",
+     "tone": "furious",
+     "by": "jordi",
+     "language": "ca"
+    },
+    {
+     "text": "La vorera és allà, eh!",
+     "es": "¡La acera está ahí, eh!",
+     "en": "The pavement is over there!",
+     "tone": "furious",
+     "by": "montserrat",
+     "language": "ca"
+    },
+    {
+     "text": "Però què hi fas, aquí al mig?",
+     "es": "¿Pero qué haces ahí en medio?",
+     "en": "What are you doing in the middle there?",
+     "tone": "furious",
+     "by": "nuria",
+     "language": "ca"
+    },
+    {
+     "text": "Que t'apartis ja, cony!",
+     "es": "¡Que te quites ya, coño!",
+     "en": "Move it, for fuck's sake!",
+     "tone": "furious",
+     "by": "carmelo",
+     "language": "es",
+     "rude": true
+    },
+    {
+     "text": "Escolta, que això és un carrer.",
+     "es": "Oye, que esto es una calle.",
+     "en": "Listen, this is a road.",
+     "tone": "furious",
+     "by": "carmelo",
+     "language": "es"
+    },
+    {
+     "text": "Va en sèrio? Aparta't!",
+     "es": "¿Va en serio? ¡Aparta!",
+     "en": "Are you serious? Move!",
+     "tone": "furious",
+     "by": "juan",
+     "language": "es"
+    },
+    {
+     "text": "Que et moguis, home, que et moguis!",
+     "es": "¡Que te muevas, hombre, que te muevas!",
+     "en": "Move, man, move!",
+     "tone": "furious",
+     "by": "carolina",
+     "language": "es"
+    },
+    {
+     "text": "T'ho he de demanar per escrit?",
+     "es": "¿Te lo tengo que pedir por escrito?",
+     "en": "Do I have to put it in writing?",
+     "tone": "furious",
+     "by": "paloma",
+     "language": "es"
+    }
+   ]
+  },
+  {
+   "id": "wait_car",
+   "group": "Conductores que esperan",
+   "when": "Your car stands in his way",
+   "when_es": "Tu coche le corta el paso",
+   "who": "driver",
+   "say": [
+    {
+     "text": "Ei! Pots moure el cotxe?",
+     "es": "¡Eh! ¿Puedes mover el coche?",
+     "en": "Hey! Can you move that car?",
+     "tone": "wait",
+     "by": "mariona",
+     "language": "ca"
+    },
+    {
+     "text": "Aquí no es pot parar, eh!",
+     "es": "¡Aquí no se puede parar, eh!",
+     "en": "You can't stop here!",
+     "tone": "wait",
+     "by": "marc",
+     "language": "ca"
+    },
+    {
+     "text": "De qui és aquest cotxe?",
+     "es": "¿De quién es este coche?",
+     "en": "Whose car is this?",
+     "tone": "wait",
+     "by": "jordi",
+     "language": "ca"
+    },
+    {
+     "text": "Perdoni! Que no puc passar!",
+     "es": "¡Oiga! ¡Que no puedo pasar!",
+     "en": "Excuse me! I can't get past!",
+     "tone": "wait",
+     "by": "montserrat",
+     "language": "ca"
+    },
+    {
+     "text": "Tira una mica endavant, va!",
+     "es": "¡Tira un poco hacia delante, va!",
+     "en": "Pull forward a bit, come on!",
+     "tone": "wait",
+     "by": "nuria",
+     "language": "ca"
+    },
+    {
+     "text": "Aquest cotxe és teu?",
+     "es": "¿Ese coche es tuyo?",
+     "en": "Is that car yours?",
+     "tone": "wait",
+     "by": "carmelo",
+     "language": "es"
+    },
+    {
+     "text": "Ei, que talles el carrer!",
+     "es": "¡Eh, que cortas la calle!",
+     "en": "Hey, you're blocking the street!",
+     "tone": "wait",
+     "by": "juan",
+     "language": "es"
+    },
+    {
+     "text": "Treu el cotxe, sisplau!",
+     "es": "¡Quita el coche, por favor!",
+     "en": "Move the car, please!",
+     "tone": "wait",
+     "by": "carolina",
+     "language": "es"
+    },
+    {
+     "text": "Quin lloc per parar, eh?",
+     "es": "Vaya sitio para pararse, ¿eh?",
+     "en": "Great place to stop, huh?",
+     "tone": "wait",
+     "by": "paloma",
+     "language": "es"
+    }
+   ]
+  },
+  {
+   "id": "wait_car_more",
+   "group": "Conductores que esperan",
+   "when": "Your car still stands there",
+   "when_es": "Tu coche sigue ahí",
+   "who": "driver",
+   "say": [
+    {
+     "text": "Que treguis el cotxe, home!",
+     "es": "¡Que quites el coche, hombre!",
+     "en": "Move the car, man!",
+     "tone": "furious",
+     "by": "mariona",
+     "language": "ca"
+    },
+    {
+     "text": "Trucaré a la grua, eh!",
+     "es": "¡Voy a llamar a la grúa, eh!",
+     "en": "I'm calling the tow truck!",
+     "tone": "furious",
+     "by": "marc",
+     "language": "ca"
+    },
+    {
+     "text": "Però qui collons deixa això aquí?",
+     "es": "¿Pero quién cojones deja esto aquí?",
+     "en": "Who the hell leaves that here?",
+     "tone": "furious",
+     "by": "jordi",
+     "language": "ca",
+     "rude": true
+    },
+    {
+     "text": "Mig carrer parat per tu!",
+     "es": "¡Media calle parada por ti!",
+     "en": "Half the street's stuck because of you!",
+     "tone": "furious",
+     "by": "jordi",
+     "language": "ca"
+    },
+    {
+     "text": "Quina cara més dura, de veritat!",
+     "es": "¡Qué cara más dura, de verdad!",
+     "en": "What a nerve, honestly!",
+     "tone": "furious",
+     "by": "montserrat",
+     "language": "ca"
+    },
+    {
+     "text": "Que no veus la cua que hi ha?",
+     "es": "¿No ves la cola que hay?",
+     "en": "Can't you see the queue?",
+     "tone": "furious",
+     "by": "nuria",
+     "language": "ca"
+    },
+    {
+     "text": "Mou aquest trasto d'una vegada!",
+     "es": "¡Mueve ese trasto de una vez!",
+     "en": "Move that heap, will you!",
+     "tone": "furious",
+     "by": "carmelo",
+     "language": "es"
+    },
+    {
+     "text": "Aparca com les persones!",
+     "es": "¡Aparca como las personas!",
+     "en": "Park like a normal person!",
+     "tone": "furious",
+     "by": "juan",
+     "language": "es"
+    },
+    {
+     "text": "Això és increïble. Increïble!",
+     "es": "Esto es increíble. ¡Increíble!",
+     "en": "This is unbelievable. Unbelievable!",
+     "tone": "furious",
+     "by": "carolina",
+     "language": "es"
+    },
+    {
+     "text": "T'has comprat el carrer o què?",
+     "es": "¿Te has comprado la calle o qué?",
+     "en": "Did you buy the street, or what?",
+     "tone": "furious",
+     "by": "paloma",
+     "language": "es"
+    }
+   ]
+  },
+  {
+   "id": "dented",
+   "group": "Golpes a su coche",
+   "when": "You knock against his car",
+   "when_es": "Le das un golpe flojo al coche",
+   "who": "driver",
+   "say": [
+    {
+     "text": "Ep! M'has tocat!",
+     "es": "¡Eh! ¡Me has dado!",
+     "en": "Hey! You hit me!",
+     "tone": "dent",
+     "by": "mariona",
+     "language": "ca"
+    },
+    {
+     "text": "Ei, ei! El para-xocs!",
+     "es": "¡Eh, eh! ¡El parachoques!",
+     "en": "Hey, hey! My bumper!",
+     "tone": "dent",
+     "by": "marc",
+     "language": "ca"
+    },
+    {
+     "text": "Que tens els frens de broma?",
+     "es": "¿Llevas los frenos de adorno?",
+     "en": "Are your brakes just for show?",
+     "tone": "dent",
+     "by": "jordi",
+     "language": "ca"
+    },
+    {
+     "text": "Ai! Que m'has ratllat el cotxe!",
+     "es": "¡Ay! ¡Que me has rayado el coche!",
+     "en": "Oh! You've scratched my car!",
+     "tone": "dent",
+     "by": "montserrat",
+     "language": "ca"
+    },
+    {
+     "text": "Fantàstic. Acabat de pintar.",
+     "es": "Fantástico. Recién pintado.",
+     "en": "Fantastic. Just had it painted.",
+     "tone": "dent",
+     "by": "nuria",
+     "language": "ca"
+    },
+    {
+     "text": "Ep! Això m'ho pagues!",
+     "es": "¡Eh! ¡Eso me lo pagas!",
+     "en": "Hey! You're paying for that!",
+     "tone": "dent",
+     "by": "carmelo",
+     "language": "es"
+    },
+    {
+     "text": "Però tu on miraves?",
+     "es": "¿Pero tú dónde mirabas?",
+     "en": "Where were you looking?",
+     "tone": "dent",
+     "by": "juan",
+     "language": "es"
+    },
+    {
+     "text": "Ui! Quin ensurt m'has donat!",
+     "es": "¡Uy! ¡Qué susto me has dado!",
+     "en": "Oh! You gave me a fright!",
+     "tone": "dent",
+     "by": "carolina",
+     "language": "es"
+    },
+    {
+     "text": "Espero que tinguis assegurança.",
+     "es": "Espero que tengas seguro.",
+     "en": "I hope you're insured.",
+     "tone": "dent",
+     "by": "paloma",
+     "language": "es"
+    }
+   ]
+  },
+  {
+   "id": "dented_hard",
+   "group": "Golpes a su coche",
+   "when": "You crash into his car",
+   "when_es": "Le das un buen golpe al coche",
+   "who": "driver",
+   "say": [
+    {
+     "text": "El cotxe! Mira com l'has deixat!",
+     "es": "¡El coche! ¡Mira cómo lo has dejado!",
+     "en": "My car! Look what you've done to it!",
+     "tone": "furious",
+     "by": "mariona",
+     "language": "ca"
+    },
+    {
+     "text": "Estàs boig? Que ens matem!",
+     "es": "¿Estás loco? ¡Que nos matamos!",
+     "en": "Are you mad? You'll kill us!",
+     "tone": "furious",
+     "by": "marc",
+     "language": "ca"
+    },
+    {
+     "text": "Me cago en tot! El cotxe nou!",
+     "es": "¡Me cago en todo! ¡El coche nuevo!",
+     "en": "Damn it all! My new car!",
+     "tone": "furious",
+     "by": "jordi",
+     "language": "ca",
+     "rude": true
+    },
+    {
+     "text": "Però què has fet, desgraciat?",
+     "es": "¿Pero qué has hecho, desgraciado?",
+     "en": "What have you done, you wretch?",
+     "tone": "furious",
+     "by": "jordi",
+     "language": "ca"
+    },
+    {
+     "text": "Ai, Déu meu! Quin cop!",
+     "es": "¡Ay, Dios mío! ¡Qué golpe!",
+     "en": "Oh my God! What a crash!",
+     "tone": "furious",
+     "by": "montserrat",
+     "language": "ca"
+    },
+    {
+     "text": "Destrossat! Me l'has destrossat!",
+     "es": "¡Destrozado! ¡Me lo has destrozado!",
+     "en": "Wrecked! You've wrecked it!",
+     "tone": "furious",
+     "by": "nuria",
+     "language": "ca"
+    },
+    {
+     "text": "Però què has fet, animal!",
+     "es": "¡Pero qué has hecho, animal!",
+     "en": "What have you done, you animal!",
+     "tone": "furious",
+     "by": "carmelo",
+     "language": "es"
+    },
+    {
+     "text": "Encara el pago, aquest cotxe!",
+     "es": "¡Aún estoy pagando este coche!",
+     "en": "I'm still paying for this car!",
+     "tone": "furious",
+     "by": "juan",
+     "language": "es"
+    },
+    {
+     "text": "El coll... Ai, el coll!",
+     "es": "El cuello... ¡Ay, el cuello!",
+     "en": "My neck... Oh, my neck!",
+     "tone": "furious",
+     "by": "carolina",
+     "language": "es"
+    },
+    {
+     "text": "Els papers! Vull els teus papers!",
+     "es": "¡Los papeles! ¡Quiero tus papeles!",
+     "en": "Your papers! I want your papers!",
+     "tone": "furious",
+     "by": "paloma",
+     "language": "es"
+    }
+   ]
+  },
+  {
+   "id": "clerk_hi",
+   "group": "Tiendas y bares",
+   "when": "You come to the counter",
+   "when_es": "Llegas al mostrador",
+   "who": "clerk",
+   "say": [
+    {
+     "text": "Bon dia, digui'm.",
+     "es": "Buenas, dígame.",
+     "en": "Hello, what can I get you?",
+     "tone": "friendly",
+     "by": "montserrat",
+     "language": "ca"
+    },
+    {
+     "text": "Hola! Què et poso?",
+     "es": "¡Hola! ¿Qué te pongo?",
+     "en": "Hi! What'll it be?",
+     "tone": "friendly",
+     "by": "nuria",
+     "language": "ca"
+    },
+    {
+     "text": "Bones! Tu diràs.",
+     "es": "¡Buenas! Tú dirás.",
+     "en": "Hello! Go ahead.",
+     "tone": "friendly",
+     "by": "marc",
+     "language": "ca"
+    },
+    {
+     "text": "Hola, ara t'atenc.",
+     "es": "Hola, ahora te atiendo.",
+     "en": "Hi, I'll be right with you.",
+     "tone": "friendly",
+     "by": "carolina",
+     "language": "es"
+    },
+    {
+     "text": "Hola, què necessites?",
+     "es": "Hola, ¿qué necesitas?",
+     "en": "Hello, what do you need?",
+     "tone": "friendly",
+     "by": "paloma",
+     "language": "es"
+    },
+    {
+     "text": "Bones! Què serà?",
+     "es": "¡Buenas! ¿Qué va a ser?",
+     "en": "Hello! What will it be?",
+     "tone": "friendly",
+     "by": "juan",
+     "language": "es"
+    }
+   ]
+  },
+  {
+   "id": "clerk_thanks",
+   "group": "Tiendas y bares",
+   "when": "You buy something",
+   "when_es": "Compras algo",
+   "who": "clerk",
+   "say": [
+    {
+     "text": "Moltes gràcies, maco.",
+     "es": "Muchas gracias, majo.",
+     "en": "Thank you very much, dear.",
+     "tone": "friendly",
+     "by": "montserrat",
+     "language": "ca"
+    },
+    {
+     "text": "Perfecte, gràcies!",
+     "es": "¡Perfecto, gracias!",
+     "en": "Perfect, thanks!",
+     "tone": "friendly",
+     "by": "nuria",
+     "language": "ca"
+    },
+    {
+     "text": "Aquí ho tens.",
+     "es": "Aquí lo tienes.",
+     "en": "Here you are.",
+     "tone": "friendly",
+     "by": "marc",
+     "language": "ca"
+    },
+    {
+     "text": "Gràcies! Vols bossa?",
+     "es": "¡Gracias! ¿Quieres bolsa?",
+     "en": "Thanks! Do you want a bag?",
+     "tone": "friendly",
+     "by": "carolina",
+     "language": "es"
+    },
+    {
+     "text": "Molt bé, gràcies.",
+     "es": "Muy bien, gracias.",
+     "en": "Very good, thank you.",
+     "tone": "friendly",
+     "by": "paloma",
+     "language": "es"
+    },
+    {
+     "text": "Ja està, gràcies.",
+     "es": "Listo, gracias.",
+     "en": "All done, thanks.",
+     "tone": "friendly",
+     "by": "juan",
+     "language": "es"
+    }
+   ]
+  },
+  {
+   "id": "clerk_short",
+   "group": "Tiendas y bares",
+   "when": "You have not enough money",
+   "when_es": "No te llega el dinero",
+   "who": "clerk",
+   "say": [
+    {
+     "text": "Ai, no t'arriba, eh?",
+     "es": "Ay, no te llega, ¿eh?",
+     "en": "Oh, you're a bit short.",
+     "tone": "friendly",
+     "by": "montserrat",
+     "language": "ca"
+    },
+    {
+     "text": "Em sap greu, no n'hi ha prou.",
+     "es": "Lo siento, no es suficiente.",
+     "en": "Sorry, that's not enough.",
+     "tone": "friendly",
+     "by": "nuria",
+     "language": "ca"
+    },
+    {
+     "text": "Et falten uns quants euros.",
+     "es": "Te faltan unos cuantos euros.",
+     "en": "You're a few euros short.",
+     "tone": "friendly",
+     "by": "marc",
+     "language": "ca"
+    },
+    {
+     "text": "La targeta no passa.",
+     "es": "La tarjeta no pasa.",
+     "en": "Your card won't go through.",
+     "tone": "friendly",
+     "by": "carolina",
+     "language": "es"
+    },
+    {
+     "text": "Amb això no en fem prou.",
+     "es": "Con esto no nos llega.",
+     "en": "This won't cover it.",
+     "tone": "friendly",
+     "by": "paloma",
+     "language": "es"
+    },
+    {
+     "text": "Fiar, no fiem, eh?",
+     "es": "Fiar, no fiamos, ¿eh?",
+     "en": "We don't give credit, all right?",
+     "tone": "friendly",
+     "by": "juan",
+     "language": "es"
+    }
+   ]
+  },
+  {
+   "id": "clerk_bye",
+   "group": "Tiendas y bares",
+   "when": "You leave",
+   "when_es": "Te vas",
+   "who": "clerk",
+   "say": [
+    {
+     "text": "Adéu, que vagi bé!",
+     "es": "¡Adiós, que vaya bien!",
+     "en": "Bye, take care!",
+     "tone": "friendly",
+     "by": "montserrat",
+     "language": "ca"
+    },
+    {
+     "text": "Apa, fins ara!",
+     "es": "¡Venga, hasta luego!",
+     "en": "Right, see you!",
+     "tone": "friendly",
+     "by": "nuria",
+     "language": "ca"
+    },
+    {
+     "text": "Vinga, a reveure.",
+     "es": "Venga, nos vemos.",
+     "en": "Right, see you around.",
+     "tone": "friendly",
+     "by": "marc",
+     "language": "ca"
+    },
+    {
+     "text": "Que tinguis un bon dia!",
+     "es": "¡Que tengas un buen día!",
+     "en": "Have a nice day!",
+     "tone": "friendly",
+     "by": "carolina",
+     "language": "es"
+    },
+    {
+     "text": "Fins aviat!",
+     "es": "¡Hasta pronto!",
+     "en": "See you soon!",
+     "tone": "friendly",
+     "by": "paloma",
+     "language": "es"
+    },
+    {
+     "text": "Adéu, adéu!",
+     "es": "¡Hasta luego!",
+     "en": "Bye now!",
+     "tone": "friendly",
+     "by": "juan",
+     "language": "es"
+    }
+   ]
+  },
+  {
+   "id": "taxi_sent",
+   "group": "Teléfono y taxi",
+   "when": "Radio Taxi takes the call",
+   "when_es": "Radio Taxi coge el aviso",
+   "who": "taxi_desk",
+   "say": [
+    {
+     "text": "Ràdio Taxi, digui. D'acord, ara n'hi envio un.",
+     "es": "Radio Taxi, dígame. De acuerdo, ahora le mando uno.",
+     "en": "Radio Taxi, hello. All right, I'm sending you one now.",
+     "tone": "desk",
+     "by": "carolina",
+     "language": "es"
+    },
+    {
+     "text": "Ràdio Taxi. Molt bé, el cotxe ja va cap allà.",
+     "es": "Radio Taxi. Muy bien, el coche ya va para allá.",
+     "en": "Radio Taxi. Very good, the car is on its way.",
+     "tone": "desk",
+     "by": "carolina",
+     "language": "es"
+    }
+   ]
+  },
+  {
+   "id": "taxi_fail",
+   "group": "Teléfono y taxi",
+   "when": "No taxi can come",
+   "when_es": "No puede ir ningún taxi",
+   "who": "taxi_desk",
+   "say": [
+    {
+     "text": "Em sap greu, ara no hi podem arribar.",
+     "es": "Lo siento, ahora no podemos llegar ahí.",
+     "en": "I'm sorry, we can't get there right now.",
+     "tone": "desk",
+     "by": "carolina",
+     "language": "es"
+    }
+   ]
+  },
+  {
+   "id": "police_sent",
+   "group": "Teléfono y taxi",
+   "when": "The Guàrdia Urbana takes the call",
+   "when_es": "La Guàrdia Urbana coge el aviso",
+   "who": "police_desk",
+   "say": [
+    {
+     "text": "Guàrdia Urbana, digui. Entesos, enviem una patrulla.",
+     "es": "Guardia Urbana, dígame. Entendido, mandamos una patrulla.",
+     "en": "Guàrdia Urbana, hello. Understood, we're sending a patrol.",
+     "tone": "desk",
+     "by": "roger",
+     "language": "ca"
+    },
+    {
+     "text": "Guàrdia Urbana. D'acord, no es mogui d'on és.",
+     "es": "Guardia Urbana. De acuerdo, no se mueva de donde está.",
+     "en": "Guàrdia Urbana. All right, stay where you are.",
+     "tone": "desk",
+     "by": "roger",
+     "language": "ca"
+    }
+   ]
+  },
+  {
+   "id": "police_fail",
+   "group": "Teléfono y taxi",
+   "when": "No patrol can come",
+   "when_es": "No puede ir ninguna patrulla",
+   "who": "police_desk",
+   "say": [
+    {
+     "text": "Ara mateix no hi podem accedir. Torni a trucar.",
+     "es": "Ahora mismo no podemos acceder. Vuelva a llamar.",
+     "en": "We can't get there right now. Please call again.",
+     "tone": "desk",
+     "by": "roger",
+     "language": "ca"
+    }
+   ]
+  },
+  {
+   "id": "ambulance_sent",
+   "group": "Teléfono y taxi",
+   "when": "112 takes the call",
+   "when_es": "El 112 coge el aviso",
+   "who": "ambulance_desk",
+   "say": [
+    {
+     "text": "112, quina és l'emergència? D'acord, l'ambulància ja surt.",
+     "es": "112, ¿cuál es la emergencia? De acuerdo, la ambulancia ya sale.",
+     "en": "112, what's your emergency? All right, the ambulance is leaving now.",
+     "tone": "desk",
+     "by": "mariona",
+     "language": "ca"
+    },
+    {
+     "text": "112, digui'm. Molt bé, ja venen. No pengi.",
+     "es": "112, dígame. Muy bien, ya van. No cuelgue.",
+     "en": "112, go ahead. Very good, they're coming. Don't hang up.",
+     "tone": "desk",
+     "by": "mariona",
+     "language": "ca"
+    }
+   ]
+  },
+  {
+   "id": "ambulance_fail",
+   "group": "Teléfono y taxi",
+   "when": "No ambulance can come",
+   "when_es": "No puede ir ninguna ambulancia",
+   "who": "ambulance_desk",
+   "say": [
+    {
+     "text": "L'ambulància no hi pot arribar. Busqui un carrer més ample.",
+     "es": "La ambulancia no puede llegar. Busque una calle más ancha.",
+     "en": "The ambulance can't get there. Find a wider street.",
+     "tone": "desk",
+     "by": "mariona",
+     "language": "ca"
+    }
+   ]
+  },
+  {
+   "id": "taxi_here",
+   "group": "Teléfono y taxi",
+   "when": "The taxi has come",
+   "when_es": "El taxi ha llegado",
+   "who": "cabbie",
+   "say": [
+    {
+     "text": "Hola, soc el taxi. Ja soc aquí.",
+     "es": "Hola, soy el taxi. Ya estoy aquí.",
+     "en": "Hello, it's the taxi. I'm here.",
+     "tone": "friendly",
+     "by": "jordi",
+     "language": "ca"
+    },
+    {
+     "text": "Soc el taxista. Soc a la porta.",
+     "es": "Soy el taxista. Estoy en la puerta.",
+     "en": "It's the taxi driver. I'm outside.",
+     "tone": "friendly",
+     "by": "carmelo",
+     "language": "es"
+    },
+    {
+     "text": "El taxi ja és aquí, quan vulgui.",
+     "es": "El taxi ya está aquí, cuando quiera.",
+     "en": "Your taxi is here, whenever you're ready.",
+     "tone": "friendly",
+     "by": "juan",
+     "language": "es"
+    }
+   ]
+  },
+  {
+   "id": "taxi_go",
+   "group": "Teléfono y taxi",
+   "when": "You get in",
+   "when_es": "Te subes",
+   "who": "cabbie",
+   "say": [
+    {
+     "text": "Bon dia! Cordi's, que marxem.",
+     "es": "¡Buenas! Abróchese, que nos vamos.",
+     "en": "Hello! Buckle up, off we go.",
+     "tone": "friendly",
+     "by": "jordi",
+     "language": "ca"
+    },
+    {
+     "text": "Bones. Cap allà anem.",
+     "es": "Buenas. Vamos para allá.",
+     "en": "Hello. On our way.",
+     "tone": "friendly",
+     "by": "carmelo",
+     "language": "es"
+    },
+    {
+     "text": "Hola! Cap allà anem.",
+     "es": "¡Hola! Para allá vamos.",
+     "en": "Hi! Here we go.",
+     "tone": "friendly",
+     "by": "juan",
+     "language": "es"
+    }
+   ]
+  },
+  {
+   "id": "taxi_paid",
+   "group": "Teléfono y taxi",
+   "when": "You are there",
+   "when_es": "Habéis llegado",
+   "who": "cabbie",
+   "say": [
+    {
+     "text": "Ja hi som. Que vagi bé!",
+     "es": "Ya estamos. ¡Que vaya bien!",
+     "en": "Here we are. Take care!",
+     "tone": "friendly",
+     "by": "jordi",
+     "language": "ca"
+    },
+    {
+     "text": "Ja hem arribat. Gràcies, eh?",
+     "es": "Hemos llegado. Gracias, ¿eh?",
+     "en": "We're here. Thanks, all right?",
+     "tone": "friendly",
+     "by": "carmelo",
+     "language": "es"
+    },
+    {
+     "text": "Aquí el deixo. Bon dia!",
+     "es": "Aquí le dejo. ¡Buen día!",
+     "en": "I'll drop you here. Have a good day!",
+     "tone": "friendly",
+     "by": "juan",
+     "language": "es"
+    }
+   ]
+  },
+  {
+   "id": "chat_ask",
+   "group": "Charlas entre vecinos",
+   "when": "Two neighbours talk: one begins",
+   "when_es": "Dos vecinos charlan: uno empieza",
+   "who": "walker",
+   "say": [
+    {
+     "text": "Quin temps més boig, no?",
+     "es": "Qué tiempo más loco, ¿no?",
+     "en": "Crazy weather, isn't it?",
+     "tone": "chatty",
+     "by": "roger",
+     "language": "ca",
+     "topic": "temps"
+    },
+    {
+     "text": "Has vist quin temps que fa?",
+     "es": "¿Has visto qué tiempo hace?",
+     "en": "Have you seen this weather?",
+     "tone": "chatty",
+     "by": "montserrat",
+     "language": "ca",
+     "topic": "temps"
+    },
+    {
+     "text": "Quin temps més boig, no?",
+     "es": "Qué tiempo más loco, ¿no?",
+     "en": "Crazy weather, isn't it?",
+     "tone": "chatty",
+     "by": "carmelo",
+     "language": "es",
+     "topic": "temps"
+    },
+    {
+     "text": "Has vist quin temps que fa?",
+     "es": "¿Has visto qué tiempo hace?",
+     "en": "Have you seen this weather?",
+     "tone": "chatty",
+     "by": "paloma",
+     "language": "es",
+     "topic": "temps"
+    },
+    {
+     "text": "Vas anar al Nàstic, diumenge?",
+     "es": "¿Fuiste al Nàstic, el domingo?",
+     "en": "Did you go to the Nàstic match on Sunday?",
+     "tone": "chatty",
+     "by": "marc",
+     "language": "ca",
+     "topic": "nastic"
+    },
+    {
+     "text": "I el Nàstic, què? Com ho veus?",
+     "es": "¿Y el Nàstic, qué? ¿Cómo lo ves?",
+     "en": "And Nàstic? What do you reckon?",
+     "tone": "chatty",
+     "by": "jordi",
+     "language": "ca",
+     "topic": "nastic"
+    },
+    {
+     "text": "Vas anar al Nàstic, diumenge?",
+     "es": "¿Fuiste al Nàstic, el domingo?",
+     "en": "Did you go to the Nàstic match on Sunday?",
+     "tone": "chatty",
+     "by": "juan",
+     "language": "es",
+     "topic": "nastic"
+    },
+    {
+     "text": "I el Nàstic, què? Com ho veus?",
+     "es": "¿Y el Nàstic, qué? ¿Cómo lo ves?",
+     "en": "And Nàstic? What do you reckon?",
+     "tone": "chatty",
+     "by": "roger",
+     "language": "ca",
+     "topic": "nastic"
+    },
+    {
+     "text": "I la feina, què tal?",
+     "es": "¿Y el trabajo, qué tal?",
+     "en": "And how's work?",
+     "tone": "chatty",
+     "by": "jordi",
+     "language": "ca",
+     "topic": "feina"
+    },
+    {
+     "text": "Encara treballes al port?",
+     "es": "¿Sigues trabajando en el puerto?",
+     "en": "Are you still working at the port?",
+     "tone": "chatty",
+     "by": "nuria",
+     "language": "ca",
+     "topic": "feina"
+    },
+    {
+     "text": "I la feina, què tal?",
+     "es": "¿Y el trabajo, qué tal?",
+     "en": "And how's work?",
+     "tone": "chatty",
+     "by": "carolina",
+     "language": "es",
+     "topic": "feina"
+    },
+    {
+     "text": "Encara treballes al port?",
+     "es": "¿Sigues trabajando en el puerto?",
+     "en": "Are you still working at the port?",
+     "tone": "chatty",
+     "by": "juan",
+     "language": "es",
+     "topic": "feina"
+    },
+    {
+     "text": "Has vist a quant van els lloguers?",
+     "es": "¿Has visto a cuánto van los alquileres?",
+     "en": "Have you seen what rents are like?",
+     "tone": "chatty",
+     "by": "nuria",
+     "language": "ca",
+     "topic": "pisos"
+    },
+    {
+     "text": "I el pis, què? Trobes res?",
+     "es": "¿Y el piso, qué? ¿Encuentras algo?",
+     "en": "And the flat? Any luck?",
+     "tone": "chatty",
+     "by": "marc",
+     "language": "ca",
+     "topic": "pisos"
+    },
+    {
+     "text": "Has vist a quant van els lloguers?",
+     "es": "¿Has visto a cuánto van los alquileres?",
+     "en": "Have you seen what rents are like?",
+     "tone": "chatty",
+     "by": "paloma",
+     "language": "es",
+     "topic": "pisos"
+    },
+    {
+     "text": "I el pis, què? Trobes res?",
+     "es": "¿Y el piso, qué? ¿Encuentras algo?",
+     "en": "And the flat? Any luck?",
+     "tone": "chatty",
+     "by": "mariona",
+     "language": "ca",
+     "topic": "pisos"
+    },
+    {
+     "text": "I la família, tots bé?",
+     "es": "¿Y la familia, todos bien?",
+     "en": "And the family, all well?",
+     "tone": "chatty",
+     "by": "mariona",
+     "language": "ca",
+     "topic": "familia"
+    },
+    {
+     "text": "I a casa, com esteu?",
+     "es": "¿Y en casa, cómo estáis?",
+     "en": "And how's everyone at home?",
+     "tone": "chatty",
+     "by": "montserrat",
+     "language": "ca",
+     "topic": "familia"
+    },
+    {
+     "text": "I la família, tots bé?",
+     "es": "¿Y la familia, todos bien?",
+     "en": "And the family, all well?",
+     "tone": "chatty",
+     "by": "carolina",
+     "language": "es",
+     "topic": "familia"
+    },
+    {
+     "text": "I a casa, com esteu?",
+     "es": "¿Y en casa, cómo estáis?",
+     "en": "And how's everyone at home?",
+     "tone": "chatty",
+     "by": "carmelo",
+     "language": "es",
+     "topic": "familia"
+    }
+   ]
+  },
+  {
+   "id": "chat_back",
+   "group": "Charlas entre vecinos",
+   "when": "... and the other answers",
+   "when_es": "... y el otro contesta",
+   "who": "walker",
+   "say": [
+    {
+     "text": "Calla, calla, que ja no saps què posar-te.",
+     "es": "Calla, calla, que ya no sabes qué ponerte.",
+     "en": "Don't, you never know what to wear.",
+     "tone": "chatty",
+     "by": "roger",
+     "language": "ca",
+     "topic": "temps"
+    },
+    {
+     "text": "Enguany pugem, ja ho veuràs.",
+     "es": "Este año subimos, ya verás.",
+     "en": "We're going up this year, you'll see.",
+     "tone": "chatty",
+     "by": "roger",
+     "language": "ca",
+     "topic": "nastic"
+    },
+    {
+     "text": "Ara estic de vacances, per fi.",
+     "es": "Ahora estoy de vacaciones, por fin.",
+     "en": "I'm on holiday now, at last.",
+     "tone": "chatty",
+     "by": "roger",
+     "language": "ca",
+     "topic": "feina"
+    },
+    {
+     "text": "Una bogeria. I cada cop més petits.",
+     "es": "Una locura. Y cada vez más pequeños.",
+     "en": "Madness. And smaller all the time.",
+     "tone": "chatty",
+     "by": "roger",
+     "language": "ca",
+     "topic": "pisos"
+    },
+    {
+     "text": "Anem fent, com tothom.",
+     "es": "Vamos tirando, como todos.",
+     "en": "Getting by, like everyone.",
+     "tone": "chatty",
+     "by": "roger",
+     "language": "ca",
+     "topic": "familia"
+    },
+    {
+     "text": "Mentre no faci vent, rai.",
+     "es": "Mientras no haga viento, bien.",
+     "en": "As long as it's not windy, fine.",
+     "tone": "chatty",
+     "by": "mariona",
+     "language": "ca",
+     "topic": "temps"
+    },
+    {
+     "text": "Patint, com sempre.",
+     "es": "Sufriendo, como siempre.",
+     "en": "Suffering, as always.",
+     "tone": "chatty",
+     "by": "mariona",
+     "language": "ca",
+     "topic": "nastic"
+    },
+    {
+     "text": "Anar fent, no em queixo.",
+     "es": "Tirando, no me quejo.",
+     "en": "Getting by, can't complain.",
+     "tone": "chatty",
+     "by": "mariona",
+     "language": "ca",
+     "topic": "feina"
+    },
+    {
+     "text": "Impossible. Tot són pisos turístics.",
+     "es": "Imposible. Todo son pisos turísticos.",
+     "en": "Impossible. It's all holiday lets.",
+     "tone": "chatty",
+     "by": "mariona",
+     "language": "ca",
+     "topic": "pisos"
+    },
+    {
+     "text": "Bé, bé. Diumenge fem calçotada.",
+     "es": "Bien, bien. El domingo hacemos calçotada.",
+     "en": "Fine, fine. We're having a calçotada on Sunday.",
+     "tone": "chatty",
+     "by": "mariona",
+     "language": "ca",
+     "topic": "familia"
+    },
+    {
+     "text": "Per anar a la platja, de primera.",
+     "es": "Para ir a la playa, de primera.",
+     "en": "Perfect for the beach.",
+     "tone": "chatty",
+     "by": "marc",
+     "language": "ca",
+     "topic": "temps"
+    },
+    {
+     "text": "Uf, no me'n parlis.",
+     "es": "Uf, no me hables.",
+     "en": "Ugh, don't even mention it.",
+     "tone": "chatty",
+     "by": "marc",
+     "language": "ca",
+     "topic": "nastic"
+    },
+    {
+     "text": "Cada dia més hores i els mateixos diners.",
+     "es": "Cada día más horas y el mismo dinero.",
+     "en": "More hours every day, same money.",
+     "tone": "chatty",
+     "by": "marc",
+     "language": "ca",
+     "topic": "feina"
+    },
+    {
+     "text": "Me'n vaig a viure al poble, t'ho juro.",
+     "es": "Me voy a vivir al pueblo, te lo juro.",
+     "en": "I'm moving to the village, I swear.",
+     "tone": "chatty",
+     "by": "marc",
+     "language": "ca",
+     "topic": "pisos"
+    },
+    {
+     "text": "Tots bé, gràcies. I els teus?",
+     "es": "Todos bien, gracias. ¿Y los tuyos?",
+     "en": "All well, thanks. And yours?",
+     "tone": "chatty",
+     "by": "marc",
+     "language": "ca",
+     "topic": "familia"
+    },
+    {
+     "text": "Calla, calla, que ja no saps què posar-te.",
+     "es": "Calla, calla, que ya no sabes qué ponerte.",
+     "en": "Don't, you never know what to wear.",
+     "tone": "chatty",
+     "by": "jordi",
+     "language": "ca",
+     "topic": "temps"
+    },
+    {
+     "text": "Enguany pugem, ja ho veuràs.",
+     "es": "Este año subimos, ya verás.",
+     "en": "We're going up this year, you'll see.",
+     "tone": "chatty",
+     "by": "jordi",
+     "language": "ca",
+     "topic": "nastic"
+    },
+    {
+     "text": "Ara estic de vacances, per fi.",
+     "es": "Ahora estoy de vacaciones, por fin.",
+     "en": "I'm on holiday now, at last.",
+     "tone": "chatty",
+     "by": "jordi",
+     "language": "ca",
+     "topic": "feina"
+    },
+    {
+     "text": "Una bogeria. I cada cop més petits.",
+     "es": "Una locura. Y cada vez más pequeños.",
+     "en": "Madness. And smaller all the time.",
+     "tone": "chatty",
+     "by": "jordi",
+     "language": "ca",
+     "topic": "pisos"
+    },
+    {
+     "text": "Anem fent, com tothom.",
+     "es": "Vamos tirando, como todos.",
+     "en": "Getting by, like everyone.",
+     "tone": "chatty",
+     "by": "jordi",
+     "language": "ca",
+     "topic": "familia"
+    },
+    {
+     "text": "Mentre no faci vent, rai.",
+     "es": "Mientras no haga viento, bien.",
+     "en": "As long as it's not windy, fine.",
+     "tone": "chatty",
+     "by": "montserrat",
+     "language": "ca",
+     "topic": "temps"
+    },
+    {
+     "text": "Patint, com sempre.",
+     "es": "Sufriendo, como siempre.",
+     "en": "Suffering, as always.",
+     "tone": "chatty",
+     "by": "montserrat",
+     "language": "ca",
+     "topic": "nastic"
+    },
+    {
+     "text": "Anar fent, no em queixo.",
+     "es": "Tirando, no me quejo.",
+     "en": "Getting by, can't complain.",
+     "tone": "chatty",
+     "by": "montserrat",
+     "language": "ca",
+     "topic": "feina"
+    },
+    {
+     "text": "Impossible. Tot són pisos turístics.",
+     "es": "Imposible. Todo son pisos turísticos.",
+     "en": "Impossible. It's all holiday lets.",
+     "tone": "chatty",
+     "by": "montserrat",
+     "language": "ca",
+     "topic": "pisos"
+    },
+    {
+     "text": "Bé, bé. Diumenge fem calçotada.",
+     "es": "Bien, bien. El domingo hacemos calçotada.",
+     "en": "Fine, fine. We're having a calçotada on Sunday.",
+     "tone": "chatty",
+     "by": "montserrat",
+     "language": "ca",
+     "topic": "familia"
+    },
+    {
+     "text": "Per anar a la platja, de primera.",
+     "es": "Para ir a la playa, de primera.",
+     "en": "Perfect for the beach.",
+     "tone": "chatty",
+     "by": "nuria",
+     "language": "ca",
+     "topic": "temps"
+    },
+    {
+     "text": "Uf, no me'n parlis.",
+     "es": "Uf, no me hables.",
+     "en": "Ugh, don't even mention it.",
+     "tone": "chatty",
+     "by": "nuria",
+     "language": "ca",
+     "topic": "nastic"
+    },
+    {
+     "text": "Cada dia més hores i els mateixos diners.",
+     "es": "Cada día más horas y el mismo dinero.",
+     "en": "More hours every day, same money.",
+     "tone": "chatty",
+     "by": "nuria",
+     "language": "ca",
+     "topic": "feina"
+    },
+    {
+     "text": "Me'n vaig a viure al poble, t'ho juro.",
+     "es": "Me voy a vivir al pueblo, te lo juro.",
+     "en": "I'm moving to the village, I swear.",
+     "tone": "chatty",
+     "by": "nuria",
+     "language": "ca",
+     "topic": "pisos"
+    },
+    {
+     "text": "Tots bé, gràcies. I els teus?",
+     "es": "Todos bien, gracias. ¿Y los tuyos?",
+     "en": "All well, thanks. And yours?",
+     "tone": "chatty",
+     "by": "nuria",
+     "language": "ca",
+     "topic": "familia"
+    },
+    {
+     "text": "Calla, calla, que ja no saps què posar-te.",
+     "es": "Calla, calla, que ya no sabes qué ponerte.",
+     "en": "Don't, you never know what to wear.",
+     "tone": "chatty",
+     "by": "carmelo",
+     "language": "es",
+     "topic": "temps"
+    },
+    {
+     "text": "Enguany pugem, ja ho veuràs.",
+     "es": "Este año subimos, ya verás.",
+     "en": "We're going up this year, you'll see.",
+     "tone": "chatty",
+     "by": "carmelo",
+     "language": "es",
+     "topic": "nastic"
+    },
+    {
+     "text": "Ara estic de vacances, per fi.",
+     "es": "Ahora estoy de vacaciones, por fin.",
+     "en": "I'm on holiday now, at last.",
+     "tone": "chatty",
+     "by": "carmelo",
+     "language": "es",
+     "topic": "feina"
+    },
+    {
+     "text": "Una bogeria. I cada cop més petits.",
+     "es": "Una locura. Y cada vez más pequeños.",
+     "en": "Madness. And smaller all the time.",
+     "tone": "chatty",
+     "by": "carmelo",
+     "language": "es",
+     "topic": "pisos"
+    },
+    {
+     "text": "Anem fent, com tothom.",
+     "es": "Vamos tirando, como todos.",
+     "en": "Getting by, like everyone.",
+     "tone": "chatty",
+     "by": "carmelo",
+     "language": "es",
+     "topic": "familia"
+    },
+    {
+     "text": "Mentre no faci vent, rai.",
+     "es": "Mientras no haga viento, bien.",
+     "en": "As long as it's not windy, fine.",
+     "tone": "chatty",
+     "by": "juan",
+     "language": "es",
+     "topic": "temps"
+    },
+    {
+     "text": "Patint, com sempre.",
+     "es": "Sufriendo, como siempre.",
+     "en": "Suffering, as always.",
+     "tone": "chatty",
+     "by": "juan",
+     "language": "es",
+     "topic": "nastic"
+    },
+    {
+     "text": "Anar fent, no em queixo.",
+     "es": "Tirando, no me quejo.",
+     "en": "Getting by, can't complain.",
+     "tone": "chatty",
+     "by": "juan",
+     "language": "es",
+     "topic": "feina"
+    },
+    {
+     "text": "Impossible. Tot són pisos turístics.",
+     "es": "Imposible. Todo son pisos turísticos.",
+     "en": "Impossible. It's all holiday lets.",
+     "tone": "chatty",
+     "by": "juan",
+     "language": "es",
+     "topic": "pisos"
+    },
+    {
+     "text": "Bé, bé. Diumenge fem calçotada.",
+     "es": "Bien, bien. El domingo hacemos calçotada.",
+     "en": "Fine, fine. We're having a calçotada on Sunday.",
+     "tone": "chatty",
+     "by": "juan",
+     "language": "es",
+     "topic": "familia"
+    },
+    {
+     "text": "Per anar a la platja, de primera.",
+     "es": "Para ir a la playa, de primera.",
+     "en": "Perfect for the beach.",
+     "tone": "chatty",
+     "by": "carolina",
+     "language": "es",
+     "topic": "temps"
+    },
+    {
+     "text": "Uf, no me'n parlis.",
+     "es": "Uf, no me hables.",
+     "en": "Ugh, don't even mention it.",
+     "tone": "chatty",
+     "by": "carolina",
+     "language": "es",
+     "topic": "nastic"
+    },
+    {
+     "text": "Cada dia més hores i els mateixos diners.",
+     "es": "Cada día más horas y el mismo dinero.",
+     "en": "More hours every day, same money.",
+     "tone": "chatty",
+     "by": "carolina",
+     "language": "es",
+     "topic": "feina"
+    },
+    {
+     "text": "Me'n vaig a viure al poble, t'ho juro.",
+     "es": "Me voy a vivir al pueblo, te lo juro.",
+     "en": "I'm moving to the village, I swear.",
+     "tone": "chatty",
+     "by": "carolina",
+     "language": "es",
+     "topic": "pisos"
+    },
+    {
+     "text": "Tots bé, gràcies. I els teus?",
+     "es": "Todos bien, gracias. ¿Y los tuyos?",
+     "en": "All well, thanks. And yours?",
+     "tone": "chatty",
+     "by": "carolina",
+     "language": "es",
+     "topic": "familia"
+    },
+    {
+     "text": "Calla, calla, que ja no saps què posar-te.",
+     "es": "Calla, calla, que ya no sabes qué ponerte.",
+     "en": "Don't, you never know what to wear.",
+     "tone": "chatty",
+     "by": "paloma",
+     "language": "es",
+     "topic": "temps"
+    },
+    {
+     "text": "Enguany pugem, ja ho veuràs.",
+     "es": "Este año subimos, ya verás.",
+     "en": "We're going up this year, you'll see.",
+     "tone": "chatty",
+     "by": "paloma",
+     "language": "es",
+     "topic": "nastic"
+    },
+    {
+     "text": "Ara estic de vacances, per fi.",
+     "es": "Ahora estoy de vacaciones, por fin.",
+     "en": "I'm on holiday now, at last.",
+     "tone": "chatty",
+     "by": "paloma",
+     "language": "es",
+     "topic": "feina"
+    },
+    {
+     "text": "Una bogeria. I cada cop més petits.",
+     "es": "Una locura. Y cada vez más pequeños.",
+     "en": "Madness. And smaller all the time.",
+     "tone": "chatty",
+     "by": "paloma",
+     "language": "es",
+     "topic": "pisos"
+    },
+    {
+     "text": "Anem fent, com tothom.",
+     "es": "Vamos tirando, como todos.",
+     "en": "Getting by, like everyone.",
+     "tone": "chatty",
+     "by": "paloma",
+     "language": "es",
+     "topic": "familia"
     }
    ]
   }

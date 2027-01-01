@@ -115,6 +115,20 @@ All of these numbers are guessed. `node scripts/checks/traffic_check.mjs` checks
 
 **What people shout** (`src/play/cries.js`, heard through `src/audio/voices.js`): each speaker keeps a voice from `public/street/`. When several react together, impacts come first, then getting up, near misses, drivers dodging, people fleeing and drivers waiting. Distance breaks ties. A near miss waits 0.35 seconds in case the person falls. Ordinary reactions leave 0.8 seconds between starts and skip recordings heard in the last 12 seconds. `voices` turns them and the police radio off in the game and in `playground/`. Run `node scripts/checks/cries_check.mjs` to check timing and voice continuity.
 
+**How reactions go on** (#224): all of it in `cries.js`, tried by hand in `playground/reactions.html`. All numbers are guessed, all sentences are our own.
+
+| What happens | First | If it goes on |
+|---|---|---|
+| bumped into on foot | `bump`, or `bump_hard` from 2.6 m/s | the third time: he faces the player (`bump_again`), or runs if timid (`bump_timid`) |
+| the player on foot before a car | horn, `wait` | longer horn, `wait_more`; then it goes round him if there is room |
+| the player's car in the way | `wait_car` | `wait_car_more`; goes round as soon as it can, silent after the fourth horn |
+| his car is struck | `dented`, or `dented_hard` from 6 m/s | |
+| somebody run over | one near by goes to him, `okay` | he answers, `okay_back` |
+| who was run over or robbed sees the player again | `known`, or `known_timid` and runs | forgotten after 6 days (`FADES` in `state.js`) |
+| two neighbours stop to talk | `chat_ask` | `chat_back` on the same `topic`; heard within 7 m |
+
+Voice, language and temper are those of the card (`public/people/wardrobe.json`). Who has no recording yet is only read, as a subtitle. The same file speaks for counters (`clerk_*`), the telephone and the taxi (`taxi_*`, `police_*`, `ambulance_*`).
+
 **How cars feel** is `FEEL` in `src/street/driving.js`; `playground/driving.html` changes it while one drives.
 
 **Knocks:** a line of `Blocks` with `car` is a parked car, one with `thing` something that may fall. What falls, at what speed and what it costs the car: `FALLS` in `src/city/furniture.js`, `weight` in `signals.js`, `SIGN` in `src/city/stands.js` (a sign falls with its post, or with the lamp or traffic light it hangs on: `userData.hang`); its `fell()` takes it

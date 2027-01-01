@@ -33,4 +33,21 @@ for (const temper of [0, 1]) {
     assert.equal(!!c.by[line][c.said.at(-1).n].rude, temper === 1);
   }
 }
+// Bumps grow worse, and the timid run where others stand up to him
+const turned = [], ran = [];
+for (const temper of ['timid', 'hot']) {
+  const o = { x: 1, z: 0, card: { id: temper, sex: 'woman', temper, voice: 'nuria' }, walker: walker().walker }, crowd = { all: [o], flees: (q) => ran.push(q.card.id), faces: (q) => turned.push(q.card.id) };
+  const d = new Cries({ crowd, knows: () => false, speaker: () => ({ say({ begun }) { begun(1); return true; } }) }), still = { ...p, strikes: false, v: 1, x: 3 }; d.dice = () => 0.1; await (d.load(), d.loading);
+  d.update(0.1, still); for (let i = 0; i < 3; i++) { crowd.says('bump', o, 1.5); d.update(3, still); }
+  assert.deepEqual(d.said.map(q => q.line), ['bump', 'bump_hard', temper === 'timid' ? 'bump_timid' : 'bump_again']); assert(d.said.every(q => q.by === 'nuria'));
+}
+assert.deepEqual(ran, ['timid']); assert.deepEqual(turned, ['hot']);
+// Every voice has a sentence for every line of its part, and every question an answer
+const data = JSON.parse(readFileSync('public/street/lines.json'));
+for (const l of data.lines.filter(l => /^(bump|okay|known|wait|dented|clerk|taxi|police|ambulance|chat_back)/.test(l.id))) for (const by of data.cast[l.who]) assert(l.say.some(q => q.by === by), `${l.id} has nothing for ${by}`);
+const say = id => data.lines.find(l => l.id === id).say;
+for (const q of say('chat_ask')) for (const by of data.cast.walker) assert(say('chat_back').some(r => r.topic === q.topic && r.by === by), `${q.topic} ${by}`);
+// Who was wronged knows him again, once
+{ const o = { x: 1, z: 0, card: { id: 5, sex: 'man', temper: 'normal', voice: 'marc' }, walker: { look: { sex: 'man' }, group: { visible: true } } }, d = new Cries({ crowd: { all: [o], flees() {}, faces() {} }, knows: () => true, speaker: () => ({ say({ begun }) { begun(1); return true; } }) }); await (d.load(), d.loading);
+for (let i = 0; i < 20; i++) d.update(1, { ...p, strikes: false, v: 0 }); assert.deepEqual(d.said.map(q => q.line), ['known']); }
 console.log('Street reactions OK:', lines());

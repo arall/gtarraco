@@ -8,13 +8,19 @@ const SHOCK = 26, MOWS = { v: 6, road: 3.4, near: 9, ahead: 1.6, again: 0.5 };  
 
 const run = (o, dice) => ((o.walker.look?.age ?? 30) > OLD ? WALKS : RUN[0] + (RUN[1] - RUN[0]) * dice());
 
-/** Those within `most` metres of a place take fright; who sits gets up. Gives how many. */
-export function scare(crowd, x, z, most = 60) {
+/** One person alone runs from a place. */
+export function flees(crowd, o, x, z) {
+  crowd.part(o); o.pause = 0; o.heed = null;
+  o.dread = { x, z, wait: 0, left: LASTS[0], v: run(o, crowd.dice), turned: false };
+}
+
+/** Those within `most` metres of a place take fright, all `but` one; who sits gets up. Gives how many. */
+export function scare(crowd, x, z, most = 60, but = null) {
   let n = 0; const { dice } = crowd;
   for (const o of [...crowd.sitting]) if (o.seat && Math.hypot(o.x - x, o.z - z) < most) rise(crowd, o);
   for (const o of crowd.all) {
-    const d = Math.hypot(o.x - x, o.z - z); if (!o.walker.group.visible || o.fallen || d > most) continue; n++;
-    crowd.part(o); o.pause = 0; if (o.dread) { Object.assign(o.dread, { x, z }); o.dread.left = Math.max(o.dread.left, LASTS[0]); continue; }
+    const d = Math.hypot(o.x - x, o.z - z); if (!o.walker.group.visible || o.fallen || d > most || o === but) continue; n++;
+    crowd.part(o); o.pause = 0; o.heed = null; if (o.dread) { Object.assign(o.dread, { x, z }); o.dread.left = Math.max(o.dread.left, LASTS[0]); continue; }
     o.dread = { x, z, wait: d / SOUND + dice() * SLOW, left: LASTS[0] + dice() * (LASTS[1] - LASTS[0]), v: run(o, dice), turned: false };
   }
   return n;
@@ -62,4 +68,4 @@ export function mown(crowd, player, dt) {
   if ((crowd.looks = (crowd.looks ?? 0) - dt) > 0) return; const v = Math.abs(player.v); if (!player.strikes || v < MOWS.v || !crowd.traffic || crowd.traffic.road(player.x, player.z) < MOWS.road) return;
   crowd.looks = MOWS.again; const way = Math.sign(player.v), d = v * MOWS.ahead / 2; scare(crowd, player.x - Math.sin(player.yaw) * way * d, player.z - Math.cos(player.yaw) * way * d, MOWS.near + d);
 }
-export const shocked = (crowd, o) => scare(crowd, o.x, o.z, SHOCK);
+export const shocked = (crowd, o, but) => scare(crowd, o.x, o.z, SHOCK, but);

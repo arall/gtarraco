@@ -210,16 +210,17 @@ async function begin({ renderer, scene, city, ground, blocks, me, keys, clock, s
       crowd.leave(shift.actor);
     }
     dim(0); words.textContent = p.name; skip.textContent = t(fingers() ? 'leave' : 'leaveShop');
+    cries?.counter('hi', p, shift?.who);
     const wanted = s?.do === 'buy' ? s.items : [], bought = await new Promise((done) => {
       show.end = () => done(null);
       for (const i of sold(p)) {
         const b = document.createElement('button'), small = document.createElement('small'); small.textContent = euro(items[i].price); b.append(say(items[i].name), small); b.dataset.item = i;
-        b.onclick = () => { const how = state.pay(items[i].price); if (!how) { tell(t('noMoney')); return; } state.take(i); clerk?.sale(); tell(`${say(items[i].name)} · ${t(how === 'cash' ? 'paidCash' : 'paidCard')}`); state.save(); purse(); if (wanted.includes(i)) done(i); };
+        b.onclick = () => { const how = state.pay(items[i].price); if (!how) { tell(t('noMoney')); cries?.counter('short', p, shift?.who); return; } state.take(i); clerk?.sale(); cries?.counter('thanks', p, shift?.who); tell(`${say(items[i].name)} · ${t(how === 'cash' ? 'paidCash' : 'paidCard')}`); state.save(); purse(); if (wanted.includes(i)) done(i); };
         shelf.append(b);
       }
       shelf.children[1].focus({ preventScroll: true });
     });
-    state.save(); if (bought) await wait(0.5);
+    state.save(); cries?.counter('bye', p, shift?.who); if (bought) await wait(0.5);
     await leave();
   }
 
@@ -251,10 +252,11 @@ async function begin({ renderer, scene, city, ground, blocks, me, keys, clock, s
   }
   /** A counter without a room of its own yet: a window with what is sold. */
   function sells(p) {
+    cries?.counter('hi', p);
     menu.counter(p.name, (page, again) => {
       if (p.kind === 'corner_shop') wardrobe(page, again, true);
       for (const i of sold(p)) {
-        const b = h('button', { onclick: () => { if (!state.pay(items[i].price)) return; if (items[i].here) state.feel(items[i].effects); else state.take(i); again(); } }, t(items[i].here ? 'eat' : 'buy')); b.dataset.item = i;
+        const b = h('button', { onclick: () => { if (!state.pay(items[i].price)) return; if (items[i].here) state.feel(items[i].effects); else state.take(i); cries?.counter('thanks', p); again(); } }, t(items[i].here ? 'eat' : 'buy')); b.dataset.item = i;
         b.disabled = Math.max(state.cash, state.bank) < items[i].price; const e = row(say(items[i].name), [step()?.items?.includes(i) && t('neededNow'), menu.effects(i), state.bag[i] && `× ${state.bag[i]}`].filter(Boolean).join(' · '), h('span', { className: 'price' }, euro(items[i].price)), b); e.prepend(menu.icon(i)); page.append(e);
       }
     });
@@ -327,7 +329,7 @@ async function begin({ renderer, scene, city, ground, blocks, me, keys, clock, s
   /** The name of the paint that is most like that of a car. */
   const dyes = Object.entries({ ...cars?.paints, yellow: [PAINTS.yellow] }).flatMap(([name, list]) => list.map((v) => [name, new THREE.Color(v)])), dyed = ({ colour: c }) => dyes.map(([name, d]) => [(c.r - d.r) ** 2 + (c.g - d.g) ** 2 + (c.b - d.b) ** 2, name]).sort((a, b) => a[0] - b[0])[0][1];
   const radio = new Dispatch({ police, me, street, car: () => garage.car, shape: (c) => cars.kinds[c.name]?.shape, colour: dyed, speaker: () => play.speaker, drawn: (list) => { hears = list; subtitles(); } });
-  const cries = crowd && new Cries({ crowd, agents: () => police.agents, speaker: () => play.cry, drawn: (list) => { cried = list; subtitles(); } });
+  const cries = crowd && new Cries({ crowd, knows: (card) => { const p = state.knows(card.id); return !!(p?.struck || p?.robbed); }, agents: () => police.agents, speaker: () => play.cry, drawn: (list) => { cried = list; subtitles(); } });
   const jack = crowd && traffic && new Carjack({ me, traffic, cars, crowd, extras, blocks, ground, cries, walker, heard, board: (c) => board(c, true), report: (o) => play.wrong('carjack', 1, o), robbed: (card) => state.remember(card.id, 'robbed'), fails: () => tell(t('jackAway')) });
   /** What the police say, and who of them; what is shouted in the street. */
   let hears = [], cried = []; const CORPS = { gut: 'Guàrdia Urbana', mossos: 'Mossos', arro: 'ARRO', gei: 'GEI' };
@@ -433,7 +435,7 @@ async function begin({ renderer, scene, city, ground, blocks, me, keys, clock, s
     rammed(car) { police.rammed(car); },
     /** Before the crowd moves: those of it who have a part here. */
     before(dt, player, camera, flying) {
-      shaken -= dt; jack?.update(dt, player, camera); if (busy) return; police.update(dt, player, camera, flying); cries?.update(dt, player); jobs.update(dt, camera, flying, !!transit?.trip);
+      shaken -= dt; jack?.update(dt, player, camera); if (busy) return; police.update(dt, player, camera, flying); cries?.update(dt, flying ? { ...player, away: true } : player); jobs.update(dt, camera, flying, !!transit?.trip);
       if (flying) return; const v = Math.abs(me.v); if (me.mode === 'bike') state.learn('legs', v * dt); else if (me.mode === 'car') state.learn('wheel', v * dt); else if (v > 3) state.learn('breath', dt);
     },
     /** From within a car: the workshop, the place at home. */

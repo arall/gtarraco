@@ -23,6 +23,8 @@ const PULLS = [1.5, 1.2, 0.9, 0.6];                      // metres one goes to t
 const LEAVES = 2.5, RAMS = 1.8;                          // seconds a siren stands in a queue until it leaves the lane, over the pavement or against the traffic; m/s with which it pushes the one it hunts
 const FORESEES = 3, WAKES = [0.15, 0.5], SWERVES = [0.8, 1.4, 2, 2.6];   // seconds ahead that one sees the player's car come at him; seconds until he does something, by temper; metres he goes aside, as little as will do
 const FLASH = 0.16, WARNS = [3, 7], WAITS = [2.5, 9];    // seconds between on and off of the headlights; until one warns again; that one stands behind the player before he sounds his horn, by temper
+const ROUNDS = 2;                                        // times one sounds his horn at somebody on foot before one goes round him (guessed)
+const GIVES_UP = 4;                                      // times one sounds his horn at what does not move, then he only waits (guessed)
 const FEAR = 18;                                         // seconds that a fright lasts
 const RANK = { service: 0, living_street: 1, residential: 2, unclassified: 2, tertiary: 3, secondary: 4, primary: 5, round: 6 };
 const POLITE = 3, SLIPS = 1.2;                            // seconds a car stands for somebody who does not move until it goes by as close as it can, and with how many m/s
@@ -246,7 +248,7 @@ export class Traffic {
       if (q.cross.some((k) => Math.abs(k.s - s) < 5) || (q.stop && s < q.stop[0] + 4 && s > q.stop[0] - 5 - (q.v * 0.7) ** 2 / (2 * BRAKE))) continue;   // with room to stop at a red light
       // temper: 0 for who drives with care, 1 for who is always in a hurry
       const some = this.cars.some(this.dice), temper = own?.temper ?? (own?.chase ? 1 : Math.max(0, Math.min(1, this.dice() + this.mood)));
-      Object.assign(c, some, { chase: null, rush: 0, fear: 0, from: null, gives: null, temper }, own, { lane: q, turn: null, before: null, s, next: this.choose(q, own), v: near ? Math.max(q.v, 11) : q.v * 0.7, eager: own?.eager ?? 0.84 + temper * 0.28, rolled: 0, steer: 0, stuck: 0, waits: 0, yields: new Set(), holds: new Set(), by: null, dare: 0, past: new Set(), y: undefined, more: [], way: 0, path: null, front: null, calm: 0, free: null, dodges: 0, dodge: undefined, warned: 0, flashes: 0, behind: 0, alarm: 0, noside: 0, presses: 0 });
+      Object.assign(c, some, { chase: null, rush: 0, fear: 0, from: null, gives: null, temper, throat: undefined, irked: 0 }, own, { lane: q, turn: null, before: null, s, next: this.choose(q, own), v: near ? Math.max(q.v, 11) : q.v * 0.7, eager: own?.eager ?? 0.84 + temper * 0.28, rolled: 0, steer: 0, stuck: 0, waits: 0, yields: new Set(), holds: new Set(), by: null, dare: 0, past: new Set(), y: undefined, more: [], way: 0, path: null, front: null, calm: 0, free: null, dodges: 0, dodge: undefined, warned: 0, flashes: 0, behind: 0, alarm: 0, noside: 0, presses: 0 });
       c.scanAt=c.roundUntil=0; c.waitAt=c.closure=null; c.considered=false;
       this.pose(c, 1);
       return true;
@@ -301,7 +303,7 @@ export class Traffic {
   /** Round what stands in the lane: as little aside as will do, and over the other half of the road only when nobody comes. */
   round(c, boxes) {
     const b = c.front, { chase, lane } = c, { L } = this.kinds[c.name].k, half = L / 2, urgent = chase || c.fear > 0; if (!b || c.turn || b.v > (chase ? 2.5 : 0.2)) return;
-    if (b.who ? !urgent || b.who.chase || (!chase && c.stuck < 0.6) : b.player && (chase || c.stuck < 1.5)) return;
+    if (b.who ? !urgent || b.who.chase || (!chase && c.stuck < 0.6) : b.player && (chase || (b.car ? c.stuck < 1.5 : !(c.fear > 0) && c.irked < ROUNDS && c.stuck < 20))) return;   // who stands there on foot is told so first
     const first = 1.4, full = half + b.d - 0.5; let last = full + 2 * b.reach;
     // past the whole queue in one go
     if (urgent && b.who) { const fx = -Math.sin(c.yaw), fz = -Math.cos(c.yaw), row = boxes.map(([x, z, yaw, v, long]) => ({ f: (x - c.x) * fx + (z - c.z) * fz, r: Math.abs((z - c.z) * fx - (x - c.x) * fz), long, v })).filter((o) => o.r < 2 && o.v < 2.5 && o.f > 0).sort((p, q) => p.f - q.f); for (const o of row) if (o.f - o.long < last + 7) last = Math.max(last, o.f + o.long); }
@@ -330,10 +332,11 @@ export class Traffic {
     this.comes = { list, long: player.long, wide: player.wide, x: player.x, z: player.z, y: player.y };
   }
 
-  /** He tells the player off: `kind` 'crash' when he would be struck, 'wait' when the player stands in his way. `warns(car, kind, how)` is for the ear, and for whoever wants to shout. */
+  /** He tells the player off: `kind` 'crash' when he would be struck, 'wait' when the player stands in his way, 'wait_car' when it is his car. `how.level` says for which time he has waited in vain. `warns(car, kind, how)` is for the ear, and for whoever wants to shout. */
   warn(c, kind, near = false) {
-    if (c.warned > this.time) return; c.warned = this.time + WARNS[0] + (WARNS[1] - WARNS[0]) * this.dice();
-    if (kind === 'crash') c.flashes = this.time + FLASH * 6; this.warns?.(c, kind, { horn: this.kinds[c.name].k.horn, ...(kind === 'crash' ? { long: near ? 1.1 : 0.55 + 0.4 * c.temper } : c.temper > 0.6 ? { long: 0.7 } : { long: 0.14, times: 2 }) });
+    if (c.warned > this.time || (kind !== 'crash' && c.irked >= GIVES_UP)) return; c.warned = this.time + WARNS[0] + (WARNS[1] - WARNS[0]) * (kind === 'wait_car' ? (this.time * 7.31) % 1 : this.dice());   // what is said of a car left behind does not change how the others drive
+    const level = kind === 'crash' ? 0 : (c.irked = (c.irked ?? 0) + 1);
+    if (kind === 'crash') c.flashes = this.time + FLASH * 6; this.warns?.(c, kind, { level, horn: this.kinds[c.name].k.horn, ...(kind === 'crash' ? { long: near ? 1.1 : 0.55 + 0.4 * c.temper } : level > 2 ? { long: 0.9 + 0.5 * c.temper } : c.temper > 0.6 ? { long: 0.7 } : { long: 0.14, times: level > 1 ? 2 : 1 }) });
   }
 
   /** The first moment at which this car and the player would meet if it went on along `path` at `speed(t)` metres after t seconds: { t, x, z, yaw, v }, or null. */
@@ -528,7 +531,7 @@ export class Traffic {
           if (f - reach > 1 || f + reach < 0 || s > side) continue;
           if (soft && Math.abs(v) < 0.2 && d - half + f < 4) { kept = true; if (slips && s > k.W / 2 + 0.28) { limit(SLIPS, 3); continue; } }
           const off = d - half + Math.max(0, f - reach), his = Math.max(0, v * (hx * dx + hz * dz)), still = !soft && Math.abs(v) < 0.2 && !c.path && (who ? (chase || afraid) && !who.chase : !(mine && chase)), away = off - (soft ? 1.2 : still ? ROOM : keep);
-          if (!soft && !(c.front?.d <= off)) c.front = { d: off, v: his, who, reach, player: mine };
+          if (!soft && !(c.front?.d <= off)) c.front = { d: off, v: his, who, reach, player: mine, car: !who && long > 1 };
           limit(away <= 0 ? (still && off > keep + 0.5 ? Math.min(c.v, 1) * (off > ROOM - 2 ? 1 : 0) : Math.min(his, Math.max(0, his + away))) : Math.sqrt(his * his + 2 * BRAKE * away), 4); if (go < had && why === 4) by = who || null; close.splice(i, 1);
         }
         q.x = p.x; q.z = p.z;
@@ -546,7 +549,8 @@ export class Traffic {
       else if (c.turn?.to===goal.lane) limit(this.within(c.turn.line.l-c.s+goal.s),1);
       else if (c.next?.to===goal.lane) limit(this.within(c.lane.line.l-c.s+c.next.line.l+goal.s),1);
     }
-    if (c.front?.player && c.front.d < 9 && !c.chase && c.v < 0.5 && c.why !== 1) { if ((c.behind = (c.behind ?? 0) + dt) > WAITS[1] + (WAITS[0] - WAITS[1]) * c.temper) { this.warn(c, 'wait'); c.behind = 0; } } else c.behind = 0;
+    if (c.v > 2) c.irked = 0;
+    if ((c.front?.player || c.front?.car) && c.front.d < 9 && !c.chase && c.v < 0.5 && c.why !== 1) { if ((c.behind = (c.behind ?? 0) + dt) > WAITS[1] + (WAITS[0] - WAITS[1]) * c.temper) { this.warn(c, c.front.car ? 'wait_car' : 'wait'); c.behind = 0; } } else c.behind = 0;
     const hard = why === 8 || why === 4 || why === 3 || chase ? 7.5 : 4.5; c.why = why; c.by = by; c.dare -= dt;
     if (c.stuck > 8 && c.by && this.ring(c)) { if (c.dare <= 0) c.past.clear(); c.past.add(c.by); c.dare = 5; }
     const previousSpeed = c.v;

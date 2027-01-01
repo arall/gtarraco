@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Pruebas de reacciones</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="playground.css">
+<style>
+  #spoken { position: fixed; left: 50%; bottom: 6vh; transform: translateX(-50%); max-width: 60vw; font: 20px system-ui; color: #fff; text-align: center; text-shadow: 0 1px 4px #000, 0 0 2px #000; }
+  #log { margin: 10px 0 0; padding: 0; list-style: none; font-size: 12px; max-height: 26vh; overflow: hidden; } #log li { padding: 3px 0; border-top: 1px solid #454e56; } #log b { font-weight: 400; color: #7fe8cb; } #log i { color: #ffb37a; font-style: normal; }
+</style>
+<canvas id="view"></canvas>
+<p id="wait">Cargando…</p>
+<aside id="panel">
+  <a href="./">← Pruebas</a>
+  <label>Carácter <select id="mood"><option value="normal">normal</option><option value="timid">tímido</option><option value="hot">irascible</option></select></label>
+  <p class="help">A pie</p>
+  <div class="row"><button data-do="bump">Rozar</button><button data-do="bump_hard">Empujar fuerte</button><button data-do="bump_again">Empujar 3 veces</button></div>
+  <div class="row"><button data-do="known">Me reconoce</button><button data-do="chat">Charla</button></div>
+  <p class="help">Conductores</p>
+  <div class="row"><button data-do="wait">Yo delante, a pie</button><button data-do="wait_car">Mi coche delante</button></div>
+  <div class="row"><button data-do="dented">Golpe flojo</button><button data-do="dented_hard">Golpe fuerte</button></div>
+  <p class="help">Atropello y policía</p>
+  <div class="row"><button data-do="okay">Atropello con ayuda</button><button data-do="police">Agentes que me buscan</button></div>
+  <p class="help">Mostrador y teléfono</p>
+  <div class="row"><button data-do="shop">Tienda</button><button data-do="taxi">Taxi</button><button data-do="police_call">092</button><button data-do="ambulance">112</button></div>
+  <label><input type="checkbox" id="voices" checked> Voces</label>
+  <label><input type="checkbox" id="slow"> Cámara lenta (L)</label>
+  <p id="note"></p>
+  <ul id="log"></ul>
+  <p class="help">Cada clic es otra persona. En naranja, lo que aún no tiene voz grabada: solo sale el subtítulo. Arrastra para girar y usa la rueda para acercarte.</p>
+  <div id="menu" hidden></div><div id="credit" hidden></div><div id="language" hidden></div>
+</aside>
+<script type="module" src="reactions.js"></script>
+</html>

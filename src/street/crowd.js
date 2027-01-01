@@ -5,12 +5,14 @@ import { quarter } from '../city/quarters.js';
 import { preferZebra } from './zebras.js';
 import { pavement, obstructed } from './footways.js';
 import { Person as Walker } from './folk.js';
-import { afraid, flee, mown, pace, scare, shocked } from './fright.js';
+import { afraid, flee, flees, mown, pace, scare, shocked } from './fright.js';
 
 const MOST = 40, REACH = 85, NEAR = 16, SHADOWS = 32, PER = 75;   // people at once, metres they are kept, drawn finely, throw shadows; busy metres for one of them
 const SITTING = 14, CHAIRS = 0.22, BENCHES = 0.2;   // people who sit, at most; share of the seats that are taken (guessed)
 const STARTLED = [0.25, 1.05], ALARM = 11;   // seconds until one sees that the player's car comes at him and jumps aside, at so many m/s and more; less when it is slower (guessed)
 const TALK = 0.16, REST = 25;   // how often two who meet stop to talk, seconds until the next time
+const BUMP = 0.9, APART = 1.2;   // m/s with which the player walks into somebody for it to count; seconds without touching until it is another bump (guessed)
+const HELP = { near: 16, often: 0.6, lasts: 16, stands: 1.6 };   // who goes to somebody run over: metres away at most, how often, seconds he cares, metres he stops at (guessed)
 
 /** People on the pavements about the player, along public/people/walks.json. Who leaves the reach comes back as somebody else elsewhere. */
 export class Crowd {
@@ -89,9 +91,18 @@ export class Crowd {
   }
 
   /** How somebody is who has just come. */
-  fresh(look) { return { pace: look.pace, stuck: 0, plan: null, zone: null, mate: null, fallen: 0, lies: false, up: null, phones: false, dread: null, alarm: 0, nerve: STARTLED[0] + this.dice() * (STARTLED[1] - STARTLED[0]), rest: this.dice() * REST, held: 0, pause: 0, stroll: 18 + 48 * (look.rhythm ?? 0.5) }; }
+  fresh(look) { return { pace: look.pace, stuck: 0, plan: null, zone: null, mate: null, heed: null, touch: 0, fallen: 0, lies: false, up: null, phones: false, dread: null, alarm: 0, nerve: STARTLED[0] + this.dice() * (STARTLED[1] - STARTLED[0]), rest: this.dice() * REST, held: 0, pause: 0, stroll: 18 + 48 * (look.rhythm ?? 0.5) }; }
   /** Something terrible happens there, a shot: src/street/fright.js. */
   scare(x, z, most) { return scare(this, x, z, most); }
+  flees(o, x, z) { flees(this, o, x, z); }
+  /** Turns to the player for so many seconds, when he can. */
+  faces(o, left) { if (o.zone || o.dread || o.fallen || o.phones) return; this.part(o); o.heed = { to: null, near: Infinity, left }; }
+  /** One of those near by who will look after somebody run over: not the nearest, who calls the police. */
+  helper(o) {
+    const d = (p) => Math.hypot(p.x - o.x, p.z - o.z), able = this.all.filter((p) => p !== o && p.walker.group.visible && !p.fallen && !p.dread && !p.zone && !p.phones && !p.routine && p.card?.temper !== 'timid' && d(p) < HELP.near).sort((a, b) => d(a) - d(b)), p = able[1] ?? able[0];
+    if (!p || this.dice() > HELP.often) return null;
+    this.part(p); p.heed = { to: o, near: HELP.stands, left: HELP.lasts, helps: true }; return p;
+  }
 
   /** Where to at the end of the stretch: [stretch, node]. */
   plan(o) {
@@ -150,10 +161,10 @@ export class Crowd {
   /** Two who meet may stop for a word. */
   greet(o, p) {
     o.rest = p.rest = REST * (0.6 + this.dice()); if (this.dice() > TALK || o.e.zones?.length || p.e.zones?.length) return;
-    const time = 8 + this.dice() * 22; Object.assign(o, { mate: p, chat: time, says: true }); Object.assign(p, { mate: o, chat: time, says: false });
+    const time = 8 + this.dice() * 22; Object.assign(o, { mate: p, chat: time, says: true, leads: true, turns: 0 }); Object.assign(p, { mate: o, chat: time, says: false, leads: false }); this.says?.('chat', o, 0);
   }
   /** Out of the street: nothing holds him any more. */
-  leave(o) { this.routines?.release(o); this.part(o); this.falls?.free(o); o.fallen = 0; o.lies = false; o.up = null; }
+  leave(o) { this.routines?.release(o); this.part(o); this.falls?.free(o); o.fallen = 0; o.lies = false; o.up = o.heed = null; }
   part(o) { if (o.mate) { o.mate.mate = null; o.mate = null; } }
 
   /** Is this one struck by what the player drives? Then he falls; `hit` is told. */
@@ -161,7 +172,7 @@ export class Crowd {
     if (!p.strikes || Math.abs(p.v) < 4.5 || Math.abs(o.y - p.y) > 1.5) return;
     const rx = o.x - p.x, rz = o.z - p.z, s = Math.sin(p.yaw), c = Math.cos(p.yaw), ahead = -(rx * s + rz * c) * Math.sign(p.v), soon = this.falls ? 0.25 + Math.abs(p.v) * 0.03 : 0.3;   // the physics need him before the car is in him
     if (Math.abs(rx * c - rz * s) > p.wide + 0.15 || ahead > p.long + soon || ahead < -p.long - 0.3) return;
-    o.fallen = 9 + this.dice() * 5; o.time = 0; o.v = Math.min(7, Math.abs(p.v) * 0.45); o.way = p.yaw + (p.v < 0 ? Math.PI : 0); this.part(o); const own = o.v; o.v = Math.min(own, 1.5); if (!this.falls?.take(o)) o.v = own; o.dread = null; this.hit?.(o, Math.abs(p.v)); shocked(this, o);
+    o.fallen = 9 + this.dice() * 5; o.time = 0; o.v = Math.min(7, Math.abs(p.v) * 0.45); o.way = p.yaw + (p.v < 0 ? Math.PI : 0); this.part(o); const own = o.v; o.v = Math.min(own, 1.5); if (!this.falls?.take(o)) o.v = own; o.dread = o.heed = null; this.hit?.(o, Math.abs(p.v)); shocked(this, o, this.helper(o));
   }
 
   /** He is thrown a little, lies, and gets up again. */
@@ -207,7 +218,7 @@ export class Crowd {
       if (!o.walker.group.visible) continue;
       if (!o.fallen) this.struck(o, player); if (o.fallen) { this.lie(o, dt); continue; }
       const runs = afraid(this, o, dt), [ax, az] = this.nodes[o.from], [bx, bz] = this.nodes[o.to], l = o.e.l, dx = (bx - ax) / l, dz = (bz - az) / l, along = (o.x - ax) * dx + (o.z - az) * dz;
-      const end=along>l-.5 && !o.mate;
+      const end=along>l-.5 && !o.mate && !o.heed;
       const staying=end && o.routine && !runs && this.routines.arrive(o);
       if (staying && !o.routine.stayVisible && !o.phones && !o.dread && this.routines.time-o.routine.arrived>5 &&
           (o.routine.completed || o.routine.back-this.routines.time>15)) {
@@ -216,7 +227,7 @@ export class Crowd {
           o.walker.group.visible=false; this.leave(o); continue;
         }
       }
-      const wait = staying || (!o.mate && this.waits(o, along, dt)); o.rest -= dt;
+      const wait = staying || (!o.mate && !o.heed && this.waits(o, along, dt)); o.rest -= dt; o.touch -= dt;
       if (end && !wait) { this.next(o); continue; }
       // a little ahead on the line, kept to one's side of it
       const s = Math.min(l, along + 2.2); let gx = ax + dx * s - dz * o.side - o.x, gz = az + dz * s + dx * o.side - o.z;
@@ -235,7 +246,10 @@ export class Crowd {
         const rx = o.x - c.x, rz = o.z - c.z; if (Math.abs(rx) > 24 || Math.abs(rz) > 24) continue;
         const cs = Math.sin(c.yaw), cc = Math.cos(c.yaw), side = rx * cc - rz * cs, ahead = -(rx * cs + rz * cc), reach = c.long + 0.7 + Math.max(0, c.v) * 1.1, wide = c.wide + 0.5, q = side < 0 ? -1 : 1;
         if (ahead > -c.long - 0.4 && ahead < reach && Math.abs(side) < wide + 0.3 && !(o.zone && c.yields?.has(o.zone)) && !(wait && Math.abs(side) > c.wide + 0.3) && !(c.strikes && Math.abs(c.v) > 4.5 && (danger = true) && o.alarm < o.nerve * Math.min(1, Math.abs(c.v) / ALARM))) { gx = q * cc + gx * 0.3; gz = -q * cs + gz * 0.3; hurry = Math.max(hurry, Math.abs(c.v) > 3 ? 2.6 : 1.1); }
-        if (Math.abs(side) < c.wide + 0.25 && Math.abs(ahead) < c.long + 0.25) { const d = q * (c.wide + 0.27 - Math.abs(side)); pushed[0] += d * cc; pushed[1] -= d * cs; }
+        if (Math.abs(side) < c.wide + 0.25 && Math.abs(ahead) < c.long + 0.25) {
+          const d = q * (c.wide + 0.27 - Math.abs(side)); pushed[0] += d * cc; pushed[1] -= d * cs;
+          if (c === player && !c.strikes && c.long > 0) { if (o.touch <= 0 && Math.abs(c.v) > BUMP && !o.dread) this.says?.('bump', o, Math.abs(c.v)); o.touch = APART; }
+        }
       }
       o.alarm = danger ? o.alarm + dt : Math.max(0, o.alarm - dt);
       if (runs || hurry || wait || o.mate || o.zone) o.pause = 0;
@@ -246,8 +260,16 @@ export class Crowd {
       if (hurry) this.part(o); else if (wait) slow = 0; else if (o.mate) {
         // face to face, an arm's length apart
         const p = o.mate, dx = p.x - o.x, dz = p.z - o.z, d = Math.hypot(dx, dz) || 1; gx = dx / d; gz = dz / d; slow = d > 1.15 ? 0.5 : 0;
-        if ((o.chat -= dt) < 0 || d > 4 || !p.walker.group.visible) this.part(o); else if (Math.floor(o.chat / 4.3) % 2 !== Math.floor((o.chat + dt) / 4.3) % 2) o.says = !(p.says = o.says);
+        if ((o.chat -= dt) < 0 || d > 4 || !p.walker.group.visible) this.part(o); else if (Math.floor(o.chat / 4.3) % 2 !== Math.floor((o.chat + dt) / 4.3) % 2) { if (o.leads) { o.says = !(p.says = o.says); this.says?.('chat', o.says ? o : p, ++o.turns); } }
       } else if (o.zone) slow = Math.max(slow, 1.12);
+      if (o.heed) {
+        const h = o.heed, to = h.to ?? this.last, dx = to.x - o.x, dz = to.z - o.z, d = Math.hypot(dx, dz) || 1; h.left -= dt;
+        if (h.left < 0 || runs || hurry > 2 || o.zone) o.heed = null;
+        else if (!o.phones) {
+          gx = dx / d; gz = dz / d; slow = d > h.near ? 1.15 : 0; o.pause = 0;
+          if (h.helps) { if (!h.said && (d < h.near + 1 || h.left < HELP.lasts / 2)) { h.said = true; if (d < 9) this.says?.('okay', o); } if (!to.fallen) h.left = Math.min(h.left, 2); }
+        }
+      }
       if (o.phones && !hurry) { slow = 0; this.part(o); }   // he calls the police (src/play/police.js)
       if (staying && !hurry && !o.phones && (o.routine.activity==='work' || o.routine.activity==='stay')) {
         const p=o.routine.place, [x,z]=p.door ?? [p.x,p.z];
@@ -262,7 +284,8 @@ export class Crowd {
         this.blocks.push(p, 0.24, this.ground.at(p.x, p.z));
         // Who is pushed aside comes back before he steps on the road or on green, unless he runs for his life.
         const {kinds}=this.ground, off=kinds && !runs && !o.e.may && !kinds.walks(p.x,p.z) && kinds.walks(o.x,o.z);
-        if (off || this.ground.bed?.(p.x,p.z)) {
+        if (o.heed && (off || this.ground.bed?.(p.x,p.z))) { p.x=o.x; p.z=o.z; o.heed.near=Infinity; }   // from the kerb, he does not step on the road
+        else if (off || this.ground.bed?.(p.x,p.z)) {
           p.x=o.x; p.z=o.z; o.side=0;
           const centre={x:ax+dx*along,z:az+dz*along};
           const f=Math.min(1,dt*4);

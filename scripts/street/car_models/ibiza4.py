@@ -273,7 +273,7 @@ def body(x, y, s):
     x, y, s = np.broadcast_arrays(np.asarray(x, float), y, s)
     f = plain(x, y, s)
     out = np.array(f, float)
-    for where, press, deep, wide in (((s > 3.0) & (y < .72), _recess, .026, .045), ((s < -.5) & (y < .56), _intake, .014, .025)):
+    for where, press, deep, wide in (((s > 3.0) & (y < .72), _recess, .026, .016), ((s < -.5) & (y < .56), _intake, .014, .025)):
         if where.any():
             p = np.stack([np.abs(x[where]), y[where], s[where]], 1)
             out[where] += deep * soft(.004, -wide, press(p)) * .9
@@ -341,6 +341,8 @@ def build(cell=.012, right=False):
     for c, photo, line in zip(CREASES, ('f09', 'f09', 'r09', 'r09'), (FOLD, RIDGE, STEP, LIP)):      # edges of triangles along every crease, or it would come out blunt
         (x0, _), (x1, _) = line[0], line[-1]
         k.score(seen(photo, [*line, (x1, 2400), (x0, 2400)]), .0035, lay, where=lambda p, c=c: (c.out(p) > c.high * .45) & (p[:, 0] > 0))
+    for off in (-.002, .014):                              # lip and foot of the recess round the rear plate
+        k.score(lambda p: _recess(p) + off, .003, lay, where=lambda p: (p[:, 2] > 3.0) & (p[:, 1] < .70) & (p[:, 1] > .25))
     grips = np.array([(half((a + b) / 2, h), h, (a + b) / 2) for a, b, h in HANDLES], float)
     refine(k, lambda p: np.linalg.norm(p[:, None] - grips[None], axis=2).min(1) < .075, .008)
     tips = np.concatenate([traced(n, np.repeat(q, 2, 0)) for n, q in TIPS])

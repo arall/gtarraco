@@ -20,6 +20,7 @@ import { Transit } from '../player/transit.js';
 import { Calls } from './calls.js';
 import { phone } from '../ui/phone.js';
 import { distance } from '../street/calls.js';
+import { BEGIN, END, RATE } from '../street/timetable.js';
 import { Carjack } from './carjack.js';
 import { Cries } from './cries.js';
 import { Dispatch } from './dispatch.js';
@@ -45,8 +46,8 @@ export async function setupPlay(game) {
   try { return await begin(game); } catch (e) { console.error('no missions', e); return OFF; }
 }
 
-/** From main.js: `clock` { minute }, `settle(x, z, yaw)` puts the player there on foot, `reach()` metres to what one could get on, `offer()` what that is and `change()` gets on it, `street()`; `zone` when only a part is built; `garage` { car, mend(), paint(colour), keep(x, z, yaw), out(kept, x, z) } is about the driven car. */
-async function begin({ renderer, scene, city, ground, blocks, me, keys, clock, settle, reach, offer, change, street, zone, traffic, crowd, cars, garage, board, heard, walker }) {
+/** From main.js: `clock` { minute }, `settle(x, z, yaw)` puts the player there on foot, `arrived()` waits until what is round the player has come, `reach()` metres to what one could get on, `offer()` what that is and `change()` gets on it, `street()`; `zone` when only a part is built; `garage` { car, mend(), paint(colour), keep(x, z, yaw), out(kept, x, z) } is about the driven car. */
+async function begin({ renderer, scene, city, ground, blocks, me, keys, clock, settle, arrived, reach, offer, change, street, zone, traffic, crowd, cars, garage, board, heard, walker }) {
   const [listed, own, items, names] = await Promise.all([get('city/places.json'), get('city/places_own.json'), get('items.json'), get('missions/index.json')]);
   const places = new Map([...listed, ...own].filter((p) => !p.gone).map((p) => [p.id, p])), missions = await Promise.all(names.map(async (id) => ({ id, ...await get(`missions/${id}/mission.json`) })));
   const cast = {}, state = new State(), say = (texts) => texts[language()] ?? texts.ca;
@@ -324,6 +325,23 @@ async function begin({ renderer, scene, city, ground, blocks, me, keys, clock, s
     keys.clear(); record(); aim(); purse(); await wait(0.6); tell(`${p?.name ?? ''}\n${t('bill', { sum: euro(bill) })}`, 6); busy = false; await dim(0, 1);
   }
 
+  /** The rest of a taxi ride, left out: the clock goes on by what it would have taken. It ends as any other (src/play/calls.js), which also takes the money. */
+  async function skipRide() {
+    const call = calls.riding; if (call.elapsed < 1) return;   // the same key has just been pressed to get in
+    if (police.stars || police.hot) { tell(t('notNow')); return; }
+    busy = call.skips = true; keys.clear(); mobile.close(); button.textContent = offered = '';
+    try {
+      await dim(1); const m = clock.minute + calls.rest * RATE / 60; let n = 0;
+      while (calls.riding === call && !calls.skip() && n++ < 100) await wait(0.1);
+      if (call.held) {
+        clock.minute = m < END ? m : BEGIN + m - END;   // nothing runs at night, nor does the clock
+        await arrived();
+        for (const o of crowd?.all ?? []) if (o.walker.group.visible && distance(o, call.goal.exit) < 0.9) { crowd.leave(o); o.walker.group.visible = false; }
+        call.held = false; for (n = 0; calls.riding === call && n < 30; n++) await wait(0.1);
+      }
+    } finally { busy = call.skips = call.held = false; await dim(0); }
+  }
+
   // ---------------------------------------------------------------- police and work
   const extras = crowd && new Extras(crowd), police = new Police({ scene, me, ground, blocks, traffic, crowd, cars, extras, changed: () => wanted(), arrives: (force) => tell(t(`force_${force}`)), tells: (...q) => radio.tell(...q), car: () => garage.car, jots: () => radio.jot(), caught: (n) => arrest(n).catch((e) => { console.error('police', e); busy = false; curtain.style.opacity = 0; }) });
   /** The name of the paint that is most like that of a car. */
@@ -459,6 +477,7 @@ async function begin({ renderer, scene, city, ground, blocks, me, keys, clock, s
     use() {
       if (busy || play.paused || play.inside) return true;
       if (jack?.on) { jack.cancel(); return true; }
+      if (calls?.riding) { skipRide().catch((e) => console.error('taxi', e)); return true; }
       if (calls?.use()) { mobile.close(); return true; }
       if (!play.flying && transit?.use()) return true;
       if (!near || me.mode !== 'foot') return false;

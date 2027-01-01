@@ -336,7 +336,12 @@ const my = playerState({ scene, camera, renderer, city, ground, blocks, zone, ro
 setupPlacing(my); setupMoving(my); setupCamera(my);
 const { me, keys, look, touch, fly, ahead, back, put, go, offer, change, board, settle, reach, garage, ride, walk, drive, soar, pose, film } = my;
 const clock = { get minute() { return timetable.minute(trains?.time ?? previewTime); }, set minute(m) { if (trains) trains.time = Math.max(0, Math.min(timetable.day, timetable.second(m))); } };
-const play = my.play = await setupPlay({ renderer, scene, city, ground, blocks, me, keys, clock, settle, reach, offer, change, zone, traffic, crowd, cars, garage, board, heard: (...q) => my.sound?.knock(...q), walker, street: () => $('#street').textContent });
+/** Until the fronts round the player stand, 6 seconds at most. What is farther away comes while one looks. */
+async function arrived() {
+  const begun = performance.now(), frame = () => new Promise((r) => setTimeout(() => requestAnimationFrame(r)));
+  for (let n = 0; n < 15 || (relief?.fronts.lacks(me.x, me.z, 30) && performance.now() - begun < 6000); n++) await frame();
+}
+const play = my.play = await setupPlay({ renderer, scene, city, ground, blocks, me, keys, clock, settle, arrived, reach, offer, change, zone, traffic, crowd, cars, garage, board, heard: (...q) => my.sound?.knock(...q), walker, street: () => $('#street').textContent });
 setupHud(my);
 const { hud, navigation } = my;
 const finisher = my.finisher = new Finisher(renderer, scene, camera, temporal, temporal ? 1.25 : 1.5);

@@ -4,6 +4,9 @@ import { stops, route, quote, distance } from '../street/calls.js';
 
 const models = { taxi: 'taxi_octavia', ambulance: 'sem_sprinter', police: 'gut_corolla' };
 
+// Metres a second of a whole ride, with its lights and queues: measured by scripts/checks/calls_rides.mjs.
+const PACE = 3.9;
+
 // Service cars have a destination but never a suspect. Keep a distinct token on
 // the traffic object: after an impact that same object can become another car.
 export class Calls {
@@ -79,6 +82,19 @@ export class Calls {
     c.next = this.traffic.choose(c.lane, c); c.more = []; me.v = 0;
     this.doors(c); this.notify('taxi', 'cabGo', call.fare); return true;
   }
+  /** Seconds that the rest of the ride would take. */
+  get rest() {
+    const { car, metres, goal } = this.riding, left = car.turn ? (metres.get(car.turn.to) ?? goal.s) + car.turn.line.l - car.s : (metres.get(car.lane) ?? goal.s) - car.s;
+    return Math.max(0, left) / PACE;
+  }
+  /** Takes the taxi to where the ride ends. It waits there, and the ride is not over, until `held` is false; false while the place is taken. */
+  skip() {
+    const call = this.riding, { car, goal } = call;
+    if (!this.traffic.shift(car, goal.lane, goal.s)) return false;
+    call.held = call.halt = true; call.elapsed = 0;
+    Object.assign(this.me, { x: car.x, y: car.y, z: car.z, yaw: car.yaw, v: 0 });
+    return true;
+  }
   dispatch(call, camera) {
     const year = call.kind === 'taxi' ? 2016 : 2025, t = this.traffic;
     const c = t.summon({ name: call.name, year, colour: new THREE.Color(), code: plate(year,t.dice(),t.dice()), call, temper: .45 }, camera);
@@ -117,7 +133,7 @@ export class Calls {
       const { car, kind, goal, phase, fare } = call;
       if (phase === 'loading') continue;
       call.elapsed += dt;
-      if (fare && !this.available()) { this.finish(call,'cabCancelled'); continue; }
+      if (fare && !call.skips && !this.available()) { this.finish(call,'cabCancelled'); continue; }
       if (call.elapsed > (phase === 'riding' ? 180 + fare.length / 2 : phase === 'waiting' ? 60 : 240) ||
           (car && car.call !== call) || (phase !== 'riding' && distance(this.me,goal) > 340)) { this.finish(call,'callFailed'); continue; }
       if (!car) { if ((call.retry -= dt) <= 0) this.dispatch(call,camera); continue; }
@@ -126,6 +142,7 @@ export class Calls {
       if (call.lights) this.flash(call);
       if (phase === 'waiting') { if (!fare && call.elapsed > 15) this.finish(call); continue; }
       if (phase === 'riding') Object.assign(this.me, { x: car.x, y: car.y, z: car.z, yaw: car.yaw, v: 0 });
+      if (call.held) continue;
       if (car.turn || car.lane !== goal.lane || car.v > .25 || Math.abs(goal.s-car.s) > 1.3) continue;
       if (phase === 'riding') {
         const { exit } = goal, { cars, ground } = this.traffic;

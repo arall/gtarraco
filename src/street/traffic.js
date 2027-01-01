@@ -258,6 +258,16 @@ export class Traffic {
 
   gone(c) { for (const t of c.holds) t.held.delete(c); c.holds.clear(); c.lane = c.chase = c.call = c.path = c.front = c.free = c.robbed = null; }
 
+  /** Stands a car on another place of the lanes, out of the way of nobody: false while a bus or somebody on duty is there. Ordinary cars go. */
+  shift(c, lane, s) {
+    const at = lane.line.at(s, {}), there = this.all.filter((o) => o !== c && o.lane && Math.hypot(o.x - at.x, o.z - at.z) < 11);
+    if (there.some((o) => o.bus || o.call || o.chase)) return false;
+    for (const o of there) this.gone(o);
+    for (const t of c.holds) t.held.delete(c); c.holds.clear();
+    Object.assign(c, { lane, s, turn: null, before: null, v: 0, more: [], path: null, front: null, way: 0, stuck: 0, by: null, halted: false, waitAt: null, yields: new Set(), past: new Set(), y: undefined }); c.next = this.choose(lane, c);
+    this.pose(c, 1); return true;
+  }
+
   /** Do those who wait for each other stand in a ring, and is it for this one to go first? */
   ring(c) { let o = c.by, first = true; for (let n = 0; o && n < 12; n++) { if (o === c) return first; if (o.v > 0.3) return false; if (this.all.indexOf(o) < this.all.indexOf(c)) first = false; o = o.by; } return false; }
 

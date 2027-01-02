@@ -5,7 +5,7 @@
     "panes": [[0.299, 0.55, 0.545], [0.568, 0.808, 0.738]],
     "tails": {"shape": [[0.66, 0.495], [0.99, 0.53], [0.99, 0.66], [0.75, 0.627]], "wrap": [0.28, 0.65]}
   }},
- "seat_ibiza_4": {"name": "SEAT Ibiza (6J)", "brand": "SEAT", "model": "IBIZA", "years": [2008, 2017], "size": [4.052, 1.693, 1.445, 2.469], "body": "hatch", "horn": "small", "modelled": true, "look": {
+ "seat_ibiza_4": {"name": "SEAT Ibiza 2009", "brand": "SEAT", "model": "IBIZA", "years": [2008, 2017], "size": [4.052, 1.693, 1.445, 2.469], "body": "hatch", "horn": "small", "modelled": true, "look": {"die": [17,24,24,75,0.39],
   "profile": {"nose": 0.565, "cowl": [0.255, 0.675], "top": [0.47, 0.965], "end": [0.87, 0.925], "glass": [0.955, 0.67]},
   "belt": [[0, 0.58], [0.3, 0.62], [0.85, 0.685]],
   "panes": [[0.31, 0.555, 0.555], [0.575, 0.79, 0.72]],
@@ -32,7 +32,7 @@
     "panes": [[0.263, 0.347, 0.35], [0.36, 0.55, 0.55], [0.57, 0.807, 0.744]],
     "belt": [[0, 0.55], [0.35, 0.59], [0.79, 0.69]], "doors": [0.292, 0.56, 0.781]
   }},
- "seat_leon_3": {"name": "SEAT León (5F)", "brand": "SEAT", "model": "LEON", "years": [2012, 2020], "size": [4.263, 1.816, 1.459, 2.636], "body": "hatch", "horn": "german", "modelled": true, "look": {
+ "seat_leon_3": {"name": "SEAT León 2015", "brand": "SEAT", "model": "LEON", "years": [2012, 2020], "size": [4.263, 1.816, 1.459, 2.636], "body": "hatch", "horn": "german", "modelled": true, "look": {"die": [22,30,17,101,0.35],
   "wheel": 0.316,
   "profile": {"nose": 0.55, "cowl": [0.255, 0.65], "top": [0.475, 0.965], "end": [0.88, 0.92], "glass": [0.957, 0.66]},
   "belt": [[0, 0.57], [0.3, 0.6], [0.85, 0.675]],
@@ -49,7 +49,7 @@
     "lamps": {"shape": [[0.48, 0.475], [0.99, 0.509], [0.99, 0.59], [0.58, 0.555]], "wrap": [0.42, 0.597]},
     "tails": {"shape": [[0.5, 0.555], [0.99, 0.53], [0.99, 0.646], [0.47, 0.624]], "wrap": [0.32, 0.64]}
   }},
- "dacia_sandero_2": {"name": "Dacia Sandero II", "brand": "DACIA", "model": "SANDERO", "years": [2012, 2020], "size": [4.057, 1.733, 1.523, 2.589], "body": "hatch", "horn": "beep", "look": {
+ "dacia_sandero_2": {"name": "Dacia Sandero 2019", "brand": "DACIA", "model": "SANDERO", "years": [2012, 2020], "size": [4.057, 1.733, 1.523, 2.589], "body": "hatch", "horn": "beep", "look": {"die": [12,12,10,42,0.27],
   "profile": {"nose": 0.59, "cowl": [0.24, 0.67], "top": [0.44, 0.965], "end": [0.875, 0.935], "glass": [0.955, 0.675]},
   "belt": [[0, 0.59], [0.3, 0.62], [0.88, 0.68]],
   "panes": [[0.3, 0.53, 0.53], [0.565, 0.775, 0.735]],
@@ -104,7 +104,7 @@
   "plate": [0.34, 0.345],
   "marks": [["face", "hole", [[0, 0.475], [0.5, 0.475], [0.53, 0.525], [0, 0.525]], {"bars": 2}], ["face", "hole", [[0, 0.19], [0.6, 0.19], [0.66, 0.27], [0, 0.27]], {"mesh": true}], ["face", "trim", [[0.7, 0.19], [0.93, 0.2], [0.92, 0.285], [0.7, 0.275]]], ["face", "lamp", [[0.74, 0.245], [0.9, 0.25], [0.9, 0.275], [0.74, 0.27]]], ["face", "badge", [0, 0.5], {"form": "round", "r": 0.06, "say": "W"}], ["back", "badge", [0, 0.605], {"form": "round", "r": 0.06, "say": "W"}], ["back", "text", [0.4, 0.5], {"say": "TDI", "high": 0.026}]]}},
  "volkswagen_polo_5": {"name": "Volkswagen Polo 2014", "modelled": true, "brand": "VOLKSWAGEN", "model": "POLO", "years": [2009, 2017], "size": [3.97, 1.682, 1.462, 2.456], "body": "hatch", "horn": "small"},
- "ford_focus_2": {"name": "Ford Focus II", "brand": "FORD", "model": "FOCUS", "years": [2004, 2011], "size": [4.342, 1.84, 1.497, 2.64], "body": "hatch", "horn": "compact", "look": {
+ "ford_focus_2": {"name": "Ford Focus 2009", "brand": "FORD", "model": "FOCUS", "years": [2004, 2011], "size": [4.342, 1.84, 1.497, 2.64], "body": "hatch", "horn": "compact", "look": {"die": [12,15,12,72,0.31],
   "profile": {"nose": 0.545, "cowl": [0.24, 0.655], "top": [0.465, 0.965], "peak": 0.57, "end": [0.875, 0.92], "glass": [0.965, 0.66]},
   "belt": [[0, 0.56], [0.3, 0.595], [0.85, 0.655]],
   "panes": [[0.31, 0.54, 0.54], [0.555, 0.735, 0.735], [0.75, 0.855, 0.8]],
@@ -121,7 +121,7 @@
  "peugeot_207": {"name": "Peugeot 207 2010", "modelled": true, "brand": "PEUGEOT", "model": "\\b207\\b", "years": [2006, 2012], "size": [4.03, 1.72, 1.472, 2.54], "body": "hatch", "horn": "french"},
  "peugeot_307": {"name": "Peugeot 307 2007", "modelled": true, "brand": "PEUGEOT", "model": "\\b307\\b", "years": [2001, 2008], "size": [4.202, 1.746, 1.51, 2.608], "body": "hatch", "horn": "french"},
  "citroen_c3_1": {"name": "Citroën C3 2004", "modelled": true, "brand": "CITROEN", "model": "\\bC3\\b(?!.*(AIRCROSS|PICASSO))", "years": [2002, 2009], "size": [3.85, 1.667, 1.519, 2.46], "body": "hatch", "horn": "beep"},
- "citroen_xsara_picasso": {"name": "Citroën Xsara Picasso", "brand": "CITROEN", "model": "XSARA PICASSO", "years": [1999, 2010], "size": [4.276, 1.751, 1.637, 2.76], "body": "mpv", "horn": "french"},
+ "citroen_xsara_picasso": {"name": "Citroën Xsara Picasso 2003", "brand": "CITROEN", "model": "XSARA PICASSO", "years": [1999, 2010], "size": [4.276, 1.751, 1.637, 2.76], "body": "mpv", "look": {"die": [6,10,8,0,0.29]}, "horn": "french"},
  "citroen_c4_1": {"name": "Citroën C4 2007", "modelled": true, "brand": "CITROEN", "model": "\\bC4\\b(?!.*(PICASSO|CACTUS|SPACETOURER))", "years": [2004, 2010], "size": [4.26, 1.773, 1.458, 2.608], "body": "hatch", "horn": "french"},
  "nissan_qashqai_2": {"name": "Nissan Qashqai 2015", "brand": "NISSAN", "model": "QASHQAI", "years": [2014, 2021], "size": [4.377, 1.806, 1.59, 2.646], "body": "suv", "horn": "asian", "modelled": true, "look": {
   "profile": {"nose": 0.58, "cowl": [0.24, 0.675], "top": [0.45, 0.965], "end": [0.89, 0.93], "glass": [0.955, 0.705]},
@@ -144,7 +144,7 @@
   "tails": {"shape": [[0.6, 0.475], [0.99, 0.52], [0.99, 0.665], [0.76, 0.63]], "wrap": [0.32, 0.66]},
   "plate": [0.34, 0.52],
   "marks": [["face", "hole", [[0, 0.17], [0.66, 0.17], [0.6, 0.28], [0.3, 0.44], [0, 0.44]], {"mesh": true, "rim": "chrome"}], ["face", "hole", [[0, 0.465], [0.33, 0.465], [0.36, 0.5], [0, 0.5]], {}], ["face", "trim", [[0.78, 0.24], [0.92, 0.27], [0.9, 0.36], [0.84, 0.36]]], ["face", "badge", [0, 0.485], {"form": "round", "r": 0.055}], ["back", "chrome", [[0, 0.585], [0.5, 0.58]], {"line": 0.03}], ["back", "badge", [0, 0.64], {"form": "round", "r": 0.05}], ["back", "text", [0.45, 0.52], {"say": "YARIS", "high": 0.028}]]}},
-  "toyota_chr_1": {"name": "Toyota C-HR", "brand": "TOYOTA", "model": "C-HR", "years": [2016, 2023], "size": [4.36, 1.795, 1.555, 2.64], "body": "suv", "horn": "asian", "look": {
+  "toyota_chr_1": {"name": "Toyota C-HR 2018", "brand": "TOYOTA", "model": "C-HR", "years": [2016, 2023], "size": [4.36, 1.795, 1.555, 2.64], "body": "suv", "horn": "asian", "look": {"die": [22,35,33,145,0.48],
     "note": "Estimated coupe roof, rising shoulder, lights and trim.", "rim": "dark", "front": 0.53, "lean": 0.429, "tail": 0.815,
     "profile": {"nose": 0.54, "cowl": [0.251, 0.648], "top": [0.469, 0.966], "peak": 0.564, "end": [0.806, 0.915], "glass": [0.946, 0.704]},
     "belt": [[0, 0.555], [0.3, 0.612], [0.56, 0.644], [0.8, 0.77], [0.98, 0.695]],
@@ -155,5 +155,5 @@
  "toyota_yaris_cross": {"name": "Toyota Yaris Cross 2022", "modelled": true, "brand": "TOYOTA", "model": "YARIS CROSS", "years": [2021, 2030], "size": [4.18, 1.765, 1.595, 2.56], "body": "suv", "horn": "asian"},
  "kia_sportage_4": {"name": "Kia Sportage 2016", "modelled": true, "brand": "KIA", "model": "SPORTAGE", "years": [2016, 2021], "size": [4.48, 1.855, 1.645, 2.67], "body": "suv", "horn": "deep"},
  "hyundai_tucson_3": {"name": "Hyundai Tucson 2016", "modelled": true, "brand": "HYUNDAI", "model": "TUCSON", "years": [2015, 2020], "size": [4.475, 1.85, 1.65, 2.67], "body": "suv", "horn": "deep"},
- "mg_zs": {"name": "MG ZS", "brand": "MG", "model": "\\bZS\\b", "years": [2021, 2030], "size": [4.323, 1.809, 1.653, 2.585], "body": "suv", "horn": "deep"}
+ "mg_zs": {"name": "MG ZS 2022", "brand": "MG", "model": "\\bZS\\b", "years": [2021, 2030], "size": [4.323, 1.809, 1.653, 2.585], "body": "suv", "look": {"die": [17,18,20,104,0.3]}, "horn": "deep"}
 }

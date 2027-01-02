@@ -75,7 +75,12 @@ export function setupCamera(my) {
       if (me.low) { const s = under.space(eye.x, eye.z), roof = Math.min(s?.roof ?? Infinity, under.space(me.x, me.z).roof); eye.y = Math.min(Math.max(eye.y, (s?.floor ?? me.y) + 0.5), roof - 0.2); } else eye.y = Math.max(eye.y, ground.at(eye.x, eye.z) + 0.4);
       aim.set(me.x - Math.sin(yaw), me.y + 1.5 + lift, me.z - Math.cos(yaw));
     } else if (me.mode !== 'bike') {
-      if (me.mode === 'car') my.car.group.localToWorld(eye.set(-0.36, my.car.kind.H * 0.8, 0.1)); else eye.set(me.x, me.y + 1.64 + (my.stride?.lift ?? 0) * 1.25 - (me.mode === 'foot' ? my.tumbles?.low ?? 0 : 0), me.z);
+      if (me.mode === 'car') {
+        // Lean forward when looking sideways, then between the seats to look back.
+        const turn = my.car.leaf ? 1 - Math.cos(look.yaw) : 0;
+        const lean = Math.max(0, Math.min(1, (turn - .55) / 1.1));
+        my.car.group.localToWorld(eye.set(-.36 * (1 - lean), my.car.kind.H * .8, .1 - .22 * Math.min(1, turn * 2)));
+      } else eye.set(me.x, me.y + 1.64 + (my.stride?.lift ?? 0) * 1.25 - (me.mode === 'foot' ? my.tumbles?.low ?? 0 : 0), me.z);
       const p = look.pitch + (me.mode === 'car' ? my.car.pitch - 0.04 : 0);
       aim.set(eye.x - Math.sin(yaw) * Math.cos(p), eye.y + Math.sin(p), eye.z - Math.cos(yaw) * Math.cos(p));
     } else {

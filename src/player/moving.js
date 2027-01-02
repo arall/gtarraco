@@ -1,4 +1,6 @@
 /** How the player moves, a step at a time: riding, walking, driving, flying; `pose` puts bike, body or car in its place. */
+import { underfoot } from '../audio/steps.js';
+import { isOldTown } from '../city/buildings.js';
 import { signs } from '../street/indicators.js';
 import { Paces, Stride } from '../street/stride.js';
 import { Tumbles } from '../street/tumble.js';
@@ -52,6 +54,15 @@ export function setupMoving(my) {
   const tumbles = my.tumbles = stride && new Tumbles({ me, look, walker, stride, paces, ground, crowd: my.crowd, driving: () => my.driving, hurt: (harm) => my.play.hurt(harm), heard: (...q) => my.sound?.knock(...q) });
   const mount = my.mount = stride && new Mount({ me, look, walker, bike, stride, ground, blocks, floor });
   const afoot = () => !tumbles.on && !mount.on && me.mode === 'foot' && !fly.on && my.intro >= 1 && !my.waiting && !my.play.paused && !my.play.jack?.on && !my.play.transit?.trip && !my.play.calls?.riding;
+  /** Tells the sound of each foot that comes down: on what, how hard. */
+  const stands = [false, false]; let trod = NaN;
+  function treads() {
+    stride.motion?.legs.forEach((leg, i) => {
+      const on = !leg.swinging, lands = on && !stands[i]; stands[i] = on; if (!lands || !afoot()) return;
+      const y = floor(leg.x, leg.z), off = Math.abs(y - trod); trod = y; const v = Math.abs(me.v); if (v < 0.25 && !(off > 0.05)) return;   // who turns on the spot is not heard
+      const kind = ground.kinds?.kind(leg.x, leg.z); my.sound?.step(underfoot(kind, { old: isOldTown(leg.x, leg.z), steps: off > 0.09 && off < 0.4, beach: kind === 'other' && y < 4 && leg.x > 150 && leg.z > 250 && !ground.hard(leg.x, leg.z) }), Math.min(1, v / 5) * (1 - 0.6 * stride.low), i ? 1 : -1);
+    });
+  }
   let ducks = false, asks = 0;   // m/s the keys ask for
   function leap() { if (!stride || !afoot()) return; ducks = false; stride.jump(); }
   function duck() { if (stride && afoot()) ducks = !ducks; }
@@ -105,7 +116,7 @@ export function setupMoving(my) {
       if (tumbles?.on) ducks = false; else if (mount?.close) { ducks = false; mount.pose(dt); } else if (walker && !my.play.transit?.trip) { walker.group.position.set(me.x, me.y, me.z); walker.group.rotation.set(0, me.yaw, 0, 'YXZ'); 
         // Taking a car has poses of its own, laid over the plain walk; who flies or rides along is not seen walking.
         if (my.play?.jack?.on || fly.on || my.play?.calls?.riding) walker.move(me.v, dt);
-        else { const gone = Math.hypot(me.x - last.x, me.z - last.z), k = dt > 0 && gone < 1 ? 1 / dt : 0; stride.crouch(ducks); stride.update(dt, { x: me.x, y: me.y, z: me.z, yaw: me.yaw, look: me.yaw + look.yaw, ...(me.v || asks ? { goal: asks, rest: paces.rests(me, asks, stride.grip) } : {}), vx: (me.x - last.x) * k, vz: (me.z - last.z) * k }); tumbles.pose(); }
+        else { const gone = Math.hypot(me.x - last.x, me.z - last.z), k = dt > 0 && gone < 1 ? 1 / dt : 0; stride.crouch(ducks); stride.update(dt, { x: me.x, y: me.y, z: me.z, yaw: me.yaw, look: me.yaw + look.yaw, ...(me.v || asks ? { goal: asks, rest: paces.rests(me, asks, stride.grip) } : {}), vx: (me.x - last.x) * k, vz: (me.z - last.z) * k }); tumbles.pose(); treads(); }
         my.play?.jack?.pose(dt);
       }
     } else {

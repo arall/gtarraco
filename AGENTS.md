@@ -68,6 +68,8 @@ Use a distinct session per agent. If the tool cannot detect your session, prefix
 | `src/city/railway.js`, `src/city/catenary.js`, `src/landmarks/station.js`, `src/street/trains.js`, `rolling.js`, `timetable.js`, `scripts/street/railway.py`, `scripts/street/timetable.mjs` | tracks, bridges, masts and wires, the station, the trains, their shapes, their timetable: `docs/street_life.md` |
 | `public/city/signs.json`, `scripts/city/signs_*.py`, `src/city/stands.js`, `src/city/sheets.js` | the traffic signs, read street by street: `docs/signs.md` |
 | `src/city/marks.js` | the dark ground beneath street furniture; that of cars and people, which move, is `src/street/contact.js` |
+| `src/street/birds.js`, `src/street/bird_shapes.js`, `src/city/litter.js` | pigeons and gulls, where they live and what frightens them; fallen leaves and bits of paper, both invented |
+| `src/audio/echo.js`, `murmur.js`, `steps.js`, `hum.js` | the sound of the street: echo by how narrow it is, people talking, the player's footsteps, air conditioners |
 | `src/city/wind.js` | the wind, one for trees, plants, washing, flags and awnings; cloth of a front goes through `Front.cloth` in `src/fronts/core.js`, which says how far each corner gives |
 | `src/city/trees.js`, `src/city/furniture.js`, `src/city/pieces.js`, `src/city/seu.js` | trees, street furniture, its models and which stands where, the porch of Pla de la Seu |
 | `src/landmarks/cathedral*.js`, `scripts/landmarks/cathedral_figures.mjs` | the cathedral (kit, front, body), its great steps and trees; bakes its statues into `public/city/cathedral.bin` |
@@ -144,6 +146,7 @@ node scripts/checks/play_basics_check.mjs OUTDIR     # bars, clock, bank, shops,
 node scripts/checks/title_check.mjs OUTDIR          # main menu, flight down, Escape, new game
 node scripts/checks/screen_check.mjs OUTDIR         # what is on the screen, hints, touch controls, on a telephone too
 node scripts/checks/details_check.mjs [OUTDIR]       # X and the panel, fps in the options, the tick of a choice in the menus
+node scripts/checks/street_sound_check.mjs [OUTDIR]  # echo, murmur, footsteps, air conditioners; recordings to listen to
 node scripts/checks/play_systems_check.mjs OUTDIR    # work, police, workshop, home, skills
 node scripts/checks/wanted_check.mjs OUTDIR         # the call of a witness, what the police know of him, the place that stays watched
 node scripts/checks/cards_check.mjs [OUTDIR]        # the cards of the neighbours

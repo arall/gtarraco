@@ -10,6 +10,10 @@ import { createRotor } from './rotor.js';
 import { createRadio } from './radio.js';
 import { createVoices } from './voices.js';
 import { createClick, onChoice } from './click.js';
+import { createEcho } from './echo.js';
+import { createHum } from './hum.js';
+import { createMurmur } from './murmur.js';
+import { createSteps } from './steps.js';
 import { onOption, options } from '../play/options.js';
 
 export function setupAudio() {
@@ -20,7 +24,7 @@ export function setupAudio() {
     const saved = localStorage.getItem('gtarraco.volume');
     if (saved !== null && levels.includes(Number(saved))) volume = Number(saved);
   } catch { /* Storage is optional. */ }
-  let previous = volume || 50, ctx, master, city, bike, car, traffic, horn, siren, rotor, radio, voices, talk, click, side = null, next = 0;
+  let previous = volume || 50, ctx, master, noise, city, bike, car, traffic, horn, siren, rotor, radio, voices, talk, click, street, cries, echo, steps, murmur, hum, side = null, next = 0;
   const button = document.createElement('button');
   document.querySelector('#menu').prepend(button);
   const credits = document.createElement('a');
@@ -46,15 +50,16 @@ export function setupAudio() {
         master = ctx.createGain();
         master.gain.value = 0;
         master.connect(ctx.destination);
-        const noise = ctx.createBuffer(1, ctx.sampleRate * 3, ctx.sampleRate);
+        noise = ctx.createBuffer(1, ctx.sampleRate * 3, ctx.sampleRate);
         const data = noise.getChannelData(0), dice = random(7231);
         for (let i = 0; i < data.length; i++) data[i] = dice() * 2 - 1;
         city = createCity(ctx, master, noise);
-        bike = createBike(ctx, master, noise);
+        street = ctx.createGain(); street.connect(master); echo = createEcho(ctx, street, master);   // what sounds in the street itself goes through `street`, and the houses answer
+        bike = createBike(ctx, street, noise); steps = createSteps(ctx, street, noise, import.meta.env.BASE_URL); murmur = createMurmur(ctx, master, import.meta.env.BASE_URL);
         const chance = random(4127), beats = blows(ctx, chance);
-        car = createCar(ctx, master, noise, chance, import.meta.env.BASE_URL, beats);
-        traffic = createTraffic(ctx, master, noise, beats); horn = createHorn(ctx, master);
-        siren = createSiren(ctx, master); rotor = createRotor(ctx, master, noise); talk = ctx.createGain(); talk.gain.value = options.voices ? 1 : 0; talk.connect(master); radio = createRadio(ctx, talk, noise, import.meta.env.BASE_URL); voices = createVoices(ctx, talk, import.meta.env.BASE_URL); click = createClick(ctx, master);
+        car = createCar(ctx, street, noise, chance, import.meta.env.BASE_URL, beats);
+        traffic = createTraffic(ctx, street, noise, beats); horn = createHorn(ctx, street);
+        siren = createSiren(ctx, street); rotor = createRotor(ctx, master, noise); talk = ctx.createGain(); talk.gain.value = options.voices ? 1 : 0; talk.connect(master); cries = ctx.createGain(); cries.gain.value = talk.gain.value; cries.connect(street); radio = createRadio(ctx, talk, noise, import.meta.env.BASE_URL); voices = createVoices(ctx, talk, import.meta.env.BASE_URL, cries); click = createClick(ctx, master);
         master.gain.setTargetAtTime(volume / 100, ctx.currentTime, 0.12);
       } catch (error) {
         console.warn('Audio unavailable', error);
@@ -89,7 +94,7 @@ export function setupAudio() {
     else if (ctx) start();
   });
 
-  const update = (me, fly, heading, pedaling, braking, trains, driving, others, blocks) => {
+  const update = (me, fly, heading, pedaling, braking, trains, driving, others, blocks, people) => {
     if (!ctx || ctx.state !== 'running' || !volume || ctx.currentTime < next) return;
     next = ctx.currentTime + 1 / 30;
     const { x, z } = me, length = Math.hypot(heading.x, heading.z) || 1;
@@ -99,11 +104,27 @@ export function setupAudio() {
     if (others) update.others = traffic({ ...side, up: fly.on ? fly.y - me.y : 0, inside: !fly.on && me.mode === 'car' }, others, (c) => fly.on || blocks.free(x, z, c.x, c.z, me.y + 1.7) === 1);
     siren(update.alarm ?? null, side); rotor(update.rotor ? { ...update.rotor, up: update.rotor.y - (fly.on ? fly.y : me.y) } : null, side);
     radio.move(side); voices.move(side);
+    const inside = !fly.on && me.mode === 'car', up = fly.on ? fly.y - me.y : 0;
+    if (blocks) echo(side, blocks, me.y + up, { low: me.low, inside });
+    if (people) murmur(up > 12 ? [] : people, side, { talks: voices.busy || radio.busy('radio') || radio.busy('street'), inside });
+    if (update.coolers) { hum ??= createHum(ctx, master, noise, update.coolers); hum(side, me.y + up); }
+    if (me.mode === 'foot') steps.load();
     if (driving) car.load();
     const drives = !fly.on && me.mode === 'car' && driving?.body; car.update(drives ? { rpm: driving.rpm, load: driving.load, speed: driving.speed, skid: driving.skid, dead: driving.dead } : null);
   };
   /** Only voices and horns, nothing of the town, for playground/: where the ear is, and where it looks. */
   update.only = ({ x, z }, heading) => { if (!ctx || ctx.state !== 'running' || !volume) return; const l = Math.hypot(heading.x, heading.z) || 1; side = { x, z, rightX: -heading.z / l, rightZ: heading.x / l }; radio.move(side); voices.move(side); };
+  /** Birds, from where they are: `wings` of a flock that goes up, a `gull`, pigeons that `coo`. Made of noise and tones. */
+  update.bird = (what, x, z, much = 1) => {
+    if (!ctx || ctx.state !== 'running' || !volume || !side) return;
+    const dx = x - side.x, dz = z - side.z, d = Math.hypot(dx, dz), far = { wings: 45, coo: 22, gull: 110 }[what]; if (d > far) return;
+    const g = ctx.createGain(), pan = ctx.createStereoPanner(), at = ctx.currentTime + 0.02, loud = (1 - d / far) / (1 + (d / (far / 4)) ** 2); pan.pan.value = 0.8 * (dx * side.rightX + dz * side.rightZ) / Math.hypot(d, 4); g.gain.value = loud; g.connect(pan).connect(street); setTimeout(() => pan.disconnect(), 4000);
+    if (what === 'wings') for (let i = 0; i < 9 + 12 * much; i++) { const t = at + i * 0.052 + 0.03 * ((i * 7) % 5) / 5, s = ctx.createBufferSource(), band = ctx.createBiquadFilter(), e = ctx.createGain(); s.buffer = noise; band.type = 'bandpass'; band.frequency.value = 700 + 130 * ((i * 3) % 7); band.Q.value = 0.8; const v = 0.16 * (0.5 + 0.5 * much) * Math.exp(-i / (7 + 8 * much)); e.gain.setValueAtTime(0, t); e.gain.linearRampToValueAtTime(v, t + 0.008); e.gain.exponentialRampToValueAtTime(0.0001, t + 0.06); s.connect(band).connect(e).connect(g); s.start(t, (i * 0.37) % 2.5, 0.07); }
+    else { const [notes, type] = what === 'gull' ? [[[0, 920, 1480, 0.34], [0.42, 980, 1540, 0.3], [0.78, 960, 1420, 0.26], [1.08, 900, 1240, 0.24]], 'sawtooth'] : [[[0, 330, 395, 0.3], [0.38, 385, 350, 0.42], [0.9, 330, 300, 0.25]], 'sine'];
+      for (const [t, a, b, long] of notes) { const o = ctx.createOscillator(), e = ctx.createGain(), band = ctx.createBiquadFilter(), T = at + t; o.type = type; o.frequency.setValueAtTime(a, T); o.frequency.linearRampToValueAtTime(b, T + long * 0.35); o.frequency.exponentialRampToValueAtTime(a * 0.85, T + long); band.type = 'bandpass'; band.frequency.value = what === 'gull' ? 2100 : 380; band.Q.value = what === 'gull' ? 1.6 : 0.7; e.gain.setValueAtTime(0, T); e.gain.linearRampToValueAtTime(what === 'gull' ? 0.1 : 0.05, T + 0.04); e.gain.exponentialRampToValueAtTime(0.0001, T + long); o.connect(band).connect(e).connect(g); o.start(T); o.stop(T + long + 0.02); } }
+  };
+  /** The player sets a foot down: `surface` of steps.js, how hard, which side. */
+  update.step = (surface, hard, which) => { if (ctx && ctx.state === 'running' && volume && steps) steps.step(surface, hard, which); };
   /** A car of the traffic sounds its horn: `how` as in horn.js. */
   update.horn = (c, how) => { if (ctx && ctx.state === 'running' && volume && side) horn(c, side, how); };
   /** A blow at a place: `kind` of KNOCKS in car.js, `strength` 0 to 1, `wait` in seconds. */
@@ -112,7 +133,7 @@ export function setupAudio() {
     const dx = x - side.x, dz = z - side.z, d = Math.hypot(dx, dz);
     car.knock(kind, strength / (1 + (d / 18) ** 2), 0.8 * (dx * side.rightX + dz * side.rightZ) / Math.hypot(d, 5), wait);
   };
-  onOption(() => { if (talk) talk.gain.setTargetAtTime(options.voices ? 1 : 0, ctx.currentTime, 0.03); });
+  onOption(() => { if (talk) for (const g of [talk, cries]) g.gain.setTargetAtTime(options.voices ? 1 : 0, ctx.currentTime, 0.03); });
   /** Dialled: one tone of a Spanish telephone, 425 Hz for a second and a half; `null` stops it. Else a message has come. */
   let calling = null;
   update.ring = (dial) => {

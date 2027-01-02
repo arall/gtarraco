@@ -37,6 +37,7 @@ import { Blocks } from './engine/blocks.js';
 import { loadRailway, makeRailway, prepareRailway } from './city/railway.js';
 import { Bike } from './street/bike.js';
 import { setupAudio } from './audio/index.js';
+import { coolers } from './audio/hum.js';
 import { onLanguage, t as words } from './ui/i18n.js';
 import { failed, loaded, loading } from './ui/progress.js';
 import { ALL, Sight } from './engine/sight.js';
@@ -59,6 +60,8 @@ import { loadGroundKinds } from './city/ground_kinds.js';
 import { STATION, makeStation, stationWalks } from './landmarks/station.js';
 import { BRIDGE } from './landmarks/seafront.js';
 import { contacts } from './street/contact.js';
+import { Birds } from './street/birds.js';
+import { Litter } from './city/litter.js';
 import { makeFps } from './ui/fps.js';
 import { Signals, loadSignals } from './street/signals.js';
 import { loadPeople } from './street/walker.js';
@@ -308,6 +311,14 @@ if (!mapOnly) {
   scene.add(cars.group);
 }
 scene.add(actors);
+const birds = mapOnly ? null : new Birds(scene, ground, blocks, (...q) => my.sound?.bird(...q)), litter = mapOnly ? null : new Litter(city.trees, ground, blocks);
+if (litter) scene.add(litter.mesh);
+/** What may put birds to flight: the player, and cars that move. */
+function frights() {
+  const out = play.transit?.trip?.car || fly.on ? [] : [[me.x, me.z, Math.abs(me.v), { foot: 0.25, bike: 0.7, car: 2 }[me.mode]]];
+  for (const c of traffic?.all ?? []) if (c.lane && Math.abs(c.v) > 0.5 && Math.hypot(c.x - me.x, c.z - me.z) < 90) out.push([c.x, c.z, Math.abs(c.v), 1.6]);
+  return out;
+}
 const groundContacts = mapOnly ? null : contacts(scene, cars, traffic, crowd);
 
 // Nothing but the bike and the camera moves: all places are worked out once.
@@ -366,6 +377,7 @@ onOption(() => { document.body.classList.toggle('tools', tools()); if (play.paus
 
 const updateAudio = my.sound = setupAudio();
 if (traffic) traffic.warns = (c, kind, how) => { updateAudio.horn(c, how); play.cries?.driver(c, kind, how.level); };
+if (relief) updateAudio.coolers = coolers(relief.fronts.all);
 play.reflect = reflectStreet; play.sound = updateAudio; play.volume = updateAudio.volume; play.speaker = updateAudio.radio; play.cry = updateAudio.cry;
 { const b = document.createElement('button'), label = () => b.setAttribute('aria-label', b.title = words('menu')); b.id = 'pages'; b.textContent = '☰'; b.onclick = () => { b.blur(); play.menu(); }; label(); onLanguage(label); $('#menu').append(b); }
 const heading = new THREE.Vector3();
@@ -391,7 +403,8 @@ function frame(dt) {
   trains?.update(dt, camera); station.userData.update(trains?.time ?? previewTime); railway.userData.update(camera);
   cars?.update(me.x, me.z);
   film(dt);
-  groundContacts?.(camera, fly.on ? null : my.car, fly.on && me.mode === 'bike' ? null : bike, fly.on ? null : walker, cars.raised);
+  birds?.update(dt, frights(), crowd?.all ?? [], camera); litter?.update(camera.position, me.y);
+  groundContacts?.(camera, fly.on ? null : my.car, fly.on && me.mode === 'bike' ? null : bike, fly.on ? null : walker, cars.raised, birds);
   buildings.userData.update(camera);
   photos?.update(me.x, me.z, renderer);
   trees.userData.update(camera);
@@ -404,7 +417,7 @@ function frame(dt) {
   if (approach && !approach(camera.position)) approach = null;
   camera.getWorldDirection(heading);
   updateAudio.alarm = play.siren; updateAudio.rotor = play.rotor;
-  if (!mapOnly) updateAudio(me, fly, heading, ahead(), back(), trains, my.driving, traffic?.all, blocks);
+  if (!mapOnly) updateAudio(me, fly, heading, ahead(), back(), trains, my.driving, traffic?.all, blocks, crowd?.all);
   if (relief && !relief.update(me.x, me.z)) relief.reflect(renderer, scene, me.x, me.y, me.z);
   if (!my.waiting) play.update(dt, fly.on);
   finisher.render(false);
@@ -474,4 +487,4 @@ performance.mark('ride:loaded');
 $('#loading').classList.add('gone');
 title?.open();
 if (new URLSearchParams(location.search).has('debug')) debugging('toggle');
-if (import.meta.env.DEV || import.meta.env.VITE_RIDE_CHECK === '1') window.game = { debugging, radar: () => navigation.follow(), get driving() { return my.driving; }, get car() { return my.car; }, get knocks() { return my.knocks; }, updateAudio, folk: folkStats, play, signals, sight, shade, relief, paving, finisher, scene, city, settle, places: PLACES, cars, crowd, traffic, trains, station, railwayPlan, zone, change: () => change(true), me, walker, fly, look, keys, go: (i) => go(PLACES[i]), put, blocks, ground, camera, renderer, third: (on) => { my.third = on; } };
+if (import.meta.env.DEV || import.meta.env.VITE_RIDE_CHECK === '1') window.game = { debugging, radar: () => navigation.follow(), get driving() { return my.driving; }, get car() { return my.car; }, get knocks() { return my.knocks; }, updateAudio, folk: folkStats, play, signals, sight, shade, relief, paving, finisher, scene, city, settle, places: PLACES, cars, crowd, traffic, trains, station, railwayPlan, zone, change: () => change(true), me, walker, birds, litter, fly, look, keys, go: (i) => go(PLACES[i]), put, blocks, ground, camera, renderer, third: (on) => { my.third = on; } };

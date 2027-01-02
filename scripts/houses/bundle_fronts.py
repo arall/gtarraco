@@ -148,14 +148,15 @@ def glass(c):
 
 
 def light(spec, tile):
-    """What relief.js, sight.js, floors.js and measured.js ask of a wall before anybody comes near it."""
+    """What relief.js, sight.js, floors.js and measured.js ask of a wall before anybody comes near it; `hums`: middle [x, h] of its air conditioners, for src/audio/hum.js."""
     sections = []
     for s in spec['sections']:
         c = {k: s[k] for k in ('x0', 'x1', 'top', 'skin', 'base') if k in s}
         c['trims'] = [t for t in s.get('trims') or [] if t.get('type') in ('parapet', 'cornice')]
         c['ground'] = [g for g in s.get('ground') or [] if g.get('kind') in ('porch', 'passage')]
         sections.append({**{k: v for k, v in c.items() if v != []}, 'glass': glass(s)})
-    return {'wall': spec['wall'], 'zone': spec['zone'], 'tile': tile, 'sections': sections}
+    hums = [[round((e['x0'] + e['x1']) / 2, 1), round((e['h0'] + e['h1']) / 2, 1)] for s in spec['sections'] for e in s.get('extras') or [] if e.get('type') == 'ac' and all(isinstance(e.get(k), (int, float)) for k in ('x0', 'x1', 'h0', 'h1'))]
+    return {'wall': spec['wall'], 'zone': spec['zone'], 'tile': tile, 'sections': sections, **({'hums': hums} if hums else {})}
 
 
 WHOLE = ('c3836902CF5533F', 'c3836901CF5533F')  # src/city/seu.js changes the descriptions of these two at the start

@@ -1,12 +1,13 @@
-"""Cuts the sounds of cars out of recordings of Freesound that are in the public domain (CC0), into public/audio/car/.
+"""Cuts sounds out of recordings of Freesound that are in the public domain (CC0), into public/audio/: of cars, the murmur of people, footsteps.
 
-python3 scripts/street/sounds.py      needs ffmpeg, numpy and scipy. The recordings are kept in local/sounds/.
+python3 scripts/street/sounds.py [cars] [murmur] [steps]      all of them without a word; needs ffmpeg, numpy and scipy. The recordings are kept in local/sounds/.
 A new sound: a line in CUTS, and one in public/audio/CREDITS.txt. Take only CC0 or CC BY: this repository is public, and the terms of ElevenLabs
 do not allow its sound effects to be given away as files of their own (Exhibit 4 of its ElevenCreative Terms, December 2026).
 """
 import os
 import re
 import subprocess
+import sys
 import urllib.request
 
 import numpy as np
@@ -41,7 +42,13 @@ FADES = {'start': 1.1}   # seconds; the engine of the game takes over meanwhile
 PAD = 0.1   # seconds of the loop once more at either end: an mp3 adds silence there (src/audio/car.js loops inside)
 
 
-def recording(who, n):
+# The murmur: what of each recording lies under one another, so that no voice can be followed: (who, number, from in seconds). MURMUR seconds long, a loop.
+MURMUR, LAYERS = 46, [('bruno.auzet', 661673, 18), ('Juan.Solo', 461060, 26), ('bruno.auzet', 661673, 96), ('IENBA', 834339, 0)]
+# Footsteps, one file each: (who, number, seconds at which each begins)
+STEPS = {'hard': ('SoftDistortionFX', 465299, (1.68, 2.1, 3.38, 3.79, 5.9, 7.57)), 'stone': ('SecureSubset', 784301, (0.05, 1.04, 2.06, 3.06, 5.08))}
+
+
+def recording(who, n, channels=1):
     name = f'{KEPT}/{n}.mp3'
     if not os.path.exists(name):
         os.makedirs(KEPT, exist_ok=True)
@@ -50,8 +57,43 @@ def recording(who, n):
         if 'creativecommons.org/publicdomain/zero' not in page:
             raise SystemExit(f'{n} is not CC0')
         open(name, 'wb').write(ask(re.search(rf'https://cdn\.freesound\.org/previews/\d+/{n}_\d+-hq\.mp3', page)[0]))
-    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', name, '-ac', '1', '-ar', str(RATE), '-f', 'f32le', '-'], capture_output=True, check=True).stdout
-    return np.frombuffer(raw, np.float32).copy()
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', name, '-ac', str(channels), '-ar', str(RATE), '-f', 'f32le', '-'], capture_output=True, check=True).stdout
+    return np.frombuffer(raw, np.float32).copy().reshape(-1, channels) if channels > 1 else np.frombuffer(raw, np.float32).copy()
+
+
+def save(x, name, out, rate):
+    wav = f'{KEPT}/{os.path.basename(name)}.wav'; wavfile.write(wav, RATE, (np.clip(x, -1, 1) * 32767).astype(np.int16)); os.makedirs(os.path.dirname(f'{out}/{name}'), exist_ok=True)
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', wav, '-map_metadata', '-1', '-b:a', rate, f'{out}/{name}.mp3'], check=True)
+    print(f'{name}: {len(x) / RATE:.2f} s, {os.path.getsize(f"{out}/{name}.mp3") // 1000} kB')
+
+
+def murmur():
+    m, n = int(3 * RATE), int(MURMUR * RATE); all_ = np.zeros((n + m, 2))
+    for i, (who, k, a) in enumerate(LAYERS):
+        x = recording(who, k, 2); x = x[int(a * RATE):]
+        while len(x) < n + m:   # a short one goes on with itself, over two seconds
+            f = 2 * RATE; t = np.sqrt(np.linspace(0, 1, f))[:, None]; x = np.concatenate([x[:-f], x[-f:] * t[::-1] + x[:f] * t, x[f:]])
+        x = sosfilt(butter(2, (260, 2300), 'band', fs=RATE, output='sos'), x[:n + m], axis=0)   # no traffic below, no consonants above
+        w = int(0.25 * RATE); e = np.sqrt(np.convolve((x ** 2).mean(1), np.ones(w) / w, 'same')) + 1e-6   # single loud voices are pressed down into the rest
+        x = x * (np.minimum(1, np.median(e) * 1.15 / e) / np.median(e))[:, None]; all_ += (x[:, ::-1] if i % 2 else x)
+    t = np.sqrt(np.linspace(0, 1, m))[:, None]; y = all_[:n].copy(); y[:m] = all_[:m] * t + all_[n:] * t[::-1]   # its end runs over into its beginning
+    p = int(PAD * RATE); y = np.concatenate([y[-p:], y, y[:p]]); save(y / np.abs(y).max() * 0.8, 'murmur', 'public/audio', '64k')
+
+
+def steps():
+    for name, (who, n, at) in STEPS.items():
+        x = recording(who, n)
+        for i, a in enumerate(at):
+            y = x[int((a - 0.03) * RATE):int((a + 0.3) * RATE)].copy(); k = int(0.005 * RATE); y[:k] *= np.linspace(0, 1, k); k = int(0.14 * RATE); y[-k:] *= np.linspace(1, 0, k) ** 2; save(y / np.abs(y).max() * 0.8, f'steps/{name}_{i + 1}', 'public/audio', '64k')
+
+
+asked = sys.argv[1:] or ['cars', 'murmur', 'steps']
+if 'murmur' in asked:
+    murmur()
+if 'steps' in asked:
+    steps()
+if 'cars' not in asked:
+    sys.exit()
 
 
 os.makedirs(OUT, exist_ok=True)

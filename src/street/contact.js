@@ -40,7 +40,7 @@ export function contacts(scene, cars, traffic, crowd) {
       mark(k.track,axle-k.L/2,.27,.39,.61);
     }
   }
-  return (camera,car,bike,walker,raised = []) => {
+  return (camera,car,bike,walker,raised = [],birds = null) => {
     mesh.count = 0;
     const near = () => scale.setFromMatrixPosition(matrix).distanceToSquared(camera.position) < 42*42;
     for (const [body,k] of types) if (body.visible) for (let i=0;i<body.count;i++) {
@@ -60,6 +60,7 @@ export function contacts(scene, cars, traffic, crowd) {
     }
     for (const o of crowd.all) person(o.walker.group);
     if (walker) person(walker.group);
+    if (birds) for (const b of birds.standing(camera.position)) { matrix.makeRotationY(b.yaw).setPosition(b.x,b.y,b.z); const k=b.flock.kind==='gull'?1.7:1; mark(0,0,.055*k,.1*k,.4); }
     mesh.visible = mesh.count > 0;
     if (mesh.visible) {
       mesh.instanceMatrix.clearUpdateRanges(); mesh.instanceMatrix.addUpdateRange(0,16*mesh.count);

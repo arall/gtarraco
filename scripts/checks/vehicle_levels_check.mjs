@@ -12,6 +12,11 @@ const pen = () => new Proxy({ getImageData: (x, y, w, h) => ({ data: new Uint8Cl
 globalThis.window = globalThis.self = globalThis; globalThis.location = { search: '', hash: '' }; globalThis.document = { createElement: () => { const k = pen(); return { getContext: () => k }; } };
 const load = (f) => import(`../../src/${f}`), read = (f) => JSON.parse(readFileSync(f)), { budgets } = read('scripts/checks/budgets.json');
 await (await load('engine/tighten.js')).tightReady; await (await load('engine/lighter.js')).lighterReady; await load('city/railway.js');
+for (const { name, years: [first, last] } of Object.values(read('public/cars/catalogue.json'))) {
+  assert.match(name, /^[^()]+ [^()]+ (?:19|20)\d{2}$/);
+  const year = Number(name.slice(-4));
+  assert.ok(year >= first && year <= last && !/ (?:[IVX]+|\d{4}) \d{4}$/.test(name), name);
+}
 const { shape } = await load('street/rolling.js'), { SIZE } = await load('street/timetable.js'), { LEVELS, RIMS, kind, wheels } = await load('street/car.js'), { Rows } = await load('street/cars.js');
 const count = (g) => (g.index ?? g.attributes.position).count / 3, box = (g) => { g.computeBoundingBox(); const { min, max } = g.boundingBox; return [min.x, min.y, min.z, max.x, max.y, max.z]; };
 const sound = (name, g) => { const { position: p, normal } = g.attributes; assert.ok(count(g) > 0, `${name} is empty`); for (const a of [p, normal]) assert.ok(a.array.every(Number.isFinite), `${name} has points that are no numbers`); if (g.index) assert.ok(g.index.array.every((i) => i < p.count), `${name} asks for points it has not`); };

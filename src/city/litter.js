@@ -5,7 +5,7 @@ import { random } from './buildings.js';
  * Fallen leaves beneath the trees, most of them along the kerb, and now and then a bit of paper. Invented, not surveyed; sparse, for the town is swept.
  * Worked out cell by cell from a seed, when one first comes near, and drawn round the player only.
  */
-const CELL = 14, SEEN = 21, MOST = 2600, STEP = 3, UP = 0.018;   // metres; leaves at once; metres one goes before they are shared out anew; over the ground, for pavings are drawn a little above it
+const CELL = 14, SEEN = 21, MOST = 2600, STEP = 3, UP = 0.012;   // metres; leaves at once; metres one goes before they are shared out anew; over the ground, clear of the flicker of two sheets
 /** Long and wide in metres, leaves a square metre of crown, tones. `needle`: pairs of needles. By the species of src/city/trees.js; `any` for trees of which only the place is known. */
 const LEAVES = {
   tipuana: { l: 0.045, w: 0.018, n: 1.5, t: [[172, 150, 62], [138, 132, 58], [150, 116, 54]] }, elm: { l: 0.06, w: 0.034, n: 0.8, t: [[164, 136, 58], [128, 106, 54], [110, 118, 56]] }, kurrajong: { l: 0.07, w: 0.03, n: 0.5, t: [[170, 132, 62], [126, 98, 54]] },
@@ -51,7 +51,10 @@ export class Litter {
        ; c.setRGB(...tone.map((v) => Math.min(255, v * k) / 255), THREE.SRGBColorSpace); out.push([...m.elements, c.r, c.g, c.b]);
     };
     for (const [x, z, r, { l, w, n, t }] of this.by.get(key) ?? []) {
-      const swept = 0.8 + 2.6 * rnd() ** 2; for (let q = Math.round(Math.PI * r * r * n * swept); q > 0; q--) { const a = rnd() * 6.283, d = r * 1.15 * Math.sqrt(rnd()), k = 0.75 + 0.5 * rnd(), size = 0.7 + 0.6 * rnd(); put(x + Math.sin(a) * d, z + Math.cos(a) * d, l * size, w * size, t[Math.floor(rnd() * t.length)], k); }
+      const swept = 0.6 + 2.2 * rnd() ** 2, heaps = Array.from({ length: 5 }, () => { const a = rnd() * 6.283, d = r * 1.1 * Math.sqrt(rnd()); return [x + Math.sin(a) * d, z + Math.cos(a) * d, 0.25 + 0.5 * rnd()]; });   // the wind leaves them in drifts
+      for (let q = Math.round(Math.PI * r * r * n * swept); q > 0; q--) {
+        const a = rnd() * 6.283, h = rnd() < 0.6 ? heaps[Math.floor(rnd() * 5)] : null, d = h ? h[2] * rnd() : r * 1.15 * Math.sqrt(rnd()), k = 1 + 0.45 * rnd(), size = 1 + 0.6 * rnd(); put((h ? h[0] : x) + Math.sin(a) * d, (h ? h[1] : z) + Math.cos(a) * d, l * size, w * size, t[Math.floor(rnd() * t.length)], k);
+      }
     }
     if (rnd() < 0.3) for (let q = 0; q < 8; q++) { const x = (i + rnd()) * CELL, z = (j + rnd()) * CELL, k = ground.kinds?.kind(x, z); if (k !== 'carriageway') continue; const had = out.length; put(x, z, 0.05 + 0.07 * rnd(), 0.035 + 0.04 * rnd(), PAPER[Math.floor(rnd() * rnd() * PAPER.length)], 0.9); if (out.length > had) break; }
     return out;
